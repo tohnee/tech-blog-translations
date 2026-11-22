@@ -263,6 +263,12 @@ def main() -> None:
             "guide": None, "readme": "locsic-articles-zh/README.md",
             "note": "2026-11-21 建库：193 篇双语全量（EN 原文层 + 官方中文层直收录）；抓取须强制解析 EdgeOne 正常边缘 IP（--resolve / Host 头直连）",
         },
+        {
+            "name": "Stanford CS329Z 工程 AI 智能体", "site": "cs329z.stanford.edu",
+            "en": "cs329z-articles", "zh": "cs329z-articles-zh",
+            "guide": None, "readme": "cs329z-articles-zh/README.md",
+            "note": "2026-11-22 建库（CS329A 姊妹课）：主页/logistics/项目指南/Paper Video 作业已收全译；讲义 404 未公开、10 视频字幕与 GitHub org 挂起待通道恢复",
+        },
     ]
 
     rows = ["| 来源 | 原文站点 | 英文存档 | 中文翻译 | 篇数 | 索引 |",

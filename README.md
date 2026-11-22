@@ -1,9 +1,9 @@
 # 优秀 AI / 技术博客文章归档与中文翻译
 
-收录 32 个高质量技术博客来源的全量文章归档与完整中文翻译
-（英文存档 `31` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
+收录 33 个高质量技术博客来源的全量文章归档与完整中文翻译
+（英文存档 `32` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8349** 篇，中文译文 **3214** 篇。
+> 累计：英文/原文归档 **8353** 篇，中文译文 **3218** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
@@ -42,6 +42,7 @@
 | Hao AI Lab @ UCSD | haoailab.com | [haoailab-articles/](haoailab-articles/)（12） | [haoailab-articles-zh/](haoailab-articles-zh/)（12） | 12 / 12 | — · [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [aiecs-articles/](aiecs-articles/)（1） | [aiecs-articles-zh/](aiecs-articles-zh/)（1） | 1 / 1 | — · [目录](aiecs-articles-zh/README.md) |
 | Locsic 观点（AI infra 双语博客） | locsic.com | [locsic-articles/](locsic-articles/)（193） | [locsic-articles-zh/](locsic-articles-zh/)（193） | 193 / 193 | — · [目录](locsic-articles-zh/README.md) |
+| Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [cs329z-articles/](cs329z-articles/)（4） | [cs329z-articles-zh/](cs329z-articles-zh/)（4） | 4 / 4 | — · [目录](cs329z-articles-zh/README.md) |
 
 ## 说明
 
@@ -73,6 +74,7 @@
 - **Hao AI Lab @ UCSD**：2026-11-16 建库：FastVideo/FastH3/ORA/UniServe 等博客全量归档+翻译
 - **AI Engineer Code Summit 演讲**：2026-11-17 建库：大会演讲字幕转写+全译（yt-dlp 代理拉字幕/音频，自动字幕修正 ASR 错词）
 - **Locsic 观点（AI infra 双语博客）**：2026-11-21 建库：193 篇双语全量（EN 原文层 + 官方中文层直收录）；抓取须强制解析 EdgeOne 正常边缘 IP（--resolve / Host 头直连）
+- **Stanford CS329Z 工程 AI 智能体**：2026-11-22 建库（CS329A 姊妹课）：主页/logistics/项目指南/Paper Video 作业已收全译；讲义 404 未公开、10 视频字幕与 GitHub org 挂起待通道恢复
 
 - 三个 Google 来源（DeepMind / Gemini / Google Blog）另有合并详表索引：[google-articles-zh-README.md](google-articles-zh-README.md)
 - 翻译均为全文完整翻译，术语一致性由各 `TRANSLATION_GUIDE_*.md` 规范约束；公式保留原始 LaTeX，代码块不译

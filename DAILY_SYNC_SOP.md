@@ -148,6 +148,12 @@
 - 已收 193 篇双语全量（EN 193 + ZH 官方中文 193，零翻译）。**短观点文阈值**：部分文章正文仅 250–460 字符，解析阈值须降至 150。**个别文章 EN 标注 "[EN pending — ZH authoritative]"**（先发中文后补英文），此类归档时注明。
 - 检测：无固定 RSS/API，增量用 sitemap diff（对比 /thinking/ 与 /zh/thinking/ 全量清单）。
 
+### 17. Stanford CS329Z 工程 AI 智能体（cs329z-articles，2026-11-22 建库；CS329A 姊妹课）
+
+- 课程站 `cs329z.stanford.edu` 直连可抓（主页/logistics/project 三页 + schedule 内嵌）。**正文在 `<main>` 标签**（div.container 有空壳误匹配）。
+- 已收：3 页面 + assignments/paper_video.pdf（6 页作业说明）→ 4 篇全译。**挂起**：lecture01–17 讲义站点 404 未公开上传（Fall 2026 进行中）、10 个课程视频（youtu.be，DGI4vucR71w 等）字幕待代理恢复、GitHub org `cs329z` API 断连未探测。学期更新/通道恢复后增量补收。
+- 翻译规范同 CS329A：compound AI systems → 复合 AI 系统；RAG 首现括注检索增强生成；DSPy/LangGraph/MCP/SWE-bench 保留英文；Schedule 表格逐行翻译（论文标题保留英文）。
+
 ## 收尾（每次必做）
 
 1. 重新生成索引：`python3 build_master_index.py`（根 README + Google 三源 README）；SGLang/vLLM/OpenAI 等其余 README 有新文时手工追加条目。
