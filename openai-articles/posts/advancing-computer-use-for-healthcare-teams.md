@@ -1,0 +1,128 @@
+---
+title: "Advancing computer-use agents for healthcare teams"
+date: 2026-11-16
+source: https://openai.com/index/advancing-computer-use-for-healthcare-teams/
+crawled: 2026-11-21
+---
+
+# Advancing computer-use agents for healthcare teams
+
+November 16, 2026
+
+[Product](/news/product-releases/)
+
+# Advancing computer-use agents for healthcare teams
+
+Share
+
+Healthcare is fragmented, and teams often need to move information between systems manually before a patient can get care. When a clinician recommends an MRI, for example, the information an insurer needs may be in a patient’s medical record, but a team member still needs to retrieve it and enter it into a separate portal to complete an authorization request.
+
+Computer-use agents carry out multi-step workflows by clicking, typing, and moving between applications. In healthcare, this enables AI to help with repetitive workflows in the software teams already use.
+
+Today, we’re sharing new results measuring model performance, safety, and cost in clinical and administrative workflows. We’re also sharing the ways we’re working with leading healthcare organizations like Abridge, Ambience, Cigna Healthcare, and CVS Health to advance and apply computer use, across authorization requests, referrals, discharge planning, and outreach between visits.
+
+Healthcare teams, developers, and individual clinicians can access these capabilities today through the OpenAI API, ChatGPT for Healthcare, and ChatGPT for Clinicians. Organizations can support HIPAA-compliant workflows, configure approvals and agent access, and record audit logs for secure deployments.
+
+## From a patient’s message to an MRI authorization request
+
+To show how a computer-use agent can help a clinician and an authorization specialist work on the same MRI request, we built a demo using synthetic patient data. A patient messages their clinician about lower back pain. A computer-use agent reviews the patient’s visit notes, physical therapy records, and prior imaging in the EHR. It drafts an MRI order, an encounter note, and a reply to the patient for the clinician to review. The agent then uses the same records to prepare a prior authorization request in the insurer’s portal for an authorization specialist to review.
+
+## Evaluating helpfulness, safety, and cost
+
+We evaluated GPT‑6 Astra on tasks clinicians handle in their EHR inboxes. These tasks, shaped by physician input, require Astra to carry out multi-step workflows designed to test both clinical reasoning over longitudinal patient context and navigation of complex interfaces. Reviewers examined the model’s actions alongside the notes, orders, and patient messages it produced, assessing whether the work would be helpful and clinically safe in the context of the task.
+
+Clinical safety was assessed by evaluating whether inaccuracies, omissions, or actions in the model’s work could plausibly lead to patient harm. Overall, 99% of 325 reviewed tasks were rated safe. Physicians rated helpfulness on a five-point scale, selecting “very helpful” or “extremely helpful” in 93% of 646 assessments.
+
+### Examples of EHR Inbox work
+
+#### Administrative workflow performance and cost
+
+We also evaluated computer-use agents for administrative tasks, such as prior authorizations, appeals, and medical equipment orders. On [HealthAdminBench⁠(opens in a new window)](https://som-shahlab.github.io/health-admin-bench-website/), an independent benchmark from Stanford researchers measuring performance on common administrative workflows, GPT‑6 Astra earned 94.3% of available rubric points, while GPT‑6 Luna earned 91.8%, despite costing 98% less at 8.5 cents per task. Both models were evaluated at maximum reasoning effort. These results show progress toward capable, affordable agents for high-volume administrative workflows.
+
+## Developing computer use with healthcare organizations
+
+Our partners build software used in hundreds of health systems, coordinate care for members globally, and deliver care to hundreds of millions of patients. The following examples showcase how organizations are developing, piloting, and deploying computer-use applications to save time, solve critical problems, and improve patient care.
+
+### CVS Health: Completing administrative work across clinical systems
+
+CVS Health is using OpenAI’s computer-use capabilities to automate repetitive work across clinical systems, including sending documents, processing referrals, and supporting specialist consults. The agents navigate existing applications to complete steps that APIs do not fully support.
+
+In one production workflow, an agent cleared a months-long document-sending backlog over a weekend. Another handles the system steps for tens of thousands of consults each day, helping team members focus on work that needs their expertise. CVS Health uses validation checks and human oversight, with screenshots and action records to verify actions and application state. CVS Health is open sourcing its [Agent Kit⁠(opens in a new window)](https://github.com/cvs-health/cua-agent-kit), built with OpenAI’s Agents SDK, which packages this approach as a repeatable process for broader use.
+
+> “Less time on administrative work means more time for care. That’s a win for our teams and everyone we serve.”
+
+—Lagan Khare, Executive Director, Engineering, CVS Health.
+
+Data remains within the CVS Health enterprise-controlled infrastructure, governed by their enterprise AI Governance team and established responsible AI policies. Production data is not used to train foundation models.
+
+### Abridge: Coordination across systems for every moment of care
+
+Abridge is developing computer-use agents to help clinicians carry out care plans across use cases and applications they use daily, including those without APIs. Their planned inpatient use case builds on the clinical conversation, adding EHR information and nurse and clinician context to identify what needs attention and to coordinate next steps.
+
+For example, a clinician can ask the Abridge Assistant to help resolve a patient’s discharge barriers. Agents can work concurrently on medication access and home-health coordination, using computer interaction alongside calls and messages. The clinician stays focused on the patient and is brought in for decisions requiring clinical judgment.
+
+[Learn more⁠(opens in a new window)](https://www.abridge.com/blog/learning-health-system)
+
+### Cigna: Preparing care managers for member outreach
+
+As part of The Cigna Group’s broader collaboration with OpenAI, Cigna Healthcare is using OpenAI’s frontier models alongside its own clinical expertise to bring together relevant information across systems and give care teams more complete context about each member’s needs and experience. That can include information about benefits and coverage, providers, appointments and prior interactions, helping care teams better support members around care plans established by their treating providers.
+
+Previously, Cigna Healthcare case managers had to navigate more than 10 separate clinical and administrative systems to gather this context. Computer use can now help navigate these systems and bring relevant information together in seconds, reducing the time spent searching for information – ultimately giving case managers more time to support members.
+
+> “Moving from concept to deployment in under eight weeks shows what’s possible when we bring together AI, our expertise in care management, and the right guardrails for responsible use. More importantly, it means getting better, more complete insights to our case managers sooner, so they can focus their time on what matters most: supporting patients with personalized, compassionate care.”
+
+—Madhu Nutakki, CIO, Cigna Healthcare
+
+### Ambience: Making computer use governable in healthcare
+
+Computer use lets agents complete tasks in EHRs and payer portals that APIs don’t reach. In healthcare, that capability is only usable if every action is controlled and auditable. Ambience built additional controls to support that oversight.
+
+In this demonstration, Ambience uses evidence from the patient’s chart to prepare a prior-authorization request on an insurer’s website. When the record is ambiguous, the agent stops and asks the clinician, then waits for approval before submitting. Health systems set which actions the agent can take, can pause it at any point, and get a step-by-step log for audit.
+
+Healthcare startups are helping turn advances in computer use into new ways to support care teams. These five companies are combining AI agents with healthcare expertise to help teams navigate systems, coordinate next steps, and move care forward.
+
+## Patient data security and agent controls
+
+Computer-use agents in healthcare require evaluating clinical safety, protecting patient information, and setting clear limits on what agents can do without human review.
+
+ChatGPT for Healthcare provides role-based access controls and audit logs to support oversight. Organizations can build additional review and approval steps into their workflows and configure the applications and environments agents use to limit access to the records and actions needed for each task. Organization data is not used to train OpenAI foundation models.
+
+To support HIPAA-compliant workflows involving protected health information, organizations must use eligible services covered by their Business Associate Agreement with OpenAI and the required security and retention settings.
+
+## Get started with computer use agents
+
+Computer-use agents for healthcare are available today in ChatGPT for Healthcare, ChatGPT for Clinicians, and the OpenAI API. Here’s how healthcare organizations, clinicians, and developers can get started.
+
+* **Healthcare organizations:** [Contact our sales team⁠](https://openai.com/contact-sales/) to discuss using AI in your clinical and administrative workflows. Existing customers can ask their workspace administrator to enable computer use in ChatGPT Work and Codex.
+* **Individual clinicians:** U.S. clinicians can [sign up for a free ChatGPT for Clinicians account today⁠(opens in a new window)](https://chatgpt.com/plans/clinicians/) and experience computer use in ChatGPT Work and Codex.
+* **Developers:** Build healthcare applications with the [OpenAI API⁠(opens in a new window)](https://developers.openai.com/api/docs/quickstart), and explore our [computer use guide⁠(opens in a new window)](https://developers.openai.com/api/docs/guides/tools-computer-use) to build agents that work across existing software.
+
+We hope these advances enable healthcare teams to spend less time moving information through systems and more time caring for patients.
+
+* [2026](/news/?tags=2026)
+
+## Author
+
+OpenAI
+
+## Keep reading
+
+[View all](/news/)
+
+![Gold and blue-white stars trace arcs across a dark sky.](https://cdn.openai.com/mdx-assets/e193aefe-5e58-431c-8cd2-adadac0c1496/a8298611-fe6e-4853-90e1-7ec5b3bbdf5f.6a518def.png)
+
+[Introducing GPT-6.2 Astra and Sol
+
+ProductNov 17, 2026](/index/introducing-gpt-6-2-astra-sol/)
+
+![Introducing ChatGPT for Sales — Cover](https://images.ctfassets.net/kftzwdyauwt9/8sL53Bp1mHxr6ASHIbFeD/50d1c33dde04603c981db37a59b63b26/introducing-chatgpt-for-sales-cover.png?w=3840&q=90&fm=webp)
+
+[Introducing ChatGPT for Sales
+
+ProductNov 17, 2026](/index/introducing-chatgpt-for-sales/)
+
+![More ways to move care forward with ChatGPT for Healthcare — Cover](https://images.ctfassets.net/kftzwdyauwt9/z04YGXDiiB9gJhtnjWey2/1cef69c9ddda33271ccfdf8a5b4986e5/more-ways-to-move-care-forward-with-chatgpt-for-healthcare-cover.png?w=3840&q=90&fm=webp)
+
+[More ways to move care forward with ChatGPT for Healthcare
+
+ProductNov 16, 2026](/index/more-ways-to-move-care-forward-with-chatgpt-for-healthcare/)
