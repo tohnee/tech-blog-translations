@@ -3,14 +3,14 @@
 收录 31 个高质量技术博客来源的全量文章归档与完整中文翻译
 （英文存档 `30` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8127** 篇，中文译文 **3005** 篇。
+> 累计：英文/原文归档 **8156** 篇，中文译文 **3021** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
 
 | 来源 | 原文站点 | 英文存档 | 中文翻译 | 篇数 | 索引 |
 |---|---|---|---|---|---|
-| OpenAI | openai.com/blog | [openai-articles/](openai-articles/)（83） | [openai-articles-zh/](openai-articles-zh/)（83） | 83 / 83 | [规范](TRANSLATION_GUIDE_OPENAI.md) · [目录](openai-articles-zh/README.md) |
+| OpenAI | openai.com/blog | [openai-articles/](openai-articles/)（111） | [openai-articles-zh/](openai-articles-zh/)（98） | 111 / 98 | [规范](TRANSLATION_GUIDE_OPENAI.md) · [目录](openai-articles-zh/README.md) |
 | Google DeepMind | deepmind.google/blog | [deepmind-articles/](deepmind-articles/)（351） | [deepmind-articles-zh/](deepmind-articles-zh/)（351） | 351 / 351 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](deepmind-articles-zh/README.md) |
 | Gemini | blog.google（gemini 栏目） | [gemini-articles/](gemini-articles/)（130） | [gemini-articles-zh/](gemini-articles-zh/)（130） | 130 / 130 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](gemini-articles-zh/README.md) |
 | Google Blog | blog.google/innovation-and-ai | [google-blog-articles/](google-blog-articles/)（250） | [google-blog-articles-zh/](google-blog-articles-zh/)（249） | 250 / 249 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](google-blog-articles-zh/README.md) |
@@ -20,7 +20,7 @@
 | Claude 博客 | claude.com/blog | [claude-blog-articles/](claude-blog-articles/)（295） | [claude-blog-articles-zh/](claude-blog-articles-zh/)（295） | 295 / 295 | [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [目录](claude-blog-articles-zh/README.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [openai-dev-articles/](openai-dev-articles/)（14） | [openai-dev-articles-zh/](openai-dev-articles-zh/)（14） | 14 / 14 | [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [目录](openai-dev-articles-zh/README.md) |
 | Lilian Weng | lilianweng.github.io | [lilianweng-articles/](lilianweng-articles/)（53） | [lilianweng-articles-zh/](lilianweng-articles-zh/)（53） | 53 / 53 | [规范](TRANSLATION_GUIDE_LILIANWENG.md) · [目录](lilianweng-articles-zh/README.md) |
-| Sebastian Raschka | sebastianraschka.com | [sebastianraschka-articles/](sebastianraschka-articles/)（327） | [sebastianraschka-articles-zh/](sebastianraschka-articles-zh/)（327） | 327 / 327 | — · [目录](sebastianraschka-articles-zh/README.md) |
+| Sebastian Raschka | sebastianraschka.com | [sebastianraschka-articles/](sebastianraschka-articles/)（328） | [sebastianraschka-articles-zh/](sebastianraschka-articles-zh/)（328） | 328 / 328 | — · [目录](sebastianraschka-articles-zh/README.md) |
 | SemiAnalysis | semianalysis.com | [semianalysis-articles/](semianalysis-articles/)（349） | [semianalysis-articles-zh/](semianalysis-articles-zh/)（349） | 349 / 349 | [规范](TRANSLATION_GUIDE_SEMIANALYSIS.md) · [目录](semianalysis-articles-zh/README.md) |
 | Qwen 通义千问 | qwenlm.github.io | [qwen-articles/](qwen-articles/)（48） | [qwen-articles-zh/](qwen-articles-zh/)（48） | 48 / 48 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](qwen-articles-zh/README.md) |
 | DeepSeek 深度求索 | api-docs.deepseek.com/news | [deepseek-articles/](deepseek-articles/)（23） | [deepseek-articles-zh/](deepseek-articles-zh/)（23） | 23 / 23 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](deepseek-articles-zh/README.md) |
