@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap — Locsic</title>
+  <meta name="description" content="Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap — Locsic" />
+  <meta property="og:description" content="Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/agent-storage-paradigm/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="存储" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="FMS" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap — Locsic" />
+  <meta name="twitter:description" content="Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/agent-storage-paradigm/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/agent-storage-paradigm/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/agent-storage-paradigm/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/agent-storage-paradigm/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/agent-storage-paradigm/"},"headline":"When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap","description":"Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework.","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"存储, Agent, FMS, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/agent-storage-paradigm/","datePublished":"2026-07-17T23:21:51.406Z","dateModified":"2026-08-11T02:01:19.620Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap","item":"https://locsic.com/thinking/agent-storage-paradigm/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/agent-storage-paradigm/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/agent-storage-paradigm/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/agent-storage-paradigm/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap</h1>
+        <p class="detail-summary js-detail-summary">Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework. FMS 2026 has validated core predictions; framework revised.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-17</span><span>Thinking</span><span>23 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="915dc28aa37d2b0174d0f72149afaab168f8256a95a515aa6b3555e32b178d32"><h2 id="article-section-1">When Storage Becomes Agent Working Memory: FMS Three-Year Shift and Technical Roadmap Analysis</h2>
+<p>In August 2024, on the stage of the Santa Clara Convention Center, SK Hynix presented the production timeline for 12-layer HBM3E, while Kioxia demonstrated a broadband SSD with an optical interface. In August 2025, on the same stage, Kioxia won "Best of Show" with a 245.76TB SSD, and analysts warned that hyperscale data center capital expenditure was approaching 20% of total spend. In August 2026 (FMS 2026 is scheduled for August 4–7; the following analysis is based on the preview agenda), NVIDIA will discuss how to build the storage ecosystem for Agent workloads.</p>
+<p>Three years, the same summit, three completely different stories.</p>
+<p>This is not simple topic rotation. The Future of Memory and Storage (FMS), formerly the Flash Memory Summit—three years of agenda shifts reflect a fundamental transformation in the storage industry's understanding of AI. The core of this transformation runs deeper than media iteration: the role of storage systems in the AI industry chain is undergoing a four-stage transition.</p>
+<h2 id="article-section-2">Four Stages, Not One Trend</h2>
+<p>To understand the three-year evolution of FMS, one must first step outside the "one hot topic per year" narrative framework. In reality, AI storage technology has progressed through four overlapping stages, each driven by a different core tension:</p>
+<p><strong>Stage 1: Weight Pipeline Era (2023H2–2024)</strong></p>
+<p>Core tension: GPU compute capacity was growing far faster than data supply capability. Training cluster GPU utilization was bottlenecked by "feeding" speed.</p>
+<p>Storage's role was straightforward: store training data, load model weights, periodically write checkpoints. Data flow was unidirectional, bulk, and sequential. The metrics that mattered were bandwidth (GB/s) and capacity (TB). HBM3e production pushed bandwidth past 1TB/s, QLC NAND and Zoned Storage pushed single-drive capacity past 128TB+, PCIe 5.0 delivered approximately 4 GB/s per lane, with x4–x16 SSD configurations reaching 16–63 GB/s.</p>
+<p>During this stage, inference storage was simply not a topic. Inference engines managed KV Cache entirely within GPU memory. vLLM's PagedAttention treated it as "virtual memory in VRAM"—scheduling fragmentation elimination and concurrency improvement. The storage industry paid no attention to any of this, because KV Cache had not yet spilled to the storage layer.</p>
+<p><strong>Stage 2: In-GPU-Memory Management Era (2024H2–2025H1)</strong></p>
+<p>Core tension: Context windows expanded from 32K to 128K and even 1M tokens. Single-request KV Cache grew from a few GB to tens of GB. An 80–192GB HBM package was no longer sufficient.</p>
+<p>The first response was software-level: FP8 KV Cache quantization and compression, trading precision for space. The second response was CPU offload: pushing inactive KV Cache to the CPU-side DRAM. These solutions remained within the "inference engine internals." The storage industry still stood on the sidelines.</p>
+<p>But pressure was accumulating. Taking Llama 2 70B as an example (80 layers, 8 KV heads, head_dim=128, FP16), per-token KV Cache is approximately 320 KB; at 128K context a single request consumes about 40 GB, while 1M context exceeds 300 GB. A few concurrent requests would exhaust HBM. KV Cache spillover was only a matter of time.</p>
+<p><strong>Stage 3: Cross-Tier State Management Era (2025H1–2025H2)</strong></p>
+<p>This was the turning point.</p>
+<p>When KV Cache inevitably spilled to SSD, a fundamental cognitive shift occurred: <strong>KV Cache transformed from "a data structure internal to the inference engine" into "a system object requiring cross-tier HBM→DRAM→SSD management."</strong></p>
+<p>The even more critical catalyst was Prefix Cache. When systems discovered that multiple requests shared identical prefixes (system prompts, long documents, few-shot examples), KV Cache became a reusable asset across requests. This immediately raised three storage-system-level questions:</p>
+<ol>
+<li><strong>Naming</strong>: How to identify a prefix KV Cache block so subsequent requests know it exists?</li>
+<li><strong>Addressing</strong>: Is it on HBM, DRAM, or SSD? How to move it to the right position before the GPU needs it?</li>
+<li><strong>Lifecycle</strong>: When to evict? LRU or request frequency? How to share across nodes?</li>
+</ol>
+<p>These three questions are fundamentally storage system questions. <strong>At this moment, KV Cache transformed from a data structure into a storage object.</strong> The storage industry was finally pulled into the critical path of inference.</p>
+<p>NVIDIA's actions confirm this judgment. At GTC 2025, alongside the Vera Rubin GPU launch, the company devoted significant attention to the CMX (Cache-Mix) architecture, extending KV Cache management across the full chain: BlueField DPU + NVMe SSD + Spectrum-X network. The Dynamo inference framework included built-in KV Cache routing. This was not a makeshift "use SSD when you run out" solution—it was a system-level architectural redesign.</p>
+<p>At FMS 2025, KV Cache began appearing sporadically as an independent topic. CXL discussions deepened in parallel, shifting from 2024's "how to connect" to "how to manage and use," with the core scenario still being database memory expansion.</p>
+<p><strong>Stage 4: Agent Working Memory Era (2025H2–2026)</strong></p>
+<p>Agents are not single-turn inference.</p>
+<p>An Agent loop works like this: observe environment → reason and decide → call tool → get result → update state → reason again → ... potentially lasting dozens of rounds, across multiple sessions.</p>
+<p>This working pattern imposes three entirely new categories of pressure on storage systems. FMS 2026's 28 AI&amp;ML keynotes (based on preview agenda; final numbers may change), including 5 Agent-related and 7 KV Cache-related sessions, are a concentrated manifestation of these three pressures.</p>
+<h2 id="article-section-3">Three Dimensions of Impact</h2>
+<h3 id="article-section-4">Dimension 1: State Persistence — From Passive Container to Active State Management</h3>
+<p>Traditional inference is stateless: a request arrives, the model generates a response, done. Agents are stateful: every decision, every tool call result, every intermediate planning artifact must be persisted for cross-session recovery, backtracking support, and multi-Agent collaboration.</p>
+<p>Storage systems therefore transform from "passive containers" (store whatever you're given) to "active state managers." An Agent's state is not a traditional "file"—it is closer to a continuously flowing state stream containing environment observations, tool outputs, execution progress, and planning paths.</p>
+<p>This gives rise to a deeper proposition: <strong>Agents do not need traditional file systems.</strong></p>
+<p>The reasoning unfolds as follows. Each step of Agent execution produces state changes—tool call results, intermediate reasoning artifacts, environment observation snapshots. An Agent running 100 steps may produce 500+ state fragments, each ranging from a few hundred bytes to several KB. These fragments have causal dependencies (step 47's decision depends on step 23's tool output), require versioning (rollback to step 23 for re-execution), and require isolation (different Agent instances must not pollute each other's state).</p>
+<p>The mismatch between traditional file system design assumptions and these requirements becomes clear when examined point by point:</p>
+<p><strong>Addressing</strong>: Agents do not care about file names or directory paths. They need to "find the result returned by the search tool at step 23." Path-based addressing means the Agent must maintain a "path → meaning" mapping—an extra burden. Content addressing (hash-based) is a natural fit: the hash of a state fragment serves as both unique identifier and integrity check.</p>
+<p><strong>Consistency</strong>: POSIX strong consistency requires all clients to see the same file system state at the same time. But in Agent scenarios, 100 concurrent Agents each update their own state without directly depending on each other—what they need is causal consistency (if Agent B reads Agent A's output, B must see A's latest version; but if B and A are independent, no synchronization is needed). Strong consistency introduces unnecessary coordination overhead.</p>
+<p><strong>Versioning</strong>: Each Agent state update is equivalent to a commit. Manual version control across a 100-step task means 100 explicit saves—impractical. Auto-versioning is needed: every write automatically creates a new version, with rollback to any version.</p>
+<p><strong>Isolation</strong>: Traditional file systems isolate by user permissions (UID/GID), at user-level granularity. Multi-tenant Agents need instance-level isolation—each Agent has a completely independent namespace and cannot accidentally overwrite another Agent's state.</p>
+<p><strong>Access granularity</strong>: Traditional files are read and written in KB–MB units. Agent state fragments are typically a few hundred bytes, far smaller than a file system block.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Traditional File System</th>
+<th>Agent State Management Layer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Addressing</td>
+<td>Path name (/home/user/doc.txt)</td>
+<td>Content-addressed (hash-based, similar to git)</td>
+</tr>
+<tr>
+<td>Consistency</td>
+<td>POSIX strong consistency</td>
+<td>Causal consistency</td>
+</tr>
+<tr>
+<td>Versioning</td>
+<td>Manual version control</td>
+<td>Every step is a commit, auto-versioned</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td>User permission control</td>
+<td>Sandbox-level isolation (independent namespace per Agent)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Restore from backup</td>
+<td>Fast snapshot and rollback (copy-on-write)</td>
+</tr>
+<tr>
+<td>Access granularity</td>
+<td>File-level (KB–MB)</td>
+<td>State-fragment-level (bytes–KB)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The more accurate description, then, is not "Agent file system" but <strong>"Agent state management layer."</strong> This layer might be built on top of a traditional file system (as a software abstraction—an opportunity for storage system vendors), or it might bypass the file system to manage block devices directly (an opportunity for SSD controller and firmware layers). The industry implications of these two paths are completely different.</p>
+<h3 id="article-section-5">Dimension 2: IO Pattern Inversion — From Sequential Bandwidth to Random IOPS</h3>
+<p>This is the most underestimated change among the three dimensions.</p>
+<p>For the past few years, the performance narrative around AI storage has revolved around sequential bandwidth. Training data reads, model weight loading, checkpoint writes—all are large-block sequential IO. Storage vendors competed to showcase GB/s-level throughput numbers.</p>
+<p>Agent workloads shatter this assumption. Each step of Agent execution—observing the environment (RAG retrieval producing random reads), calling tools (producing small-file writes), updating state (random read/writes of state objects), saving snapshots (periodic medium-sized writes)—generates fine-grained random IO. When multiple Agents execute concurrently, these operations compound into massive random IOPS pressure.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>IO Characteristic</th>
+<th>Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG vector retrieval</td>
+<td>Random read</td>
+<td>KB–MB</td>
+</tr>
+<tr>
+<td>Tool call result write</td>
+<td>Small-file sequential write</td>
+<td>KB–MB</td>
+</tr>
+<tr>
+<td>State fragment read/write</td>
+<td>Random read/write</td>
+<td>bytes–KB</td>
+</tr>
+<tr>
+<td>Execution snapshot</td>
+<td>Sequential write</td>
+<td>MB</td>
+</tr>
+<tr>
+<td>Multi-Agent messaging</td>
+<td>Concurrent small-message read/write</td>
+<td>KB</td>
+</tr>
+</tbody>
+</table></div>
+<p>Traditional inference's demand on SSD was essentially limited to "loading weights at startup"—bandwidth mattered, IOPS did not. Agent workloads push the SSD into the position of "Agent workspace persistence layer," where IOPS and p99 tail latency become core metrics.</p>
+<p>What does this mean for SSD controllers? The answer requires reasoning from NAND flash's physical characteristics.</p>
+<p>NAND flash's minimum write unit is a page (typically 4–16KB), but its minimum erase unit is a block (containing dozens to hundreds of pages, typically 1–4MB). Overwrites are not possible—to modify data in a page, the entire block must first be erased and rewritten. This is the root cause of Write Amplification Factor (WAF).</p>
+<p>Under traditional AI workloads, writes are large-block sequential (checkpoints of several GB at a time). The FTL can efficiently write to empty pages in batches, and background GC reclaims invalid blocks in bulk, keeping WAF close to 1. Latency is predictable because GC operates quietly in the background.</p>
+<p>Agent workloads break this equilibrium. 1,000 concurrent Agents, each updating a 512-byte state fragment every few hundred milliseconds. The FTL faces:</p>
+<ol>
+<li>Each 512B write consumes an entire 4KB page (since page is the minimum write unit)—the remaining 3.5KB is wasted</li>
+<li>These scattered random writes quickly fill empty pages, forcing GC to trigger more frequently</li>
+<li>GC must read valid data, migrate it to a new block, then erase the old block—this process consumes bandwidth and produces latency spikes</li>
+<li>Valid data is scattered across many blocks (because writes are random), so GC migrates a high proportion of valid data, and WAF may deteriorate from 1.1 to 3–5</li>
+<li>WAF deterioration means actual writes are 3–5× the logical write volume, accelerating SSD wear</li>
+</ol>
+<p>The cascading implications unfold layer by layer:</p>
+<ul>
+<li><strong>FTL</strong>: Must shift from "large-block sequential allocation" to "fine-grained random write WAF control"—finer-grained page mapping, write coalescing, and intelligent recycling strategies aware of Agent state lifecycle</li>
+<li><strong>GC</strong>: Background batch GC's latency spikes are unacceptable in Agent scenarios. A 50ms GC pause, for an Agent interaction requiring p99 &lt; 10ms, is a timeout. Must shift to low-latency foreground GC—more frequent but reclaiming fewer blocks per cycle, trading peak load for higher frequency</li>
+<li><strong>OP (Over-Provisioning)</strong>: Larger OP gives the FTL more room to maneuver, reducing GC frequency. Typical enterprise SSD OP is 7% (1.92TB capacity corresponds to ~28% physical space); Agent scenarios may require 15–25% to maintain stable latency</li>
+<li><strong>DRAM Buffer</strong>: Shift from large-block prefetch (effective for training data loading) to small-file hot-spot caching—identifying which Agent state fragments are hot (frequently read/written) and keeping them in DRAM to reduce NAND access</li>
+</ul>
+<h3 id="article-section-6">Dimension 3: Memory Semantics Extension — CXL's Agent Moment?</h3>
+<p>To understand this problem, we first need to clarify two fundamentally different access models.</p>
+<p><strong>Memory Semantics</strong>: The CPU accesses data directly via load/store instructions with byte-level addressing. Hardware maintains cache coherence, and latency is in nanoseconds. Executing <code>load rax, [0x7ffe]</code> completes a read in a single instruction—no system call, no driver, no interrupt. Atomic operations (CAS, fetch-add) are guaranteed directly by the CPU cache coherence protocol (e.g., MESIF).</p>
+<p><strong>Storage Semantics</strong>: Data is organized in blocks (typically 4KB). Access requires traversing the full I/O stack: application calls <code>read()/write()</code> → system call → VFS → filesystem → block device layer → NVMe driver → SSD controller. Even an optimal 4KB read takes 10–50μs—100–500x slower than memory access. Writes require additional <code>fsync()</code> for persistence guarantees.</p>
+<p><strong>Where Does Agent Break?</strong></p>
+<p>Agent runtime state access follows a specific pattern: high frequency (multiple accesses per loop step), fine granularity (tens of bytes to a few KB per state fragment), random (different Agent instances access different states), and latency-sensitive (p99 tail latency directly impacts response time). This is fundamentally a memory-semantics workload.</p>
+<p>But Agent state must also be persisted—process crash recovery, multi-Agent state sharing, and audit trails all require durable storage. The persistence layer (SSD) provides storage semantics. This creates a structural gap:</p>
+<ul>
+<li>Reading a 256-byte state fragment → SSD must read an entire 4KB block → 99% of data transfer is wasted</li>
+<li>Updating one field → read-modify-write the entire block → write amplification</li>
+<li>1,000 Agents each updating their own state concurrently → 1,000 × 4KB I/O requests → effective data under 1MB, but I/O queue is saturated</li>
+</ul>
+<p><strong>Today's Stopgap: Layered Software Translation</strong></p>
+<p>Current practice relies on software translation: Agent runtimes keep hot state in DRAM, periodically checkpointing to SSD. This is essentially manual cache hierarchy management. The problems:</p>
+<ol>
+<li>DRAM capacity is limited (typical servers: 256–512GB), while highly concurrent Agent working sets can easily exceed 1TB</li>
+<li>Long checkpoint intervals → crash data loss; short intervals → checkpointing itself becomes the bottleneck</li>
+<li>Every Agent framework implements its own state management layer—no unified abstraction, massive reinvention</li>
+</ol>
+<p><strong>Why CXL Is a Structural Solution</strong></p>
+<p>CXL (Compute Express Link)'s CXL.mem protocol allows the CPU to directly access memory on CXL devices using memory semantics (load/store), with end-to-end latency of approximately 170–250ns (including root complex overhead; protocol-layer transaction latency is approximately 20–40ns)—between local DRAM (~100ns) and NVMe SSD (10–100μs).</p>
+<p>This means Agent state can reside on CXL-attached DRAM, and the CPU can read/write it using ordinary pointers—no I/O stack involved. Meanwhile, the CXL device can manage its own persistence strategy (e.g., background flush to SSD) transparently to the CPU.</p>
+<p>But here lies a deeper question: <strong>Should storage devices directly support memory semantics?</strong></p>
+<p>Two routes are competing:</p>
+<ul>
+<li><strong>Route A: CXL DRAM as a front tier.</strong> CXL-attached DRAM serves as the hot state layer; SSD serves as cold storage; a software management layer handles tiering. CXL handles memory, SSD handles storage—each does what it's good at. Advantage: clean architecture. Disadvantage: software-managed tiering adds non-trivial latency overhead.</li>
+<li><strong>Route B: Storage devices expose a memory-semantics interface directly.</strong> SSDs present a byte-addressable interface to the CPU via CXL.mem, enabling direct load/store access to SSD-resident data. Intel Optane Persistent Memory (discontinued) and Kioxia XL-FLASH both attempted this path. The technology was proven viable, but media cost and endurance issues led to product failure.</li>
+</ul>
+<p>Currently, Route A is closer to production deployment because it requires no new storage media—existing DRAM + existing SSD, bridged by CXL. Route B requires storage-class memory (SCM), and Optane's exit demonstrates that this media category has not yet achieved economic viability.</p>
+<p><strong>If Memory Semantics Were Supported, Which Operations Matter Most?</strong></p>
+<p>From the Agent workload perspective, the operations worth prioritizing are not the full POSIX suite, but a very narrow instruction set:</p>
+<ol>
+<li><strong>Byte-level load/store</strong>: Read/write by byte or word, not by block—solves the 99% waste in 4KB block reads</li>
+<li><strong>Atomic operations</strong> (atomic CAS / fetch-add): Lock-free synchronization for concurrent multi-Agent state updates</li>
+<li><strong>Persistence fences</strong> (x86 <code>clwb</code> + <code>sfence</code>): Explicitly tell hardware "these writes must reach persistent media," distinguishing volatile cache from durable data</li>
+<li><strong>Zero-copy transfer</strong>: Direct data movement between CXL memory and GPU without CPU mediation (feasible when the CXL coherence domain covers the GPU)</li>
+</ol>
+<p>These four operations cover 90% of Agent state management needs. By contrast, the full POSIX file semantics (directories, permissions, links, truncate) are almost useless for Agent scenarios—Agents don't need <code>chmod</code>.</p>
+<p><strong>Three Prerequisites for CXL in Agent Scenarios:</strong></p>
+<ol>
+<li><strong>CPU-side maturity</strong>: Full CXL 2.0 support requires Intel Diamond Rapids-class or newer platforms, and the root complex's protocol conversion overhead must be sufficiently low.</li>
+<li><strong>CXL memory device economics</strong>: CXL Type 3 devices (pure memory expansion cards) require sufficient suppliers and production volume to drive prices to acceptable levels.</li>
+<li><strong>CXL-aware Agent frameworks</strong>: Agent runtimes need to know which states should reside on CXL memory and which can spill to SSD. This "data placement policy" layer does not yet exist.</li>
+</ol>
+<p>In recent years, CXL's limited deployments have been concentrated in core database memory expansion. Agent scenarios are technically an ideal application for CXL, but production deployment may still be 1–2 years away. If actual CXL + Agent benchmark data appears at FMS, it would be more worth tracking than any concept PPT.</p>
+<h2 id="article-section-7">Two Undercurrents of Compute-Storage Convergence</h2>
+<p>The three dimensions above are directly exposed in the FMS agenda. There are two additional undercurrents that have not yet explicitly intersected with Agent topics in the summit agenda but are worth watching.</p>
+<p><strong>Undercurrent 1: Computational Storage</strong></p>
+<p>Agent runtimes have a category of high-frequency operations: vector retrieval (similarity search in RAG), data filtering (selecting relevant fragments from large volumes of tool output), state aggregation (merging outputs from multiple Agents). The computation is modest, but the data movement is substantial—traditional architectures must move data from SSD to CPU memory, the CPU performs the computation, then the result is moved back.</p>
+<p>What is the cost of this movement? An optimal NVMe read takes 10–50μs, while a single vector dot product computation takes only nanoseconds. If the dataset is a 1GB vector index (medium scale), moving it entirely to the CPU for retrieval consumes 10–50ms (limited by SSD bandwidth), while the actual computation may take less than 1ms. Data movement time is 10–50× computation time.</p>
+<p>Computational storage (ARM/RISC-V or FPGA embedded in the SSD) follows a direct logic: since the data is already on the drive, why not perform these simple computations in-drive and return only the results? A 100-dimensional vector similarity comparison yields only a few bytes of result—no need to move 1GB of data.</p>
+<p>Currently, the computational storage standard (NVme CS) is still in early stages, and its intersection with Agent scenarios is virtually zero. But the math above is straightforward: if the Agent's compute-to-data ratio is low enough (simple computation but large data volume), computational storage delivers order-of-magnitude gains.</p>
+<p><strong>Undercurrent 2: DPU/NIC Storage Offload</strong></p>
+<p>First, let us clarify what problem DPU solves in the storage path.</p>
+<p>Agent multi-tenant deployment means: a single server runs dozens to hundreds of Agent instances, belonging to different users or business lines. These Agents share the same set of SSDs, but require:</p>
+<ol>
+<li><strong>Bandwidth isolation</strong>: Agent A's large checkpoint writes must not crowd out Agent B's real-time state read/write bandwidth</li>
+<li><strong>Encryption isolation</strong>: Agent A must not be able to read Agent B's state data</li>
+<li><strong>Access control</strong>: Agents may only access authorized storage regions</li>
+</ol>
+<p>The CPU overhead of doing this in software: bandwidth isolation requires per-tenant IO queue scheduling (CPU cycles); encryption requires AES-256 encrypt/decrypt (CPU AES-NI instruction throughput is approximately 3–5 GB/s/core; multiple concurrent Agent encrypt/decrypt operations quickly saturate CPU cores); access control requires a policy check on every IO (microsecond-level, but cumulative). With a typical 8-channel NVMe SSD at full load, encryption/decryption alone may consume 2–4 CPU cores.</p>
+<p>DPU (such as NVIDIA BlueField) comes with its own ARM cores, crypto engines, and network interfaces. Offloading IO scheduling, encryption/decryption, and access control to the DPU: the CPU issues an ordinary read request, and the DPU performs permission checks, decryption, and bandwidth rate-limiting on the data path as it returns from the SSD—the CPU receives clean, ready-to-use data. CPU cores are freed for inference and Agent logic.</p>
+<p>As Agents move from single-node to distributed, the DPU's role expands further: cross-node KV Cache sharing requires RDMA + consistency protocols, and the DPU naturally has the network interface and programmability to handle this. NVIDIA's CMX architecture placing BlueField in the critical KV Cache management path is precisely the productization of this logic.</p>
+<h2 id="article-section-8">Who Is Pushing What</h2>
+<p>FMS 2026 features 28 AI&amp;ML keynotes and 24 participating vendors. Each category of player has different motivations:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor Type</th>
+<th>Core Motivation</th>
+<th>Representatives</th>
+<th>Real Deployment vs. Concept</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Storage system giants</td>
+<td>Upgrade from "training-era boxes" to "Agent workflow platforms"</td>
+<td>Dell, Pure Storage, NetApp</td>
+<td>Data governance integrated solutions delivered, but Agent scenarios still early-stage</td>
+</tr>
+<tr>
+<td>SSD/controller vendors</td>
+<td>Agent random IO = new IOPS selling point</td>
+<td>Samsung, SK Hynix, Kioxia</td>
+<td>SSD hardware capabilities exist; controller optimization yet to follow</td>
+</tr>
+<tr>
+<td>GPU vendors</td>
+<td>Storage ecosystem dominance; pull storage into their inference full-stack</td>
+<td>NVIDIA</td>
+<td>CMX/Dynamo already at product-level deployment</td>
+</tr>
+<tr>
+<td>Memory/CXL vendors</td>
+<td>Agent memory expansion = killer app for CXL</td>
+<td>Samsung, Micron</td>
+<td>Concept stage; benchmarks missing</td>
+</tr>
+</tbody>
+</table></div>
+<p>Agenda heat does not equal deployment heat. NVIDIA's CMX architecture and KV Cache management chain already have product-level validation—they are "happening now." Agent-native state management layers and CXL Agent memory pools are more "being narrated."</p>
+<h2 id="article-section-9">Sober Assessment</h2>
+<p>The three-year evolution of FMS reveals a genuine trend: the role of storage in the AI industry chain is shifting from passive infrastructure to active state management systems. Agent workflows are indeed reshaping storage architecture. State persistence, IO pattern inversion, and memory semantics extension—these three dimensions are not vendor-invented stories.</p>
+<p>But they must be assessed in layers:</p>
+<p><strong>Already happening</strong>: KV Cache has transformed from an engine-internal data structure to a cross-tier storage object. The emergence of Prefix Cache is the watershed moment—it turned KV Cache into a storage asset requiring naming, addressing, and lifecycle management. NVIDIA's sustained investment from GTC through FMS demonstrates that this direction has passed product-level validation. FMS 2026 dedicating 7 keynotes to KV Cache is not empty talk.</p>
+<p><strong>Being narrated</strong>: Agent-native state management layers. Agent workloads do generate random IO, but there is a gap between "needing a new storage architecture" and "market-ready solutions being available." Among FMS's 28 keynotes, the number with actual production Agent deployment data likely does not exceed a handful.</p>
+<p><strong>Not yet happening</strong>: Large-scale CXL deployment in Agent scenarios. The technical logic holds, but requires simultaneous maturation of CPU platforms, device ecosystems, and software stacks. This judgment may not be verifiable until 2027–2028.</p>
+<p>Analyst Jim Handy's warning at FMS 2025 about unsustainable hyperscale data center capital expenditure remains valid. If AI infrastructure investment enters a correction period in the second half of 2026, the Agent storage narrative may experience an awkward window of "PPT first, deployment later."</p>
+<p>The direction is irreversible. As Agents move from concept to production deployment, storage systems must adapt to an entirely new working mode—not storing large files or reading large data blocks, but frequently, randomly, and with low latency reading and writing Agent runtime state. This will have sustained impact on SSD controllers, state management abstractions, and memory expansion architectures.</p>
+<p>FMS 2024 was about "how to feed data into the GPU." FMS 2026 is about "how to let an Agent remember what it's doing."</p>
+<p>This is not an upgraded version of the same problem. This is a new problem.</p>
+<blockquote>
+<p><strong>Follow-up validation (2026-08-11):</strong> This article's predictions that "KV Cache will become a cross-tier storage object" and "Agents will generate random IOPS pressure" were both directly validated at FMS 2026 — Kioxia GP1 achieved 10M IOPS with 512-byte granularity access, and NVIDIA's ICMSP pulled SSD into the inference memory path. The original four-stage serial evolution framework needs revision: Stage 3 (cross-tier state management) and Stage 4 (Agent working memory) are happening simultaneously, not sequentially. See <a href="/thinking/fms-2026-storage-hierarchy/" rel="noopener noreferrer">"FMS 2026: The Storage Hierarchy Is Growing a New Layer"</a>.</p>
+</blockquote>
+<hr />
+<p><strong>Primary Sources</strong> (by importance):</p>
+<ul>
+<li>FMS 2024 / 2025 / 2026 official agendas and keynote materials</li>
+<li>Jim Handy, "11 Key Changes Coming," FMS 2025</li>
+<li>Kioxia, "Optimizing AI Infrastructure Investments with Flash Memory," FMS 2025</li>
+<li>NVIDIA GTC 2026: Vera Rubin, CMX Architecture, BlueField-4, Dynamo</li>
+<li>Saniffer / CSDN, "FMS 2025 闪存峰会参会情况和技术趋势会后分析" (FMS 2025 Flash Memory Summit Attendance and Post-Show Technology Trend Analysis), 2025-08</li>
+<li>半导体产业纵横 (Semiconductor Industry Panorama), "11 个关键词，看透存储趋势" (11 Keywords to Understand Storage Trends), 2026-01</li>
+</ul>
+<p>For in-depth technical analysis, see the companion piece: <em>"When AI Agents Reinvent the File System: From 'Everything Is a File' to 'Everything Is Context'"</em></p>
+<p>Not investment advice. Data as of July 17, 2026. FMS 2026 has not yet convened; agenda analysis is based on preview information.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/agent-storage-paradigm/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/agent-storage-paradigm/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap&quot;, Locsic, 2026-07-17, https://locsic.com/thinking/agent-storage-paradigm/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap&quot;, Locsic, 2026-07-17, https://locsic.com/thinking/agent-storage-paradigm/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/fms-2026-storage-hierarchy/">
+                <span class="related-card-meta"><time datetime="2026-08-11">2026-08-11</time><span>62 min read</span></span>
+                <strong>FMS 2026: The Storage Hierarchy Is Being Networked</strong>
+                <em>AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network. FMS 2026 analyzed across three dimensions: bus technology (UCIe/CXL 3.2/SCADA), storage media (spectrum from HBM4E to QLC SSD, with HBF filling a blank price-performance zone), and protocol evolution (cuFile/ICMSP/FDP, GPU taking over storage scheduling). Samsung closed integration vs OCP open standard vs NVIDIA platform play. CXL faces structural headwinds for large-scale deployment.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-storage-paradigm-reassessment/">
+                <span class="related-card-meta"><time datetime="2026-08-11">2026-08-11</time><span>53 min read</span></span>
+                <strong>Agent Storage Paradigm Reassessment: After FMS 2026, Projections Became Products</strong>
+                <em>About a month later, the four-stage framework is validated and revised with FMS 2026 products. Stages 3 and 4 happen simultaneously. Bus dimension deep-dive: three new paths from CPU-dominated to GPU+DPU-dominated. ICMSP/Mooncake/DualPath as parallel routes. NAND physics chain from 512B writes to WAF degradation.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-native-storage-architecture/">
+                <span class="related-card-meta"><time datetime="2026-07-21">2026-07-21</time><span>52 min read</span></span>
+                <strong>When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;</strong>
+                <em>Agent workloads are rewriting the foundational assumptions of storage architecture. From POSIX file systems to cognitive file systems, from KV Cache to Agent state management layers—four technical routes, SSD controller transformation, and NVIDIA&#039;s storage ambitions.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/waic-2026-observation/"><span>Newer</span><strong>WAIC 2026 Field Notes: Year One of Supernodes, Training on Domestic Silicon, and the Third Path</strong></a><a href="/thinking/scale-across-ai-networking/"><span>Older</span><strong>Scale-Across: AI Clusters Are Growing Across Cities</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">存储</span><span class="tag">Agent</span><span class="tag">FMS</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>When Storage Becomes Agent Working Memory: FMS Three-Year Shift and Technical Roadmap Analysis</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Four Stages, Not One Trend</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Three Dimensions of Impact</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Dimension 1: State Persistence — From Passive Container to Active State Management</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Dimension 2: IO Pattern Inversion — From Sequential Bandwidth to Random IOPS</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Dimension 3: Memory Semantics Extension — CXL&#039;s Agent Moment?</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Two Undercurrents of Compute-Storage Convergence</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Who Is Pushing What</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Sober Assessment</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

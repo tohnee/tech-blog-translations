@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>昇腾超节点的架构跃迁：从训练优先到 Agent 优先 — Locsic</title>
+  <meta name="description" content="昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="昇腾超节点的架构跃迁：从训练优先到 Agent 优先 — Locsic" />
+  <meta property="og:description" content="昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="thinking" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="昇腾超节点的架构跃迁：从训练优先到 Agent 优先 — Locsic" />
+  <meta name="twitter:description" content="昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kadc2026-ascend-supernode-architecture/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kadc2026-ascend-supernode-architecture/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/"},"headline":"昇腾超节点的架构跃迁：从训练优先到 Agent 优先","description":"昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"thinking, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/","datePublished":"2026-05-25T14:51:00.000Z","dateModified":"2026-09-22T07:34:41.779Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"昇腾超节点的架构跃迁：从训练优先到 Agent 优先","item":"https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kadc2026-ascend-supernode-architecture/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kadc2026-ascend-supernode-architecture/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">昇腾超节点的架构跃迁：从训练优先到 Agent 优先</h1>
+        <p class="detail-summary js-detail-summary">昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。本文拆解这场从训练优先到 Agent 优先的架构跃迁，回答一个核心问题：AI 算力的竞争焦点，是否正在从单卡算力转向大规模互联系统的效率。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>思考</span><span>41 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="7121c16de2e86b4199c9f0243651ff3f1a64e919a9e3d76ca47617fc1ec7fcaf"><h2 id="article-section-1">昇腾超节点的架构跃迁：从训练优先到 Agent 优先</h2>
+<p>昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。本文拆解这场从训练优先到 Agent 优先的架构跃迁，回答一个核心问题：AI 算力的竞争焦点，是否正在从单卡算力转向大规模互联系统的效率。</p>
+<blockquote>
+<p>KADC 2026 系列分析 · 第 1 篇 · AI Infra / 硬件架构演进</p>
+</blockquote>
+<hr />
+<p>昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%。如果按"单卡对标"的逻辑看，这个数字几乎是判了死刑。但华为在 KADC 2026 上几乎不再谈单卡性能，全部叙事重心转向"超节点"——8192 张卡通过 UB 2.0 互联构成的单一计算域。</p>
+<p>一个单卡被甩开 4 倍以上的玩家，把所有筹码压在了系统级架构上。这个叙事转变本身就值得认真对待。它背后是一个核心判断：<strong>AI 算力的竞争焦点，正在从单卡算力转向大规模互联系统的效率。</strong></p>
+<p>这个判断对不对？取决于你对模型架构和部署形态的预测。让我们拆开来看。</p>
+<hr />
+<h2 id="article-section-2">一、三代架构的演进：从追赶单卡到赌互联</h2>
+<h3 id="article-section-3">910B（2023-2024）：追赶者的常规路径</h3>
+<p>昇腾 910B 的定位很明确——对标 A100，以训练为核心场景。那个阶段华为要回答的问题很简单：能不能在制裁环境下造出一块可用的 AI 训练卡？答案是可以，但代价是单卡性能差距被 H100 进一步拉开。</p>
+<p>这个时期昇腾的架构选择没有太多花哨的地方：单 Die 设计，标准的 HBM 互联，DAV 架构。思路是"先把基础能力做出来"。在 2023-2024 年的语境下，这个判断不算错——大模型训练正在爆发，市场需要的是"能跑起来"的替代方案，架构创新的空间不大。</p>
+<h3 id="article-section-4">910C（2024-2025）：Chiplet 补制程</h3>
+<p>910C 是一个过渡产品，但过渡的方向很值得关注。华为在这个节点做了两个关键选择：</p>
+<p><strong>第一，用 Chiplet 封装绕开制程限制。</strong> 先进制程被制裁封锁，单 Die 面积和晶体管数量有硬天花板。910C 用多 Die 封装把问题从"造一个更大的 Die"转成了"怎么把几个 Die 有效地连在一起"。这是典型的架构层面应对，而不是工艺层面的死磕。</p>
+<p><strong>第二，先在小规模验证超节点理念。</strong> CloudMatrix 384 卡集群就是用 910C 搭的。这个集群跑了 DeepSeek-R1 的推理，EP320（320 路专家并行），decode 达到 1943 tokens/s/NPU。这个数据本身不是重点——重点是它在验证一件事：<strong>大规模 EP 部署在昇腾平台上到底能不能跑通。</strong></p>
+<p>答案是能跑通，但 384 卡这个规模，也只是超节点理念的一个中间验证站。</p>
+<h3 id="article-section-5">950（2025-2026）：互联架构的大赌注</h3>
+<p>950 是华为真正把"互联优于单卡"这个判断贯彻到芯片设计里的产品。</p>
+<p>架构上，950 采用了 UMA（Unified Memory Architecture）封装：2 颗 AI Die + 2 颗 IO Die，通过 D2D Clink 互联。注意这个设计——AI Die 负责计算，IO Die 负责对外通信。把通信功能从计算 Die 上剥离出来，本身就是"互联优先"理念在物理布局上的体现。</p>
+<p>950PR（推理优化版）配 8 颗 HiBL，128GB 内存，1.6TB/s 带宽。950DT（训练版）配 4 颗 HiZQ，144GB 内存，4TB/s 带宽。推理版给了更多通道但每通道带宽低一些，训练版通道少但总带宽高。这个分叉设计本身就说明华为已经把推理和训练当作两个不同的工程问题来处理了——这跟 NVIDIA 做通用 GPU 的思路不同。</p>
+<p>但 950 最关键的特性不在芯片内部，而在芯片之间：<strong>UB 2.0 互联，单卡双向带宽 2016 GB/s。</strong></p>
+<p>这个数字需要横向对比才能理解其分量。NVIDIA NVLink 5 的双向带宽大约是 900 GB/s（单卡），NVLink 域上限 72 卡（NVL72）。华为用 UB 2.0 把单卡互联带宽做到了超过 NVLink 的 2 倍，而且把域上限推到了 8192 卡——差了两个数量级。</p>
+<p>代价是什么？后面再展开。先说清楚这个选择的逻辑。</p>
+<hr />
+<h2 id="article-section-6">二、超节点为 Agent 负载做的硬件级优化</h2>
+<p>华为在 KADC 2026 上反复强调的场景不是训练，不是批量推理，而是 <strong>Agent</strong>。这个选择值得深究。</p>
+<h3 id="article-section-7">为什么 Agent 改变了硬件设计？</h3>
+<p>传统的大模型推理是"一问一答"：用户发一个请求，模型吐一段输出，结束。Agent 不一样——一个 Agent 任务可能涉及 50-100 次模型调用，每次调用的输入上下文可能极长，而且这些调用之间有依赖关系，延迟会累积。</p>
+<p>廖恒在 KADC 2026 上给了一组关键数据：</p>
+<ul>
+<li><strong>调用频次增长 50-100 倍</strong>：一个 Agent 任务的模型调用次数 vs 一次普通对话</li>
+<li><strong>序列长度从 4K 到接近 1M</strong>：250 倍增长，因为 Agent 需要携带大量历史上下文</li>
+<li><strong>KV Cache 命中率突破 95%</strong>：重复上下文占比极高</li>
+</ul>
+<p>这三组数据合在一起，画出了一个全新的负载画像：<strong>极高频、极细粒度、极重缓存。</strong> 这跟训练负载（大包、低频、计算密集）完全不同，也跟传统推理负载（中等频次、短序列）不同。</p>
+<h3 id="article-section-8">EP 通信：7KB 包的噩梦</h3>
+<p>MoE 模型的 Expert Parallelism（EP）部署是 Agent 推理的关键瓶颈。每次 token 生成都要经过一次 All-to-All 通信，把 token 路由到正确的专家，再收回来。</p>
+<p>这个 All-to-All 的包大小是多少？<strong>7-14KB。</strong></p>
+<p>这太小了。传统数据中心网络（以太网/InfiniBand）的设计目标是处理 MB 甚至 GB 级别的数据传输，协议栈开销（TCP/IP 封装解封、DMA 拷贝、中断处理）在 7KB 这个尺度上会成为吞吐量的绝对瓶颈。你发 7KB 的包，真正在线路上传数据的时间可能不到总时间的 20%，剩下全是开销。</p>
+<p>这就是为什么 EP 通信<strong>必须在 Scale Up 域内完成</strong>，而不是通过 Scale Out 网络。在 Scale Up 域内，你可以用完全不同的通信机制。</p>
+<p>华为给出了两种机制：</p>
+<p><strong>UB Memory Load/Store 语义。</strong> 小规模通信时，NPU 直接用 Load/Store 指令读写远端卡的内存——没有 DMA 描述符的组装，没有中断通知，没有协议栈。对 CPU 来说就像访问本地内存一样（当然延迟更高），但对 NPU 之间的细粒度通信来说，这比传统的 DMA 发送-接收模式快得多。</p>
+<p><strong>DMA 语义。</strong> 大块数据传输时仍然走 DMA，因为 DMA 的吞吐上限更高。但 EP 通信以 7-14KB 为主，正好落在 Load/Store 的甜区。</p>
+<p>这个分叉设计是有工程判断力的——不是简单地选一个方案，而是根据实际负载特征做差异化。Load/Store 对小包、DMA 对大包，两者在同一个 UB 网络上共存。</p>
+<p>950 还在硬件层面做了集合通信硬化：CCU（Collective Communication Unit）直接在硅片上实现 AllReduce/AllGather/All-to-All 的原语，不需要通过软件层逐卡调度。这意味着 All-to-All 的启动延迟可以被压到极低——对于 Agent 推理的时延目标（从 10ms 到 5ms 到 1ms），每一点微秒级的延迟优化都在边际上起作用。</p>
+<h3 id="article-section-9">SSU + UB 直连：KV Cache 的架构革命</h3>
+<p>这是 950 超节点里最有意思的创新。</p>
+<p>传统架构下，NPU 要访问 SSD 上的 KV Cache，路径是这样的：</p>
+<pre><code>NPU → PCIe → CPU → 内存 → 操作系统文件系统 → 存储驱动 → NVMe → SSD
+</code></pre>
+<p>往返一次，经过 CPU 的地址转换（IOMMU）、操作系统的 VFS 层、文件系统的元数据查找、块设备的 I/O 调度。这条路径的延迟在微秒到毫秒级。对于 Agent 推理那种一秒钟要做几十次 EP 通信的场景，这根本不可接受。</p>
+<p>950 的 SSU（Solid State Unit）架构跳过了中间所有层：</p>
+<pre><code>NPU → UB 端口 → SSU
+</code></pre>
+<p>NPU 直接通过 UB 2.0 的端口命中 SSU 上的 KV Cache。没有 CPU 参与，没有操作系统参与，没有文件系统参与，没有地址转换。NPU 看到的就是一个可以直接寻址的 KV Cache 空间。</p>
+<p>这个设计的工程代价是什么？SSU 不再是一个通用的存储设备，它变成了 UB 网络的一个专用端点。你不能用它来存文件系统数据，不能跑数据库，它就是一个专用的 KV Cache 存储单元。</p>
+<p>在通用性和极致性能之间，华为选了极致性能。这个选择是否正确，取决于 Agent 推理场景的 KV Cache 访问模式是否真的如预期那样高频、高命中率。廖恒给的数据是 95%+ 命中率——如果这个数字成立，那 SSU 的专用化就是值得的。</p>
+<h3 id="article-section-10">Agent 时延的工程极限</h3>
+<p>从 10ms 到 5ms 到 1ms 的 MoE 推理时延目标，不是随便说的数字。这是 Agent 交互体验的关键阈值：</p>
+<ul>
+<li>10ms：可接受，但 Agent 链路累积后体感明显</li>
+<li>5ms：流畅，Agent 可以做复杂的多步推理</li>
+<li>1ms：接近实时，Agent 的响应速度不再受模型推理约束</li>
+</ul>
+<p>要达到 1ms，EP 通信的 All-to-All 必须在亚毫秒级完成。这要求：</p>
+<ol>
+<li>通信在 Scale Up 域内完成（消除跨网络延迟）</li>
+<li>Load/Store 语义替代传统 DMA（消除协议开销）</li>
+<li>CCU 硬件加速（消除软件调度延迟）</li>
+<li>SSU 直接命中 KV Cache（消除存储访问延迟）</li>
+</ol>
+<p>四个条件缺一不可。950 超节点的架构设计是围绕这四个条件做的整体优化，而不是零散的特性堆叠。</p>
+<hr />
+<h2 id="article-section-11">三、系统综合性能公式：规模 × 单卡</h2>
+<p>廖恒在演讲中提出了一个公式：<strong>系统综合性能 = 超节点规模 × 单芯片性能规格。</strong></p>
+<p>这个公式在特定条件下成立，但需要仔细分析它的适用边界。</p>
+<h3 id="article-section-12">成立条件</h3>
+<p>当工作负载可以被有效并行化、通信开销可以被 Scale Up 域的高带宽低延迟消化时，规模优势可以线性甚至超线性地放大系统性能。典型场景：</p>
+<ul>
+<li><strong>MoE EP 推理</strong>：专家天然分布在不同的卡上，All-to-All 通信模式规整，可以充分利用 UB 的带宽</li>
+<li><strong>长序列推理</strong>：KV Cache 分布在超节点内的 SSU 上，命中率高时通信开销极低</li>
+<li><strong>大规模训练的数据并行</strong>：AllReduce 在 CCU 硬件加速下效率很高</li>
+</ul>
+<p>在这些场景下，8192 卡 × 23% 单卡性能 &gt; 72 卡 × 100% 单卡性能，公式成立。</p>
+<h3 id="article-section-13">失效条件</h3>
+<p><strong>第一种失效：通信模式不规则。</strong> 如果模型的通信模式不是规整的 All-to-All 或 AllReduce，而是大量小规模的点对点通信，那超节点的大域反而可能带来调度开销。NPU 之间的路由跳数增加，延迟可能不如小域直接互联。</p>
+<p><strong>第二种失效：内存带宽受限的算子。</strong> 有些算子（比如 Attention 的某些变体）是内存带宽瓶颈而非通信瓶颈。这时单卡的内存带宽就是硬约束——950PR 的 1.6TB/s vs B300 的 8TB/s，差了 5 倍，再多的卡也补不回来。</p>
+<p><strong>第三种失效：编程模型的复杂度。</strong> 8192 卡的单一计算域，意味着编程模型要处理比 72 卡复杂得多的资源管理。故障恢复、负载均衡、热迁移——规模每大一个数量级，系统的工程难度不是线性增长，而是指数增长。目前昇腾的软件栈（CANN、MindSpore）是否成熟到能稳定管理 8192 卡的单域，还是一个需要持续验证的问题。</p>
+<p><strong>第四种失效：成本效率。</strong> 如果 8192 张 950 的总成本（硬件 + 供电 + 散热 + 软件适配）远超 72 张 B300 的方案，那规模优势在商业上就不成立。这个算账华为没有在 KADC 上做，但任何做采购决策的 CTO 都会做。</p>
+<hr />
+<h2 id="article-section-14">四、与 NVIDIA 的架构路线对比</h2>
+<h3 id="article-section-15">NVL72 vs 超节点 8192</h3>
+<p>NVIDIA 的 Scale Up 域上限是 72 卡（NVL72），通过 NVLink 5 互联。这个规模设计反映的是 NVIDIA 的一个不同判断：<strong>在单 Die 性能足够强的情况下，一个较小的 Scale Up 域就够了。</strong></p>
+<p>72 卡的 NVL 域可以放下一套完整的模型副本（比如一个 700B 的稠密模型），Scale Out 用 InfiniBand 处理跨域通信。好处是域内管理简单，故障域小，软件栈成熟。</p>
+<p>华为的 8192 卡超节点则反其道而行：把 Scale Up 域做大，尽量减少 Scale Out 通信的占比。好处是 EP 通信等细粒度操作不需要跨域，代价是域内管理的复杂度急剧上升。</p>
+<h3 id="article-section-16">NVIDIA 的应对：NVL576</h3>
+<p>NVIDIA 不是没有看到这个问题。NVL576 是通过 NVLink 网络扩展把 Scale Up 域从 72 扩到 576。但这个方案目前的进展比预期慢——工程难度在于，NVLink 网络扩展不仅仅是多连几条线，它需要解决路由、拥塞控制、一致性协议等一系列问题。在这些问题没解决之前，576 卡域的稳定性不如 72 卡域。</p>
+<p>GB300 NVL4 是另一个方向：Grace CPU + 4 张 B300，一个小而美的节点，适合中小规模部署。这个产品反映的是 NVIDIA 对市场分层的理解——不是所有客户都需要超大规模集群，很多客户需要的是 4-8 卡的高效节点。</p>
+<h3 id="article-section-17">两条路线的本质差异</h3>
+<p><strong>NVIDIA：单 Die 极致 + 小域互联 + 软件生态。</strong> 把单 Die 性能拉到工艺极限，用成熟的 NVLink 在小域内互联，Scale Out 靠 InfiniBand + NVSwitch 的分层架构。软件生态（CUDA）的护城河让客户即使面对更高硬件成本也不容易迁移。</p>
+<p><strong>华为：封装创新 + 大域互联 + 场景专用。</strong> 用 Chiplet 绕开制程限制，用 UB 2.0 做超大域互联，用 SSU 等专用硬件做场景级优化。放弃通用性，在特定场景（Agent 推理、MoE EP）上追求极致效率。</p>
+<p>这两条路线没有简单的优劣之分。它们各自赌的是不同的未来：</p>
+<ul>
+<li>NVIDIA 赌的是：AI 算力的需求会继续多样化，通用 GPU 的生态优势会持续，单 Die 性能的迭代速度足够快</li>
+<li>华为赌的是：Agent 推理会成为 AI 算力的主导负载，这个负载的通信特征（极细粒度、极高频）会使得互联架构比单卡算力更重要</li>
+</ul>
+<h3 id="article-section-18">制程天花板下的时间窗口</h3>
+<p>华为的方案有一个不可忽视的风险：<strong>它依赖制程差距不进一步拉大。</strong></p>
+<p>目前 950 用 Chiplet 在一定程度上弥补了制程劣势，但芯片互联本身也有开销——D2D Clink 的带宽和延迟不如单片 Die 内部的互联。如果 NVIDIA 的下一代架构（Rubin/Rubin Ultra）在单 Die 性能上再拉开一个身位，那 23% 这个数字可能变成 15% 甚至 10%。到那时，8192 卡的规模优势能不能补回来就不好说了。</p>
+<p>换句话说，华为的超节点方案有一个<strong>时间窗口</strong>：在制程差距可控的前提下，通过架构创新在系统层面形成竞争力。这个窗口期的长短取决于：(1) 制程制裁的演变；(2) NVIDIA 单 Die 性能迭代的节奏；(3) Agent 负载实际爆发的速度。</p>
+<hr />
+<h2 id="article-section-19">五、判断</h2>
+<h3 id="article-section-20">什么条件下昇腾超节点的架构选择是正确的</h3>
+<ol>
+<li>
+<p><strong>Agent 推理成为 AI 算力的核心负载。</strong> 如果 2026-2027 年 Agent 部署量确实爆发，MoE EP + KV Cache 的场景特征如华为预期，那 UB 2.0 + SSU + CCU 的专用化设计会在边际效率上形成真正的差异化优势。</p>
+</li>
+<li>
+<p><strong>超节点规模可以稳定跑满。</strong> 如果 8192 卡的单域能在生产环境中稳定运行（不是跑 demo，而是 7×24 的商业服务），那规模的规模经济就会起作用。这需要软件栈的成熟度跟上硬件架构的野心。</p>
+</li>
+<li>
+<p><strong>制程差距不显著扩大。</strong> Chiplet 封装 + 互联创新可以在一定范围内弥补单 Die 劣势，但不是无限的。如果制程差距被控制在 1-2 代以内，系统级方案就有竞争力。</p>
+</li>
+</ol>
+<h3 id="article-section-21">什么条件下会成为劣势</h3>
+<ol>
+<li>
+<p><strong>模型架构发生根本性变化。</strong> 如果下一代主流模型不再依赖 MoE 的 EP 模式，或者 Attention 机制被完全替代（从而 KV Cache 不再重要），那华为为这些场景做的专用硬件优化就失去了目标。</p>
+</li>
+<li>
+<p><strong>NVIDIA 在 Scale Up 规模上追赶。</strong> 如果 NVL576 或后续方案成功把 Scale Up 域扩展到 512+ 卡，同时保持单 Die 性能优势，那华为的规模优势窗口会迅速收窄。</p>
+</li>
+<li>
+<p><strong>软件生态差距持续。</strong> 硬件架构再好，如果客户要把整个技术栈从 CUDA 迁移到 CANN 的成本太高，迁移就不会发生。这是华为目前最大的结构性障碍，不是靠硬件设计就能解决的。</p>
+</li>
+</ol>
+<h3 id="article-section-22">需要持续跟踪的验证节点</h3>
+<ol>
+<li>
+<p><strong>950 超节点的实际部署数据。</strong> 8192 卡的集群在多大负载下能稳定运行？实际 EP 通信延迟是多少？SSU 的 KV Cache 命中率在生产环境中能否维持 95%？</p>
+</li>
+<li>
+<p><strong>CloudMatrix 商业化进度。</strong> 384 卡的 CloudMatrix 已经验证了 DeepSeek-R1，但商业化部署的客户反馈如何？成本效率的账算不算得过来？</p>
+</li>
+<li>
+<p><strong>NVIDIA NVL576 的进展。</strong> 如果 2026 年底 NVL576 能量产，Scale Up 域从 72 扩到 576，那竞争格局会重新洗牌。</p>
+</li>
+<li>
+<p><strong>Agent 推理的实际商业需求。</strong> 所有架构选择的前提是 Agent 真的需要 50-100 倍的模型调用频次和 1M 的序列长度。如果实际部署中这些数字打了折，那专用化设计的 ROI 也会打折。</p>
+</li>
+</ol>
+<hr />
+<h2 id="article-section-23">结语</h2>
+<p>昇腾 950 超节点的架构设计，本质上是一个<strong>不对称竞争策略</strong>：在无法赢得单卡性能竞赛的条件下，把竞争维度切换到系统级互联效率上。这个策略本身不新奇——历史上很多追赶者都做过类似选择。但华为的执行力度值得关注：从 CCU 硬件硬化到 SSU 直连，从 Load/Store 语义到 8192 卡单一计算域，这些不是概念性的方向声明，而是具体到硅片级别的工程投入。</p>
+<p>最终决定胜负的，不是架构理念的对错，而是<strong>工程落地的完整度</strong>和<strong>时间窗口的宽度</strong>。2026-2027 年会是关键的验证期。</p>
+<hr />
+<p><em>KADC 2026 系列分析 · 第 1 篇 · 2025.05.25</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《昇腾超节点的架构跃迁：从训练优先到 Agent 优先》，Locsic，2026-05-25，https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《昇腾超节点的架构跃迁：从训练优先到 Agent 优先》，Locsic，2026-05-25，https://locsic.com/zh/thinking/kadc2026-ascend-supernode-architecture/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kadc2026-deepseek-v4-ascend-validation/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>36 分钟阅读</span></span>
+                <strong>DeepSeek V4 + 昇腾：国产大模型推理的全栈验证</strong>
+                <em>DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 分钟阅读</span></span>
+                <strong>灵衢协议深度分析：中国算力突围的互联赌注</strong>
+                <em>灵衢（UnifiedBus）如何连接计算与内存，五层协议栈与 NVLink、UALink、以太网路线有什么差异？本文按原理、选型和产业判断提供阅读路径，区分协议能力、8192 卡产品规划与实测性能，并衔接灵衢 2.1 的后续变化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/kadc2026-cann-opensource-strategy/"><span>上一篇</span><strong>CANN 开源：昇腾从&quot;建生态&quot;到&quot;进生态&quot;的战略转折</strong></a><a href="/zh/thinking/railfly-network-architecture/"><span>下一篇</span><strong>RailFly：面向 PD 分离推理的网络拓扑设计</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>昇腾超节点的架构跃迁：从训练优先到 Agent 优先</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、三代架构的演进：从追赶单卡到赌互联</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>910B（2023-2024）：追赶者的常规路径</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>910C（2024-2025）：Chiplet 补制程</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>950（2025-2026）：互联架构的大赌注</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>二、超节点为 Agent 负载做的硬件级优化</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>为什么 Agent 改变了硬件设计？</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>EP 通信：7KB 包的噩梦</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>SSU + UB 直连：KV Cache 的架构革命</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Agent 时延的工程极限</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、系统综合性能公式：规模 × 单卡</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>成立条件</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>失效条件</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>四、与 NVIDIA 的架构路线对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>NVL72 vs 超节点 8192</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>NVIDIA 的应对：NVL576</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>两条路线的本质差异</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>制程天花板下的时间窗口</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>五、判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>什么条件下昇腾超节点的架构选择是正确的</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>什么条件下会成为劣势</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>需要持续跟踪的验证节点</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>结语</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

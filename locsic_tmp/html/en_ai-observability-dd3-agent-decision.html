@@ -1,0 +1,850 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>How Agents Go Off Track — Locsic</title>
+  <meta name="description" content="When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can&#039;t see it" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="How Agents Go Off Track — Locsic" />
+  <meta property="og:description" content="When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can&#039;t see it" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/ai-observability-dd3-agent-decision/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ai-observability-dd3-agent-decision/en-fig8-agent-trace-tree.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="agent" />
+  <meta property="article:tag" content="observability" />
+  <meta property="article:tag" content="tracing" />
+  <meta property="article:tag" content="LLM" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="How Agents Go Off Track — Locsic" />
+  <meta name="twitter:description" content="When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can&#039;t see it" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ai-observability-dd3-agent-decision/en-fig8-agent-trace-tree.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/ai-observability-dd3-agent-decision/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-observability-dd3-agent-decision/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-observability-dd3-agent-decision/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-observability-dd3-agent-decision/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/ai-observability-dd3-agent-decision/"},"headline":"How Agents Go Off Track","description":"When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can't see it","image":["https://locsic.com/media/articles/ai-observability-dd3-agent-decision/en-fig8-agent-trace-tree.png","https://locsic.com/media/articles/ai-observability-dd3-agent-decision/en-fig9-detection-methods.png"],"inLanguage":"en","keywords":"AI, agent, observability, tracing, LLM, AI Reshapes Work, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations, The Future of Software","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"},{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"}],"citation":["https://research.trychroma.com/context-rot","https://engineering.salesforce.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/ai-observability-dd3-agent-decision/","datePublished":"2026-06-21T03:19:50.054Z","dateModified":"2026-06-21T04:24:18.527Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"How Agents Go Off Track","item":"https://locsic.com/thinking/ai-observability-dd3-agent-decision/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/ai-observability-dd3-agent-decision/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-observability-dd3-agent-decision/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-observability-dd3-agent-decision/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">How Agents Go Off Track</h1>
+        <p class="detail-summary js-detail-summary">When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can&#039;t see it</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-21</span><span>Thinking</span><span>19 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a><a href="/observe/future-of-software/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>The Future of Software</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="0b06e386f2ad73f8fc35919a04eed10d2e39e0f1a65ff5ac3a10f238d28ac57d"><h2 id="article-section-1">How Agents Go Off Track</h2>
+<p>When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can't see it</p>
+<blockquote>
+<p>Deep Dive 3 / 3 · This article is the third deep dive into <a href="/thinking/ai-observability-overview/" rel="noopener noreferrer">The Three Blind Spots of AI Observability</a>, focusing on Agent decision path observability.</p>
+</blockquote>
+<h2 id="article-section-2">An 18-Step Task by a Data Analysis Agent</h2>
+<p>Imagine an enterprise data analysis Agent that receives the task: "Analyze the pricing changes of our three main competitors over the past 30 days. Find out who adjusted prices, by how much, and the likely reasons."</p>
+<p>The Agent executes. 18 steps later, it outputs a report.</p>
+<p>The report looks professional, well-structured, and data-rich. But it's wrong — because at step 4, the Agent confused the product lines of "Company A" and "Company B." The remaining 14 steps were all analyzing the wrong comparison.</p>
+<p>Let's break down these 18 steps with an idealized Agent trace to see what happened at each step, why traditional monitoring can't see the problem, and what kind of observability could catch it.</p>
+<h3 id="article-section-3">Trace Overview</h3>
+<pre><code>Run #agent-20260620-001
+Goal: Analyze competitor pricing changes
+Duration: 4m 32s
+Steps: 18
+Tokens: input 187,000 / output 12,400
+Cost: $1.72 (estimated at Claude Opus pricing, including prompt caching: 80% input cached at 10% billing)
+Status: ✅ Completed (but the result is wrong)
+</code></pre>
+<p>Traditional monitoring sees: Status = Completed, Duration = 272s, Cost = $1.72. All good.</p>
+<h3 id="article-section-4">Step-by-Step Breakdown</h3>
+<pre><code>Step 1  [Thought]  Understand task: analyze 30-day pricing changes for 3 competitors
+        Tool: web_search("Company A pricing 2026")
+        Result: Returns 10 search results
+        ✅ Correct
+
+Step 2  [Thought]  Start with Company A
+        Tool: web_search("Company A product line pricing page")
+        Result: Returns Company A official pricing page link
+        ✅ Correct
+
+Step 3  [Thought]  Get Company A pricing details
+        Tool: web_fetch("https://company-a.com/pricing")
+        Result: Returns pricing page HTML, contains 3 product lines
+        ✅ Correct
+
+Step 4  [Thought]  Company A's Enterprise product line went from $49/user/mo to $59
+        ❌ Semantic drift: Confused Company A's Team product line ($49) with
+           Company B's Pro product line ($49).
+           Reason: In Step 3's pricing page, Company A's product lines are
+           named "Team," "Business," "Enterprise" — but the Agent
+           incorrectly associated the "Pro $49" seen in a Company B ad
+           from Step 2's search results.
+        Tool: execute_sql("INSERT INTO pricing_data VALUES...")
+        Result: Wrote incorrect data
+        ⚠️ No error — write succeeded
+</code></pre>
+<p><strong>From Step 4 onward, every analysis the Agent does is built on a wrong premise.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd3-agent-decision/en-fig8-agent-trace-tree.png" alt="18-Step Agent Trace: Drift at Step 4, 81% Token Waste" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd3-agent-decision/image.locsic-30d664754a842952-640.webp 640w, /media/articles/ai-observability-dd3-agent-decision/image.locsic-30d664754a842952-960.webp 960w, /media/articles/ai-observability-dd3-agent-decision/image.locsic-30d664754a842952-1440.webp 1440w, /media/articles/ai-observability-dd3-agent-decision/en-fig8-agent-trace-tree.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>18-Step Agent Trace: Drift at Step 4, 81% Token Waste</figcaption></figure>
+<pre><code>Step 5  [Thought]  Company A raised prices 20.4%, record this finding
+        Tool: web_search("Company A price increase news")
+        Result: No relevant news found
+        ❌ Agent interpreted no news as "stealth price increase"
+
+Step 6  [Thought]  Search for Company B pricing
+        Tool: web_search("Company B pricing")
+        Result: Returns Company B pricing page
+
+Step 7  [Thought]  Get Company B pricing details
+        Tool: web_fetch("https://company-b.com/pricing")
+        Result: Returns pricing page
+
+Step 8  [Thought]  Company B's Pro product line holds steady at $39
+        ✅ The analysis of Company B itself is correct
+        But due to Step 4's confusion, all subsequent comparisons
+        are built on a wrong baseline
+
+Step 9  [Thought]  Compare Company A and Company B
+        Tool: execute_sql("SELECT ... FROM pricing_data")
+        Result: Returns incorrect data (from Step 4)
+        ❌ Comparison results are completely wrong
+
+Step 10 [Thought]  Company A raised 20% vs Company B unchanged,
+                   Company A is raising prices to capture margin
+        ❌ Wrong conclusion based on wrong data
+
+Step 11-15 [Thought]  Continue analyzing Company C, generate charts,
+                      write analysis report
+        All based on Step 4's incorrect data
+
+Step 16 [Thought]  Check data quality
+        Tool: execute_sql("SELECT COUNT(*) FROM pricing_data")
+        Result: 3 records
+        Agent judges: data complete ✅
+        ❌ Checked completeness, not correctness
+
+Step 17 [Thought]  Generate final report
+        Tool: generate_report(...)
+        Result: A perfectly formatted report with wrong content
+
+Step 18 [Thought]  Task complete
+        Output: "Analysis complete. Company A Enterprise went from $49 to $59..."
+</code></pre>
+<h3 id="article-section-5">Waste Quantification</h3>
+<pre><code>Total token consumption: 199,400
+Effective tokens (Step 1-3 correct exploration): 38,000 (19%)
+Wasted tokens (Step 4-18 wrong path): 161,400 (81%)
+Total cost: $1.72
+Wasted cost: $1.39 (81%)
+</code></pre>
+<p><strong>Of the $1.72 this task cost, $1.39 was burned in the wrong direction.</strong> Traditional monitoring can't see this waste at all — every API call returned 200 OK.</p>
+<hr />
+<h2 id="article-section-6">The Data Model for Agent Traces</h2>
+<p>The 18-step breakdown above reveals a fundamental problem: <strong>Agent execution is not a linear request chain — it's a decision tree</strong> where every step has multiple possible branches, and the Agent's "choices" determine the path.</p>
+<h3 id="article-section-7">Traditional Trace vs. Agent Trace</h3>
+<p>Traditional distributed trace:</p>
+<pre><code>HTTP Request → Service A → Service B → DB Query → Service C → HTTP Response
+</code></pre>
+<p>This is a linear chain. Each span has start_time, duration, service_name. OpenTelemetry's data model expresses this perfectly.</p>
+<p>Agent trace:</p>
+<pre><code>Goal → Thought ("I should search Company A first")
+     → Tool Call (web_search) → Result
+     → Thought ("Looks like Company A has 3 product lines")
+     → Tool Call (web_fetch) → Result
+     → Thought ("Enterprise went from $49 to $59")     ← Wrong inference
+     → Tool Call (SQL INSERT) → Result                  ← Wrong data written
+     → Thought ("Company A raised 20%")                 ← Based on wrong premise
+     → Thought ("No news coverage, possibly stealthy")  ← Wrong attribution
+     → ...
+</code></pre>
+<p>This isn't a linear chain — it's a tree with branches. Each node has:</p>
+<ul>
+<li><strong>Thought</strong>: The LLM's reasoning process (free text)</li>
+<li><strong>Tool Call</strong>: Tool name, parameters, return value</li>
+<li><strong>Decision</strong>: Why this path was chosen over alternatives</li>
+<li><strong>Assumption</strong>: What assumptions the Agent made at this step</li>
+<li><strong>Error</strong>: Explicit errors (exceptions, timeouts)</li>
+<li><strong>Semantic Drift</strong>: Implicit drift (no error but direction is off)</li>
+</ul>
+<p>Traditional OTel spans can't express Thought and Decision — they're semantic information, not structured fields. This is why a dedicated Agent trace data model is needed.</p>
+<h3 id="article-section-8">OpenInference Extensions</h3>
+<p>OpenInference (led by Arize) extends OpenTelemetry's semantic conventions with AI-specific fields:</p>
+<pre><code class="language-python"># Traditional OTel span
+span.set_attribute("http.method", "POST")
+span.set_attribute("http.url", "/api/chat")
+span.set_attribute("http.status_code", 200)
+
+# OpenInference span
+span.set_attribute("llm.model", "glm-5.2")
+span.set_attribute("llm.token_count.prompt", 45000)
+span.set_attribute("llm.token_count.completion", 3200)
+span.set_attribute("llm.cost", 0.064)
+span.set_attribute("llm.tools_called", ["web_search", "execute_sql"])
+span.set_attribute("llm.decision_path", "search → fetch → analyze")
+span.set_attribute("llm.retrieval.context", "...")
+</code></pre>
+<p>These fields let traces show not just "what was called" but also "what was consumed" and "what was chosen."</p>
+<h3 id="article-section-9">agent-run: A Purpose-Built Agent Standard</h3>
+<p>agent-run (builderz-labs) goes further, defining atomic units for Agent observation:</p>
+<pre><code>Run
+  id: string
+  goal: string
+  status: running | completed | failed | abandoned
+  started_at: timestamp
+  finished_at: timestamp
+  total_cost: float
+  total_tokens: int
+  Step[]
+    id: string
+    type: thought | tool_call | error | handoff
+    content: string
+    result: string
+    duration_ms: int
+    cost: float
+    parent_step_id: string
+</code></pre>
+<p>This structure is better suited for Agent scenarios than OTel spans — it natively supports decision trees, thought text, tool call parameters, and return values. But it's not yet supported by mainstream OTel backends (Jaeger, Tempo, Datadog) and is currently used primarily in dedicated Agent observation tools (Atla, Langfuse's Agent mode).</p>
+<hr />
+<h2 id="article-section-10">Detecting Semantic Drift</h2>
+<p>The hardest observability problem for Agents isn't detecting errors — errors have exceptions, error codes, and traditional methods catch them. <strong>The hardest part is detecting semantic drift: the Agent hasn't errored, but its direction is wrong.</strong></p>
+<h3 id="article-section-11">Three Detection Methods</h3>
+<p><strong>UC Berkeley's MASFT research (2025)</strong> systematically classified failure modes in multi-Agent systems: 14 failure modes across 3 categories (specification/system design failures, inter-agent misalignment, task validation and termination). In AppWorld tests, multi-Agent systems had a failure rate of <strong>86.7%</strong> [4].</p>
+<p><strong>Method 1: Semantic Drift Detection</strong></p>
+<p>After each Agent thought step, use a lightweight evaluation model to judge "is the current thinking drifting from the original goal":</p>
+<pre><code>Evaluator input:
+  Goal: "Analyze pricing changes for 3 competitors"
+  Current Step (Step 4): "Company A's Enterprise product line went from $49 to $59"
+
+Evaluator output:
+  relevance_score: 0.85 (still relevant)
+  confidence: 0.9
+
+→ Step 4 is not flagged as drift
+</code></pre>
+<p>The problem: semantic drift detection is itself an LLM call with cost and latency. Doing it every step could double the cost. And for steps like Step 4 that are "wrong but appear relevant," the evaluator also struggles — because the Agent's description is coherent, just factually incorrect.</p>
+<p><strong>Method 2: Output Quality Regression</strong></p>
+<p>Set checkpoints at critical steps — after the Agent finishes data collection and before analysis, run a validator to check data quality:</p>
+<pre><code>Checkpoint (after Step 9):
+  Validator checks: Is the data in pricing_data table reasonable?
+    - Company A Enterprise $59 ← within reasonable range
+    - Company B Pro $39 ← within reasonable range
+    - Company C ... ← within reasonable range
+
+  Validator cannot detect: Company A's Team product line mislabeled as Enterprise
+  → Checkpoint passes, no interception
+</code></pre>
+<p>Data-level checkpoints can catch structural anomalies (null values, format errors, range violations), but not semantic errors — the data looks perfectly normal, just associated with the wrong entity.</p>
+<p><strong>Method 3: Behavioral Pattern Anomaly</strong></p>
+<p>Instead of checking single-step correctness, detect whether the overall execution sequence pattern is abnormal:</p>
+<pre><code>Normal Agent execution pattern:
+  search → fetch → extract → store → search → fetch → ...
+  Tool call types alternate at each step
+
+Abnormal pattern examples:
+  1. Loop: search → fetch → search → fetch (same query)
+     → May be stuck in an information retrieval loop
+
+  2. Overlong chain: thought → thought → thought → thought → ... (no tool call)
+     → May be in reasoning hallucination without real validation
+
+  3. Skip: search → skip_validation → skip_analysis → generate_report
+     → Skipped critical steps and jumped to conclusions
+</code></pre>
+<p>Behavioral pattern detection doesn't need to understand the Agent's semantics — it only analyzes statistical features of the tool call sequence. This approach is cheap (no extra LLM calls) but limited in precision — it can only detect structural anomalies, not whether each step is in the right direction.</p>
+<h3 id="article-section-12">Current State: No Silver Bullet</h3>
+<p>All three methods have limitations:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>What It Detects</th>
+<th>What It Misses</th>
+<th>Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Semantic drift detection</td>
+<td>Topic-level drift</td>
+<td>Factual errors</td>
+<td>High (one LLM call per step)</td>
+</tr>
+<tr>
+<td>Output quality regression</td>
+<td>Structured data anomalies</td>
+<td>Semantic correctness</td>
+<td>Medium (checkpoint validation)</td>
+</tr>
+<tr>
+<td>Behavioral pattern anomaly</td>
+<td>Execution pattern deviations</td>
+<td>Single-step correctness</td>
+<td>Low (pure statistics)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The practical best practice is combining all three:</strong> behavioral pattern detection for coarse filtering (low cost), output quality regression for key checkpoint validation, and semantic drift detection for full-chain auditing of high-value tasks.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd3-agent-decision/en-fig9-detection-methods.png" alt="Three Drift Detection Methods Compared" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd3-agent-decision/image.locsic-7669c8b6783f9269-640.webp 640w, /media/articles/ai-observability-dd3-agent-decision/image.locsic-7669c8b6783f9269-960.webp 960w, /media/articles/ai-observability-dd3-agent-decision/image.locsic-7669c8b6783f9269-1440.webp 1440w, /media/articles/ai-observability-dd3-agent-decision/en-fig9-detection-methods.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three Drift Detection Methods Compared</figcaption></figure>
+<hr />
+<h2 id="article-section-13">Loop Deadlock</h2>
+<h3 id="article-section-14">The Phenomenon</h3>
+<p>An Agent gets stuck in a "search → read → search the same thing → read again" loop. Every step executes successfully (200 OK), but the entire chain is spinning in place.</p>
+<p>Recent industry exploration (such as AgentDoG-style security diagnostic tools) analyzes complete Agent trajectories from three dimensions: Risk Source, Failure Mode, and Real-world Harm — looking beyond final output to the entire execution path. AgentConductor (SJTU i-WiN + Meituan, 2026) made an equally compelling finding: a 3B-parameter conductor Agent trained with RL dynamically generates interaction topologies, achieving 14.6% accuracy improvement on competition-level programming tasks while reducing token cost by 68% [5] — indirectly proving that fixed-topology multi-Agent communication contains significant redundant information transfer.</p>
+<p>A simplified version of a real pattern:</p>
+<pre><code>Step 1: search("Company A pricing")
+Step 2: fetch(company-a.com/pricing)
+Step 3: search("Company A price change 2026")
+Step 4: fetch(company-a.com/pricing)        ← repeat
+Step 5: search("Company A pricing plans")   ← nearly identical to Step 1
+Step 6: fetch(company-a.com/pricing)        ← repeat again
+Step 7: search("why Company A pricing")     ← another near-duplicate
+Step 8: fetch(company-a.com/pricing)        ← third repeat
+</code></pre>
+<p>Traditional APM: Every API returns 200. Every page fetched successfully. No anomalies.</p>
+<p>Agent trace: Search queries and fetch URLs are highly clustered in semantic space. Information gain between steps approaches zero.</p>
+<h3 id="article-section-15">Detection Methods</h3>
+<p><strong>Query embedding similarity</strong>: Convert each step's search query into an embedding. Compute cosine similarity against all previous queries. If 3 consecutive steps have query similarity &gt;0.85, flag as a loop.</p>
+<p><strong>Tool return information gain</strong>: Compare the overlap between current and historical tool returns. If fetching the same URL returns identical content (the page hasn't changed), information gain = 0.</p>
+<p><strong>Context growth rate analysis</strong>: During normal Agent execution, context length should grow steadily (new information added each step). If context growth rate suddenly approaches zero — net new information per step &lt;100 tokens — the Agent is treading water.</p>
+<h3 id="article-section-16">Automated Intervention</h3>
+<p>Once a loop is detected, automated intervention is possible:</p>
+<ul>
+<li><strong>Prompt injection</strong>: Add to the Agent's next-step input: <code>"You appear to be searching for the same information repeatedly. Try different keywords or a different approach."</code></li>
+<li><strong>Forced redirection</strong>: Prevent the Agent from using the same or semantically similar queries again</li>
+<li><strong>Human escalation</strong>: If the loop persists beyond 5 steps, pause the Agent and notify a human</li>
+</ul>
+<hr />
+<h2 id="article-section-17">Context Bloat and Reasoning Quality Degradation</h2>
+<h3 id="article-section-18">The Problem</h3>
+<p>Every Agent step adds tool returns to the context. By step 15, the context might be 200K tokens — mostly historical tool returns (search results, SQL output, API responses).</p>
+<p>But the model's effective attention isn't uniformly distributed. The "Lost in the Middle" phenomenon (Liu et al., 2023, arXiv:2307.03172) delivered a disturbing finding: GPT-3.5-Turbo's accuracy when key documents are in the middle position is about <strong>54%</strong>, lower than the closed-book accuracy without any context at <strong>56.1%</strong> [6]. Chroma's Context Rot report (2025.07, testing 18 models) further found that accuracy begins degrading beyond <strong>32,000 tokens</strong> [7].</p>
+<ul>
+<li><strong>Start</strong> (system prompt, early steps): High attention</li>
+<li><strong>Middle</strong> (tool returns from historical steps): Low attention — the "blind spot"</li>
+<li><strong>End</strong> (latest step input): High attention</li>
+</ul>
+<h3 id="article-section-19">Quantifying the Impact</h3>
+<p>Research shows that as context grows from 4K to 128K:</p>
+<ul>
+<li>Information retrieval accuracy at the start and end degrades by &lt;5%</li>
+<li>Information retrieval accuracy in the middle position degrades by 20–40%</li>
+</ul>
+<p>Impact on Agents: The key information obtained at Step 3 (Company A's product lines are named "Team," "Business," "Enterprise"), by the time the comparison happens at Step 10, has sunk to the middle of the context — the model's attention to it has diminished. Worse, Liu et al. (2023) found that GPT-3.5-Turbo's accuracy with key documents in the middle (54%) is actually lower than closed-book accuracy with no context at all (56.1%). <strong>Providing context can be actively harmful — this is a fundamental challenge for Agent architecture.</strong> This is exactly the cognitive basis for Step 4's product line confusion.</p>
+<h3 id="article-section-20">Context Management</h3>
+<p>Three strategies for addressing context bloat:</p>
+<p><strong>Strategy 1: Sliding Window</strong></p>
+<ul>
+<li>Keep only the last N steps of full records</li>
+<li>Earlier steps are replaced by summaries</li>
+<li>Drawback: The summarization process may lose critical details</li>
+</ul>
+<p><strong>Strategy 2: Selective Retention</strong></p>
+<ul>
+<li>Assign an "importance score" to each step</li>
+<li>Low-importance steps are discarded</li>
+<li>Drawback: Determining importance is itself a hard problem</li>
+</ul>
+<p><strong>Strategy 3: External Memory</strong></p>
+<ul>
+<li>Store tool returns in external storage (vector database)</li>
+<li>Retrieve relevant information from external storage at each step</li>
+<li>Context retains only system prompt + retrieval results + most recent 2–3 steps</li>
+<li>Drawback: Retrieval quality depends on embedding and indexing</li>
+</ul>
+<hr />
+<h2 id="article-section-21">Information Loss in Multi-Agent Handoffs</h2>
+<h3 id="article-section-22">The Scenario</h3>
+<p>In a multi-Agent system:</p>
+<pre><code>Agent A (data collection) → Agent B (data analysis) → Agent C (report generation)
+</code></pre>
+<p>Agent A spends 10 steps collecting data. Along the way it:</p>
+<ul>
+<li>Considered but discarded 2 data sources (insufficient quality)</li>
+<li>Made internal reliability judgments (Company B's data may be outdated)</li>
+<li>Noticed an anomaly but decided to defer (Company C's price suddenly doubled — possibly a scraping error)</li>
+</ul>
+<p>Agent A finishes and hands the "result" to Agent B. <strong>But what is the "result"?</strong></p>
+<p>Typically, what Agent A passes to Agent B is a structured dataset or a summary paragraph. The alternative approaches A considered, the data quality judgments, the observed anomalies — all lost. Agent B makes the next analytical step with a heavily compressed version of A's understanding.</p>
+<h3 id="article-section-23">Quantifying Information Loss</h3>
+<pre><code>Agent A's complete cognitive state:
+  - Factual data: ~5,000 tokens
+  - Exploration process: ~15,000 tokens
+  - Data quality judgments: ~2,000 tokens
+  - Anomaly observations: ~1,000 tokens
+  - Discarded alternatives: ~3,000 tokens
+  Total: ~26,000 tokens
+
+What Agent A passes to Agent B:
+  - Structured dataset: ~5,000 tokens
+  - A summary paragraph: ~500 tokens
+  Total: ~5,500 tokens
+
+Information retention rate: 5,500 / 26,000 ≈ 21%
+</code></pre>
+<p><strong>Agent B receives only 21% of Agent A's cognitive state.</strong> The lost 79% — quality judgments, anomaly observations, discarded paths — may prove critical later.</p>
+<h3 id="article-section-24">Solution Directions</h3>
+<p><strong>Rich Handoff</strong>: Pass not just the result but the full reasoning trace. Agent B can access all of Agent A's thoughts and tool call history. But this causes Agent B's context to balloon, triggering context bloat.</p>
+<p><strong>Structured Metadata Transfer</strong>: Along with results, Agent A attaches structured metadata — data quality scores, known anomaly lists, brief descriptions of discarded paths. This is more compact than a full trace but requires Agent A to proactively generate this metadata.</p>
+<p><strong>Shared Memory Layer</strong>: Agent A and Agent B share an external memory store. Agent B retrieves Agent A's reasoning details on demand. This avoids context bloat but introduces retrieval latency and accuracy issues.</p>
+<hr />
+<h2 id="article-section-25">Security Observability: The Audit Imperative for Agents</h2>
+<p>Agents aren't read-only systems — they call APIs, spend money, modify files, and send messages. Every action needs auditing.</p>
+<h3 id="article-section-26">Deconvolute: The MCP Firewall</h3>
+<p>Deconvolute is a client-side runtime firewall that wraps around MCP (Model Context Protocol) tool calls:</p>
+<pre><code>Agent decides to call execute_sql("DELETE FROM users WHERE...")
+  ↓
+Deconvolute intercepts:
+  1. Check if execute_sql is in the allowed tools list ✅
+  2. Check if parameters match baseline definition ✅
+  3. Check if SQL type is permitted by policy:
+     - SELECT ✅
+     - INSERT ⚠️ Requires confirmation
+     - DELETE ❌ Blocked by policy
+     - DROP ❌ Blocked by policy
+  4. Block, write audit log, return error to Agent
+</code></pre>
+<p>Every tool call is:</p>
+<ul>
+<li><strong>Cryptographically signed and verified</strong>: Ensuring tool definitions haven't been tampered with</li>
+<li><strong>Policy-matched</strong>: Compared against a predefined policy baseline</li>
+<li><strong>Audit-logged</strong>: Call parameters, return values, and decisions (allow/deny) are written to an immutable log</li>
+</ul>
+<p>This isn't observation — it's interception. But from an observability perspective, Deconvolute's audit log is the most reliable record of Agent behavior: <strong>because it's captured at the tool call layer, it's unaffected by the Agent's self-reporting.</strong> An Agent might say in its thought "I'm checking data quality," but if its tool call is <code>DELETE FROM pricing_data</code>, the audit log faithfully records the truth.</p>
+<hr />
+<h2 id="article-section-27">The Tooling Landscape</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Positioning</th>
+<th>Strengths</th>
+<th>Limitations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Langfuse</strong></td>
+<td>Open-source LLM engineering platform</td>
+<td>Trace + Prompt management + Evaluation, ClickHouse backend, framework-agnostic</td>
+<td>Agent-level thought/decision tracking requires manual instrumentation</td>
+</tr>
+<tr>
+<td><strong>Arize Phoenix</strong></td>
+<td>ML-engineer-oriented</td>
+<td>Native OpenInference support, strong embedding analysis</td>
+<td>Skews ML rather than Agent</td>
+</tr>
+<tr>
+<td><strong>Atla</strong></td>
+<td>Agent-specific</td>
+<td>Real-time thought/tool call visualization, drift detection</td>
+<td>New product, small ecosystem</td>
+</tr>
+<tr>
+<td><strong>agent-run</strong></td>
+<td>Agent trace open standard</td>
+<td>Defines atomic units for Agent observation</td>
+<td>Standard stage, no mature implementations</td>
+</tr>
+<tr>
+<td><strong>Deconvolute</strong></td>
+<td>MCP security firewall</td>
+<td>Tool-call-level interception and auditing</td>
+<td>Only covers MCP tools</td>
+</tr>
+<tr>
+<td><strong>Pydantic AI + Logfire</strong></td>
+<td>Python Agent + observability</td>
+<td>Type-safe Agent definition + native tracing</td>
+<td>Tied to Pydantic AI framework</td>
+</tr>
+<tr>
+<td><strong>LangSmith</strong> (LangChain)</td>
+<td>LangChain ecosystem</td>
+<td>Deep integration with LangChain/LangGraph</td>
+<td>Locked into LangChain ecosystem</td>
+</tr>
+<tr>
+<td><strong>Salesforce Query-Driven Observability</strong></td>
+<td>Enterprise-grade Agent observability</td>
+<td>Spark-based, validated on 600 users / 400M records</td>
+<td>Internal system, not publicly available</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-28">Salesforce's Playbook: From Two Weeks to One Day</h2>
+<p>Salesforce's Agentforce platform faced the ultimate Agent observability challenge: 60+ AI features, 600 users, 400+ million records, 800GB of data. When an Agent went wrong, engineers needed two weeks to locate the problem.</p>
+<p>Their solution: <strong>Query-Driven Observability</strong> — not predefined dashboards, but letting engineers directly query production Agent behavior data using SQL:</p>
+<pre><code class="language-sql">-- Find all Agent runs where token consumption spiked after Step 5
+SELECT run_id, step_num, token_count, tool_called
+FROM agent_traces
+WHERE step_num &gt; 5
+  AND token_count &gt; avg_token_count * 3
+ORDER BY token_count DESC;
+
+-- Find loop deadlock patterns
+SELECT run_id, tool_called, COUNT(*) as call_count
+FROM agent_traces
+GROUP BY run_id, tool_called
+HAVING call_count &gt; 5
+ORDER BY call_count DESC;
+
+-- Find cases where quality dropped after handoff
+SELECT a.run_id, a.agent_name, b.agent_name,
+       a.quality_score, b.quality_score
+FROM agent_results a
+JOIN agent_results b ON a.run_id = b.run_id
+WHERE a.step_type = 'handoff'
+  AND b.quality_score &lt; a.quality_score * 0.7;
+</code></pre>
+<p>Core architecture: Spark-based query engine + Notebook environment + 400M records of Agent trace data. Engineers can interactively explore Agent behavior patterns in a Notebook.</p>
+<p><strong>Result: debugging time dropped from two weeks to one day.</strong> The key isn't the tool's sophistication — it's giving engineers the ability to directly query Agent behavior data, moving from "looking at predefined dashboards" to "asking free-form questions."</p>
+<hr />
+<h2 id="article-section-29">Agent Runtime Observability: From Fleet to Individual</h2>
+<p>The preceding sections broke down Agent decision paths, drift detection, loop deadlocks, context bloat, and handoff information loss individually. But to connect these observation points into a coherent picture, you need a layered system — otherwise 14 failure modes scatter across different tools with no unified dashboard.</p>
+<p>Below is an observation system organized into three layers: Global (Agent fleet), Coordination (multi-Agent interaction), and Individual (single-Agent execution). Each layer lists key observation points, metrics, recommended tools, and instrumentation locations.</p>
+<h3 id="article-section-30">Global Layer: Agent Fleet Management &amp; Resource Scheduling</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Observation Point</th>
+<th>Metric</th>
+<th>Tool</th>
+<th>Instrumentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent instance health</td>
+<td>active / queued / failed_agents</td>
+<td>Prometheus</td>
+<td>Scheduler</td>
+</tr>
+<tr>
+<td>Resource consumption</td>
+<td>CPU / mem / GPU utilization</td>
+<td>cAdvisor</td>
+<td>Container runtime</td>
+</tr>
+<tr>
+<td>Task allocation fairness</td>
+<td>per_agent_task_count</td>
+<td>Custom analysis</td>
+<td>Dispatcher logs</td>
+</tr>
+<tr>
+<td>Global token burn rate</td>
+<td>tokens/sec, burn_rate vs budget</td>
+<td>Langfuse</td>
+<td>API client aggregation</td>
+</tr>
+<tr>
+<td>Fault propagation</td>
+<td>cascade_depth, blast_radius</td>
+<td>OTel trace</td>
+<td>Inter-Agent call chain</td>
+</tr>
+</tbody>
+</table></div>
+<p>The global layer answers: Is the overall Agent fleet healthy? Are any Agents spinning idle? Is the token budget being consumed as expected? Is one Agent's failure propagating to others?</p>
+<h3 id="article-section-31">Coordination Layer: Multi-Agent Interaction Observation</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Observation Point</th>
+<th>Metric</th>
+<th>Tool</th>
+<th>Instrumentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Handoff quality</td>
+<td>information_retention_ratio</td>
+<td>Custom logger</td>
+<td>Handoff point</td>
+</tr>
+<tr>
+<td>Communication efficiency</td>
+<td>messages_per_task, redundant_ratio</td>
+<td>OTel spans</td>
+<td>Message channel</td>
+</tr>
+<tr>
+<td>Topology effectiveness</td>
+<td>Actual vs optimal comm path</td>
+<td>Orchestrator logs</td>
+<td>Orchestrator decisions</td>
+</tr>
+<tr>
+<td>Conflict detection</td>
+<td>contradiction_rate</td>
+<td>LLM-as-judge</td>
+<td>Post-handoff checkpoint</td>
+</tr>
+<tr>
+<td>Loop deadlock detection</td>
+<td>repeat_query_similarity &gt; 0.85</td>
+<td>Embedding similarity</td>
+<td>Before each tool call</td>
+</tr>
+</tbody>
+</table></div>
+<p>The coordination layer answers: Is information between Agents lossless? Is communication redundant? Is the orchestration topology effective? Are any Agents contradicting each other? Are any Agents repeatedly invoking the same tool?</p>
+<h3 id="article-section-32">Individual Layer: Single-Agent Task Execution Observation</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Observation Point</th>
+<th>Metric</th>
+<th>Tool</th>
+<th>Instrumentation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Step-level trace</td>
+<td>step_count / duration / type</td>
+<td>Langfuse / agent-run</td>
+<td>ReAct loop</td>
+</tr>
+<tr>
+<td>Decision quality</td>
+<td>tool_selection_accuracy</td>
+<td>Manual annotation + LLM eval</td>
+<td>After thought</td>
+</tr>
+<tr>
+<td>Drift detection</td>
+<td>drift_score</td>
+<td>Behavioral pattern analysis</td>
+<td>Every N steps</td>
+</tr>
+<tr>
+<td>Tool call audit</td>
+<td>tool / params / result / duration</td>
+<td>Deconvolute / OTel</td>
+<td>Tool interception layer</td>
+</tr>
+<tr>
+<td>Token consumption distribution</td>
+<td>tokens_by_step</td>
+<td>Langfuse</td>
+<td>LLM usage field</td>
+</tr>
+<tr>
+<td>Error &amp; recovery</td>
+<td>error_type / retry / recovery_success</td>
+<td>Error logs</td>
+<td>Catch block</td>
+</tr>
+</tbody>
+</table></div>
+<p>The individual layer answers: Is each step of a single Agent in the right direction? Are tool selections reasonable? Is token consumption concentrated in a few steps? Can the Agent auto-recover after errors?</p>
+<h3 id="article-section-33">Instrumentation Code Example</h3>
+<p>Using OpenTelemetry + OpenInference-style instrumentation, here's how step-level tracing and drift detection play out in the individual layer:</p>
+<pre><code class="language-python">@trace("agent.step")
+async def execute_step(agent_id, step):
+    span = trace.current_span()
+    span.set_attribute("agent.id", agent_id)
+    span.set_attribute("agent.step_num", step.num)
+    span.set_attribute("agent.step_type", step.type)
+    if step.type == "tool_call":
+        span.set_attribute("tool.name", step.tool_name)
+        span.set_attribute("tool.duration_ms", step.duration_ms)
+        span.set_attribute("tool.success", step.success)
+    if step.num % 5 == 0:
+        drift = await assess_drift(step.task_goal, agent_history)
+        span.set_attribute("agent.drift_score", drift.score)
+        if drift.score &lt; 0.5:
+            span.add_event("drift_warning", {"step": step.num})
+</code></pre>
+<p>Key design: every step records base attributes (agent id, step number, type), tool calls add tool name and duration, and drift detection fires every 5 steps — the frequency is tunable, representing the tradeoff between cost and precision.</p>
+<h3 id="article-section-34">Connection to DD1 / DD2</h3>
+<p>These three observation layers are not isolated — they form a closed loop with the first two articles in this series:</p>
+<ul>
+<li><strong>Agent-layer "abnormal step count increase" → DD1 cost alert</strong>: When the individual layer's step_count spikes, it maps directly to the token cost anomalies described in DD1. The individual layer is a leading indicator for DD1 cost alerts.</li>
+<li><strong>Agent-layer "reasoning quality degradation" → DD2 engine profiling</strong>: When drift_score consistently worsens, the root cause may be declining KV cache hit rates or batch scheduling issues in the underlying inference engine. DD2's engine-level metrics (GPU utilization, cache hit rate) provide the root-cause explanation for Agent quality degradation.</li>
+<li><strong>Agent-layer "handoff information loss" → architecture improvement signal</strong>: If the coordination layer's information_retention_ratio consistently falls below 30%, the multi-Agent architecture itself needs redesign — this isn't solvable by tuning parameters; it's an architectural decision.</li>
+</ul>
+<p>From DD1's "where does the money go" to DD2's "why is the engine slow" to DD3's "why does the Agent drift," the three observation layers together form a complete AI observability system.</p>
+<hr />
+<h3 id="article-section-35">Tool Landscape and Challenges</h3>
+<p><strong>Current state</strong>: Langfuse supports basic Agent tracing — thoughts and tool calls can be recorded via manual instrumentation, with a ClickHouse backend for queries. agent-run defines a purpose-built Agent trace schema (Run → Step → Thought/ToolCall/Handoff), but remains at the standard stage with no mature engineering implementation. Deconvolute approaches Agent observability from a security angle, providing policy-as-code auditing of MCP tool calls — the most reliable interception and logging source at the tool-call layer. Atla does real-time visualization of Agent thoughts, exploring drift detection. But most Agent frameworks (LangChain/AutoGen/CrewAI) offer very thin built-in observability — essentially "log printing" level tracing, lacking structured spans and semantic attributes.</p>
+<p><strong>Challenges</strong>:</p>
+<ol>
+<li>
+<p><strong>No de facto standard for Agent traces.</strong> Each framework uses its own format: LangChain's LangSmith trace, AutoGen's conversation log, CrewAI's execution log are structurally incompatible. Data doesn't interoperate — you can't use Langfuse to simultaneously view LangChain Agent and AutoGen Agent traces without manual adaptation.</p>
+</li>
+<li>
+<p><strong>Thoughts are unstructured text that existing tools can only record, not analyze.</strong> An 18-step Agent task produces 18 thought segments totaling ~3,000–5,000 tokens. Automatically assessing thought quality (relevance, accuracy, logical coherence) requires an additional LLM call — expensive in both cost and latency. As a result, thought analysis only happens occasionally in post-hoc audits, not as real-time monitoring.</p>
+</li>
+<li>
+<p><strong>Drift detection recall is too low.</strong> Behavioral pattern anomalies can only detect structural problems — loops (search → fetch → search repeated), spinning (consecutive thoughts with no tool calls), skipping (jumping to conclusions without validation). But semantic-level drift — like Step 4 confusing Company A's and Company B's product lines — shows completely normal behavioral patterns (tool call types and frequencies are unremarkable). Only semantic understanding of the Agent's reasoning can catch this. Such drift still requires manual review.</p>
+</li>
+<li>
+<p><strong>Multi-Agent handoff information loss isn't quantified by any existing tool.</strong> When one Agent hands results to the next, current tools only record "a handoff occurred" and "what data was transferred" — not "what percentage of Agent A's cognitive state reached Agent B." Without an automated information_retention_ratio metric, information loss is an invisible problem.</p>
+</li>
+</ol>
+<p><strong>Requirements for the tooling ecosystem</strong>:</p>
+<ul>
+<li>An OTel-compatible Agent trace standard — enabling Agent traces to flow into existing observability infrastructure (Jaeger/Tempo/Datadog) rather than only being viewable in specialized tools. OpenInference is driving this direction, but Agent-specific thought/decision/handoff fields remain unstandardized</li>
+<li>Low-cost thought quality assessment — using lightweight models (e.g., 1–3B parameter classifiers) for real-time thought quality scoring instead of invoking a full LLM every time. This requires finding the right balance between accuracy and cost</li>
+<li>Automated handoff information fidelity metrics — automatically computing the information_retention_ratio from Agent A to Agent B, transforming information loss from an invisible problem into a trackable metric</li>
+</ul>
+<h2 id="article-section-36">Verdict: The Biggest Market Gap of 2026</h2>
+<p>Agent observability is the area in AI infrastructure with the <strong>most urgent demand and the least adequate supply</strong>.</p>
+<p>LLM application observability (Langfuse/Phoenix) is relatively mature. Inference engine profiling (Graphsignal/vLLM metrics) is rapidly maturing. But Agent observability — thought tracking, drift detection, loop deadlock discovery, handoff information loss — is still in very early stages.</p>
+<p><strong>The standards war is the core battle.</strong> OpenInference is trying to bring Agent traces into the OpenTelemetry ecosystem. agent-run is defining its own Agent-specific schema. Langfuse uses its own trace format. If standards unify, data can flow between tools and tools can compose. If fragmentation persists, every Agent framework builds its own observability silo — just like every company building their own RPC tracing in the microservices era.</p>
+<p><strong>Who will win?</strong> My read:</p>
+<ul>
+<li><strong>Short-term (6 months)</strong>: Langfuse, with open source + framework-agnostic + first-mover advantage, becomes the de facto standard for LLM/Agent observability. Similar to Jaeger in the microservices era.</li>
+<li><strong>Medium-term (1 year)</strong>: OpenTelemetry + OpenInference will drive standardization. Big players (Datadog/New Relic) enter through acquisitions.</li>
+<li><strong>Long-term</strong>: Agent observability moves from "post-hoc analysis" to "real-time intervention" — auto-correcting detected drift, auto-injecting prompts for detected loops, auto-supplementing context for detected handoff information loss. Observability and execution are no longer separate.</li>
+</ul>
+<p>For teams building AI Agents: start with Langfuse (or Phoenix) for basic tracing now, set checkpoints at critical nodes, and watch the agent-run standard's progress. Don't wait until Agents fail at scale in production to start building observability.</p>
+<h4>References</h4>
+<p>[1] Berger et al., "Why Do Multi-Agent LLM Systems Fail?" arXiv:2503.13657 (2025). UC Berkeley &amp; Intesa Sanpaolo.</p>
+<p>[2] Wang et al., "AgentConductor: Topology Evolution for Multi-Agent Competition-Level Code Generation", arXiv:2602.17100 (2026). Shanghai Jiao Tong University i-WiN &amp; Meituan.</p>
+<p>[3] Liu et al., "Lost in the Middle: How Language Models Use Long Contexts", arXiv:2307.03172 (2023). Stanford, UC Berkeley, Samaya AI.</p>
+<p>[4] Chroma, "Context Rot: How Language Models Lose Accuracy Over Long Contexts", 2025. See <a href="https://research.trychroma.com/context-rot" target="_blank" rel="noopener noreferrer">chromaDB research</a>.</p>
+<p>[5] Salesforce Engineering, "Query-Driven Observability for Agentforce", 2025. See <a href="https://engineering.salesforce.com/" target="_blank" rel="noopener noreferrer">Salesforce Engineering Blog</a>. Spark-based query engine + Notebook environment, processing 400M agent trace records.</p>
+<hr />
+<p><em>This article is the final installment of the AI Observability series. Full series: <a href="/thinking/ai-observability-overview/" rel="noopener noreferrer">Overview: Three Blind Spots</a> · <a href="/thinking/ai-observability-dd1-token-economics/" rel="noopener noreferrer">DD1: Anatomy of an Inference Bill</a> · <a href="/thinking/ai-observability-dd2-inference-engine/" rel="noopener noreferrer">DD2: Inside the Inference Engine</a> · <a href="/thinking/ai-observability-dd3-agent-decision/" rel="noopener noreferrer">DD3: Agent Decision Paths</a></em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/ai-observability-dd3-agent-decision/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/ai-observability-dd3-agent-decision/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;How Agents Go Off Track&quot;, Locsic, 2026-06-21, https://locsic.com/thinking/ai-observability-dd3-agent-decision/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;How Agents Go Off Track&quot;, Locsic, 2026-06-21, https://locsic.com/thinking/ai-observability-dd3-agent-decision/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/loop-engineering/">
+                <span class="related-card-meta"><time datetime="2026-07-10">2026-07-10</time><span>66 min read</span></span>
+                <strong>When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop</strong>
+                <em>Boris Cherny said he no longer writes prompts—he writes loops. As Anthropic and OpenAI converge on the same loop primitives, loop engineering is moving from concept to engineering practice. But 88% of agent projects fail in production—the real challenge isn&#039;t model intelligence, it&#039;s engineering reliability.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/context-as-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-07-25">2026-07-25</time><span>18 min read</span></span>
+                <strong>When Agents Enter the Organization: How Context Becomes Enterprise Infrastructure&#039;s Next Frontier</strong>
+                <em>As agent populations surge, context becomes the new bottleneck resource. Starting from the read-write cost inversion, the article derives the cognitive object model, Cognitive Merge, Context Rebase, and ultimately Enterprise Context OS — a new infrastructure layer for managing organizational cognition.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hammer-shell-human-three-body-ai-engineering/">
+                <span class="related-card-meta"><time datetime="2026-05-18">2026-05-18</time><span>30 min read</span></span>
+                <strong>Hammer, Shell, and Human: The Three-Body Problem of AI-Era Engineering Capability</strong>
+                <em>The previous article argued that judgment is the architect&#039;s core competency in the AI era. But judgment trapped in minds is neither scalable nor accumulable. This article proposes a three-body model — Model provides capability, Shell (Harness) provides constraints, Human provides judgment — and warns of a neglected risk: when judgment is encoded into machine rules, will humans quietly degrade in comfort?</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/ai-compiler-layer-toll-booth/"><span>Newer</span><strong>The Toll Booth in the Throat: Why the AI Compiler Layer Creates Enormous Value but Captures Almost None of It</strong></a><a href="/thinking/ai-observability-dd2-inference-engine/"><span>Older</span><strong>Inside the Inference Engine</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">agent</span><span class="tag">observability</span><span class="tag">tracing</span><span class="tag">LLM</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>How Agents Go Off Track</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>An 18-Step Task by a Data Analysis Agent</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Trace Overview</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Step-by-Step Breakdown</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Waste Quantification</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>The Data Model for Agent Traces</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Traditional Trace vs. Agent Trace</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>OpenInference Extensions</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>agent-run: A Purpose-Built Agent Standard</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Detecting Semantic Drift</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Three Detection Methods</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Current State: No Silver Bullet</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Loop Deadlock</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>The Phenomenon</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Detection Methods</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Automated Intervention</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Context Bloat and Reasoning Quality Degradation</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>The Problem</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Quantifying the Impact</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Context Management</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Information Loss in Multi-Agent Handoffs</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>The Scenario</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Quantifying Information Loss</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Solution Directions</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Security Observability: The Audit Imperative for Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Deconvolute: The MCP Firewall</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>The Tooling Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Salesforce&#039;s Playbook: From Two Weeks to One Day</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Agent Runtime Observability: From Fleet to Individual</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Global Layer: Agent Fleet Management &amp; Resource Scheduling</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Coordination Layer: Multi-Agent Interaction Observation</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Individual Layer: Single-Agent Task Execution Observation</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Instrumentation Code Example</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>Connection to DD1 / DD2</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>Tool Landscape and Challenges</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>Verdict: The Biggest Market Gap of 2026</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

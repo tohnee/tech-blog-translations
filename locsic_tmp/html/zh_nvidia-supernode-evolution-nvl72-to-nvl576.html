@@ -1,0 +1,1307 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越 — Locsic</title>
+  <meta name="description" content="NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越 — Locsic" />
+  <meta property="og:description" content="NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="NVLink" />
+  <meta property="article:tag" content="NVL72" />
+  <meta property="article:tag" content="NVL576" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Supercomputing" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越 — Locsic" />
+  <meta name="twitter:description" content="NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/"},"headline":"NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越","description":"NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。","image":["https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/cover-site.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/gb200-nvl72-rack.jpg","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl576-rack-structure.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/topology-evolution.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/decode-bottleneck-chain.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-30x-performance.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/inference-timeline.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/pd-disaggregated-serving.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture-v2.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/afd-cross-hardware-flow.png","https://locsic.com/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl72-vs-nvl576-interconnect.jpeg"],"inLanguage":"zh-CN","keywords":"AI, NVIDIA, NVLink, NVL72, NVL576, GPU, Inference, Supercomputing, AI 基础设施重构, Infrastructure, Supernode, Rubin","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/gb200-nvl2/gb200-nvl72-datacenter-vid-thumb.jpg","https://developer.nvidia.cn/zh-cn/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/","https://picx.zhimg.com/v2-15513f7406545571338eb762587f3c9e6_r.jpg","https://pic3.zhimg.com/v2-38d1bb74f556fa9268b25ff1bf05d428_r.jpg","https://pic2.zhimg.com/v2-56871b2d4563e2539c388c7464311dd_r.jpg","https://www.nvidia.com/content/nvidiaGDC/tw/zh_TW/data-center/gb300-nvl72/_jcr_content/root/responsivegrid/nv_container/nv_container_1005881640/nv_image.coreimg.100.1070.jpeg/1742881412814/blackwell-ultra-ai-factory-output-2560-1440.jpeg","https://xqimg.imedao.com/19cf90941087c72a3f826a4c.jpeg!800.jpg","https://www.servethehome.com/the-nvidia-rubin-nvl576-kyber-midplane-is-huge/","https://i-blog.csdnimg.cn/img_convert/25b6718085d5175faeea5f3cf500e9de.jpeg","https://i-blog.csdnimg.cn/img_convert/6ceb7109ff9bfc226556b904390b2bbd.jpeg","https://i-blog.csdnimg.cn/img_convert/86a37cf8ccba7b2b2b23fecdc64081d3.jpeg","https://developer.qcloudimg.com/http-save/yehe-1383182/576dcf834fbf322c22d661b4ffeaba34.png","https://xqimg.imedao.com/19ca77f6efb640b23fe68620.png!800.jpg","https://xqimg.imedao.com/19ca781fffd640bd3fea66a2.png!800.jpg","https://xqimg.imedao.com/19d4778da8ad37b63feb101a.png!800.jpg","https://xqimg.imedao.com/19d4778db43d37b73fd78f60.png!800.jpg","http://dingyue.ws.126.net/2026/0416/ff9bf754j00tdkxfz0073d000t300o6m.jpg","https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/inference-nvidia-dynamo-architecture-diagram-r2.png","https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/nvidia-dynamo-throughput-30x-performance-boost-deepseek-r1.png","https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/disaggregated-serving-traditional-serving-comparison-2.png","http://nvidia.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/","datePublished":"2026-05-20","dateModified":"2026-09-22T08:43:29.638Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越","item":"https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</h1>
+        <p class="detail-summary js-detail-summary">NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。本文沿超节点演进主线，解释 NVIDIA 为何砍掉 Rubin CPX、跳过 NVL144，以及「30 倍推理提升」为何其实是保守数字。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-20</span><span>思考</span><span>90 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="5c4f5aeee8363af5f03e8303962dd46facd803ff7a5f918b42dddc69a6a930b1"><figure class="detail-cover"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/cover-site.png" alt="NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e2dc7e48e4e021bc-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e2dc7e48e4e021bc-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e2dc7e48e4e021bc-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">悬念：为什么 NVL72 的铜缆在两年内就被判了死刑？</h2>
+<blockquote>
+<p>本文基于截至 2026 年 5 月 19 日的公开信息撰写。数据来源标注：[官方]=NVIDIA 发布；[推算]=基于公开参数计算；[第三方]=媒体/研报。</p>
+</blockquote>
+<p>2024 年 3 月，NVIDIA 发布 GB200 NVL72，黄仁勋称之为"把 72 颗 GPU 变成一个巨型 GPU"。这个机柜内含 5000 根铜缆，总重 1.4 吨，双向带宽 130 TB/s。SerDes 速率 200G，5000 根铜缆编织出一个庞大的 GPU 间通信脊柱。</p>
+<p><strong>但仅仅两年后</strong>，Rubin Ultra NVL576 彻底抛弃了铜缆，改用 78 层 PCB 正交背板。Cable Tray——那个被黄仁勋自豪展示的铜缆脊柱——完全消失了。</p>
+<p>这不是"换线"。背后是 AI 算力需求指数级增长与铜缆物理极限之间不可调和的矛盾。从 NVL72 到 NVL576，物理形态、互联拓扑、芯片架构、散热方案、软件栈同步重构。理解这个脉络，才能看清 NVIDIA 为什么砍掉 Rubin CPX、收购 Groq、跳过 NVL144——以及为什么"30倍推理提升"实际上还保守了。</p>
+<p><strong>本文要回答的问题：</strong></p>
+<ol>
+<li>从 NVL72 到 NVL576，物理形态到底变了什么？为什么必须变？</li>
+<li>NVLink 5→6，互联架构有什么根本性变化？</li>
+<li>GPU、CPU、LPU 三类芯片如何在超节点中分工？工程约束是什么？</li>
+<li><strong>软件栈如何释放硬件性能？Dynamo 为什么是"AI 工厂的操作系统"？</strong></li>
+<li><strong>实测数据如何演进？从 H100 到 GB300 NVL72，推理性能到底提升了几倍？</strong></li>
+<li>铜缆为什么被淘汰？正交背板解决了什么，引入了什么新问题？</li>
+<li>NVL144 为什么被跳过？对产品节奏意味着什么？</li>
+</ol>
+<hr />
+<h2 id="article-section-2">一、四代超节点总览</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>GB200 NVL72</th>
+<th>GB300 NVL72</th>
+<th>Vera Rubin NVL72</th>
+<th>Rubin Ultra NVL576</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>发布</strong></td>
+<td>2024.03</td>
+<td>2025.07</td>
+<td>2026.01/03</td>
+<td>2027H2(计划)</td>
+</tr>
+<tr>
+<td><strong>GPU</strong></td>
+<td>Blackwell 2-Die</td>
+<td>Blackwell Ultra 2-Die</td>
+<td>Rubin 2-Die N3P</td>
+<td>Rubin Ultra 2+2模块化 N3P</td>
+</tr>
+<tr>
+<td><strong>GPU Die数</strong></td>
+<td>72</td>
+<td>72</td>
+<td>72</td>
+<td>576</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td>Grace 72核</td>
+<td>Grace 72核</td>
+<td>Vera 88核 Arm v9.2</td>
+<td>Vera 同左</td>
+</tr>
+<tr>
+<td><strong>HBM</strong></td>
+<td>192GB HBM3e</td>
+<td>288GB HBM3e</td>
+<td>288GB HBM4</td>
+<td>1TB HBM4e</td>
+</tr>
+<tr>
+<td><strong>HBM带宽/封装</strong></td>
+<td>8 TB/s</td>
+<td>8 TB/s</td>
+<td>22 TB/s</td>
+<td>~32 TB/s[推算]</td>
+</tr>
+<tr>
+<td><strong>FP4推理</strong></td>
+<td>720 PFLOPS</td>
+<td>1,080 PFLOPS</td>
+<td>3.6 EFLOPS</td>
+<td>15 EFLOPS</td>
+</tr>
+<tr>
+<td><strong>FP8训练</strong></td>
+<td>~360 PFLOPS[推算]</td>
+<td>~540 PFLOPS[推算]</td>
+<td>2.5 EFLOPS</td>
+<td>5 EFLOPS</td>
+</tr>
+<tr>
+<td><strong>NVLink</strong></td>
+<td>5th, 1.8TB/s/GPU</td>
+<td>5th, 1.8TB/s</td>
+<td>6th, 3.6TB/s</td>
+<td>6th, 3.6TB/s</td>
+</tr>
+<tr>
+<td><strong>机架NVLink</strong></td>
+<td>130 TB/s</td>
+<td>130 TB/s</td>
+<td>260 TB/s</td>
+<td>1.5 PB/s</td>
+</tr>
+<tr>
+<td><strong>互联介质</strong></td>
+<td>铜缆Cable Tray</td>
+<td>铜缆Cable Tray</td>
+<td>无缆模块化(铜走线)</td>
+<td>PCB正交背板</td>
+</tr>
+<tr>
+<td><strong>单GPU功耗</strong></td>
+<td>~1000W</td>
+<td>~1400W</td>
+<td>~2000W</td>
+<td>~2000W+[推算]</td>
+</tr>
+<tr>
+<td><strong>机架功耗</strong></td>
+<td>~120kW</td>
+<td>~140-150kW</td>
+<td>~200kW</td>
+<td>~400+kW[推算]</td>
+</tr>
+<tr>
+<td><strong>Scale-Out</strong></td>
+<td>CX-7 400Gb/s</td>
+<td>CX-8 800Gb/s</td>
+<td>CX-9 1.6Tb/s+BF4</td>
+<td>CX-9+CPO</td>
+</tr>
+<tr>
+<td><strong>推理软件栈</strong></td>
+<td>TensorRT-LLM</td>
+<td>TensorRT-LLM+Dynamo初版</td>
+<td>Dynamo 1.0</td>
+<td>Dynamo + AFD</td>
+</tr>
+<tr>
+<td><strong>状态</strong></td>
+<td>已量产</td>
+<td>已量产</td>
+<td>验证中</td>
+<td>未量产</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>注</strong>：2026年3月末供应链修正——Rubin Ultra从"单封装4-Die"调整为"2-Die基础单元 + PCB/CoWoP 2+2拼接"。总算力不变，但封装复杂度下降，系统级PCB复杂度上升。[第三方]</p>
+</blockquote>
+<h3 id="article-section-3">读懂这张表的三个关键数字</h3>
+<p><strong>NVL576 的"576"是 Die 数，不是封装数。</strong> Rubin Ultra 每封装 4 Die（实际为2+2模块化拼接），144封装×4=576。[官方] 这反映了 NVIDIA 的设计哲学转变：<strong>不再追求单 Die 极致性能，而是通过多 Die 封装在系统层面堆算力。</strong></p>
+<p><strong>算力增长20倍 vs Die增长8倍。</strong> GB200→Rubin Ultra，FP4推理从 720→15000 PFLOPS（~20倍），但 Die 数量只增长8倍（72→576），意味着单 Die 算力实际只增长~2.6倍。<strong>系统级算力增长的驱动力正从"芯片更强"转向"系统更大"。</strong></p>
+<p><strong>功耗增长3.3倍 vs 算力增长20倍。</strong> 看似能效提升，反向解读更准确——<strong>散热已成为约束条件，算力增长被迫在功耗预算内寻找路径</strong>（引入 FP4 精度、增加 Die 数而非单 Die 功耗）。</p>
+<hr />
+<h2 id="article-section-4">二、物理形态的演进：从 Cable Tray 到正交背板</h2>
+<h3 id="article-section-5">2.1 GB200 NVL72：铜缆的巅峰</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/gb200-nvl72-rack.jpg" alt="GB200 NVL72 机架实物图 — 前部蓝色区域为18个计算托盘，中部为9个NVLink交换托盘，后部为Cable Cartridge铜缆托盘" loading="lazy" decoding="async" width="1920" height="1080" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-3d743861591cc288-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-3d743861591cc288-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-3d743861591cc288-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/gb200-nvl72-rack.jpg 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>GB200 NVL72 机架实物图 — 前部蓝色区域为18个计算托盘，中部为9个NVLink交换托盘，后部为Cable Cartridge铜缆托盘</figcaption></figure>
+<p>48U 标准机柜，布局严格按信号路径最短化：</p>
+<ul>
+<li><strong>前部</strong>：18 个计算托盘，每托盘 2×Grace + 4×Blackwell GPU（NVLink-C2C 连接为 NUMA 域），独立液冷单元</li>
+<li><strong>中部</strong>：9 个 NVLink 交换托盘，每托盘 2×NVSwitch。每颗 NVSwitch 72端口×2×200Gbps = 14.4 TB/s 双向</li>
+<li><strong>后部</strong>：Cable Cartridge，~5000根铜缆，总长3.2公里，总重1.4吨</li>
+<li><strong>顶部</strong>：2×SN2201交换机 + 6-8×33kW电源架（50V DC母线）</li>
+<li><strong>底部</strong>：44U 液冷歧管</li>
+</ul>
+<p><strong>拓扑本质：完全二分图 K_{18,72}。</strong> 18颗NVSwitch与72颗GPU构成complete bipartite graph。每颗GPU连全部18颗NVSwitch，单跳拓扑，无中间层级。</p>
+<p>带宽分配验证：
+</p><figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl576-rack-structure.png" alt="NVL576 机架正交结构可视化：计算节点纵向插入 vs 交换节点横向插入，中置背板互连" loading="lazy" decoding="async" width="1920" height="1702" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-0927d2700bcd9392-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-0927d2700bcd9392-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-0927d2700bcd9392-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl576-rack-structure.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NVL576 机架正交结构可视化：计算节点纵向插入 vs 交换节点横向插入，中置背板互连</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl72-vs-nvl576-interconnect.jpeg" alt="NVL72 铜缆方案 vs NVL576 正交背板方案互联方式对比" loading="lazy" decoding="async" width="680" height="510" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-9e3dba582b6430f8-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/nvl72-vs-nvl576-interconnect.jpeg 680w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NVL72 铜缆方案 vs NVL576 正交背板方案互联方式对比</figcaption></figure>
+<p><strong>"正交"含义</strong>：计算节点纵向插入与交换节点横向插入在背板平面上互相垂直，两类节点可独立插拔。这带来的好处是：计算节点可以热插拔（故障时直接拔出更换），交换节点也可以独立维护。但这种"独立插拔"是相对的——背板本身是固定的，如果背板内部走线损坏，整个机柜必须返厂。</p>
+<p><strong>工程参数</strong>：</p>
+<ul>
+<li>78层PCB（传统服务器主板12-24层，高端网络交换机主板32-48层，78层是前所未有的规模）</li>
+<li>M9级CCL（Dk&lt;3.5, Df&lt;0.002）+ Q布（石英纤维布）+ HVLP4铜箔——这三者的组合是为了在78层堆叠中保持阻抗一致性。Dk（介电常数）决定了信号传播速度，Df（损耗因子）决定了信号衰减，M9级别意味着Df低于0.002——这是目前商用CCL的最高等级</li>
+<li>差分线对数≥5,184（18节点×4端口×72对/端口）[推算]——每对差分线必须在78层中精确对齐，任何一对的阻抗偏差都会导致误码率上升</li>
+<li>单块背板价值&gt;20万美元（vs Cable Tray ~3-5万美元）——成本增加了4-6倍</li>
+</ul>
+<p><strong>为什么必须放弃铜缆？</strong> 深层原因：<strong>224G SerDes铜缆传输距离极限~1-2米</strong>。NVL576机柜比NVL72大得多（144封装vs36封装），铜缆长度必然超限。正交背板通过PCB内精确阻抗匹配走线实现可靠传输。<strong>铜缆不是"不够好"被淘汰，而是在NVL576尺度下"不可用"。</strong></p>
+<p>更具体地说：铜缆的趋肤效应（skin effect）在高频下使电流集中在导体表面，200G SerDes时有效传输距离已经很短，224G SerDes时进一步恶化。PCB走线可以通过精确控制线宽、间距和介电层厚度来补偿趋肤效应，而铜缆做不到——分立铜缆的几何一致性无法像PCB一样精确控制。</p>
+<p><strong>代价</strong>：</p>
+<ol>
+<li><strong>良率</strong>：78层M9 PCB层间对准精度微米级，估计良率60-70% [第三方]。这意味着每3块中可能有1块因层间对准偏差而报废。20万美元/块的成本×30-40%报废率=有效成本28-33万美元/块</li>
+<li><strong>可维护性倒退</strong>：背板固定连接，损坏→<strong>整柜返厂</strong>（vs铜缆可拔插更换）。一个144封装机柜返厂的运输+维修周期估计2-4周，期间576个Die完全不可用</li>
+<li><strong>产能瓶颈</strong>：M9 CCL仅少数供应商（生益科技、台光电子），Q布菲利华占70%份额，供需失衡持续至2027 [第三方]。这意味着Rubin Ultra NVL576的交付节奏可能不是由芯片产能决定，而是由PCB产能决定——这在NVIDIA历史上是第一次"非芯片因素决定交付"</li>
+<li><strong>热膨胀不匹配</strong>：78层PCB的CTE（热系数）与连接器CTE不完全匹配。400+kW热负荷下，机柜内部温度梯度可达20-30°C，78层PCB各层的热膨胀量不同，长期运行可能导致层间微裂纹。这个问题在实验室环境中不易复现，但在数据中心7×24运行3-5年后可能集中爆发</li>
+</ol>
+<h3 id="article-section-6">2.5 正交背板 vs 铜缆：一笔 TCO 账</h3>
+<p>前面分析了技术优劣，但客户最终的问题是：<strong>换背板后，每 token 成本是升还是降？</strong></p>
+<p>以 DeepSeek-R1 推理为例，做一个量级估算：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>成本项</th>
+<th>双 NVL72 (铜缆方案)</th>
+<th>单 NVL576 (背板方案)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>硬件成本</strong></td>
+<td>2×NVL72 ≈ $600-700万</td>
+<td>1×NVL576 ≈ $1200-1500万</td>
+</tr>
+<tr>
+<td><strong>互联成本</strong></td>
+<td>Cable Tray ×2 ≈ $8-10万 + CX-9 IB交换 ≈ $30万</td>
+<td>正交背板 ≈ $30万</td>
+</tr>
+<tr>
+<td><strong>总算力(FP4)</strong></td>
+<td>2×1.08 EF = 2.16 EF</td>
+<td>15 EF（<strong>7倍</strong>）</td>
+</tr>
+<tr>
+<td><strong>互联带宽</strong></td>
+<td>130+130=260 TB/s (NVLink) + IB</td>
+<td>1.5 PB/s (全NVLink)</td>
+</tr>
+<tr>
+<td><strong>NVLink 域</strong></td>
+<td>72+72=144 GPU (跨IB)</td>
+<td>576 Die (单域)</td>
+</tr>
+<tr>
+<td><strong>EP 效率</strong></td>
+<td>EP72×2 跨 IB，all-to-all ~10μs</td>
+<td>EP576 单域，all-to-all ~1μs</td>
+</tr>
+<tr>
+<td><strong>功耗</strong></td>
+<td>~280-300kW</td>
+<td>~400+kW</td>
+</tr>
+<tr>
+<td><strong>维护</strong></td>
+<td>铜缆可换件，MTTR~小时级</td>
+<td>背板损坏返厂，MTTR~周级</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每 token 成本推算</strong>：</p>
+<ul>
+<li>双 NVL72 理论吞吐：2×226 tok/s/GPU × 72 = 32,544 tok/s（但跨 IB 的 EP 效率打折，实际 ~25,000 tok/s）</li>
+<li>单 NVL576 理论吞吐：算力是双 NVL72 的 7 倍，但 EP576 的 EP 通信效率不如 EP72×2（跨区延迟）。估计实际吞吐 ~120,000-150,000 tok/s</li>
+<li>每 token 成本 = (硬件折旧+电费+运维) / 吞吐
+<ul>
+<li>双 NVL72: ~$3M/年折旧 + $0.3M/年电费 ≈ $3.3M/年 → $3.3M / (25000×3600×8760) ≈ <strong>$4.2/百万token</strong></li>
+<li>单 NVL576: ~$6M/年折旧 + $0.5M/年电费 ≈ $6.5M/年 → $6.5M / (135000×3600×8760) ≈ <strong>$1.5/百万token</strong></li>
+</ul>
+</li>
+</ul>
+<p><strong>结论：NVL576 的每 token 成本约为双 NVL72 的 35%。</strong> 背板方案虽然硬件成本翻倍，但算力提升 7 倍，折算到每 token 的成本反而大幅降低。</p>
+<p><strong>但有一个重要前提</strong>：上面的计算假设 NVL576 的可用率（uptime）与双 NVL72 相同。实际上，由于背板返厂的 MTTR 远高于铜缆换件，NVL576 的实际可用率可能低 5-10%。如果按 90% 可用率修正，每 token 成本上升到 ~$1.7/百万token，仍然是双 NVL72 的 40%。</p>
+<p><strong>对客户的实际含义</strong>：如果你只买得起 1-2 台 NVL72，铜缆方案仍然是合理选择。但如果你在规划一个 100+ 柜的 AI 工厂，NVL576 的每 token 成本优势是不可忽视的——前提是你能接受更长的维修周期和更高的前期投入。</p>
+<hr />
+<h2 id="article-section-7">三、互联架构演进：NVLink 5 → NVLink 6</h2>
+<h3 id="article-section-8">3.1 NVLink 5（Blackwell 架构）</h3>
+<p>核心参数：</p>
+<ul>
+<li>SerDes: 100G→200G</li>
+<li>单GPU: 18链路×100GB/s双向 = 1.8TB/s</li>
+<li>NVSwitch: 72端口×2×200Gbps = 14.4TB/s双向</li>
+<li>SHARP引擎：交换机内in-network reduction，all-reduce通信量减少N倍</li>
+<li>Scale-Out: CX-7 400Gb/s + Quantum-2 IB / Spectrum-X 以太网</li>
+</ul>
+<p><strong>SHARP的具体作用值得展开。</strong> 传统all-reduce中，每个GPU发送完整数据到所有其他GPU（或通过Ring/Tree算法），通信量随GPU数线性增长。SHARP在NVSwitch内直接做归约运算——数据到达交换机时就被reduce，不再需要传回GPU再做。</p>
+<p>实际效果：72 GPU的all-reduce，不使用SHARP时每GPU需要发送71份梯度副本，使用SHARP后每GPU只需发送1份到交换机，交换机归约后再广播结果。通信量减少约N/2倍（N=参与GPU数）。</p>
+<p>这对MoE模型尤其关键：DeepSeek-R1的Expert Parallelism需要all-to-all通信来路由token到正确的专家，SHARP直接加速了这一步骤。</p>
+<h3 id="article-section-9">3.2 NVLink 6（Rubin 架构）</h3>
+<p>变化不仅是带宽翻倍：</p>
+<ul>
+<li>SerDes: 200G→224G（+12%，翻倍来自通道数翻倍）</li>
+<li>单GPU: 3.6TB/s</li>
+<li><strong>控制平面韧性</strong>：控制通道独立于数据通道，瞬时错误不影响连接状态</li>
+<li><strong>部分部署运行</strong>：部分托盘故障→降级运行而非整机不可用</li>
+<li><strong>交换托盘热插拔</strong>：NVSwitch在线更换</li>
+</ul>
+<p><strong>运维韧性为什么重要？</strong> NVL72单点故障影响72 GPU已很大。NVL576无此能力→任一组件故障=576 Die不可用。这些功能是为NVL576规模化铺路。</p>
+<p><strong>"部分部署运行"的具体含义</strong>：如果18个计算托盘中某一台故障，系统不需要整机下线。NVLink 6交换机可以重新配置拓扑，将故障节点隔离，剩余节点以降级模式继续运行。这类似于RAID阵列中一块盘故障时阵列降级运行的思路。在576-Die的系统中，这种能力不是"nice to have"而是"must have"——576个Die的故障率远高于72个Die。</p>
+<p>带宽验证：<code>72 × 3.6TB/s ÷ 2 × 2 = 259.2TB/s ≈ 260TB/s</code> [与官方吻合]</p>
+<h3 id="article-section-10">3.3 拓扑扩展</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/topology-evolution.png" alt="拓扑演进：NVL72→NVL144→NVL576 三代拓扑对比" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-dac47c9b017a7ec8-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-dac47c9b017a7ec8-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-dac47c9b017a7ec8-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/topology-evolution.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>拓扑演进：NVL72→NVL144→NVL576 三代拓扑对比</figcaption></figure>
+<p>NVL576分层全互联的架构性妥协：</p>
+<ul>
+<li><strong>区域内</strong>：all-to-all单跳NVSwitch，延迟=NVL72</li>
+<li><strong>区域间</strong>：需经背板，可能2跳（源区NVSwitch→背板→目标区NVSwitch）</li>
+<li><strong>区域间带宽</strong>：受背板差分线对数限制</li>
+</ul>
+<p>在NVL72中所有GPU对等。NVL576中跨区通信延迟/带宽不如区域内。MoE的Expert Parallelism需考虑这种非均匀性——<strong>软件调度必须感知拓扑</strong>。这正是Dynamo Smart Router的工作之一：将专家分配到区域内以减少跨区通信。</p>
+<hr />
+<h2 id="article-section-11">四、芯片迭代：GPU、CPU、LPU三线并进</h2>
+<h3 id="article-section-12">4.1 GPU：Die数量指数增长与单Die算力悖论</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>Die/封装</th>
+<th>总Die</th>
+<th>单封装FP4</th>
+<th>单Die FP4</th>
+<th>HBM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blackwell</td>
+<td>2</td>
+<td>72</td>
+<td>~20P</td>
+<td>~10P</td>
+<td>192GB HBM3e</td>
+</tr>
+<tr>
+<td>Blackwell Ultra</td>
+<td>2</td>
+<td>72</td>
+<td>~30P</td>
+<td>~15P</td>
+<td>288GB HBM3e</td>
+</tr>
+<tr>
+<td>Rubin</td>
+<td>2</td>
+<td>72</td>
+<td>~100P</td>
+<td>~50P</td>
+<td>288GB HBM4</td>
+</tr>
+<tr>
+<td>Rubin Ultra</td>
+<td>2+2模块化</td>
+<td>576</td>
+<td>~104P</td>
+<td>~26P</td>
+<td>1TB HBM4e</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Rubin Ultra单Die算力（~26 PFLOPS）反而低于Rubin（~50 PFLOPS/Die）</strong>。原因：4-Die封装共享HBM4e接口和NVLink带宽，单Die算力密度被均摊。系统总算力提升更多来自规模扩展。</p>
+<p><strong>HBM4 的质变</strong>：Blackwell 架构 HBM3e 带宽8TB/s，Rubin 架构 HBM4 达22TB/s（2.75倍）。这个带宽跳跃才是Rubin单Die性能飞跃的关键推手——很多LLM算子在Decode阶段是Memory Bandwidth Bound，HBM带宽直接决定实际吞吐。</p>
+<h3 id="article-section-13">4.2 CPU：从Grace到Vera——Agentic AI时代的角色质变</h3>
+<p>Grace CPU定位从"GPU附属"转向"推理调度中枢"。Vera CPU核心数翻倍、内存带宽提升，支撑Dynamo Planner的实时决策、Smart Router的Radix Tree遍历、多agent并发编排。</p>
+<h3 id="article-section-14">4.3 LPU：Groq 3加冕——"第七成员"的推理专用引擎</h3>
+<p>LPU不是GPU替代品，而是推理专用加速层。GPU的HBM容量和计算密度适合Prefill/Attention；LPU的SRAM带宽（150TB/s/芯片，约7倍HBM4）适合FFN Decode。通过Dynamo编排，AFD（Attention-FFN分离）将推理拆分到两种硬件上。</p>
+<h3 id="article-section-15">4.4 系统设计比率演进：Roofline模型下的硬件耦合逻辑</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>比率</th>
+<th>Hopper</th>
+<th>Blackwell</th>
+<th>Rubin</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM/算力(FP8)</td>
+<td>~597</td>
+<td>~563</td>
+<td>~1136 FLOPs/Byte</td>
+<td>↑ 恶化</td>
+</tr>
+<tr>
+<td>HBM/NVLink</td>
+<td>3.7x</td>
+<td>4.4x</td>
+<td>6.1x</td>
+<td>↑ 恶化</td>
+</tr>
+<tr>
+<td>L2/专家权重</td>
+<td>0.06%</td>
+<td>0.05%</td>
+<td>0.06%</td>
+<td>→ 停滞</td>
+</tr>
+</tbody>
+</table></div>
+<h4>设计哲学总结：一个耦合优化问题</h4>
+<p>把三个比率放在一起看，NVIDIA 的系统设计逻辑是：</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/decode-bottleneck-chain.png" alt="推理瓶颈因果链：算术强度→Memory Bound→带宽补偿方案→MoE通信优化" loading="lazy" decoding="async" width="1920" height="2302" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-b5ca023ab3683cec-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-b5ca023ab3683cec-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-b5ca023ab3683cec-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/decode-bottleneck-chain.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>推理瓶颈因果链：算术强度→Memory Bound→带宽补偿方案→MoE通信优化</figcaption></figure>
+<p><strong>没有哪个参数是独立优化的。</strong> HBM 带宽决定了 Decode 性能的天花板，NVLink 带宽决定了 EP 的可行宽度，L2 Cache 决定了高频专家的复用效率，FP4/NVFP4 是所有带宽约束的统一补偿方案。NVIDIA 每一代都在这个耦合系统中找最优平衡点。</p>
+<p>理解了这套逻辑，再看前面的表格就不是一堆孤立的数字，而是一个精密耦合的工程设计——每个参数的变化都有"因为...所以..."的因果链。</p>
+<hr />
+<h2 id="article-section-16">五、实测数据演进：从 H100 到 GB300 NVL72，推理性能的量化跨越</h2>
+<p>这一章是本文最重要的新增内容。之前分析的都是规格和推算，现在用实际测试数据验证理论预期。</p>
+<h3 id="article-section-17">5.1 跨代推理性能对比（第三方基准）</h3>
+<p>以下数据来自 SemiAnalysis InferenceMAX 报告、CoreWeave 实测、MLPerf Inference v5.1/v6.0，测试模型为 DeepSeek-R1 671B（MoE架构）。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>H100 HGX 8卡</th>
+<th>GB200 NVL72</th>
+<th>GB300 NVL72</th>
+<th>提升倍数(vs H100)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单GPU吞吐(DeepSeek-R1)</strong></td>
+<td>~1.2 tok/s/GPU</td>
+<td>~75 tok/s/GPU</td>
+<td>~226 tok/s/GPU</td>
+<td><strong>188x</strong>(GB300)</td>
+</tr>
+<tr>
+<td><strong>FP4 vs FP8</strong></td>
+<td>FP8</td>
+<td>FP8</td>
+<td>FP4</td>
+<td>FP4额外2x</td>
+</tr>
+<tr>
+<td><strong>并行策略</strong></td>
+<td>TP16</td>
+<td>EP64</td>
+<td>EP64+PD分离+Wide-EP</td>
+<td>策略演进</td>
+</tr>
+<tr>
+<td><strong>NVLink域</strong></td>
+<td>8 GPU</td>
+<td>72 GPU</td>
+<td>72 GPU</td>
+<td>域扩大9x</td>
+</tr>
+<tr>
+<td><strong>HBM容量/GPU</strong></td>
+<td>80GB</td>
+<td>192GB</td>
+<td>288GB</td>
+<td>3.6x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>数据来源与解读</strong>：</p>
+<ol>
+<li>
+<p><strong>H100基线</strong>：~1.2 tok/s/GPU，TP16意味着16卡张量并行，需要4个8卡节点通过IB互联。All-to-all通信跨IB网络，延迟是主要瓶颈。MoE的Expert Parallelism在8卡域内无法有效展开——256个专家分配到16个GPU上每个GPU承载16个专家，Expert All-to-All的通信量巨大。</p>
+</li>
+<li>
+<p><strong>GB200 NVL72</strong>：~75 tok/s/GPU [SemiAnalysis/Signal65]，这是在FP8精度、EP64并行策略下的数据。75 tok/s/GPU × 72 GPU = 5400 tok/s 整机吞吐。性能提升来自三个因素：</p>
+<ul>
+<li><strong>NVLink域从8→72</strong>：EP通信不再经过IB网络，all-to-all延迟从毫秒级降到微秒级</li>
+<li><strong>HBM 80→192GB</strong>：可容纳更大的KV Cache，减少offload</li>
+<li><strong>30TB共享内存</strong>：CPU+GPU统一寻址，KV Cache卸载路径更短</li>
+</ul>
+</li>
+<li>
+<p><strong>GB300 NVL72</strong>：~226 tok/s/GPU [SGLang/NVIDIA联合测试]，FP4精度，ISL=128K/OSL=8K。226 tok/s/GPU × 72 = 16,272 tok/s 整机吞吐。相比GB200提升3倍，来源：</p>
+<ul>
+<li><strong>FP4 vs FP8</strong>：算力翻倍（Blackwell Ultra原生支持FP4 Tensor Core）</li>
+<li><strong>288GB HBM3e</strong>：更多显存容纳更长上下文+更多并发，128K上下文不再是瓶颈</li>
+<li><strong>FMHA kernel优化</strong>：注意力计算效率提升1.35倍 [SGLang]</li>
+<li><strong>PD分离+Wide-EP</strong>：Dynamo编排下的解耦推理（详见5.2节）</li>
+</ul>
+</li>
+<li>
+<p><strong>MLPerf Inference v6.0纪录</strong>：GB300 NVL72在DeepSeek-R1服务器端测试中达到<strong>8064 tokens/sec/GPU</strong> [MLPerf v6.0]。注意这个数字和226的差异——MLPerf使用的是离线/服务器端场景，可能采用不同的batch策略和ISL/OSL配置。MLPerf v5.1→v6.0单版本提升就达2.77倍，说明软件优化（TensorRT-LLM内核融合+Dynamo PD分离）的贡献巨大。</p>
+</li>
+</ol>
+<h3 id="article-section-18">5.2 软件栈的代际演进</h3>
+<p><strong>硬件规格的提升只是故事的一半</strong>。从H100到GB300，软件栈的演进同样关键——甚至在某些场景下，软件优化的贡献超过了硬件升级。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>软件能力</th>
+<th>H100 时代(2023)</th>
+<th>GB200 时代(2024)</th>
+<th>GB300 时代(2025-26)</th>
+<th>Vera Rubin(2026H2)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推理引擎</strong></td>
+<td>TensorRT-LLM初版</td>
+<td>TensorRT-LLM成熟</td>
+<td>TRT-LLM + vLLM + SGLang</td>
+<td>同左</td>
+</tr>
+<tr>
+<td><strong>解耦推理</strong></td>
+<td>无</td>
+<td>无</td>
+<td>Dynamo PD分离</td>
+<td>Dynamo 1.0 AFD</td>
+</tr>
+<tr>
+<td><strong>KV Cache管理</strong></td>
+<td>GPU显存内</td>
+<td>显存+CPU offload</td>
+<td>分布式KV Cache Pool</td>
+<td>多级存储卸载</td>
+</tr>
+<tr>
+<td><strong>并行策略</strong></td>
+<td>TP8</td>
+<td>TP+PP+DP</td>
+<td>+Wide-EP+Chunked-PP</td>
+<td>+AFD(GPU+LPU)</td>
+</tr>
+<tr>
+<td><strong>精度</strong></td>
+<td>FP16/BF16</td>
+<td>FP8</td>
+<td>FP8+FP4</td>
+<td>NVFP4</td>
+</tr>
+<tr>
+<td><strong>路由</strong></td>
+<td>Round-robin</td>
+<td>负载均衡</td>
+<td>LLM感知智能路由</td>
+<td>拓扑感知路由</td>
+</tr>
+<tr>
+<td><strong>GPU调度</strong></td>
+<td>静态分配</td>
+<td>静态分配</td>
+<td>动态Planner</td>
+<td>动态+跨硬件</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键洞察：从GB200到GB300，硬件规格增量不大（FP4支持+HBM容量+CX-8），但推理性能提升了3倍。</strong> 这个3倍主要来自软件：Dynamo的PD分离、Wide-EP、Chunked-PP、FMHA kernel优化。这是典型的"硬件定义天花板，软件决定实际性能"的案例。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-30x-performance.png" alt="DeepSeek-R1 671B 在 GB200 NVL72 上 Dynamo 解耦推理 vs 传统批处理的吞吐对比 — 30倍性能提升" loading="lazy" decoding="async" width="1920" height="1990" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-38f62680fbcb8100-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-38f62680fbcb8100-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-38f62680fbcb8100-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-30x-performance.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>DeepSeek-R1 671B 在 GB200 NVL72 上 Dynamo 解耦推理 vs 传统批处理的吞吐对比 — 30倍性能提升</figcaption></figure>
+<h3 id="article-section-19">5.3 SemiAnalysis基准：30倍→100倍的完整曲线</h3>
+<p>SemiAnalysis InferenceX v2报告提供了最完整的跨代对比。核心结论：</p>
+<p><strong>黄仁勋在GTC 2024宣称的"30倍推理提升"确实保守了。</strong> 实测数据：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>对比场景</th>
+<th>基线</th>
+<th>GB300 NVL72性能</th>
+<th>倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP4 vs FP8(H100)</td>
+<td>H100 FP8</td>
+<td>GB300 FP4</td>
+<td><strong>~100x</strong></td>
+</tr>
+<tr>
+<td>FP8 vs FP8</td>
+<td>H100 FP8</td>
+<td>GB300 FP8</td>
+<td><strong>~65x</strong></td>
+</tr>
+<tr>
+<td>FP8 vs FP8(同样Dynamo)</td>
+<td>H100+Dynamo</td>
+<td>GB300+Dynamo</td>
+<td><strong>~30x</strong></td>
+</tr>
+<tr>
+<td>MoE场景 vs AMD</td>
+<td>MI355X</td>
+<td>GB300</td>
+<td><strong>~28x</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>但要注意场景依赖性。</strong> 100倍是"极端优化场景"——FP4精度、Wide-EP64、PD分离、128K长上下文。在短上下文（&lt;4K）、稠密模型、FP8精度下，提升倍数会显著收窄。</p>
+<p><strong>功耗效率的演进</strong>更有说服力：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>H100</th>
+<th>GB300 NVL72</th>
+<th>倍数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每Watt吞吐</td>
+<td>基线</td>
+<td>5x</td>
+<td>[NVIDIA官方]</td>
+</tr>
+<tr>
+<td>每token成本</td>
+<td>基线</td>
+<td>1/35</td>
+<td>[NVIDIA官方]</td>
+</tr>
+<tr>
+<td>vs AMD MI355X per token成本</td>
+<td>N/A</td>
+<td>1/15</td>
+<td>[Signal65]</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-20">5.4 一个 Token 的完整旅程：DeepSeek-R1 在 GB300 NVL72 上</h3>
+<p>前面列了数字，但读者可能仍然缺乏"体感"。让我们追踪一个 Agentic 推理请求的完整生命周期，看看每个环节的时间都花在哪里。</p>
+<p><strong>场景</strong>：用户发送第10轮对话，ISL=128K（含前9轮上下文），期望 OSL=500 tokens。模型 DeepSeek-R1 671B MoE，256个路由专家，top-8 路由。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/inference-timeline.png" alt="GB300 NVL72 推理请求时间线：从用户请求到流式输出的完整生命周期" loading="lazy" decoding="async" width="1920" height="2724" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-da38c4ab4b78bd01-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-da38c4ab4b78bd01-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-da38c4ab4b78bd01-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/inference-timeline.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>GB300 NVL72 推理请求时间线：从用户请求到流式输出的完整生命周期</figcaption></figure>
+<p><strong>从时间轴中可以读出的关键洞察：</strong></p>
+<ol>
+<li>
+<p><strong>Attention 是 Decode 的真正瓶颈</strong>（580μs vs FFN 44μs）。这是因为 KV Cache 随上下文长度线性增长，而 FFN 的专家权重大小固定。这解释了为什么 AFD（Attention-FFN 分离）有道理：把 Attention 留在 GPU（有 HBM 存 KV Cache），FFN 搬到 LPU（SRAM 带宽 7 倍于 HBM，FFN 纯权重加载极快）。</p>
+</li>
+<li>
+<p><strong>NVLink 带宽在 EP 场景下绰绰有余</strong>（Expert All-to-All 0.3μs vs HBM 加载 44μs）。这不是巧合——NVIDIA 故意将 NVLink 带宽设计为"远超 EP 通信需求"，确保 EP 不受互联瓶颈。真正的瓶颈永远在 HBM。</p>
+</li>
+<li>
+<p><strong>Smart Router 的 KV Cache 复用节省了 ~99% 的 Prefill 计算</strong>（增量 4K vs 全量 128K）。在 Agentic 场景下，10 轮对话的 Smart Router 复用可能将总 Prefill 时间从秒级降到毫秒级。</p>
+</li>
+<li>
+<p><strong>单个 Decode token 的理论下限约 624μs</strong>，但实测是 4.4ms/GPU（含 batch 调度）。差距来自 batch 合并、GPU 调度开销、以及 Continuous Batching 的排队等待。这意味着<strong>软件调度效率还有 ~7 倍的优化空间</strong>。</p>
+</li>
+</ol>
+<hr />
+<h2 id="article-section-21">六、软件栈深度解析：Dynamo 为什么是"AI工厂的操作系统"</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/pd-disaggregated-serving.png" alt="PD 分离 vs 传统推理 — 左侧为传统推理（Prefill+Decode同一GPU），右侧为解耦推理（Prefill和Decode分配到不同GPU组）" loading="lazy" decoding="async" width="1920" height="1968" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-40079d910fcb1800-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-40079d910fcb1800-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-40079d910fcb1800-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/pd-disaggregated-serving.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>PD 分离 vs 传统推理 — 左侧为传统推理（Prefill+Decode同一GPU），右侧为解耦推理（Prefill和Decode分配到不同GPU组）</figcaption></figure>
+<h3 id="article-section-22">6.1 从Triton到Dynamo：推理框架的范式转移</h3>
+<p>2018年NVIDIA发布Triton推理服务器时，AI推理还是"单GPU跑单模型"的世界。Triton解决了框架统一问题（TensorFlow/PyTorch/ONNX统一部署），但面对2025-2026年的推理场景——671B参数MoE模型跨72 GPU分布式推理——它力不从心。</p>
+<p><strong>根本差异</strong>：Triton管理的是"模型部署"，Dynamo管理的是"分布式推理编排"。具体来说：</p>
+<ul>
+<li>Triton：一个请求→一个GPU处理→返回结果。模型再大也只是多切几份</li>
+<li>Dynamo：一个请求→拆成Prefill+Decode两阶段→分配到不同GPU组→KV Cache在GPU间迁移→动态调整GPU分配→合并结果。每个阶段可以用不同的并行策略</li>
+</ul>
+<p>这种"拆请求"的能力是Dynamo的核心创新，也是NVIDIA称其为"AI工厂的操作系统"的原因——它不只是部署模型，而是编排整个推理流水线。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture.png" alt="NVIDIA Dynamo 架构 — Planner、Smart Router、KV Cache Manager、NIXL 四个核心组件及其与推理 Worker 的关系" loading="lazy" decoding="async" width="1920" height="1884" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e08a4885326aed5a-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e08a4885326aed5a-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-e08a4885326aed5a-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NVIDIA Dynamo 架构 — Planner、Smart Router、KV Cache Manager、NIXL 四个核心组件及其与推理 Worker 的关系</figcaption></figure>
+<h3 id="article-section-23">6.2 Dynamo架构：四个核心组件</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture-v2.png" alt="Dynamo 架构：四个核心组件及其与推理 Worker 的关系" loading="lazy" decoding="async" width="1920" height="1612" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-c9af7b9916afe7ed-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-c9af7b9916afe7ed-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-c9af7b9916afe7ed-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/dynamo-architecture-v2.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Dynamo 架构：四个核心组件及其与推理 Worker 的关系</figcaption></figure>
+<p><strong>1. Planner（GPU规划器）</strong></p>
+<p>这不是简单的负载均衡。Planner面临的核心问题是：<strong>每个请求的Prefill和Decode阶段负载极度不均匀。</strong></p>
+<p>举例：一个128K上下文的摘要请求（ISL=128K, OSL=500），Prefill需要处理128K token的计算密集型前向传播，Decode只需要逐个生成500个token。如果Prefill GPU和Decode GPU各分配一半，长输入请求会导致Prefill GPU积压，Decode GPU空闲。</p>
+<p>Planner的决策维度：</p>
+<ul>
+<li><strong>Prefill/Decode GPU比例</strong>：根据实时ISL/OSL分布动态调整</li>
+<li><strong>分离 vs 聚合</strong>：短输入请求（ISL&lt;2K）可能不需要PD分离，直接在一个GPU上聚合处理更高效</li>
+<li><strong>GPU数量弹性</strong>：请求高峰时临时分配更多GPU给Prefill，低谷时回收</li>
+</ul>
+<p>这个决策是<strong>实时</strong>的——Planner持续监控每个GPU的队列深度、KV Cache占用率、TTFT（首token延迟）、ITL（token间延迟），每秒可能做出数十次调度决策。</p>
+<p><strong>2. Smart Router（智能路由器）</strong></p>
+<p>传统负载均衡用round-robin或最少连接数路由。Dynamo的Smart Router不同：它用<strong>Radix Tree</strong>追踪所有GPU上的KV Cache内容，计算新请求与已有KV Cache的重叠度，将请求路由到KV Cache匹配度最高的GPU。</p>
+<p>为什么这很重要？考虑一个Agentic场景：用户与Agent进行了10轮对话，前9轮的KV Cache已经在GPU-7上。第10轮请求到达时，Smart Router将请求直接路由到GPU-7，复用已有的KV Cache，省去了重新计算前9轮上下文的计算量。</p>
+<p>NVIDIA给出的数据：在2节点HGX-H100（16 GPU）、DeepSeek-R1-Distill-Llama-70B、10万真实R1请求（平均ISL/OSL=4K/800）的测试中，Smart Router相比round-robin将响应时间显著缩短，KV Cache复用率提升数倍。[NVIDIA开发者博客]</p>
+<p><strong>3. KV Cache Manager（KV缓存管理器）</strong></p>
+<p>KV Cache是LLM推理中最大的内存消耗项。128K上下文、FP8精度、671B MoE模型——单请求的KV Cache可达数百MB到数GB。72个GPU上同时运行数百个请求，KV Cache总量可达数十到数百GB。</p>
+<p>KV Cache Manager实现三级存储层次：</p>
+<ul>
+<li><strong>GPU HBM</strong>（最快，最贵）：活跃请求的KV Cache</li>
+<li><strong>CPU内存</strong>（中等）：近期完成但可能复用的KV Cache</li>
+<li><strong>SSD/网络存储</strong>（最慢，最便宜）：长期存储但可能被复用的KV Cache（如system prompt）</li>
+</ul>
+<p>关键创新：KV Cache在三级存储间的迁移是<strong>异步</strong>的，不阻塞推理。GPU生成完token后，KV Cache在后台被搬到CPU内存；新请求到来时，如果KV Cache在CPU内存中，通过NVLink-C2C高速搬回GPU HBM。</p>
+<p>Grace CPU的NVLink-C2C带宽900GB/s（Vera提升到1.8TB/s），意味着1GB的KV Cache从CPU内存搬到GPU HBM只需~1ms（Grace）或~0.5ms（Vera）。这对性能几乎无感知。</p>
+<p><strong>4. NIXL（NVIDIA Inference Transfer Library）</strong></p>
+<p>NIXL是Dynamo中最低调但最关键的组件——它解决了"GPU间KV Cache高速传输"的问题。</p>
+<p>在PD分离架构中，Prefill完成后需要将KV Cache从Prefill GPU传到Decode GPU。如果这两个GPU在同一NVL72机架内，通过NVLink传输130TB/s，速度很快。但如果跨机架（Scale-Out场景），传统方法需要GPU→CPU内存→网卡→网络→网卡→CPU内存→GPU，多次拷贝。</p>
+<p>NIXL通过GPUDirect RDMA实现GPU→GPU直传，跳过CPU内存拷贝。结合CX-8的800Gb/s带宽，跨机架KV Cache传输延迟从毫秒级降到百微秒级。[NVIDIA开发者博客]</p>
+<h3 id="article-section-24">6.3 Dynamo在不同超节点上的表现差异</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>软件优化</th>
+<th>无NVL72(8卡)</th>
+<th>GB200 NVL72</th>
+<th>GB300 NVL72</th>
+<th>Vera Rubin NVL72</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>PD分离效果</strong></td>
+<td>有限(EP域小)</td>
+<td>显著(72卡EP域)</td>
+<td>3x于GB200</td>
+<td>更高(260TB/s)</td>
+</tr>
+<tr>
+<td><strong>Wide-EP</strong></td>
+<td>不可行(EP&gt;8需跨节点)</td>
+<td>EP64可行</td>
+<td>EP64+FP4</td>
+<td>EP72+NVFP4</td>
+</tr>
+<tr>
+<td><strong>KV Cache Offload</strong></td>
+<td>CPU内存有限</td>
+<td>30TB共享</td>
+<td>40TB共享</td>
+<td>更多+SSD层</td>
+</tr>
+<tr>
+<td><strong>Smart Router</strong></td>
+<td>8卡无需复杂路由</td>
+<td>72卡有必要</td>
+<td>72卡有必要</td>
+<td>576 Die必须有</td>
+</tr>
+<tr>
+<td><strong>Dynamo实测提升</strong></td>
+<td>~2x(Llama 70B)</td>
+<td>~30x(DeepSeek-R1)</td>
+<td>同左+FP4额外2x</td>
+<td>待验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心洞察：Dynamo的价值随超节点规模非线性增长。</strong> 在8卡HGX上，PD分离的收益有限——因为EP域太小，MoE的Expert All-to-All通信仍然要跨IB网络。在72卡NVL72上，EP64可以在NVLink域内完成，通信延迟降两个数量级，Dynamo的编排能力才真正发挥。</p>
+<p><strong>这意味着：NVL72的硬件优势不是独立的，而是与Dynamo耦合的。</strong> 没有Dynamo，NVL72只是一个更大的GPU池；有了Dynamo，72个GPU才真正"变成一个巨型GPU"。</p>
+<h3 id="article-section-25">6.4 SHARP：网络内计算的隐藏加速器</h3>
+<p>SHARP（Scalable Hierarchical Aggregation and Reduction Protocol）是NVSwitch中的硬件加速引擎，直接在交换机内执行all-reduce/broadcast等集合通信操作。</p>
+<p><strong>为什么这很重要？</strong> 以DeepSeek-R1的Expert Parallelism为例：</p>
+<p>256个专家分配到64个GPU（Wide-EP64），每次token路由需要all-to-all通信。传统方式：每个GPU发送64份梯度到所有其他GPU，总计64×64=4096次传输。SHARP方式：每个GPU发送1份到NVSwitch，NVSwitch在内部完成reduce，再广播结果——通信量减少约32倍。</p>
+<p>SHARP在NVLink 5时代已有，但NVLink 6交换机增强了SHARP引擎的吞吐量和支持的集合通信类型。在MoE推理场景中，SHARP对Expert All-to-All的加速效果可达2-4倍（取决于GPU数量和专家分配策略）。[NVIDIA]</p>
+<hr />
+<h2 id="article-section-26">七、功耗与散热：从冷板到微通道</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>单GPU功耗</th>
+<th>机架功耗</th>
+<th>散热方案</th>
+<th>每EFLOPS功耗</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Blackwell</td>
+<td>~1000W</td>
+<td>~120kW</td>
+<td>冷板式液冷</td>
+<td>167 kW/EFLOPS</td>
+</tr>
+<tr>
+<td>Blackwell Ultra</td>
+<td>~1400W</td>
+<td>~140-150kW</td>
+<td>冷板液冷+增强</td>
+<td>130 kW/EFLOPS</td>
+</tr>
+<tr>
+<td>Rubin</td>
+<td>~2000W</td>
+<td>~200kW</td>
+<td>全液冷+微通道冷板</td>
+<td>56 kW/EFLOPS</td>
+</tr>
+<tr>
+<td>Rubin Ultra</td>
+<td>~2000W+</td>
+<td>~400+kW</td>
+<td>全液冷+微通道+相变(可能)</td>
+<td>27 kW/EFLOPS</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>2000W/GPU是冷板式液冷的物理极限。</strong> 原因：</p>
+<p>芯片面积固定（~800mm²），热流密度 = 2000W / 800mm² ≈ 2.5 W/mm²。传统冷板的微通道只能覆盖芯片表面的一部分，边缘散热效率下降。</p>
+<p>超过这个阈值需要：</p>
+<ol>
+<li><strong>微通道盖板</strong>：在GPU盖板内加工微小流道（50-200μm），冷却液"贴身"带走热量。制造工艺类似半导体光刻，成本高但效果好——温度梯度从传统冷板的10-15°C降到5°C以内</li>
+<li><strong>冷板+浸没复合</strong>：冷板带走~60%，氟化液浸没带走~40%。浸没冷却的沸点冷却（两相浸没）在芯片表面形成气泡带走热量，散热效率极高但氟化液成本昂贵（3M Novec系列约$500/L）</li>
+<li><strong>相变冷却</strong>：低沸点介质（电子氟化液）在芯片表面蒸发吸热。蒸气上升→冷凝→回流，形成自循环。无需泵驱动，但系统设计复杂度大幅提升</li>
+</ol>
+<p>Rubin Ultra散热方案尚未完全公开，多供应链信源指向<strong>微通道+相变</strong>复合方案。[第三方，未验证]</p>
+<p><strong>一个值得计算的数据</strong>：Vera Rubin NVL72 机架~200kW，假设PUE=1.1，机房需提供~220kW电力和冷却能力。Rubin Ultra NVL576 机架~400+kW，如果PUE不变，单个机柜需要~440kW——这已经是一个中型企业数据中心的总功率。<strong>超节点的功耗增长正在逼近基础设施极限。</strong></p>
+<p>微软Azure已部署全球首个GB300 NVL72生产集群——64组液冷机架，4608个Blackwell Ultra GPU。[第三方] 要部署等量Rubin机架，功耗将从~9MW增至~13MW，对现有数据中心的供电和散热系统构成巨大压力。</p>
+<p><strong>从能效角度看好消息是</strong>：每EFLOPS功耗从Blackwell的167kW降到Rubin Ultra的27kW（6倍改善）。但绝对功耗增长速度（120→400kW）超出了多数数据中心的承受能力。<strong>AI数据中心的建设速度正在被供电基础设施拖后腿。</strong></p>
+<hr />
+<h2 id="article-section-27">八、NVL144去哪了？一个被跳过的超节点</h2>
+<p>这是超节点演进中最容易被忽略的转折点。</p>
+<p>2025年10月GTC DC大会，NVIDIA宣布Vera Rubin NVL144——144 GPU的双机架NVLink域。官方规格：3.5 EFLOPS FP4推理，75TB高速存储，NVLink+CX9通信带宽分别260TB/s和28.8TB/s。</p>
+<p>但在GTC 2026（2026年3月）路线图中，<strong>NVL144被降级为"双NVL72并联"方案</strong>，而非独立单机架产品。</p>
+<p><strong>我的判断：两个原因。</strong></p>
+<p><strong>物理约束</strong>：224G SerDes在铜缆上的传输距离极限约2米（vs 200G的2-3米）。NVL144需要双机架NVLink域，意味着铜缆要跨越两个机架间的距离（至少0.5-1米的走线+连接器）。在224G速率下，这个距离的信号完整性无法保证。即使使用PCB内嵌铜走线（Vera Rubin NVL72方案），跨机架连接仍然需要某种外部电缆或连接器。</p>
+<p><strong>产品逻辑</strong>：客户可以直接买两台NVL72，通过CX-9 InfiniBand（1.6Tb/s）互联，实现近乎等价的Scale-Out性能。独立NVL144需要额外的NVLink跨机架交换硬件（成本高、可靠性风险大），但性能增益有限——不值得为此开发一个独立产品。</p>
+<p><strong>更深层的产品节奏含义</strong>：NVIDIA选择了"跳过中间态，等待终局方案"。真正的Scale-Up扩展被推迟到Rubin Ultra NVL576——通过正交背板在单机柜内实现576-Die互联，完全绕过跨机架铜缆。这意味着：</p>
+<ul>
+<li><strong>NVL72 是唯一成熟的Scale-Up单元</strong>，在Blackwell和Rubin两代都保持72-GPU规模</li>
+<li><strong>NVL576 是NVIDIA对Scale-Up扩展的终极回答</strong>，但需要等到2027H2</li>
+<li><strong>中间的Scale-Out（CX-9 InfiniBand/Spectrum-X）在2026-2027年承担大部分多机架扩展任务</strong></li>
+</ul>
+<p>这对客户的影响：2026-2027年，你的选择是"单NVL72"或"多NVL72+InfiniBand"。没有"单NVL144"这个选项。</p>
+<hr />
+<h2 id="article-section-28">九、Vera Rubin POD：五种机架构成一台超级计算机</h2>
+<p>GTC 2026披露的Vera Rubin POD是超节点概念的终极形态——<strong>5种专用机架组成一台AI超级计算机</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>机架类型</th>
+<th>角色</th>
+<th>核心组件</th>
+<th>关键能力</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVL72机架</td>
+<td>计算引擎</td>
+<td>72 Rubin GPU + 36 Vera CPU</td>
+<td>训练+Prefill+Attention</td>
+</tr>
+<tr>
+<td>LPX机架</td>
+<td>推理加速</td>
+<td>256 Groq 3 LPU</td>
+<td>Decode FFN+Speculative Decoding</td>
+</tr>
+<tr>
+<td>STS存储机架</td>
+<td>KV Cache扩展</td>
+<td>BlueField-4 DPU + SSD</td>
+<td>推理上下文记忆存储</td>
+</tr>
+<tr>
+<td>XTS机架(以太网)</td>
+<td>Scale-Out扩展</td>
+<td>Spectrum-X以太网交换</td>
+<td>跨POD以太网互联</td>
+</tr>
+<tr>
+<td>XTS机架(IB)</td>
+<td>IB扩展</td>
+<td>Quantum-X800 IB交换</td>
+<td>跨POD InfiniBand互联</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>完整POD规格</strong>：40机架，~20000 Die，60 EFLOPS，10 PB/s扩展带宽，~1.2万亿个晶体管。[官方]</p>
+<p>这不是"超节点"——这是一台<strong>AI超级计算机</strong>。NVIDIA从"卖GPU芯片"到"卖AI超级计算机"的产品形态转变，在POD架构中体现得最清晰。</p>
+<p><strong>Dynamo软件栈</strong>是串联这一切的关键——它负责将推理请求拆分为Prefill（→NVL72）和Decode（→LPX），管理KV Cache的卸载和共享（→STS），协调跨POD的负载均衡（→XTS）。没有Dynamo，这五种机架只是互不相干的硬件。有了Dynamo，它们是一个有机整体。</p>
+<p><strong>POD对软件栈的要求远超当前Dynamo能力。</strong> AFD（Attention-FFN Disaggregation）需要跨GPU和LPU两种异构硬件编排推理流水线，这在2026年仍处于早期阶段。Dynamo 1.0支持PD分离和Wide-EP，但AFD跨硬件编排是Vera Rubin量产后才能真正考验的能力。</p>
+<h3 id="article-section-29">9.1 AFD 实战：一个跨三种硬件的推理请求</h3>
+<p><strong>场景</strong>：同一个 Agentic 请求（ISL=128K, OSL=500），但这次跑在完整的 Vera Rubin POD 上——NVL72 做 Attention，LPX 做 FFN Decode，STS 做 KV Cache 长期存储。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/afd-cross-hardware-flow.png" alt="AFD 实战：跨 NVL72 + LPX + STS 三种硬件的推理请求完整流程" loading="lazy" decoding="async" width="1920" height="2374" srcset="/media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-6412d5b649d26f79-640.webp 640w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-6412d5b649d26f79-960.webp 960w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/image.locsic-6412d5b649d26f79-1440.webp 1440w, /media/articles/nvidia-supernode-evolution-nvl72-to-nvl576/afd-cross-hardware-flow.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AFD 实战：跨 NVL72 + LPX + STS 三种硬件的推理请求完整流程</figcaption></figure>
+<p><strong>AFD 的关键洞察：</strong></p>
+<ol>
+<li>
+<p><strong>Attention 停在 GPU，FFN 搬到 LPU，原因不在于"哪个更快"，而在于数据特征。</strong> KV Cache 随上下文线性增长（128K→256GB），只有 GPU 的 HBM（288GB/Rubin）能存下；FFN 专家权重固定大小（44MB/专家），LPU 的 SRAM（0.5GB/LPU）+ DDR（256GB/Tray）足够。<strong>数据特征决定硬件选择，不是反过来。</strong></p>
+</li>
+<li>
+<p><strong>AFD 的额外传输开销（~10μs/token 以太网）相对 Attention 延迟（~580μs）可忽略。</strong> 这意味着 AFD "几乎免费"——开销不到 2%。但前提是有足够的网络带宽和低延迟以太网（Spectrum-X）。</p>
+</li>
+<li>
+<p><strong>Speculative Decoding 是 LPU 的杀手级能力。</strong> LPU 的确定性执行（没有 GPU 的 warp divergence 和缓存抖动）使得一次前向传播的时间完全确定，可以精确预测哪个候选 token 会被接受。GPU 做不到这一点——其执行时间的方差（变异系数 CV≈0.3-0.5）使得投机解码的效率大打折扣。</p>
+</li>
+</ol>
+<p><strong>AFD 跨硬件编排的工程挑战：</strong> 上面描述的流程需要 Dynamo 同时管理 CUDA（GPU）和 Groq 编译器（LPU）两种编程模型，在运行时动态选择目标硬件并管理跨硬件数据传输。Dynamo 1.0 支持 PD 分离和 Wide-EP，但 AFD 跨硬件编排是 Vera Rubin 量产后才能真正考验的能力——这是 NVIDIA 收购 Groq 后最大的软件工程挑战。</p>
+<hr />
+<h2 id="article-section-30">十、风险、挑战与反面论证</h2>
+<h3 id="article-section-31">10.1 正交背板不是万能药</h3>
+<p><strong>可维护性倒退</strong>是最大的问题。铜缆架构中，任一链路故障可以定位到具体铜缆并更换（耗时但可行）。正交背板中，Mezzanine连接器焊点或内部走线故障→<strong>整柜返厂</strong>。在一个144封装的机柜中，这意味着144个GPU同时不可用，直到维修完成。</p>
+<p>这是否可接受取决于MTBF。NVIDIA官方没有公布NVL576的MTBF预期，但考虑到576 Die+数千连接器+78层PCB的系统复杂度，行业估算首次系统级MTBF可能在5000-10000小时范围。[第三方，不确定] 如果按8000小时MTBF计算，一个1000柜的AI工厂每月平均会有~90次需要整柜返厂的故障事件。这个数量级是否可接受？需要看维修时间（MTTR）和冗余设计。</p>
+<p><strong>产能瓶颈</strong>：M9 CCL（生益科技、台光电子）+ Q布（菲利华70%份额）+ HVLP4铜箔（德福科技等）的全球产能有限。国金证券研报指出，供需失衡预计持续到2027年。这意味着Rubin Ultra NVL576的交付节奏可能不是由芯片产能决定，而是由PCB产能决定——这在NVIDIA历史上是第一次"非芯片因素决定交付"。</p>
+<h3 id="article-section-32">10.2 "8年1000倍"的基线问题</h3>
+<p>NVIDIA宣称"8年1000倍算力增长"。但拆解这个数字：</p>
+<ul>
+<li><strong>数据格式变化</strong>：FP16→FP8→FP4，每次"精度降级"名义上算力翻倍。但这不是"同一计算更快"，而是"用更少的位数近似同一结果"</li>
+<li><strong>多Die封装</strong>：Blackwell从1-Die→2-Die（算力翻倍但晶体管翻倍），Rubin Ultra→4-Die（同理）</li>
+<li><strong>系统规模</strong>：NVL72→NVL576，Die数增8倍</li>
+</ul>
+<p>如果看**单Die、同精度（FP8）**的实际性能提升：Hopper→Blackwell约1.5-2x（TSMC 4N→4NP制程红利有限），Blackwell→Rubin约3-3.5x（TSMC 4NP→N3P + HBM4 + 架构优化）。真正的单Die代际提升在2-3倍范围，远低于"1000倍"暗示的年化增速。</p>
+<p>这不是说NVIDIA在造假——系统级算力确实在快速增长。但增长的主要来源正在从"芯片更强"转向"系统更大+精度更低"。</p>
+<p><strong>实测数据也印证了这一点</strong>：从H100到GB300 NVL72的100倍提升中，FP4贡献2x、NVLink域扩大贡献~5x（EP效率）、Dynamo PD分离贡献~3x、HBM容量/带宽贡献~3x。硬件和软件各占约一半功劳。</p>
+<h3 id="article-section-33">10.3 光子学才是终局</h3>
+<p>Intel SC25报告明确指出：<strong>2028年是铜缆的终局</strong>。NVL576的正交背板本质是"用PCB铜走线替代铜缆"——<strong>仍然是铜</strong>。</p>
+<p>NVIDIA已在Spectrum-X交换机中引入200G硅光CPO（共封装光学），但尚未扩展到GPU间NVLink域。Feynman 架构（2028年量产）预计将NVLink的LPU C2C总线切换到CPO架构。[第三方，基于NVIDIA路线图推演]</p>
+<p>如果成真，正交背板可能<strong>只存在一代</strong>（Rubin Ultra）就被光子互联取代。这意味着78层M9 PCB正交背板的高额投资，其产品生命周期可能只有1-2年。</p>
+<p>但CPO本身也有风险：硅光的耦合效率、封装良率、功耗（激光器阵列的功耗不容忽视）、成本（目前CPO模块单价远高于铜互联）都是未解的工程挑战。</p>
+<h3 id="article-section-34">10.4 功耗墙仍然无解</h3>
+<p>从NVL72到NVL576，机架功耗~120→400+kW（3.3倍）。按此趋势：</p>
+<ul>
+<li>Feynman 架构（~2028）：可能达到1MW/机柜</li>
+<li>这已接近中型数据中心总功率</li>
+<li>北美数据中心电力和选址瓶颈日益突出</li>
+<li>微软、Google、Meta等已在核能、地热等非常规能源上布局</li>
+</ul>
+<p><strong>性能提升的边际成本正在急剧上升。</strong> 每EFLOPS的功耗从Blackwell的~120kW/0.72EFLOPS = 167kW/EFLOPS变为Rubin Ultra的~400kW/15EFLOPS = 27kW/EFLOPS。看起来能效在提升（6倍），但绝对功耗的增长速度超出了大多数数据中心的承受能力。</p>
+<h3 id="article-section-35">10.5 软件栈的成熟度风险</h3>
+<p>Dynamo在GB300 NVL72上的表现已经过验证（30倍提升），但AFD（Attention-FFN Disaggregation）跨GPU+LPU的编排还处于早期。几个具体风险：</p>
+<ol>
+<li><strong>异构编排复杂度</strong>：GPU和LPU的编程模型完全不同（CUDA vs Groq编译器），Dynamo需要在运行时动态选择目标硬件并管理跨硬件的KV Cache传输</li>
+<li><strong>AFD的适用场景有限</strong>：只有推理场景受益，训练不需要LPU。这限制了LPX机架的利用率——如果推理负载不足，256个LPU处于空闲状态</li>
+<li><strong>开放生态竞争</strong>：vLLM、SGLang等开源框架也在快速发展PD分离和Wide-EP能力。如果社区方案在特定场景达到Dynamo 80%的性能，部分客户可能选择不绑定NVIDIA全栈</li>
+</ol>
+<hr />
+<h2 id="article-section-36">十一、总结与判断</h2>
+<h3 id="article-section-37">核心结论</h3>
+<ol>
+<li>
+<p><strong>铜缆时代已进入倒计时。</strong> NVL72是铜缆巅峰，NVL576的正交背板是铜的最后一次大规模应用。正交背板本质上是"铜走线替代铜缆"，仍然是铜。2028年后光子学将接管核心互联。</p>
+</li>
+<li>
+<p><strong>超节点扩展从"加机架"转向"加Die"。</strong> NVL576的576个Die在物理上仍在单机柜内。NVIDIA的扩展策略是提升单柜密度，而非增加柜间互联。这是一个根本性的架构哲学转变。</p>
+</li>
+<li>
+<p><strong>GPU+CPU+LPU三芯片架构已成型。</strong> GPU负责训练+Prefill，CPU负责编排+存储管理，LPU负责低延迟Decode。这不是硬件叠加，而是系统级任务解耦。AFD架构只对Agentic推理有意义——训练仍纯GPU。</p>
+</li>
+<li>
+<p><strong>软件栈与硬件同等重要。</strong> 从H100到GB300的100倍推理提升中，Dynamo PD分离、Wide-EP、Smart Router等软件优化贡献了约一半。硬件定义天花板，软件决定实际性能。NVL72的硬件优势与Dynamo耦合——没有Dynamo，NVL72只是一个更大的GPU池。</p>
+</li>
+<li>
+<p><strong>NVL144被跳过，说明跨机架铜缆扩展在224G SerDes时代不经济。</strong> NVIDIA选择等待正交背板（Rubin Ultra）和CPO（Feynman）解决Scale-Up扩展。2026-2027年，NVL72是唯一成熟的Scale-Up单元。</p>
+</li>
+<li>
+<p><strong>功耗和供应链是比算力更大的挑战。</strong> 400+kW/机柜散热、M9 PCB产能瓶颈、Q布供给限制，这些"非技术"因素可能比芯片设计更影响交付节奏。</p>
+</li>
+<li>
+<p><strong>"8年1000倍"的基线需要审慎看待。</strong> 系统级算力确实快速增长，但主要来源正从"芯片更强"转向"系统更大+精度更低+软件更优"。单Die、同精度的实际代际提升在2-3倍。</p>
+</li>
+</ol>
+<h3 id="article-section-38">什么条件下这些判断会错</h3>
+<ul>
+<li>如果CPO量产良率远低于预期，正交背板可能延续到Feynman 架构</li>
+<li>如果HBM4e产能无法支撑NVL576的1TB/GPU配置，Rubin Ultra规格可能缩水</li>
+<li>如果推理专用ASIC（Google TPU、AWS Trainium）在特定场景性价比超过LPU，AFD架构推广受阻</li>
+<li>如果功耗增长速度超过数据中心建设速度，NVIDIA可能被迫推出"低功耗版"超节点</li>
+<li>如果vLLM/SGLang等开源方案在PD分离和Wide-EP上追赶太快，Dynamo的绑定优势可能被削弱</li>
+<li>如果Rubin Ultra的2+2模块化封装在系统级PCB上引入过多信号完整性问题，可能回退到单封装4-Die方案（但良率风险更高）</li>
+</ul>
+<h3 id="article-section-39">下一个观察节点</h3>
+<ul>
+<li><strong>✅ 2026-05-20：NVIDIA Q1 FY2027 财报已发布</strong> — 核心数据如下：
+<ul>
+<li><strong>总营收 $81.6B</strong>（YoY +85%，QoQ +20%），超指引上限 $78B</li>
+<li><strong>数据中心 $75.2B</strong>（YoY +92%），计算 $60.4B + 网络 $14.8B（YoY <strong>+199%</strong>，NVLink 爆发验证了文章对互联价值的判断）</li>
+<li><strong>Q2 指引 $91B ±2%</strong>，不含中国数据中心收入</li>
+<li><strong>Vera Rubin</strong>：Jensen 称 "off to a tremendous start"，预期比 Grace Blackwell 更成功，<strong>全程供不应求</strong></li>
+<li><strong>Vera CPU</strong>：CFO Kress 称打开 $2000亿 CPU 市场，今年目标 $200亿 CPU 收入</li>
+<li><strong>Groq LPU</strong>：Jensen 明确定位为 <strong>"niche product"</strong>——"throughput is low, use case is not broad"（参见 4.3 节更新）</li>
+<li><strong>报告结构重组</strong>：新分为 Hyperscale（$38B）+ ACIE（$37B）+ Edge（$6.4B），Hyperscaler 占数据中心收入约一半</li>
+<li><strong>中国断供</strong>：4月被通知出口需许可证，Q2 指引不含中国数据中心收入</li>
+</ul>
+</li>
+<li><strong>2026-06-01~05</strong>：Computex / GTC Taipei——更多Rubin架构细节、软件栈更新</li>
+<li><strong>2026H2</strong>：Vera Rubin NVL72量产交付——Dynamo 1.0在260TB/s NVLink域上的实测表现</li>
+<li><strong>2027H2</strong>：Rubin Ultra NVL576预期量产——正交背板方案首次实战、AFD跨硬件编排验证</li>
+</ul>
+<hr />
+<h2 id="article-section-40">附录A：配图索引</h2>
+<p>以下图片来自 NVIDIA 官方或权威技术媒体，对应文章各章节。</p>
+<h3 id="article-section-41">图1：GB200 NVL72 机架实物图（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：二.1 GB200 NVL72：铜缆的巅峰</p>
+<p>来源：NVIDIA 官方产品页</p>
+<ul>
+<li><a href="https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/gb200-nvl2/gb200-nvl72-datacenter-vid-thumb.jpg" target="_blank" rel="noopener noreferrer">https://www.nvidia.com/content/dam/en-zz/Solutions/data-center/gb200-nvl2/gb200-nvl72-datacenter-vid-thumb.jpg</a></li>
+<li>NVIDIA 开发者博客：<a href="https://developer.nvidia.cn/zh-cn/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/" target="_blank" rel="noopener noreferrer">https://developer.nvidia.cn/zh-cn/blog/nvidia-gb200-nvl72-delivers-trillion-parameter-llm-training-and-real-time-inference/</a></li>
+</ul>
+<blockquote>
+<p>官方图中可清晰看到18个计算托盘（前部蓝色区域）、9个NVLink交换托盘（中部）和后部Cable Cartridge铜缆托盘。</p>
+</blockquote>
+<h3 id="article-section-42">图2：GB200 NVL72 计算托盘内部（ServeTheHome 拍摄）</h3>
+<p><strong>对应章节</strong>：二.1 计算托盘结构</p>
+<p>来源：知乎用户 @Matebook X Pro 解析文章</p>
+<ul>
+<li><a href="https://picx.zhimg.com/v2-15513f7406545571338eb762587f3c9e6_r.jpg" target="_blank" rel="noopener noreferrer">https://picx.zhimg.com/v2-15513f7406545571338eb762587f3c9e6_r.jpg</a> （计算托盘实物标注）</li>
+<li><a href="https://pic3.zhimg.com/v2-38d1bb74f556fa9268b25ff1bf05d428_r.jpg" target="_blank" rel="noopener noreferrer">https://pic3.zhimg.com/v2-38d1bb74f556fa9268b25ff1bf05d428_r.jpg</a> （NVL72 整体架构）</li>
+</ul>
+<blockquote>
+<p>可以看到每托盘2×Grace CPU + 4×Blackwell GPU的布局，以及液冷板接口。</p>
+</blockquote>
+<h3 id="article-section-43">图3：NVLink 5 互连拓扑（NVIDIA 官方 GTC 2024）</h3>
+<p><strong>对应章节</strong>：三.1 NVLink 5（Blackwell 架构）</p>
+<p>来源：知乎分析</p>
+<ul>
+<li><a href="https://pic2.zhimg.com/v2-56871b2d4563e2539c388c7464311dd_r.jpg" target="_blank" rel="noopener noreferrer">https://pic2.zhimg.com/v2-56871b2d4563e2539c388c7464311dd_r.jpg</a> （NVLink 互连拓扑图）</li>
+</ul>
+<blockquote>
+<p>展示72 GPU与18 NVSwitch构成的完全二分图拓扑。</p>
+</blockquote>
+<h3 id="article-section-44">图4：GB300 NVL72 架构（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：二.2 GB300 NVL72</p>
+<p>来源：NVIDIA 官方产品页</p>
+<ul>
+<li><a href="https://www.nvidia.com/content/nvidiaGDC/tw/zh_TW/data-center/gb300-nvl72/_jcr_content/root/responsivegrid/nv_container/nv_container_1005881640/nv_image.coreimg.100.1070.jpeg/1742881412814/blackwell-ultra-ai-factory-output-2560-1440.jpeg" target="_blank" rel="noopener noreferrer">https://www.nvidia.com/content/nvidiaGDC/tw/zh_TW/data-center/gb300-nvl72/_jcr_content/root/responsivegrid/nv_container/nv_container_1005881640/nv_image.coreimg.100.1070.jpeg/1742881412814/blackwell-ultra-ai-factory-output-2560-1440.jpeg</a></li>
+</ul>
+<h3 id="article-section-45">图5：Vera Rubin NVL72 机架（NVIDIA GTC 2026）</h3>
+<p><strong>对应章节</strong>：二.3 Vera Rubin NVL72：无缆化开端</p>
+<p>来源：ServeTheHome / NVIDIA GTC 2026</p>
+<ul>
+<li><a href="https://xqimg.imedao.com/19cf90941087c72a3f826a4c.jpeg!800.jpg" target="_blank" rel="noopener noreferrer">https://xqimg.imedao.com/19cf90941087c72a3f826a4c.jpeg!800.jpg</a></li>
+<li>图中左侧为Vera Rubin计算托盘（带4颗黄色HBM），右侧灰色板为正交背板(Midplane)</li>
+</ul>
+<h3 id="article-section-46">图6：Rubin Ultra NVL576 正交背板实物（NVIDIA GTC 2026 黄仁勋展示）</h3>
+<p><strong>对应章节</strong>：二.4 Rubin Ultra NVL576：正交背板革命</p>
+<p>来源：雪球用户 ServeTheHome 转载 NVIDIA GTC 2026 照片</p>
+<ul>
+<li>正交背板（Midplane）实物：黄仁勋在 GTC 2026 上展示的灰色巨大PCB板</li>
+<li>NVL576 Kyber 机架前视图：4个Canister区域，每区域18个计算节点</li>
+<li>ServeTheHome 原文：<a href="https://www.servethehome.com/the-nvidia-rubin-nvl576-kyber-midplane-is-huge/" target="_blank" rel="noopener noreferrer">https://www.servethehome.com/the-nvidia-rubin-nvl576-kyber-midplane-is-huge/</a></li>
+</ul>
+<p>来源：CSDN 架构解析（含NVIDIA官方架构图）</p>
+<ul>
+<li>NVL576 正交架构对比图：<a href="https://i-blog.csdnimg.cn/img_convert/25b6718085d5175faeea5f3cf500e9de.jpeg" target="_blank" rel="noopener noreferrer">https://i-blog.csdnimg.cn/img_convert/25b6718085d5175faeea5f3cf500e9de.jpeg</a></li>
+<li>NVL576 计算节点内部结构：<a href="https://i-blog.csdnimg.cn/img_convert/6ceb7109ff9bfc226556b904390b2bbd.jpeg" target="_blank" rel="noopener noreferrer">https://i-blog.csdnimg.cn/img_convert/6ceb7109ff9bfc226556b904390b2bbd.jpeg</a></li>
+<li>NVL72 vs NVL576 互联方式对比：<a href="https://i-blog.csdnimg.cn/img_convert/86a37cf8ccba7b2b2b23fecdc64081d3.jpeg" target="_blank" rel="noopener noreferrer">https://i-blog.csdnimg.cn/img_convert/86a37cf8ccba7b2b2b23fecdc64081d3.jpeg</a></li>
+</ul>
+<h3 id="article-section-47">图7：NVLink 历代性能参数（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：三.1 / 三.2 NVLink 演进</p>
+<p>来源：腾讯云开发者社区 GTC 2026 解析</p>
+<ul>
+<li>NVLink 历代带宽对比：<a href="https://developer.qcloudimg.com/http-save/yehe-1383182/576dcf834fbf322c22d661b4ffeaba34.png" target="_blank" rel="noopener noreferrer">https://developer.qcloudimg.com/http-save/yehe-1383182/576dcf834fbf322c22d661b4ffeaba34.png</a></li>
+</ul>
+<h3 id="article-section-48">图8：NVL576 Scale-Up 光铜混合架构（NVIDIA/供应链分析）</h3>
+<p><strong>对应章节</strong>：三.3 拓扑扩展 / 十.3 光子学才是终局</p>
+<p>来源：雪球技术分析</p>
+<ul>
+<li>NVL576 Scale-Up 光铜混合架构图：<a href="https://xqimg.imedao.com/19ca77f6efb640b23fe68620.png!800.jpg" target="_blank" rel="noopener noreferrer">https://xqimg.imedao.com/19ca77f6efb640b23fe68620.png!800.jpg</a></li>
+<li>正交背板 + CPO 两层互联：<a href="https://xqimg.imedao.com/19ca781fffd640bd3fea66a2.png!800.jpg" target="_blank" rel="noopener noreferrer">https://xqimg.imedao.com/19ca781fffd640bd3fea66a2.png!800.jpg</a></li>
+</ul>
+<blockquote>
+<p>展示NVL576的第一层PCB正交背板（铜）+ 第二层CPO（光）的Hybrid架构。</p>
+</blockquote>
+<h3 id="article-section-49">图9：Rubin Ultra 封装调整（4-Die → 2+2 模块化）</h3>
+<p><strong>对应章节</strong>：四.1 GPU Die数量悖论</p>
+<p>来源：雪球机构分析</p>
+<ul>
+<li>4-Die → 2+2 封装路径对比：<a href="https://xqimg.imedao.com/19d4778da8ad37b63feb101a.png!800.jpg" target="_blank" rel="noopener noreferrer">https://xqimg.imedao.com/19d4778da8ad37b63feb101a.png!800.jpg</a></li>
+<li>计算板内部布局变化：<a href="https://xqimg.imedao.com/19d4778db43d37b73fd78f60.png!800.jpg" target="_blank" rel="noopener noreferrer">https://xqimg.imedao.com/19d4778db43d37b73fd78f60.png!800.jpg</a></li>
+</ul>
+<blockquote>
+<p>2026年3月末供应链反馈：Rubin Ultra从"单封装4-Die"调整为"2-Die基础单元 + PCB/CoWoP 2+2拼接"。总算力不变，但封装复杂度下降，系统级PCB复杂度上升。</p>
+</blockquote>
+<h3 id="article-section-50">图10：GB200 NVL72 液冷系统（NVIDIA 官方/行业分析）</h3>
+<p><strong>对应章节</strong>：七 功耗与散热</p>
+<p>来源：网易行业深度分析</p>
+<ul>
+<li>NVL72 液冷系统拆解：<a href="http://dingyue.ws.126.net/2026/0416/ff9bf754j00tdkxfz0073d000t300o6m.jpg" target="_blank" rel="noopener noreferrer">http://dingyue.ws.126.net/2026/0416/ff9bf754j00tdkxfz0073d000t300o6m.jpg</a></li>
+</ul>
+<h3 id="article-section-51">图11：NVIDIA Dynamo架构图（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：六.2 Dynamo架构</p>
+<p>来源：NVIDIA 开发者博客</p>
+<ul>
+<li><a href="https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/inference-nvidia-dynamo-architecture-diagram-r2.png" target="_blank" rel="noopener noreferrer">https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/inference-nvidia-dynamo-architecture-diagram-r2.png</a></li>
+</ul>
+<blockquote>
+<p>展示Dynamo的Planner、Smart Router、KV Cache Manager、NIXL四个核心组件及其与推理Worker的关系。</p>
+</blockquote>
+<h3 id="article-section-52">图12：Dynamo 30倍性能提升实测（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：五.3 SemiAnalysis基准</p>
+<p>来源：NVIDIA 开发者博客</p>
+<ul>
+<li><a href="https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/nvidia-dynamo-throughput-30x-performance-boost-deepseek-r1.png" target="_blank" rel="noopener noreferrer">https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/nvidia-dynamo-throughput-30x-performance-boost-deepseek-r1.png</a></li>
+</ul>
+<blockquote>
+<p>DeepSeek-R1 671B在GB200 NVL72上，Dynamo解耦推理vs传统批处理的吞吐对比曲线。</p>
+</blockquote>
+<h3 id="article-section-53">图13：PD分离 vs 传统推理对比（NVIDIA 官方）</h3>
+<p><strong>对应章节</strong>：六.1 从Triton到Dynamo</p>
+<p>来源：NVIDIA 开发者博客</p>
+<ul>
+<li><a href="https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/disaggregated-serving-traditional-serving-comparison-2.png" target="_blank" rel="noopener noreferrer">https://developer-blogs.nvidia.com/wp-content/uploads/2025/03/disaggregated-serving-traditional-serving-comparison-2.png</a></li>
+</ul>
+<blockquote>
+<p>左侧为传统推理（Prefill+Decode同一GPU），右侧为解耦推理（Prefill和Decode分配到不同GPU组）。</p>
+</blockquote>
+<hr />
+<blockquote>
+<p><strong>注意</strong>：以上图片链接来自公开网络，可能存在时效性。如链接失效，建议访问对应原始文章获取最新图片。NVIDIA 官方图片推荐直接访问 <a href="http://nvidia.com" target="_blank" rel="noopener noreferrer">nvidia.com</a> 产品页或开发者博客。</p>
+</blockquote>
+<hr />
+<h2 id="article-section-54">附录B：数据来源汇总</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>数据点</th>
+<th>来源</th>
+<th>可信度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVL72 130TB/s带宽</td>
+<td>NVIDIA官方</td>
+<td>高</td>
+</tr>
+<tr>
+<td>NVL576 78层PCB</td>
+<td>NVIDIA GTC 2026</td>
+<td>高</td>
+</tr>
+<tr>
+<td>DeepSeek-R1 75 tok/s/GPU (GB200)</td>
+<td>SemiAnalysis/Signal65</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>DeepSeek-R1 226 tok/s/GPU (GB300)</td>
+<td>SGLang/NVIDIA联合测试</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>MLPerf v6.0 8064 tok/s/GPU</td>
+<td>MLCommons官方基准</td>
+<td>高</td>
+</tr>
+<tr>
+<td>GB300 vs H100 100x (FP4)</td>
+<td>SemiAnalysis InferenceX v2</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>GB300 vs AMD MI355X 28x</td>
+<td>Signal65报告</td>
+<td>中高</td>
+</tr>
+<tr>
+<td>Dynamo 30x提升 (DeepSeek-R1)</td>
+<td>NVIDIA开发者博客</td>
+<td>中（官方数据）</td>
+</tr>
+<tr>
+<td>Rubin Ultra 2+2模块化封装</td>
+<td>供应链反馈2026.03</td>
+<td>中（未官方确认）</td>
+</tr>
+<tr>
+<td>NVL576 MTBF 5000-10000h</td>
+<td>行业估算</td>
+<td>低（推算）</td>
+</tr>
+<tr>
+<td>M9 PCB良率60-70%</td>
+<td>供应链估算</td>
+<td>中</td>
+</tr>
+<tr>
+<td>Rubin Ultra功耗400+kW</td>
+<td>推算</td>
+<td>中低</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越》，Locsic，2026-05-20，https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越》，Locsic，2026-05-20，https://locsic.com/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 分钟阅读</span></span>
+                <strong>KV Cache 基础设施化：当缓存层脱离推理引擎</strong>
+                <em>从工作负载物理特征反推系统设计。六大集群挑战、排除 CXL 后的硬件推演、AFD 带宽经济学、KV Memory Node 架构想定。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/cpu-comes-back-agent-inference/">
+                <span class="related-card-meta"><time datetime="2026-05-28">2026-05-28</time><span>18 分钟阅读</span></span>
+                <strong>CPU回来了：AI推理时代服务器处理器格局重写</strong>
+                <em>NVIDIA Vera、AMD Venice、英特尔至强 6 三条路线竞速。GPU:CPU 配比从 8:1 向 1:1 演进。新增国内 CPU 四条路线全景分析（x86/ARM/自主/RISC-V）、整机厂商格局、份额与趋势判断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/cpx-lpu-inference-paradigm-shift/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>35 分钟阅读</span></span>
+                <strong>CPX 之死与 LPU 之生：AI 推理架构的范式转移</strong>
+                <em>CPX 之死与 LPU 之生：AI 推理架构的范式转移</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nvidia-rubin-respin-amd-mi450/">
+                <span class="related-card-meta"><time datetime="2026-06-04">2026-06-04</time><span>41 分钟阅读</span></span>
+                <strong>NVIDIA Rubin 重新流片：AMD GPU 产品力值得期待？</strong>
+                <em>富邦报告曝光 Rubin 因 MI450 竞争压力推回重做。从规格对比到 AMD AI infra 全栈分析——硬件架构、软件体系、客户案例、ROCm 生态现状。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/cpx-lpu-inference-paradigm-shift/"><span>上一篇</span><strong>CPX 之死与 LPU 之生：AI 推理架构的范式转移</strong></a><a href="/zh/thinking/hammer-shell-human-three-body-ai-engineering/"><span>下一篇</span><strong>锤子、壳与人：AI时代工程能力的三体问题</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">NVIDIA</span><span class="tag">NVLink</span><span class="tag">NVL72</span><span class="tag">NVL576</span><span class="tag">GPU</span><span class="tag">Inference</span><span class="tag">Supercomputing</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>悬念：为什么 NVL72 的铜缆在两年内就被判了死刑？</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、四代超节点总览</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>读懂这张表的三个关键数字</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>二、物理形态的演进：从 Cable Tray 到正交背板</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.1 GB200 NVL72：铜缆的巅峰</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.5 正交背板 vs 铜缆：一笔 TCO 账</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>三、互联架构演进：NVLink 5 → NVLink 6</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 NVLink 5（Blackwell 架构）</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 NVLink 6（Rubin 架构）</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 拓扑扩展</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>四、芯片迭代：GPU、CPU、LPU三线并进</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>4.1 GPU：Die数量指数增长与单Die算力悖论</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.2 CPU：从Grace到Vera——Agentic AI时代的角色质变</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4.3 LPU：Groq 3加冕——&quot;第七成员&quot;的推理专用引擎</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.4 系统设计比率演进：Roofline模型下的硬件耦合逻辑</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>五、实测数据演进：从 H100 到 GB300 NVL72，推理性能的量化跨越</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>5.1 跨代推理性能对比（第三方基准）</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>5.2 软件栈的代际演进</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>5.3 SemiAnalysis基准：30倍→100倍的完整曲线</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5.4 一个 Token 的完整旅程：DeepSeek-R1 在 GB300 NVL72 上</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>六、软件栈深度解析：Dynamo 为什么是&quot;AI工厂的操作系统&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.1 从Triton到Dynamo：推理框架的范式转移</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6.2 Dynamo架构：四个核心组件</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>6.3 Dynamo在不同超节点上的表现差异</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>6.4 SHARP：网络内计算的隐藏加速器</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>七、功耗与散热：从冷板到微通道</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>八、NVL144去哪了？一个被跳过的超节点</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>九、Vera Rubin POD：五种机架构成一台超级计算机</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>9.1 AFD 实战：一个跨三种硬件的推理请求</span></a><a class="detail-toc-link depth-h2" href="#article-section-30" data-detail-toc-link="article-section-30"><span>十、风险、挑战与反面论证</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>10.1 正交背板不是万能药</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>10.2 &quot;8年1000倍&quot;的基线问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>10.3 光子学才是终局</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>10.4 功耗墙仍然无解</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>10.5 软件栈的成熟度风险</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>十一、总结与判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>核心结论</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>什么条件下这些判断会错</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>下一个观察节点</span></a><a class="detail-toc-link depth-h2" href="#article-section-40" data-detail-toc-link="article-section-40"><span>附录A：配图索引</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>图1：GB200 NVL72 机架实物图（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>图2：GB200 NVL72 计算托盘内部（ServeTheHome 拍摄）</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>图3：NVLink 5 互连拓扑（NVIDIA 官方 GTC 2024）</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>图4：GB300 NVL72 架构（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>图5：Vera Rubin NVL72 机架（NVIDIA GTC 2026）</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>图6：Rubin Ultra NVL576 正交背板实物（NVIDIA GTC 2026 黄仁勋展示）</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>图7：NVLink 历代性能参数（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>图8：NVL576 Scale-Up 光铜混合架构（NVIDIA/供应链分析）</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>图9：Rubin Ultra 封装调整（4-Die → 2+2 模块化）</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>图10：GB200 NVL72 液冷系统（NVIDIA 官方/行业分析）</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>图11：NVIDIA Dynamo架构图（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>图12：Dynamo 30倍性能提升实测（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>图13：PD分离 vs 传统推理对比（NVIDIA 官方）</span></a><a class="detail-toc-link depth-h2" href="#article-section-54" data-detail-toc-link="article-section-54"><span>附录B：数据来源汇总</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

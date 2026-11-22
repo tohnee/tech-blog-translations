@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Scale-Across: AI Clusters Are Growing Across Cities — Locsic</title>
+  <meta name="description" content="GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Scale-Across: AI Clusters Are Growing Across Cities — Locsic" />
+  <meta property="og:description" content="GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/scale-across-ai-networking/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/scale-across-ai-networking/en-fig1-three-scales-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="scale-across" />
+  <meta property="article:tag" content="data-center" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scale-Across: AI Clusters Are Growing Across Cities — Locsic" />
+  <meta name="twitter:description" content="GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/scale-across-ai-networking/en-fig1-three-scales-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/scale-across-ai-networking/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/scale-across-ai-networking/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/scale-across-ai-networking/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/scale-across-ai-networking/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/scale-across-ai-networking/"},"headline":"Scale-Across: AI Clusters Are Growing Across Cities","description":"GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther.","image":["https://locsic.com/media/articles/scale-across-ai-networking/en-fig1-three-scales-v2.png","https://locsic.com/media/articles/scale-across-ai-networking/en-fig2-tech-stack-v2.png","https://locsic.com/media/articles/scale-across-ai-networking/en-fig3-timeline-v2.png"],"inLanguage":"en","keywords":"AI, infrastructure, scale-across, data-center, networking, AI Infrastructure Rebuild, Supernode, Rubin, UnifiedBus, CPO, Inference, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/scale-across-ai-networking/","datePublished":"2026-07-16T10:08:15.169Z","dateModified":"2026-07-16T11:43:19.258Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Scale-Across: AI Clusters Are Growing Across Cities","item":"https://locsic.com/thinking/scale-across-ai-networking/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/scale-across-ai-networking/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/scale-across-ai-networking/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/scale-across-ai-networking/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Scale-Across: AI Clusters Are Growing Across Cities</h1>
+        <p class="detail-summary js-detail-summary">GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-16</span><span>Thinking</span><span>26 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="ced5e2551ed2646d303c1752cf7732f35405de10b904434417bfc43503683342"><blockquote>
+<p>GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther.</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">AI Clusters Are Growing a Third Dimension</h2>
+<p>To understand Scale-Across, first take a look at the full coordinate system:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Physical Range</th>
+<th>End-to-End Latency</th>
+<th>Bandwidth</th>
+<th>Transmission Medium</th>
+<th>Parallel Strategy Supported</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Scale-Up</strong></td>
+<td>Within rack (&lt;2 m)</td>
+<td>&lt;1μs</td>
+<td>TB/s</td>
+<td>NVLink / UALink</td>
+<td>Tensor Parallelism (TP)</td>
+</tr>
+<tr>
+<td><strong>Scale-Out</strong></td>
+<td>Single data center (&lt;1 km)</td>
+<td>10-100μs</td>
+<td>400-800GbE</td>
+<td>IB / RoCE</td>
+<td>Pipeline Parallelism (PP), Data Parallelism (DP)</td>
+</tr>
+<tr>
+<td><strong>Scale-Across</strong></td>
+<td>Cross data center (50-2000 km)</td>
+<td>0.5-20ms</td>
+<td>100+ Tbps</td>
+<td>Long-haul DWDM / Hollow-core Fiber</td>
+<td>Async Data Parallelism, RL Training</td>
+</tr>
+</tbody>
+</table></div>
+<p>In the AI training networking space, most attention over the past two years has focused on the first two dimensions. For Scale-Up: NVLink supernode solutions (NVL72, Ascend 384). For Scale-Out: topology evolution (ZCube, RailFly, 3D Torus). But in July 2026, at least four signals appeared globally, all pointing to the third dimension transitioning from lab to engineering deployment. This article covers precisely that: why Scale-Across went from a "maybe possible" alternative to a "must-do" infrastructure architecture, who is doing it, and what technical gaps remain.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/scale-across-ai-networking/en-fig1-three-scales-v2.png" alt="Figure 1: Three scales of AI infrastructure: distance vs latency comparison" loading="lazy" decoding="async" width="1840" height="1454" srcset="/media/articles/scale-across-ai-networking/image.locsic-7f276948bbd6b20a-640.webp 640w, /media/articles/scale-across-ai-networking/image.locsic-7f276948bbd6b20a-960.webp 960w, /media/articles/scale-across-ai-networking/image.locsic-7f276948bbd6b20a-1440.webp 1440w, /media/articles/scale-across-ai-networking/en-fig1-three-scales-v2.png 1840w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 1: Three scales of AI infrastructure: distance vs latency comparison</figcaption></figure>
+<hr />
+<h2 id="article-section-2">§1 What Is Scale-Across</h2>
+<p>Start with a mental image: 512 GPUs are 83 km away, and you want them to train a model together with another 512 GPUs in the primary cluster. A single AllReduce operation requires all 1024 GPUs to send gradients simultaneously and wait for aggregated results. Light traveling through optical fiber covers 83 km round trip in about 0.81 ms (2/3 of vacuum speed; hollow-core fiber would be faster). Adding forwarding equipment processing, the end-to-end delay is roughly 0.9 ms.</p>
+<p>What does 0.9 ms mean? If we are waiting on AllReduce, those 1024 GPUs do <strong>nothing</strong> for the next ~1 ms—pure idle cycles. At 2 PFLOPS per H100, 1 ms of idling means roughly 2 TFLOPS of compute capacity is completely wasted in that 1 ms. For a training throughput of 3000 steps/second, every extra 1 ms per step consumes 3 seconds of GPU time per second. This does not even account for the cascading losses from packet retransmission—a 1‰ packet loss rate can cut training efficiency in half.</p>
+<p>This scenario is the core problem Scale-Across aims to solve: connecting geographically dispersed data centers into a logical GPU cluster within the AI training backend network.</p>
+<p>It differs fundamentally from traditional "Data Center Interconnect" (DCI). DCI carries frontend traffic (storage backup, data synchronization, cloud resource scheduling, inference request distribution), tolerating millisecond-level latency, with traffic patterns similar to traditional cloud networks. Scale-Across carries backend traffic—gradient synchronization during training (AllReduce, All-to-All)—which is part of GPU co-computation, and is extremely latency-sensitive with zero tolerance for packet loss.</p>
+<p>This distinction matters because AI training traffic exhibits a unique pattern: <strong>synchronous bursts</strong>. An AllReduce operation sends gradients from all GPUs into the network within a few milliseconds simultaneously, creating an instantaneous spike of hundreds of thousands of concurrent flows hitting the switch. Traditional DCI shallow buffers (hundreds of KB to a few MB) collapse instantly under this pattern, packet loss skyrockets, and GPU idling is triggered. So Scale-Across is not as simple as "pulling a fiber-optic cable between two buildings." It requires simultaneous adaptation at the physical layer, link layer, transport layer, and training framework layer so that GPUs 83 km away feel "as if they were in the same rack."</p>
+<hr />
+<h2 id="article-section-3">§2 Why Scale-Across Suddenly Became Urgent</h2>
+<p>Start with a set of data points from mid-2026:</p>
+<ul>
+<li>Gartner's data center infrastructure forecast (2026.7.9): global data center total power consumption 132 GW, +27% YoY. AI-optimized server power growth rate at 84.2%, projected to exceed traditional servers by 2027</li>
+<li>US high-voltage generator transformer lead times are approaching 160 weeks (Wood Mackenzie, May 2026 report). About 52 weeks in 2020, 77 weeks in 2023, over 3 years in 2026. High-voltage circuit breaker lead times also extended from 77 weeks (2023) to 125 weeks</li>
+<li>Meta internal memo leaked (Reuters, 2026.7.9): deploying 7 GW of compute infrastructure in 2026, doubling in 2027. Unable to secure sufficient power at a single campus, the Prometheus cluster was forced to split into 27 data centers across 6 campuses</li>
+<li>Data centers' invisible squeeze on the electrical equipment market: less than 2% market share in 2020, approaching 40% by 2026 (SemiAnalysis estimate)</li>
+</ul>
+<p>Put together, the conclusion is clear: the total scale of AI training clusters has exceeded the physical power supply ceiling of a single site. This is not a technology problem—it is a physical bottleneck in power infrastructure.</p>
+<p>A rough power budget: a single H100 SXM draws ~700 W at full load, an 8-GPU server roughly 6 kW (including CPU/memory/network). An NVIDIA NVL72 rack draws ~120 kW at full load. To assemble a 1 GW training cluster—which was Meta Prometheus's original planned scale—you need roughly 8,300 NVL72 racks, not counting cooling, storage, and networking overhead. With liquid cooling, each rack requires about 5-10 tons/hour of cooling water (depending on supply/return temperature differential). The cooling water demand of a 1 GW campus is comparable to the municipal water supply of a small town. This is not a matter of "finding a large site to put racks"—it is a systems engineering problem requiring simultaneous resolution of power access, substation upgrades, cooling water sources, and discharge permits.</p>
+<h3 id="article-section-4">2.1 The Power Ceiling</h3>
+<p>The speed at which hyperscale data centers are scaling from ~60 MW to 500 MW or even 1 GW far outpaces regional grid expansion capacity. The US PJM grid (covering Northern Virginia, the world's largest data center hub) forecasts a 2026 summer peak load of 165 GW, up ~7 GW from 2025—called the fastest peak growth ever recorded by PJM (PJM 2026 Summer Assessment). In most US hub markets, processing times for new 500 MW+ load interconnection applications have stretched from 12 months to 36-48 months.</p>
+<p>Meta's Prometheus is a textbook example. Originally planned at roughly 1 GW within a single campus, the final plan split it into 27 DCs across 6 campuses. The first 5 campuses are within a 6 km radius (&lt;0.1 ms RTT), supporting near-synchronous training. The 6th campus is 75-80 km away (~0.75 ms RTT), requiring an asynchronous compensation approach. Total scale rose from ~1 GW to 3 GW+, but at the cost of redesigning the training strategy for geographic distance.</p>
+<h3 id="article-section-5">2.2 Equipment Supply Chain Bottleneck</h3>
+<p>The rapid growth of data centers in the electrical equipment market has squeezed capacity for traditional users (grid operators, manufacturing, commercial buildings), while the major transformer manufacturers' investment cycle is 3-5 years. In June 2026, FERC ordered regional grid operators to explain their data center interconnection rules—an implicit acknowledgment that regulation cannot keep up with construction speed.</p>
+<h3 id="article-section-6">2.3 Cost Discussion: Scale-Across TCO Tradeoffs</h3>
+<p>Scale-Across is not the optimal choice in per-bit transmission cost, but its value lies elsewhere.</p>
+<p>A typical cost decision path:</p>
+<ul>
+<li><strong>Expansion at the same campus</strong>: lowest per-GB transmission cost, but the critical path is power interconnection approval (36-48 months). Transformer delivery at 160+ weeks can run in parallel with approvals but ultimately still requires waiting for production scheduling—total cycle roughly 4 years.</li>
+<li><strong>New campus construction + fiber interconnection</strong>: land + infrastructure + fiber total cost ~30-50% higher than expansion (estimated), but fiber + interconnect equipment can be delivered in 12-18 months.</li>
+<li><strong>Pure leased fiber for interconnection (without new campus construction)</strong>: fiber cost only, bandwidth capacity elastically scalable, achievable in 6-12 months.</li>
+</ul>
+<p>From a unit compute cost perspective, Scale-Across is not the cheapest option. But the transformer delivery cycle has stretched the time gap between "can start construction in weeks" and "must wait four years" to a level that cannot be ignored. When the time window overrides cost metrics, the Scale-Across TCO discussion is not about whether it is expensive—it is about whether it is the only solution deliverable within an acceptable time window.</p>
+<p>(Note: The above time estimates are based on North American data from ACG Research's 2025 DCI TCO Analysis Report. That report shows 400G dark fiber saves roughly 55% over leased circuits in metro areas and roughly 61% in regional areas. The Chinese market differs due to operator structure and Eastern Data Western Computing policy subsidies; comparable public analysis is currently unavailable.)</p>
+<hr />
+<h2 id="article-section-7">§3 Core Technical Challenges of Scale-Across</h2>
+<h3 id="article-section-8">3.1 The Speed of Light Is the Ceiling</h3>
+<p>Effective speed of light in optical fiber is approximately 204,000 km/s (glass refractive index n≈1.47, c_eff = 299,792 / 1.47 ≈ 204,000 km/s). This means physical round-trip latency is a hard constraint:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Distance</th>
+<th>Physical Round-Trip Latency (Theoretical Minimum)</th>
+<th>Typical End-to-End</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Within data center (&lt;500 m)</td>
+<td>~5μs</td>
+<td>1-10μs</td>
+</tr>
+<tr>
+<td>Same-city campus (~50 km)</td>
+<td>~0.5ms</td>
+<td>0.5-0.9ms</td>
+</tr>
+<tr>
+<td>Same-city cross-DC (~100 km)</td>
+<td>~1ms</td>
+<td>1-2ms</td>
+</tr>
+<tr>
+<td>Eastern Data Western Computing (~1000 km)</td>
+<td>~10ms</td>
+<td>12-20ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>DriveNets × WhiteFiber's 83 km deployment measured end-to-end at 0.9 ms, while 83 km × 2 ÷ 204,000 km/s ≈ 0.81 ms is the theoretical physical round-trip lower bound through fiber. The extra ~90 μs comes from forwarding equipment and FEC processing delay.</p>
+<ul>
+<li>What does this latency mean for training efficiency? The latency sensitivity of training parallel strategies varies completely:</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parallel Strategy</th>
+<th>Communication Pattern</th>
+<th>Latency Tolerance</th>
+<th>Can Cross 83 km?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor Parallelism (TP)</td>
+<td>AllReduce, once per layer, &lt;10μs</td>
+<td>&lt;10μs</td>
+<td>❌ No</td>
+</tr>
+<tr>
+<td>Pipeline Parallelism (PP)</td>
+<td>P2P, stage boundaries, 50-200μs</td>
+<td>50-200μs</td>
+<td>⚠️ Borderline</td>
+</tr>
+<tr>
+<td>Data Parallelism (DP, sync)</td>
+<td>AllReduce gradient, &lt;1ms</td>
+<td>&lt;1ms</td>
+<td>⚠️ Scale-dependent</td>
+</tr>
+<tr>
+<td>Data Parallelism (DP, async)</td>
+<td>Periodic AllReduce, unlimited</td>
+<td>Unlimited</td>
+<td>✅ Yes</td>
+</tr>
+<tr>
+<td>MoE All-to-All</td>
+<td>Highly bursty, &lt;100μs</td>
+<td>&lt;100μs</td>
+<td>❌ No (computation-communication overlap may partially help)</td>
+</tr>
+<tr>
+<td>RL (PPO-style)</td>
+<td>Non-real-time gradients, minute-level</td>
+<td>Seconds</td>
+<td>✅ Yes</td>
+</tr>
+</tbody>
+</table></div>
+<p>Core insight: TP cannot cross, PP can barely cross, DP can cross but must be asynchronous, MoE cannot cross, RL can cross freely. Scale-Across and parallel strategies are hard-coupled: how far you can "cross" depends on which parallel strategy you are willing to give up.</p>
+<h3 id="article-section-9">3.2 The "Synchronous Burst" Pattern of AI Traffic</h3>
+<p>Traditional data center networks are designed for a "multi-flow uncorrelated" traffic model. AI training networks are the complete opposite: low entropy (few flows, repeating predictable patterns), high volume (each flow can saturate NIC line rate). The problem lies in synchronous bursts: at the AllReduce instant, every GPU initiates communication at the same time.</p>
+<p>Traditional DCI switch shallow buffers cannot cope with this pattern. Take a 1024-GPU AllReduce as an example: each GPU sends single-layer gradient data (a typical layer in a billion-parameter model is ~400 MB). 1024 GPUs simultaneously surge into a single switch port, creating an instantaneous inbound traffic volume of hundreds of GB. Traditional DCI switch port buffers are typically 12-50 MB (Broadcom TH4/Tomahawk 4)—sufficient for frontend traffic, but for synchronous AllReduce this only covers about 50 μs of headroom (under shared buffer architecture, available buffer per port is typically limited to 2-3 MB to avoid starving other ports). Once inbound traffic instantaneously overflows the buffer, PFC backpressure is triggered, but with a 0.9 ms RTT, by the time the backpressure signal reaches the source, the burst has already lasted hundreds of microseconds and packet loss has already occurred. This is why AI training switches need deep buffers (DriveNets' FSE equipment provides ~16 GB of system-level buffer)—not because "bigger is better," but because the buffer must cover the maximum synchronous inbound traffic volume over the entire RTT.</p>
+<h3 id="article-section-10">3.3 Training Strategy and Network Topology Must Be Co-designed in Cross-Domain Scenarios</h3>
+<p>The hardest part of Scale-Across is not the network itself, but that the training strategy must be redesigned around the network.</p>
+<p>Meta's handling of Prometheus is a concrete example. Five campuses within a 6 km radius (&lt;0.1 ms RTT) can do synchronous AllReduce more or less feasibly. The 6th campus at 75-80 km (~0.75 ms RTT) requires asynchronous compensation. The future Titans project (speculated by SemiAnalysis analysis) at the 2000 km level would only do RL, not pretraining.</p>
+<p>This is not a workflow of "train first, optimize the network later." It is "measure how long the fiber cable is first, then decide which parallel strategy training can use." The network topology directly determines the available options for model training—a condition that barely existed in past AI infrastructure design.</p>
+<p>Following this logic one step further: if Scale-Across constrains you to only async DP and RL (no cross-TP, no cross-MoE), then <strong>the model architecture itself will also change accordingly</strong>. As §3.1 notes, MoE's All-to-All is extremely inefficient over long distances, meaning large-scale cross-domain training may be forced back to dense architectures. Tensor parallelism cannot cross DCs, so each DC does TP independently, with only DP across DCs—this directly affects the model partitioning scheme. If pretraining must be synchronous within a campus while RL can be globally asynchronous, then the training pipeline is physically split into two stages.</p>
+<p>Asynchronous DP does not come for free. In the original DiLoCo paper, global synchronization occurs only once every 500 steps, meaning the model parameters across compute islands can deviate by at most 500 × lr × ‖∇‖ during those 500 steps. For a typical configuration with learning rate 1e-4 and gradient norm ~1.0, the per-island parameter offset is roughly 0.05—enough to affect convergence at sharp minima in the loss landscape, but not enough to affect flat minima. This is also the motivation behind HALoS's momentum correction: async SGD without momentum oscillates when converging near sharp minima, while adding momentum stabilizes convergence to flat regions. HALoS's convergence proof is the first to formalize these intuitions, but in actual large-scale training (100B+ parameters), the final loss difference between async and sync training remains an open question.</p>
+<p>The fiber route does not just determine the parallel strategy—it feeds back to influence model architecture choices.</p>
+<p>There is another layer of tension here. If Scale-Across is constrained, the alternative is to make Scale-Up bigger—larger supernodes (NVL576 or even NVL1000+), stronger intra-rack interconnects (wider NVLink domains). But Scale-Up also has a ceiling: rack power density is already approaching 120-200 kW. Triple that number, and the complexity and cost of liquid cooling infrastructure (CDU + piping + pump stations) grows non-linearly. Single-rack weight pushes from ~500 kg (NVL72) toward 1.5 tons or more, requiring specialized floor reinforcement. PCB area and retimer budgets have physical limits. Each doubling of the NVLink domain brings super-linear growth in topology overhead and signal integrity challenges. NVL72 is reasonable; pushing beyond NVL1000 presses the limits of rack-level physics.</p>
+<p>So Scale-Across and Scale-Up are not a binary choice—they form a coupled optimization problem: how big to make up and how far to stretch across depends on how large the model is and where the power is. This is the joint optimization of all three dimensions.</p>
+<p>This feedback chain is Scale-Across's deepest impact on AI infrastructure.</p>
+<hr />
+<h2 id="article-section-11">§4 Technical Optimization Directions and Research Frontiers for Scale-Across</h2>
+<p>If §2 answers "why it must be done" and §3 answers "what the technical challenges are," §4 answers "what technical approaches are solving these challenges." The following sections unfold across four layers: physical layer, congestion control layer, communication algorithm layer, and compute-network co-design layer.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/scale-across-ai-networking/en-fig2-tech-stack-v2.png" alt="Figure 2: Scale-Across technology stack layer diagram" loading="lazy" decoding="async" width="1840" height="1518" srcset="/media/articles/scale-across-ai-networking/image.locsic-425244f869940828-640.webp 640w, /media/articles/scale-across-ai-networking/image.locsic-425244f869940828-960.webp 960w, /media/articles/scale-across-ai-networking/image.locsic-425244f869940828-1440.webp 1440w, /media/articles/scale-across-ai-networking/en-fig2-tech-stack-v2.png 1840w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 2: Scale-Across technology stack layer diagram</figcaption></figure>
+<h3 id="article-section-12">4.1 Physical Layer: Fiber Technology Is Pushing Boundaries</h3>
+<p><strong>Hollow-Core Fiber: 30% Lower Latency, 90% Lower Loss</strong></p>
+<p>Solid-core fiber has a physical limit: light can only travel at 2/3 of vacuum speed, with signal attenuation of ~0.2 dB/km. Hollow-core fiber uses air as the transmission medium, solving both problems simultaneously: light speed approaches vacuum (30% lower latency), and loss drops to 0.05-0.1 dB/km (1/10th of traditional fiber).</p>
+<p>China Mobile is at the forefront. In June 2024, it completed the first 800G hollow-core fiber transmission test network (between Shenzhen and Dongguan). The first commercial line was deployed in 2025, with Yangtze Optical Fibre (YOFC) as the sole winning bidder at a bid price of ~36,000 RMB per fiber-km (YOFC 2025 Semi-Annual Report / CFCF 2025 Summit disclosure). China Telecom followed closely, conducting two hollow-core fiber tenders in 2025 with price limits of 37,000-50,000 RMB per fiber-km.</p>
+<p>The value of hollow-core fiber for Scale-Across is not cost savings—it is that the latency advantage over solid-core fiber scales with distance. 83 km saves ~0.26 ms (round trip, n=1.47 vs n=1.0); 300 km saves ~0.94 ms. Within a 1 ms budget, this is the difference between "cannot do sync" and "can try sync."</p>
+<p>However, hollow-core fiber is still in its early commercial stage. Three engineering challenges limit its rollout speed:</p>
+<ul>
+<li><strong>Mode coupling loss</strong>: Light propagates at the air-cladding interface in hollow-core fiber, making it extremely sensitive to bend radius. Traditional solid-core fiber can handle bend radii as small as 10 mm; hollow-core fiber must maintain a radius of 10-30 cm or more—otherwise mode coupling causes signal attenuation to spike. This imposes stringent requirements on existing conduit layouts.</li>
+<li><strong>Splicing and connector technology</strong>: Splicing hollow-core fiber to traditional solid-core fiber produces 0.3-0.5 dB of splice loss (traditional fiber splicing is ~0.05 dB), which becomes non-negligible after accumulating splices over long-distance links.</li>
+<li><strong>Mass production yield</strong>: The internal microstructure of hollow-core fiber (reflective ring structure) requires nanometer-level precision control. Currently, only a few manufacturers have mastered continuous production processes exceeding 10 km in length.</li>
+</ul>
+<p>YOFC is one of the few known volume suppliers globally (CFCF 2025 Optical Connectivity Conference disclosure). These engineering challenges mean hollow-core fiber deployment will start with short-distance, high-value scenarios (such as same-city Scale-Across interconnection), then gradually expand to long-haul trunk lines.</p>
+<p><strong>Multi-Core Fiber: Parallelism Within a Single Fiber</strong></p>
+<p>Not speed improvement, but capacity expansion. 4-12 cores integrated into a single fiber, multiplying equivalent bandwidth several times. In March 2026, China Telecom collaborated with Huawei to complete the world's first multi-core-fiber-based distributed training field trial across multiple AI compute centers on the Guangzhou-Shenzhen route, at an interconnect distance of 409.61 km, achieving equivalent compute efficiency of over 97% versus centralized training. ITU-T SG15 is advancing MCF standardization; G.65x-series-compatible multi-core fiber standards are expected by 2028.</p>
+<h3 id="article-section-13">4.2 Congestion Control Layer: The Core Technical Barrier</h3>
+<p>The mainstream congestion control solution for AI training networks is ECN (Explicit Congestion Notification) plus PFC (Priority Flow Control), but these have fundamental flaws in cross-data-center scenarios. ECN is post-hoc intervention: marking packets after congestion occurs and signaling rate reduction—under 0.9 ms RTT, the response is severely delayed. PFC is hop-by-hop backpressure that can create a domino effect over long-distance links—congestion on one port can backpressure the entire network.</p>
+<p>Meta reduced its reliance on DCQCN (an ECN-based congestion control protocol) in its 400G RoCE deployment, switching instead to PFC deep buffering plus congestion management at the collective communications library level (Meta Engineering Blog, "RoCE networks for distributed AI training at scale," 2024.8.5). This is an industry inflection signal: when ECN fails in long-distance large-scale scenarios, the entire congestion control paradigm needs rework.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Core Idea</th>
+<th>Key Difference from ECN/PFC</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GSE-DGSQ</td>
+<td>Change from "push" to "pull" flow: source requests authorization before sending</td>
+<td>Prevents congestion at the source rather than slowing down after congestion</td>
+<td>China Mobile GSE (2023-2026)</td>
+</tr>
+<tr>
+<td>INT-assisted congestion control</td>
+<td>Embed telemetry metadata in packets for precise per-hop queue awareness</td>
+<td>Proactive understanding of global network state</td>
+<td>HPCC (Alibaba Cloud / SIGCOMM 2019), ICC (Tsinghua / 2025)</td>
+</tr>
+<tr>
+<td>SGLB</td>
+<td>SyncMesh protocol lets all switches share congestion information</td>
+<td>Distributed global awareness, beyond just ECMP hashing</td>
+<td>SIGCOMM 2025</td>
+</tr>
+<tr>
+<td>PCN</td>
+<td>Receiver-driven congestion notification, rate reduction within one RTT</td>
+<td>Sender does not wait for congestion marks, faster than ECN</td>
+<td>Tsinghua / NSDI 2020</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GSE-DGSQ "Pull" Mode</strong></p>
+<p>In 2023, China Mobile, together with industry partners, released the GSE (Global Scheduling Ethernet) technical architecture. Its core mechanism is DGSQ (Dynamic Global Scheduling Queue). Traditional Ethernet operates in "push" mode: the source starts sending and downstream switches passively receive. GSE switches to "pull" mode: the source first requests DGSQ authorization from the target egress, and only sends packet containers (PKTC) after receiving approval. Incast congestion is fundamentally avoided because the target port, at authorization time, already knows that the total incoming volume will not exceed its receiving capacity. PFC backpressure also becomes unnecessary—especially useful in cross-distance scenarios (long RTT no longer requires loop-based congestion control, since authorization completes before sending).</p>
+<p>GSE has formed an open standards organization. Multi-vendor equipment interoperability testing was completed in 2024. At MWC March 2026, China Mobile released GSE-DCI (cross-data-center extension) along with the world's first 100T+ AI compute interconnection router prototype (115.2 Tbps). The equipment ecosystem includes Huawei, ZTE, Ruijie, and others.</p>
+<p>The key advantage of GSE-DGSQ in cross-domain scenarios is that the authorization mechanism absorbs RTT asymmetry. In traditional "push" mode, if the target port is congested, the source can only sense this indirectly through PFC (one RTT later). On an 83 km link with 0.9 ms RTT, this means each AllReduce round could have hundreds of microseconds of congestion blind spot. GSE's "pull" mode eliminates this blind spot: authorization completes before data transmission begins, so the source knows the target port's reception capacity at the time it obtains authorization. The tradeoff is that authorization itself requires one control-plane RTT, but this RTT can overlap with the previous data transmission and does not increase critical-path latency.</p>
+<h3 id="article-section-14">4.3 Communication Algorithm Layer: Reducing Cross-Site Synchronization Volume</h3>
+<p>The core idea is not to make the network faster, but to let training continue even when the network cannot keep up.</p>
+<p><strong>Hierarchical AllReduce (NVIDIA NeMo Framework, 2025.5)</strong></p>
+<p>NVIDIA NeMo Framework 25.02 introduced Hierarchical AllReduce (HAR): first aggregate gradients within one data center, then synchronize the aggregated result across DCs. Cross-DC communication volume drops from O(N) to O(1). The concurrently released distributed optimizer architecture (Megatron-Core 0.11) reduces cross-DC synchronization frequency from every step to every N steps, while maintaining convergence quality.</p>
+<p><strong>OPTIREDUCE (NVIDIA + VMware, arXiv 2025)</strong></p>
+<p>An underappreciated contribution. OPTIREDUCE discovered that distributed deep learning has inherent fault tolerance to gradient loss: under common loss functions and optimizer configurations, losing a portion of gradients has an acceptable impact on convergence quality. This opens up a critical space for WAN link jitter scenarios: the option to "skip this synchronization" instead of waiting for retransmission.</p>
+<p><strong>Convergence Guarantees for Async Training</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Core Innovation</th>
+<th>Convergence Guarantee</th>
+<th>Communication Reduction</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DiLoCo</td>
+<td>500 steps (original default hyperparameter) of local SGDP then global sync</td>
+<td>Empirically validated</td>
+<td>~500x</td>
+<td>DeepMind 2023</td>
+</tr>
+<tr>
+<td>Decoupled DiLoCo</td>
+<td>Decoupled "compute islands," async data flow</td>
+<td>Empirically validated</td>
+<td>Extremely low</td>
+<td>DeepMind 2026.4</td>
+</tr>
+<tr>
+<td>HALoS</td>
+<td>Hierarchical async local SGD + momentum</td>
+<td>Convergence proven</td>
+<td>Extremely low</td>
+<td>arXiv 2025</td>
+</tr>
+<tr>
+<td>Streaming DiLoCo</td>
+<td>Gradient compression from 16-bit to 4-bit</td>
+<td>Empirically validated</td>
+<td>4x bandwidth savings</td>
+<td>DeepMind 2026</td>
+</tr>
+</tbody>
+</table></div>
+<p>(Note: "Empirically validated" means convergence was observed experimentally, but no formal proof exists yet.)</p>
+<p>Decoupled DiLoCo, released April 23, is the most breakthrough advancement in async training. It does not make cross-DC synchronization faster—it fundamentally decouples computation. Training proceeds asynchronously on independent "compute islands," with information exchanged between islands through non-real-time data flows. A hardware failure on one island does not affect other islands' continued training; Gemma 4 validation shows convergence quality comparable to synchronous training. HALoS (arXiv 2025) further provides the first convergence proof for hierarchical async distributed optimization (including momentum), achieving 7.5x faster training convergence than DiLoCo in cross-regional environments.</p>
+<p>A gap remains between academia and industry. Academia has been validating the feasibility of large-scale async training, while industry commercial products (DriveNets' deep buffer solution, Meta Prometheus) currently only support synchronous training. The reason is that the training framework layer (Megatron / DeepSpeed / JAX) does not yet offer mature async support for WAN scenarios—particularly the handling of loss terms that require global synchronization (such as moe_loss and z-loss) under async mode, which is still under investigation.</p>
+<p>Quantifying the async training tradeoff clarifies the picture. The per-step communication overhead for sync DP is approximately 2 × model_size × bytes_per_param / bandwidth (RingAllReduce two-phase). For a 70B parameter model (fp16, 2 bytes/param) with 400 Gbps network bandwidth, per-step communication overhead is about 2 × 70 × 10⁹ × 2 × 8 / 400 × 10⁹ ≈ 5.6 s. If cross-DC bandwidth drops to 100 Gbps (typical long-haul DWDM single wave), per-step communication for sync DP rises to ~22.4 s—if the step computation time itself is only 2-3 s, the communication ratio degrades from ~65% to 88%+, which is effectively infeasible. With DiLoCo synchronizing once every 500 steps, the effective communication ratio drops to ~0.45%, but at the cost of 500 steps of parameter staleness. Decoupled DiLoCo further eliminates synchronous waiting time, but requires each compute island to independently maintain a full optimizer state (Adam momentum + variance, ~2× model size), nearly doubling memory overhead.</p>
+<p>This is the core tradeoff across Scale-Across technology stack layers: physical layer acceleration (hollow-core fiber) and congestion control optimization (GSE) compress latency; the communication algorithm layer (async training) reduces synchronization frequency. Both must be applied together to achieve acceptable training efficiency in cross-domain scenarios.</p>
+<h3 id="article-section-15">4.4 Compute-Network Co-design Layer: Focus Area for Chinese Vendors</h3>
+<p>A distinctive feature of Chinese solutions is that network equipment vendors are not merely providing connectivity—they are attempting compute scheduling at the router level.</p>
+<p>H3C's CR19000-X deterministic compute core router introduces the concept of "compute routing": the network layer not only forwards data packets but also senses compute load across sites, routing training tasks to the optimal compute node. This breaks the traditional role of "network as just a transport pipe." Purple Mountain Laboratories (in its August 2025 White Paper on "AI Large Model Cross-Domain Training Pooled Scheduling Technical Architecture") proposes a more systematic architecture: RDMA gateways deployed at WAN ingress wrap cross-domain training into local RDMA calls, with the endpoint side unaware of cross-DC existence. The upper layer coordinates three tiers: compute scheduling platform, storage scheduling, and network management. China Mobile's NICC (New Intelligent Computing Center) technical framework (2024-2026) defines five core technology directions: storage, compute, network, management, and efficiency.</p>
+<h3 id="article-section-16">4.5 Cloud Provider Approaches</h3>
+<p>North American cloud providers' investment in cross-domain training is primarily focused on internal infrastructure, with fewer technical details disclosed publicly than Chinese operators. AWS EFA (Elastic Fabric Adapter) supports cross-AZ RDMA communication, but AZ distances typically do not exceed 100 km, with the design goal being fault isolation rather than scale expansion. Azure's NCC (NVIDIA Collective Communications Library) integration in ND-series VMs remains experimental for cross-region training. GCP's GDCN (Google Distributed Cloud Networking) with Multislice Training is the most mature among the three.</p>
+<p>SemiAnalysis noted in late 2025 that OpenAI is also pushing cross-domain training, but with a different strategy: OpenAI prefers to concentrate GPUs in as few campuses as possible (modular data centers + fast construction) rather than distributing and connecting them. This yields two technology paths: the "centralization school" (OpenAI, some hyperscalers) and the "distribution school" (Google, Chinese operators, with Meta gradually catching up).</p>
+<hr />
+<h2 id="article-section-17">§5 Global Scale-Across Deployment Roadmap</h2>
+<p>Before unfolding the table, let us first explain what the "97% equivalent compute" number actually means in practice. If a centralized cluster takes 30 days to train a model, 97% equivalent compute means cross-domain training takes 30 / 0.97 ≈ 30.9 days—an additional ~22 hours. For a trillion-parameter model with a typical training cycle of 3-6 months, this overhead is nearly negligible. But "97%" refers to throughput efficiency, not convergence efficiency—if async training leads to final model quality degradation (e.g., 0.02 higher final loss), that loss cannot be compensated by time. Therefore, Chinese operators all report that convergence quality is "consistent" with centralized training (final loss difference &lt;0.5%) in their validations—this is the complete picture that gives these numbers meaning.</p>
+<blockquote>
+<p><strong>Notes on the "Efficiency" column</strong>: Different sources use different calculation methods. China Unicom/China Mobile use "equivalent compute" (training throughput comparison), China Telecom uses "training efficiency ratio." DriveNets' validation did not publish specific training efficiency. Meta Prometheus data is from SemiAnalysis analytical estimates. Under a unified methodology, operator validation results report a range of 95-98% equivalent single-cluster efficiency, indicating that cross-domain training compute loss at the 200 km level is not as high as originally anticipated.</p>
+</blockquote>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Player</th>
+<th>Distance</th>
+<th>Efficiency</th>
+<th>Bandwidth</th>
+<th>Technology Path</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>Google Multislice Training</td>
+<td>Cross-island (~15 km)</td>
+<td>97.2% throughput</td>
+<td>-</td>
+<td>Pathways async data flow</td>
+<td>50,944 TPU v5e training 32B params</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>China Unicom</td>
+<td>3000 km</td>
+<td>Test bandwidth utilization 20%→90%</td>
+<td>-</td>
+<td>Long-haul RDMA + lossless flow control</td>
+<td>Shanghai→Ningxia testbed, fiber with repeaters</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>NVIDIA NeMo</td>
+<td>-</td>
+<td>HAR communication savings ~50%</td>
+<td>-</td>
+<td>Hierarchical AllReduce</td>
+<td>Software framework layer</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>China Unicom</td>
+<td>300 km</td>
+<td>95%+ equivalent compute</td>
+<td>16:1 oversubscription ratio</td>
+<td>OTN + precision flow control</td>
+<td>Shanghai Lingang</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>China Telecom</td>
+<td>500 km</td>
+<td>97%+</td>
+<td>-</td>
+<td>Optical-electronic synergy</td>
+<td>Wuqing, billion-parameter scale</td>
+</tr>
+<tr>
+<td>2026.3</td>
+<td>China Mobile</td>
+<td>100 km+</td>
+<td>98%+</td>
+<td>115.2T router</td>
+<td>GSE-DCI proprietary protocol</td>
+<td>MWC release</td>
+</tr>
+<tr>
+<td>2026.3</td>
+<td>China Telecom × Huawei</td>
+<td>409.61 km</td>
+<td>97%+</td>
+<td>MCF</td>
+<td>Multi-core fiber field trial</td>
+<td>Guangzhou→Shenzhen</td>
+</tr>
+<tr>
+<td>2026.5</td>
+<td>H3C</td>
+<td>100 km DCI / thousand-km cross-domain</td>
+<td>96% bandwidth utilization</td>
+<td>800G × 64 ports</td>
+<td>S12500R-64EP + CR19000-X</td>
+<td>Commercial product</td>
+</tr>
+<tr>
+<td>2026.7</td>
+<td>DriveNets × WhiteFiber</td>
+<td>83 km</td>
+<td>Near single-node</td>
+<td>111.2 Tbps</td>
+<td>Deep buffer + FSE + TH6</td>
+<td>First commercial deployment</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Meta Prometheus</td>
+<td>75-80 km campuses</td>
+<td>-</td>
+<td>22 Pbps (campus total aggregate)</td>
+<td>AIBB L3/L4 Superspine</td>
+<td>SemiAnalysis estimate</td>
+</tr>
+<tr>
+<td>2026.7</td>
+<td>DriveNets × Jio</td>
+<td>Same-city</td>
+<td>-</td>
+<td>64×800G</td>
+<td>Cisco NCS 1020J</td>
+<td>India 800G DCI</td>
+</tr>
+<tr>
+<td>~2027</td>
+<td>Meta Titans</td>
+<td>2000 km</td>
+<td>-</td>
+<td>-</td>
+<td>Async RL training</td>
+<td>SemiAnalysis speculation, not officially confirmed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Supplement: Google's Cross-Domain Training Roadmap</strong></p>
+<p>Google is the earliest company to systematically explore cross-data-center training in the industry. The 2022 Pathways paper (arxiv 2203.12533) first proposed an async distributed dataflow architecture, allowing training tasks to be split across TPUs in different islands, achieving 97.2% of synchronous training equivalent throughput in a 512-chip P2P DCN environment. In 2023, Multislice Training went live, demonstrating 50,944 TPU v5e chips connected into a single virtual cluster training a 32B parameter model—the largest publicly disclosed distributed training run in the world (Google Cloud Blog).</p>
+<p>More importantly, there is Google's physical layout. Three campuses in Omaha-Council Bluffs-Papillion (Iowa) are spaced at approximately 10-15 miles apart, plus the Lincoln campus (Nebraska) at roughly 50 miles. These four campuses form a GW-scale training cluster in 2026. Three more campuses in Columbus (Ohio) also reached 1 GW scale by end of 2025. Google's MegaScaler is the earliest known sharder to have actually conducted synchronous training across campuses in production (based on Pathways).</p>
+<p>Reading this table together with the global players reveals three clear trends:</p>
+<p><strong>Trend One: Cross-domain training within 200 km has approached engineering maturity.</strong> From China Unicom's 300 km at 95%+ in 2024 to DriveNets' 83 km near single-node performance in 2026, there are no fundamental technical barriers within 200 km. What remains to be solved are engineering deployment issues (fiber resources, equipment integration, adaptation with existing training frameworks) rather than network principles.</p>
+<p><strong>Trend Two: Technology routes are shifting from "pure network optimization" to "network + algorithm co-optimization."</strong> Attempts in 2024 focused on long-haul RDMA and lossless flow control (pure network layer). 2025-2026 began extending upward—NVIDIA NeMo with hierarchical AllReduce (communication algorithm layer), GSE-DCI with authorization-based scheduling (adding a new protocol layer), Decoupled DiLoCo with compute island decoupling (compute-network co-design). Multi-layer coordination from the physical layer to training strategy is the inevitable path.</p>
+<p><strong>Trend Three: Chinese operators' dense validation efforts are forming a de facto standard set.</strong> China Unicom, China Telecom, and China Mobile together completed at least 6 field trials across different distances and technology routes between 2024 and 2026, spanning from 100 km to 3000 km, and from OTN to hollow-core fiber to multi-core fiber. No other country has this density. Although each operator's technical parameters are coupled and testing methodologies are not yet directly comparable, this accumulated engineering experience itself constitutes a network effect.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/scale-across-ai-networking/en-fig3-timeline-v2.png" alt="Figure 3: Global Scale-Across advancement timeline, 2022→2027" loading="lazy" decoding="async" width="1920" height="1288" srcset="/media/articles/scale-across-ai-networking/image.locsic-3dde42a8b26e2b62-640.webp 640w, /media/articles/scale-across-ai-networking/image.locsic-3dde42a8b26e2b62-960.webp 960w, /media/articles/scale-across-ai-networking/image.locsic-3dde42a8b26e2b62-1440.webp 1440w, /media/articles/scale-across-ai-networking/en-fig3-timeline-v2.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 3: Global Scale-Across advancement timeline, 2022→2027</figcaption></figure>
+<hr />
+<h2 id="article-section-18">§6 Assessment</h2>
+<h3 id="article-section-19">6.1 Scale-Across Is Becoming the Third Formal Dimension of AI Networking</h3>
+<p>This is not a "special scenario" workaround. The triple pressures of power bottlenecks, equipment supply chains, and training scale are transforming Scale-Across from an optional approach into a standard component of AI infrastructure. A 650 Group analyst noted in a research report (July 2026 Ethernet AI Networking Market Update) that this is a new market that did not exist two years ago and has now formed over $100 billion in total addressable market. (Note: This figure represents Scale-Across's total related market TAM, including fiber, optical modules, installation and maintenance, not limited to switch hardware.)</p>
+<h3 id="article-section-20">6.2 Among Operators, China Leads in Validation and Deployment</h3>
+<p>Not because of superior technology, but because of different structural conditions. China's three major operators are 1-2 years ahead of North American cloud operator DriveNets (2026.7) and Meta (2026) in commercial-scale cross-domain training validation and deployment (2024-2026). (Note: Google is an exception—its 2022 Pathways paper already demonstrated cross-island training, and Multislice entered production in 2023.) Chinese operators are also more mature in distance (409 km vs 83 km) and efficiency (95-98% vs "near single-node"). Factors include the natural demand created by the Eastern Data Western Computing initiative, operator ownership of fiber networks, and clear policy-driven support.</p>
+<p>Looking at the originality and ecosystem maturity of technology routes, the US has NVIDIA Spectrum-XGS's mature commercial ecosystem, while China has GSE's open standards organization. The technology gap between the two sides is not in 100 km-level deployment capability, but in standardization, ecosystem building, and productization maturity.</p>
+<h3 id="article-section-21">6.3 The Most Valuable Optimization Direction Is Not Traffic Engineering—It Is Async Support in the Training Framework Layer</h3>
+<p>From the analysis in §4, Scale-Across's bottleneck is shifting from "the network is not fast enough" to "the training framework does not support cross-WAN async mode." DriveNets' 0.9 ms is already very close to the 0.81 ms physical limit. Meta Prometheus's synchronous training within campuses is also nearly maximized. The more important step is to reduce latency sensitivity through better async training algorithms. Decoupled DiLoCo (2026.4) and HALoS's convergence proof point the direction; the next milestone should be the productization of these approaches into mainstream training frameworks (Megatron / DeepSpeed / JAX).</p>
+<h3 id="article-section-22">6.4 Looking Ahead</h3>
+<p>Three years from now, looking back, our current understanding of AI training clusters' "geographic constraints"—where the power is, how the fiber goes, when the transformer arrives—may be as basic to AI infrastructure engineers as today's understanding of GPU memory hierarchies (HBM2 → HBM3E → HBM4).</p>
+<p>This constraint determines not only where training happens, but also feeds back into model architecture choices. When Scale-Across becomes a compulsory subject, AI infrastructure design will no longer be a one-way flow of "first choose the model, then build the network." It becomes a joint optimization across all three dimensions.</p>
+<h3 id="article-section-23">6.5 Competitive Landscape Implications</h3>
+<p>Scale-Across is rewriting the competitive rules of the AI infrastructure market. The competitive dimension for switches shifts from port density and backplane bandwidth to buffer depth, cross-domain scheduling capability, and fiber resources—DriveNets breaks ground with deep buffers, Chinese vendors differentiate with compute routing and GSE architecture. The accumulated advantages of traditional data center switch giants (Cisco/Arista/Juniper) in port density will not automatically extend to the Scale-Across domain.</p>
+<p>A deeper implication: for GPU buyers, <strong>where the GPUs are matters more than how many GPUs you have</strong>. Two 50 MW clusters connected by 100 Tbps over 80 km may differ from a single-site 100 MW cluster by only 3-5% in training efficiency, but the time difference in obtaining power is years. This means the starting point for future AI infrastructure planning is no longer "how many cards to buy," but "where is the power, and can the fiber reach it."</p>
+<p>Returning to the three dimensions at the beginning: Scale-Up solves "how fast the chip can compute," Scale-Out solves "how large the cluster can grow," and Scale-Across solves "where training can happen." The first two are technology problems; the third is a geography problem. The moment GPU cluster scale exceeded the power supply limit of a single site, AI infrastructure became not just an engineering problem, but a geographic-economic one.</p>
+<hr />
+<hr />
+<h3 id="article-section-24">Data Sources</h3>
+<ul>
+<li>Gartner 2026 Data Center Infrastructure Forecast (published 2026.7.9)</li>
+<li>Wood Mackenzie, "US Power Transformer Lead Times, 2026 Update" (non-public report; 160-week transformer data cited from SemiAnalysis and Gartner analysis)</li>
+<li>SemiAnalysis, "The Future of Meta Superintelligence" (2026.7.9)</li>
+<li>DriveNets Blog, "Inside WhiteFlyer's Long-Distance Scale-Across Deployment" (2026.7.9)</li>
+<li>Meta Engineering Blog, "RoCE networks for distributed AI training at scale" (2024.8.5)</li>
+<li>NVIDIA Developer Blog, "Turbocharge LLM Training Across Long-Haul Data Center Networks with NeMo Framework" (2025.5.8)</li>
+<li>NVIDIA NIDA-006-2025 Standard Document (data on impact of packet loss rate on AI training network efficiency)</li>
+<li>Google DeepMind, "Decoupled DiLoCo: A new frontier for resilient, distributed AI training" (2026.4.23)</li>
+<li>arXiv 2506.04531, "HALoS: Hierarchical Asynchronous Local SGD over Slow Networks for Geo-Distributed LLM Training" (2025)</li>
+<li>arXiv 2604.21428, "Decoupled DiLoCo for Resilient Distributed Pre-training" (2026.4)</li>
+<li>arXiv 2203.12533, "Pathways: Asynchronous Distributed Dataflow for ML" (2022)</li>
+<li>arXiv 2310.06993, "OPTIREDUCE: Resilient and Tail-Optimal AllReduce for Distributed Deep Learning in the Cloud" (2025 update)</li>
+<li>OPTICA / Acta Optica Sinica, "Architecture, Key Technologies and Applications of Optical Interconnection for AI Computing" (2025.7)</li>
+<li>ACG Research, "TCO Comparison: Dark Fiber vs Leased Circuits at 100G and Beyond" (2025)</li>
+<li>Yangtze Optical Fibre (YOFC) 2025 Semi-Annual Report / CFCF 2025 Optical Connectivity Conference (China Telecom Research Institute disclosure)</li>
+<li>China Mobile GSE-DCI MWC 2026 Release (IT Home / Sina Tech, 2026.3.3)</li>
+<li>ZTE Technologies, "Scale-Up/Out/Across Three-Domain Synergy, Breaking Through Compute Limits" (2026.4)</li>
+<li>H3C NAVIGATE 2026 Press Release / AI Computing Network New Product Launch (2026.5.13)</li>
+<li>Purple Mountain Laboratories, "AI Large Model Cross-Domain Training Pooled Scheduling Technical Architecture White Paper" (2025.8)</li>
+<li>Cisco Blogs, "The Tipping Point: Managing the Cost of DCI in the AI Era" (2026.1)</li>
+<li>650 Group, "Ethernet AI Networking Market Update, Q2 2026" (published July 2026, cited in DriveNets press release and Light Reading coverage)</li>
+</ul>
+<p>This report does not constitute investment advice. Data as of July 16, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/scale-across-ai-networking/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/scale-across-ai-networking/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Scale-Across: AI Clusters Are Growing Across Cities&quot;, Locsic, 2026-07-16, https://locsic.com/thinking/scale-across-ai-networking/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Scale-Across: AI Clusters Are Growing Across Cities&quot;, Locsic, 2026-07-16, https://locsic.com/thinking/scale-across-ai-networking/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/odcc-2026-summer-overview/">
+                <span class="related-card-meta"><time datetime="2026-07-04">2026-07-04</time><span>19 min read</span></span>
+                <strong>The Infrastructure Generation Gap: AI Data Centers at ODCC 2026</strong>
+                <em>In eight years, power density has increased 15-25x. Six technology directions—power, cooling, UEC, scale-up, in-network computing, token economics, NPO—coupled and evolving simultaneously. China is becoming a standards setter in power and cooling, but gaps remain in core networking standards.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 min read</span></span>
+                <strong>The Network Becomes the Backplane: Arista Takes Ethernet Into the Rack</strong>
+                <em>On October 7, Arista announced the SU-144 scale-up architecture: a single-hop domain of up to 144 accelerators, extendable to 1,024 across racks, using Ethernet as the backplane — alongside a liquid-cooled rack reference design. Two choices define the release. On protocol, ESUN reshapes Ethernet with a 4-byte header and link-level reliability, competing with memory-semantic UALink and proprietary NVLink. On silicon, Arista builds no switch chips of its own; the 7060XE7 line runs Broadcom Tomahawk 6. Whether scale-up revenue materializes still depends on real deployments by the open camp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/rng-flat-datacenter-network-new-route/">
+                <span class="related-card-meta"><time datetime="2026-06-05">2026-06-05</time><span>18 min read</span></span>
+                <strong>A New Direction for Data Center Networking: What RNG Opens Up</strong>
+                <em>In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput. Not an experiment — the production default. But the real significance isn&#039;t whether RNG replaces fat tree. It&#039;s that the design space beyond fat tree has been opened.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 min read</span></span>
+                <strong>Corning GlassBridge: Fiber-to-PIC Coupling and the Limits of CPO Manufacturing Claims</strong>
+                <em>What GlassBridge changes at the fiber-to-PIC interface, how coupling loss affects laser power, and what detachable assembly does not prove. Manufacturer specifications, calculations and production milestones are separated so the engineering claims can be checked.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/agent-storage-paradigm/"><span>Newer</span><strong>When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap</strong></a><a href="/thinking/capex-derivation-anatomy/"><span>Older</span><strong>Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">scale-across</span><span class="tag">data-center</span><span class="tag">networking</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>AI Clusters Are Growing a Third Dimension</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>§1 What Is Scale-Across</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>§2 Why Scale-Across Suddenly Became Urgent</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.1 The Power Ceiling</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.2 Equipment Supply Chain Bottleneck</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.3 Cost Discussion: Scale-Across TCO Tradeoffs</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>§3 Core Technical Challenges of Scale-Across</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 The Speed of Light Is the Ceiling</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 The &quot;Synchronous Burst&quot; Pattern of AI Traffic</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 Training Strategy and Network Topology Must Be Co-designed in Cross-Domain Scenarios</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>§4 Technical Optimization Directions and Research Frontiers for Scale-Across</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>4.1 Physical Layer: Fiber Technology Is Pushing Boundaries</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.2 Congestion Control Layer: The Core Technical Barrier</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4.3 Communication Algorithm Layer: Reducing Cross-Site Synchronization Volume</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.4 Compute-Network Co-design Layer: Focus Area for Chinese Vendors</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>4.5 Cloud Provider Approaches</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>§5 Global Scale-Across Deployment Roadmap</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>§6 Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>6.1 Scale-Across Is Becoming the Third Formal Dimension of AI Networking</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>6.2 Among Operators, China Leads in Validation and Deployment</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>6.3 The Most Valuable Optimization Direction Is Not Traffic Engineering—It Is Async Support in the Training Framework Layer</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.4 Looking Ahead</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6.5 Competitive Landscape Implications</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Data Sources</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-16</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

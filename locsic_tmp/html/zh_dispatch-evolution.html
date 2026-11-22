@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案 — Locsic</title>
+  <meta name="description" content="当模型不再是瓶颈，agent 的底座该由什么构成？2026 年 10 月，DeepSeek 与 Google 在同一个月里先后开源了两份答案：Super-agent 用调度应对多任务并发下人的注意力稀缺，Harness² 用对比证据让 harness 随任务递归进化。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案 — Locsic" />
+  <meta property="og:description" content="当模型不再是瓶颈，agent 的底座该由什么构成？2026 年 10 月，DeepSeek 与 Google 在同一个月里先后开源了两份答案：Super-agent 用调度应对多任务并发下人的注意力稀缺，Harness² 用对比证据让 harness 随任务递归进化。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/dispatch-evolution/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dispatch-evolution/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案 — Locsic" />
+  <meta name="twitter:description" content="当模型不再是瓶颈，agent 的底座该由什么构成？2026 年 10 月，DeepSeek 与 Google 在同一个月里先后开源了两份答案：Super-agent 用调度应对多任务并发下人的注意力稀缺，Harness² 用对比证据让 harness 随任务递归进化。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dispatch-evolution/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/dispatch-evolution/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dispatch-evolution/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dispatch-evolution/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dispatch-evolution/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/dispatch-evolution/"},"headline":"调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案","description":"当模型不再是瓶颈，agent 的底座该由什么构成？2026 年 10 月，DeepSeek 与 Google 在同一个月里先后开源了两份答案：Super-agent 用调度应对多任务并发下人的注意力稀缺，Harness² 用对比证据让 harness 随任务递归进化。","image":["https://locsic.com/media/articles/dispatch-evolution/cover-site.png","https://locsic.com/media/articles/dispatch-evolution/fig1-two-answers.png","https://locsic.com/media/articles/dispatch-evolution/fig2-superagent-cages.png","https://locsic.com/media/articles/dispatch-evolution/fig3-harness2-loop.png","https://locsic.com/media/articles/dispatch-evolution/fig4-readings.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, Agent, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://github.com/google-research/harness2%EF%BC%88Apache-2.0%EF%BC%8C140","http://github.com/deepseek-ai/dsh-superagent-prototype%EF%BC%88MIT%EF%BC%8C216"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/dispatch-evolution/","datePublished":"2026-11-04T03:18:17.616Z","dateModified":"2026-11-04T03:18:17.616Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案","item":"https://locsic.com/zh/thinking/dispatch-evolution/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/dispatch-evolution/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dispatch-evolution/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dispatch-evolution/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案</h1>
+        <p class="detail-summary js-detail-summary">当模型不再是瓶颈，agent 的底座该由什么构成？2026 年 10 月，DeepSeek 与 Google 在同一个月里先后开源了两份答案：Super-agent 用调度应对多任务并发下人的注意力稀缺，Harness² 用对比证据让 harness 随任务递归进化。两份材料前提一致——模型权重全部冻结，改进只发生在模型之外。在完整读码与读论文的基础上，这篇对照分析拆解两套机制与实验读数，并给出判断：调度与进化是同一个系统迟早都要长出的两个器官。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-11-04</span><span>思考</span><span>29 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="0675fd2683474323ad68f8a49982348f4bceadb150b98cad591a84565da68add"><figure class="detail-cover"><img src="/media/articles/dispatch-evolution/cover-site.png" alt="调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dispatch-evolution/image.locsic-0e4bb0ae8faa4c03-640.webp 640w, /media/articles/dispatch-evolution/image.locsic-0e4bb0ae8faa4c03-960.webp 960w, /media/articles/dispatch-evolution/image.locsic-0e4bb0ae8faa4c03-1440.webp 1440w, /media/articles/dispatch-evolution/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>模型能力越强，模型之外的那部分越重要。2026 年 10 月，两家公司在同一个月里先后把这个问题摆上了台面：10 月上旬，Google Cloud AI Research 联合西北大学发布论文《Harness²: Recursive Agent Harnessing for an Open World》并开源实现；三周后的 10 月 31 日晚，DeepSeek Harness 团队发布技术文章《Super-agent 设计探索》并开源原型仓库。两家没有引用对方，媒体也把后者简单对标成「对抗 Claude Code」，但把两份材料放在一起读会发现，它们回答的是同一个问题的两个侧面——<strong>当模型本身不再是瓶颈，agent 的底座该由什么构成</strong>。</p>
+<p>更有意思的是，两份答案在一个前提上完全一致：<strong>模型权重全部冻结</strong>。改进只发生在模型之外。这个共同选择本身就是这个阶段最重要的行业信号。</p>
+<h2 id="article-section-1">一、harness：从提示词技巧到系统问题</h2>
+<p>先统一术语。一个 agent 由两部分组成：模型，和包在模型外面的 harness——系统提示词、记忆、技能、工具、护栏、编排逻辑的总和。同一个模型装进不同的 harness，表现可以差出两位数的百分点；Harvey 的法律基准 LAB 上，Harness² 单步改进就把 GLM-5 的逐条部分通过率拉高 11.8 个百分点（59.6→71.4）。</p>
+<p>过去两年，harness 工程以两种形态存在：一种是手艺——每个团队手写提示词、手工调技能文件，靠工程师的直觉迭代；另一种是产品——Claude Code、Codex 这样的成品 coding agent，harness 封装在产品里，用户看不见也改不动。这两种形态在单任务场景下都够用：一次对话、一个任务、一种工具集。</p>
+<p>但 agent 的形态正在跨出单任务的边界。个人助手要 7×24 在线、同时推进多件事；专业 agent 要进入办公流程和法律这类高风险领域，任务千变万化。两个新瓶颈随之出现：</p>
+<ul>
+<li><strong>多任务并发时，瓶颈从模型能力转移到人的注意力</strong>。一个人同时盯三五个会话就是上限，再强的模型也救不回来——这是 DeepSeek 那篇文章的出发点；</li>
+<li><strong>任务分布漂移时，手写的 harness 跟不上</strong>。为办公任务调好的提示词，遇到法律任务就失灵；靠人手工为每个领域重新设计 harness，工程量随场景线性增长——这是 Google 那篇论文的出发点。</li>
+</ul>
+<p>两家各自接了其中一个。DeepSeek 管调度，Google 管进化。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dispatch-evolution/fig1-two-answers.png" alt="图一（对照总览：据 DeepSeek Super-agent 技术文章与 Harness² 论文整理）" loading="lazy" decoding="async" width="2550" height="1613" srcset="/media/articles/dispatch-evolution/image.locsic-9bdc219e527311d4-640.webp 640w, /media/articles/dispatch-evolution/image.locsic-9bdc219e527311d4-960.webp 960w, /media/articles/dispatch-evolution/image.locsic-9bdc219e527311d4-1440.webp 1440w, /media/articles/dispatch-evolution/fig1-two-answers.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图一（对照总览：据 DeepSeek Super-agent 技术文章与 Harness² 论文整理）</figcaption></figure>
+<h2 id="article-section-2">二、DeepSeek 的答案：调度，或者「注意力的经济学」</h2>
+<p>DeepSeek 的文章有个反直觉的起点：agent 越自主，越危险的不是它做错事，而是<strong>它浪费人的注意力</strong>。一个能替全团队干活的 agent，也能耗光全团队的注意力——每条主动汇报、每个不必要的确认提问，都在消耗比算力更稀缺的资源。<code>dsh-superagent-prototype</code> 仓库里的第一篇文档把这写成宪法式的原则："Take as little human attention as possible, and give as much value as possible"——每条消息、每个通知、每个设置项，给出的价值必须超过它消耗的注意力，否则删掉。</p>
+<p>围绕这个原则，文章把计算机系统的经典设计逐条搬进 agent 层。<strong>调度</strong>：常驻 Router 层只分派不干活（甚至可以不配 Bash 工具、用轻量模型），隔离的 Worker 层只干活不对外说话，上下文互不污染。<strong>缓存</strong>：上下文窗口当内存管理——常用信息直接内联，长文截断后留续读入口，对象之间用 ID 连成引用图、需要时逐跳召回；文章的原话是「浪费上下文窗口，就是浪费模型的智能」。<strong>快慢路径</strong>：群聊消息、代码评论、CI 结果这类环境事件流是高噪音低触发的，先过程序级准入表快筛，再交给模型慢判。<strong>全双工</strong>：工具调用改成异步的 start/stop，后台跑长任务时前台随时能接新指令。<strong>存算分离与看门狗</strong>：计算上云、状态入库、执行环境留在本地设备；主系统之外再挂一个独立的看门狗会话，用模型判断 Worker 是否有实质进展——因为 agent 的常见故障不是进程崩溃，而是陷入无效循环。</p>
+<p>这些设计思想媒体已有很多转述；真正值得看的是原型源码——我们把这个仓库（MIT，TypeScript，216 个文件）完整读了一遍，有三层观察是读文章读不到的。</p>
+<p><strong>第一，LLM 被系统性关进了三个笼子。</strong> 整个系统里模型只出现在三个位置：评估（只读工具，禁 bash、禁委托）、路由（accept/attach/stop/ignore 四选一）、干活（Worker 会话）。其余全部是确定性代码：调度循环是一个两秒一次的定时器，并发合并、重试退避、恢复语义全在代码里。文章没有明说这个设计立场，但代码里最清楚：<strong>模型负责判断，状态机负责一切不变量</strong>。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dispatch-evolution/fig2-superagent-cages.png" alt="图二（据 dsh-superagent-prototype 源码，2026-11-03 读码）" loading="lazy" decoding="async" width="2550" height="1080" srcset="/media/articles/dispatch-evolution/image.locsic-27350852cc2e2bd1-640.webp 640w, /media/articles/dispatch-evolution/image.locsic-27350852cc2e2bd1-960.webp 960w, /media/articles/dispatch-evolution/image.locsic-27350852cc2e2bd1-1440.webp 1440w, /media/articles/dispatch-evolution/fig2-superagent-cages.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图二（据 dsh-superagent-prototype 源码，2026-11-03 读码）</figcaption></figure>
+<p><strong>第二，授权是一等公民的数据，不是提示词。</strong> 每张工作票（Ticket）创建时固化一条不可变的授权记录（Mandate）：谁批的、依据什么、范围多大、当时配置的版本号。改配置时系统逐票计算影响——授权依据失效的工作当场停掉。主动发起的工作默认跑在「只记录不执行」的观察模式，人看着对了才放开。这是我们读过的开源 agent 实现里第一份把「这个 agent 为什么有权做这件事」做成完整审计链的。</p>
+<p><strong>第三，代价诚实。</strong> 文章自曝实验是合成负载（编码工作用「只耗时工具」代替）、拿更多 token 换时间；仓库 README 第一句就声明这是研究原型而非正式产品，也明言部分设计属未来方向；文章里讨论的 BYOM 跨设备执行和外部看门狗两个模块，代码中未见对应实现——按名称与功能检索全仓库零命中。</p>
+<h2 id="article-section-3">三、Google 的答案：进化，或者「无标准答案时怎么改进自己」</h2>
+<p>Google 的问题意识截然不同：不问怎么调度多任务，而问 <strong>harness 本身怎么随任务进化</strong>。Harness² 的设定是：执行模型（executor）冻结在现成的编码 agent（OpenCode 或 Codex）里，一个改进者会话（默认 Claude Opus 4.8）观察执行轨迹，直接改写 harness 的八个组件——系统提示词、护栏、长期记忆、工具指引、子代理、技能、脚本、插件。每个组件就是一个文件，所以每次编辑都是一个可审查、可回滚的 diff。八个组件各有激活方式：系统提示词、护栏、记忆、工具指引每次调用都在场；技能只在被触发时才进上下文，不用就不占窗口——按需加载本身就是一层上下文经济。</p>
+<p>论文把自己放在一条清晰的谱系里：早期的 harness 优化在训练任务上离线搜出一个好配置再部署（Meta-Harness 一路），静态配置遇到开放世界的任务分布往往失灵；另一路把记忆做成检索（ReasoningBank），把过去轨迹里的策略蒸馏回上下文，但 harness 本身不变。Harness² 主张第三条路：harness 在开放世界里随任务递归进化，而且<strong>改进过程自己也要被改进</strong>——每个任务结束后，系统用这次改进的完整记录去更新改进机制本身。两级递归都挂在这条主张上：任务级为没有验证器的世界设计对比证据，harnessing 级让改进经验跨任务存续。</p>
+<p>难点在于：开放世界的任务<strong>没有标准答案，也没有可靠的验证器</strong>。你怎么知道一个改动是真改进？Harness² 的答案是对比证据：同一个任务跑一遍参考执行，然后让改进者提出两个候选 harness——一个针对跨领域的通用执行缺陷（规划混乱、工具误用、上下文管理不当），一个针对当前领域的具体知识缺口——两个候选各自在同一个任务上执行，改进者对比轨迹和产出，判断每个编辑是「缓解」「无变化」还是「回归」，最后组合出采纳版本，每个决策绑定具体观察到的行为证据，而不是想象中的分数提升。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dispatch-evolution/fig3-harness2-loop.png" alt="图三（据 Harness² 论文方法、实现与分析节）" loading="lazy" decoding="async" width="2550" height="1505" srcset="/media/articles/dispatch-evolution/image.locsic-5d2164bf2af2c5c4-640.webp 640w, /media/articles/dispatch-evolution/image.locsic-5d2164bf2af2c5c4-960.webp 960w, /media/articles/dispatch-evolution/image.locsic-5d2164bf2af2c5c4-1440.webp 1440w, /media/articles/dispatch-evolution/fig3-harness2-loop.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图三（据 Harness² 论文方法、实现与分析节）</figcaption></figure>
+<p>任务级的改进只是递归的一半。真正的机关在上面一层：任务完成后，系统回顾整个改进记录，把「什么改动、在什么条件下、解决了什么缺陷」提炼成经验，连同采纳的 harness 一起存入经验库。下一个任务不直接继承上一个 harness——高度定制的 harness 换个任务分布就是噪声——但改进者带着全部经验开始工作。递归改进自己的改进过程，才是这套系统成立的前提。</p>
+<p>实验数字的四个正确读法：</p>
+<ul>
+<li><strong>弱模型受益更大</strong>。GLM-5 加一步改进后（64.2→75.7）反超 Gemini 3.5 Flash 的原装 harness（OpenCode 配置 72.4、Codex 配置 74.5，两档都超）；为 Gemini 改的 harness 原样搬给 GLM-5，代码域 +17.3 分。带改进 harness 的弱模型，胜过带原装 harness 的强模型——harness 优化的边际收益对弱执行器更高，这直接影响「买最强模型还是调好外壳」的经济学。</li>
+<li><strong>经验库是命门</strong>。不经参考执行与候选探测、也没有经验库，直接在基础 harness 上逐任务细化，WorkBuddy-Bench 代码域的分数从 73.4 <strong>跌到 63.2</strong>——大跌来自「无对比证据＋无库」的朴素重改组合（单独去库的细粒度消融在 WorkBuddy 上只掉 3.1 分）；而 k=1 就地累积的库已足以恢复基线。对比证据与经验沉淀，缺一不可。</li>
+<li><strong>递归 k=2 已超过基线的 k=5（在 WorkBuddy 的代码与办公两域）</strong>。并行与串行两种递归跑到 k=2，就已超过图中两条基线（检索记忆 ReasoningBank 与逐任务改写的 Harness Scaling）跑到 k=5 的成绩——收益来自「改对东西」，不是堆叠重改；论文的算力–成绩 Pareto 图中，参与算力对比的两种 Harness² 配置都落在前沿上。同样把额外推理预算花在逐任务重改上的 Harness Scaling，12 组基准×配置组合里 7 组低于基线。</li>
+<li><strong>同一模型当自己的改进者也成立</strong>。从 GLM-5 到 Opus 5，executor 和 editor 用同一个模型的五组同模型配对全部提升——不依赖一个更强的模型来当老师。</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dispatch-evolution/fig4-readings.png" alt="图四（数字取自 Harness² 论文实验与附录）" loading="lazy" decoding="async" width="2550" height="1363" srcset="/media/articles/dispatch-evolution/image.locsic-fd28865656d75363-640.webp 640w, /media/articles/dispatch-evolution/image.locsic-fd28865656d75363-960.webp 960w, /media/articles/dispatch-evolution/image.locsic-fd28865656d75363-1440.webp 1440w, /media/articles/dispatch-evolution/fig4-readings.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图四（数字取自 Harness² 论文实验与附录）</figcaption></figure>
+<p>这套系统在实现层的防作弊设计同样值得记录：改进者拿到的证据全部以文件形式放在隔离的工作目录，一个守卫函数拒绝交接任何含评分标准、评分结果的内容——文件名和正文双重扫描，连 agent 自己写出的 harness 也要先过同一道检查才能入库。被污染的文件，此后不能再作为证据发给后续任务。</p>
+<p>代价同样要诚实说：每一步改进意味着候选 harness 各自完整执行一遍任务，k=5 的递归就是五倍的执行开销加改进者会话成本；论文承认并行只降延迟不省算力，并在失败分析里列了九个回归案例——选择会选中更弱的候选（55 分的输出胜过了 95 分的），错误的前提会跨候选传播。</p>
+<h2 id="article-section-4">四、对位：同一个系统的两个器官</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>DeepSeek Super-agent</th>
+<th>Google Harness²</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>回答的问题</td>
+<td>多任务并发下，谁来调度</td>
+<td>任务分布漂移下，谁来改进</td>
+</tr>
+<tr>
+<td>冻结什么</td>
+<td>模型</td>
+<td>模型（executor 与 editor 可以是同一个）</td>
+</tr>
+<tr>
+<td>不变量由谁保证</td>
+<td>代码状态机（单写者引擎、Mandate、准入矩阵）</td>
+<td>对比证据纪律（行为对比、经验库、守卫函数）</td>
+</tr>
+<tr>
+<td>状态跨任务靠什么</td>
+<td>Thread/Ticket 引用图＋订阅直通</td>
+<td>经验库（采纳的 <a href="http://xn--harnessEXPERIENCE-vr17g.md" target="_blank" rel="noopener noreferrer">harness＋EXPERIENCE.md</a>）</td>
+</tr>
+<tr>
+<td>改动发生在哪</td>
+<td>会话调度与授权层</td>
+<td>harness 文件本身（每次编辑是 diff）</td>
+</tr>
+<tr>
+<td>开源形态</td>
+<td>MIT，研究原型，非正式产品</td>
+<td>Apache-2.0，论文级实现，活跃维护</td>
+</tr>
+<tr>
+<td>自认的未竟事项</td>
+<td>BYOM、看门狗未实现；实验是合成负载</td>
+<td>库管理、自适应预算列为 future work；九个回归案例待解</td>
+</tr>
+</tbody>
+</table></div>
+<p>拉远看，两份答案的共同点比分歧更根本。<strong>都不动模型权重</strong>——把改进保持在文本和代码层，意味着每次改动可 diff、可审查、可回滚，这是任何权重更新都不具备的工程属性。<strong>都把不变量的保证移出了模型</strong>——DeepSeek 把模型关进三个笼子、调度交给定时器；Google 的改进者本身就是 LLM，但它的判断被约束在「对比证据＋绑定观察」的框架里，产出入库前过守卫检查。</p>
+<p><strong>两家都显式设防，对象不同</strong>——DeepSeek 把所有外部输入标注为不可信数据、评估会话禁 bash，防的是提示词注入；Harness² 拒绝让任何评分信息进入模型上下文，防的是考题泄漏。两家在不同的路上走向同一个认识，Anthropic 的「脑手分离」提法（DeepSeek 文章明确引用）提供了一个旁证：<strong>agent 底座的可信度，来自模型裁量范围之外的确定性结构</strong>。</p>
+<p>分歧在时间尺度上。调度解决的是任务进行时的问题——多个工作项同时推进，注意力怎么分配、授权怎么流转；进化解决的是任务之间的问题——上一个任务学到的东西，怎么让下一个任务做得更好。一个管运行，一个管迭代。</p>
+<p>所以真正的问题不是「哪家对」，而是这两份答案什么时候合流。一个持续在线、同时推进多任务的 agent，必然也需要它的 harness 随任务进化——Super-agent 的提示词、准入规则、技能与子代理配置，本身就是 Harness² 意义上的八组件；反过来，Harness² 的改进者在多任务环境里跑，也需要调度、授权和注意力管理。调度和进化是同一个系统迟早都要长出的两个器官。两家都开源了（MIT 和 Apache-2.0），等于把两块积木都放进了公共域——大厂各自押注垂直栈，拼装别人的积木不构成差异化动力，把两块拼起来的工作，更可能发生在下游。</p>
+<h2 id="article-section-5">五、判断</h2>
+<p><strong>「harness 工程」正在从手艺升格为学科。</strong> 两份独立证据：Super-agent 把九篇设计文档当代码管（有一个测试文件专门验证架构文档与实际代码文件一致）；Harness² 的每次改进者会话都带成本审计字段（美元成本、是否命中缓存、尝试次数），改进本身被当作可度量的工程过程。提示词技巧时代没有这些——当一个领域开始做一致性和成本核算，它就成了工程学科。</p>
+<p><strong>参照实现的卡位战已经开打。</strong> DeepSeek 自 8 月以来的三个月里连落三子：8 月开源 Harness 运行时，10 月中旬开源推理引擎 DeepInfer，10 月底亮出 Super-agent 架构（原型仓库上线三天约 1.4 万 stars）；Google 用论文级实现加 Apache-2.0 定标准。底层定义权的争夺从模型层上移到 harness 层——这里的开源不只是姿态，是先手。</p>
+<p><strong>对开发者的直接含义：弱模型加调好的 harness，是一笔被低估的交易。</strong> GLM-5 改进后反超 Gemini 原装、跨模型迁移 +17.3 分、同模型自改全线成立——模型采购的性价比公式正在被 harness 优化的边际收益改写。这在推理成本占大头的 agent 场景里，是实打实的钱。</p>
+<p>验证点也立在这里：Harness² 自认的库管理和自适应预算（按任务难度分配探索深度）什么时候补上；Super-agent 文章承诺的 BYOM 和看门狗什么时候从设计变成代码；以及第一份把调度与进化拼在同一系统里的开源实现出现在哪里。两家都把未竟事项写得明明白白——这批工作的另一个共同点，是把「我们还做不到什么」当作论文和代码的一部分发出来。</p>
+<hr />
+<p><strong>信源</strong></p>
+<ul>
+<li>Harness² 论文 arXiv:2610.14224（2026-10-09）；代码 <a href="http://github.com/google-research/harness2%EF%BC%88Apache-2.0%EF%BC%8C140" target="_blank" rel="noopener noreferrer">github.com/google-research/harness2（Apache-2.0，140</a> 文件）</li>
+<li>dsh-superagent-prototype <a href="http://github.com/deepseek-ai/dsh-superagent-prototype%EF%BC%88MIT%EF%BC%8C216" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/dsh-superagent-prototype（MIT，216</a> 文件）；DeepSeek Harness 团队《Super-agent 设计探索：迈向更自主的 Agent 系统》（2026-10-31，经智东西等媒体全文转载）</li>
+<li>两个仓库全部源文件于 2026-11-03 拉取核读，文件数与星标数均为当日读数（两仓库持续更新中）；实验数字取自论文正文与附录</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/dispatch-evolution/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/dispatch-evolution/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案》，Locsic，2026-11-04，https://locsic.com/zh/thinking/dispatch-evolution/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《调度与进化：DeepSeek 和 Google 给出的两份 agent 底座答案》，Locsic，2026-11-04，https://locsic.com/zh/thinking/dispatch-evolution/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/agent-native-storage-architecture/">
+                <span class="related-card-meta"><time datetime="2026-07-21">2026-07-21</time><span>52 分钟阅读</span></span>
+                <strong>当 AI Agent 重新发明文件系统：从&quot;一切皆文件&quot;到&quot;一切皆上下文&quot;</strong>
+                <em>Agent 的工作模式正在改写存储架构的底层假设。从 POSIX 文件系统到认知文件系统，从 KV Cache 到 Agent 状态管理层，四条技术路线、SSD 控制器变革、NVIDIA 存储野心——一篇全景式深度拆解。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 分钟阅读</span></span>
+                <strong>NVLink 的护城河与裂缝：Scale-Up 互联的开放之战</strong>
+                <em>72 张 GPU 的 MoE 模型里，token 路由的 all-to-all 每步等最慢一跳。微秒级延迟是灾难，百纳秒才是解药。当 GPU 从 8 卡跳到 72、1024、8192 卡，网络从搬数据的管道变成共享内存的背板。本文从 GPU 为什么要互联谈起，拆解 Scale-Up 平面面对的七堵墙、内存语义的五根柱子、NVLink 十年决策、UALink/SUE/EthLink/华为灵衢各自出发点、四种分歧的商业逻辑，以及架构师如何决策域大小与 TCO。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/nic-unbundling/"><span>上一篇</span><strong>当一张网卡拆成三种器件：AI 集群网络的功能分工</strong></a><a href="/zh/thinking/software-industry-ledger/"><span>下一篇</span><strong>当用户变成智能体：软件业的价值迁移与人的位置</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">Agent</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、harness：从提示词技巧到系统问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、DeepSeek 的答案：调度，或者「注意力的经济学」</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三、Google 的答案：进化，或者「无标准答案时怎么改进自己」</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四、对位：同一个系统的两个器官</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>五、判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-11-04</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

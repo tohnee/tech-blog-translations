@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>为什么「能运行」仍可能是错误的？ — Locsic</title>
+  <meta name="description" content="迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区：结构错误——张量形状相同、函数正常返回，仍可能配错每一对分量（RoPE 公开案例）；运行身份——你以为在跑的代码和实际在跑的可能不是同一份（编译缓存签名链）。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="为什么「能运行」仍可能是错误的？ — Locsic" />
+  <meta property="og:description" content="迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区：结构错误——张量形状相同、函数正常返回，仍可能配错每一对分量（RoPE 公开案例）；运行身份——你以为在跑的代码和实际在跑的可能不是同一份（编译缓存签名链）。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/dsa-05-correctness-layers/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-05-correctness-layers/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="为什么「能运行」仍可能是错误的？ — Locsic" />
+  <meta name="twitter:description" content="迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区：结构错误——张量形状相同、函数正常返回，仍可能配错每一对分量（RoPE 公开案例）；运行身份——你以为在跑的代码和实际在跑的可能不是同一份（编译缓存签名链）。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-05-correctness-layers/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/dsa-05-correctness-layers/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-05-correctness-layers/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-05-correctness-layers/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-05-correctness-layers/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/dsa-05-correctness-layers/"},"headline":"为什么「能运行」仍可能是错误的？","description":"迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区：结构错误——张量形状相同、函数正常返回，仍可能配错每一对分量（RoPE 公开案例）；运行身份——你以为在跑的代码和实际在跑的可能不是同一份（编译缓存签名链）。","image":["https://locsic.com/media/articles/dsa-05-correctness-layers/cover-site.png","https://locsic.com/media/articles/dsa-05-correctness-layers/fig1-rope.png","https://locsic.com/media/articles/dsa-05-correctness-layers/fig2-layers.png"],"inLanguage":"zh-CN","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"},{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"}],"citation":["https://github.com/deepseek-ai/DeepSeek-V3.2-Exp"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/dsa-05-correctness-layers/","datePublished":"2026-10-08T09:31:06.382Z","dateModified":"2026-10-08T15:26:04.884Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"为什么「能运行」仍可能是错误的？","item":"https://locsic.com/zh/thinking/dsa-05-correctness-layers/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/dsa-05-correctness-layers/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-05-correctness-layers/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-05-correctness-layers/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">为什么「能运行」仍可能是错误的？</h1>
+        <p class="detail-summary js-detail-summary">迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区：结构错误——张量形状相同、函数正常返回，仍可能配错每一对分量（RoPE 公开案例）；运行身份——你以为在跑的代码和实际在跑的可能不是同一份（编译缓存签名链）。验收先分清正常误差与语义错误：数值比较带容差，语义不变量精确检查；再做三层检查与五步路径，把「看起来正常」变成「验证过正确」。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>思考</span><span>28 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a><a href="/zh/observe/future-of-software/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>软件的未来</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="d9168694bbfc4a3ce5aa0a98109f0d1ae98f86eea77a7a8c8330a6b3f30806ae"><figure class="detail-cover"><img src="/media/articles/dsa-05-correctness-layers/cover-site.png" alt="为什么「能运行」仍可能是错误的？" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-05-correctness-layers/image.locsic-2c20223d43c2e953-640.webp 640w, /media/articles/dsa-05-correctness-layers/image.locsic-2c20223d43c2e953-960.webp 960w, /media/articles/dsa-05-correctness-layers/image.locsic-2c20223d43c2e953-1440.webp 1440w, /media/articles/dsa-05-correctness-layers/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">——把正确性验证做成可复现的路径</h2>
+<blockquote>
+<p><strong>摘要</strong>：迁移后的程序持续输出、延迟正常，不代表语义正确。本文讨论两类盲区，并给出一条验收路径：</p>
+<ul>
+<li><strong>结构错误</strong>：张量形状相同、函数正常返回，仍可能每一对都配错（RoPE 公开案例）；</li>
+<li><strong>运行身份</strong>：你以为在跑的代码和实际在跑的代码，可能不是同一份（编译缓存的签名链）；</li>
+<li><strong>验收方法</strong>：先分清正常误差与语义错误——数值比较带容差，语义不变量精确检查；再做三层检查（算子数值、固定 Token 序列、任务质量）与五步路径（固定基线、算子对照、序列定位、任务回归、环境核对）。</li>
+</ul>
+<p>这条链走完，才谈得上「验证过正确」。</p>
+</blockquote>
+<p>前四篇都在谈性能，涉及资源、布局、通信和注意力。这一篇谈一个更隐蔽的问题：一切看起来都在正常运行时，怎样发现迁移其实已经出了错？反过来，两个实现的结果不完全相等时，又怎样判断这是正常误差还是真正的错误？</p>
+<p>部署失败有两种。一种很容易发现：程序报错，栈信息直接指向问题。另一种很难发现：程序持续输出，延迟也正常，但某个数据布局、位置编码或缩放处理是错的。模型在「带病工作」，输出看起来像模像样，质量却已经悄悄下降。这类失败之所以危险，是因为常规监控只看延迟和吞吐。这些数字一切正常，出错的只有语义。</p>
+<hr />
+<h3 id="article-section-2">一、盲区之一：同样的 RoPE，不同的配对</h3>
+<p>这不是假设。DeepSeek-V3.2-Exp 在 2025 年 11 月 17 日的更新说明中披露，此前的推理示例里，indexer 的 RoPE 存在实现差异：indexer 要求非交错布局，而 MLA 模块使用交错布局。这个问题可能影响模型表现，随后已经修复（<a href="https://github.com/deepseek-ai/DeepSeek-V3.2-Exp" target="_blank" rel="noopener noreferrer">DeepSeek-V3.2-Exp 仓库</a>）。</p>
+<p><strong>用一个可以手算的例子看清「配对不同」。</strong> 两种布局下，RoPE 的数学形式完全相同：把 q、k 向量的分量两两配成一对，按位置旋转。区别只在于哪些分量配成一对。</p>
+<p>取一个 4 分量向量 [1, 2, 3, 4]，为了演示，把每一对都旋转 90°。这里只演示配对规则，不是模型真实使用的 RoPE 频率。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>布局</th>
+<th>配对方式</th>
+<th>旋转 90° 后的输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交错</td>
+<td>相邻分量配对：(1,2) 与 (3,4)</td>
+<td>[−2, 1, −4, 3]</td>
+</tr>
+<tr>
+<td>非交错</td>
+<td>前后两半配对：(1,3) 与 (2,4)</td>
+<td>[−3, −4, 1, 2]</td>
+</tr>
+</tbody>
+</table></div>
+<p>两个输出形状相同，平方和都是 30，各个分量却完全不同。如果把按交错布局排列的数据交给按非交错布局实现的 RoPE，函数照样正常返回，输出也仍是「看起来做过位置编码」的有限值。但每一对旋转的都是配错的分量。</p>
+<p>形状校验、NaN 检查、简单问答，都可能照常通过。而用固定输入构造上面这样的对照，就能直接查出这种结构错位。构造对照时要避开全零、全部相等、位置为零这类退化输入，因为它们恰好会掩盖差异。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-05-correctness-layers/fig1-rope.png" alt="图 1 RoPE 的交错与非交错布局：同一个向量，配对方式不同；形状校验能通过，但每一对都配错了（据公开案例绘制的示意图）" loading="lazy" decoding="async" width="2550" height="950" srcset="/media/articles/dsa-05-correctness-layers/image.locsic-35feda7e55cfcad5-640.webp 640w, /media/articles/dsa-05-correctness-layers/image.locsic-35feda7e55cfcad5-960.webp 960w, /media/articles/dsa-05-correctness-layers/image.locsic-35feda7e55cfcad5-1440.webp 1440w, /media/articles/dsa-05-correctness-layers/fig1-rope.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1 RoPE 的交错与非交错布局：同一个向量，配对方式不同；形状校验能通过，但每一对都配错了（据公开案例绘制的示意图）</figcaption></figure>
+<p>这个案例的价值不在于「项目曾经有 bug」，所有活跃的工程都修过 bug。它的价值在于标出了迁移验收的一个盲区：<strong>张量形状相同、函数正常返回，都不足以证明语义正确。</strong> 要在验收时查出这类问题，可以用的正是上面这种基于固定输入的构造性对照。官方更新记录只交代了问题内容、影响以及已经修复，问题是怎样发现的，公开材料没有提到。</p>
+<hr />
+<h3 id="article-section-3">二、先分清要找的是什么：正常误差与语义错误</h3>
+<p>迁移前后的结果一定会有数值差异，不能一看到差异就判定出错。有两类差异来源是可以预期的：</p>
+<ul>
+<li><strong>精度配置。</strong> 同一个算子走 FP8/FP4 路径，或者用不同的累加精度，本来就会有相应幅度的误差。第四篇中为了保证精度而关闭 HF32 的回填矩阵乘，就是一个显式取舍的例子：精度要求改变了执行路径，也改变了代价。</li>
+<li><strong>归约与调度顺序。</strong> 分布式归并、分块累加的顺序不同，浮点结果的低位就会不同。DeepGEMM 甚至提供了确定性算法开关，可见项目本身就把「相同输入是否产生相同输出」当作一个可以配置的性质。</li>
+</ul>
+<p>与之相对的是<strong>语义错误</strong>，例如：</p>
+<ul>
+<li>配对规则错误（第一节的案例）；</li>
+<li>布局转换的方向用反（MN-major 的方向见第二篇）；</li>
+<li>缩放因子的应用位置或次数错误；</li>
+<li>读取索引时的偏移错误。</li>
+</ul>
+<p>提高精度纠正不了错误的配对规则，因为精度再高，算的也还是同一个错位。所以，区分这两类问题要靠结构检查和能拉开差异的输入，不能只看「误差是否随精度提高而缩小」。</p>
+<p>同时也要注意，<strong>能解释来源，不等于可以接受。</strong> FP8/FP4 和归约顺序带来的偏差，同样必须落在任务约定的数值容差和质量容差之内。不能因为「低精度本来就有误差」，就接受任意大小的偏差。</p>
+<p>区分了这两类问题，验收方法也随之不同：</p>
+<ul>
+<li><strong>数值比较要带容差</strong>，容差由精度配置决定。具体数值来自该精度路径与参考实现之间实测的离散范围，不存在一个处处适用的统一阈值。</li>
+<li><strong>语义不变量要精确检查。</strong> 配对约定、布局方向、索引偏移、缩放次数，只有对和错两种结果。</li>
+</ul>
+<p>这次开源恰好提供了现成的参照：DeepGEMM 的测试用 aclnn 参考实现交叉验证对应的 GEMM；DeepEP 的测试覆盖了专家对齐为 1 和 128 等情形，并检查专家区间和填充区域是否正确。DeepEP 的这两项检查查的就是结构不变量，而不只是数值。</p>
+<hr />
+<h3 id="article-section-4">三、三层检查：各自覆盖什么范围</h3>
+<p>在上述区分的基础上，正确性检查分为三层，每层覆盖不同的范围。</p>
+<p><strong>第一层：算子数值。</strong> 用固定输入比较参考实现和目标实现的绝对误差与相对误差，覆盖不同的形状、长度和边界条件。少数位置上的偏差可能被平均值掩盖，因此判读时要专门查看极端值出现在哪里、如何分布。</p>
+<p><strong>第二层：固定 Token 序列下的模型计算。</strong> 给两个实现输入完全相同的 Token 序列，逐步、逐层比较中间结果和 logits。固定输入可以把问题和采样的随机性分开，温度采样、top-p 带来的正常波动不再淹没真正的信号。第一处明显偏差出现在哪一层，排查范围就能从「整个模型」缩小到这一层及其输入处理。第一节的 RoPE 差异正是会在这一层暴露的问题，因为它总是错在特定模块的特定位置。</p>
+<p><strong>第三层：任务质量。</strong> 也就是真实任务上的分数变化。它能告诉你「可能出了问题」，却不能告诉你「问题在哪里」。分数没有下降也不代表没有错。有些评测任务根本没有覆盖能暴露这类位置编码错误的行为，分数自然不会变化。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-05-correctness-layers/fig2-layers.png" alt="图 2 正确性检查的三层结构：算子数值、固定 Token 序列、任务质量；另附二进制身份四问和缓存两层的有效范围" loading="lazy" decoding="async" width="2550" height="1163" srcset="/media/articles/dsa-05-correctness-layers/image.locsic-3d40fa86f6a82f1e-640.webp 640w, /media/articles/dsa-05-correctness-layers/image.locsic-3d40fa86f6a82f1e-960.webp 960w, /media/articles/dsa-05-correctness-layers/image.locsic-3d40fa86f6a82f1e-1440.webp 1440w, /media/articles/dsa-05-correctness-layers/fig2-layers.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2 正确性检查的三层结构：算子数值、固定 Token 序列、任务质量；另附二进制身份四问和缓存两层的有效范围</figcaption></figure>
+<hr />
+<h3 id="article-section-5">四、盲区之二：编译缓存的签名链</h3>
+<p>正确性还有一个隐蔽的来源：你以为正在运行的代码，和实际运行的代码，可能不是同一份。</p>
+<p><strong>DeepJIT 的运行时路径。</strong> 这条路径可以直接对照源码核实（提交 <code>3732a3b9</code> 的 <code>runtime.hpp</code>）：</p>
+<ol>
+<li><strong>构造运行时（Runtime）</strong>：收集应用提供的依赖签名和编译器信息；</li>
+<li><strong><code>compile</code></strong>：合并编译选项，计算缓存键；</li>
+<li><strong>查找缓存</strong>：先查已加载的内存缓存，再查磁盘缓存；都没有命中，才调用后端编译，把产物写入缓存，然后加载；</li>
+<li><strong><code>launch</code></strong>：使用合并后的启动选项。</li>
+</ol>
+<p>CUDA 和昇腾共用这套模板，各自的设备源码和后端选项不同。</p>
+<p><strong>缓存键覆盖哪些内容。</strong> 缓存键覆盖源码、被跟踪的头文件、编译器版本、生效的编译选项和依赖签名。关键在于「被跟踪」这三个字：</p>
+<ul>
+<li>头文件解析器只跟踪用尖括号引入、且路径与配置前缀匹配的 include；用引号引入的 include 会被拒绝。</li>
+<li>隐式输入不会自动进入签名，比如 CUDA 场景下的 <code>NVCC_PREPEND_FLAGS</code>、<code>CPATH</code> 和宿主编译器的选择。这些必须由调用方通过显式依赖签名提供。</li>
+</ul>
+<p>真正会静默漏掉的是第三种情况：与配置前缀不匹配的尖括号 include，编译器接受它，解析器却不跟踪它。于是就会出现一种和第一节同类的静默失败：修改了这样一个头文件，它没有进入签名，缓存依然命中修改前的二进制。这次修改等于没有生效。</p>
+<p><strong>缓存还有一层内存状态。</strong> README 写得很明确：被跟踪头文件的摘要会在运行时的整个生命周期内缓存。修改了已跟踪的头文件，要重建运行时才会重新计算摘要；清空磁盘缓存，也替换不了已经加载的内核和解析器缓存。</p>
+<p>配置在运行时构造时拍下快照并生效。之后要改配置，需要重新构造运行时、更新跟踪范围或补充依赖签名，不能直接修改配置就算完事。这一层状态跟着运行时对象走，而不以进程为边界：在同一进程里重建运行时就能刷新；配置没有变化时，也不需要例行清空缓存。</p>
+<p><strong>由此得出核对二进制身份的四个问题：</strong></p>
+<ol>
+<li>用的是哪个编译器？</li>
+<li>生效的是哪些编译选项？</li>
+<li>这次是重新编译，还是命中了缓存？</li>
+<li>修改过的依赖，是否进入了签名？</li>
+</ol>
+<hr />
+<h3 id="article-section-6">五、收束成一条可复现的验证路径</h3>
+<p>把前几节合在一起，针对这批组件可以写出一条能逐步执行的验收路径，而不只是一份注意事项清单。</p>
+<p><strong>第一步：固定基线。</strong> 选定参考实现及其版本，可以是 aclnn 参考实现、上游参考内核，或者迁移前的实现。同时记录执行环境：编译器和编译选项、缓存是否命中、确定性开关的设置，以及各个库的环境变量实际生效的值。</p>
+<p><strong>第二步：算子层对照。</strong></p>
+<ul>
+<li>按第二篇的布局约定，逐项验证转换的输出。缩放因子布局转换是否正确，本身就是一项要测的内容。</li>
+<li>参照 DeepEP 测试的做法，检查分发区间和填充区域。</li>
+<li>注意力和矩阵乘按精度配置设定容差，并针对边界形状追加测试。</li>
+<li>语义不变量（配对、方向、偏移、次数）逐项精确比对；数值项则对照该精度路径实测的离散范围，判断是否在容差之内。</li>
+</ul>
+<p><strong>第三步：序列层定位。</strong> 固定 Token 序列，逐层比对中间结果和 logits。第一处明显偏差会把排查范围缩小到这一层及其输入处理，再回到第二步，针对这两处补充测试。注意，偏差出现在哪一层，不等于根因就在哪一层，也可能是这一层的输入已经错了。</p>
+<p><strong>第四步：任务层回归。</strong> 跑固定的评测集，把它当作回归指标，而不是定位手段。固定任务也可能因为评测和采样而出现波动，所以要记录重复测量的波动范围和允许误差：</p>
+<ul>
+<li>能用已知精度路径解释的差异，归为「已解释」；</li>
+<li>解释不了且影响质量的差异，保留为未解决问题，不要强行归类。</li>
+</ul>
+<p><strong>第五步：核对环境身份。</strong> 每次升级或修改依赖，都重新回答第四节的四个问题。配置变化后，除了隔离或清空缓存目录，还要确认运行时已经重建，因为清空磁盘替换不了内存中的内核和摘要缓存。DeepGEMM 和 DeepEP 各有自己的环境变量前缀（<code>DG_JIT_</code>、<code>EP_JIT_</code>，未设置时回退到 <code>DJ_JIT_</code>；两家 README 均写明这一回退规则）。多个库同时使用时，要分别确认每个组件的缓存状态。</p>
+<p>这条路径的每一步，都能用上这批开源项目自带的资源：参考实现、结构化测试和缓存元数据，使用者不必从零设计验收方法。但这条路径不会自己运行起来，把它真正跑通，是负责迁移的一方要做的工作。</p>
+<p>区分误差类型、做完三层检查、核对签名、记录环境，这条链全部走完，才谈得上「验证过正确」。下一篇转向经济账：吞吐提高了 20%，为什么总成本反而可能上升？</p>
+<hr />
+<p><strong>资料与计算说明</strong>：本文依据各项目的公开仓库和文档撰写，资料核验截至 2026 年 10 月 7 日。</p>
+<ul>
+<li>indexer RoPE 布局差异（要求非交错，MLA 使用交错，2025 年 11 月 17 日的更新说明，已修复）来自 V3.2-Exp 的官方更新记录，问题如何被发现不在公开材料之中。</li>
+<li>DeepJIT 的运行时路径依据提交 <code>3732a3b9</code> 中的 <code>runtime.hpp</code>。头文件解析规则（尖括号且前缀匹配才跟踪、引号 include 被拒绝、前缀不匹配的尖括号 include 被编译器接受但不被解析器跟踪）、隐式输入不会被自动发现，以及「头文件摘要在运行时生命周期内缓存，修改被跟踪的头文件需重建运行时」，来自 DeepJIT README。</li>
+<li>DeepGEMM 的 aclnn 交叉验证和确定性开关、DeepEP 测试对专家区间和填充区域的检查，来自各自的 README；<code>DG_JIT_</code>／<code>EP_JIT_</code> 回退到 <code>DJ_JIT_</code> 的规则同样来自各自 README。</li>
+<li>4 分量旋转 90° 的对照（[1,2,3,4] → [−2,1,−4,3]／[−3,−4,1,2]，平方和均为 30）是本文构造的示意算例，只用来演示配对规则。</li>
+<li>三层检查、四个问题和五步验证路径是本文整理的方法框架，不是上述项目的原有表述。容差须依据精度配置和参考实现的实测离散范围确定。</li>
+</ul>
+<p>本文没有做硬件实测。本文是「DeepSeek 昇腾开源系列」的第五篇。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/dsa-05-correctness-layers/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/dsa-05-correctness-layers/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《为什么「能运行」仍可能是错误的？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-05-correctness-layers/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《为什么「能运行」仍可能是错误的？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-05-correctness-layers/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 分钟阅读</span></span>
+                <strong>MoE 为什么容易卡在通信上？</strong>
+                <em>衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-06-throughput-vs-cost/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>27 分钟阅读</span></span>
+                <strong>吞吐提高 20%，为什么成本反而可能上升？</strong>
+                <em>比较性能的单位，不是设备每秒处理多少 Token，而是相同业务约束下每单位成本完成的有效工作。内核吞吐不等于服务容量：同一配置下 token 数 64→256，MegaMoE 吞吐 266→659 TFLOPS。本文构造的算例中，资源成本低 20%、原始吞吐高 20% 的方案，按有效产出算单位成本反而高约 5.6%，打平线约在达标占比 63.3%；一次性投入与周期性维护进入回收期计算。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-02-api-layout-shapes/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>29 分钟阅读</span></span>
+                <strong>同样的 API，为什么还不能直接替换？</strong>
+                <em>API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。本文还构造了一个反例：内核耗时降低 30%，整段路径反而慢了 5%。评估应该比较能直接交给下游的结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/dsa-06-throughput-vs-cost/"><span>上一篇</span><strong>吞吐提高 20%，为什么成本反而可能上升？</strong></a><a href="/zh/thinking/dsa-04-flashmla-supply-line/"><span>下一篇</span><strong>FlashMLA 为什么快？</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>——把正确性验证做成可复现的路径</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、盲区之一：同样的 RoPE，不同的配对</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、先分清要找的是什么：正常误差与语义错误</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、三层检查：各自覆盖什么范围</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、盲区之二：编译缓存的签名链</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>五、收束成一条可复现的验证路径</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

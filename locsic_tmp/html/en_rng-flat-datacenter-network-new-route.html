@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>A New Direction for Data Center Networking: What RNG Opens Up — Locsic</title>
+  <meta name="description" content="In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="A New Direction for Data Center Networking: What RNG Opens Up — Locsic" />
+  <meta property="og:description" content="In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig1-fat-tree-vs-random-en.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="datacenter" />
+  <meta property="article:tag" content="AWS" />
+  <meta property="article:tag" content="RNG" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="A New Direction for Data Center Networking: What RNG Opens Up — Locsic" />
+  <meta name="twitter:description" content="In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig1-fat-tree-vs-random-en.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/rng-flat-datacenter-network-new-route/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/rng-flat-datacenter-network-new-route/"},"headline":"A New Direction for Data Center Networking: What RNG Opens Up","description":"In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput.","image":["https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig1-fat-tree-vs-random-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig5-topology-compare-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig3-spraypoint-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig7-spraypoint-detail-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig2-shufflebox-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig6-shufflebox-detail-en.png","https://locsic.com/media/articles/rng-flat-datacenter-network-new-route/rng-fig4-domestic-en.png"],"inLanguage":"en","keywords":"AI, infrastructure, networking, datacenter, AWS, RNG, AI Infrastructure Rebuild, Supernode, Rubin, UnifiedBus, CPO, Inference","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/rng-flat-datacenter-network-new-route/","datePublished":"2026-06-05T05:03:01.342Z","dateModified":"2026-06-05T05:03:01.342Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"A New Direction for Data Center Networking: What RNG Opens Up","item":"https://locsic.com/thinking/rng-flat-datacenter-network-new-route/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/rng-flat-datacenter-network-new-route/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/rng-flat-datacenter-network-new-route/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/rng-flat-datacenter-network-new-route/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">A New Direction for Data Center Networking: What RNG Opens Up</h1>
+        <p class="detail-summary js-detail-summary">In April 2026, AWS switched all new non-GPU datacenters to a flat topology called RNG. 69% fewer routers, up to 33% better throughput. Not an experiment — the production default. But the real significance isn&#039;t whether RNG replaces fat tree. It&#039;s that the design space beyond fat tree has been opened.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-05</span><span>Thinking</span><span>18 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="07adf5766da57e4c30130656c1fe79d88b425d5d93aafd47d6b2ee63d8e6ec25"><p>In April 2026, AWS did something quiet but consequential: all newly built non-GPU data centers worldwide switched their default network architecture from fat tree (Clos) to a flat topology called RNG (Resilient Network Graphs). Router count dropped 69%, throughput improved up to 33%, and network equipment power consumption fell roughly 40%.</p>
+<p>This wasn't an experiment. It was the production default.</p>
+<p>The news didn't go public until May 28, on the Amazon Science Blog. The paper is on arXiv (2604.15261), authored by University of Washington professor Ratul Mahajan and UCSC professor C. Seshadhri—both Amazon Scholars.</p>
+<p>The significance of RNG isn't whether it can replace fat tree—that's the outcome, not the starting point. What's worth watching is this: a direction that was mathematically proven superior but engineeringly blocked for over a decade has been unblocked. The design space for data center networks just got bigger. There used to be one option; now there are two. And the existence of a second option changes how everyone re-examines the first.</p>
+<p>This article does three things: explains how RNG works and how it's engineered, maps where it applies and where it doesn't, and explores the possibilities this new direction opens up—especially for inference clusters and the reference designs used by domestic AI compute centers.</p>
+<hr />
+<h2 id="article-section-1">Fat Tree's Fundamental Problem: Bandwidth Locked by Hierarchy</h2>
+<p>Fat tree's core design is hierarchical: servers connect to Top-of-Rack (ToR), ToR connects to Aggregation switches, Agg connects to Spine. Traffic goes "up then down"—paths are locked by hierarchy.</p>
+<p>This structure has a mathematical Achilles' heel: <strong>lack of capacity fungibility</strong>.</p>
+<p>The Beijing-to-Shanghai highway is jammed. The Beijing-to-Guangzhou highway sits empty. You can't use that empty road because your destination is Shanghai, and the road network's structure dictates that you take the fixed path.</p>
+<p>The paper gives a precise example: 12 ToRs doing all-to-all communication, a 3:1 oversubscribed fat tree can only utilize about 40% of the ToR uplink capacity. 60% of bandwidth is wasted.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig1-fat-tree-vs-random-en.png" alt="Fat Tree vs Random Graph: the core difference between two topologies" loading="lazy" decoding="async" width="2040" height="1248" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-bd6969aa71fe3726-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-bd6969aa71fe3726-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-bd6969aa71fe3726-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig1-fat-tree-vs-random-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Fat Tree vs Random Graph: the core difference between two topologies</figcaption></figure>
+<p>This isn't a big deal in single-tenant scenarios—you can plan traffic on demand. But in multi-tenant data centers, you don't know which tenant will send traffic where at any given moment. Hierarchical bandwidth allocation inevitably leads to systemic overprovisioning. This is the root cause of fat tree's stubbornly high costs.</p>
+<p>Failure scenarios are worse: lose one Spine, and half your traffic is directly affected. What about randomly losing 1% of switches? The impact is far greater than 1%, because the hierarchical structure amplifies the blast radius of failures.</p>
+<h2 id="article-section-2">Mathematicians Knew the Answer: Random Graphs</h2>
+<p>In the 1990s, mathematicians had already proved that <strong>the optimal routing network topology is a random graph</strong>.</p>
+<p>More precisely, a random graph with high edge expansion. The core property: for any small subset of nodes S, the number of edges leaving S is always large. There are no bottleneck nodes, no "all traffic must pass through here" chokepoints.</p>
+<p>If you built a data center network with random graphs:</p>
+<ul>
+<li>Each switch randomly connects to 64 other switches, no hierarchy</li>
+<li>Any two switches have many completely independent paths to choose from</li>
+<li>If one path is congested, switch to another. If one switch dies, you lose roughly 1/n of capacity—the rest keeps working</li>
+</ul>
+<p>Capacity is fungible, failure degradation is linear, no overprovisioning needed. The theoretically perfect topology.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig5-topology-compare-en.png" alt="Fat Tree vs Random Graph: Paths and Fault Tolerance" loading="lazy" decoding="async" width="2040" height="1276" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-78dc2bbae6bed276-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-78dc2bbae6bed276-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-78dc2bbae6bed276-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig5-topology-compare-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Fat Tree vs Random Graph: Paths and Fault Tolerance</figcaption></figure>
+<p>But between theory and engineering lay three fatal problems that blocked progress for over a decade.</p>
+<h2 id="article-section-3">Three Fatal Problems</h2>
+<p><strong>How do you route?</strong> Standard shortest-path performs poorly on random graphs—two nodes may have only 1 shortest path. To find multiple independent paths for load balancing, you need k-shortest-paths. But k=8 requires 20-80× the forwarding table memory, which commercial switch ASICs can't hold. k=64 barely works, but the median number of independent paths is only 35, and oversubscription is still 4.7:1.</p>
+<p><strong>How do you cable?</strong> Random graphs mean random wiring. 1000 switches, each connected to 64 random neighbors, means 32,000 fiber strands crisscrossing the data center at random. AWS VP Matt Rehder tried it: "We did do the effective spaghetti mess of cabling. It was extremely onerous." Worse is incremental expansion: every time you add a new switch, you need to randomly disconnect dozens of existing cables across the entire facility and redistribute them. Operationally unacceptable.</p>
+<p><strong>How do you predict performance?</strong> Random graphs have no analytical model. You pick 1000 switches with 64 uplinks each—what's the oversubscription? You don't know; you can only simulate and iterate. Operations teams can't reverse-engineer parameters from target performance.</p>
+<p>Any one of these unsolved keeps you out of production. RNG's contribution is <strong>solving all three simultaneously</strong>.</p>
+<hr />
+<h2 id="article-section-4">Spraypoint: Scatter First, Converge Later</h2>
+<p>Spraypoint is RNG's routing protocol. Its core insight: in a random graph, you don't need to globally compute optimal paths. The source scatters traffic, and the "high fan-in" at the destination naturally converges it.</p>
+<p>An analogy. You're in Beijing, sending a letter to a friend in Shanghai.</p>
+<p>Fat tree approach: all mail goes to the district post office, then the city post office, then the Shanghai city post office, then the district post office. Fixed path—if the city post office goes down, everything stops.</p>
+<p>Spraypoint approach: you randomly hand the letter to one of 64 friends nearby. Each person has a table telling them "if you're sending to Zhang San in Shanghai, head in this direction." The letters scatter like ripples, then converge layer by layer toward the destination.</p>
+<p>The mechanism works in three steps:</p>
+<p><strong>Step 1, Spray.</strong> The source switch receives a packet destined for t. It randomly selects one of its 64 neighbors (via ECMP hash) and sends the packet there.</p>
+<p><strong>Step 2, Determine which layer it landed on.</strong> Around each destination t, Spraypoint pre-computes a concentric ring structure:</p>
+<ul>
+<li>WP₀(t): t's direct neighbors (about 64)</li>
+<li>WP₁(t): the set formed by selecting 4 neighbors from each WP₀ node (about 256)</li>
+<li>IR(t): nodes that connect to waypoints but aren't in the higher layers (the majority)</li>
+<li>OR(t): nodes that don't connect to any waypoint layer (very few)</li>
+</ul>
+<p>A sprayed packet landing on WP₀(t) reaches t in 2 hops, WP₁(t) in 3 hops, IR(t) in 4 hops, OR(t) in 5 hops.</p>
+<p><strong>Step 3, Within each layer, parameter h controls how many "t-parents" are selected.</strong> h=1 selects only 1 t-parent—if that edge fails, there's no backup. h=2 selects 2; if one fails, the other remains. h=3 selects 3, but with diminishing returns.</p>
+<p>The key number—why h=2 is the sweet spot:</p>
+<p>Number of edge-disjoint paths ≈ d·(1 - e^(-h)).</p>
+<p>h=1: usable capacity 63%. h=2: <strong>86%</strong>. h=3: 95%. The jump from h=1 to h=2 is +23%; from h=2 to h=3, only +8.5%. The exponential decay means h=2 delivers the best cost-effectiveness.</p>
+<p>Actual results: n=1000, d=64, p=4, h=2 yields a median of 60+ edge-disjoint paths. Compare—8-shortest-paths yields only 5, 64-shortest-paths yields only 35. Spraypoint, using standard commercial switch hardware, achieves better path diversity than 64-shortest-paths.</p>
+<p>Oversubscription drops from 4.7:1 (64-shortest-paths) to 3.25:1.</p>
+<p><strong>Forwarding table requirements</strong>: a 128-port switch with d=64, h=2 needs about 8K ECMP entries. Commercial switches typically have 16K+. No special hardware needed.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig3-spraypoint-en.png" alt="Spraypoint routing: scatter first, converge later" loading="lazy" decoding="async" width="2040" height="1368" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-561b525a6485a644-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-561b525a6485a644-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-561b525a6485a644-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig3-spraypoint-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Spraypoint routing: scatter first, converge later</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig7-spraypoint-detail-en.png" alt="Spraypoint Routing Layers: Spray → Pointing → Converge" loading="lazy" decoding="async" width="2040" height="1468" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-4ddd524d59c2ca5b-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-4ddd524d59c2ca5b-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-4ddd524d59c2ca5b-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig7-spraypoint-detail-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Spraypoint Routing Layers: Spray → Pointing → Converge</figcaption></figure>
+<hr />
+<h2 id="article-section-5">ShuffleBox: Turning Spaghetti into Ordered Conduits</h2>
+<p>The routing problem is solved. What about cabling?</p>
+<h3 id="article-section-6">The Spaghetti Problem</h3>
+<p>Random graphs require each switch to randomly connect to 64 other switches. These "other switches" are physically scattered across multiple rooms. If you actually pull cables, you get a ball of fiber spaghetti. Incremental expansion is even worse—every time you add a rack of switches, you need to randomly disconnect dozens of existing cables across the entire data center and rewire them.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig2-shufflebox-en.png" alt="ShuffleBox: translating random connections into orderly cabling" loading="lazy" decoding="async" width="2040" height="1172" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-c021547db6340559-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-c021547db6340559-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-c021547db6340559-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig2-shufflebox-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ShuffleBox: translating random connections into orderly cabling</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig6-shufflebox-detail-en.png" alt="ShuffleBox Detailed Cabling: Three-Room Panorama" loading="lazy" decoding="async" width="2040" height="1516" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-ebeeadfb19bb3c7b-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-ebeeadfb19bb3c7b-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-ebeeadfb19bb3c7b-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig6-shufflebox-detail-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ShuffleBox Detailed Cabling: Three-Room Panorama</figcaption></figure>
+<h3 id="article-section-7">ShuffleBox Design</h3>
+<p>ShuffleBox is a passive optical device—no power, no chips, just fiber cross-connects internally. What it does is simple: <strong>it translates logically random connections into physically orderly ones.</strong></p>
+<p>Analogy: ShuffleBox is like a metro interchange station. You (the router) board only at your local station (plug into the local ShuffleBox). The interchange's internal scheduling (internal cross-connect shuffling) naturally routes you to the correct remote end. You don't need to know the global route map.</p>
+<p>Structurally, each ShuffleBox has two types of ports:</p>
+<ul>
+<li><strong>r-port (router port)</strong>: 32 of them, 4 fibers each. Router uplinks plug in here.</li>
+<li><strong>c-port (interconnect port)</strong>: 4 of them, 32 fibers each. Connect to ShuffleBoxes in other rooms.</li>
+</ul>
+<p>Internally it's a <strong>complete bipartite cross-connect</strong>: each c-port's 32 fibers come from 32 different r-ports. Each r-port's 4 fibers go to 4 different c-ports.</p>
+<p>What happens without the internal shuffling? 32 routers' signals get assigned in order to 4 c-ports, each c-port serving a fixed set of 8 routers—that's not a random graph, that's 4 independent subgraphs. The internal cross-connect breaks this constraint, distributing each router's signals across 4 different remote ends.</p>
+<h3 id="article-section-8">Manufacturing and Cost: Is ShuffleBox Actually Expensive?</h3>
+<p>There's an understated but important line in the paper: ShuffleBox and ShuffleBack cost "similar to traditional patch panels and loopbacks"—comparable to traditional patch panels and fiber loopbacks.</p>
+<p>How can it be this cheap? Because ShuffleBox has no active components internally. No chips, no power, no cooling. It's just fiber cross-connects fixed inside an enclosure. Manufacturing cost comes mainly from MPO connectors (multi-fiber push-pull connectors) and internal fiber routing. MPO is a mature standard product; 32-fiber MPO connectors cost tens of dollars at volume.</p>
+<p>One ShuffleBox serves 32 router uplinks (dr=32, fr=4), using 4 c-ports with 32-fiber MPO each. Rough math: enclosure + 32 × 4-fiber MPO (r-ports) + 4 × 32-fiber MPO (c-ports) + internal fiber array. Total cost is in the hundreds of dollars. Compared to a 128-port switch (thousands to tens of thousands of dollars) and a 400G optical transceiver (hundreds of dollars), ShuffleBox's cost is essentially negligible.</p>
+<p>But there's an engineering constraint: the choice of fc=32 isn't arbitrary. The paper explicitly states that larger fc values mean rarer connector specs (32-fiber MPO is already near the upper limit of what's readily available commercially), while smaller fc values mean more c-ports (since dr×fr=dc×fc), requiring more connections to manage during rebalancing. fc=32 is the tradeoff between connector availability and operational complexity.</p>
+<p>Another engineering detail: AWS admits that in the initial production deployment, <strong>mass-produced ShuffleBoxes weren't ready yet</strong>. They used traditional patch panels to manually bridge individual fiber pairs to simulate the internal shuffling, plus custom ShuffleBacks. This shows that ShuffleBox's manufacturing barrier isn't high—a traditional patch panel can serve as a temporary substitute, just with lower operational efficiency. Once real ShuffleBoxes are mass-produced, cabling efficiency will be even better.</p>
+<h3 id="article-section-9">Physical Cabling</h3>
+<p>Each room has a set of ShuffleBoxes (a shuffle panel). Router uplinks plug only into the local ShuffleBox's r-ports via short fibers. Panels are interconnected via trunk fibers (c-port to c-port).</p>
+<p>The paper breaks down cabling complexity across three dimensions:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Fat Tree</th>
+<th>RNG + ShuffleBox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Endpoint pairs</td>
+<td>n (routers) + R² trunks</td>
+<td>n (routers to panels) + R² trunks (same level)</td>
+</tr>
+<tr>
+<td>Cross-room fiber volume</td>
+<td>Agg↔Spine three-layer trunk</td>
+<td>Only one layer of inter-panel trunk</td>
+</tr>
+<tr>
+<td>Pre-rack-install cabling ratio</td>
+<td>Most trunk can be pre-laid</td>
+<td><strong>Same</strong>—inter-panel trunk laid during room prep</td>
+</tr>
+<tr>
+<td>At rack installation</td>
+<td>Plug local cables to Agg</td>
+<td>Plug local cables to ShuffleBox</td>
+</tr>
+</tbody>
+</table></div>
+<p>Here R is the number of rooms (typically O(10)). The number of physical connection endpoint pairs is n + R(R-1)/2, far less than the logical connections' n². Routers only connect to local ShuffleBoxes via short fibers; cross-room connections are all handled by inter-panel trunks.</p>
+<p>But there's a new cabling management challenge: <strong>randomness means physical connections have no identifiable pattern</strong>. In a fat tree, you see a cable from ToR to Agg and you know what it is. In RNG, a cable from router to ShuffleBox is just "randomly connected to some r-port"—physical location provides no semantic information. The paper reports a miswiring rate &lt; 1.5%, but at scale, that means about 15 out of every 1000 cables are wrong. Fat tree miswiring rates are typically lower because the hierarchical structure provides physical-level validation.</p>
+<p>AWS's mitigation: deploy enough ShuffleBoxes to ensure each room has headroom. Since the number of racks a room can hold depends on server power draw (high-density GPU racks and standard CPU racks consume completely different amounts of power), actual router counts fluctuate. AWS uses an estimated upper bound to determine how many ShuffleBoxes each room needs; if exceeded, excess racks are assigned to a new "logical room," triggering a rebalancing event. The paper acknowledges that fat trees face similar overprovisioning issues in large data centers.</p>
+<h3 id="article-section-10">Optical Loss: ShuffleBox Isn't Free</h3>
+<p>ShuffleBox's internal cross-connects have a physical cost: <strong>increased optical path loss</strong>.</p>
+<p>Every physical fiber connection (two connectors mating) introduces insertion loss. A typical MPO connector has 0.3-0.5 dB insertion loss. A signal travels from the router, enters ShuffleBox through the r-port connector, exits via the c-port connector after internal cross-connect, passes through another trunk connector to the remote ShuffleBox's c-port, crosses internally, exits through the r-port connector, and finally reaches the destination router.</p>
+<p>How many connectors on this path? At least 4 (router→r-port→c-port→remote c-port→remote r-port→router), but the signal may traverse a longer path inside the ShuffleBox. The paper's hard limit: <strong>disable any path with more than 7 connectors</strong>.</p>
+<p>Why 7? It comes down to the optical power budget of commercial transceivers. A typical 400G SR4 transceiver has a power budget of about 3-5 dB (depending on specs and fiber length). Each connector loses 0.3-0.5 dB; 7 connectors means 2.1-3.5 dB. Add fiber attenuation (multimode fiber, about 1 dB/km), and the SNR margin is already tight.</p>
+<p><strong>Optical loss impact is not uniform.</strong> In a fat tree, a ToR→Agg→Spine path typically has 2-3 connectors. In RNG, intra-room paths also have 2-3, but cross-room paths may have 5-7. This means <strong>effective bandwidth for distant node pairs may be lower than for nearby pairs</strong>—even though routing treats all paths as "available," physical-layer signal quality degrades on longer paths.</p>
+<p>This is an easily overlooked engineering constraint: RNG's "all paths are equal" holds at the logical layer. Physically, path quality varies. Fortunately, Spraypoint's preference for nearby waypoints (discussed later) mitigates this—not coincidentally, but because the paper's authors factored optical loss constraints into the routing design.</p>
+<h3 id="article-section-11">Incremental Expansion: New Racks Are Easy, New Rooms Need Care</h3>
+<p>Bringing up a new rack is simple: plug a fiber into an empty r-port on the local ShuffleBox. No other cables need to be touched. <strong>Identical to adding a rack in a fat tree.</strong></p>
+<p>Adding a new room is more complex. The steps:</p>
+<ol>
+<li>Install new panels</li>
+<li><strong>Rebalance</strong>: from existing panels, randomly select some c-ports, disconnect ShuffleBacks or existing trunks, and connect new trunks to the new panel</li>
+<li>If this is the R-th room, each existing panel needs to redistribute c-port connections from R-1 panels to R panels evenly</li>
+<li>Before disconnecting any c-port, <strong>you must drain traffic on that link</strong>—meaning rebalancing is a disruptive operation requiring a maintenance window</li>
+</ol>
+<p>Rebalancing blast radius: a c-port has 32 fibers (fc=32), so disconnecting one c-port affects 32 logical links. The paper notes that removing an r-port ShuffleBack affects only 4 links (fr=4), so the "blast radius is much smaller." This means rebalancing's impact scope is controllable, but not zero.</p>
+<p>How often it happens in practice: data centers typically have O(10) rooms. If built all at once, no rebalancing occurs. If built in phases, it might happen 3-5 times. Each rebalancing operation requires disconnecting about C·dc/R c-ports per existing panel (C is the number of ShuffleBoxes per panel, R is total rooms). For C=4, dc=4, R=5, each panel needs about 3 c-ports disconnected—manageable, but requires precise tracking of which c-ports are connected and which have ShuffleBacks.</p>
+<p>Early match rate: when the first room starts up, many fibers can't find pairs (the remote routers aren't online yet). At 25% deployment, match rate is about 25%; at full deployment, 100%. Opening the second room jumps to &gt;90%, approaching 100% thereafter. For slow-growth data centers, the paper proposes phased panel deployment—splitting the first room's panels into multiple phases, progressively enabling them so that at 25% deployment you already achieve 80%+ effective degree.</p>
+<h3 id="article-section-12">ShuffleBack: What About Unused Ports?</h3>
+<p>Unused c-ports get ShuffleBack—a small connector that bridges fiber pairs within the same port (FP1→FP2, FP3→FP4...), folding signals back locally. Analogy: a roundabout where the exit hasn't been built yet—traffic circulates within the roundabout and can still reach other exits on the same roundabout. This keeps the topology valid even when the network isn't fully built out.</p>
+<hr />
+<h2 id="article-section-13">Mathematical Foundations: Why Random Graphs Are "Almost Surely" Good</h2>
+<p>The mathematical foundation of the RNG paper rests on <strong>concentration inequalities</strong> from probabilistic graph theory, specifically the Chernoff bound. Let's unpack the core step, because it explains why random graphs have a "practically impossible to fail" property.</p>
+<p><strong>Claim</strong>: If a node set S has at least nd/4 unpaired half-edges (fibers), then the probability that S connects to <strong>every</strong> node outside S is ≥ 1 − n⁻⁴.</p>
+<p>Proof sketch: Each half-edge in S independently picks a global half-edge to pair with. An outside node v has d half-edges; the probability that a single pairing hits v is ≥ d/(nd) = 1/n. The probability that k attempts all miss v is ≤ (1−1/n)^k ≤ e^(−k/n). When k ≥ nd/4, e^(−k/n) ≤ e^(−d/4). For d ≥ 4·ln n, e^(−d/4) ≤ n⁻⁴. Union bound over all n nodes: n × n⁻⁴ = n⁻³.</p>
+<p>For n=1000, the probability that "some node is unreachable from S" is &lt; 10⁻⁹. Effectively impossible.</p>
+<p>This probabilistic guarantee is the mathematical bedrock of the entire RNG framework — bounds on waypoint layer size, path length distributions, edge-disjoint path counts, and the analytical model for oversubscription all rest on this "almost sure" foundation.</p>
+<p>The oversubscription analytical model is built on six principles (greedy shortest-path priority, average-case analysis, random deletion, feasible paths, unique positions, binomial congestion), ultimately yielding a polynomial formula. The paper validates it against LP-based multi-commodity flow simulations — model predictions match empirical values closely. Operations teams can plug target performance directly into the formula and solve for topology parameters, matching the design experience of traditional fat trees.</p>
+<p>The mathematical guarantee that quasi-random graphs are equivalent to true random graphs comes from Chung, Graham, and Wilson's 1989 result: graphs satisfying a subset of quasi-random properties are equivalent to true random graphs across all quasi-random properties — including spectral gap, the core metric for expansiveness. This means RNG's "partially deterministic + partially random" connection pattern is functionally equivalent to a true random graph, but physically controllable.</p>
+<hr />
+<h2 id="article-section-14">A Counterintuitive Fact and Two Simple Fixes</h2>
+<p>RNG has fewer hops than fat trees (4 vs. 6), but latency can actually be higher.</p>
+<p>The reason: in a fat tree, Agg→Spine links typically sit within the same room (a few meters to tens of meters). RNG's random connections can span an entire datacenter (hundreds of meters). Two fewer hops, but each hop has much larger propagation delay.</p>
+<p>Simulation at 300m span: RNG median latency 8.4μs, fat tree 7.1μs — 15% higher. In datacenters, microsecond-scale latency differences accumulate over round trips, and operations teams are sensitive to this.</p>
+<p>Two optimizations, simple but effective:</p>
+<p><strong>Prefer nearby waypoints</strong>: when selecting waypoints, prioritize candidates closer to the destination. The ranking function uses room-level distance (not exact fiber length, avoiding systematic bias toward nodes near cable trays). Latency drops 0.3μs.</p>
+<p><strong>Reduce cross-room links</strong>: parameter α controls the fraction of cross-room connections. At α=0.5, cross-room connections are halved. There's still enough cross-room capacity for throughput, and latency drops another 1μs. Bonus: 50% fewer cross-room fiber runs.</p>
+<p>Combined, RNG median latency matches the fat tree. Neither optimization reduces throughput.</p>
+<hr />
+<h2 id="article-section-15">Production Deployment: Not an Experiment — the Default Architecture</h2>
+<p>RNG's production deployment uses two independent fabrics (server mesh + edge mesh). First deployed near Dublin in late 2024; became the default architecture for all new non-GPU datacenters globally in April 2026.</p>
+<p>Quantified results:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Router count reduction</td>
+<td>69%</td>
+</tr>
+<tr>
+<td>Throughput improvement</td>
+<td>Up to 33%</td>
+</tr>
+<tr>
+<td>Network equipment power reduction</td>
+<td>~40%</td>
+</tr>
+<tr>
+<td>Infrastructure cost reduction</td>
+<td>9–45% (depending on oversubscription)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Cost savings correlate strongly with oversubscription ratio: at 3:1 oversubscription, savings peak (~45%), because the value of capacity fungibility is highest in this range. At 1:1 non-blocking, only ~9% — because fat trees don't waste much capacity at 1:1. The conclusion matches intuition: higher oversubscription means more waste from hierarchical allocation, and flat topology advantages become more pronounced.</p>
+<p>Application performance testing (against fat trees at the same oversubscription): identical throughput distribution across 127 concurrent flows, slightly higher 64B small-packet PPS, matching storage read IOPS. <strong>Zero user-reported performance issues.</strong> Latency differences are invisible at the application layer — a strong rebuttal to concerns about "inconsistent path lengths in random graphs."</p>
+<p>On the operations side, the cabling error rate is &lt; 1.5%. ShuffleBox isn't yet in mass production; initial deployments use traditional patch panels with custom ShuffleBack modules to simulate. Spraypoint convergence time is comparable to Amazon's existing link-state protocols.</p>
+<p>But the operational transformation goes far beyond "swap one topology for another."</p>
+<h3 id="article-section-16">The Maintenance Challenge: Fat Trees Give You Intuition; Flat Topologies Take It Away</h3>
+<p>A fat tree's hierarchical structure isn't just a topology design — it's also <strong>the operations team's mental model</strong>. The AWS paper puts it bluntly: "The hierarchy of fat trees was embedded deeply into these tools, starting from device names itself to managing redundancy during maintenance."</p>
+<p>In plain terms: the hierarchy is baked into device names. A ToR called "pod3-agg-rack12-tor1" tells you immediately which Pod it's in and which Agg group it connects to. In RNG, there are no Pods, no Agg layers — the naming system needs to be rebuilt from scratch.</p>
+<p>The more substantive impact is on maintenance scheduling. In a fat tree, ToRs are leaf nodes with no mutual dependencies. Want to upgrade firmware on 10 ToRs? Do them all simultaneously — each ToR only affects its own rack's servers. Not so in RNG. ToRs have inter-dependencies (they're interconnected through ShuffleBox); upgrading too many neighbors at once degrades connectivity in certain regions. You need to compute "which ToRs can safely be upgraded simultaneously" — this is a graph coloring problem, where neighbors can't share the same color. For a graph with degree d=64, the number of ToRs you can upgrade in parallel is far smaller than in a fat tree.</p>
+<p>Fault diagnosis also changes fundamentally. In a fat tree, if an Agg→Spine link has issues, you check that one link. In RNG, an end-to-end path traverses multiple random intermediate nodes — there's no "natural" hierarchical fault localization. The paper notes that AWS "built new tools to easily determine the paths between ToRs for troubleshooting" — they had to develop new tooling to trace actual paths between any two ToRs, because manual tracing is nearly impossible.</p>
+<p><strong>Summary of new tooling requirements</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tool Type</th>
+<th>Fat Tree</th>
+<th>RNG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device naming</td>
+<td>Hierarchical (Pod-Agg-ToR)</td>
+<td>New scheme required</td>
+</tr>
+<tr>
+<td>Redundancy management</td>
+<td>Same-tier switches as backups</td>
+<td>Neighbors as backups; graph algorithms to determine upgrade groups</td>
+</tr>
+<tr>
+<td>Maintenance scheduling</td>
+<td>Same-tier batch operations</td>
+<td>Graph coloring limits parallelism</td>
+</tr>
+<tr>
+<td>Fault localization</td>
+<td>Trace along hierarchy</td>
+<td>End-to-end path tracing tools required</td>
+</tr>
+<tr>
+<td>Topology visualization</td>
+<td>Tree structure is intuitive</td>
+<td>Purpose-built expander graph visualization needed</td>
+</tr>
+<tr>
+<td>Capacity planning</td>
+<td>Expand by tier</td>
+<td>Analytical model designed around oversubscription targets</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is a substantial tooling investment. AWS hasn't disclosed specifics, but the paper implies a multi-year engineering effort — from project kickoff in 2023 to becoming the default architecture in 2026, with extensive toolchain development throughout. For any team looking to replicate the RNG approach, the toolchain development cost should not be underestimated.</p>
+<hr />
+<h2 id="article-section-17">RNG's Limits: Every New Path Has Places It Can't Reach</h2>
+<p>RNG isn't universal. AWS is explicit: <strong>GPU training clusters still use fat trees</strong> (UltraServer / Rail-optimized variants).</p>
+<p>The reason: large-model training requires locality and aggregation islands — all-reduce traffic among the same group of GPUs needs high-bandwidth, low-latency "island"-style connectivity. Flat topology has no islands; all nodes are equal, which is counterproductive for workloads with strong locality requirements.</p>
+<p>Another boundary: network scale. The current configuration (ℓ=1 waypoint layer) works for n ≤ 10K routers. Larger networks need additional waypoint layers, increasing path lengths and model complexity.</p>
+<p>Optical attenuation also limits physical span — as discussed above, paths exceeding 7 connectors get pruned, so cross-room node pairs have fewer path options than nearby nodes.</p>
+<hr />
+<h2 id="article-section-18">What Possibilities Does the New Path Open?</h2>
+<p>Having read the paper and AWS's deployment data, I believe the most important signal is this: <strong>the design space for datacenter topologies has expanded.</strong> Before, fat tree was the only viable option. Now there's a second. The existence of a second option changes how everyone scrutinizes the first — even if you ultimately choose fat tree, your reasons will be different.</p>
+<p><strong>Where does RNG have a clear advantage?</strong> Multi-tenant, heterogeneous workloads, unpredictable traffic patterns — general-purpose compute, storage, inference clusters. AWS has proven 9–45% cost savings and up to 33% throughput improvement with real deployments. Capacity fungibility delivers real economic value in these scenarios.</p>
+<p><strong>Where is fat tree still superior?</strong> GPU training clusters. They need locality and aggregation islands, with predictable, highly concurrent traffic patterns. Flat topology's "all nodes are equal" is a disadvantage here. AWS itself still uses UltraServer / Rail-optimized fat trees for GPU clusters.</p>
+<p><strong>Where's the most interesting gray area?</strong> Inference clusters. Inference traffic patterns sit between training and multi-tenant general compute — request sources and destinations are unpredictable (like multi-tenant), but same-batch token processing requires low-latency coordination (like training). Which topology fits better? There's no answer yet. But this question wouldn't even have been asked before, because fat tree was the only option. RNG's existence makes the question meaningful. In China, inference cluster topology selection is barely discussed — most reference designs use the same fat tree architecture for both training and inference, or simply don't distinguish between the two scenarios' different requirements.</p>
+<p><strong>Where are there no answers yet?</strong> Mid-scale enterprise datacenters, private clouds, edge datacenters — the scale and heterogeneity in these scenarios may not be enough for RNG's advantages to outweigh toolchain migration costs. The answer depends on specifics; more validation is needed.</p>
+<p><strong>AWS hasn't open-sourced the ShuffleBox or Spraypoint implementations.</strong> But the paper provides sufficient design principles and parameter selection strategies to serve as a starting point for reference designs. For teams looking to replicate this approach, the supply-chain additions are custom passive optical components (ShuffleBox/ShuffleBack) and a Spraypoint firmware implementation on commercial switches.</p>
+<p><strong>Hard engineering constraints for production deployment</strong>:</p>
+<p>First, ShuffleBox is a custom component with no market-standard equivalent. But the barrier is low — it's a passive optical device, and AWS simulated it with traditional patch panels in initial deployments. What actually needs customization is the internal crossover pattern and ShuffleBack. For China's optical communication supply chain (Innolight, Accelink, etc.), manufacturing capability isn't the issue — it's whether demand volume justifies spinning up a production line.</p>
+<p>Second, fat tree toolchain maturity far exceeds that of flat topologies. AWS spent roughly three years on toolchain transformation (2023–2026). Migration cost isn't just writing code — it's rebuilding the operations team's mental model, from "hierarchical troubleshooting" to "graph-theoretic troubleshooting." This is an organizational-level change.</p>
+<p>Third, optical attenuation limits physical span. Paths exceeding 7 connectors get pruned, meaning cross-room node pairs may have fewer path options than nearby ones. Spraypoint's nearby-waypoint preference mitigates this but doesn't eliminate it. For datacenters with very large physical spans (cross-building, cross-floor), optical attenuation may become a binding constraint before oversubscription does.</p>
+<p>Fourth, fault diagnosis in flat topologies is more complex than in fat trees. No hierarchy means the blast radius of failures is smaller (losing 1% of nodes ≈ losing 1% of capacity), but fault localization requires new end-to-end path tracing tools. You can no longer rely on "check the Spine status" as an intuitive diagnostic.</p>
+<hr />
+<h2 id="article-section-19">What China's Big Players Are Doing: Each Their Own Path</h2>
+<p>AWS's RNG targets hyperscale multi-tenant datacenters. China's big players face different problems — different scales, different workloads, different supply chains. But their respective explorations in datacenter networking validate the RNG paper's core judgment from different angles: fat tree isn't the only answer; workload determines topology.</p>
+<h3 id="article-section-20">Alibaba: HPN Customizes Topology for Training; Stellar Rebuilds the Transport Layer for Inference</h3>
+<p>Alibaba is the most prolific Chinese hyperscaler in datacenter networking publications.</p>
+<p>At SIGCOMM 2024, Alibaba presented HPN (High Performance Network). The core design philosophy: <strong>simple physical topology + efficient multipath and congestion control</strong>. HPN uses a multi-track physical topology — not a standard three-tier fat tree, but one that constrains same-track GPU traffic within a single plane, with cross-track traffic going through a dedicated core layer. Path selection complexity drops from fat tree's O(2304) to O(60). A single Pod supports 15,360 GPUs.</p>
+<p>This approach runs opposite to AWS RNG's direction: RNG uses randomness for capacity fungibility; HPN uses carefully designed locality for path predictability. But the goal is the same — reduce path selection complexity and improve load balancing efficiency.</p>
+<p>At Apsara 2025, Alibaba released HPN8.0 with 800G throughput, double the previous generation. Positioning is clear: <strong>serving AI model training, inference, and reinforcement learning</strong>.</p>
+<p>At SIGCOMM 2025, Alibaba will present Stellar — its third-generation high-performance network transport stack, purpose-built for intelligent computing. Stellar focuses not on topology but on the transport layer: RDMA congestion control, multipath selection, and joint optimization with AI workloads.</p>
+<p>Alibaba's strategy is clear: <strong>custom topology for training (HPN multi-track), proprietary transport protocol (Stellar), the two decoupled</strong>. This differs from AWS's approach of replacing both topology and routing simultaneously, but it's more pragmatic — no need to rebuild the entire operations toolchain; modifying just the transport layer captures part of the benefit.</p>
+<h3 id="article-section-21">ByteDance: Heavy Capital Investment, Silent on Topology</h3>
+<p>ByteDance's capital expenditure leads among Chinese hyperscalers. Approximately ¥80B in 2024, projected ¥150B in 2025, of which about ¥100B goes to hardware procurement, with switches and other network equipment comprising ~11% (~¥16.5B).</p>
+<p>But on network topology research, ByteDance is nearly silent. SIGCOMM 2025 features one ByteDance paper — ByteScale (ultra-long context training on 16,384 GPUs) — but the focus is communication efficiency optimization, not topology innovation. Another paper, Jakiro, enables simultaneous RDMA and TCP support on VPC — a transport-layer effort. Self-developed DPU direction has been disclosed, but zero public discussion on topology.</p>
+<p>Two possible explanations: ByteDance's current cluster scale (tens of thousands of GPUs) still works with fat tree / Rail-optimized topologies, and topology isn't the bottleneck yet; or their networking team is working on something but hasn't published. Either way, RNG's emergence will push ByteDance to reassess — especially as inference cluster scale grows to the point where multi-tenant network resource sharing becomes necessary.</p>
+<h3 id="article-section-22">Tencent: Solving the Optical Layer, Not Touching Topology</h3>
+<p>Tencent's CPO (Co-Packaged Optics) switch, Gemini, represents the boldest Chinese investment in datacenter networking hardware. Developed in collaboration with Broadcom in 2022, it delivers 25.6T switching capacity with 16× 800G optical interfaces + 32× QSFP112 pluggable interfaces. Half the volume of traditional switches, 26% lower power consumption, 20% lower latency.</p>
+<p>But Gemini solves a <strong>physical layer</strong> problem — replacing copper with optics, increasing port density and transmission distance. Topology remains fat tree / Spine-Leaf.</p>
+<p>Tencent's strategy: use CPO to break through physical bottlenecks (bandwidth, power, cable management) while staying conservative on topology. This strategy is safe in the short term — no toolchain rebuild required. But medium to long term, once CPO solves the physical layer bottleneck, the topology-layer bottleneck will surface. At that point, RNG-style flat topologies become the next question to answer.</p>
+<h3 id="article-section-23">ZCube: Another Answer from Academia</h3>
+<p>SIGCOMM 2025 also features a noteworthy paper: ATOP→ZCube. The authors, from Tsinghua University, work on <strong>automated topology optimization</strong> — parameterizing network topology as a set of hyperparameters and using search algorithms to find optimal topologies at scales from 256 to 16,384 GPUs.</p>
+<p>The result is ZCube, a new asymmetric topology: low network diameter, strong training performance, good fault tolerance, and better cost-effectiveness than existing schemes.</p>
+<p>Whether ZCube itself gets adopted remains uncertain. But the value of the ATOP framework is this: it transforms topology design from "pick fat tree parameters based on experience" into "a computable optimization problem." This aligns with the RNG paper's approach of using analytical models to design topologies — both replace intuition with mathematics.</p>
+<h3 id="article-section-24">Huawei, H3C, and Ruijie: Each Equipment Vendor's Path Forward</h3>
+<p><strong>Huawei</strong>'s product line for AI datacenter networks centers on the CloudEngine series (800GE core switch 16800-X) and the Xinghe AI Network. On topology, they promote fat tree variants (including Rail-optimized), focusing on port speed increases and RoCEv2 optimization.</p>
+<p><strong>H3C</strong> has gone furthest among equipment vendors, with the most complete product line. It maintains three product lines simultaneously:</p>
+<p>First, a <strong>standard RoCE solution</strong> based on Broadcom and Centec switching ASICs, targeting lossless Ethernet. This is the mature, highest-compatibility offering for mainstream customers and currently the highest-volume product line. Centec is the Chinese switching ASIC vendor closest to the high end; H3C's partnership reduces chip supply risk.</p>
+<p>Second, a <strong>DDC (Distributed Disaggregated Chassis) architecture</strong> next-generation lossless network solution. The core switch S12500AI series introduces cell switching and VOQ (Virtual Output Queue) technology, claiming 100% load balancing and zero-congestion transport. Tolly-verified: DDC architecture improves effective bandwidth by up to 107% compared to ECMP. DDC fundamentally replaces traditional ECMP hashing with cell switching — the same conceptual move as AWS RNG replacing shortest-path with Spraypoint: <strong>both solve the inefficiency of fat tree path selection</strong>. But DDC still relies on Spine-Leaf physical topology; it doesn't change the topology itself. Xiaohongshu has completed China's first large-scale validation of DDC-based AI networking with H3C.</p>
+<p>Third, <strong>800G CPO switches</strong> in the S9827 series, already deployed at major internet companies. Also announced: a single-chip 102.4T 800G AI switch, the S9828-128EP (128× 800G ports). On scale, the DDC architecture supports 9,216× 400G ports per cluster, scaling to 73,728 across multiple clusters.</p>
+<p><strong>Ruijie Networks</strong> occupies a unique position in the Chinese switch market — not designing its own ASICs, but building systems integration and scenario-specific solutions on commercial ASICs from Broadcom and others. In 2025, Ruijie announced the AI-Fabric AI datacenter network solution, also using DDC architecture: NCP (Network Cloud Pod) + NCF (Network Cloud Fabric) three-tier network, supporting 18K–32K GPU clusters. Core technology is the same cell switching + VOQ + credit-based flow control, similar to H3C's DDC approach.</p>
+<p>Ruijie's differentiation is a <strong>decentralized distributed OS</strong> — control plane and management plane are decoupled, allowing independent device upgrades. This solves the single-point-of-failure and version compatibility pain points of traditional DDC architectures' NCC (Network Cloud Controller). Ruijie also successfully delivered a dual-plane high-availability AI network for a top cloud provider (1,000 GPU servers, 8,000× 800G NICs), with AllReduce bandwidth stable above 760GB/s.</p>
+<p>Customers include Alibaba, ByteDance, and Tencent.</p>
+<p><strong>Commonalities and differences among equipment vendors</strong>: Huawei leads on speed and ecosystem; H3C has gone furthest with DDC/cell switching (with actual customer validation); Ruijie has an edge in cost-effectiveness and operational simplicity. None of the three have touched the topology layer — all optimize load balancing and transport efficiency within the fat tree / Spine-Leaf framework. RNG-style flat topology currently has only one deployment (AWS); vendors are unlikely to include it in reference designs without more validation. But H3C's DDC architecture already demonstrates how far "replacing ECMP with cell switching within the fat tree framework" can go — if that path hits a ceiling, flat topology is the next step.</p>
+<h3 id="article-section-25">Core Assessment of China's Position</h3>
+<p>Looking at all the major players together, a clear picture emerges:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Focus Area</th>
+<th>Topology Change</th>
+<th>Relationship to RNG</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alibaba</td>
+<td>HPN multi-track + Stellar</td>
+<td>Yes (custom topology for training)</td>
+<td>Parallel — optimizing locality for training, not multi-tenant capacity fungibility</td>
+</tr>
+<tr>
+<td>ByteDance</td>
+<td>Capital investment + DPU</td>
+<td>No public action</td>
+<td>Watching — fat tree handles current scale, but inference growth may change the calculus</td>
+</tr>
+<tr>
+<td>Tencent</td>
+<td>CPO co-packaged optics</td>
+<td>None</td>
+<td>Complementary — solves physical layer bottleneck; topology TBD</td>
+</tr>
+<tr>
+<td>Tsinghua ZCube</td>
+<td>Automated topology search</td>
+<td>Yes (academic exploration)</td>
+<td>Same direction — mathematical topology design</td>
+</tr>
+<tr>
+<td>Huawei</td>
+<td>High-speed switches + RoCEv2</td>
+<td>None</td>
+<td>Conservative — waiting for more deployment data</td>
+</tr>
+<tr>
+<td>H3C</td>
+<td>Standard RoCE + DDC cell switching + 102.4T 800G</td>
+<td>Load balancing layer (no topology change)</td>
+<td>Partially aligned — cell switching replaces ECMP, but within fat tree framework</td>
+</tr>
+<tr>
+<td>Ruijie</td>
+<td>AI-Fabric DDC + 800G dual-plane</td>
+<td>Load balancing layer (no topology change)</td>
+<td>Partially aligned — same as above, plus operational simplicity and cost-effectiveness</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Nobody is directly following RNG's flat topology path.</strong> But everyone is answering the same question in their own way: what comes after fat tree? Alibaba chose custom topology; Tencent chose physical-layer breakthroughs; ByteDance chose not to touch it yet; academia chose automated search.</p>
+<p>RNG's greatest significance for China isn't "copy this" — it's providing a validated reference point: in multi-tenant, heterogeneous workload scenarios, flat topology delivers clear cost and performance advantages. When Chinese hyperscalers' inference clusters grow to the point where capacity fungibility matters, this reference point becomes useful.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/rng-flat-datacenter-network-new-route/rng-fig4-domestic-en.png" alt="China's major players and their respective paths" loading="lazy" decoding="async" width="2040" height="1490" srcset="/media/articles/rng-flat-datacenter-network-new-route/image.locsic-76872ded6abcd381-640.webp 640w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-76872ded6abcd381-960.webp 960w, /media/articles/rng-flat-datacenter-network-new-route/image.locsic-76872ded6abcd381-1440.webp 1440w, /media/articles/rng-flat-datacenter-network-new-route/rng-fig4-domestic-en.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>China's major players and their respective paths</figcaption></figure>
+<hr />
+<h2 id="article-section-26">Conclusion</h2>
+<p>Fat tree has ruled datacenter networking for forty years — not because it's optimal, but because alternatives kept failing. Three engineering problems (routing, cabling, performance prediction) were stuck for over a decade. RNG solves all three simultaneously: Spraypoint makes routing work on commercial switches, ShuffleBox brings cabling complexity down to fat-tree parity, and the analytical performance model lets operations design topologies by formula.</p>
+<p>AWS validated feasibility with large-scale production deployment. But RNG's greatest value isn't replacing fat tree — it's expanding the datacenter networking design space from one dimension to two.</p>
+<p>Before, the question in network design was "what oversubscription ratio for my fat tree?" Now there's a new question you can ask: "should this scenario use a fat tree at all?" That question is more valuable than any answer to it.</p>
+<p>Directions worth exploring: flat topology feasibility for inference clusters (no public exploration from Chinese hyperscalers yet), the path to ShuffleBox-class components in China's supply chain (optical communication industry has the manufacturing capability; what's missing is demand), next-generation commercial switches with Spraypoint-like routing support (vendors are watching), and more benchmark data across scales and scenarios.</p>
+<p>Chinese hyperscalers already invest heavily in networking (ByteDance's 2025 network equipment budget is approximately ¥16.5B), but the investment focuses on training-side speed improvements and protocol optimization. Topology-level exploration has barely begun. Alibaba's HPN is the closest Chinese approach to topology innovation, but it optimizes for locality — the opposite direction from RNG's capacity fungibility. These two paths aren't competing — they answer different questions for different workloads.</p>
+<p>Next observation points: whether Alibaba will experiment with flat topology for general-purpose compute and inference; whether ByteDance will reassess topology choices as inference cluster scale grows; whether H3C/Ruijie's DDC architectures will hit load-balancing ceilings at 10K+ GPU scale, driving evolution toward flat topology.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article is based on AWS's publicly published paper arXiv:2604.15261v3, "RNG: Flat Datacenter Networks at Scale" (submitted April 2026), and publicly available information from Amazon Science Blog (May 28, 2026), cross-verified with reporting from Tom's Hardware, Data Center Knowledge, SDxCentral, and other sources. The Chinese hyperscaler sections draw on publicly available information from SDxCentral, Fiber Online, LinkedIn (Dennis Cai), ACM SIGCOMM 2024/2025 accepted paper lists, and Sinolink Securities research reports. This article does not constitute investment advice. Data is current as of June 5, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/rng-flat-datacenter-network-new-route/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;A New Direction for Data Center Networking: What RNG Opens Up&quot;, Locsic, 2026-06-05, https://locsic.com/thinking/rng-flat-datacenter-network-new-route/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;A New Direction for Data Center Networking: What RNG Opens Up&quot;, Locsic, 2026-06-05, https://locsic.com/thinking/rng-flat-datacenter-network-new-route/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 min read</span></span>
+                <strong>The Network Becomes the Backplane: Arista Takes Ethernet Into the Rack</strong>
+                <em>On October 7, Arista announced the SU-144 scale-up architecture: a single-hop domain of up to 144 accelerators, extendable to 1,024 across racks, using Ethernet as the backplane — alongside a liquid-cooled rack reference design. Two choices define the release. On protocol, ESUN reshapes Ethernet with a 4-byte header and link-level reliability, competing with memory-semantic UALink and proprietary NVLink. On silicon, Arista builds no switch chips of its own; the 7060XE7 line runs Broadcom Tomahawk 6. Whether scale-up revenue materializes still depends on real deployments by the open camp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/scale-across-ai-networking/">
+                <span class="related-card-meta"><time datetime="2026-07-16">2026-07-16</time><span>26 min read</span></span>
+                <strong>Scale-Across: AI Clusters Are Growing Across Cities</strong>
+                <em>GPU clusters have already exceeded the power supply limits of a single site. The next step—not building bigger, but connecting farther.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/optical-shuffle-ai-fabric-supplement/">
+                <span class="related-card-meta"><time datetime="2026-06-07">2026-06-07</time><span>12 min read</span></span>
+                <strong>Breaking the Transceiver Bottleneck: How Optical Shuffle Reshapes AI Cluster Economics</strong>
+                <em>Panduit engineer Castro proposes Optical Shuffle at IEEE 802.3, cutting 32K-GPU cluster transceivers by 33% and spine switches by 75%. Orthogonal to AWS RNG, three-layer stacking could reduce transceiver cost to 15-25% of fat-tree baseline.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/railfly-network-architecture/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>35 min read</span></span>
+                <strong>RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference</strong>
+                <em>Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement strategies, and propose RailFly — a pragmatic topology family covering mixed training+inference workloads, and its pure-inference evolution PDX-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/optical-shuffle-ai-fabric-supplement/"><span>Newer</span><strong>Breaking the Transceiver Bottleneck: How Optical Shuffle Reshapes AI Cluster Economics</strong></a><a href="/thinking/token-retreat-ai-cost-crisis/"><span>Older</span><strong>The Great Token Retreat: When AI Bills Get More Expensive Than People</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">networking</span><span class="tag">datacenter</span><span class="tag">AWS</span><span class="tag">RNG</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Fat Tree&#039;s Fundamental Problem: Bandwidth Locked by Hierarchy</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Mathematicians Knew the Answer: Random Graphs</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Three Fatal Problems</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Spraypoint: Scatter First, Converge Later</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>ShuffleBox: Turning Spaghetti into Ordered Conduits</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>The Spaghetti Problem</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>ShuffleBox Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Manufacturing and Cost: Is ShuffleBox Actually Expensive?</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Physical Cabling</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Optical Loss: ShuffleBox Isn&#039;t Free</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Incremental Expansion: New Racks Are Easy, New Rooms Need Care</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>ShuffleBack: What About Unused Ports?</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Mathematical Foundations: Why Random Graphs Are &quot;Almost Surely&quot; Good</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>A Counterintuitive Fact and Two Simple Fixes</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Production Deployment: Not an Experiment — the Default Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>The Maintenance Challenge: Fat Trees Give You Intuition; Flat Topologies Take It Away</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>RNG&#039;s Limits: Every New Path Has Places It Can&#039;t Reach</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>What Possibilities Does the New Path Open?</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>What China&#039;s Big Players Are Doing: Each Their Own Path</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Alibaba: HPN Customizes Topology for Training; Stellar Rebuilds the Transport Layer for Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>ByteDance: Heavy Capital Investment, Silent on Topology</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Tencent: Solving the Optical Layer, Not Touching Topology</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>ZCube: Another Answer from Academia</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Huawei, H3C, and Ruijie: Each Equipment Vendor&#039;s Path Forward</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Core Assessment of China&#039;s Position</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Conclusion</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-05</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

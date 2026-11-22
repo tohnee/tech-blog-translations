@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split — Locsic</title>
+  <meta name="description" content="Three clouds all brought second-generation custom silicon: MTIA 400&#039;s dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split — Locsic" />
+  <meta property="og:description" content="Three clouds all brought second-generation custom silicon: MTIA 400&#039;s dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hotchips-2026-hyperscaler-silicon/en-fig1-gen2-table.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="芯片" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split — Locsic" />
+  <meta name="twitter:description" content="Three clouds all brought second-generation custom silicon: MTIA 400&#039;s dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hotchips-2026-hyperscaler-silicon/en-fig1-gen2-table.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hotchips-2026-hyperscaler-silicon/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/"},"headline":"Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split","description":"Three clouds all brought second-generation custom silicon: MTIA 400's dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200…","image":["https://locsic.com/media/articles/hotchips-2026-hyperscaler-silicon/en-fig1-gen2-table.png"],"inLanguage":"en","keywords":"AI 基础设施, 芯片, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/","datePublished":"2026-08-27T15:08:34.717Z","dateModified":"2026-08-30T01:54:34.018Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split","item":"https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/hotchips-2026-hyperscaler-silicon/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hotchips-2026-hyperscaler-silicon/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hotchips-2026-hyperscaler-silicon/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split</h1>
+        <p class="detail-summary js-detail-summary">Three clouds all brought second-generation custom silicon: MTIA 400&#039;s dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200 carrying GPT-5.2 on SDLA software-defined dataflow (its ATL transport influencing Ultra Ethernet standards), TPU v8 split into training and inference (Boardfly: 1,152 chips, at most 7 hops; CAE cutting on-chip latency 5×), with Cerebras CS-4 as control. Three judgments: inflection mechanism, dual-supplier main judgment, TCO pending.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-27</span><span>Thinking</span><span>14 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="848010e989bfb86a64f17b323ba556e3a52bd78bc6adffe26c48fe451c8ea875"><blockquote>
+<p>Hot Chips 2026 specialist · Hyperscaler silicon</p>
+</blockquote>
+<p>GPT-5.2's serving workload runs on a Microsoft-designed chip: MAIA 200 already carries GPT-5.2, M365 Copilot, and Foundry. At this Hot Chips, three clouds all brought second-generation custom silicon, and for the first time the training-inference division shows up in the form of the chips: Meta fits recommendation and GenAI into one chip, Microsoft built a systems-grade chip for inference, Google split into two. Generation one was about daring to try; generation two is about what architecture to build. AWS Trainium is absent — the only one of the four majors without a second-generation chip on stage, and the absence itself says something.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-hyperscaler-silicon/en-fig1-gen2-table.png" alt="Cloud silicon generation two: three clouds and a control group" loading="lazy" decoding="async" width="2550" height="1043" srcset="/media/articles/hotchips-2026-hyperscaler-silicon/image.locsic-34e47b9f481f278b-640.webp 640w, /media/articles/hotchips-2026-hyperscaler-silicon/image.locsic-34e47b9f481f278b-960.webp 960w, /media/articles/hotchips-2026-hyperscaler-silicon/image.locsic-34e47b9f481f278b-1440.webp 1440w, /media/articles/hotchips-2026-hyperscaler-silicon/en-fig1-gen2-table.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cloud silicon generation two: three clouds and a control group</figcaption></figure>
+<h2 id="article-section-1">1. Meta: One Chip, Two Workloads</h2>
+<p>The generations first. MTIA's roadmap was completed at this conference: 200 (2024, inference, 5nm, 0.354 PFLOPS) → 300 (2025, the first DLRM training chip, 3nm plus HBM3E, 1.112 PFLOPS) → 400 (2026+, DLRM inference plus GenAI training). The 300 delivered measurements: GPU parity at competitive TCO on a 150B-parameter DLRM, embedding operators at 1.87×/1.88× (forward/backward) over leading GPUs, 2.2× scale-up bandwidth, full-precision comms that skip FP8 quantization. The 400's dual mandate therefore rests on a chip that has already proven itself in training.</p>
+<p>Architecturally, the 400 composes five dies in a 2.5D package: two compute dies (3nm, 1.7GHz) carry the PE arrays and on-chip memory, one SoC (3nm, 1.5GHz) carries the host bridge and control, two I/O dies carry RoCE networking; eight HBM3E stacks provide 288GB at 9.4TB/s, compute-die-to-compute-die runs at 13TB/s, and the scale-up domain organizes over 12TB/s of RDMA. The official motive for chipletization is stated plainly: yield and cost. Advanced-process risk is split across small dies, and control and IO no longer share the yield burden of a large compute die.</p>
+<p>The compute body is an 8×6 PE array per compute die with a redundant row: defective rows are masked and replaced at fab time, pressing the yield risk of a large array down to row level. The GPU industry masks compute units through harvesting; Meta pushes the same method to PE granularity. The generational jump has official numbers: the 400's FP16 throughput of 3 PFLOPS is 5× the 300 and 15.4× the 200; GEMM hardware density is 4× over the 300, paired with native MX microscaling formats (16 elements per shared exponent, finer than the OCP standard's 32, with MX4 throughput at 2× FP8).</p>
+<p>The dedicated parts show how two workloads coexist: twelve ME collective engines (six per compute die) carry GenAI training collectives, with streaming reduction and hardware semaphores achieving zero-CPU synchronization; HEC and PEC embedding caches pin the recommendation hot tables next to the PEs; the LLC supports in-memory read-reduce-write. At system level, four chips per compute tray and a scale-up domain of 72 ASICs over 8 switches.</p>
+<p>The official figures weight the two workloads: against the MTIA 200, 46× DRAM bandwidth and 16× host PCIe bandwidth sit on the recommendation side, SRAM bandwidth at 5× and FP16 at 15.4× on the GenAI side. The cost is equally plain: recommendation wants bandwidth, GenAI wants compute and SRAM, and one chip serving both workloads gets neither side's tailored peak. That is exactly the inverse of Google's route (§3). The roadmap's next steps are already written: 450 and 500, both positioned for GenAI inference — Meta's next-generation center of gravity returns to the inference side.</p>
+<h2 id="article-section-2">2. Microsoft: A Systems-Grade Chip for Inference</h2>
+<p>Maia 200's official self-definition is "large-scale inference on software-defined dataflow," architecture name SDLA (Software Defined Local Access Dataflow). The name is not decoration: in general-purpose accelerators, hardware coherence protocols manage the cache hierarchy automatically; Maia hands that management layer to software. Control processors run the control path, DMA engines and processing elements run the data path, dataflow instructions carry pre- and post-semaphores, and from per-tile L1 through cluster-level L2 to HBM, data movement and placement are all explicitly orchestrated; the software-managed 272MB of SRAM is merely the most visible part. What is saved is the area and power of hardware cache coherence; the cost is a software stack that must carry the complexity. The silicon design presupposes a deeply involved software layer, and "from chip to system" has its micro-level evidence here.</p>
+<p>The chip itself: TSMC 3nm, CoWoS-S packaging, roughly 820mm², with 10,145 TOPS of dense FP4 (5,072 FP8, 1,268 BF16), 216GB of HBM (6 stacks, 7TB/s), on-chip SRAM at 80TB/s, a 1,400GB/s backend network (28×400G), a PCIe Gen6 x8 host interface, and a 750W TDP provision. The 750W stands against Crescent's 350W air cooling in the Intel piece: the system-integration route accepts a higher per-card power budget, the deployment-cost route keeps power within what a card can bear.</p>
+<p>Networking is the second system design. The scale-up domain has historically been private-interconnect territory (NVLink, ICI); Microsoft's path is Ethernet-based with its own transport, ATL: endpoint-controlled multipathing (packet spray), out-of-order reception, hardware-level failure detection and recovery, end-to-end encryption, at &lt;8pJ/b and &lt;1μs one-way. Microsoft also states that ATL influenced the Ultra Ethernet UET and MRC specifications. The open-standard picture inverts here: Microsoft pushed the standard itself with its own implementation. The topology has two levels: within the tray, four accelerators fully connected over fixed Ethernet links (the FCQ, no switch); above, a unified two-tier Ethernet Clos scaling to 6,000 accelerators.</p>
+<p>The official per-dollar number is 30% over the latest-generation hardware in the fleet. The denominator is Microsoft's mixed-fleet baseline; a chip-to-chip same-generation comparison is not yet published. The direction is usable; the magnitude waits for the 2027 financial-report TCO. This conference's benchmark section stops at kernel level: GEMM measured at 4.5 PFLOP/s on FP8 and 8.6 on FP4, 89% and 85% of spec; TP8 AllReduce at 1,298GB/s. The system-level $/token data is still missing. On deployment cadence, Microsoft lands MAIA 200 first at its Des Moines datacenter, with the Phoenix campus as the second site.</p>
+<h2 id="article-section-3">3. Google: Just Split Into Two</h2>
+<p>Google's answer is the most thorough: one chip for training, one for inference, 8t and 8i announced together. The spec difference between the two chips is itself the argument: training needs scale, inference needs response speed.</p>
+<p>The 8t's mechanism is scale economics. Training depends on large pods: a 9,600-chip superpod aggregating 121 FP4 EFLOPS (3× Ironwood), with 8×12-high HBM3e running roughly 30% more bandwidth than Ironwood's 8-high stacks (official), over 2PB of shared HBM; each chip carries 2.4Tbps of glueless scale-up I/O, native FP4, double Ironwood's performance per watt. The larger the pod, the heavier the collectives overhead, and doubled ICI bandwidth (6 links per chip, 1.6T/s per direction) hedges exactly that. Across pods, the Virgo fabric pushes scale to 134,400 chips: two-layer switching, fully non-blocking, 1.6 YottaFlops peak and 47 Pb/s of fabric, extensible to multiple datacenters; OCS optical switching lets 1,000 chips share memory in slices of any shape (bounded by pool capacity). Near-100% goodput on 100K-TPU systems rests on reliability engineering: beyond HBM link CRC with retry, the Arrhenius law (failure rates roughly doubling every 10-15°C) becomes the direct case for water cooling, with water-cooled optics appearing in ML systems for the first time. The process roadmap targets TSMC 2nm by the end of 2027 (Cloud Next).</p>
+<p>The 8i's mechanism is latency economics, and both new designs serve MoE serving. The CAE (Collectives Acceleration Engine) offloads collectives from general-purpose cores to a dedicated engine inside the ICI I/O die, cutting on-chip latency by 5×: MoE inference's expert dispatch is high-density all-to-all; general-purpose cores running collectives are slow and compute-consuming, and the dedicated engine answers directly to the latency target. The Boardfly topology replaces the 3D torus: 4 chips per tray fully connected, 8 trays to a group, 36 groups fully interconnected — 1,152 chips per pod with at most 7 hops between any two, where a 3D torus at the same scale needs 16. The topology changes with workload characteristics, and "build silicon for the workload" extends from compute units to the network layer; XLA manages Boardfly topology and CAE synchronization transparently in software.</p>
+<p>The 8i's specs show response priority directly: 288GB of HBM, 384MB of SRAM, and 8.60TB/s overtake the 8t while compute runs slightly lower, with the official details filled in: HBM in 12-Hi stacks, SRAM at 2.4× the prior generation, ICI at 19.2Tb/s for 2×. SRAM's advantage over HBM gets three official axes: 15-20× bandwidth, roughly 100× latency, 10-20× energy efficiency. Another set of numbers is worth recording: AI's role in the design itself. AI optimization of the 8t TensorCore saved 6% power and 5.8% area for 6% more compute; SparseCore saved 13% area for 10%; the 8i gained 5% more FLOPs in the same thermal budget. AI's role in the design now has quantified Google data, extending the thread our Jalapeño piece tracked. Background figures (official): TPU shipments of 4.3M in 2026, 10M in 2027, 35M+ in 2028; Google 2026 capex $175-185B. The generational summary is equally blunt: without Moore's law or Dennard scaling, generation-over-generation perf/TCO and perf/W still exceed 2×.</p>
+<h2 id="article-section-4">4. The Control Group: Cerebras and SN50</h2>
+<p>Cerebras's Nexus rack integrates three WSE-3T engines (each 250 PFLOPS, 44GB of on-chip SRAM, 43.2PB/s) into one rack domain: power, cooling, and maintenance reorganized per-wafer-trio, with wafer-to-wafer links at 2μs and 2.4Tb/s per wafer composing three chips into a 750-PFLOPS, 129.6PB/s logical single machine. 750=3×250 and 129.6=3×43.2: both totals match the sum of the three wafers' specs, and the official figures are internally consistent. The Register's skepticism deserves full quotation: the WSE-3T is the same silicon as the WSE-3, clocked up; dense FP16 is estimated near 25 PFLOPS (assuming 10× sparsity), and the bandwidth figures carry a paper component. Its value in this comparison is the physical-limit reference for the first three sections: Meta spreads cost with chiplets, Microsoft integrates at system level, Google splits by workload, and Cerebras compresses the physical distance between memory bandwidth and compute to zero — the physical-limit specimen of the bandwidth logic. CS-4 vs CS-3 officially reads 2× tokens and 10× tokens/watt, with CS-5 and CS-6 (3D wafer-scale DRAM stacking) on the roadmap; this quarter's shipment is one of judgment three's checkpoints. SambaNova's SN50 is an example from another direction: a fifth-generation RDU designed for agentic inference, three-tier memory, scale-out to 32K RDUs, announced February 2026 with delivery in H2, and an official positioning of "inference is a data-movement and memory-optimization problem."</p>
+<h2 id="article-section-5">5. Summary and Judgments</h2>
+<p>Three clouds, three approaches on a continuum: Meta fits two workloads in one chip, Microsoft goes inference-only but builds a system, Google splits by workload. The source of the difference is each cloud's workload certainty: the clearer the workload characteristics, the further the silicon splits.</p>
+<p><strong>Judgment one: cloud-silicon generation two is an industry inflection, and the mechanism is a three-layer cost structure.</strong> "From cost-side experimentation to carrying flagship loads" is the overview's position judgment; what this piece adds is the economic explanation of timing. First, amortization: generation one's tape-out, validation, and ecosystem costs lacked a thinning base; generation two reuses IP and software stacks, and the per-generation cost curve bends downward for the first time. Second, software-stack maturity: one generation of production-environment seasoning is the prerequisite for custom silicon carrying flagships, and all three clouds have crossed the threshold. Third, workload certainty: GPT-5.2, Copilot, and recommendation-plus-GenAI gave the certainty to design the architecture, and Google's willingness to split in two rests exactly there. All three conditions holding at once is what separates "now" from any point in the past five years.</p>
+<p><strong>Judgment two (main judgment): the dual supplier is generation two's most noteworthy new variable.</strong> The factual basis: the 8t is designed with Broadcom, the 8i with MediaTek. Why did the inference chip go to MediaTek? Three candidate explanations: cost structure (a second supplier changes the negotiating position with a single design partner), process tolerance (an inference chip is bandwidth-oriented, and its process-window requirements differ from training's compute orientation, to be verified), and Tensor collaboration history (MediaTek and Google have years of edge-silicon collaboration, with trust and interface familiarity already established up front). If MediaTek on the 8i is validated by deployment, the cloud-silicon supply chain will change.</p>
+<p><strong>Judgment three: TCO pending is the biggest variable.</strong> MAIA's +30% is self-reported (fleet-mixed baseline as denominator), and the 2027 financial-report TCO is the overview's tracking-point deadline. This piece adds three checkpoints: MTIA 450/500 node movements (officially positioned for GenAI inference), CS-4 this-quarter delivery (the control group's commercial substance), and the MAIA fleet-share signal (flagship-carrier evidence).</p>
+<p><strong>What to watch</strong>: Microsoft's 2027 TCO breakdown; CS-4 this-quarter delivery; MTIA 450/500 node movements; MAIA fleet share; the TPU dedicated piece (CAE/SparseCore coexistence and 8i microarchitecture details).</p>
+<p><strong>Forward commitment</strong>: CS-4 delivery, Microsoft's 2027 TCO, and the TPU dedicated piece — we will come back and check the results.</p>
+<p><em>Data as of 2026-08-28. Specs and mechanisms from Hot Chips 2026 vendor presentation materials, official releases, and on-site coverage (ServeTheHome and others); self-reported and single-source figures are marked in the text.</em></p>
+<blockquote>
+<p>Further reading: <a href="/thinking/hotchips-2026-overview/" rel="noopener noreferrer">Hot Chips 2026 Overview</a> · <a href="/thinking/hotchips-2026-memory-wall/" rel="noopener noreferrer">Four Routes Against the Memory Wall</a> · <a href="/thinking/hotchips-2026-intel-cpu-return/" rel="noopener noreferrer">Intel's Triple Launch</a> · <a href="/thinking/hotchips-2026-ai-factory-network/" rel="noopener noreferrer">Five Networks for the AI Factory</a></p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split&quot;, Locsic, 2026-08-27, https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split&quot;, Locsic, 2026-08-27, https://locsic.com/thinking/hotchips-2026-hyperscaler-silicon/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/hotchips-2026-overview/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>32 min read</span></span>
+                <strong>Hot Chips 2026 Overview: Per-Token Economics Is Forcing Decode Specialization</strong>
+                <em>Twenty-seven talks across two days, collected into one map and inventoried by four directions: the CPU orchestration layer, the memory wall, five accelerator routes on decode specialization, and AI factory networking. Two through-lines, per-token economics and decode specialization, converge on one conclusion: the era of stacking FLOPS for training is over; the inference era runs on memory bandwidth, data movement, and heterogeneous division of labor. Four judgments, four testable predictions.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hotchips-2026-memory-wall/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>29 min read</span></span>
+                <strong>Four Routes Against the Memory Wall: Hot Chips 2026 Delivers the Answer from the Silicon Side</strong>
+                <em>Micron sizes the wall with four bills: about 90% of package area to memory, roughly 3x the wafers for equal capacity, and 17% of training interruptions tied to HBM. Samsung wagers on 3D stacking while SK hynix deepens 2.5D, two routes converging at the HBM5 node. d-Matrix&#039;s 0.37 pJ/bit measurement shifts the yardstick from capacity to movement energy, and PIM plus CXL move compute into memory. Three judgments and six checkpoints from the silicon side.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hotchips-2026-ai-factory-network/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>25 min read</span></span>
+                <strong>Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale</strong>
+                <em>Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails. CPO reaches volume production: 4× fewer lasers, 5× lower power, 10× better MTBI. Thor Ultra&#039;s MRC++ (eRoCE) data path is now public, with 8-plane packet spray and programmable congestion control. Three judgments: traffic layering determines network layering, CPO production is the watershed, the network becomes an OS.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-q2fy27-hotchips-verification/">
+                <span class="related-card-meta"><time datetime="2026-08-31">2026-08-31</time><span>48 min read</span></span>
+                <strong>2026Q2 NVIDIA Earnings: From Selling Chips to Selling AI Factories</strong>
+                <em>Revenue of $96.2B, guidance above $100B for the first time. The evidence that NVIDIA is converting &quot;selling chips&quot; into &quot;selling AI factories&quot; is now complete. Four layers: buyers spreading beyond hyperscalers (ACIE at $40B, +138% YoY); the five-network blueprint from Hot Chips turning into revenue (Spectrum-X 2.6x, BlueField-4, the AI context plane); capital deployment (the installment payments behind the $20B Groq deal, roughly $50B invested in frontier AI labs, a $500B third-party capital platform); and a network-by-network sizing of the five networks, plus predictions for networking and the Rubin ramp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/hotchips-2026-ai-factory-network/"><span>Newer</span><strong>Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale</strong></a><a href="/thinking/hotchips-2026-intel-cpu-return/"><span>Older</span><strong>Intel&#039;s Triple Launch: 18A Full In-House, 350W Air-Cooled Inference, UCIe Open Packaging</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">芯片</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Meta: One Chip, Two Workloads</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Microsoft: A Systems-Grade Chip for Inference</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. Google: Just Split Into Two</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. The Control Group: Cerebras and SN50</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>5. Summary and Judgments</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-30</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析 — Locsic</title>
+  <meta name="description" content="Hot Chips 上 OpenAI 交出 Jalapeño 首份实测：三模型每瓦吞吐 1.5-1.9 倍于 Blackwell 系统，延迟低 1.7-3.6 倍。两个月前的推算表现已对账：制程、架构、算力兑现，功耗判断出错。胜负手在数据搬运而非算力密度，AI 造芯回路第一次有了数字。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析 — Locsic" />
+  <meta property="og:description" content="Hot Chips 上 OpenAI 交出 Jalapeño 首份实测：三模型每瓦吞吐 1.5-1.9 倍于 Blackwell 系统，延迟低 1.7-3.6 倍。两个月前的推算表现已对账：制程、架构、算力兑现，功耗判断出错。胜负手在数据搬运而非算力密度，AI 造芯回路第一次有了数字。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/jalapeno-first-results-audit/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/jalapeno-first-results-audit/fig1-scorecard.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析 — Locsic" />
+  <meta name="twitter:description" content="Hot Chips 上 OpenAI 交出 Jalapeño 首份实测：三模型每瓦吞吐 1.5-1.9 倍于 Blackwell 系统，延迟低 1.7-3.6 倍。两个月前的推算表现已对账：制程、架构、算力兑现，功耗判断出错。胜负手在数据搬运而非算力密度，AI 造芯回路第一次有了数字。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/jalapeno-first-results-audit/fig1-scorecard.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/jalapeno-first-results-audit/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/jalapeno-first-results-audit/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/jalapeno-first-results-audit/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/jalapeno-first-results-audit/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/jalapeno-first-results-audit/"},"headline":"OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析","description":"Hot Chips 上 OpenAI 交出 Jalapeño 首份实测：三模型每瓦吞吐 1.5-1.9 倍于 Blackwell 系统，延迟低 1.7-3.6 倍。两个月前的推算表现已对账：制程、架构、算力兑现，功耗判断出错。胜负手在数据搬运而非算力密度，AI 造芯回路第一次有了数字。","image":["https://locsic.com/media/articles/jalapeno-first-results-audit/fig1-scorecard.png","https://locsic.com/media/articles/jalapeno-first-results-audit/fig3-chip-duel.png","https://locsic.com/media/articles/jalapeno-first-results-audit/fig2-audit-table.png","https://locsic.com/media/articles/jalapeno-first-results-audit/fig4-ai-loop.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/jalapeno-first-results-audit/","datePublished":"2026-08-26T06:53:58.907Z","dateModified":"2026-08-26T09:43:36.373Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析","item":"https://locsic.com/zh/thinking/jalapeno-first-results-audit/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/jalapeno-first-results-audit/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/jalapeno-first-results-audit/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/jalapeno-first-results-audit/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析</h1>
+        <p class="detail-summary js-detail-summary">Hot Chips 上 OpenAI 交出 Jalapeño 首份实测：三模型每瓦吞吐 1.5-1.9 倍于 Blackwell 系统，延迟低 1.7-3.6 倍。两个月前的推算表现已对账：制程、架构、算力兑现，功耗判断出错。胜负手在数据搬运而非算力密度，AI 造芯回路第一次有了数字。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-26</span><span>思考</span><span>34 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="2729721c6183b3477787789ea23d1114743a10fc1fee5ccfa84d1101b19aa90b"><blockquote>
+<p>2026-08-26 · 对账更新 · 续篇：《Jalapeño 拆解：当 AI 公司开始造自己的心脏》（2026-06-27）、《SemiAnalysis AgentX 实测拆解》（2026-08-25）</p>
+</blockquote>
+<h2 id="article-section-1">引子：Rubin 还在路上，OpenAI 先交了卷</h2>
+<p>昨天，<a href="/zh/thinking/agentx-1-cuda-moat/" rel="noopener noreferrer">AgentX 拆解文</a>收尾时留了一张日程表：SemiAnalysis 明说 Rubin 八月内上 InferenceX 基准，NVIDIA 30×/35× 宣传数字的独立复核有了着落。那篇的话题是「基准即权力」：公开基准正在成为芯片成绩的发布场。</p>
+<p>日程表还没等来 Rubin，先等来了更意外的入场者。8 月 25 日，Hot Chips 大会，OpenAI 发布 Jalapeño 首批实测成绩：三个公开模型上对比 NVIDIA 现役 Blackwell 系统，峰值吞吐下每瓦 AI 工作量 1.5 至 1.9 倍，端到端延迟低 1.7 至 3.6 倍。Jalapeño 额定 700W，实测持续功耗不超过 550W；对照组 GB200 额定 1200W，GB300 额定 1400W。</p>
+<p>两个月前，我们在 Jalapeño 发布三天后写过<a href="/zh/thinking/openai-jalapeno-deep-analysis/" rel="noopener noreferrer">拆解</a>，留下一张推算表和五个成败硬指标。这篇文章做两件事：把成绩单逐层读透，从指标读到架构再到独立验证；其间回六月对一次账。</p>
+<h2 id="article-section-2">一、成绩单：四层指标怎么读</h2>
+<p>读懂成绩单，先得知道分数是怎么测出来的。基准是 InferenceX，SemiAnalysis 的公开推理基准，测完整服务过程（它的数据集怎么造、回放怎么防作弊，前文 AgentX 拆解有详述）。OpenAI 选了三个公开权重模型：GPT-OSS 120B、DeepSeek R1 670B（MXFP4 量化，块缩放的 4-bit 浮点格式）、Kimi K2.5 1T（同格式）。负载规格统一为 8k 输入 / 1k 输出，STP 模式（单 token 预测，即常规逐 token 解码，不带投机加速）。跨系统比较按各家公布的封装额定功耗归一。</p>
+<p>成绩分四层，一层比一层惊人，也一层比一层需要解释。</p>
+<p>第一层，峰值每瓦吞吐：1.5 至 1.9 倍。GPT-OSS 120B 上（对比 GB200），Jalapeño 每千瓦混合 token 吞吐（输入与输出合计的吞吐口径）85,448，GB200 是 44,960。DeepSeek R1 上（对比 GB300）是 19,641 对 11,781，Kimi K2.5 上是 18,195 对 11,862。模型越大倍数越小（对照也同时从 GB200 换到了 GB300，收窄里有对照组的成分），但都守住 1.5 倍。这层最扎实：口径清晰，差距真实。</p>
+<p>第二层，端到端延迟：低 1.7 至 3.6 倍。同一批测试里，GPT-OSS 上单请求完整响应 1.03 秒对 1.80 秒；DeepSeek R1 上 1.65 秒对 5.99 秒。这层是交互产品能直接感知的差距。</p>
+<p>第三层，最低 token 间隔（TBT，输出两个 token 之间的间隔）：低 2.7 至 4.1 倍。Jalapeño 把 TBT 压到 0.69 至 1.44 毫秒，对应每用户 694 至 1,459 token/秒的输出速度；GB 系统的最佳点在 1.87 至 5.90 毫秒。这层是 agentic 负载的命门：代理要串行完成几十上百步，每一步的等待都会复利叠加。官方对「高交互负载」另给了 2.1 至 4.1 倍性能的区间，附录未列明细，存档即可。</p>
+<p>第四层，同交互点吞吐：53.7 倍、104.3 倍、56.1 倍。这组数字最吓人，也最容易误读。口径是：把系统调到 GB 系统能达到的最佳交互质量（它自己的 previous-best TBT），在那个点上比吞吐。GB300 跑 DeepSeek R1 时若把每用户速度维持在 169 token/秒，每千瓦只能出 118 个混合 token；Jalapeño 在完全相同的用户体验点上每千瓦出 12,258 个。差距来自通用 GPU 在低延迟高并发区间难以维持吞吐，而 Jalapeño 的架构在这个区间还能继续压榨。这组倍数衡量的是「交互质量不妥协时还能服务多少人」，引用时必须带条件从句；简化成「快一百倍」是误读。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/jalapeno-first-results-audit/fig1-scorecard.png" alt="Jalapeño 首份成绩单：四层指标 × 三个模型" loading="lazy" decoding="async" width="3360" height="2424" srcset="/media/articles/jalapeno-first-results-audit/image.locsic-fa417602f829f3e2-640.webp 640w, /media/articles/jalapeno-first-results-audit/image.locsic-fa417602f829f3e2-960.webp 960w, /media/articles/jalapeno-first-results-audit/image.locsic-fa417602f829f3e2-1440.webp 1440w, /media/articles/jalapeno-first-results-audit/fig1-scorecard.png 3360w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Jalapeño 首份成绩单：四层指标 × 三个模型</figcaption></figure>
+<p>还有一个口径细节：OpenAI 按额定功耗归一（700W 对 1200/1400W），而 Jalapeño 实测持续不超过 550W。按实测功耗算，它的每瓦数字还会更好看；除非对照组也同比例低于额定，而对照组的持续功耗未披露，无从对称校验。归一方向对 Jalapeño 偏保守，这点可以记下。</p>
+<p>成绩单之外，官方留了一句吊胃口的话：在内部前沿 OpenAI 模型上，优势进一步扩大。没有数字，公司自述，按下不表。</p>
+<h2 id="article-section-3">二、架构：胜负手在数据搬运</h2>
+<p>四层数字摆完，只剩一个问题：差距从哪来。Hot Chips 的材料补上了六月文缺失的架构细节，答案在三条线上。</p>
+<p>矩阵引擎用 MXFP4 数值格式加权重驻留脉动阵列，与 Google TPU 同源。差别在灵活性：Jalapeño 支持更小的计算维度，怪形状的矩阵乘法不会掉进大尺寸脉动阵列的性能悬崖（SemiAnalysis 的分析）。这也解释了三个非 OpenAI 模型为什么能跑：这颗芯片面向现代 LLM 推理的公共结构，GPT 专属定制只是其中一层。</p>
+<p>系统设计围绕推理的相位特征展开。Prefill（处理输入的阶段）吃算力，decode（逐 token 生成）吃内存带宽，通信会让计算单元空转等待。Jalapeño 的做法：模型状态（包括 KV Cache，推理中存放已处理上下文的中间数据）显式放置、保持本地；计算、内存、网络按相位组合调度。互连网络构成一个大域，整个负载留在同一套连接的系统内，跨系统搬数直接省掉。Register 给出的系统口径是 128 颗芯片、1.7 EFLOPS、27TB HBM。两个数字可以互相咬合。1.7 EFLOPS 除以 128 约 13.3 PFLOPs（1 EFLOPS = 1,000 PFLOPs），与 SemiAnalysis 披露的 B0 单芯片 13.4 PFLOPs MXFP4 吻合。27TB 除以 128 约 211GB，高于六月推算的上限；单芯片内存官方未单独披露，此为推回值。</p>
+<p>芯片级对比藏着本轮最重要的技术信号。据 SemiAnalysis，B0 流片版本（A0 之后的优化版）的单计算 die 采用 TSMC N3P 工艺，13.4 PFLOPs MXFP4，面积接近 reticle 尺寸上限（光刻掩膜版面积的天花板）。对照组 Rubin 的计算 die 同工艺、近似尺寸，17.5 PFLOPs NVFP4（NVIDIA 的 4-bit 浮点格式）。折算下来，Jalapeño 的纸面峰值密度低约四分之一，实测每瓦吞吐反超。差距的来源在数据搬运与相位调度：算得慢一点，但搬运和空转少得多。这对六月文是一处修正——当时我们把能效优势主要归给制程红利和低功耗设计，实际立功的是架构对负载形状的贴合。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/jalapeno-first-results-audit/fig3-chip-duel.png" alt="同工艺、同尺寸的两个 die：峰值密度输，每瓦赢" loading="lazy" decoding="async" width="3360" height="1944" srcset="/media/articles/jalapeno-first-results-audit/image.locsic-3fe42919c9534740-640.webp 640w, /media/articles/jalapeno-first-results-audit/image.locsic-3fe42919c9534740-960.webp 960w, /media/articles/jalapeno-first-results-audit/image.locsic-3fe42919c9534740-1440.webp 1440w, /media/articles/jalapeno-first-results-audit/fig3-chip-duel.png 3360w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>同工艺、同尺寸的两个 die：峰值密度输，每瓦赢</figcaption></figure>
+<p>顺带一句竞品分野。Register 在报道里点名了 Taalas：把性能押在特定模型上、牺牲可编程性的路线已经被证伪。Jalapeño 用三个外部模型的成绩，把自己划到了另一边。</p>
+<h2 id="article-section-4">三、对账六月：推算表与五指标</h2>
+<p>架构解释了差距，判断这颗芯片还得回到两个月前立下的账本。六月推算表逐项对照八月实测：</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/jalapeno-first-results-audit/fig2-audit-table.png" alt="六月推算 vs 八月实测：Jalapeño 对账表" loading="lazy" decoding="async" width="3360" height="2535" srcset="/media/articles/jalapeno-first-results-audit/image.locsic-b25b21a590582bc5-640.webp 640w, /media/articles/jalapeno-first-results-audit/image.locsic-b25b21a590582bc5-960.webp 960w, /media/articles/jalapeno-first-results-audit/image.locsic-b25b21a590582bc5-1440.webp 1440w, /media/articles/jalapeno-first-results-audit/fig2-audit-table.png 3360w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>六月推算 vs 八月实测：Jalapeño 对账表</figcaption></figure>
+<p>功耗是唯一明确的错，错因值得记一笔：六月推算以风冷友好的 300-500W 为前提，OpenAI 把功耗墙推到了 700W，前提不成立。这个方向其实更有利：额定 700W 仍只有 GB300 的一半，实测 550W 更低，单机架能塞的算力密度反而上去了。另外六月还推过单卡纸面能效 ~29 TFLOPS/W 的「史上最高」，本轮实测口径是每瓦有效吞吐，两者不可直接对账，方向上算是自洽。</p>
+<p>五个成败硬指标，两个月后的进度：</p>
+<ol>
+<li><strong>部署时间</strong>：进行中。官方口径维持 2026 年底开始部署，Richard Ho 补充「量会非常小」；SemiAnalysis 出货模型给的是 2027 年逐季爬坡、Q4'27 主力产出。</li>
+<li><strong>「成本降 50%」</strong>：口径升级。六月这还是 Hock Tan 的 TCO 承诺，现在有了每瓦 1.5-1.9 倍的公开基准数字支撑。营销话术变成了可复核的工程数字；每瓦吞吐不等于 TCO，真正的验证仍要等 2027 年财报口径。</li>
+<li><strong>软件生态</strong>：部分证据。三个计划外开源模型两个月内带到高性能，说明架构灵活性；PyTorch/Triton 日常流水线支持仍未验证。</li>
+<li><strong>HBM 与产能</strong>：B0 在厂是积极信号，2027-28 供应待验。</li>
+<li><strong>代际节奏</strong>：Gen 2 deep in development、Gen 3 taking shape。B0 相对 A0 约 25% 的每瓦提升（SemiAnalysis 数据）是「每年一代」承诺的第一块物理证据。</li>
+</ol>
+<p>六月文在软件适配一节问过：「硬件按时流片了，软件能不能在 2026 年底大规模部署前打磨好？」八月成绩单里最出人意料的，恰好是这题的答案线索——软件是 AI 写的。这条线索先按下，还有一件更急的事：这轮成绩，可信吗？</p>
+<h2 id="article-section-5">四、独立验证：SemiAnalysis 的交叉分析</h2>
+<p>所有成绩目前是 OpenAI 自测自报。InferenceX 是公开基准，本轮测试的执行方仍是 OpenAI 自己（Register 的措辞：presumably unofficial）。独立验证来自 SemiAnalysis 当天发的分析信，两个结论值得摘录。</p>
+<p>其一，Jalapeño 的 STP 每 MW 输出吞吐，超过 Vera Rubin 今年七月公布的 MTP 成绩（MTP：多 token 预测，一次生成多个 token 的投机解码技术）。翻译：Jalapeño 不带投机解码，赢了 Rubin 带投机解码的公开成绩；对 GB200 的 2025 年 MTP 成绩优势更大。SemiAnalysis 的比较方法是拿未成熟系统比未成熟系统，避免用成熟度差距冒充硬件差距。具体做法：Rubin 2026 年 7 月的成绩对 GB200 2025 年的成绩，对齐 bring-up（新系统首次调通）早期阶段，拉平软件成熟度。Jalapeño 流片晚于 Rubin，两边都未成熟，数字都还会涨。</p>
+<p>其二，时间线。所有公开成绩取自 A0 版硅片，SemiAnalysis 的原话是「just 9 months into the program」，项目启动刚九个月；B0 已在厂。与 Rubin 的时间线相比，Jalapeño 走到今天的公开成绩用的时间短得多，SemiAnalysis 的形容是「shockingly quick」。</p>
+<p>这两个结论让本轮成绩的可信度上了一个台阶，自测折扣仍然成立：模型选择、系统配置、测试执行都在 OpenAI 手里。等 Rubin 正式上 InferenceX，同一基准下的厂商同台数字才是终审。</p>
+<h2 id="article-section-6">五、AI 造芯：回路第一次有了数字</h2>
+<p>现在把按下的线索捡回来：软件是 AI 写的，而且 AI 写的不只是软件。六月文判断「模型与芯片的耦合会越走越深」，八月成绩单把这个判断变成了带数字的证据链。</p>
+<p>设计侧：OpenAI 的模型加速了设计探索、验证回路和算术电路优化，把设计到流片压到 9 个月。编程侧：用 Codex 搭 GPT-Astra，两个月把三个计划外开源模型带到高性能。分量最重的数字：GPT-OSS 的部分 attention 与 MoE 模块，AI 生成的实现比人类专家写的版本快 1.5 到 1.8 倍。官方自带限定：这是选定模块，非全模型。</p>
+<p>架构层面还有一句容易被略过的话：Jalapeño 被设计成对人类和 AI 都清晰的编程目标——局部张量、显式通信、可预测的同步。并行编程这个经典难题，在这里被拆成了 AI 可解的映射、放置、调度问题。芯片为 AI 而设计，AI 为芯片写程序，写出来的效率反哺下一代芯片的设计。这个回路转起来的速度，六月的「隐性赌注」段落没有料到。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/jalapeno-first-results-audit/fig4-ai-loop.png" alt="AI 造芯回路：芯片为 AI 而设计，AI 为芯片写程序" loading="lazy" decoding="async" width="3360" height="1350" srcset="/media/articles/jalapeno-first-results-audit/image.locsic-5da0f83913f1be7f-640.webp 640w, /media/articles/jalapeno-first-results-audit/image.locsic-5da0f83913f1be7f-960.webp 960w, /media/articles/jalapeno-first-results-audit/image.locsic-5da0f83913f1be7f-1440.webp 1440w, /media/articles/jalapeno-first-results-audit/fig4-ai-loop.png 3360w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI 造芯回路：芯片为 AI 而设计，AI 为芯片写程序</figcaption></figure>
+<h2 id="article-section-7">六、四个软肋与三个判断</h2>
+<p>材料到此齐了。按惯例，先把这篇文章可能被证伪的地方写清楚：</p>
+<ol>
+<li><strong>自测自报</strong>。本轮无第三方执行记录，模型与配置的选择权在 OpenAI。</li>
+<li><strong>对标代际</strong>。对照组是 Blackwell。Jalapeño 规模部署在 2027 年，同期 Rubin 与 AMD MI455X 预计都在 2027 年初量产爬坡。Ho 本人在媒体会上承认：到 Jalapeño 全面部署时，对手可能已经显著进步。</li>
+<li><strong>小量与规模之间隔着 2027</strong>。2026 年底 very small volumes，Q4'27 才是主力，良率、供应链、大规模运维的坑都在后面。</li>
+<li><strong>训练仍靠 NVIDIA</strong>。官方明确继续广泛部署 NVIDIA 与其他伙伴的加速器。这颗芯片改写的是推理成本结构；算力版图的另一半还押在 NVIDIA 阵营。</li>
+</ol>
+<p>判断三条：</p>
+<p>OpenAI 的经济学拿到了第一份实测证据。有用功除以电力，是推理成本最硬的口径。每瓦 1.5-1.9 倍意味着同一份电力预算多服务五到九成的量；700W 对 1400W 的功耗差另算一笔账：单机架能塞的算力更多，散热与配电的负担近乎减半。官方给的产品侧翻译更直白：ultra-fast 模式的推理效率，达到了过去只有 fast 模式才有的水平。operating leverage（经营杠杆：收入增速跑赢成本增速）的叙事第一次有基准数字托底。</p>
+<p>NVIDIA 的时间窗有了刻度。训练侧安全垫完好，推理份额的侵蚀排进了日程：2027 年 Q4 起，客户名单上最能买的那家，开始用自己的芯片回答成本问题。对 NVIDIA 的估值叙事，这比任何云厂商的 ASIC 都更直接。</p>
+<p>「基准即权力」得到一次 24 小时内的验证。OpenAI 把首份实测按 InferenceX 公开口径跑出来，连附录带明细发在自家博客上，SemiAnalysis 同日做了独立交叉分析。厂商首发成绩选择第三方基准当发布场，基准的中立性就成了基础设施。昨天那篇文章的论点，落地不到一天就有了第一个引用案例。</p>
+<p>六月文把 Jalapeño 读作「模型 + 自研芯片」全栈范式的最新坐标点，宁可谨慎拒绝过度解读。八月成绩单给了这个坐标点第一份非营销证据：芯片真实存在、性能真实领先、路线图真实推进。也仅是第一份。B0 还在厂里，Rubin 的同台成绩还欠着，规模化的答案在 2027。OpenAI 交了卷，阅卷才刚开始。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/jalapeno-first-results-audit/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/jalapeno-first-results-audit/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析》，Locsic，2026-08-26，https://locsic.com/zh/thinking/jalapeno-first-results-audit/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析》，Locsic，2026-08-26，https://locsic.com/zh/thinking/jalapeno-first-results-audit/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 分钟阅读</span></span>
+                <strong>NVLink 的护城河与裂缝：Scale-Up 互联的开放之战</strong>
+                <em>72 张 GPU 的 MoE 模型里，token 路由的 all-to-all 每步等最慢一跳。微秒级延迟是灾难，百纳秒才是解药。当 GPU 从 8 卡跳到 72、1024、8192 卡，网络从搬数据的管道变成共享内存的背板。本文从 GPU 为什么要互联谈起，拆解 Scale-Up 平面面对的七堵墙、内存语义的五根柱子、NVLink 十年决策、UALink/SUE/EthLink/华为灵衢各自出发点、四种分歧的商业逻辑，以及架构师如何决策域大小与 TCO。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 分钟阅读</span></span>
+                <strong>AI 供应链的物理约束：四重瓶颈与格局重塑</strong>
+                <em>AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/hotchips-2026-overview/"><span>上一篇</span><strong>Hot Chips 2026 总览：每 token 经济学逼出 decode 专门化</strong></a><a href="/zh/thinking/agentx-1-cuda-moat/"><span>下一篇</span><strong>SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>引子：Rubin 还在路上，OpenAI 先交了卷</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、成绩单：四层指标怎么读</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、架构：胜负手在数据搬运</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、对账六月：推算表与五指标</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、独立验证：SemiAnalysis 的交叉分析</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>五、AI 造芯：回路第一次有了数字</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>六、四个软肋与三个判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-26</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

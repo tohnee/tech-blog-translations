@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Jalapeño 拆解：当 AI 公司开始造自己的心脏 — Locsic</title>
+  <meta name="description" content="# Jalapeño 拆解：当 AI 公司开始造自己的心脏 2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 **50%**，性能对标 NVIDIA Blackwell 与 Google TPU。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Jalapeño 拆解：当 AI 公司开始造自己的心脏 — Locsic" />
+  <meta property="og:description" content="# Jalapeño 拆解：当 AI 公司开始造自己的心脏 2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 **50%**，性能对标 NVIDIA Blackwell 与 Google TPU。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig1-supply-chain.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="chip" />
+  <meta property="article:tag" content="OpenAI" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="China" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Jalapeño 拆解：当 AI 公司开始造自己的心脏 — Locsic" />
+  <meta name="twitter:description" content="# Jalapeño 拆解：当 AI 公司开始造自己的心脏 2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 **50%**，性能对标 NVIDIA Blackwell 与 Google TPU。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig1-supply-chain.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/"},"headline":"Jalapeño 拆解：当 AI 公司开始造自己的心脏","description":"# Jalapeño 拆解：当 AI 公司开始造自己的心脏 2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 **50%**，性能对标 NVIDIA Blackwell 与 Google TPU。","image":["https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig1-supply-chain.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig2-systolic-vs-gpu.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig5-moe-systolic.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig3-perf-per-watt.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig4-ai-eda-flow.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/zh-fig6-china-vendors.png"],"inLanguage":"zh-CN","keywords":"AI, chip, OpenAI, GPU, infrastructure, China, AI 基础设施重构, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://dso.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/","datePublished":"2026-06-27T05:09:54.329Z","dateModified":"2026-06-28T00:20:30.765Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Jalapeño 拆解：当 AI 公司开始造自己的心脏","item":"https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/openai-jalapeno-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/openai-jalapeno-deep-analysis/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/openai-jalapeno-deep-analysis/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Jalapeño 拆解：当 AI 公司开始造自己的心脏</h1>
+        <p class="detail-summary js-detail-summary"># Jalapeño 拆解：当 AI 公司开始造自己的心脏 2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 **50%**，性能对标 NVIDIA Blackwell 与 Google TPU。2026 年底部署，2</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-27</span><span>思考</span><span>90 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="3992708fb8f739ab0b769f94f9979573854a3b10fc4db3c639be3a7efeb57bb4"><p>2026 年 6 月 24 日，OpenAI 与博通联合发布首款自研 AI 推理芯片 Jalapeño。从架构到流片仅 9 个月，推理成本预计降低约 <strong>50%</strong>，性能对标 NVIDIA Blackwell 与 Google TPU。2026 年底部署，2029 年建成 10GW 算力集群。这颗芯片不只是一颗芯片。它是 OpenAI 从"模型公司"迈向"<strong>AI 全栈公司</strong>"的关键一跃，也是 AI 行业供应链逻辑被改写的起点。</p>
+<hr />
+<h2 id="article-section-1">引言：从 ChatGPT 到 Jalapeño 的三年半</h2>
+<p>时间回到 2022 年 11 月 30 日。ChatGPT 上线那天，OpenAI 还是一家"模型公司"。算力来自微软 Azure 的 NVIDIA GPU 集群，训练好的模型通过 OpenAI 的 API 暴露给世界。那时候没人想到，三年半后的同一家公司会站在博通的硅谷办公室里，从 Hock Tan 手中接过自己设计的晶圆。</p>
+<p>但 Jalapeño 的故事不是"AI 公司突然有了造芯能力"。它是过去几年一系列决策的最终落地：</p>
+<ul>
+<li>2023 年底：Richard Ho（Google Cloud TPU 团队核心工程师）加入 OpenAI，组建芯片团队</li>
+<li>2024 年中：OpenAI 与博通开始秘密联合研发（18 个月周期的"前置阶段"）</li>
+<li>2025 年 10 月：双方公开战略合作。数十亿美元，10GW 算力部署目标</li>
+<li>2026 年 6 月 24 日：Jalapeño 正式发布，工程样片已在 GPT-5.3-Codex-Spark 上跑通</li>
+</ul>
+<p>这颗芯片的命名——Jalapeño（墨西哥辣椒）——延续了 Google TPU 用零食命名的传统（Boardwalk、Bristlecone、Trillium），也带着 OpenAI 一贯的"看似随意实则精心"的品牌感。它的命名风格注定让它很难像"B100"或"MI300X"那样严肃，但它的战略意义远超命名能传达的。</p>
+<p>这篇文章会拆解 Jalapeño 的：</p>
+<ol>
+<li>设计者。Google TPU 灵魂人物 + 40 人极简团队 + 博通工程力</li>
+<li>制造。TSMC 3nm + 博通硅实现 + Celestica 系统集成</li>
+<li>定位。为什么只做推理、不做训练是商业上唯一正确的选择</li>
+<li>架构与规格。脉动阵列、HBM、Arm CPU、Tomahawk 互联</li>
+<li>工艺与算力推算。对照 Google TPU v7/v8 与 Blackwell 的算力、能效、HBM</li>
+<li>芯片物理分析。3nm、Die Size、晶体管数、封装、散热与内存层级</li>
+<li>软件适配。垂直整合优势与生态封闭代价</li>
+<li>横向对比。vs NVIDIA Blackwell / Google TPU v7-v8 / AWS Trainium3 / Microsoft Maia 200</li>
+<li>国内大厂全景。阿里平头哥真武、字节训推分层采购、DeepSeek 模型闭环、智谱全栈适配</li>
+<li>结论。AI 公司的下一个形态</li>
+</ol>
+<hr />
+<h2 id="article-section-2">一、设计者：从 Google TPU 走出的灵魂人物</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig1-supply-chain.png" alt="Jalapeño 全栈协作链：OpenAI / Broadcom / TSMC / Celestica 四方分工" loading="lazy" decoding="async" width="1280" height="659" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-b5003f9ce9d2819f-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-b5003f9ce9d2819f-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig1-supply-chain.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Jalapeño 全栈协作链：OpenAI / Broadcom / TSMC / Celestica 四方分工</figcaption></figure>
+<h3 id="article-section-3">核心工程师 Richard Ho（理查德·何）</h3>
+<p>Jalapeño 的灵魂人物是 OpenAI 硬件项目负责人 Richard Ho。他此前在 Google 工作近九年，是 Cloud TPU 项目的核心架构师之一，主导了从 TPU v1 到 v4 的多代芯片从概念走向量产。</p>
+<p>Richard Ho 的关键背景：</p>
+<ul>
+<li>2014–2023：Google TPU 团队，是脉动阵列架构、内存层级、片上网络等关键模块的设计者</li>
+<li>见证 TPU v1 (2016) 到 TPU v7 Ironwood (2025) 的全部演进</li>
+<li>对"为什么 ASIC 路线能跑通""为什么需要 Tomahawk 级互联""为什么 HBM 选型如此关键"有最直接的工程理解</li>
+</ul>
+<p>2023 年底，Sam Altman 开始大规模从 Google TPU 团队挖人。Richard Ho 正是这一时期加入 OpenAI，并牵头组建了 Jalapeño 团队。</p>
+<p>这一人事流向的信号非常清晰：OpenAI 知道 ASIC 路线的可行性，但需要的是已经从 TPU 学到所有教训的人，而不是从零开始的探索者。Richard Ho 知道哪些坑不该踩。</p>
+<h3 id="article-section-4">OpenAI 芯片团队：40 人极简架构</h3>
+<p>截至发布时，OpenAI 芯片团队约 40 人。这个数字有几个对比维度：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>团队</th>
+<th>规模</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño 团队</td>
+<td>~40 人</td>
+<td>架构设计</td>
+</tr>
+<tr>
+<td>Google TPU 团队</td>
+<td>数千人</td>
+<td>含编译器、软件、验证</td>
+</tr>
+<tr>
+<td>NVIDIA GPU 设计团队</td>
+<td>数万人</td>
+<td>横跨多个产品线</td>
+</tr>
+<tr>
+<td>Apple Silicon 团队</td>
+<td>数千人</td>
+<td>含 SoC、GPU、神经引擎</td>
+</tr>
+</tbody>
+</table></div>
+<p>40 人为什么能造芯片？</p>
+<p>因为 OpenAI 的 40 人只做一件事。架构定义和算法-硬件协同设计。RTL-to-GDS（从可综合代码到物理版图）的全部硅实现工作由博通的数百人团队承担。这种"OpenAI 定义'做什么'，博通实现'怎么做'"的分工，是当前 AI 芯片行业最高效的造芯模式。</p>
+<h3 id="article-section-5">博通（Broadcom）：真正的硅实现力量</h3>
+<p>博通是 ASIC 设计服务的真正巨头：</p>
+<ul>
+<li>已有客户：Google、Amazon、Meta、字节跳动、Anthropic</li>
+<li>AI ASIC 设计能力：从 Tomahawk 网络芯片到 TPU 物理实现都是博通在做</li>
+<li>2025 年 10 月：与 OpenAI 签署战略合作，10GW 算力部署目标</li>
+<li>CEO 陈福阳（Hock Tan）亲自督战：发布会上亲手把首批晶圆交到 Sam Altman 手中</li>
+</ul>
+<p>博通的角色不只是"代工厂"，而是 OpenAI 芯片团队的延伸。从 RTL、验证、综合、布局布线、时序签核，到 Tomahawk 网络芯片的集成，全部由博通完成。</p>
+<h3 id="article-section-6">天弘科技（Celestica）</h3>
+<p>加拿大电子制造服务商，负责板卡、机架和服务器系统的工业化。Celestica 的角色被低估。从芯片到可部署服务器，需要电源管理、散热、PCIe 接口、机箱结构等大量工程，Celestica 是 OpenAI 从"流片成功"到"数据中心可用"的关键桥梁。</p>
+<hr />
+<h2 id="article-section-7">二、制造：TSMC 3nm + 博通硅实现</h2>
+<p>Jalapeño 的制造分工是一个典型的 AI 时代 ASIC 协作网络：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>负责方</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构设计</td>
+<td>OpenAI</td>
+<td>白板式设计，围绕 LLM 推理从零构建</td>
+</tr>
+<tr>
+<td>硅片实现（RTL-to-GDS）</td>
+<td>Broadcom</td>
+<td>物理设计、时序签核、DFT、可测性设计</td>
+</tr>
+<tr>
+<td>晶圆代工</td>
+<td>TSMC</td>
+<td>3nm (N3) 先进制程</td>
+</tr>
+<tr>
+<td>网络互联</td>
+<td>Broadcom</td>
+<td>Tomahawk 网络芯片（机柜/集群互联）</td>
+</tr>
+<tr>
+<td>板卡/机架</td>
+<td>Celestica</td>
+<td>从芯片到服务器系统的工业化</td>
+</tr>
+<tr>
+<td>HBM 供应</td>
+<td>SK Hynix / Samsung</td>
+<td>高带宽内存（推测 HBM3E 或 HBM4）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-8">TSMC 3nm 工艺的真实含义</h3>
+<p>业内对"3nm"这个数字需要脱敏看待。台积电 N3 的真实物理栅极长度已经不再缩小，"3nm"更多是商业命名。但有几个客观可比的数字：</p>
+<ul>
+<li>TSMC N3 相对 N5：逻辑密度 +60-70%，同频功耗 -25-30%</li>
+<li>N3 在台积电的产能极度紧张。Apple、AMD、NVIDIA、MediaTek、博通客户都在抢</li>
+<li>台积电已对 3-5nm 客户通知涨价 5-10%</li>
+</ul>
+<p>对 OpenAI 来说，能在 N3 工艺上拿到流片窗口，本身就是博通长期客户关系带来的隐性资源。</p>
+<h3 id="article-section-9">9 个月流片：OpenAI 自称的"史上最快 ASIC 开发周期"</h3>
+<p>Jalapeño 从架构设计到 tape-out 仅用 <strong>9 个月</strong>。OpenAI 自称这是"高性能先进半导体领域有史以来最快的 ASIC 开发周期"。对比：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>对比对象</th>
+<th>开发周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño</td>
+<td>9 个月（架构到流片）</td>
+</tr>
+<tr>
+<td>Google TPU v1</td>
+<td>~15 个月（启动到部署）</td>
+</tr>
+<tr>
+<td>Google TPU v2-v4</td>
+<td>12-18 个月/代</td>
+</tr>
+<tr>
+<td>AWS Trainium v1 → v2</td>
+<td>~24 个月</td>
+</tr>
+<tr>
+<td>Apple M 系列</td>
+<td>24-36 个月</td>
+</tr>
+<tr>
+<td>传统芯片公司同类项目</td>
+<td>24-36 个月</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ 值得注意：知乎专栏的分析师指出，"9 个月"可能从某个中间节点开始算。OpenAI 与博通的联合研发在 2024 年中就已启动（"18 个月秘密研发"是当时媒体的描述），实际架构探索可能更早。把"18 个月"压缩成"9 个月"是 PR 选择，但即便如此仍极快。</p>
+<h3 id="article-section-10">"9 个月"的真正含金量</h3>
+<p>把时间节省拆开看：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>时间节省来源</th>
+<th>估算贡献</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 个月前置架构探索与博通合作铺垫</td>
+<td>3-4 个月节省（被算入"正式研发"）</td>
+</tr>
+<tr>
+<td>AI 加速 PPA 优化（<a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a> / Cerebrus 级别工具）</td>
+<td>2-3 个月节省</td>
+</tr>
+<tr>
+<td>Broadcom 复用既有 IP（Tomahawk、SerDes、HBM PHY）</td>
+<td>2-3 个月节省</td>
+</tr>
+<tr>
+<td>AI 加速验证、热仿真、签核</td>
+<td>1-2 个月节省</td>
+</tr>
+<tr>
+<td>传统电路设计、流片准备</td>
+<td>2-3 个月（仍需）</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenAI 没有创造奇迹，而是把行业里所有可用的工具用到极致，加上博通的 ASIC 工程复用，最终才压到 9 个月。</p>
+<hr />
+<h2 id="article-section-11">三、定位：推理 ASIC，不是训练芯片</h2>
+<h3 id="article-section-12">"Intelligence Processor"——OpenAI 对自己芯片的命名</h3>
+<p>这不是营销话术，而是定义了它与 GPU 的本质区别。</p>
+<p>Jalapeño 不做训练，只做推理。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>训练</th>
+<th>推理</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>目的</td>
+<td>让模型学习</td>
+<td>让模型回答问题</td>
+</tr>
+<tr>
+<td>特点</td>
+<td>一次性、高精度、疯狂算力</td>
+<td>持续运行、延迟敏感、成本为王</td>
+</tr>
+<tr>
+<td>成本性质</td>
+<td>资本支出（CAPEX）</td>
+<td>运营支出（OPEX）</td>
+</tr>
+<tr>
+<td>OpenAI 2025 年 H1 推理支出</td>
+<td>—</td>
+<td>50.2 亿美元</td>
+</tr>
+<tr>
+<td>行业推理占比估计</td>
+<td>—</td>
+<td>训练/推理合计中推理占 60-70%（行业通用估计）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-13">为什么 2026 年才是推出时机？</h3>
+<p>2023 年推推理芯片风险太大。模型架构快速迭代（从纯 Transformer 到 MoE、到混合架构），ASIC 造完可能就被新架构淘汰。2026 年 Transformer + MoE 成为主流范式，架构趋于稳定，定制 ASIC 的商业风险降到可接受范围。</p>
+<p>三个战略考量：</p>
+<ol>
+<li>技术成熟度窗口：模型架构稳定，ASIC 不会落后</li>
+<li>商业压力临界点：推理成本 2025 年突破临界值，必须有降本方案</li>
+<li>供应链多元化的"地板"：摆脱对英伟达的单一依赖</li>
+</ol>
+<h3 id="article-section-14">商业逻辑：打破 NVIDIA 依赖</h3>
+<p>OpenAI 算力基础设施历史：</p>
+<ul>
+<li>2023–2024：~2 万张 H100（GPT-4 训练 + 推理）</li>
+<li>2025：H200 + Grace Hopper（GPT-5 训练）</li>
+<li>2026：B200/GB200（多模态模型训练）</li>
+</ul>
+<p>成本结构：2025 年 OpenAI 总支出 340 亿美元，收入 130 亿美元，净亏损 209 亿美元。其中推理 H1 支出 50.2 亿美元（年化约 100 亿），约占总支出 30%（OpenAI 自身口径）；行业通用估计是推理占总 AI 运营成本 60-70%。两个口径差距主要来自"AI 运营成本"是只算推理、还是含训练。CFO Sarah Friar 警告：如果收入增速追不上数据中心合同扩张速度，到 2028 年算力成本可能飙升至 850 亿美元。</p>
+<p>Jalapeño 直接瞄准最频繁、最费钱的环节。推理。如果按 Hock Tan 的口径"成本降低 50%"，意味着：</p>
+<ul>
+<li>单 token 成本减半 → ChatGPT 免费用户的服务能力翻倍</li>
+<li>同样预算可服务更多用户 → 直接影响 OpenAI 的盈亏平衡点</li>
+<li>同等条件下腾出预算给训练侧（仍买 NVIDIA GPU）→ 整体算力扩张更快</li>
+</ul>
+<hr />
+<h2 id="article-section-15">四、架构与规格：脉动阵列、HBM、Arm CPU、Tomahawk 互联</h2>
+<h3 id="article-section-16">核心架构：脉动阵列（Systolic Array）</h3>
+<p><strong>脉动阵列</strong>是 Google TPU v1 (2016) 开创的 AI 加速器架构，名字取自心脏收缩（systole）—— 数据像血液一样规律地在处理单元（PE）之间流动，每个 PE 反复做同一件事（典型是乘加）。</p>
+<p>OpenAI 选 systolic array，是继续押注已经被谷歌验证过的范式，而不是冒险试新。</p>
+<h3 id="article-section-17">脉动阵列对稠密模型推理的好处</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig2-systolic-vs-gpu.png" alt="脉动阵列 vs GPU 数据流：数据搬运最小化 vs 30%/90% 利用率对比" loading="lazy" decoding="async" width="1280" height="654" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-d3d9e0b0cd7d5524-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-d3d9e0b0cd7d5524-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig2-systolic-vs-gpu.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>脉动阵列 vs GPU 数据流：数据搬运最小化 vs 30%/90% 利用率对比</figcaption></figure>
+<p>稠密模型（如 Llama-3-70B 风格）每次推理时所有参数都参与计算。</p>
+<ol>
+<li>数据搬运最小化</li>
+</ol>
+<ul>
+<li>传统 GPU：每个 CUDA core 都需要独立的寄存器读写</li>
+<li>脉动阵列：权重从左侧流入，在阵列内"传递"而不"重读"，只在边界与 HBM 交互</li>
+<li>减少数据搬运 = 直接省功耗 = 提升每瓦性能</li>
+</ul>
+<ol start="2">
+<li>计算密度极致</li>
+</ol>
+<ul>
+<li>一个 128×128 systolic array = 16,384 个 MAC 单元，全部同时工作</li>
+<li>频率不需要很高，但每秒可完成 ~3.3 万亿次 INT8 运算</li>
+<li>适合 Transformer 中"矩阵乘 → 矩阵乘 → 矩阵乘"的重复模式</li>
+</ul>
+<ol start="3">
+<li>数据流规整</li>
+</ol>
+<ul>
+<li>推理阶段的 batch size、序列长度都相对稳定</li>
+<li>不需要 GPU 那种"任何计算模式都能跑"的灵活性</li>
+<li>硬件利用率可以稳定在 70-90%（远高于 GPU 的 30-40%）</li>
+</ul>
+<h3 id="article-section-18">脉动阵列对 MoE 模型推理的匹配与冲突</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig5-moe-systolic.png" alt="MoE 推理在脉动阵列上的执行：路由→子阵列分配→矩阵乘→KV 共享" loading="lazy" decoding="async" width="1280" height="1007" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-a7502c03cb2756c9-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-a7502c03cb2756c9-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig5-moe-systolic.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MoE 推理在脉动阵列上的执行：路由→子阵列分配→矩阵乘→KV 共享</figcaption></figure>
+<p>OpenAI 的 GPT-4 / GPT-5 / GPT-5.3 全部基于 MoE 架构。MoE 有两个关键特征：</p>
+<ul>
+<li>稀疏激活：1.8 万亿参数总量，但每个 token 只激活 2%（约 360 亿参数）</li>
+<li>专家路由：每个 token 由 Router 动态选择 Top-K 个专家（典型 K=2~8）</li>
+</ul>
+<h4>匹配的部分</h4>
+<ol>
+<li>局部矩阵乘仍然主导计算量</li>
+</ol>
+<ul>
+<li>即使是 MoE，被激活的专家内部的 FFN 计算仍然是巨大的矩阵乘</li>
+<li>DeepSeek-R1 的每个激活专家 FFN：~50B 参数 × batch × seq_len</li>
+<li>这部分完全适合 systolic array 的高密度矩阵乘</li>
+</ul>
+<ol start="2">
+<li>专家内计算是规整的</li>
+</ol>
+<ul>
+<li>一旦 Router 决定了激活哪些专家，后续的矩阵乘路径是确定的</li>
+<li>软硬件可以提前"预热"对应的脉动阵列区域</li>
+<li>这种预判性 + 局部规整性正是 systolic array 的甜区</li>
+</ul>
+<ol start="3">
+<li>KV Cache 复用友好</li>
+</ol>
+<ul>
+<li>MoE 推理中，注意力层（attention）的 KV Cache 在所有专家间共享</li>
+<li>脉动阵列的数据流模型非常适合"权重驻留、KV 数据流动"的 attention 计算</li>
+</ul>
+<h4>冲突的部分</h4>
+<ol>
+<li>专家路由的动态性</li>
+</ol>
+<ul>
+<li>不同 token 走不同的专家 → 阵列利用率可能剧烈波动</li>
+<li>如果 K=2，可能只有 25% 的阵列在忙</li>
+<li>应对：硬件上预留"专家广播总线"，让阵列各部分加载不同专家的权重；或 token 排序后 batch 调度</li>
+</ul>
+<ol start="2">
+<li>通信开销加大</li>
+</ol>
+<ul>
+<li>MoE 的"专家并行"（Expert Parallelism）天然要求跨卡通信</li>
+<li>路由决定后，被激活的专家可能在不同芯片上</li>
+<li>这就是为什么 OpenAI 必须用 Broadcom Tomahawk（高速互联）做大规模集群</li>
+</ul>
+<ol start="3">
+<li>负载不均衡</li>
+</ol>
+<ul>
+<li>Router 的概率分布可能导致某些专家被频繁选中</li>
+<li>需要"硬截断 + 重路由"机制</li>
+<li>脉动阵列对这种不均衡比较敏感，因为 PE 阵列是物理固定的</li>
+</ul>
+<h3 id="article-section-19">Jalapeño 的应对策略推测</h3>
+<p>虽然没有公开 ISA 文档，但从 OpenAI 强调"为 LLM 推理从零设计"可推测：</p>
+<ul>
+<li>阵列规模可能不是单一超大阵列，而是多个中等规模脉动阵列（比如 8-16 个 64×64 子阵列）</li>
+<li>可根据路由结果灵活分配专家到不同子阵列</li>
+<li>Tomahawk 网络芯片支持大规模 expert parallelism，把"硬件稀疏"延伸到"集群稀疏"</li>
+</ul>
+<h3 id="article-section-20">已确认的技术细节</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>推测值/确认</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>制程</td>
+<td>TSMC N3</td>
+</tr>
+<tr>
+<td>核心架构</td>
+<td>脉动阵列 (Systolic Array)</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>HBM3E 或 HBM4（推测 80-144GB）</td>
+</tr>
+<tr>
+<td>任务调度 CPU</td>
+<td>Arm 定制设计</td>
+</tr>
+<tr>
+<td>网络互联</td>
+<td>Broadcom Tomahawk 系列交换芯片</td>
+</tr>
+<tr>
+<td>理论算力（推测）</td>
+<td>~10-13 PFLOPS（INT8/FP8）</td>
+</tr>
+<tr>
+<td>单 Token 能耗</td>
+<td>较 Blackwell 降低 ~30%</td>
+</tr>
+<tr>
+<td>推理成本降幅</td>
+<td>约 50%（Hock Tan 原话）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-21">四大优化维度（Richard Ho 原话）</h3>
+<p>OpenAI 硬件负责人强调，Jalapeño 围绕四个维度做了全面优化：</p>
+<ol>
+<li>内核（Kernel）。为 LLM 核心算子（矩阵乘、attention）做硬件级硬编码</li>
+<li>内存传输（Memory Movement）。减少数据在 HBM 与计算单元之间的搬运</li>
+<li>网络（Network）。通过 Tomahawk 实现大规模集群的低延迟互联</li>
+<li>服务模式（Service Model）。针对在线推理的批处理、KV Cache 驻留等做协同优化</li>
+</ol>
+<p>这四大优化让芯片的实际利用率逼近理论峰值，而不像 GPU 那样"峰值高、利用率低（30-40%）"。</p>
+<hr />
+<h2 id="article-section-22">五、工艺与算力推算：对照 Google TPU v7/v8</h2>
+<h3 id="article-section-23">工艺推算基础</h3>
+<p>TSMC N3 相对 N5：逻辑密度 +60-70%，同频功耗 -25-30%。这是一个客观基准，对所有用 N3 的厂商都适用。</p>
+<h3 id="article-section-24">Google TPU 已知关键数据</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>芯片</th>
+<th>发布时间</th>
+<th>工艺</th>
+<th>FP8 算力/颗</th>
+<th>HBM</th>
+<th>集群规模</th>
+<th>备注</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPU v6 Trillium</td>
+<td>2024.5</td>
+<td>5nm</td>
+<td>~1 PFLOPS</td>
+<td>32GB</td>
+<td>256 卡</td>
+<td>较 v5e 性能 +4.7x</td>
+</tr>
+<tr>
+<td>TPU v7 Ironwood</td>
+<td>2025.11</td>
+<td>TSMC 3nm</td>
+<td>4.6 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>9,216 卡 (42.5 EFLOPS)</td>
+<td>100% 液冷，单卡功耗 ~980W</td>
+</tr>
+<tr>
+<td>TPU 8t "Sunfish"</td>
+<td>2026.4 发布</td>
+<td>推测 3nm</td>
+<td>推测 ~12 PFLOPS</td>
+<td>推测 192GB+</td>
+<td>同上</td>
+<td>训练专用，博通设计</td>
+</tr>
+<tr>
+<td>TPU 8i "Zebrafish"</td>
+<td>2026.4 发布</td>
+<td>推测 3nm</td>
+<td>推测 3-4 PFLOPS</td>
+<td>384MB SRAM×3</td>
+<td>同上</td>
+<td>推理专用，联发科设计</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-25">Jalapeño 算力推算</h3>
+<p>OpenAI 没有公布 die size、HBM 数量、晶体管数。但有公开线索：</p>
+<ul>
+<li>工艺：TSMC N3（与 TPU v7 Ironwood 同代）</li>
+<li>网络：Broadcom Tomahawk</li>
+<li>Hock Tan 声称"性能可比 Blackwell"</li>
+</ul>
+<p>如果按 TPU v7 Ironwood 的 4.6 PFLOPS 作为基准。Blackwell B200 在 FP8 是 20 PFLOPS，但那是双 die、2080 亿晶体管、1600mm² die size、1200W TDP 的巨型芯片。</p>
+<p>Jalapeño 作为单 die ASIC 的算力推算要分两步走。</p>
+<p>(a) FP8 峰值算力推算（与 Blackwell 直接对标）：</p>
+<ul>
+<li>理由 1：ASIC 架构效率比 GPU 高，同样晶体管预算可拿到更多等效算力</li>
+<li>理由 2：Hock Tan 说"可与 Blackwell 媲美"。这是等效吞吐对标（见 b），不直接等于 FP8 峰值对标</li>
+<li>理由 3：雷科技推测"10 PFLOPS"在合理区间</li>
+<li>理由 4：如果采用 FP4/FP6 量化，数字可能冲到 20+ PFLOPS（接近 Blackwell Ultra 的 FP4 15 PFLOPS）</li>
+<li>FP8 峰值算力推算区间：8-13 PFLOPS</li>
+</ul>
+<p>(b) 实际推理吞吐对标（Hock Tan 真正在说的）：</p>
+<ul>
+<li>ASIC 在 LLM 推理工作负载下利用率 70-90%，GPU 普遍 30-40%</li>
+<li>同样的"FP8 峰值算力"，ASIC 实际吞吐可达 GPU 的 2 倍</li>
+<li>Hock Tan 说"媲美 Blackwell"指的是这种等效吞吐，不是峰值 FP8 等价</li>
+<li>注意：Hock Tan 的原话在公开报道中未引用具体语境，这个解释是我的合理推断</li>
+</ul>
+<h3 id="article-section-26">直接算力对比表（推算）</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig3-perf-per-watt.png" alt="算力 vs 能效比散点图：Jalapeño 处于推理效率甜区" loading="lazy" decoding="async" width="1280" height="908" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-20f4111d2d950705-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-20f4111d2d950705-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig3-perf-per-watt.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>算力 vs 能效比散点图：Jalapeño 处于推理效率甜区</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>芯片</th>
+<th>工艺</th>
+<th>FP8 算力</th>
+<th>内存</th>
+<th>单卡功耗</th>
+<th>互联</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño（推算）</td>
+<td>TSMC 3nm</td>
+<td>~10-13 PFLOPS</td>
+<td>80-144GB HBM3E/4</td>
+<td>300-500W（推测）</td>
+<td>Broadcom Tomahawk</td>
+</tr>
+<tr>
+<td>Google TPU v7 Ironwood</td>
+<td>TSMC 3nm</td>
+<td>4.6 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>~980W</td>
+<td>OCS Jupiter 32Tbps</td>
+</tr>
+<tr>
+<td>Google TPU 8i（推理）</td>
+<td>推测 3nm</td>
+<td>推测 3-4 PFLOPS</td>
+<td>1.15GB 片上 SRAM（主 HBM 未公布）</td>
+<td>推测 600W</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>Google TPU 8t（训练）</td>
+<td>推测 3nm</td>
+<td>推测 12 PFLOPS</td>
+<td>推测 192GB+ HBM3E</td>
+<td>推测 980W</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>NVIDIA B200</td>
+<td>TSMC 4NP</td>
+<td>20 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>1200W</td>
+<td>NVLink 5.0 1.8TB/s</td>
+</tr>
+<tr>
+<td>NVIDIA GB300</td>
+<td>TSMC 4NP</td>
+<td>~7-8 PFLOPS（FP8 估计） / 15 PFLOPS FP4</td>
+<td>288GB HBM3E</td>
+<td>~1400W</td>
+<td>NVLink 5.0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-27">几个关键观察</h3>
+<ol>
+<li>Jalapeño 单卡算力可能超过 TPU v7 Ironwood
+如果推算准确（10-13 PFLOPS FP8），Jalapeño 的单卡算力是 Ironwood 的 2-3 倍。但 ASIC vs ASIC 需要打折扣。TPU 还要兼顾 VPU（向量处理单元）等通用部分，die area 不全是 systolic array。</li>
+<li>HBM 是 Jalapeño 的潜在短板</li>
+</ol>
+<p>TPU Ironwood 有 192GB HBM3E、7.4 TB/s 带宽。如果 Jalapeño 是 80-144GB、3-4 TB/s 带宽：</p>
+<ul>
+<li>大模型推理（70B-200B 参数）需要 HBM 容纳权重 + KV Cache</li>
+<li>144GB 刚好装下 70B FP16 权重（140GB），没有多少 KV 空间</li>
+<li>这意味着 Jalapeño 必须配合模型分片或量化才能服务大模型</li>
+<li>推测 Jalapeño 服务的是 GPT-5.3 这种混合精度 + MoE 专家分片 模型，单卡只持有部分专家</li>
+</ul>
+<ol start="3">
+<li>单卡功耗是 Jalapeño 的明显优势</li>
+</ol>
+<ul>
+<li>ASIC 的能效比 GPU 高 2-3 倍是行业共识</li>
+<li>300-500W TDP 可以用更简单的散热（风冷或轻量液冷）</li>
+<li>这可能是 Jalapeño 推理成本下降 50% 的主要来源。不只是芯片便宜，电费也省</li>
+</ul>
+<ol start="4">
+<li>集群扩展性是 Jalapeño 的悬念</li>
+</ol>
+<p>TPU Ironwood 集群支持 9,216 卡，42.5 EFLOPS 集群算力。Jalapeño 的 Tomahawk 网络能扩展到多少？OpenAI 没有公开，但 10GW 数据中心的目标意味着需要数百万张卡。</p>
+<h3 id="article-section-28">每瓦性能：能效比的真正决战</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenAI Jalapeño</th>
+<th>Google TPU v7 Ironwood</th>
+<th>NVIDIA B200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>单卡 FP8 算力</td>
+<td>~10-13 PFLOPS</td>
+<td>4.6 PFLOPS</td>
+<td>20 PFLOPS</td>
+</tr>
+<tr>
+<td>单卡功耗</td>
+<td>300-500W</td>
+<td>980W</td>
+<td>1200W</td>
+</tr>
+<tr>
+<td>每瓦 FP8 算力 (TFLOPS/W)</td>
+<td>~29</td>
+<td>~4.7</td>
+<td>~17</td>
+</tr>
+<tr>
+<td>推理成本（相对）</td>
+<td>50%</td>
+<td>44% TCO 优势</td>
+<td>基线</td>
+</tr>
+</tbody>
+</table></div>
+<p>如果 Jalapeño 真的是 ~29 TFLOPS/W 的能效比（理论范围 20-43 TFLOPS/W，取决于实际功耗和算力的具体组合），这将是有史以来能效最高的 AI 加速器。 但这是单卡纸面数字，实际推理工作负载下的"每瓦有效吞吐"还要打折扣。</p>
+<hr />
+<h2 id="article-section-29">六、芯片物理分析：3nm、Die Size、晶体管数</h2>
+<h3 id="article-section-30">Die Size 与晶体管数</h3>
+<p>虽然 OpenAI 没有公开 die 照片或详细物理尺寸，但结合已知参数可推断：</p>
+<ul>
+<li>工艺：TSMC N3（与 Apple M4 同代）</li>
+<li>晶体管数量：未公布。考虑到 3nm 密度和小型团队的设计能力，估计在 500-1500 亿晶体管 量级（NVIDIA Blackwell B200 约 2080 亿晶体管、双 die）</li>
+<li>Die Size 推测：约 600-900mm²（单 die，远小于 B200 的 1600mm²）</li>
+<li>封装：推测采用 CoWoS-S 或 CoWoS-L 先进封装，HBM 与计算 die 通过硅中介层互联</li>
+</ul>
+<h3 id="article-section-31">散热设计</h3>
+<p>3nm 工艺本身的能效优势加上 ASIC 架构的低功耗特性：</p>
+<ul>
+<li>推测 TDP：300-500W（远低于 Blackwell 的 1200W）</li>
+<li>散热方案：可能用风冷 + 部分液冷，或全液冷</li>
+<li>这意味着 OpenAI 数据中心的散热成本可能只有 Blackwell 集群的 1/2-1/3</li>
+</ul>
+<h3 id="article-section-32">HBM 与内存层级</h3>
+<ul>
+<li>HBM3E（推测 6-8 颗堆叠）</li>
+<li>总容量推测：80-144GB</li>
+<li>带宽推测：3-4 TB/s</li>
+</ul>
+<p>关键的物理瓶颈：HBM 的成本占了 AI ASIC 总成本的 30-40%。Hock Tan 已公开表示，HBM 拉高了博通定制 AI 芯片的成本，利润率不如网络交换机等其他产品线。</p>
+<h3 id="article-section-33">"AI 设计 AI 芯片" 的真实含金量</h3>
+<p>OpenAI 的公开叙事是"GPT 模型参与了芯片设计"。但这句话是 PR 口径，需要拆成两个层次看：</p>
+<ul>
+<li>✅ 真实情况：AI 参与了逻辑电路布线优化、热性能管理、功耗预测等 EDA 环节。这些工作传统上需要工程团队反复迭代数周，AI 可小时级完成</li>
+<li>❌ 偷换概念：这不等于"AI 设计了芯片"。最关键的前端架构定义（systolic array 的选择、内存层级设计、ISA 定义）仍由 Richard Ho 团队完成</li>
+</ul>
+<h3 id="article-section-34">业界 AI 辅助芯片设计的真实进展</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig4-ai-eda-flow.png" alt="AI 辅助芯片设计 9 个月流片流程：人机分工 + AI 工具水位" loading="lazy" decoding="async" width="1280" height="871" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-ccdbbe1277f33cf5-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-ccdbbe1277f33cf5-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig4-ai-eda-flow.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI 辅助芯片设计 9 个月流片流程：人机分工 + AI 工具水位</figcaption></figure>
+<p>这部分在 2026 年已经非常清晰。AI 辅助芯片设计不是 OpenAI 的发明，而是整个 EDA 行业这两年正在发生的范式转移：</p>
+<ol>
+<li>Synopsys <a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a>（Design Space Optimization AI）</li>
+</ol>
+<ul>
+<li>2020 年发布，行业最早的 AI 辅助 EDA 工具</li>
+<li>在芯片综合、布局布线阶段，用强化学习搜索 PPA 最优解</li>
+<li>已帮助三星、Renesas、NVIDIA 等完成数百次流片</li>
+<li>实测：相比人工，能把工程时间从数周压缩到数小时，在功耗、性能、面积上拿到 10-20% 额外优化</li>
+</ul>
+<ol start="2">
+<li>Cadence Cerebrus</li>
+</ol>
+<ul>
+<li>2022 年发布，对标 <a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a></li>
+<li>自动并行运行 Innovus 物理实现流程，AI 调节参数</li>
+<li>关键数据：截至 2026 年 6 月，已被超过 2000 次芯片流片采用
+<ul>
+<li>运算效率提升 ~4 倍</li>
+<li>周转时间缩短 ~2 倍</li>
+<li>PPA 提升 ~15%</li>
+</ul>
+</li>
+</ul>
+<ol start="3">
+<li>Cadence ChipStack（2026 年最新发布，行业首款 L5 级自主芯片设计 AI Agent）</li>
+</ol>
+<ul>
+<li>2026 年 6 月推出，全球首个"虚拟 IC 设计工程师"</li>
+<li>EDA 自主化分级（类比自动驾驶 L1-L5）：
+<ul>
+<li>L1-L3：AI 作为工具辅助（现状）</li>
+<li>L4：AI 能理解目标、自主调用工具</li>
+<li>L5：AI 能独立完成 RTL 生成、验证规划、形式验证、调试、收敛全流程</li>
+</ul>
+</li>
+<li>Cadence 的"心智模型"（Mental Model）解决了 LLM 在芯片设计中的幻觉问题</li>
+</ul>
+<ol start="4">
+<li>Siemens Celus + Cadence Allegro X AI</li>
+</ol>
+<ul>
+<li>主攻 PCB 板级设计</li>
+<li>AI 自动生成原理图初版、布局布线初版</li>
+</ul>
+<ol start="5">
+<li>中国 EDA 进展</li>
+</ol>
+<ul>
+<li>上海培风图南半导体（2026 年总部迁入张江）</li>
+<li>华大九天、概伦电子等已上市企业加速 AI 原生 EDA</li>
+</ul>
+<p>结论：OpenAI 9 个月流片的"真实水位"是 "OpenAI + Broadcom 团队此前未公开的预研（3-4 个月）+ AI 加速 PPA 优化（2-3 个月）+ Broadcom 复用既有 IP（2-3 个月）+ AI 加速验证和热仿真（1-2 个月）"，并非"AI 从头到尾设计了芯片"。</p>
+<hr />
+<h2 id="article-section-35">七、软件适配：垂直整合优势与生态封闭代价</h2>
+<h3 id="article-section-36">优势：OpenAI 是自己在给自己做芯片</h3>
+<p>Jalapeño 最大的软件优势是没有生态迁移问题。它不需要对外销售，只需要适配 OpenAI 自己的模型：</p>
+<ul>
+<li>模型适配范围：已通过 GPT-5.3、Codex、Spark 验证</li>
+<li>对模型迭代的兼容性：Richard Ho 表示"可适应未来各种版本的大语言模型"</li>
+<li>推理框架：OpenAI 自有推理栈（可能是基于 Triton 的开源编译器或自研引擎）</li>
+<li>MRC 协议的前置铺垫：2025-2026 年 OpenAI 已在模型层面引入 MRC（多径可靠连接）协议，联合 AMD、博通、Intel、NVIDIA、微软做多芯片高速通信优化</li>
+</ul>
+<h3 id="article-section-37">与 NVIDIA 生态的差距</h3>
+<p>NVIDIA 的 CUDA 护城河不仅仅是编程语言，而是：</p>
+<ul>
+<li>500+ 个优化库（cuBLAS、cuDNN、TensorRT、TensorRT-LLM）</li>
+<li>数百万开发者生态</li>
+<li>完整的训练→推理→部署工具链</li>
+</ul>
+<p>相比之下，Jalapeño 的软件栈是为 OpenAI 定制的垂直栈。这是优势（极致优化）也是劣势（不通用，无法获取外部生态红利）。</p>
+<h3 id="article-section-38">软件适配的真实赌注</h3>
+<p>Jalapeño 不需要让全球开发者写 CUDA 代码，但必须解决：</p>
+<ul>
+<li>模型从 H100 移植到 Jalapeño 的工具链</li>
+<li>推理优化（量化、KV Cache 复用、continuous batching）</li>
+<li>与 OpenAI 现有推理基础设施的整合</li>
+<li>集群调度（Tomahawk 互联的低延迟路由）</li>
+</ul>
+<p>这是 Jalapeño 真正的风险所在。硬件按时流片了，软件能不能在 2026 年底大规模部署前打磨好？历史上，硬件交付容易，软件生态成熟需要 2-3 年。</p>
+<hr />
+<h2 id="article-section-39">八、横向对比：AI ASIC 战场全景</h2>
+<h3 id="article-section-40">旗舰 ASIC 规格对比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenAI Jalapeño</th>
+<th>Google TPU 8i</th>
+<th>Google TPU 8t</th>
+<th>AWS Trainium3</th>
+<th>AWS Inferentia2</th>
+<th>NVIDIA B200</th>
+<th>微软 Maia 200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>推理 ASIC</td>
+<td>推理 ASIC</td>
+<td>训练 ASIC</td>
+<td>训练 ASIC</td>
+<td>推理 ASIC</td>
+<td>通用 GPU</td>
+<td>通用推理</td>
+</tr>
+<tr>
+<td>制程</td>
+<td>TSMC 3nm</td>
+<td>推测 3nm</td>
+<td>推测 3nm</td>
+<td>TSMC 3nm</td>
+<td>5nm</td>
+<td>TSMC 4NP</td>
+<td>推测 5nm</td>
+</tr>
+<tr>
+<td>算力（推测/确认）</td>
+<td>~10-13 PFLOPS</td>
+<td>~3-4 PFLOPS</td>
+<td>~12 PFLOPS</td>
+<td>~2.5 PFLOPS/颗（原文"2.52 EFLOPS"应为 PFLOPS 单位，否则与 144 颗=362 PFLOPS 矛盾）</td>
+<td>较低</td>
+<td>20 PFLOPS</td>
+<td>较低</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>HBM3E/4 (80-144GB)</td>
+<td>1.15GB 片上 SRAM（主 HBM 未公布）</td>
+<td>推测 192GB+ HBM3E</td>
+<td>144GB HBM3E</td>
+<td>较低</td>
+<td>192GB HBM3E</td>
+<td>较高</td>
+</tr>
+<tr>
+<td>互联</td>
+<td>Tomahawk</td>
+<td>OCS Jupiter 32Tbps</td>
+<td>同上</td>
+<td>定制</td>
+<td>定制</td>
+<td>NVLink 5.0 (~1.8TB/s)</td>
+<td>推测以太网</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>300-500W</td>
+<td>推测 600W</td>
+<td>推测 980W</td>
+<td>较高</td>
+<td>较低</td>
+<td>~1200W</td>
+<td>较高</td>
+</tr>
+<tr>
+<td>成本优势</td>
+<td>~50% vs GPU</td>
+<td>60-70% vs GPU</td>
+<td>40-50% vs GPU</td>
+<td>~50% vs H100</td>
+<td>~80% vs H100</td>
+<td>基准</td>
+<td>推测 30%</td>
+</tr>
+<tr>
+<td>可用性</td>
+<td>仅 OpenAI 内部</td>
+<td>对外销售</td>
+<td>对外销售</td>
+<td>AWS 云服务</td>
+<td>AWS 云服务</td>
+<td>全行业</td>
+<td>Azure 内部</td>
+</tr>
+<tr>
+<td>训练能力</td>
+<td>❌ 不支持</td>
+<td>❌</td>
+<td>✅ 主力</td>
+<td>✅ 主力</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>开发者生态</td>
+<td>无（专有）</td>
+<td>开放（JAX/XLA）</td>
+<td>开放</td>
+<td>Neuron SDK</td>
+<td>Neuron SDK</td>
+<td>CUDA 生态</td>
+<td>推测封闭</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-41">核心结论</h3>
+<ol>
+<li>谷歌 TPU：最成熟的 ASIC 范式</li>
+</ol>
+<p>Google 从 2016 年 TPU v1 开始，已有 10 年 ASIC 积累。TPU 8i（推理）/ 8t（训练）分别对应 OpenAI 的当前路线和未来方向。</p>
+<p>关键差异：</p>
+<ul>
+<li>生态开放：2026 年 Google 宣布对外出售 TPU，与 Blackstone 联合成立 250 亿美元 AI 云计算公司</li>
+<li>软件成熟：JAX + XLA 编译器 + TensorFlow 深耦合</li>
+<li>集群能力：TPU v7 单个 Pod 4096 卡，v7 Ironwood 集群可达 9,216 卡、42.5 EFLOPS</li>
+<li>功耗代价：TPU v7 单芯片 980W</li>
+<li>推理成本优势：TCO 比 GB200 低 44%</li>
+</ul>
+<ol start="2">
+<li>AWS Trainium：云端最大规模的 ASIC 部署</li>
+</ol>
+<ul>
+<li>Trainium3 FP8 算力推测 ~2.5 PFLOPS/颗（原始报道"2.52 EFLOPS"应为 PFLOPS 单位，否则 144 颗不可能=362 PFLOPS），144GB HBM3e</li>
+<li>Trainium3 较 Trainium2 性能提升 30-40%、能耗降低 40%</li>
+<li>AWS 最大的优势：绑定云服务，开发者不用买芯片，租用即可</li>
+<li>劣势：Neuron SDK 迁移成本高，Cohere/Stability AI 反馈 Trainium1/2 在某些场景不及 H100</li>
+</ul>
+<ol start="3">
+<li>微软 Maia 200：最被低估的竞争者</li>
+</ol>
+<p>2026 年初发布的 Maia 200 距离 Maia 100 两年多迭代。微软的特殊地位在于：</p>
+<ul>
+<li>同时是 OpenAI 的最大投资方</li>
+<li>Azure 也在大规模部署 NVIDIA GPU</li>
+<li>有双重身份：既是芯片玩家，又是 OpenAI 的算力供应商</li>
+</ul>
+<ol start="4">
+<li>NVIDIA Blackwell：防守姿态，但弹药充足</li>
+</ol>
+<ul>
+<li>MLPerf 6.0 训练全部 7 项第一</li>
+<li>GB300 NVL72 相较 GB200 训练速度提升 1.6 倍</li>
+<li>单芯片功耗 1200W，下一代 Rubin 预计 2300W</li>
+<li>最大护城河：CUDA 生态 + 全栈软件（TensorRT-LLM、NeMo、Megatron）</li>
+<li>8192 GPU 集群已验证 DeepSeek-V3 671B 训练</li>
+</ul>
+<ol start="5">
+<li>OpenAI Jalapeño 的独特定位</li>
+</ol>
+<p>Jalapeño 是表中唯一一个从第一天起只服务于一个模型系列（GPT）、一种负载（LLM 推理）的垂直 ASIC。这是它的最大优势。极致垂直。也是它最大的限制。不对外销售，无法摊薄研发成本。</p>
+<hr />
+<h2 id="article-section-42">九、国内大厂自研芯片全景</h2>
+<p>中国 AI 芯片战场在 2026 年呈现"国家队 + 互联网巨头 + 模型公司"三路并进的态势。</p>
+<h3 id="article-section-43">1. 阿里平头哥：唯一"全栈自研"对标 OpenAI 路线</h3>
+<p>最新发布：真武 M890（2026.5.20 阿里云峰会）</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>规格</th>
+<th>真武 810E（2024）</th>
+<th>真武 M890（2026.5）</th>
+<th>真武 V900（2027Q3 路线）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>工艺</td>
+<td>未公开</td>
+<td>推测 5nm</td>
+<td>推测 3nm</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>96GB HBM2e</td>
+<td>144GB HBM</td>
+<td>216GB</td>
+</tr>
+<tr>
+<td>片间互联</td>
+<td>700 GB/s</td>
+<td>800 GB/s</td>
+<td>1200 GB/s</td>
+</tr>
+<tr>
+<td>相对性能</td>
+<td>1x（基准）</td>
+<td>3x</td>
+<td>9x</td>
+</tr>
+<tr>
+<td>用途</td>
+<td>训推一体</td>
+<td>训推一体 + Agent 优化</td>
+<td>训推一体</td>
+</tr>
+</tbody>
+</table></div>
+<p>关键事实：</p>
+<ul>
+<li>量产：中芯国际负责</li>
+<li>累计出货 56 万片（截至 2026 年 5 月）</li>
+<li>金融行业部署突破 10 万卡，覆盖 150+ 机构</li>
+<li>自研 ICN Switch 1.0 互联芯片，可将 64-128 卡组成超节点</li>
+<li>配套阿里玄铁 RISC-V CPU、倚天 Arm 服务器、镇岳 SSD 主控、磐脉智能网卡</li>
+<li>路线图："一年一代"迭代（与 OpenAI 计划相同）</li>
+</ul>
+<p>与 OpenAI 路线对比：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>OpenAI Jalapeño</th>
+<th>阿里平头哥真武</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>纯推理</td>
+<td>训推一体</td>
+</tr>
+<tr>
+<td>外售</td>
+<td>❌ 仅 OpenAI 内部</td>
+<td>✅ 阿里云 + 政企客户</td>
+</tr>
+<tr>
+<td>代工</td>
+<td>TSMC 3nm</td>
+<td>中芯国际（推测 5nm）</td>
+</tr>
+<tr>
+<td>生态</td>
+<td>专有（仅自用）</td>
+<td>平头哥 + 阿里云</td>
+</tr>
+<tr>
+<td>制程差距</td>
+<td>3nm（领先）</td>
+<td>推测 5nm（落后一代）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-44">2. 字节跳动：分层采购国产算力</h3>
+<p>字节的打法是训练与推理两套芯片供应链完全拆分：</p>
+<p><strong>训练侧（大规模模型预训练）</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>供应商</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>华为昇腾</td>
+<td>✅ 已确认</td>
+<td>训练主力。2026 年计划采购昇腾 910c + 950 系列约 20–25 万张，对应服务器整机超 400 亿元（第一财经、爱企查等多源交叉验证）</td>
+</tr>
+<tr>
+<td>寒武纪（思元系列）</td>
+<td>⚠️ 行业共识为供应商，官方否认</td>
+<td>多方报道列为字节前两大供应商之一。但寒武纪 6/18 向第一财经明确否认，称流传的"MLU580/690 供货纪要"为"小作文"。双方均未公开确认采购关系</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>推理侧（线上高并发推理）</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>供应商</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>天数智芯 智铠系列</td>
+<td>🔄 在谈</td>
+<td>2026.6 路透社/第一财经报道：正洽谈采购 ≥5 万颗智铠推理 GPU（7nm），用于豆包推理。若落地将成为字节第三家国产 GPU 供应商。智铠均价约 1.2 万元/颗（华泰证券研报）</td>
+</tr>
+<tr>
+<td>昆仑芯</td>
+<td>🔄 在考虑</td>
+<td>路透社 6/15 称字节"也在考虑使用"昆仑芯芯片，无数量和确认。腾讯已是昆仑芯客户（TechWeb 6/18）</td>
+</tr>
+</tbody>
+</table></div>
+<p>字节的算力账：</p>
+<ul>
+<li>2026 年 AI 基础设施资本开支：约 2000 亿元（路透社/彭博社，口径不同时上限达 7000 亿元）</li>
+<li>豆包月活 3.45–3.68 亿，日均 Token 调用量 120 万亿</li>
+<li>AI 芯片采购预算约 850 亿元，其中国产占一半以上</li>
+<li>字节 2025 年净利润同比缩水超 70%（IFRS 口径，含优先股和期权成本变动等非现金因素。抖音集团副总裁李亮 4/20 回应："不考虑这些因素，总体营收和利润仍是增长的"）</li>
+</ul>
+<h3 id="article-section-45">3. DeepSeek：模型 + 国产芯片闭环（不走 OpenAI 路线）</h3>
+<p>最新里程碑：DeepSeek V4 Pro（2026.4）</p>
+<ul>
+<li>参数总量：1.6 万亿（MoE）</li>
+<li>实际激活：约 5-8%</li>
+<li>全球首次实现万亿参数大模型对华为昇腾芯片的全栈适配</li>
+<li>推理速度相比迁移昇腾初期提升 35 倍（DeepSeek 公开口径，对比基准为 V4 适配昇腾过程的早期版本，非 H100 或其他模型的对比）</li>
+</ul>
+<p>DeepSeek 的特殊性：</p>
+<p>DeepSeek 不自研芯片，而是让模型完美适配国产芯片。这条路线比自研芯片更聪明：</p>
+<ul>
+<li>模型公司直接控制训练-推理的全栈</li>
+<li>把"哪些算子用 ASIC 硬编码、哪些用通用计算"的选择权握在自己手里</li>
+<li>与华为昇腾、寒武纪、海光、摩尔线程、沐曦等多家合作</li>
+</ul>
+<p>DeepSeek V4 在华为昇腾上的关键数据：</p>
+<ul>
+<li>通过 PTX 算子层重写 + 通信层优化</li>
+<li>API 定价仅为 OpenAI 的 1/10</li>
+</ul>
+<p>估值：</p>
+<ul>
+<li>2026.6 完成首轮外部融资 500 亿元人民币（~74 亿美元）</li>
+<li>投后估值 超 500 亿美元（两个月内从 100 亿美元飙到 500 亿）</li>
+<li>国家大基金领投，腾讯、阿里、宁德时代、京东、网易跟投</li>
+<li>创始人梁文锋个人出资 200 亿元</li>
+</ul>
+<h3 id="article-section-46">4. 智谱 AI：与国产芯片集群深度适配</h3>
+<p>最新动作：GLM-5 + 国产芯片全适配（2026.2）</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>国产芯片</th>
+<th>适配完成</th>
+<th>性能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>华为昇腾</td>
+<td>✅</td>
+<td>首次实现 W4A8 混合精度量化，单 Atlas 800TA3 机对标 H100 双机</td>
+</tr>
+<tr>
+<td>摩尔线程</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>寒武纪</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>昆仑芯</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>沐曦</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>燧原</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>海光</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>智谱的特殊贡献：</p>
+<ul>
+<li>在昇腾上首次实现 W4A8 量化（权重 4-bit、激活 8-bit），这是业界突破</li>
+<li>长序列、低时延场景下，部署成本减少 50%</li>
+<li>智谱本身不自研芯片，但作为"模型层"推动了"模型-芯片"协同设计</li>
+</ul>
+<h3 id="article-section-47">5. 国产芯片总体格局</h3>
+<p>国产 AI 芯片出货量（IDC 2025 统计，含 NVIDIA 等外资中国区出货与华为/阿里部分自用估算）：</p>
+<ul>
+<li>中国 AI 加速卡年出货 400 万张</li>
+<li>国产合计 165 万张，市场份额 41%</li>
+<li>摩根士丹利预测 2030 年国产占 76%</li>
+<li>注：165 万国产里含华为自用昇腾 + 阿里真武自用部分；不含自用则纯商业出货约 ~120 万张</li>
+</ul>
+<p>国测 I 级认证的 9 款国产 AI 芯片（2026.5.26）：</p>
+<ul>
+<li>华为海思昇腾</li>
+<li>海光 DCU</li>
+<li>壁仞科技</li>
+<li>中星微技术（星光智能五号）</li>
+<li>平头哥（真武系列）</li>
+<li>燧原科技</li>
+<li>摩尔线程</li>
+<li>沐曦股份</li>
+<li>昆仑芯</li>
+</ul>
+<h3 id="article-section-48">6. 字节 vs 阿里 vs DeepSeek vs 智谱：路线对比</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/zh-fig6-china-vendors.png" alt="国内四家 AI 芯片路线对比：自研 / 采购 / 模型自适配 / 生态全适配" loading="lazy" decoding="async" width="1280" height="1050" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-5b46f7c44357bf5c-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-5b46f7c44357bf5c-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/zh-fig6-china-vendors.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>国内四家 AI 芯片路线对比：自研 / 采购 / 模型自适配 / 生态全适配</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>字节</th>
+<th>阿里</th>
+<th>DeepSeek</th>
+<th>智谱</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自研芯片</td>
+<td>❌（仅传闻）</td>
+<td>✅ 真武系列（已两代）</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>主要策略</td>
+<td>采购+整合</td>
+<td>全栈自研</td>
+<td>模型适配国产</td>
+<td>模型适配国产</td>
+</tr>
+<tr>
+<td>制程</td>
+<td>多制程混合</td>
+<td>推测 5nm</td>
+<td>沿用国产</td>
+<td>沿用国产</td>
+</tr>
+<tr>
+<td>训推一体</td>
+<td>✅（买 GPU）</td>
+<td>✅ 真武</td>
+<td>✅ 昇腾</td>
+<td>✅ 昇腾等</td>
+</tr>
+<tr>
+<td>对标 OpenAI</td>
+<td>不直接对标</td>
+<td>全栈路线类似</td>
+<td>模型路线类似</td>
+<td>模型路线类似</td>
+</tr>
+<tr>
+<td>与 OpenAI Jalapeño 对标度</td>
+<td>低</td>
+<td>中（路线对标，制程落后）</td>
+<td>高（路线互补）</td>
+<td>高（路线互补）</td>
+</tr>
+<tr>
+<td>当前算力规模（口径不同，需对照）</td>
+<td>训推分层采购</td>
+<td>累计出货 56 万片</td>
+<td>推测万卡</td>
+<td>推测千-万卡</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-49">7. 三条路线的方法论差异</h3>
+<p>把国内四家的策略抽象出来，可以看到三种完全不同的方法论：</p>
+<p>路线 A：自研芯片（阿里平头哥）</p>
+<ul>
+<li>与 OpenAI 路线最接近</li>
+<li>优势：长期成本控制、技术自主</li>
+<li>劣势：研发周期长、起步落后一代、生态建设难</li>
+</ul>
+<p>路线 B：模型适配国产芯片（DeepSeek、智谱）</p>
+<ul>
+<li>不碰硬件，让模型主动适配</li>
+<li>优势：路径短、灵活性高、不被单一供应商绑定</li>
+<li>劣势：依赖国产芯片性能上限、训练侧仍需突破</li>
+</ul>
+<p>路线 C：训推分层采购 + 部分自研（字节）</p>
+<ul>
+<li>训练侧用昇腾/寒武纪，推理侧扩展天数智芯等国产 GPU，同时保持少量自研</li>
+<li>优势：快速扩容、不分散精力、供应商多元化</li>
+<li>劣势：多供应商管理复杂、长期成本受制于国产芯片产能</li>
+</ul>
+<p>核心结论：</p>
+<ol>
+<li>阿里平头哥是国内唯一可与 OpenAI 路线对标的全栈自研玩家。但制程仍落后 1 代</li>
+<li>DeepSeek + 智谱代表"模型层下沉"路线。比硬造芯片更现实，正在快速形成"国产模型 × 国产芯片"生态闭环</li>
+<li>字节走的是分层采购路线——训练用昇腾（已确认），推理侧引入天数智芯等国产 GPU。同时保持少量自研</li>
+<li>国内战场的核心矛盾：训练侧仍依赖英伟达 H100/H200，推理侧正在被国产替代</li>
+<li>OpenAI Jalapeño 这种"软硬件极致垂直整合"的玩法，国内只有阿里平头哥在尝试，但出货规模、客户多样性、技术成熟度都还差一个量级</li>
+</ol>
+<hr />
+<h2 id="article-section-50">十、结论：AI 公司的下一个形态是"<strong>AI 全栈公司</strong>"</h2>
+<h3 id="article-section-51">产业坐标里的 Jalapeño</h3>
+<p>把 Jalapeño 放进历史坐标系看，过去三年里"AI 公司是否需要自研芯片"这个问题走过了一条清晰的曲线：</p>
+<ul>
+<li>2023 年：OpenAI 与大多数 AI 实验室一样，只关心模型。算力是采购对象</li>
+<li>2024 年：算力价格和供应都开始困扰模型公司。Anthropic、Meta 内部开始讨论自研芯片可行性</li>
+<li>2025 年：Google 通过 TPU 对外销售，把"自研芯片"变成了一种商业产品</li>
+<li>2026 年 6 月：OpenAI 用 Jalapeño 把这条路闭合，第一个估值过千亿美元的 AI 实验室亲自下场造芯片</li>
+</ul>
+<p>这不是终点，只是时间轴上的一个坐标点。</p>
+<h3 id="article-section-52">五个可观测的成败硬指标</h3>
+<p>判断 Jalapeño 是否真正"工作"，未来 18 个月看这五个硬指标：</p>
+<ol>
+<li>首批部署时间：是否在 2026 年底上线、规模能否到 GW 级</li>
+<li>能效比兑现：Hock Tan 的"50% 推理成本降低"是否在 2027 年财报里得到验证</li>
+<li>软件生态成熟度：PyTorch / Triton 对 Jalapeño 的原生支持是仅演示级别，还是进入日常训练流水线</li>
+<li>HBM 与产能：2027-2028 年 HBM4 与 TSMC N3 产能能否稳定供应 10GW 路线图</li>
+<li>第二代迭代节奏：OpenAI 承诺的"每年一代"能否兑现。如果 2028 年没有第二代，自研芯片就成了资本套利项目，而不是技术进化</li>
+</ol>
+<h3 id="article-section-53">两个产业观察</h3>
+<p>观察一：自研芯片从"差异化优势"变成了"基础设施必要条件"。Google TPU 10 年积累、AWS Trainium 3 代、Microsoft Maia、Meta MTIA，加上现在的 OpenAI Jalapeño，主流 AI 公司都已上场。还没下场的（如 Anthropic）会被供应安全和成本结构卡住脖子。</p>
+<p>观察二：模型与芯片的耦合会越走越深。Jalapeño 这种"只为 GPT 系列设计"的垂直 ASIC，本质上是在赌 OpenAI 的模型架构会保持 Transformer + MoE 范式。如果 Transformer 被新架构取代（例如 Mamba / SSM 类），Jalapeño 的所有优化会瞬间过时。这是 OpenAI 自研路线最大的隐性赌注，赌自己的模型架构稳定性。</p>
+<h3 id="article-section-54">对国内产业的含义</h3>
+<p>Jalapeño 是一个压力测试案例。它证明"AI 公司能造芯片"在工程上可行，但对小公司来说代价高昂：40 人核心团队 + 博通数百人 + 数亿美元流片成本。</p>
+<p>国内最现实的反应不是模仿这条路线（除了阿里平头哥），而是反其道而行：让国产芯片适配主流模型，而不是让模型适配某颗芯片。DeepSeek V4 + 昇腾、智谱 GLM-5 + 全国产芯片走的就是这条路。面对出口管制的现实答案。</p>
+<h3 id="article-section-55">总结</h3>
+<p>OpenAI 用 9 个月做出了 Jalapeño。把它当作 AI 公司挑战 NVIDIA 的标志性时刻是过度的解读；把它当作"模型 + 自研芯片"全栈范式的最新一个坐标点，更接近事实。</p>
+<p>Jalapeño 这颗墨西哥辣椒的真正价值，不在它的算力数字，而在它确认了一个趋势：AI 行业的竞争单元正在从单一模型，升级为模型 + 芯片 + 数据中心 + 互联 + 调度的整栈。这个升级一旦完成，行业格局的重塑就不以任何单一公司的意志为转移了。</p>
+<h2 id="article-section-56">附录 A：关键时间线</h2>
+<ul>
+<li>2023 年底：Richard Ho 加入 OpenAI，组建芯片团队</li>
+<li>2024 年中：OpenAI 与博通开始秘密联合研发</li>
+<li>2025 年 10 月：双方公开战略合作，10GW 算力部署目标</li>
+<li>2026 年 6 月 24 日：Jalapeño 正式发布</li>
+<li>2026 年底：首批部署上线</li>
+<li>2027 年：规模化部署</li>
+<li>2028 年上半年：全面发力，1-3GW 单集群</li>
+<li>2028 年：下一代 Jalapeño 发布</li>
+<li>2029 年：10GW 算力集群建成</li>
+</ul>
+<h2 id="article-section-57">附录 B：术语表</h2>
+<ul>
+<li>ASIC（Application-Specific Integrated Circuit）：专用集成电路，为特定用途定制的芯片</li>
+<li>HBM（High Bandwidth Memory）：高带宽内存，3D 堆叠 DRAM</li>
+<li>MoE（Mixture of Experts）：混合专家模型架构，参数总量大但每个 token 只激活部分</li>
+<li>PFLOPS / EFLOPS：千万亿次 / 百亿亿次浮点运算每秒</li>
+<li>Systolic Array：脉动阵列，数据像血液流动规律通过处理单元</li>
+<li>TDP（Thermal Design Power）：热设计功耗，决定散热需求</li>
+<li>Tape-out：流片，把芯片版图数据提交给晶圆厂制造</li>
+<li>W4A8：权重 4-bit 量化、激活 8-bit 量化的混合精度</li>
+</ul>
+<h2 id="article-section-58">附录 C：参考资料</h2>
+<ul>
+<li>OpenAI 官方公告（2026.06.24）</li>
+<li>Reuters / CNBC / The Verge 报道</li>
+<li>Broadcom 官方新闻稿</li>
+<li>Google Cloud Next 2026 TPU v8 公告</li>
+<li>Cadence Cerebrus / ChipStack 官方产品页</li>
+<li>IT之家 / 第一财经 / 财联社 / 钛媒体 / 虎嗅 / 36氪 报道</li>
+<li>SemiAnalysis 深度分析</li>
+<li>知乎专栏</li>
+<li>IDC 2025 中国 AI 加速卡出货数据</li>
+<li>《金融时报》OpenAI 审计财务文件</li>
+</ul>
+<blockquote>
+<p>声明：本文截稿于 2026.06.27。所有推算值已在文中标注「推测」「推算」或「*」。未公开的具体规格以 OpenAI / Broadcom 未来发布的技术报告为准。</p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Jalapeño 拆解：当 AI 公司开始造自己的心脏》，Locsic，2026-06-27，https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Jalapeño 拆解：当 AI 公司开始造自己的心脏》，Locsic，2026-06-27，https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/china-ai-market-2026/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>56 分钟阅读</span></span>
+                <strong>Gartner $2.6T AI 支出框架下的中国市场全景</strong>
+                <em>以 Gartner 的全球 AI 支出框架为背景，按计算、存储、网络、平台四维拆解中国市场的玩家格局、国产替代与交付约束。区分全球统计、中国市场估算和作者判断，保留截至 2026 年 7 月的研究快照。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/co-design-100x-ai-efficiency/">
+                <span class="related-card-meta"><time datetime="2026-07-05">2026-07-05</time><span>59 分钟阅读</span></span>
+                <strong>100 倍效率从哪里来：拆解 AI 软硬件协同设计的三层乘法</strong>
+                <em>SemiAnalysis 创始人 Dylan Patel 在 Sequoia Capital 播客中提出的 100x 框架：AI 效率的巨大提升不来自任何单一层，而是模型、kernel 和芯片三层协同设计的乘法效应。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nvidia-q1-fy2027-earnings-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>40 分钟阅读</span></span>
+                <strong>NVIDIA Q1 FY2027 财报深度分析：$81.6B 背后的技术信号与战略博弈</strong>
+                <em>Agentic AI 需求已经 parabolic，但 NVIDIA 面临客户变对手、中国市场归零、LPU 定位降级三重压力。数据中心 $75.2B（网络 YoY +199%）、Vera Rubin 全程供不应求、Vera CPU 打开 $2000 亿新市场、Groq LPU 降级为 niche product、Q2 指引 $91B 不含中国。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/export-controls-eroding-cxmt-glm5/"><span>上一篇</span><strong>出口管制的两道裂缝：苹果求购长鑫、智谱对标 Mythos</strong></a><a href="/zh/thinking/lineshine-supplement-tnp/"><span>下一篇</span><strong>灵晟补遗：Next Platform 深度拆解确认的新细节</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">chip</span><span class="tag">OpenAI</span><span class="tag">GPU</span><span class="tag">infrastructure</span><span class="tag">China</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>引言：从 ChatGPT 到 Jalapeño 的三年半</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、设计者：从 Google TPU 走出的灵魂人物</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>核心工程师 Richard Ho（理查德·何）</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>OpenAI 芯片团队：40 人极简架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>博通（Broadcom）：真正的硅实现力量</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>天弘科技（Celestica）</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>二、制造：TSMC 3nm + 博通硅实现</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>TSMC 3nm 工艺的真实含义</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>9 个月流片：OpenAI 自称的&quot;史上最快 ASIC 开发周期&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>&quot;9 个月&quot;的真正含金量</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、定位：推理 ASIC，不是训练芯片</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>&quot;Intelligence Processor&quot;——OpenAI 对自己芯片的命名</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>为什么 2026 年才是推出时机？</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>商业逻辑：打破 NVIDIA 依赖</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>四、架构与规格：脉动阵列、HBM、Arm CPU、Tomahawk 互联</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>核心架构：脉动阵列（Systolic Array）</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>脉动阵列对稠密模型推理的好处</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>脉动阵列对 MoE 模型推理的匹配与冲突</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Jalapeño 的应对策略推测</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>已确认的技术细节</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>四大优化维度（Richard Ho 原话）</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>五、工艺与算力推算：对照 Google TPU v7/v8</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>工艺推算基础</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Google TPU 已知关键数据</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Jalapeño 算力推算</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>直接算力对比表（推算）</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>几个关键观察</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>每瓦性能：能效比的真正决战</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>六、芯片物理分析：3nm、Die Size、晶体管数</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Die Size 与晶体管数</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>散热设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>HBM 与内存层级</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>&quot;AI 设计 AI 芯片&quot; 的真实含金量</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>业界 AI 辅助芯片设计的真实进展</span></a><a class="detail-toc-link depth-h2" href="#article-section-35" data-detail-toc-link="article-section-35"><span>七、软件适配：垂直整合优势与生态封闭代价</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>优势：OpenAI 是自己在给自己做芯片</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>与 NVIDIA 生态的差距</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>软件适配的真实赌注</span></a><a class="detail-toc-link depth-h2" href="#article-section-39" data-detail-toc-link="article-section-39"><span>八、横向对比：AI ASIC 战场全景</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>旗舰 ASIC 规格对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>核心结论</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>九、国内大厂自研芯片全景</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>1. 阿里平头哥：唯一&quot;全栈自研&quot;对标 OpenAI 路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>2. 字节跳动：分层采购国产算力</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>3. DeepSeek：模型 + 国产芯片闭环（不走 OpenAI 路线）</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>4. 智谱 AI：与国产芯片集群深度适配</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>5. 国产芯片总体格局</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>6. 字节 vs 阿里 vs DeepSeek vs 智谱：路线对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>7. 三条路线的方法论差异</span></a><a class="detail-toc-link depth-h2" href="#article-section-50" data-detail-toc-link="article-section-50"><span>十、结论：AI 公司的下一个形态是&quot; AI 全栈公司 &quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>产业坐标里的 Jalapeño</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>五个可观测的成败硬指标</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>两个产业观察</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>对国内产业的含义</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>总结</span></a><a class="detail-toc-link depth-h2" href="#article-section-56" data-detail-toc-link="article-section-56"><span>附录 A：关键时间线</span></a><a class="detail-toc-link depth-h2" href="#article-section-57" data-detail-toc-link="article-section-57"><span>附录 B：术语表</span></a><a class="detail-toc-link depth-h2" href="#article-section-58" data-detail-toc-link="article-section-58"><span>附录 C：参考资料</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-28</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

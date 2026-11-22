@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Inside the Inference Engine — Locsic</title>
+  <meta name="description" content="From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request Deep Dive 2 / 3 · This article is the second deep dive into The Three…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Inside the Inference Engine — Locsic" />
+  <meta property="og:description" content="From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request Deep Dive 2 / 3 · This article is the second deep dive into The Three…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ai-observability-dd2-inference-engine/en-fig5-prefill-vs-decode.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="CUDA" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="profiling" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Inside the Inference Engine — Locsic" />
+  <meta name="twitter:description" content="From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request Deep Dive 2 / 3 · This article is the second deep dive into The Three…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ai-observability-dd2-inference-engine/en-fig5-prefill-vs-decode.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/ai-observability-dd2-inference-engine/"},"headline":"Inside the Inference Engine","description":"From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request Deep Dive 2 / 3 · This article is the second deep dive into The Three…","image":["https://locsic.com/media/articles/ai-observability-dd2-inference-engine/en-fig5-prefill-vs-decode.png","https://locsic.com/media/articles/ai-observability-dd2-inference-engine/en-fig6-kv-cache-tiers.png","https://locsic.com/media/articles/ai-observability-dd2-inference-engine/en-fig7-tensor-core-precision.png"],"inLanguage":"en","keywords":"AI, inference, CUDA, GPU, profiling, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://github.com/deepseek-ai/FlashMLA","https://rocm.blogs.amd.com/software-optimization/prefill-decode-disaggregation/","https://docs.sglang.ai/","https://github.com/deepseek-ai/FlashMLA","https://github.com/deepseek-ai/DeepEP"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/ai-observability-dd2-inference-engine/","datePublished":"2026-06-21T03:19:11.608Z","dateModified":"2026-06-21T04:20:49.326Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Inside the Inference Engine","item":"https://locsic.com/thinking/ai-observability-dd2-inference-engine/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/ai-observability-dd2-inference-engine/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-observability-dd2-inference-engine/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-observability-dd2-inference-engine/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Inside the Inference Engine</h1>
+        <p class="detail-summary js-detail-summary">From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-21</span><span>Thinking</span><span>19 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="356a1e0dcdf6b0d76d3bdc708df55e1ce54f233756ada343bda2ae0c3ed3eda1"><h2 id="article-section-1">Inside the Inference Engine</h2>
+<p>From Prefill to CUDA Kernel — a Millisecond-Level Breakdown of an Inference Request</p>
+<blockquote>
+<p>Deep Dive 2 / 3 · This article is the second deep dive into <a href="/thinking/ai-observability-overview/" rel="noopener noreferrer">The Three Blind Spots of AI Observability</a>, focusing on the inference engine black box. We go down to the CUDA kernel level.</p>
+</blockquote>
+<h2 id="article-section-2">The Lifecycle of a Request</h2>
+<p>A user sends a message: "Summarize the core contributions of this paper."</p>
+<p>The attached paper PDF is parsed into 32,000 tokens. Adding the system prompt and tool definitions, the total input is 35,200 tokens. The model needs to generate roughly 800 tokens of summary.</p>
+<p>From the user hitting Enter to receiving the complete response, the total time is 4.2 seconds. What is the GPU actually doing during those 4.2 seconds?</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Duration</th>
+<th>Share</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill</td>
+<td>320ms</td>
+<td>7.6%</td>
+<td>35,200 input tokens processed at once (compute-bound)</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td>3,850ms</td>
+<td>91.7%</td>
+<td>800 output tokens generated one by one, avg 4.8ms/token (memory-bound)</td>
+</tr>
+<tr>
+<td>Network I/O</td>
+<td>30ms</td>
+<td>0.7%</td>
+<td>HTTP/TCP round trip</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>4,200ms</strong></td>
+<td><strong>100%</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>A seemingly simple request maps to hundreds of CUDA kernel calls on the GPU. Crack open the 4.2-second "black box" and you find four phases: Prefill, Decode, Attention, and MoE Expert Dispatch. Each phase has entirely different bottlenecks.</p>
+<hr />
+<h2 id="article-section-3">Prefill: A Compute-Bound Parallel Feast</h2>
+<h3 id="article-section-4">35,200 Tokens Fed In All at Once</h3>
+<p>During the prefill phase, the model processes all 35,200 input tokens in a single pass. For each token, the model needs to:</p>
+<ol>
+<li><strong>Embedding Lookup</strong>: Map token IDs to vectors</li>
+<li><strong>N Transformer Blocks</strong>, each containing:
+<ul>
+<li>Self-Attention computation</li>
+<li>MLP (Feed-Forward Network) computation</li>
+</ul>
+</li>
+<li><strong>LM Head</strong>: Final projection to vocabulary, computing the probability distribution for the next token</li>
+</ol>
+<p>The defining characteristic of prefill is <strong>extremely high parallelism</strong> — all 35,200 tokens can be processed simultaneously. This means the GPU's Tensor Cores can be fed large matrix multiplications (GEMMs).</p>
+<h3 id="article-section-5">GEMM Kernel: Tensor Core's Home Turf</h3>
+<p>The core computation in Transformers is matrix multiplication. For an attention projection with hidden_dim=8192 and batch_size=35200 (token count):</p>
+<pre><code>Input matrix X:  [35200, 8192]   ← input embeddings
+Weight matrix W: [8192, 8192]    ← model parameters
+Output matrix Y:  [35200, 8192]   ← projected output
+
+Y = X × W
+
+FLOPs: 2 × 35200 × 8192 × 8192 ≈ 4.73 TFLOPS
+</code></pre>
+<p>A single matrix multiplication: 4.73 TFLOPS. A 128-layer model has 6 major linear projections per layer (Q/K/V/O + MLP up + MLP down). Total prefill computation: approximately <strong>3.6 PFLOPS</strong> (note: MLP layer dimensions are typically 4x hidden_dim, so actual FLOPS are higher; this is a conservative estimate).</p>
+<p>H100's FP16 Tensor Core peak throughput is 989 TFLOPS (dense), or 0.989 PFLOPS. In theory, 3.6 PFLOPS should take ~3.6ms. But actual prefill takes 320ms — about 90x slower. Why?</p>
+<p>Because Attention computation isn't pure GEMM. There's Softmax, LayerNorm, residual connections — all memory-bound operations. Their computational density (FLOPs/Byte) falls well below the Tensor Core's efficiency knee, so the GPU spends most of its time waiting for data to move from HBM to SRAM.</p>
+<h3 id="article-section-6">From the CUDA Kernel Perspective</h3>
+<p>Kernel composition during prefill (using vLLM + Flash Attention as an example):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>Purpose</th>
+<th>Time Share</th>
+<th>Bottleneck Type</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMM (QKV Projection)</td>
+<td>Project to Q/K/V matrices</td>
+<td>18%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>Flash Attention Kernel</td>
+<td>Self-Attention computation</td>
+<td>35%</td>
+<td>Memory (SRAM/HBM)</td>
+</tr>
+<tr>
+<td>GEMM (Output Projection)</td>
+<td>Attention output projection</td>
+<td>8%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>GEMM (MLP up-projection)</td>
+<td>MLP first layer expansion</td>
+<td>15%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>Element-wise (Activation)</td>
+<td>SiLU/GELU activation functions</td>
+<td>5%</td>
+<td>Memory</td>
+</tr>
+<tr>
+<td>GEMM (MLP down-projection)</td>
+<td>MLP second layer compression</td>
+<td>14%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>LayerNorm + Residual</td>
+<td>Normalization and residual connection</td>
+<td>5%</td>
+<td>Memory</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flash Attention is the single most expensive kernel (35%)</strong> — which seems counterintuitive, since Flash Attention's design goal is to reduce HBM access. The answer: while Flash Attention eliminates the O(n²) HBM read/writes of standard Attention, it remains the most memory-access-intensive operation in the pipeline. During prefill (long sequences), Attention's memory access volume still dominates.</p>
+<h3 id="article-section-7">The HBM Bandwidth Wall</h3>
+<p>The most critical concept for understanding inference engine bottlenecks is the <strong>memory wall</strong> — the bandwidth limitation of HBM (High Bandwidth Memory).</p>
+<p>H100 key specs:</p>
+<pre><code>HBM bandwidth: 3.35 TB/s
+FP16 Tensor Core: 989 TFLOPS (dense) / 1979 TFLOPS (sparse)
+
+Arithmetic intensity knee ("roofline", FP16 dense):
+  989 TFLOPS ÷ 3.35 TB/s = 295 FLOPS/Byte
+</code></pre>
+<p>This means: for every 1 byte read from HBM, you need to perform ≥295 floating-point operations to keep Tensor Cores saturated. If arithmetic intensity falls below 295 FLOPS/Byte, the GPU starves for memory — this is memory-bound.</p>
+<p>The decode phase is the extreme case of exactly this scenario.</p>
+<hr />
+<h2 id="article-section-8">Decode: The Memory-Bound, Per-Token Marathon</h2>
+<h3 id="article-section-9">The Life of a Token</h3>
+<p>During decode, the model generates output tokens one at a time. Each token requires a complete forward pass through the entire model — but batch_size is only 1 (or however many active requests are in the current batch).</p>
+<p>For a single token's forward pass:</p>
+<pre><code>Input vector x:  [1, 8192]
+Weight matrix W: [8192, 8192]
+Output vector y:  [1, 8192]
+
+y = x × W
+
+FLOPs: 2 × 1 × 8192 × 8192 ≈ 134 MFLOPS
+HBM read: 8192 × 8192 × 2 bytes (FP16) = 134 MB
+</code></pre>
+<p><strong>Arithmetic intensity: 134 MFLOPS ÷ 134 MB = 1 FLOP/Byte</strong></p>
+<p>This is far below H100's knee of 295 FLOPS/Byte. <strong>Tensor Core utilization is ~0.34% of theoretical peak.</strong> 99.7% of the time is spent waiting for HBM to deliver the weights.</p>
+<p>This is why the decode phase is called memory-bound — not because compute isn't fast enough, but because memory bandwidth can't feed the compute units.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/en-fig5-prefill-vs-decode.png" alt="Prefill vs Decode: Arithmetic Intensity Gap" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-4388ba43801bf5d0-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-4388ba43801bf5d0-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-4388ba43801bf5d0-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/en-fig5-prefill-vs-decode.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Prefill vs Decode: Arithmetic Intensity Gap</figcaption></figure>
+<h3 id="article-section-10">Why Decode Is Slow But Not Power-Hungry</h3>
+<p>GPU power consumption during decode is actually lower than during prefill — because the Tensor Cores are mostly idle. HBM is reading model weights at high speed, but the compute units are waiting. It's like an F1 car stuck in city traffic — the engine is powerful but can't move.</p>
+<p>This is also why continuous batching is critical for inference throughput: <strong>merging multiple decode requests into one large batch turns GEMV (matrix-vector multiplication) into GEMM (matrix-matrix multiplication), pulling arithmetic intensity from 1 FLOP/Byte to 10–50 FLOPS/Byte.</strong> The same weight matrix is read once, serving multiple requests — HBM bandwidth gets amortized.</p>
+<h3 id="article-section-11">Decode Kernel Composition</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>Purpose</th>
+<th>Time Share</th>
+<th>Difference from Prefill</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMV (QKV Projection)</td>
+<td>Single token Q/K/V projection</td>
+<td>12%</td>
+<td>Prefill uses GEMM → here it's GEMV</td>
+</tr>
+<tr>
+<td>Attention (with KV Cache)</td>
+<td>Current token attending to historical KV</td>
+<td>20%</td>
+<td>No Flash Attention needed, sequence length=1</td>
+</tr>
+<tr>
+<td>GEMV (Output Projection)</td>
+<td>Attention output</td>
+<td>5%</td>
+<td></td>
+</tr>
+<tr>
+<td>GEMV (MLP up/down)</td>
+<td>MLP computation</td>
+<td>35%</td>
+<td>For MoE models, this is expert dispatch</td>
+</tr>
+<tr>
+<td>Memory Copy (KV Cache Write)</td>
+<td>Writing current token's KV to cache</td>
+<td>8%</td>
+<td>Doesn't exist in prefill</td>
+</tr>
+<tr>
+<td>LayerNorm + Residual</td>
+<td>Normalization</td>
+<td>10%</td>
+<td>Memory-bound share is higher</td>
+</tr>
+<tr>
+<td>AllReduce (TP)</td>
+<td>Cross-GPU sync for Tensor Parallelism</td>
+<td>10%</td>
+<td>Only with multi-GPU</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Attention kernel during decode is completely different from prefill — prefill is O(n²) full attention, decode only needs to compute the current token's attention against all historical tokens (O(n)), since the attention between historical tokens was already computed during prefill.</p>
+<hr />
+<h2 id="article-section-12">Flash Attention: IO-Aware Attention</h2>
+<h3 id="article-section-13">The Problem with Standard Attention</h3>
+<p>Standard Self-Attention computation:</p>
+<pre><code>S = Q × K^T     [n, n] — Attention Score matrix
+P = softmax(S)   [n, n] — Attention Weight matrix
+O = P × V        [n, d] — Output matrix
+</code></pre>
+<p>The problem: S and P are both [n, n] matrices. When n=35,200 (input token count), the S matrix size = 35200 × 35200 × 4 bytes (FP32) = <strong>4.7 GB</strong>. This matrix needs to be written to HBM, read back for softmax, written to HBM again, and read back for P×V.</p>
+<p><strong>Standard Attention HBM access: O(n² + nd)</strong>. For long sequences, n² dominates.</p>
+<h3 id="article-section-14">The Flash Attention Solution</h3>
+<p>Flash Attention (Dao et al., 2022, arXiv:2205.14135) core insight: <strong>don't write the [n,n] matrix to HBM</strong>. Split Q, K, V into blocks, load them into SRAM (on-chip cache), compute attention inside SRAM, and only write the final result to HBM.</p>
+<pre><code>SRAM size: ~228 KB/SM (H100)
+HBM bandwidth: 3.35 TB/s
+
+Flash Attention:
+  Block size: block_size × block_size (typically 128×128)
+  Load Q[i:i+B], K[j:j+B], V[j:j+B] into SRAM per block
+  Compute S = Q×K^T, softmax(S), O += P×V inside SRAM
+  Write only O to HBM
+
+HBM access: O(n²d / M), where M is SRAM size
+</code></pre>
+<p>For n=35,200, d=128, M=64KB:</p>
+<pre><code>Standard Attention HBM read/write: O(n²) × 4 bytes = 35200² × 4 ≈ 4.96 GB
+Flash Attention HBM read/write: O(n²d/M) ≈ 4.96 GB × 128 / 64KB ÷ 4 ≈ 2.4 MB
+</code></pre>
+<p>HBM access reduced ~500x. This is why Flash Attention dramatically speeds up long sequences — not by reducing computation, but by reducing memory access.</p>
+<h3 id="article-section-15">Flash Attention v2 Improvements</h3>
+<p>Flash Attention v2 (Dao, 2023, arXiv:2305.09426) optimizations:</p>
+<ul>
+<li>Reduced non-matmul FLOPs (rescale operations in softmax)</li>
+<li>Optimized parallelism — across the sequence dimension rather than the batch dimension</li>
+<li>Better warp-level workload distribution</li>
+</ul>
+<p>On H100, Flash Attention v2 processing 8K sequences can reach <strong>~190 TFLOPS</strong> (FP16 dense), about 19% of H100's FP16 dense peak (989 TFLOPS).</p>
+<h3 id="article-section-16">Flash Attention 3: Asynchronous Parallelism on Hopper</h3>
+<p>Flash Attention 3 (Tri Dao, 2024.07, arXiv:2407.08691) was redesigned from the ground up for the NVIDIA Hopper architecture (H100/H200) [1]. While FA2 runs on H100, it doesn't leverage Hopper's new hardware features. FA3's core breakthroughs are in three areas:</p>
+<p><strong>1. WGMMA Instructions + Asynchronous Execution Pipeline</strong></p>
+<p>Hopper introduces WGMMA (Warp Group Matrix Multiply-Accumulate) instructions — a single instruction that completes large matrix multiplication and accumulates directly into registers without first transiting through shared memory. FA3 executes both Q×K^T and P×V using WGMMA, and builds a <strong>three-stage asynchronous pipeline</strong>:</p>
+<pre><code>Stage 1: TMA asynchronously loads the next Q/K/V block from HBM to shared memory
+Stage 2: WGMMA executes matrix multiplication for the current block (Q×K^T)
+Stage 3: Softmax + accumulation (P×V) for the previous block
+
+Three stages run in parallel on different warp groups
+→ Computation and data movement fully overlap
+</code></pre>
+<p>Key insight: TMA (Tensor Memory Accelerator) is Hopper's hardware DMA engine that can complete HBM↔SRAM copies without occupying SM compute resources. In FA2, data movement and computation are serial; FA3 achieves true asynchrony through TMA.</p>
+<p><strong>2. Warp Specialization</strong></p>
+<p>FA3 splits GPU warps into two roles:</p>
+<ul>
+<li><strong>Producer warps</strong>: Handle TMA async loads, moving data from HBM to SRAM</li>
+<li><strong>Consumer warps</strong>: Handle WGMMA computation, performing matrix multiplication on SRAM data</li>
+</ul>
+<p>The two groups synchronize asynchronously via barriers — producers signal consumers when enough data is ready, consumers signal producers when they're done and the buffer can be overwritten. This division of labor avoids the resource contention that occurs in FA2 when all warps do the same thing.</p>
+<p><strong>3. FP8 Low-Precision Support</strong></p>
+<p>FA3 supports FP8 input (e4m3 and e5m2), leveraging Hopper's FP8 Tensor Cores. In FP8 mode, throughput approaches <strong>1.2 PFLOPS</strong> — the highest attention throughput achievable on a single H100.</p>
+<p>Measured results: 740 TFLOPS in FP16 (75% of H100's FP16 dense peak of 989 TFLOPS), and close to 1.2 PFLOPS in FP8 [1]. By comparison, FA2 on H100 only reaches ~19% of peak — FA3 lifts utilization from 19% to 75%, effectively quadrupling theoretical throughput on the same card.</p>
+<hr />
+<h2 id="article-section-17">Flash Attention 4: Native Blackwell</h2>
+<h3 id="article-section-18">Algorithm-Kernel Co-Design</h3>
+<p>Flash Attention 4 (Tri Dao's team, 2026.03, arXiv:2603.05451) is a product of the Blackwell architecture (B200/GB200) [3]. FA3 runs on Blackwell but doesn't exploit any of its new hardware features. FA4 is not a simple port — it's an <strong>algorithm-kernel co-design</strong>, meaning the attention algorithm itself is modified to fit hardware characteristics.</p>
+<p>FA4's core insight: standard Flash Attention requires a global rescale of the output accumulator after processing each tile's softmax. This rescale reads and modifies the entire output accumulator — a memory-bound operation whose cost grows sharply with larger tile sizes. FA4 uses two algorithmic tricks to bypass it.</p>
+<p><strong>Trick 1: Conditional Softmax Rescaling</strong></p>
+<p>FA4 proves at the algorithm level that ~90% of inter-tile rescales are unnecessary — they're only needed when a tile's maximum logit significantly exceeds all previous tiles. FA4 adds a lightweight conditional check in the kernel, skipping rescales for tiles that don't need them. This is not an approximation — the result is mathematically identical to standard Flash Attention; it simply exploits the mathematical properties of softmax to avoid redundant computation.</p>
+<p><strong>Trick 2: Polynomial Approximation of Exponential</strong></p>
+<p>The <code>exp()</code> in softmax requires multiple instructions on a GPU. FA4 replaces it with a Chebyshev polynomial approximation, with negligible precision loss (&lt; 0.1%) but significantly fewer instructions. This is another example of algorithm-kernel co-design: using polynomial approximation requires adjusting the algorithm's numerical stability strategy.</p>
+<h3 id="article-section-19">Blackwell Hardware Exploitation</h3>
+<p>FA4 deeply utilizes Blackwell's new hardware features:</p>
+<ul>
+<li><strong>TMEM (Tensor Memory)</strong>: A new memory hierarchy introduced in Blackwell — faster and larger than shared memory. FA4 places accumulators in TMEM, avoiding frequent writebacks to SRAM</li>
+<li><strong>2-CTA MMA Mode</strong>: Blackwell's Cooperative Thread Arrays can collaboratively execute matrix multiplication. FA4 uses larger tile sizes to fully exploit this mode</li>
+<li><strong>Fully Asynchronous MMA</strong>: All matrix multiply operations are asynchronous, completely decoupling computation from data movement</li>
+</ul>
+<h3 id="article-section-20">Performance: Redefining the Attention Ceiling</h3>
+<p>B200 BF16 measured: <strong>1613 TFLOPS</strong> (71% of B200 BF16 peak) [3]. What does this number mean?</p>
+<p>For context:</p>
+<ul>
+<li>1.1–1.3× faster than cuDNN 9.13's optimized attention kernel</li>
+<li>2.1–2.7× faster than Triton-implemented Flash Attention</li>
+<li>More than double FA3's 740 TFLOPS on H100</li>
+</ul>
+<h3 id="article-section-21">CuTe-DSL: Python-Native Implementation</h3>
+<p>An engineering highlight of FA4: it's implemented in <strong>CuTe-DSL</strong> (Cutlass Tensor DSL) — a CUDA kernel DSL embedded in Python. Compilation is 20–30× faster than traditional C++ templates (CUTLASS), with equivalent performance. Kernel developers can iterate in Python without waiting 10 minutes for C++ compilation.</p>
+<p>Worth noting: NVIDIA's AVO (Agentic Variation Operator) — an AI agent that automatically generates and optimizes GPU kernels — produced a variant that's <strong>10.5% faster</strong> than FA4's hand-written kernel on attention [7]. This signals that kernel optimization is transitioning from human craft to AI search space.</p>
+<hr />
+<h2 id="article-section-22">KV Cache: HBM's Gravity</h2>
+<h3 id="article-section-23">The Physical Size of KV Cache</h3>
+<p>For a model with 128 layers, 128 heads, head_dim=128, the KV Cache per token:</p>
+<pre><code>KV Cache/token = 2 (K+V) × 128 (layers) × 128 (heads) × 128 (head_dim) × 2 (FP16 bytes)
+               = 2 × 128 × 128 × 128 × 2
+               = 8 MB/token
+</code></pre>
+<p>Actual values vary by model. Using common large models as reference:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>Layers</th>
+<th>KV Cache/token (FP16)</th>
+<th>8K context</th>
+<th>128K context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llama-3 70B</td>
+<td>80</td>
+<td>320 KB</td>
+<td>2.5 GB</td>
+<td>40 GB</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>128</td>
+<td>~1 MB</td>
+<td>8 GB</td>
+<td>128 GB</td>
+</tr>
+<tr>
+<td>DeepSeek V4 (MoE)</td>
+<td>~96</td>
+<td>~750 KB</td>
+<td>6 GB</td>
+<td>96 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>A single H100 has only 80GB HBM. <strong>128K context KV Cache already exceeds single-card capacity.</strong></p>
+<h3 id="article-section-24">PagedAttention: vLLM's Solution</h3>
+<p>vLLM's core innovation is PagedAttention — borrowing the virtual memory paging mechanism from operating systems to manage KV Cache.</p>
+<pre><code>Traditional approach:
+  Pre-allocate contiguous HBM space for max_context_length per request
+  → Internal fragmentation (allocated but unused) + external fragmentation (gaps between requests)
+
+PagedAttention:
+  Split KV Cache into fixed-size blocks (typically 16 tokens/block)
+  Each request maps to physical blocks via a block table
+  Allocate on demand — as many blocks as tokens generated
+</code></pre>
+<p>Result: KV Cache memory utilization jumps from ~40% (contiguous allocation + fragmentation) to ~95%. <strong>The same GPU can serve 2–4x more concurrent requests.</strong> SGLang's PD disaggregation architecture (Prefill-Decode Disaggregation) further separates prefill and decode onto different instances, transferring KV Cache via RDMA one-sided writes. AMD's official blog measured that PD disaggregation improves Goodput by up to <strong>6.9x</strong> on Agent control and RAG tasks (95th percentile SLO), and 2.2x on decode-heavy scenarios [2].</p>
+<p>From the CUDA kernel perspective, PagedAttention requires a custom attention kernel — because KV Cache is no longer contiguous memory, the kernel needs to look up physical addresses via the block table during every attention computation. vLLM uses xformers' memory-efficient attention as a base, with a paged version implemented on top.</p>
+<h3 id="article-section-25">MLA: Solving KV Cache at the Architecture Level</h3>
+<p>PagedAttention solves the KV Cache <em>management</em> problem but doesn't reduce its <em>size</em>. DeepSeek V3 took a different route: compressing KV Cache at the model architecture level — <strong>MLA (Multi-Head Latent Attention)</strong> [4].</p>
+<p>MLA's core idea: in standard MHA, each head has independent K and V vectors, and KV Cache grows linearly with head count. MLA compresses K and V into a low-dimensional <strong>latent vector</strong>. During inference, only this compressed vector is cached; it's decompressed back into full K and V when needed.</p>
+<pre><code>Standard MHA KV Cache (per token):
+  2 × n_layers × n_heads × head_dim × 2 bytes
+
+MLA KV Cache (per token):
+  n_layers × kv_latent_dim × 2 bytes
+  (kv_latent_dim ≈ head_dim, far less than n_heads × head_dim)
+</code></pre>
+<p>The effect is dramatic: for DeepSeek V3, KV Cache shrinks from ~10 GB / 1000 tokens to <strong>~0.67 GB / 1000 tokens</strong> — a <strong>93% reduction</strong> [4]. The same GPU memory can now support 14× longer contexts or 14× more concurrent requests.</p>
+<p>DeepSeek open-sourced <strong>FlashMLA</strong> — a decoding kernel specifically optimized for MLA (<a href="http://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/FlashMLA</a>):</p>
+<ul>
+<li><strong>3000 GB/s</strong> memory bandwidth utilization on H800</li>
+<li><strong>580 TFLOPS</strong> BF16 compute throughput</li>
+<li>Paged KV Cache support (block size 64), consistent with PagedAttention principles</li>
+</ul>
+<p>MLA's trade-offs include additional training complexity (learning compression/decompression matrices) and incompatibility with standard Flash Attention kernels (requiring dedicated kernels like FlashMLA). But a 93% KV Cache reduction far outweighs these costs. Expect most new models released in 2026–2027 to adopt MLA or similar architectures.</p>
+<h3 id="article-section-26">Multi-Level KV Cache</h3>
+<p>When KV Cache exceeds GPU VRAM, the inference engine starts offloading:</p>
+<pre><code>Level 0: GPU HBM (80 GB)
+  ↕ Bandwidth: ~3 TB/s (NVLink to other GPUs)
+
+Level 1: CPU DRAM (512 GB–2 TB)
+  ↕ Bandwidth: ~100 GB/s (PCIe Gen5)
+
+Level 2: SSD (NVMe, 4–16 TB)
+  ↕ Bandwidth: ~14 GB/s (PCIe Gen5 x4)
+
+Level 3: Cross-node RDMA
+  ↕ Bandwidth: ~50 GB/s (InfiniBand HDR)
+</code></pre>
+<p>LMCache's approach:</p>
+<ul>
+<li>Prefix sharing: Multiple requests with the same system prompt → share one copy of KV Cache, no duplicate storage</li>
+<li>CPU offloading: What doesn't fit on GPU auto-spills to CPU memory</li>
+<li>Multi-node P2P: Other GPUs/CPUs in the same rack can also lend memory</li>
+</ul>
+<p>But each level of offloading carries a latency cost. Reading KV Cache from GPU HBM takes ~0.1ms/layer; from CPU DRAM takes 1–5ms/layer (depending on PCIe bandwidth); from SSD takes 10–50ms/layer. <strong>For a 128-layer model, a single decode that needs to fetch all KV Cache from CPU adds 128–640ms of extra latency.</strong> This is why KV Cache hit rate has a decisive impact on inference latency.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/en-fig6-kv-cache-tiers.png" alt="KV Cache Multi-Tier Storage Architecture" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-52f38081d19ecaf9-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-52f38081d19ecaf9-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-52f38081d19ecaf9-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/en-fig6-kv-cache-tiers.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>KV Cache Multi-Tier Storage Architecture</figcaption></figure>
+<hr />
+<h2 id="article-section-27">MoE Expert Dispatch: The Hidden Tax of Communication</h2>
+<h3 id="article-section-28">MoE Inference Flow</h3>
+<p>For MoE models, MLP layers are replaced by MoE layers:</p>
+<pre><code>Input token → Router Network → Select Top-K Experts → Execute Expert MLP → Weighted merge
+
+Example: DeepSeek V4 has 256 experts, each token activates 8
+</code></pre>
+<p>The key problem: 256 experts' weights total ~350GB (FP16), which doesn't fit on a single GPU. So <strong>Expert Parallelism</strong> is mandatory — different GPUs hold different expert subsets.</p>
+<h3 id="article-section-29">All-to-All Communication</h3>
+<p>When a token needs an expert that lives on another GPU:</p>
+<p>Assume an 8×GPU node with Expert Parallelism = 8 (each GPU holds 32 experts):</p>
+<ul>
+<li><strong>Local hit</strong>: GPU 0 needs expert 42 (which it holds) → compute directly</li>
+<li><strong>Cross-GPU fetch</strong>: GPU 0 needs expert 200 (held by GPU 3) → send token to GPU 3 via NVLink → GPU 3 computes → result sent back to GPU 0</li>
+<li><strong>All-to-All</strong>: Each token may need multiple experts; all GPUs pairwise exchange data</li>
+</ul>
+<p>This is All-to-All communication — all GPUs pairwise exchange token data. In an NVLink-connected 8-GPU node:
+A100: NVLink 3.0, 600 GB/s per GPU
+H100: NVLink 4.0, 900 GB/s per GPU
+B200: NVLink 5.0, 1.8 TB/s per GPU</p>
+<p>Cross-node All-to-All over InfiniBand is far more expensive: ~50 GB/s bandwidth, 0.5–2ms latency.</p>
+<h3 id="article-section-30">DeepEP: Purpose-Built Communication for MoE</h3>
+<p>In early 2026, DeepSeek open-sourced <strong>DeepEP</strong> — an All-to-All communication library specifically optimized for MoE Expert Parallelism [5]. The general-purpose NCCL All-to-All primitive isn't optimized for the MoE scenario: MoE dispatch has clear characteristics (each token goes to only Top-K experts, not a full scatter), and communication and computation can be pipelined.</p>
+<p>DeepEP's key design decisions:</p>
+<ul>
+<li><strong>Low-precision transmission</strong>: Tokens are compressed to FP8 during transfer, halving traffic, then restored to BF16/FP16 for computation on receipt</li>
+<li><strong>Intra-node / inter-node dual mode</strong>: Intra-node uses NVLink point-to-point direct transfer; inter-node uses RDMA one-sided writes, avoiding NCCL's collective overhead</li>
+<li><strong>Training + inference dual scenario</strong>: High-throughput mode for training (large batches, communication can be well pipelined); low-latency mode for inference (small batches, minimizing single-trip communication latency)</li>
+</ul>
+<p>DeepEP reduced MoE layer communication overhead from ~23% to ~12% (intra-node) and from ~75% to ~45% (cross-node) in DeepSeek's own inference scenarios [5]. This transforms large-scale MoE cross-node inference from "theoretically feasible" to "practically deployable."</p>
+<h3 id="article-section-31">Communication Overhead Share</h3>
+<p>In an 8×H100 node with Expert Parallelism = 8:</p>
+<pre><code>Single token, single layer MoE computation time:
+  Expert MLP computation: ~0.5ms (8 experts in parallel)
+  All-to-All communication: ~0.15ms (NVLink, generic NCCL)
+  All-to-All communication: ~0.08ms (NVLink, DeepEP optimized)
+
+Communication share (NCCL): 0.15 / (0.5 + 0.15) ≈ 23%
+Communication share (DeepEP): 0.08 / (0.5 + 0.08) ≈ 14%
+</code></pre>
+<p>With cross-node Expert Parallelism (InfiniBand):</p>
+<pre><code>All-to-All communication: ~1.5ms (generic NCCL)
+All-to-All communication: ~0.9ms (DeepEP optimized)
+
+Communication share (NCCL): 1.5 / (0.5 + 1.5) ≈ 75%
+Communication share (DeepEP): 0.9 / (0.5 + 0.9) ≈ 64%
+</code></pre>
+<p><strong>Even with DeepEP, cross-node Expert Parallelism still spends 60%+ of time on communication.</strong> This is why MoE model inference efficiency depends heavily on network topology — NVLink full connectivity (like NVIDIA SuperPod) is far more efficient than cross-node InfiniBand.</p>
+<h3 id="article-section-32">Expert Load Imbalance</h3>
+<p>Another hidden cost: the Router doesn't assign experts uniformly. Some "popular" experts are selected frequently, while others sit idle. This causes:</p>
+<ul>
+<li>GPUs holding popular experts become bottlenecks (computation queues up)</li>
+<li>GPUs holding cold experts are idle</li>
+<li>Overall GPU utilization drops below 50%</li>
+</ul>
+<p>The primary solution today is <strong>Expert Parallelism + loss-based load balancing</strong> (adding an auxiliary loss during training to penalize uneven assignment). But inference-time load skew persists. This is where observability earns its keep: <strong>you need to know the actual call frequency and computation time per expert to decide whether to redistribute experts across GPUs.</strong></p>
+<hr />
+<h2 id="article-section-33">Speculative Decoding: Guess and Verify</h2>
+<h3 id="article-section-34">Kernel-Level Implementation</h3>
+<p>Speculative Decoding uses a draft model to guess γ tokens, then the target model verifies them in one pass:</p>
+<pre><code>1. Draft model generates γ tokens: d₁, d₂, ..., d_γ
+2. Target model does one prefill on [original_prompt + d₁...d_γ]
+3. Compare target model's predictions t₁...t_γ against draft's d₁...d_γ
+4. Keep the matching prefix, discard all draft tokens after the first mismatch
+</code></pre>
+<p><strong>Key optimization</strong>: Step 2's prefill can use tree attention — instead of verifying a linear sequence, draft tokens are organized into a tree, and the target model verifies the entire tree in a single forward pass.</p>
+<p>From the kernel perspective, tree attention needs a custom attention kernel — because the attention mask is not the standard causal triangle, but a tree structure. Both vLLM and SGLang have implemented their own tree attention kernels.</p>
+<h3 id="article-section-35">Engineering Impact of Accept Rate</h3>
+<pre><code>γ = 5 (draft 5 tokens)
+accept_rate = 0.7 (average 3.5 accepted)
+
+Effective tokens per decode:
+  Without spec decoding: 1 token / forward pass
+  With spec decoding: 3.5 tokens / forward pass
+
+Speedup: 3.5x (theoretical)
+Actual speedup: ~2.5x (accounting for draft model overhead and tree attention extra computation)
+</code></pre>
+<p>Accept rate depends on task type:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Task Type</th>
+<th>Accept Rate</th>
+<th>Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Code completion</td>
+<td>75–85%</td>
+<td>3–3.5x</td>
+</tr>
+<tr>
+<td>Structured output (JSON)</td>
+<td>70–80%</td>
+<td>2.5–3x</td>
+</tr>
+<tr>
+<td>Conversational replies</td>
+<td>50–65%</td>
+<td>2–2.5x</td>
+</tr>
+<tr>
+<td>Creative writing</td>
+<td>30–45%</td>
+<td>1.3–1.8x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>For high-accept-rate scenarios like code completion, spec decoding is essentially free acceleration. For creative writing, the draft model overhead may exceed the benefit.</strong> The observability imperative: you need to track accept rate by task type to decide whether to enable spec decoding.</p>
+<hr />
+<h2 id="article-section-36">MTP: Beyond Speculative Decoding</h2>
+<p>Speculative Decoding requires a separate draft model — bringing extra VRAM overhead and engineering complexity. DeepSeek V3 proposed <strong>MTP (Multi-Token Prediction)</strong> as a more elegant alternative [6].</p>
+<h3 id="article-section-37">Architecture: One Model, Two Forward Paths</h3>
+<p>MTP's idea: instead of training a separate draft model, add an <strong>MTP head</strong> to the main model. The MTP head shares the main model's embedding and most intermediate representations, doing independent prediction only in the last few layers. During training, the MTP head learns to simultaneously predict the next 2–3 tokens (rather than just the standard next token).</p>
+<pre><code>Standard model:
+  input → Transformer blocks → LM Head → next token
+
+MTP model:
+  input → Transformer blocks → LM Head → next token (t₁)
+                                → MTP Head 1 → token t₂
+                                → MTP Head 2 → token t₃
+</code></pre>
+<p>During inference, the MTP head serves as the speculative decoding draft — but it doesn't need an independent forward pass, since it shares the main model's computation. This is far more efficient than a standalone draft model:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Draft Latency</th>
+<th>Extra VRAM</th>
+<th>Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Standalone draft model (small)</td>
+<td>~30% of target</td>
+<td>~2–5 GB</td>
+<td>2–3x</td>
+</tr>
+<tr>
+<td>MTP head (shared backbone)</td>
+<td>~5% of target</td>
+<td>~0.5 GB</td>
+<td>2–3x</td>
+</tr>
+<tr>
+<td>No spec decoding</td>
+<td>0</td>
+<td>0</td>
+<td>1x</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-38">Integration with Speculative Decoding</h3>
+<p>The multiple tokens predicted by the MTP head can be fed directly to the target model for tree attention verification — fully compatible with the standard speculative decoding verification flow. The only difference is the draft source: standalone model vs. shared backbone.</p>
+<p>DeepSeek V3's experience shows that MTP + tree attention achieves <strong>2.5–3x speedup</strong> in general conversation scenarios, with accept rates 10–15% higher than standalone draft models (because the MTP head shares the main model's semantic understanding) [6].</p>
+<h3 id="article-section-39">Observability Implications</h3>
+<p>MTP introduces new monitoring dimensions:</p>
+<ul>
+<li><strong>MTP prediction accuracy</strong>: tracked by position (t₂ accuracy is typically &gt; t₃; the further ahead, the harder)</li>
+<li><strong>MTP head compute overhead share</strong>: should be &lt; 10%, otherwise not worth enabling</li>
+<li><strong>MTP + tree attention end-to-end speedup</strong>: bucketed by task type</li>
+</ul>
+<hr />
+<h2 id="article-section-40">Continuous Batching: The Art of Dynamic Coalescing</h2>
+<h3 id="article-section-41">Why Not Static Batching</h3>
+<p>Traditional inference services use static batching: wait for N requests to accumulate → inference together → return together. The problems:</p>
+<ul>
+<li>The last-arriving request determines the entire batch's latency</li>
+<li>Short requests wait for long ones</li>
+<li>Context length variation across requests means padding to max length wastes computation</li>
+</ul>
+<h3 id="article-section-42">How Continuous Batching Works</h3>
+<p>vLLM's continuous batching (also called iteration-level scheduling):</p>
+<pre><code>Time T0:
+  batch = [req_A (step 15), req_B (step 3), req_C (step 8)]
+  All three do one decode forward pass together
+
+Time T1 (after one decode step):
+  req_C generated EOS token → done, leaves batch
+  req_D just arrived → joins batch
+  batch = [req_A (step 16), req_B (step 4), req_D (step 0 prefill)]
+
+Time T2:
+  req_A and req_B continue decoding
+  req_D finishes prefill, starts decoding
+  batch = [req_A (step 17), req_B (step 5), req_D (step 1)]
+</code></pre>
+<p><strong>The batch composition can be dynamically adjusted at every decode step.</strong> New requests can join a running batch immediately after prefill — no need to wait for existing requests to finish.</p>
+<p>From the kernel perspective, continuous batching's challenge is <strong>variable-length batch GEMM/GEMV</strong>: each request in the batch has a different context length, different KV Cache size, and different attention sequence length. vLLM solves this with PagedAttention + custom CUDA kernels — each request independently accesses KV Cache through its own block table, with no padding to equal lengths.</p>
+<hr />
+<h2 id="article-section-43">Tensor Core: Precision Is Throughput</h2>
+<p>H100's Tensor Core supports multiple precisions with dramatically different throughput:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Precision</th>
+<th>H100 Peak Throughput</th>
+<th>Relative to FP16 Dense</th>
+<th>Typical Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP64</td>
+<td>30 TFLOPS</td>
+<td>0.03x</td>
+<td>Scientific computing</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>67 TFLOPS</td>
+<td>0.07x</td>
+<td>Training</td>
+</tr>
+<tr>
+<td>TF32</td>
+<td>495 TFLOPS</td>
+<td>0.5x</td>
+<td>Training (accelerated FP32)</td>
+</tr>
+<tr>
+<td>FP16/BF16 dense</td>
+<td>989 TFLOPS</td>
+<td>1.0x</td>
+<td>Inference (standard)</td>
+</tr>
+<tr>
+<td>FP16/BF16 sparse</td>
+<td>1979 TFLOPS</td>
+<td>2.0x</td>
+<td>Inference (structured sparsity)</td>
+</tr>
+<tr>
+<td>FP8 dense</td>
+<td>1979 TFLOPS</td>
+<td>2.0x</td>
+<td>Inference (accelerated)</td>
+</tr>
+<tr>
+<td>INT4</td>
+<td>~3958 TFLOPS</td>
+<td>4.0x</td>
+<td>Inference (aggressive compression)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Going from FP16 dense to FP8 dense doubles throughput. Dropping to INT4 gives 4x.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/en-fig7-tensor-core-precision.png" alt="Tensor Core Throughput by Precision" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-7af09b30e45dd7c2-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-7af09b30e45dd7c2-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-7af09b30e45dd7c2-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/en-fig7-tensor-core-precision.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Tensor Core Throughput by Precision</figcaption></figure>
+<p><strong>But the cost of lower precision is model quality.</strong> FP8 has negligible quality loss in most inference scenarios (&lt;1%) and became the inference standard in 2025. INT4 requires calibration and fine-tuning, with 1–3% quality loss. 2-bit quantization currently works only on specific architectures with larger quality degradation.</p>
+<h3 id="article-section-44">Quantization's Impact on Kernels</h3>
+<p>Different precisions need different CUDA kernels:</p>
+<ul>
+<li>FP16: Standard cuBLAS GEMM kernel</li>
+<li>FP8: H100's FP8 Tensor Core needs specialized kernels (<code>cublasLtMatmul</code> with FP8 types)</li>
+<li>INT4: Marlin kernel (high-performance GEMM kernel for GPTQ/AWQ quantized models)</li>
+</ul>
+<p>vLLM 0.20+ has built-in FP8 inference support, quantizing both model weights and KV Cache. <strong>With FP8 enabled, the same GPU doubles throughput and halves VRAM usage — a nearly free optimization.</strong></p>
+<hr />
+<h2 id="article-section-45">Blackwell Ultra Architecture: The Next Leap for Inference</h2>
+<p>All the precision discussion above was based on the Hopper architecture (H100/H200). The NVIDIA Blackwell Ultra architecture (B300/GB300), deployed at scale in 2025-2026, pushes inference performance to new heights. The original B200/GB200 has been superseded by B300/GB300 as the flagship product — B300 delivers 50% higher FP4 throughput than B200 and increases HBM from 192GB to 288GB.</p>
+<h3 id="article-section-46">B300 Key Specs</h3>
+<pre><code>B300 FP4 Tensor Core: ~15 PFLOPS (dense, +50% vs B200)
+B300 FP8 Tensor Core: ~7.5 PFLOPS (dense)
+B300 BF16 Tensor Core: ~2.25 PFLOPS (dense)
+B300 HBM3e bandwidth: 8 TB/s
+B300 HBM3e capacity: 288 GB (12-layer stack, B200 is 192GB/8-layer)
+B300 typical power: 1400W
+B300 process: TSMC 4NP
+
+Arithmetic intensity knee (BF16 dense):
+  2250 TFLOPS / 8 TB/s = 281 FLOPS/Byte
+  (Comparable to H100's 295 FLOPS/Byte — knee hasn't shifted much)
+
+FP4 knee:
+  15000 TFLOPS / 8 TB/s = 1875 FLOPS/Byte
+  (Under FP4, the compute-bound threshold is extremely high — most ops remain memory-bound)
+</code></pre>
+<p>The 288GB HBM3e is B300's key improvement for inference. B200's 192GB was already 2.4x H100's 80GB, but long-context Agent workloads (128K+ tokens) can easily consume 100+GB of KV Cache alone. 288GB lets a single card hold larger model KV Cache entirely, reducing cross-GPU offloading. The 12-layer HBM stack (vs B200's 8 layers) also improves bandwidth utilization.</p>
+<p><strong>FP4 support is Blackwell's biggest contribution to inference.</strong> FP4 compresses both weights and activations to 4-bit, theoretically doubling throughput vs FP8. For precision-insensitive inference scenarios (e.g., candidate generation, batch prefill), FP4 can dramatically reduce cost. But FP4 requires calibration and fine-grained block-wise scaling — engineering complexity is higher than FP8.</p>
+<h3 id="article-section-47">GB300 NVL72: Rack-Scale Inference Supercomputer</h3>
+<p>GB300 NVL72 is NVIDIA's flagship inference deployment form factor — 72 B300 GPUs + 36 Grace CPUs in a single rack connected via NVLink:</p>
+<ul>
+<li>Total FP4 compute: ~1.08 EFLOPS (72 × 15 PFLOPS)</li>
+<li>Total HBM capacity: ~20.7 TB (72 × 288GB)</li>
+<li>NVLink domain bandwidth: 130 TB/s</li>
+<li>Pricing: ~$3.7-5M per rack</li>
+</ul>
+<p>NVL72's significance: 72 GPUs form a single compute domain — no cross-node communication needed to run a complete MoE model. This structurally improves MoE inference All-to-All communication overhead — from ~50 GB/s on cross-node InfiniBand to ~1.8 TB/s per GPU within the NVLink domain.</p>
+<h3 id="article-section-48">Transformer Engine Generation 2</h3>
+<p>Blackwell's companion Transformer Engine 2 (TE2) provides deep software-level optimization:</p>
+<ul>
+<li>Automatic precision selection: per-layer auto-determination of FP4/FP8/BF16, finding the optimal balance between precision and speed</li>
+<li>Native FP4 attention: attention computation entirely in FP4 precision (requires FA4-level kernel support)</li>
+<li>Mixed-precision pipeline: prefill in high precision, decode in low precision, auto-switched by TE2</li>
+</ul>
+<h3 id="article-section-49">Energy Efficiency Leap</h3>
+<p>NVIDIA official data: Blackwell inference delivers <strong>~50x more tokens per watt than H100</strong>. This number breaks down as: ~5x from FP4 vs FP16 precision improvement, ~3x from architecture changes (larger SRAM, more efficient Tensor Core), ~3x from HBM3e bandwidth improvement and 288GB capacity. Combined, these reach 50x on specific workloads.</p>
+<p><strong>Important: B300 specs don't override H100 data.</strong> The two architectures coexist in 2026: H100 for existing inference clusters, B300 for new high-density deployments. Observability tools must cover both architecture generations — don't assume all GPUs are Blackwell.</p>
+<hr />
+<h2 id="article-section-50">The Three Layers of Observability</h2>
+<p>At this point, we've broken down every phase of the inference engine from Prefill to Decode, from Attention to MoE Dispatch, down to the kernel level. But "can be decomposed" ≠ "can be observed" — you need tools to actually measure these processes. Inference engine observability naturally splits into three layers, echoing the series' "three blind spots" theme.</p>
+<h3 id="article-section-51">Layer 1: Request-Level</h3>
+<p>The most basic observability: per-request latency and throughput. vLLM's exposed Prometheus metrics represent this layer:</p>
+<pre><code>vllm:num_requests_running      — Number of running requests
+vllm:num_requests_waiting      — Number of queued requests
+vllm:gpu_cache_usage_perc      — KV Cache usage ratio
+vllm:num_preemption            — Number of preemptions due to VRAM exhaustion
+vllm:e2e_request_latency_seconds — End-to-end latency
+vllm:time_to_first_token_seconds — TTFT (time to first token)
+vllm:time_per_output_token_seconds — TPOT (time per output token)
+</code></pre>
+<p><strong><code>gpu_cache_usage_perc</code> is the single most critical metric.</strong> When it approaches 100%, new decode requests must wait for existing requests to release KV Cache space — manifesting as latency spikes. But this metric only tells you "it's full," not "why it's full."</p>
+<p>Missing dimensions in request-level observability:</p>
+<ul>
+<li><strong>TTFT decomposition</strong>: Out of 320ms TTFT, how long was queue wait? How long was prefill compute? How much was network latency? vLLM's metrics don't break this down.</li>
+<li><strong>Tail latency attribution</strong>: Why is P99 latency 5× higher than P50? Was a particular request extra long, or did a preemption happen at some moment?</li>
+<li><strong>Cross-request prefix sharing detection</strong>: How many requests share the same system prompt? Is the sharing rate 10% or 80%? This directly affects actual KV Cache occupancy.</li>
+</ul>
+<h3 id="article-section-52">Layer 2: Kernel-Level</h3>
+<p>When you need to explain "why is TTFT 320ms," you need a kernel-level timeline.</p>
+<p><strong>NVIDIA Nsight Systems</strong> provides a global timeline of GPU execution:</p>
+<ul>
+<li>Start/end time of every CUDA kernel</li>
+<li>CPU-GPU data transfers</li>
+<li>Memory allocation/deallocation</li>
+<li>NCCL communication operations</li>
+<li>CUDA stream parallel execution</li>
+</ul>
+<p>This is the first step in locating inference engine bottlenecks — find the widest section on the timeline, or gaps where the GPU is waiting on CPU or network.</p>
+<p><strong>NVIDIA Nsight Compute</strong> performs deep analysis on a single kernel:</p>
+<ul>
+<li>Tensor Core utilization</li>
+<li>HBM read/write bandwidth utilization</li>
+<li>SRAM usage</li>
+<li>Occupancy (ratio of active warps)</li>
+<li>Roofline analysis (arithmetic intensity vs. actual throughput)</li>
+</ul>
+<p>Nsight Systems tells you "which kernel is slow"; Nsight Compute tells you "why it's slow." Together, they form the standard GPU profiling workflow.</p>
+<p><strong>Graphsignal</strong> adds finer-grained profiling on top of vLLM metrics:</p>
+<ul>
+<li>Per-step prefill/decode time breakdown</li>
+<li>LLM generation tracing (per-token latency distribution)</li>
+<li>Tool-call-level timing analysis</li>
+<li>Continuous high-resolution timeline (not sampled)</li>
+</ul>
+<h3 id="article-section-53">Layer 3: Semantic-Level</h3>
+<p>Request-level and kernel-level are the territory of traditional GPU profiling. But inference engines have a unique set of "semantic metrics" — they aren't generic GPU metrics, but specific to LLM inference:</p>
+<p><strong>MoE Expert load distribution monitoring</strong>: Across 256 experts, which ones are over-called? How severe is the imbalance? If the Top-10 experts' call frequency is 50× that of the Bottom-10, it means the Router's load-balancing training was insufficient, or inference-time token distribution has drifted from training. This metric is almost entirely missing from existing tools — vLLM doesn't expose per-expert call statistics, and Nsight can't see the semantic concept of experts.</p>
+<p><strong>KV Cache lifecycle tracking</strong>: The complete history of a KV block from allocation to eviction. Allocated → hit (read by attention) → possibly offloaded to CPU → possibly evicted (under VRAM pressure) → possibly recomputed (when the request needs it again). Existing tools only tell you current <code>gpu_cache_usage_perc</code>; they don't show you the flow patterns of KV blocks.</p>
+<p><strong>Spec Decoding accept rate bucketed by task type</strong>: An overall accept rate of 70% might mask "code completion 85%, creative writing 35%." You need per-request-type (prompt classification, routing info) accept rate buckets to make precise per-request enable/disable decisions.</p>
+<p><strong>Prompt Caching hit rate</strong>: Prefix match rate vs. full match rate. Prefix match rate = matched prefix tokens / total input tokens. Full match rate = requests with a prefix hit / total requests. The two metrics measure efficiency at different levels.</p>
+<p>The common characteristic of these semantic-level metrics: <strong>they don't exist in GPU performance counters; they must be actively exposed by the inference engine itself.</strong> This means the engine needs instrumentation — not in CUDA kernels, but in the scheduler, Router, and KV Cache manager logic.</p>
+<h3 id="article-section-54">Closing the Loop Between Layers</h3>
+<p>The three layers aren't isolated — they need to cross-reference each other to form complete observability:</p>
+<pre><code>Request-level: TTFT = 320ms (know "it's slow")
+  ↓ drill down
+Kernel-level: Flash Attention kernel takes 160ms (know "where it's slow")
+  ↓ drill down
+Semantic-level: This request's context length is 35K, in the top 1%
+  (know "why it's slow")
+
+  ↓ attribute to series theme
+Inference engine metrics → token cost attribution (Layer 1 blind spot: Cost)
+Inference quality signals → Agent drift detection (Layer 3 blind spot: Agent decisions)
+</code></pre>
+<p>Inference engine observability ultimately serves the other two layers of the series: cost and Agent decisions. Without kernel-level drill-down, cost attribution is limited to crude "GPU-hours ÷ token count" averaging; without semantic-level tracking, Agent drift detection can only do after-the-fact analysis on output text, blind to anomaly signals inside the inference engine.</p>
+<hr />
+<h2 id="article-section-55">Auto-Tuning: From Manual to AI-Autonomous</h2>
+<h3 id="article-section-56">The Curse of Dimensionality in Configuration Space</h3>
+<p>The inference engine's configuration parameter space is enormous:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Range</th>
+<th>Performance Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Batch size</td>
+<td>8–512</td>
+<td>Throughput vs. latency</td>
+</tr>
+<tr>
+<td>KV cache budget</td>
+<td>0.5–80 GB</td>
+<td>Concurrency vs. context length</td>
+</tr>
+<tr>
+<td>Spec decoding gamma</td>
+<td>0–8</td>
+<td>Speedup vs. extra compute</td>
+</tr>
+<tr>
+<td>Quantization level</td>
+<td>FP16/FP8/INT4</td>
+<td>Throughput vs. quality</td>
+</tr>
+<tr>
+<td>Tensor parallel size</td>
+<td>1–8</td>
+<td>Throughput vs. GPU utilization</td>
+</tr>
+<tr>
+<td>Expert parallel size</td>
+<td>1–256</td>
+<td>Communication overhead vs. VRAM</td>
+</tr>
+<tr>
+<td>Prefill chunk size</td>
+<td>512–8192</td>
+<td>TTFT vs. compute efficiency</td>
+</tr>
+</tbody>
+</table></div>
+<p>These parameters are coupled — batch size affects KV Cache consumption, quantization affects expert load distribution, spec decoding gamma affects effective batch size. Human tuning can only explore a tiny subset of this space.</p>
+<h3 id="article-section-57">Current Automation Directions</h3>
+<p><strong>Graphsignal's continuous profiling mode</strong>: Continuously collects kernel-level profiling data and uses statistical models to identify "performance anomalies" — e.g., a batch where the attention kernel is 3× slower than the historical mean. This is essentially anomaly detection, not yet auto-remediation.</p>
+<p><strong>vLLM's adaptive batching</strong>: vLLM's scheduler dynamically adjusts batch composition based on current KV Cache usage — preempting low-priority requests when memory is tight, admitting more requests when memory is plentiful. But this is single-parameter adaptation, not global optimization.</p>
+<h3 id="article-section-58">NVIDIA AVO: AI-Autonomous Kernel Generation</h3>
+<p>The most radical direction comes from NVIDIA itself — <strong>AVO (Agentic Variation Operator)</strong> [7]. AVO is an AI agent that takes an initial GPU kernel implementation and automatically generates variants, compiles, benchmarks on real GPUs, analyzes bottlenecks, and generates improved variants — in a loop.</p>
+<p>Results on attention kernels: AVO-generated kernels are <strong>10.5% faster</strong> than Flash Attention 4's hand-written kernel [7]. The optimizations AVO discovered include: automatically finding better tile sizes, auto-tuning warp specialization strategies, automatically discovering deeper asynchronous pipeline depths — directions that would take human experts weeks to explore.</p>
+<p>The significance here goes far beyond "10% faster" — it marks <strong>kernel optimization transitioning from human craft to AI search space</strong>. The role of observability fundamentally shifts as a result:</p>
+<pre><code>Traditional mode:
+  Tools → Human engineer examines data → Human diagnoses bottleneck → Human modifies code
+
+AVO mode:
+  Tools → AI agent examines data → AI generates variants → AI benchmarks → AI selects the best
+  Humans only need to define "what good looks like"
+</code></pre>
+<p>Observability shifts from "helping humans see problems" to "helping AI see problems." Data formats, sampling frequencies, and feedback latency all need redesign — AI agents need programmatic, structured performance data, not human-facing visualization dashboards.</p>
+<h3 id="article-section-59">Closed-Loop Architecture</h3>
+<p>Integrating the above directions, the closed-loop architecture for inference engine auto-tuning is:</p>
+<ol>
+<li><strong>Deploy inference service</strong> (initial configuration)</li>
+<li><strong>Three-layer telemetry continuous collection</strong>
+<ul>
+<li>Request-level: latency distribution, throughput, preemptions</li>
+<li>Kernel-level: per-kernel timing, bandwidth utilization</li>
+<li>Semantic-level: expert distribution, KV lifecycle, accept rate by task type</li>
+</ul>
+</li>
+<li><strong>Bottleneck analysis</strong> (AI-assisted)
+<ul>
+<li>"MoE expert 42 call rate is 8× mean → consider expert duplication"</li>
+<li>"decode accept rate for JSON = 35% → disable spec decoding for creative tasks"</li>
+<li>"FA kernel bandwidth utilization = 60% → AVO tries better tile size"</li>
+</ul>
+</li>
+<li><strong>Auto-tune + kernel optimization</strong>
+<ul>
+<li>Config: batch, cache, spec on/off</li>
+<li>Kernel variants: AVO generates and benchmarks</li>
+</ul>
+</li>
+<li><strong>Canary deployment + A/B verification</strong></li>
+<li><strong>Return to step 2, continuous loop</strong></li>
+</ol>
+<p>This isn't hypothetical — every individual link has a 2026 product doing it. What's missing is connecting them into an automated closed loop, rather than requiring human engineers to make manual decisions at each handoff.</p>
+<hr />
+<h2 id="article-section-60">The Inference Observability Matrix: A Global View</h2>
+<p>The preceding chapters analyzed the inference engine from individual technical angles — Prefill/Decode, KV Cache, MoE, Spec Decoding. The sections below unify them into a single observability matrix grounded in real-world inference operations — one that any inference SRE or platform engineer can deploy directly.</p>
+<h3 id="article-section-61">The Observability Matrix</h3>
+<p>Grouped by inference phase, each table lists only key metrics and baselines. Tools and instrumentation methods are covered in the three-layer telemetry architecture below.</p>
+<p><strong>Prefill / Decode</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Metric</th>
+<th>Healthy Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT (time to first token)</td>
+<td>P95 TTFT (ms)</td>
+<td>&lt; 500ms (32K input)</td>
+</tr>
+<tr>
+<td>Prefill throughput</td>
+<td>tokens/sec</td>
+<td>&gt; 5,000 (H100 FP16)</td>
+</tr>
+<tr>
+<td>TPOT (time per output token)</td>
+<td>P95 TPOT (ms)</td>
+<td>&lt; 30ms (single request)</td>
+</tr>
+<tr>
+<td>Decode batch size</td>
+<td>running_batch_size</td>
+<td>&gt; 16 (effective continuous batching)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>KV Cache</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Metric</th>
+<th>Healthy Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VRAM utilization</td>
+<td>gpu_cache_usage_perc</td>
+<td>&lt; 85%</td>
+</tr>
+<tr>
+<td>Preemption count</td>
+<td>num_preemption</td>
+<td>0 (&gt; 0 means VRAM shortage)</td>
+</tr>
+<tr>
+<td>Prefix cache hit rate</td>
+<td>prefix_cache_hit_rate</td>
+<td>&gt; 60% (Agent workloads)</td>
+</tr>
+<tr>
+<td>Eviction rate</td>
+<td>kv_cache_eviction_rate</td>
+<td>&lt; 5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MoE / Spec Decoding</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Metric</th>
+<th>Healthy Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expert load distribution</td>
+<td>expert_load_cv</td>
+<td>&lt; 0.3</td>
+</tr>
+<tr>
+<td>All-to-All communication</td>
+<td>all_to_all_latency_ms</td>
+<td>&lt; 25% of total inference time</td>
+</tr>
+<tr>
+<td>Spec decoding accept rate</td>
+<td>accept_rate_by_task</td>
+<td>Code &gt; 70%, Chat &gt; 50%</td>
+</tr>
+<tr>
+<td>Effective speedup</td>
+<td>effective_speedup</td>
+<td>&gt; 1.5x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GPU Hardware</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Point</th>
+<th>Metric</th>
+<th>Healthy Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor Core utilization</td>
+<td>tensor_core_util</td>
+<td>Prefill &gt; 50%, Decode &lt; 5%</td>
+</tr>
+<tr>
+<td>HBM bandwidth utilization</td>
+<td>hbm_bandwidth_util</td>
+<td>Decode &gt; 80% (memory-bound)</td>
+</tr>
+<tr>
+<td>Attention kernel time share</td>
+<td>attention_time_fraction</td>
+<td>Prefill 30-40%, Decode 15-25%</td>
+</tr>
+<tr>
+<td>GPU power draw</td>
+<td>power_draw (W)</td>
+<td>&lt; 90% TDP</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-62">Instrumentation: Three-Layer Telemetry Architecture</h3>
+<ul>
+<li>
+<p><strong>Layer 1: Standard Metrics</strong> (low cost, always-on)</p>
+<ul>
+<li>vLLM Prometheus exporter (every 15s): TTFT/TPOT distribution, KV Cache usage, batch size, preemption count</li>
+<li>DCGM exporter (every 10s): GPU utilization/power/temp, HBM bandwidth/VRAM, Tensor Core utilization</li>
+<li>API gateway metrics: request latency distribution, error rate (429/500), throughput</li>
+</ul>
+</li>
+<li>
+<p><strong>Layer 2: Distributed Tracing</strong> (medium cost, sampled)</p>
+<ul>
+<li>OpenTelemetry + OpenInference spans: one span per LLM call, carrying model, token_count, cost, cached_tokens</li>
+<li>Agent step → LLM call → tool call complete call chain</li>
+<li>Sampling rate: production 1-5%, debug 100%</li>
+</ul>
+</li>
+<li>
+<p><strong>Layer 3: GPU Kernel Profiling</strong> (high cost, on-demand)</p>
+<ul>
+<li>Nsight Systems timeline: per-kernel execution time, CPU-GPU transfer, NCCL communication</li>
+<li>Nsight Compute roofline: Tensor Core utilization, HBM read/write bandwidth, occupancy</li>
+<li>Trigger: automatically when Layer 1/2 detects anomalies</li>
+</ul>
+</li>
+</ul>
+<h3 id="article-section-63">Closing the Loop: From Metrics to Action</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Observed Anomaly</th>
+<th>Root-Cause Analysis Path</th>
+<th>Auto/Manual Response</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT P95 sudden spike</td>
+<td>KV Cache usage → prefill queuing → GPU utilization</td>
+<td>Scale prefill instances (PD disaggregation)</td>
+</tr>
+<tr>
+<td>TPOT P95 gradual rise</td>
+<td>Batch size → KV Cache eviction rate → HBM bandwidth</td>
+<td>Reduce batch or scale decode instances</td>
+</tr>
+<tr>
+<td>Spec decoding speedup degradation</td>
+<td>accept_rate bucketed by task type → which task is dragging it down</td>
+<td>Disable spec decoding for low-accept-rate task types</td>
+</tr>
+<tr>
+<td>MoE expert load imbalance</td>
+<td>expert_load_cv → which experts are hot/cold</td>
+<td>Reassign experts across GPUs or add load-balancing loss</td>
+</tr>
+<tr>
+<td>GPU power abnormally low</td>
+<td>Tensor Core utilization → decode ratio → batch size</td>
+<td>Normal (decode is memory-bound) or coalesce more requests into batch</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-64">Series Callback</h3>
+<p>The inference observability matrix is not isolated — its TTFT/TPOT anomalies trigger DD1's cost alerts, and its inference quality signals trigger DD3's Agent drift detection. Observability data from all three blind spots ultimately needs to be correlated under a unified trace ID.</p>
+<hr />
+<h3 id="article-section-65">Tool Landscape and Challenges</h3>
+<p><strong>Current state</strong>: vLLM's Prometheus exporter is the de facto standard for inference engine metrics — TTFT, TPOT, KV Cache usage, preemption counts and other core metrics are widely adopted. NVIDIA DCGM + Nsight Systems/Nsight Compute is the standard GPU profiling stack: DCGM for continuous hardware metric collection, Nsight Systems for kernel-level timelines, Nsight Compute for single-kernel roofline analysis. Graphsignal does continuous profiling, breaking inference into fine-grained prefill/decode/KV Cache timelines, but with limited coverage (supported inference engines and model architectures are still insufficient). SGLang's built-in metrics are rapidly maturing. However, kernel-level profiling (Nsight) still requires expert manual operation — run the profiler, export the timeline, visually analyze kernel shares — an extremely high bar.</p>
+<p><strong>Challenges</strong>:</p>
+<ol>
+<li>
+<p><strong>The barrier to kernel-level profiling is too high.</strong> An Nsight Systems timeline contains thousands of kernel calls, each with start/end/duration/SM utilization fields. Interpreting this data requires deep GPU architecture knowledge — what is WGMMA, what is occupancy, why is a GEMM kernel's Tensor Core utilization only 40%. This is a black box for most SREs.</p>
+</li>
+<li>
+<p><strong>No standardized correlation between inference engine metrics and Agent traces.</strong> vLLM's request_id and Langfuse's trace_id don't auto-align. When you see an Agent step's latency spike in Langfuse and want to drill into vLLM's engine state at that moment, you can only correlate by timestamp — which is nearly impossible under high concurrency.</p>
+</li>
+<li>
+<p><strong>Key metrics like MoE expert distribution and spec decoding accept rate aren't exposed in most engines' default metrics.</strong> vLLM doesn't output per-expert call frequency by default; SGLang doesn't include accept-rate-by-task-type bucketing in standard metrics. These semantic-level metrics require the engine to instrument itself — not in CUDA kernels, but in the scheduler and Router logic.</p>
+</li>
+<li>
+<p><strong>Blackwell architecture features require new profiling methodologies.</strong> FP4 precision roofline analysis differs from FP16/FP8; TMEM (Tensor Memory) read/write patterns can't be modeled with SRAM analytics; 2-CTA MMA's dual thread array cooperation needs new performance counters. DCGM support for Blackwell is still catching up.</p>
+</li>
+</ol>
+<p><strong>Requirements for the tooling ecosystem</strong>:</p>
+<ul>
+<li>Automated kernel bottleneck diagnosis — instead of requiring experts to read Nsight timelines, tools should automatically identify "Flash Attention takes 35% of prefill, GEMM takes 50%, MLP down-projection Tensor Core utilization is low" and suggest optimizations</li>
+<li>Automatic correlation between inference engine traces and application-layer traces — shared request_id (or automatic trace context propagation via OTel context), enabling one-click drill-down from Langfuse's Agent step span to vLLM's engine metrics</li>
+<li>Pluggable metrics exporter architecture — allowing semantic metrics like MoE expert distribution and spec decoding accept rate to be exposed via plugins, rather than waiting for official engine support</li>
+</ul>
+<h2 id="article-section-66">Verdict: From Black Box to Glass Box</h2>
+<p>Inference engine observability is evolving from "good enough metrics" to "full kernel-level transparency." The end state isn't a monitoring dashboard — it's a self-optimizing system where the inference engine perceives its own performance bottlenecks in real time and auto-tunes its configuration, even auto-generating better kernels.</p>
+<p>Whoever gets there first defines the standard for next-generation inference infrastructure. vLLM has the open-source ecosystem advantage; NVIDIA has hardware depth and AI-autonomous optimization capabilities like AVO; but third-party tools (Graphsignal, Langfuse, Phoenix) have a shot at becoming the unified observation layer across engines and hardware.</p>
+<p>The inference engine's journey from black box to glass box means kernel-level telemetry will likely become standard for inference services within 12 months. When every millisecond of GPU time is precisely measured and optimized, "inference cost" transforms from an accounting problem into an engineering problem — and engineering problems are solvable.</p>
+<p>But there's a deeper shift underway: when AI agents like AVO can generate better kernels faster than humans, the ultimate consumer of observability tools is no longer the human engineer, but the AI itself. Designing performance feedback channels for AI — structured, high-frequency, programmatic — may be the true competitive moat for the next generation of inference infrastructure.</p>
+<h4>References</h4>
+<p>[1] Shah, Dao et al., "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision", 2024. arXiv:2407.08691.</p>
+<p>[2] AMD / SGLang, "Prefill-Decode Disaggregation on AMD GPU", 2025. See <a href="https://rocm.blogs.amd.com/software-optimization/prefill-decode-disaggregation/" target="_blank" rel="noopener noreferrer">AMD ROCm blog</a> and <a href="https://docs.sglang.ai/" target="_blank" rel="noopener noreferrer">SGLang docs</a>. Chatbot scenario 95th percentile Goodput improvement 6.9x, decode-heavy scenario 2.2x. The 6.4x cited in the original source is a weighted average across scenarios.</p>
+<p>[3] Dao, Haziza et al., "FlashAttention-4: Algorithm-Kernel Co-Design for Blackwell", 2026. arXiv:2603.05451. B200 BF16 reaches 1613 TFLOPS (71% utilization), implemented using CuTe-DSL.</p>
+<p>[4] DeepSeek-AI, "FlashMLA: Efficient MLA Decoding Kernels for Hopper GPUs", 2026. See <a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/FlashMLA</a>. MLA compresses KV Cache by 93% (10 GB → 0.67 GB / 1000 tokens), 3000 GB/s bandwidth and 580 TFLOPS on H800.</p>
+<p>[5] DeepSeek-AI, "DeepEP: Efficient All-to-All Communication for MoE Expert Parallelism", 2026. See <a href="https://github.com/deepseek-ai/DeepEP" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/DeepEP</a>. Supports FP8 transmission, intra-node/inter-node dual mode.</p>
+<p>[6] DeepSeek-AI, "DeepSeek-V3 Technical Report", 2025. MTP head design: predicts 2–3 tokens at once, shares main model backbone, serves as spec decoding draft during inference. Accept rate 10–15% higher than standalone draft models.</p>
+<p>[7] NVIDIA, "Agentic Variation Operator (AVO): AI-Generated GPU Kernels", 2026. AVO-auto-generated attention kernels are 10.5% faster than FA4's hand-written kernel. See NVIDIA Research.</p>
+<p>[8] NVIDIA, "Blackwell B200 Architecture Whitepaper", 2024. FP4 Tensor Core ~20 PFLOPS, HBM3e 8 TB/s, tokens per watt 50× Hopper (official data).</p>
+<hr />
+<p><em>The next Deep Dive focuses on Agent decision path observability — when an AI Agent goes off track at step 7 of a 20-step task, why traditional monitoring is completely blind to it, and how emerging Agent observability tools are trying to fill the gap.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/ai-observability-dd2-inference-engine/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Inside the Inference Engine&quot;, Locsic, 2026-06-21, https://locsic.com/thinking/ai-observability-dd2-inference-engine/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Inside the Inference Engine&quot;, Locsic, 2026-06-21, https://locsic.com/thinking/ai-observability-dd2-inference-engine/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 min read</span></span>
+                <strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong>
+                <em>The 5,000 copper cables of NVL72 were abandoned within two years: Rubin Ultra’s NVL576 replaces the copper spine with a 78-layer PCB orthogonal backplane, restructuring form factor, interconnect topology, chip architecture, thermal design, and software stack at once. This piece follows the supernode’s evolution to explain why NVIDIA killed Rubin CPX, skipped NVL144 — and why the “30× inference improvement” is actually conservative.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/railfly-network-topology/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>30 min read</span></span>
+                <strong>Starting from ZCube: Network Topology Design for PD Disaggregated Inference</strong>
+                <em>As inference replaces training as the primary battlefield for AI infrastructure, GPU cluster network topology needs to be rethought from scratch. Starting from ZCube, this article analyzes network bottlenecks in PD disaggregated inference, derives P:D ratios and placement strategies, and proposes the RailFly topology family and its pure-inference evolution, Rail-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 min read</span></span>
+                <strong>The Tyranny of Memory: How KV Cache Is Reshaping Every Layer of AI Inference</strong>
+                <em>In the 1M-context era, KV Cache is the defining bottleneck of inference cost.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/railfly-network-architecture/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>35 min read</span></span>
+                <strong>RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference</strong>
+                <em>Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement strategies, and propose RailFly — a pragmatic topology family covering mixed training+inference workloads, and its pure-inference evolution PDX-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/ai-observability-dd3-agent-decision/"><span>Newer</span><strong>How Agents Go Off Track</strong></a><a href="/thinking/ai-observability-dd1-token-economics/"><span>Older</span><strong>Anatomy of an Inference Bill</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">inference</span><span class="tag">CUDA</span><span class="tag">GPU</span><span class="tag">profiling</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Inside the Inference Engine</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>The Lifecycle of a Request</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Prefill: A Compute-Bound Parallel Feast</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>35,200 Tokens Fed In All at Once</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>GEMM Kernel: Tensor Core&#039;s Home Turf</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>From the CUDA Kernel Perspective</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>The HBM Bandwidth Wall</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Decode: The Memory-Bound, Per-Token Marathon</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>The Life of a Token</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Why Decode Is Slow But Not Power-Hungry</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Decode Kernel Composition</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Flash Attention: IO-Aware Attention</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>The Problem with Standard Attention</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>The Flash Attention Solution</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Flash Attention v2 Improvements</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Flash Attention 3: Asynchronous Parallelism on Hopper</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Flash Attention 4: Native Blackwell</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Algorithm-Kernel Co-Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Blackwell Hardware Exploitation</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Performance: Redefining the Attention Ceiling</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>CuTe-DSL: Python-Native Implementation</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>KV Cache: HBM&#039;s Gravity</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>The Physical Size of KV Cache</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>PagedAttention: vLLM&#039;s Solution</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>MLA: Solving KV Cache at the Architecture Level</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Multi-Level KV Cache</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>MoE Expert Dispatch: The Hidden Tax of Communication</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>MoE Inference Flow</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>All-to-All Communication</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>DeepEP: Purpose-Built Communication for MoE</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Communication Overhead Share</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Expert Load Imbalance</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Speculative Decoding: Guess and Verify</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>Kernel-Level Implementation</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>Engineering Impact of Accept Rate</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>MTP: Beyond Speculative Decoding</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>Architecture: One Model, Two Forward Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>Integration with Speculative Decoding</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>Observability Implications</span></a><a class="detail-toc-link depth-h2" href="#article-section-40" data-detail-toc-link="article-section-40"><span>Continuous Batching: The Art of Dynamic Coalescing</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>Why Not Static Batching</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>How Continuous Batching Works</span></a><a class="detail-toc-link depth-h2" href="#article-section-43" data-detail-toc-link="article-section-43"><span>Tensor Core: Precision Is Throughput</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>Quantization&#039;s Impact on Kernels</span></a><a class="detail-toc-link depth-h2" href="#article-section-45" data-detail-toc-link="article-section-45"><span>Blackwell Ultra Architecture: The Next Leap for Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>B300 Key Specs</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>GB300 NVL72: Rack-Scale Inference Supercomputer</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>Transformer Engine Generation 2</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>Energy Efficiency Leap</span></a><a class="detail-toc-link depth-h2" href="#article-section-50" data-detail-toc-link="article-section-50"><span>The Three Layers of Observability</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>Layer 1: Request-Level</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>Layer 2: Kernel-Level</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>Layer 3: Semantic-Level</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>Closing the Loop Between Layers</span></a><a class="detail-toc-link depth-h2" href="#article-section-55" data-detail-toc-link="article-section-55"><span>Auto-Tuning: From Manual to AI-Autonomous</span></a><a class="detail-toc-link depth-h3" href="#article-section-56" data-detail-toc-link="article-section-56"><span>The Curse of Dimensionality in Configuration Space</span></a><a class="detail-toc-link depth-h3" href="#article-section-57" data-detail-toc-link="article-section-57"><span>Current Automation Directions</span></a><a class="detail-toc-link depth-h3" href="#article-section-58" data-detail-toc-link="article-section-58"><span>NVIDIA AVO: AI-Autonomous Kernel Generation</span></a><a class="detail-toc-link depth-h3" href="#article-section-59" data-detail-toc-link="article-section-59"><span>Closed-Loop Architecture</span></a><a class="detail-toc-link depth-h2" href="#article-section-60" data-detail-toc-link="article-section-60"><span>The Inference Observability Matrix: A Global View</span></a><a class="detail-toc-link depth-h3" href="#article-section-61" data-detail-toc-link="article-section-61"><span>The Observability Matrix</span></a><a class="detail-toc-link depth-h3" href="#article-section-62" data-detail-toc-link="article-section-62"><span>Instrumentation: Three-Layer Telemetry Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-63" data-detail-toc-link="article-section-63"><span>Closing the Loop: From Metrics to Action</span></a><a class="detail-toc-link depth-h3" href="#article-section-64" data-detail-toc-link="article-section-64"><span>Series Callback</span></a><a class="detail-toc-link depth-h3" href="#article-section-65" data-detail-toc-link="article-section-65"><span>Tool Landscape and Challenges</span></a><a class="detail-toc-link depth-h2" href="#article-section-66" data-detail-toc-link="article-section-66"><span>Verdict: From Black Box to Glass Box</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

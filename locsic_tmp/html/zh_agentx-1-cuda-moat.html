@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考 — Locsic</title>
+  <meta name="description" content="SemiAnalysis 花三百万美元采集真实 Claude Code 轨迹、开源 393 条会话、用 1000+ 芯片实测 agentic 推理。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考 — Locsic" />
+  <meta property="og:description" content="SemiAnalysis 花三百万美元采集真实 Claude Code 轨迹、开源 393 条会话、用 1000+ 芯片实测 agentic 推理。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/agentx-1-cuda-moat/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/agentx-1-cuda-moat/fig1-methodology-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考 — Locsic" />
+  <meta name="twitter:description" content="SemiAnalysis 花三百万美元采集真实 Claude Code 轨迹、开源 393 条会话、用 1000+ 芯片实测 agentic 推理。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/agentx-1-cuda-moat/fig1-methodology-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/agentx-1-cuda-moat/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/agentx-1-cuda-moat/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/agentx-1-cuda-moat/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/agentx-1-cuda-moat/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/agentx-1-cuda-moat/"},"headline":"SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考","description":"SemiAnalysis 花三百万美元采集真实 Claude Code 轨迹、开源 393 条会话、用 1000+ 芯片实测 agentic 推理。","image":["https://locsic.com/media/articles/agentx-1-cuda-moat/fig1-methodology-v2.png","https://locsic.com/media/articles/agentx-1-cuda-moat/fig2-workload-shape-v2.png","https://locsic.com/media/articles/agentx-1-cuda-moat/fig3-frontier-bands.png","https://locsic.com/media/articles/agentx-1-cuda-moat/fig4-moat-layers-v2.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"},{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"}],"citation":["http://recipes.vllm.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/agentx-1-cuda-moat/","datePublished":"2026-08-25T10:53:00.219Z","dateModified":"2026-08-26T06:03:58.196Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考","item":"https://locsic.com/zh/thinking/agentx-1-cuda-moat/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/agentx-1-cuda-moat/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/agentx-1-cuda-moat/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/agentx-1-cuda-moat/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考</h1>
+        <p class="detail-summary js-detail-summary">SemiAnalysis 花三百万美元采集真实 Claude Code 轨迹、开源 393 条会话、用 1000+ 芯片实测 agentic 推理。本文逐层拆解 AgentX 1.0：数据集管线、cache-bust 反作弊回放、投机解码公平性工程、度量体系，以及实测揭出的五课 KV 生命周期工程学；并以数据回答护城河问题：真身已从 CUDA 语法换防为「把新负载变成软件优先级的速度」。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-25</span><span>思考</span><span>41 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a><a href="/zh/observe/future-of-software/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>软件的未来</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="10eb8a03f1ee131490fe0d18bc5da1a5e57ee7196b30b91d4af78e68fa8dde14"><blockquote>
+<p>2026-08-25 · 报告拆解 · 续篇：Groq 3 LPX 量产分析（AgentX 正是那篇里 30×/35× 数字的负载来源）</p>
+</blockquote>
+<p>300 万美元买来的数据，白送了。</p>
+<p>8 月 24 日，Hot Chips 会期，SemiAnalysis 发布 InferenceX v3 与 AgentX 1.0 基准，顺手把语料库（8300 个会话、340 万次请求、6100 亿 token，全部来自真实工作）中抽出的 393 条匿名轨迹开源。1000 多颗芯片的成绩单、70 多个提交到上游的优化 PR，也都摆在了明处。唯独报告标题那个问题：《Agentic 推理时代，CUDA 护城河还守得住吗？》付费墙切在结论之前，免费正文里没有答案。报告原话：「社区有机会就当前真实推理性能得出自己的结论。」</p>
+<p>数据是他们的，判断可以是我们的。本文前四节把 AgentX 1.0 当作工程对象逐层拆开：数据集怎么造、回放怎么防作弊、度量怎么定义、实测揭出什么；后三节给出格局、我们对护城河问题的回答，以及这套基准正在改写的权力结构。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agentx-1-cuda-moat/fig1-methodology-v2.png" alt="AgentX 1.0 方法论：五个环节各堵一类作弊面" loading="lazy" decoding="async" width="3000" height="1073" srcset="/media/articles/agentx-1-cuda-moat/image.locsic-2f5e79bba968934c-640.webp 640w, /media/articles/agentx-1-cuda-moat/image.locsic-2f5e79bba968934c-960.webp 960w, /media/articles/agentx-1-cuda-moat/image.locsic-2f5e79bba968934c-1440.webp 1440w, /media/articles/agentx-1-cuda-moat/fig1-methodology-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AgentX 1.0 方法论：五个环节各堵一类作弊面</figcaption></figure>
+<h2 id="article-section-1">一、数据集拆解：393 条轨迹的来历</h2>
+<p>一份基准的可信度上限，在数据采集的那一刻就定下了。AgentX 的答案是：只收真实工作。</p>
+<p>采集层。 SemiAnalysis 团队自己重度使用编程代理，他们写了一个 HTTP 代理拦截自家 Claude Code 与 Codex 的流量：参与者把 base URL 一改，代理就记录请求与响应的时序、token 计数、会话 ID 和子代理 ID。语料库截至写稿时有 8300 个会话、340 万次请求、6100 亿 token，按 API 计价折合超过 300 万美元。这个采集方式决定了数据的纯度：全部来自真实工作，没有一条为基准而生。</p>
+<p>清洗与入选。 开源子集的入选门槛写在 InferenceX 方法论页：会话至少 20 个请求、Claude Code 版本不低于 2.1.139、并发子代理不超过 10 个。清洗动作包括：剔除 Claude Code 的安全监控请求（auto 模式下的自动调用）和标题生成请求、去重（连接断开时代理可能收到重复请求）、丢弃重建后超过 99 万 token 的输入（贴着 1M 上限裁边）。393 条会话是三层过滤器后的产物。</p>
+<p>分布形状。 清洗后的数据集：输入长度中位数 142k token，输出中位数 444 token，轮间时延（主要是工具执行时间）中位数 3.84 秒，只有约 10% 的轮间隔超过 1 分钟，那部分大概率是代理在等真人回复。三个分布都接近对数正态，393 条会话里 44% 含子代理。这个形状信息量很大：读得多写得少（输入是输出的 320 倍），工具调用节奏是秒级，毫秒级都不到，这意味着基准回放时的「等待窗口」本身就是负载的一部分，服务器的调度器必须在等待期保住会话的缓存。</p>
+<p>一个诚实的警告。 报告特别注明：分布会随 harness 和模型变化：Pi 以注入上下文极少著称，Claude Code 恰好相反；不同模型的 tokenizer 产出 token 数也不同。换句话说，这份数据集刻画的是「Claude Code 一族的负载画像」，直接外推到所有 agentic 场景要打折。报告没有回避这一点。</p>
+<p>匿名化的代价与修补。 轨迹匿名化把内容载荷替换为 64-token 哈希块，回放前必须合成重填：AIPerf 从一个合成编码/工具调用 token 池中确定性采样填入。请求长度、KV 复用模式、时间节奏全部保真，内容是假的。这带来一个技术上的连锁反应：投机解码的草稿模型没见过合成数据，接受率会失真。SemiAnalysis 的解法在下一节。</p>
+<h2 id="article-section-2">二、回放引擎拆解：闭环、反作弊标记与投机解码公平性</h2>
+<p>闭环回放。 AgentX 用 AIPerf（AIPerf 上游在 NVIDIA 的 ai-dynamo 仓库，SemiAnalysis 另持一个 fork，自述理由是「更厂商中立」）做闭环回放：并发的代理客户端各自推进会话，快的配置完成更多请求、遇到略不同的负载混合。每条数据点带完整日志、精度校验和 GitHub Actions 的 CI 出处。开环回放给定固定请求流，闭环回放让服务系统的调度决策影响后续负载：这是真实生产与压测的本质区别。</p>
+<p>cache-bust 标记。 这是整个回放设计里最精巧的一笔。会话在回放中跑完后，回放道（replay lane）从采样器里取下一个会话接着跑。如果不同回放恰好复用同一批会话，缓存命中率会被人为抬高。解法：每次回放生成一个唯一的确定性标记，加在每条独立前缀链的头部：主代理链、全新上下文的子代理链、一次性链都加，分叉的子代理从父链继承标记。同一回放内标记不变（保住 KV 复用模式），跨回放必变（防止假命中）。这个设计同时解决了并发数超过 393 条会话的问题：同一个会话可以多道并行回放，标记保证它们互不送缓存。</p>
+<p>投机解码的公平性。 前节留下的连锁反应在这里收口：合成数据会让投机解码的接受长度失真。SemiAnalysis 与社区合作，让多数开源推理引擎暴露了「强制接受长度」接口；然后对每个模型，用 NVIDIA 的 SPEED-Bench（专门的投机解码评测集）在真实数据上实测接受长度分布，回放时按该分布强制施加。投机解码强的引擎不再能靠合成数据的偶然性占便宜，投机解码弱的引擎也不会被冤枉。这一层公平性工程在公开基准里相当罕见。</p>
+<p>配置纪律。 基准配置跟踪 <a href="http://recipes.vllm.ai" target="_blank" rel="noopener noreferrer">recipes.vllm.ai</a> 和 SGLang cookbook 的上游镜像：测客户真实在用的栈，绕开为跑分特调的镜像。厂商中立的姿态贯穿到工程细节。</p>
+<h2 id="article-section-3">三、度量体系：三轴、TCO 归一与一个诚实的实验指标</h2>
+<p>AgentX 的成绩挂在三个轴上：单用户交互性（每秒输出 token，即 TPOT 的倒数）、p90 首 token 延迟（TTFT）、系统吞吐。三者互相牵制，官方呈现是吞吐×交互性的 Pareto 曲线，TTFT 作为第三维度校验（高吞吐但 TTFT 爆炸的点会被点名）。跨硬件比较用 TCO 归一的性价比和每兆瓦吞吐两个口径，电力约束在 2026 年的算力经济学里已经和钱平起平坐。</p>
+<p>报告还引入了一个实验性指标：端到端归一交互性，定义为 OSL/E2EL（输出长度除以端到端时延）。代入 E2EL = TTFT + OSL×TPOT 后，这个指标在数学上等于交互性本身再加一项正比于 TTFT 的惩罚：它试图把「快出第一个字」和「快出完所有字」压进一个数。报告自己对它的态度值得全文引用级别的诚实：「该指标是实验性的且并不完美，它重度惩罚高 TTFT，也无法捕捉 PD 分离等优化的全部细节。」</p>
+<p>一个数字藏不住一场多轮会话的全部行为，所以可视化层也重做了：每个 Pareto 点背后是数千个跨会话请求、warmup 周期、缓存状态迁移和动态负载，全部可下钻。这套遥测本身就是 70 多个上游 PR 的孵化器：优化的第一步是让问题可见。</p>
+<h2 id="article-section-4">四、系统真相五课：KV 生命周期工程学</h2>
+<p>把 393 条真实轨迹灌进 1000 多颗芯片，测出的第一层结论与芯片无关，与状态管理有关。以下五课每一课都有硬数字。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agentx-1-cuda-moat/fig2-workload-shape-v2.png" alt="agentic 轨迹与固定长度基准的负载形状差异，以及缓存命中真相" loading="lazy" decoding="async" width="3000" height="1228" srcset="/media/articles/agentx-1-cuda-moat/image.locsic-8795694a33d004da-640.webp 640w, /media/articles/agentx-1-cuda-moat/image.locsic-8795694a33d004da-960.webp 960w, /media/articles/agentx-1-cuda-moat/image.locsic-8795694a33d004da-1440.webp 1440w, /media/articles/agentx-1-cuda-moat/fig2-workload-shape-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>agentic 轨迹与固定长度基准的负载形状差异，以及缓存命中真相</figcaption></figure>
+<p>同样的负载、同样的引擎、同样的解码路径，B300 的缓存命中 91%，B200 只有 73%。两代芯片跑出两副面孔，原因不在算力：B300 在 384 并发下的 KV 工作集约 4300 万 token，装得下所以命中（另有 1.36% 落在 DRAM）；B200 的工作集约 2200 万 token，装不下的近 20% 只能走 DRAM 卸载，延迟曲线随之变形。DRAM 卸载还是穿透式写入（每个写进 HBM 的前缀同时写进 DRAM），只有 DRAM 容量达到 HBM KV 的 1.5 到 3 倍时才有正收益。这是第一课：缓存命中是第一生产力，容量决定命中的形状，「配多少内存」从此是一道缓存经济学题。</p>
+<p>命中有了，下一个问题是请求往哪送。数据并行注意力下每个 rank 持有一份私有缓存，把一个 30 万 token 的会话派到不持有它前缀的 rank，代价是什么？全量重算。实测的 DP 注意力配置缓存命中只有 28.8%，理论值 96%，缺口就是路由税。缓存感知路由（会话粘滞、一致性哈希）从可选优化变成必选工程，vLLM router、llm-d、SGLang model gateway、ATOMesh 四家路由器全部为此打了补丁。这是第二课：路由必须知道状态住在哪。</p>
+<p>路由能保住 KV，但新一代模型引入的另一种状态，路由保不住。Qwen3.5 的 GDN（MIT/NVIDIA 研究的门控 DeltaNet，状态占用恒定）、MiniMax 的稀疏注意力、Kimi 的卷积+SSM 层，都在 KV Cache 之外引入 recurrent 状态。两种状态的物理性质相反：滑动窗口尾部可以由邻近 token 重算回来，recurrent 状态丢了只能从头重放整段序列。两个引擎为此重造卸载层：SGLang 的 HiCache 用非对称策略（只卸载贵的全注意力缓存，窗口尾部回程时重算，重建比传输快）；Kimi K3 的分离部署要把 conv+ssm 状态随 KV 一起经 MoRI-IO 传输，否则解码侧拿到的是未初始化的状态。这是第三课：混合架构引入不可重建的状态。</p>
+<p>状态都安顿好了，每一轮的固定成本开始显形。每轮重发全部历史，朴素实现反复对同一 10 万 token 做分词。「只分词新增后缀」这个看似显然的优化是错的：BPE 合并可以跨边界发生，切点处少回滚一个完整 token 就会分叉。TensorRT-LLM 的边界感知方案在 Qwen3.5 轨迹上 1087 次转换全部与全文分词一致，均值 185.1ms 降到 11.3ms。同类税还有：每轮重发请求的载荷序列化（Dynamo 换 MessagePack 后吞吐 +8.1%、TTFT -9.7%，流式响应每 token 一帧的开销则由后继的零拷贝系列承担）、调度器里每步一次的设备到主机长度同步（删掉后消除一个解码气泡）。这是第四课：多轮负载藏着一次性负载测不出的税。</p>
+<p>单点的成本都清完了，最后剩调度器做裁判，而裁判有一只看不见的手。DP 注意力下每个 rank 本地调度注意力、全局参加 MoE 集合通信，被喂了连续 prefill 的 rank 会一直赢「prefill 优先」决策，别的 rank 的解码批次干等。SGLang 加了可配置的解码间隔：每轮 prefill 后强制插入解码轮，DeepSeek V4 Pro 上输出吞吐 +141%，p99 轮间延迟 -97.3%。代价写在数字里：中位 TTFT 从 36.5 秒升到 59 秒。这是第五课：调度从此没有免费午餐，只有显式取舍。</p>
+<p>五课走完这条因果链，指向同一个判断：agentic 推理的瓶颈已经从 kernel 层上移到状态管理层。70 多个上游 PR 里最大的一批，改的全是缓存生存、传输粒度、路由归属这类问题：原报告后半部分实际是一部「KV 生命周期工程学」的现场教材。</p>
+<h2 id="article-section-5">五、成绩单：三层结构</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agentx-1-cuda-moat/fig3-frontier-bands.png" alt="五模型前沿带：谁在哪个区间持有 Pareto 前沿" loading="lazy" decoding="async" width="3000" height="1558" srcset="/media/articles/agentx-1-cuda-moat/image.locsic-63cf268ee8040a54-640.webp 640w, /media/articles/agentx-1-cuda-moat/image.locsic-63cf268ee8040a54-960.webp 960w, /media/articles/agentx-1-cuda-moat/image.locsic-63cf268ee8040a54-1440.webp 1440w, /media/articles/agentx-1-cuda-moat/fig3-frontier-bands.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>五模型前沿带：谁在哪个区间持有 Pareto 前沿</figcaption></figure>
+<p>五个前沿开源模型全部来自中国厂商：DeepSeek V4 Pro、Kimi K3、GLM 5.3、MiniMax M3、Qwen3.5。</p>
+<p>NVIDIA 统治区：GLM 5.3 上（SGLang 栈、150 tok/s/user 档）成本效率最高领先 5 倍，报告原话是「即便竞品芯片白送（托管、电力等运营成本照付），每 token 成本仍然 NVIDIA 更低」；Qwen3.5 上（90 tok/s/user 档）领先 20 倍以上、AMD 零提交，B300 FP4 对 H100 性价比 12 倍；MiniMax M3 的原话是「绝对性地摧毁所有竞争者」，王座由 B300 上的 TensorRT-LLM TP2 持有。</p>
+<p>AMD 亮点区：Kimi K3 上 MI355X 的 ATOM 引擎在 40-60 秒端到端区间性价比胜 GB300 NVL72 的 vLLM；GLM 5.3 上 ATOM 部分区间胜 GB300 NVL72 的 SGLang 甚至 TensorRT-LLM；MiniMax M3 的 FP4 分离部署发布当天可用（R1 时代 AMD 追平用了数月）。边界同样明确：端到端延迟上 ATOM 胜 B200 的 vLLM，胜不过 B300 或 B200 的 SGLang。同一份报告里「白送也赢不回」与「部分区间反超」并存，分界线在引擎与档位。</p>
+<p>系统级发现：MiniMax M3 上单机 B200/B300 的 TCO 归一吞吐反超机架级 GB200/GB300，Dynamo 路由开销随活跃前缀数量与长度增长，机架叙事需要重新论证；H200 老将在低并发仍有性价比；上下文并行零提交（尽管 MiniMax 轨迹 p90 输入 317k）；AMD 少用 CPU 卸载的根因具体到荒诞：hipMemcpyBatchAsync 直到 ROCm 7.14 才存在。另有题外一条：ATOM 赢了基准区间却进不了生产，多数一线实验室因功能缺失不用它，阿里唯一的例外是一个广告业务单元，通义主力团队也不用。</p>
+<h2 id="article-section-6">六、我们的回答：护城河的四层真身</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agentx-1-cuda-moat/fig4-moat-layers-v2.png" alt="护城河的真身：四层结构" loading="lazy" decoding="async" width="3000" height="1740" srcset="/media/articles/agentx-1-cuda-moat/image.locsic-cdf2d6c801fee3c9-640.webp 640w, /media/articles/agentx-1-cuda-moat/image.locsic-cdf2d6c801fee3c9-960.webp 960w, /media/articles/agentx-1-cuda-moat/image.locsic-cdf2d6c801fee3c9-1440.webp 1440w, /media/articles/agentx-1-cuda-moat/fig4-moat-layers-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>护城河的真身：四层结构</figcaption></figure>
+<p>报告免费部分没有回答自己的标题问题。以下框架是我们的综合，材料来自报告。</p>
+<p>报告明说的部分：上下文并行技术部分出自 Nvidia Research，AMD 实现未优化，vLLM 支持矩阵 AMD 后端全线 unsupported，原文直接说这「构成 CUDA 护城河的一部分」；开源栈上 AMD 长上下文多轮路径差距巨大；ATOM 改善显著但生产采用受阻。</p>
+<p>我们在此基础上把护城河拆成四层。第一层是 CUDA 语法与语言生态：语法与工具链对两家都可用，历史上最著名的护城河叙事在这层已经变薄。第二层是并行策略的发明权：长上下文必需的 PCP/DCP 词汇表出自 Nvidia Research（GDN、LatentMoE 是同层的衍生优势），发明者先研究透新负载、工程再跟进，护城河长在论文与 PR 之间。第三层是引擎工程速度：边界感知分词、流水线 KV 传输、缓存感知路由在几个月内密集落地；NVIDIA 侧成果直进 TRT-LLM/Dynamo（生产栈），AMD 侧集中在 ATOM（基准栈）：两边都在快跑，一边的成果进了生产。第四层最宽：上游开源生态本身。「白送论」成立的场景全部落在开源栈上，70 多个 PR 的分工图就是护城河地形图；这句话的另一面是开源协作也能把它填平，AMD 的追赶路径报告已经画好：把 ATOM 优化移植回 vLLM/SGLang 上游。</p>
+<p>所以我们的答案：护城河是真的，但支撑它的主力已经换防，从 CUDA 语法换成「把新负载变成软件优先级的速度」。语法锁定自 CUDA 诞生起就存在，AgentX 测出的差距是最近几个月长出来的。护城河从静态资产变成动态行为，对追赶者是好消息（行为可以学习），也是坏消息（领先者的行为速度同样写在数据里）。</p>
+<h2 id="article-section-7">七、谁定义负载，谁定义市场（附证伪条款）</h2>
+<p>「结论留给社区」这个姿势本身就是 AgentX 与厂商基准的权力差异：数据全公开，结论不垄断。权力的另一面已经发生：一线实验室容量团队消费它的 API，芯片双雄的工程师以它为 north star 提交优化，其中四家模型厂的名字挂在支持名单上。哪些模型入选、哪些负载被回放、哪些指标上墙，每个选择都在影响数千亿美元资本开支的流向。对我们上一篇的悬念，这里有了制度化的下文：NVIDIA 30×/35× 的独立复核有了日程表：报告明说 Rubin 8 月内上 InferenceX。低延迟侧翼也在被收编，站内已有 TileRT 对比 Cerebras、Groq LPU、SambaNova 的专文。</p>
+<p>这篇的判断站在以下反例面前：若 Rubin 独立实测明显低于 NVIDIA 自测口径，「自测是进步、待复核是诚实」要改写为「系统性口径美化」；若数周后的更新文章里 AMD 把 ATOM 优化移植进 SGLang/vLLM 上游，「白送论」开始失效计时；若 MI455X UALoE72 或 TPU 入场即反超，护城河公式要加上互联拓扑一项；若任何提交开始跑上下文并行，发明权层开始瓦解。把判断交给可证伪的日程，是这份报告教给行业的姿势。</p>
+<blockquote>
+<p>延伸阅读：<a href="/thinking/groq3-lpx-full-production/" rel="noopener noreferrer">从独赌到共识：Groq 3 LPX 量产与低延迟推理的八个月</a>（本系列前篇，30×/35× 的口径出处）· <a href="/thinking/subq-three-month-audit/" rel="noopener noreferrer">SubQ 三个月对账</a>（第三方审计方法论的同型练习）</p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/agentx-1-cuda-moat/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/agentx-1-cuda-moat/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考》，Locsic，2026-08-25，https://locsic.com/zh/thinking/agentx-1-cuda-moat/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《SemiAnalysis AgentX 实测拆解：Agent 时代推理的第一次大考》，Locsic，2026-08-25，https://locsic.com/zh/thinking/agentx-1-cuda-moat/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 分钟阅读</span></span>
+                <strong>NVLink 的护城河与裂缝：Scale-Up 互联的开放之战</strong>
+                <em>72 张 GPU 的 MoE 模型里，token 路由的 all-to-all 每步等最慢一跳。微秒级延迟是灾难，百纳秒才是解药。当 GPU 从 8 卡跳到 72、1024、8192 卡，网络从搬数据的管道变成共享内存的背板。本文从 GPU 为什么要互联谈起，拆解 Scale-Up 平面面对的七堵墙、内存语义的五根柱子、NVLink 十年决策、UALink/SUE/EthLink/华为灵衢各自出发点、四种分歧的商业逻辑，以及架构师如何决策域大小与 TCO。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 分钟阅读</span></span>
+                <strong>AI 供应链的物理约束：四重瓶颈与格局重塑</strong>
+                <em>AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/jalapeno-first-results-audit/"><span>上一篇</span><strong>OpenAI 交卷：自研芯片 Jalapeño 首份实测成绩单分析</strong></a><a href="/zh/thinking/groq3-lpx-full-production/"><span>下一篇</span><strong>从独赌到共识：Groq 3 LPX 量产与低延迟推理的八个月</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、数据集拆解：393 条轨迹的来历</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、回放引擎拆解：闭环、反作弊标记与投机解码公平性</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三、度量体系：三轴、TCO 归一与一个诚实的实验指标</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四、系统真相五课：KV 生命周期工程学</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>五、成绩单：三层结构</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>六、我们的回答：护城河的四层真身</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>七、谁定义负载，谁定义市场（附证伪条款）</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-26</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

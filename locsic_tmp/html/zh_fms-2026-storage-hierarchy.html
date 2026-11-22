@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>FMS 2026：存储层级正在被网络化 — Locsic</title>
+  <meta name="description" content="AI 把存储层级从离散的层级变成可共享、可调度的资源网络。FMS 2026 三维度拆解：总线技术（UCIe/CXL 3.2/SCADA）→ 存储介质（介质光谱：HBM4E 到 QLC SSD，HBF 填补空白价格-性能区间）→ 协议演进（cuFile/ICMSP/FDP，GPU 接管存储调度权）。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="FMS 2026：存储层级正在被网络化 — Locsic" />
+  <meta property="og:description" content="AI 把存储层级从离散的层级变成可共享、可调度的资源网络。FMS 2026 三维度拆解：总线技术（UCIe/CXL 3.2/SCADA）→ 存储介质（介质光谱：HBM4E 到 QLC SSD，HBF 填补空白价格-性能区间）→ 协议演进（cuFile/ICMSP/FDP，GPU 接管存储调度权）。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/fms-2026-storage-hierarchy/fig1-spectrum.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="存储" />
+  <meta property="article:tag" content="HBM" />
+  <meta property="article:tag" content="CXL" />
+  <meta property="article:tag" content="FMS" />
+  <meta property="article:tag" content="HBF" />
+  <meta property="article:tag" content="ICMSP" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FMS 2026：存储层级正在被网络化 — Locsic" />
+  <meta name="twitter:description" content="AI 把存储层级从离散的层级变成可共享、可调度的资源网络。FMS 2026 三维度拆解：总线技术（UCIe/CXL 3.2/SCADA）→ 存储介质（介质光谱：HBM4E 到 QLC SSD，HBF 填补空白价格-性能区间）→ 协议演进（cuFile/ICMSP/FDP，GPU 接管存储调度权）。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/fms-2026-storage-hierarchy/fig1-spectrum.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/"},"headline":"FMS 2026：存储层级正在被网络化","description":"AI 把存储层级从离散的层级变成可共享、可调度的资源网络。FMS 2026 三维度拆解：总线技术（UCIe/CXL 3.2/SCADA）→ 存储介质（介质光谱：HBM4E 到 QLC SSD，HBF 填补空白价格-性能区间）→ 协议演进（cuFile/ICMSP/FDP，GPU 接管存储调度权）。","image":["https://locsic.com/media/articles/fms-2026-storage-hierarchy/fig1-spectrum.png"],"inLanguage":"zh-CN","keywords":"存储, HBM, CXL, FMS, HBF, ICMSP, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/","datePublished":"2026-08-11T06:50:08.595Z","dateModified":"2026-08-11T06:50:08.595Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"FMS 2026：存储层级正在被网络化","item":"https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/fms-2026-storage-hierarchy/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/fms-2026-storage-hierarchy/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/fms-2026-storage-hierarchy/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">FMS 2026：存储层级正在被网络化</h1>
+        <p class="detail-summary js-detail-summary">AI 把存储层级从离散的层级变成可共享、可调度的资源网络。FMS 2026 三维度拆解：总线技术（UCIe/CXL 3.2/SCADA）→ 存储介质（介质光谱：HBM4E 到 QLC SSD，HBF 填补空白价格-性能区间）→ 协议演进（cuFile/ICMSP/FDP，GPU 接管存储调度权）。Samsung 封闭整合 vs OCP 开放标准 vs NVIDIA 平台协同三条路线分叉。CXL 大规模部署仍面临结构性阻力。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-11</span><span>思考</span><span>62 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="8f99026ef9d62f14e19ebb2ed955535f4ae6b4e96ef4328d716c4f7f39cf498f"><p>2026 年 8 月 4 日到 6 日，Santa Clara。Flash Memory Summit 的第 20 届。</p>
+<p>这个会议现在叫 Future of Memory &amp; Storage。3500 人、1500 家组织、350 个演讲人、100 个展商。改名不是品牌焕新——是整个行业承认旧的分类体系不够用了。当一个会议同时讨论 HBM 垂直堆叠、NAND 做 TSV 互联、SSD 被 GPU 直接访问、CXL 让内存跨服务器流动，"Flash Memory Summit" 这个名字确实不再准确。</p>
+<p>但改名是表象。FMS 2026 真正的信号，是存储行业对自身架构的一次集体重新定义。过去一年，多个厂商不约而同开始描述一种不同于传统层级模型的存储架构。SK Hynix 和 Sandisk 的新标准 HBF（High Bandwidth Flash）在 HBM 和 SSD 之间插入了一个新介质层。Samsung 用 "open PCIe/CXL fabric architecture" 描述其 CXL 内存模组。NVIDIA 把 cuFile 和 SCADA 组合成 GPU 到 SSD 的直接访问通道。这些信号合在一起指向一个趋势：<strong>存储架构在同时经历两个变化——新的介质层在增加（HBF/zHBM），但层与层之间的硬边界在模糊化（CXL 让内存跨服务器流动、ICMSP 让 SSD 获得内存语义、SCADA 让 GPU 绕过 CPU 直接访问存储）。</strong></p>
+<p>理解这个转向需要三个维度：总线技术（用什么连接）、存储介质（网络上有哪些节点）、协议演进（谁控制调度）。</p>
+<h2 id="article-section-1">一、层级模型的裂缝</h2>
+<p>旧的存储层级模型是线性的：GPU 寄存器 → L2 缓存 → HBM → DDR → SSD。每一层有明确的带宽和延迟边界，数据在层与层之间搬运。这个模型从 1980 年代沿用至今，适合以 CPU 为中心的计算架构。</p>
+<p>AI 推理打破了它。打破的方式不是一层层往上挤，而是同时从三个方向撕裂：</p>
+<p><strong>方向一：内存孤岛被打通。</strong> 传统服务器内存绑定在 CPU 的内存通道和 DIMM 插槽上。一台 8 卡 GPU 服务器的 2TB DRAM 分属两个 CPU socket，彼此 NUMA 跨插槽访问延迟翻倍。当 AI 推理需要 500GB+ 的 KV Cache 空间时，不是总容量不够，而是"够的那些内存分布在错误的节点上"。CXL（Compute Express Link，建立在 PCIe 物理层之上的缓存一致性互联协议）把内存从主板解放出来做成池化资源。FMS 2026 上，Samsung CMM-D、Marvell Structera、澜起科技 MXC 三家 CXL 控制器同时展出——产业链已经接近可部署状态。</p>
+<p><strong>方向二：SSD 不再是"块设备"。</strong> 当 NVIDIA 的 ICMSP（Inference Context Memory Storage Platform）把 SSD 定义为"KV Cache 的正式内存节点"，SSD 的角色从"存文件的容器"变成了"GPU 可以直接寻址的内存扩展"。铠侠 GP1 实现 1000 万 IOPS、512 字节粒度访问——这不是块设备的性能特征，这是内存的性能特征。</p>
+<p><strong>方向三：新的互联接口开始进入存储。</strong> HBF 标准选用了 UCIe（Universal Chiplet Interconnect Express，通用芯粒互联标准）作为与处理器之间的接口——NAND 存储堆叠可以像 HBM 一样直接挂在处理器的封装内接口上。UCIe 不是唯一选择，HBF 联盟选它是因为它有行业共识基础；Samsung 的 zHBM 走的是自己的晶圆键合路线，NVIDIA 的 GPU-Direct SSD 走的是 PCIe。接口在分化，但方向一致：存储介质在往计算单元靠拢。</p>
+<p>三个方向合在一起：内存可以被池化（CXL）、SSD 可以被当内存用（ICMSP）、存储介质可以直接连进封装（UCIe / zHBM）。层级模型的硬边界正在模糊化——介质之间的数据流动不再是"上一层满了溢到下一层"，而是由调度器根据延迟预算和成本约束选择最合适的节点。同时，新的介质层（HBF、zHBM）还在增加，光谱变得更密。层级模型描述不了这种结构。</p>
+<p>Micron 在 FMS 期间给出了一个锚点数据：内存（含 HBM + DRAM + NAND）占 AI 服务器系统价值的比例，已经从三十年前的约 10% 增长到如今的接近 50%<sup class="footnote-ref"><a href="#fn1" id="fnref1" rel="noopener noreferrer">[1]</a></sup>。WSTS 2026 年春季预测全球半导体市场 $1.51 万亿、同比增长 90%，存储芯片增长 249.5%；而 8 月 Q2 更新已将全年预测上调至 $1.655 万亿、同比增长 108%，存储芯片增长率进一步上调至 302%<sup class="footnote-ref"><a href="#fn2" id="fnref2" rel="noopener noreferrer">[2]</a></sup>。三大原厂 2027 年 DRAM 和 HBM 产能已基本被战略客户锁定，NAND 预计 8 月内敲定明年配额<sup class="footnote-ref"><a href="#fn3" id="fnref3" rel="noopener noreferrer">[3]</a></sup>。FMS 官方议程出现了 "The Memory Supercycle 2026–2028"。</p>
+<p>当内存占系统成本一半，当存储芯片年增 302%，这个行业不再是 GPU 的配角。它在重新定义自己的架构。</p>
+<h2 id="article-section-2">二、总线技术：连接方式正在被重写</h2>
+<p>网络化存储的物理基础是总线技术。FMS 2026 上，三个层面的互联技术同时出现了代际跳变。</p>
+<h3 id="article-section-3">封装内：存储介质直接连进处理器</h3>
+<p>HBF 与处理器之间采用 UCIe 接口。这是存储第一次以"封装内标准接口"的形式与处理器连接——之前 NAND 永远在 PCIe 总线的另一端，隔着主机控制器。</p>
+<p>UCIe 的意义在于标准化 chiplet 之间的物理连接：不同厂商制造的芯粒可以通过统一接口实现即插即用，就像 USB 标准化了设备接口。HBF 选择 UCIe，是因为它已经有行业共识基础，未来 HBM、存储堆叠、加速器裸片理论上都可以挂在同一接口体系下。但这不是唯一路线——Samsung 的 zHBM 用晶圆键合技术垂直堆叠在加速器上方，走的是 3D 集成路线；两条路都在缩短存储介质到计算单元的距离，但技术路径不同。</p>
+<h3 id="article-section-4">服务器内：CXL 3.2 从"外挂内存"走向"多主机共享"</h3>
+<p>CXL 的第一个版本解决的是"内存扩容"——给服务器外挂更多 DRAM。到了 CXL 3.2，核心能力变成了"多主机共享内存池"。</p>
+<p>FMS 2026 上 CXL 产业链的状态：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>厂商</th>
+<th>产品</th>
+<th>关键参数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Samsung</td>
+<td>CMM-D MD310</td>
+<td>CXL 3.2 / PCIe 6.0 / 256GB / 72 GB/s / EDSFF E3.S</td>
+</tr>
+<tr>
+<td>Marvell</td>
+<td>Structera 系列</td>
+<td>亚微秒级访问延迟，支持多台主机动态共享内存池</td>
+</tr>
+<tr>
+<td>澜起科技</td>
+<td>MXC CXL 3.2 控制器</td>
+<td>试产阶段，面向 CXL Type 3 内存扩展</td>
+</tr>
+</tbody>
+</table></div>
+<p>CXL 在 AI 场景下的核心价值是解决"搁浅内存"问题。传统服务器内存绑定在 CPU 通道和 DIMM 插槽上，采购按峰值配置。结果是部分节点内存不足、另一部分长期闲置。DDR5 16Gb DRAM 芯片合约价从 2025 年 5 月的 $4.8 涨到 2026 年 5 月的 $37.5，一年涨了 681%。256GB DDR5 服务器内存模组突破 50000 元。在内存这么贵的时候，让它闲置是浪费，让它池化是必须。</p>
+<p>CXL 内存池让多个 CPU 节点共享一组 DRAM 资源——AI 推理中的 KV Cache 是厂商反复强调的目标场景：热数据放 HBM，温数据放 CXL 内存池，冷数据放 SSD。CXL 让这种分层数据流动成为可能，而不需要为每个节点按峰值配置满载内存。</p>
+<h3 id="article-section-5">系统级：GPU 直接管理存储队列</h3>
+<p>NVIDIA 在 FMS 2026 上发布了 SCADA（Scaled, Accelerated Data Access）架构并开源了 cuFile API。这是系统级互联的一次权力转移。</p>
+<p>传统模式下，GPU 读数据必须通过 CPU 调度——CPU 发起 NVMe I/O 请求、从 SSD 读到主机内存、再通过 PCIe 拷贝到 GPU 显存。这套路径在处理 AI 推理产生的大量 512 字节微小请求时，CPU 成为瓶颈：微秒级的延迟被放大，IO 资源率先耗尽。</p>
+<p>SCADA 做的事是让 GPU 通过 cuFile 发起存储 I/O 请求，由 BlueField-4 DPU 负责实际的 NVMe 队列管理——GPU 发请求，BF4 执行，CPU 全程不参与数据搬运。实测数据：在数据分析任务中，SCADA 的速度是 CPU 触发模式的 5.3 倍，据中文媒体报道硬件成本最高可降低 21.7 倍<sup class="footnote-ref"><a href="#fn4" id="fnref4" rel="noopener noreferrer">[4]</a></sup>。在美光展示的参考设计中（注意：这是 FMS 现场的概念验证 demo，使用 H100 GPU，与下文 Vera Rubin / BF4 的量产架构不同），3 颗 H100 GPU 驱动 44 块 PCIe Gen6 SSD，实现 2.3 亿次随机读 IOPS，单台服务器存储吞吐达到 118 GB/s。负责调度的那颗 CPU 在整个过程中几乎空闲<sup class="footnote-ref"><a href="#fn4" id="fnref4:1" rel="noopener noreferrer">[4:1]</a></sup>。</p>
+<p>硬件载体是 NVIDIA 基于 Vera BlueField-4 存储处理器打造的 STX 架构系统，计划 2026 年下半年商用。</p>
+<p>三条总线技术，指向同一个结论：<strong>GPU 正在从 CPU 手中接管存储调度的控制权。</strong> UCIe/zHBM 让封装内的存储直接连到处理器，CXL 让内存池脱离 CPU 独立存在，SCADA 让 GPU 绕过 CPU 直接管理 SSD。CPU 从"数据搬运的必经之路"变成了"一个可以选择性参与的协处理器"。</p>
+<h2 id="article-section-6">三、存储介质：网络上的不同价位节点</h2>
+<p>有了连接基础，下一个问题是：系统里有哪些介质节点？FMS 2026 的答案是——比以往任何时候都多，而且它们之间的边界在模糊化。</p>
+<h3 id="article-section-7">HBM4/HBM4E：封装内最高带宽节点</h3>
+<p>HBM 是延迟最低、带宽最高、单位容量最贵的介质。</p>
+<p>三星在 FMS 2026 上公布了完整路线：HBM4 基于 1c DRAM 工艺 + 4nm 基底裸片，单堆栈 36GB、2048 I/O、带宽达 3300 GB/s；HBM4E 规格更高——单堆栈 64GB、16 层堆叠、带宽 4 TB/s、引脚速率 16 Gbps（比 HBM4 快 20%+），样品已向客户交付<sup class="footnote-ref"><a href="#fn5" id="fnref5" rel="noopener noreferrer">[5]</a></sup>。HBM5 也已进入路线图。</p>
+<h3 id="article-section-8">HBF：介于 HBM 和 SSD 之间的新品类</h3>
+<p>HBF（High Bandwidth Flash，高带宽闪存）是 FMS 2026 最重要的一项新品类发布。</p>
+<p><strong>HBF 是什么：</strong> 把 NAND 闪存芯片用 TSV（Through-Silicon Via，硅通孔）工艺垂直堆叠，再用 UCIe 接口连接处理器。物理形态接近 HBM（垂直堆叠 + 标准化封装接口），但存储介质是 NAND 而非 DRAM。</p>
+<p><strong>关键参数：</strong> 两种容量配置——8 层堆叠和 16 层堆叠，最高 512GB。三个带宽等级——Grade 1 约 0.4 TB/s、Grade 2 约 1.2 TB/s、Grade 3 约 3.0 TB/s。</p>
+<p>NAND 本身的访问延迟比 DRAM 高约一个数量级。HBF 的带宽优势来自极致的并行度——大量 NAND 通道通过 TSV 同时工作，以吞吐换延迟。这使得 HBF 适合对带宽敏感但对延迟容忍度较高的场景（如 KV Cache 的温数据层），而非对延迟极端敏感的热数据路径。</p>
+<p><strong>为什么重要：</strong> HBF 占据了一个此前空白的价格-性能区间（以下价格基于行业估算，HBF 尚未量产）。HBM4 的成本约 $20-40/GB，容量 36-48GB；QLC SSD 约 $0.05-0.10/GB，容量 100+TB。HBF 预估卡在 $2-8/GB、容量 256-512GB 的位置（HBF 尚未量产，价格为行业推测值）——比 HBM 便宜 5-10 倍，比 SSD 快两个数量级。UCIe 接口意味着它可以直接挂在 GPU 封装内，不需要经过 PCIe 总线。</p>
+<p>HBF 标准由 OCP（Open Compute Project）发布，是行业开放标准而非企业私有标准。HBF 联盟已有 Google 和 Tenstorrent 加入。SK Hynix 计划 2027 年下半年推出 Grade 1 产品。</p>
+<h3 id="article-section-9">zHBM：Samsung 的 3D 集成路线</h3>
+<p>Samsung 在 FMS 2026 上展出了 zHBM 概念模型。与传统 HBM 和 AI 加速器并排放置不同，zHBM 通过先进晶圆键合技术将 HBM 垂直堆叠在 AI 加速器正上方。据三星介绍，该系统性能预计达 HBM5 的 8 倍，内存密度提升超 10 倍，能效提高 3 倍，热阻降低逾 50%。</p>
+<p>zNAND-O 是 Samsung 面向端侧 AI 的方案——用 TSV 工艺把 NAND 垂直堆叠（4 层/8 层），兼顾高空间效率、低延迟与 I/O 性能。量产时间待定。</p>
+<p>Samsung 的路线逻辑很清楚：它同时掌握 DRAM、NAND、晶圆代工和先进封装，是业内唯一的 IDM（集成器件制造商）。zHBM + zNAND-O + V10 + HBM4E + LPDDR5X-PIM（存内计算）+ 企业级 SSD，构成端到端封闭方案。</p>
+<h3 id="article-section-10">CXL 内存池：解决搁浅内存</h3>
+<p>CXL 内存池是"共享 DRAM 节点"。它不属于任何一台服务器，而是被多台主机按需分配。Samsung CMM-D MD310 支持 CXL 3.2 和 PCIe Gen6，提供 256GB 容量、72 GB/s 带宽，采用 EDSFF E3.S 形态。Marvell Structera 更进一步——通过 CXL 交换机提供亚微秒级访问延迟的共享内存池，容量达数十 TB 级。</p>
+<h3 id="article-section-11">GPU-Direct SSD：SSD 变成内存节点</h3>
+<p>铠侠 GP1 在 FMS 2026 上拿到 Best of Show 奖。GP1 是 PCIe 6.0 NVMe SSD，专为 GPU 直接访问优化：1000 万 IOPS、512 字节访问粒度、50 DWPD（厂商公布）<sup class="footnote-ref"><a href="#fn6" id="fnref6" rel="noopener noreferrer">[6]</a></sup>。</p>
+<p>NVIDIA 的 ICMSP 给 GP1 这类 SSD 提供了架构框架。ICMSP 定义了一个"G3.5 层"——以太网连接的闪存层，专为 KV Cache 优化，充当 AI Pod 的长期记忆。一个 Vera Rubin SuperPod 的 BF4 机架包含 16 个 2U 存储机箱，每个机箱 4 个 BlueField-4 存储单元，总计 64 个 BF4 + 9600TB NVMe SSD。BlueField-4 DPU 负责加速 KV I/O 和控制平面，通过 Spectrum-X 以太网和 NVMe-oF 协议提供 RDMA 连接。</p>
+<p>ICMSP 的核心创新是一种运行在 BlueField-4 存储控制器上的专用 FTL（Flash Translation Layer，闪存转换层）软件，将 KV Cache 内存寻址转换为基于存储的寻址——对下发标准 NVMe 命令，对上暴露 KV Cache 寻址接口。这意味着 SSD 硬件本身不需要定制，智能在 DPU 层完成：它知道哪些数据属于同一个 attention head、哪些数据属于同一个 prefix cache 命名空间——512 字节粒度的访问、按 attention head 组织数据、按 prefix cache 命名空间管理生命周期。</p>
+<p>效果数据：多轮 Agent 推理的首字响应时间（TTFT）缩短 82.7%，系统物理内存节省 67%<sup class="footnote-ref"><a href="#fn4" id="fnref4:2" rel="noopener noreferrer">[4:2]</a></sup>。</p>
+<h3 id="article-section-12">NAND 介质迭代：容量层的物理基础</h3>
+<p>fabric 的最底层是高容量、低成本的存储介质。NAND 闪存的层数竞赛仍在继续，但关键变化不在数字，而在制造方式。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>厂商</th>
+<th>代际</th>
+<th>层数</th>
+<th>架构要点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Samsung</td>
+<td>V10 BV-NAND</td>
+<td>400+</td>
+<td>Bonding V-NAND：存储单元和外围电路分晶圆制造再垂直键合，绕过单晶圆堆叠瓶颈，密度 +58%</td>
+</tr>
+<tr>
+<td>SK Hynix</td>
+<td>V10 4D NAND</td>
+<td>375</td>
+<td>首次公开展示实物晶圆，每瓦性能提升 2.5 倍，明年初量产企业级 SSD</td>
+</tr>
+<tr>
+<td>Kioxia/Sandisk</td>
+<td>BiCS10</td>
+<td>332 active</td>
+<td>CBA（CMOS 直接键合至阵列），37 Gb/mm² 面密度，QLC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bonding V-NAND / CBA 代表的是制造方式的代际跳变——不再靠单晶圆上无止境堆叠，而是分别制造再合体。这和先进封装领域 CoWoS / FOPLP 的逻辑一致：当单一技术路线逼近物理极限，用集成方式绕过去。</p>
+<h3 id="article-section-13">介质图谱：不是层级，是光谱</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/fms-2026-storage-hierarchy/fig1-spectrum.png" alt="存储介质光谱：从 HBM 到 QLC SSD" loading="lazy" decoding="async" width="2550" height="1343" srcset="/media/articles/fms-2026-storage-hierarchy/image.locsic-4e8ebad4e6748b3f-640.webp 640w, /media/articles/fms-2026-storage-hierarchy/image.locsic-4e8ebad4e6748b3f-960.webp 960w, /media/articles/fms-2026-storage-hierarchy/image.locsic-4e8ebad4e6748b3f-1440.webp 1440w, /media/articles/fms-2026-storage-hierarchy/fig1-spectrum.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>存储介质光谱：从 HBM 到 QLC SSD</figcaption></figure>
+<p>把这些介质放在一起看：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>介质</th>
+<th>接口</th>
+<th>带宽</th>
+<th>容量</th>
+<th>$/GB</th>
+<th>延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM4E</td>
+<td>封装内</td>
+<td>4 TB/s</td>
+<td>64GB</td>
+<td>$30-50</td>
+<td>~100ns</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>封装内</td>
+<td>3300 GB/s</td>
+<td>36-48GB</td>
+<td>$20-40</td>
+<td>~150ns</td>
+</tr>
+<tr>
+<td>HBF Grade 3</td>
+<td>UCIe</td>
+<td>3.0 TB/s</td>
+<td>512GB</td>
+<td>$4-8（推测）</td>
+<td>~低μs</td>
+</tr>
+<tr>
+<td>HBF Grade 1</td>
+<td>UCIe</td>
+<td>0.4 TB/s</td>
+<td>256GB</td>
+<td>$2-4（推测）</td>
+<td>~数μs</td>
+</tr>
+<tr>
+<td>CXL 内存池</td>
+<td>CXL 3.2</td>
+<td>72 GB/s</td>
+<td>256GB×N</td>
+<td>$3-6（DDR5 + 控制器溢价）</td>
+<td>亚μs</td>
+</tr>
+<tr>
+<td>GPU-Direct SSD</td>
+<td>PCIe 6.0 + SCADA</td>
+<td>10M+ IOPS</td>
+<td>TB 级</td>
+<td>$0.5-2</td>
+<td>~10μs</td>
+</tr>
+<tr>
+<td>QLC SSD</td>
+<td>PCIe 6.0</td>
+<td>GB/s 级</td>
+<td>100+ TB</td>
+<td>$0.05-0.10</td>
+<td>~100μs</td>
+</tr>
+</tbody>
+</table></div>
+<p>延迟从纳秒到百微秒连续分布，价格从 $50/GB 到 $0.05/GB 跨越三个数量级。介质之间的关系不是"上一层满了溢到下一层"，而是"调度器根据延迟预算和成本约束选择最合适的节点"。HBF 卡在 $2-8/GB 这个此前不存在的区间，就是这个光谱上新增的一个点。</p>
+<h2 id="article-section-14">四、协议演进：谁控制调度接口</h2>
+<p>物理连接和介质节点都有了。但谁来决定一段数据放在哪个介质上？谁来控制数据的搬运？这是协议层的竞争。</p>
+<p>FMS 2026 暴露了三条正在交错的协议线。</p>
+<h3 id="article-section-15">cuFile + SCADA：GPU 接管存储调度</h3>
+<p>NVIDIA 开源 cuFile API 并发布 SCADA 架构，本质上是把存储调度的控制权从操作系统内核搬到 GPU 侧。</p>
+<p>传统存储协议栈：应用 → 系统调用 → VFS → 文件系统 → 块设备层 → NVMe 驱动 → SSD。这条链路的设计假设是 CPU 主导 I/O。SCADA 把它截短了：GPU → cuFile → SCADA → NVMe 队列 → SSD。CPU 不在路径上。</p>
+<p>这不只是性能优化，是架构权力的转移。当 GPU 直接管理 NVMe 队列，传统的文件系统语义（open/read/write/close）就不再是唯一的数据访问方式。GPU 可以用更原语级的接口直接寻址存储位置——这对 KV Cache 这种"不需要文件名、只需要键值寻址"的场景来说，去掉了一层不必要的抽象。</p>
+<p>NVIDIA 同步拉来 Google、Intel、Meta 作为首批维护者，联合 40 多家存储厂商发起 Storage-Next 倡议。核心议题是：当 GPU 取代 CPU 成为存储访问主体，SSD 该怎么适配？重点优化 512 字节扇区的读写表现——传统 SSD 的最小管理单元（物理页）已达 8-16KB，而 KV Cache 的单次访问可能只有 512 字节——这意味着一次有效的 512 字节读取要搬动 16-32KB 物理数据，实际读取放大可能超过 30 倍。Intel 已加入开源组织并参与代码维护。cuFile 和 SCADA 从 NVIDIA 私有技术升级为行业通用标准。</p>
+<h3 id="article-section-16">ICMSP：SSD 获得内存语义</h3>
+<p>如果说 cuFile/SCADA 改变了 GPU 访问 SSD 的方式，ICMSP 则改变了 SSD 理解数据的方式。</p>
+<p>传统 SSD 的 FTL 管理 LBA（Logical Block Addressing，逻辑块寻址）到物理页的映射。它不知道也不关心块里装的是什么数据。ICMSP 的专用 FTL 把 KV Cache 的语义引入了存储层：它知道哪些数据属于同一个 attention head、哪些数据属于同一个 prefix cache 命名空间、哪些数据可以被安全驱逐。</p>
+<p>这意味着 SSD 从"通用块设备"变成了"推理专用内存节点"。数据组织方式从"块序列"变成了"KV 表 + 生命周期标签"。寻址粒度从 4KB 变成了 512 字节。访问模式从"文件读写"变成了"内存寻址"。</p>
+<h3 id="article-section-17">NVMe FDP：行业标准的数据放置</h3>
+<p>在 NVIDIA 推动 cuFile/SCADA 的同时，标准组织（NVMe 工作组）在推 FDP（Flexible Data Placement）。FDP 让 host 显式标记数据的放置位置和属性——比如 checkpoint 数据写入 SLC 层做 burst buffer，热数据写入 TLC 层做高性能访问，冷数据下沉到 QLC 层。</p>
+<p>FDP 和 cuFile 不在同一层——cuFile 定义 GPU 如何发起存储访问，FDP 定义 SSD 如何安排数据放置。两者互补而非竞争。真正的竞争在于：NVIDIA 想让 cuFile 成为 GPU 访问存储的事实标准（像 CUDA 之于计算），而标准组织希望存储接口保持厂商中立。</p>
+<h3 id="article-section-18">核心判断：控制调度接口的人定义规则</h3>
+<p>三条协议线的竞争指向一个判断：<strong>存储架构的价值重心正在从介质层（介质是可替换的）转向调度层（调度决定了谁的话语权最大）。</strong></p>
+<p>NVIDIA 清楚这一点。它的策略是：cuFile 定义 GPU→SSD 的访问标准，ICMSP 定义 SSD 内部的 KV Cache 管理语义，Storage-Next 倡议定义下一代存储设备的行业规范。三条线合在一起，NVIDIA 在试图成为存储调度层的事实标准制定者。</p>
+<p>和它在计算层做 CUDA + UALink 观察员的策略完全一致。控制调度接口的人定义规则——这个判断依然成立。</p>
+<h2 id="article-section-19">五、产业分叉：三条路线的博弈</h2>
+<p>把信号拼在一起，FMS 2026 暴露了一个产业级分叉：不同厂商对存储架构的构建路径有根本分歧。</p>
+<h3 id="article-section-20">Samsung：封闭整合路线</h3>
+<p>Samsung 同时掌握 DRAM、NAND、晶圆代工和先进封装，是业内唯一的 IDM。它的路线是端到端封闭：zHBM（垂直堆叠 HBM）+ zNAND-O（TSV NAND 堆叠）+ V10 BV-NAND + HBM4E + LPDDR5X-PIM + 企业级 SSD，构成私有全栈。</p>
+<p>优势：能做别人做不了的集成（zHBM 性能达 HBM5 的 8 倍、密度超 10 倍）。
+劣势：封闭路线历史上常输给开放联盟。zHBM 计划 2029 年量产，比 HBF 晚 12-18 个月。</p>
+<h3 id="article-section-21">OCP / HBF 联盟：开放标准路线</h3>
+<p>SK Hynix + Sandisk 主导，OCP 发布，Google 和 Tenstorrent 加入。HBF 标准从启动到发布只用了 6 个月——这是开放联盟的速度优势。</p>
+<p>路线逻辑：不追求私有集成，而是定义开放标准让多厂商跟进。HBF 用 UCIe 通用接口、NAND 做介质、OCP 做生态。规格保守（Grade 1 最高 0.4 TB/s），但标准化带来的生态势能可能后发制人。</p>
+<h3 id="article-section-22">NVIDIA：平台协同路线</h3>
+<p>NVIDIA 不造介质（不造 HBM、不造 NAND），但它定义调度规则。cuFile + SCADA + ICMSP + Storage-Next 倡议——NVIDIA 在存储调度层的位置，和它在计算层做 CUDA 的位置一样：不做硬件，做规则。</p>
+<p>铠侠 GP1 的 NVIDIA 专场是信号：GPU-Direct SSD + ICMSP 的组合让 NVIDIA 拥有了从计算到存储的完整垂直整合叙事。但它没有 DRAM 产能，没有 NAND 产能，需要依赖合作伙伴。</p>
+<h3 id="article-section-23">镜像计算行业</h3>
+<p>Samsung 封闭整合 ≈ Apple 的垂直整合；OCP/HBF 开放标准 ≈ UALink 联盟；NVIDIA 平台协同 = NVIDIA 自己在计算层的策略——控制调度接口，不碰介质制造。</p>
+<p>NVIDIA 在存储层的策略更复杂——它同时在两边下注。cuFile/ICMSP 是 NVIDIA 自己的存储接口护城河，和 HBF 联盟没有直接关系。这意味着 NVIDIA 在存储架构中扮演了"规则制定者"（cuFile 定义 GPU-SSD 接口标准）和"生态参与者"（在 HBF 联盟外保持独立）两个角色。</p>
+<p>中国产业链方面，FMS 2026 floor plan 覆盖完整链条：YMTC（NAND 原厂）、DapuStor/Memblaze/Longsys（企业级 SSD）、InnoGrit/YEESTOR/Silicon Motion（SSD 控制器）、澜起科技（CXL 3.2 控制器试产）、ScaleFlux（计算型存储 + Gen6 + CXL 三线）、GigaDevice（存储芯片）。ByteDance 出现在 speaker 列表中意味着中国 CSP 不只是买方，开始参与存储技术方向讨论。</p>
+<h2 id="article-section-24">六、NAND、接口和 Checkpoint 工程</h2>
+<p>以下信号方向重要但属于渐进升级，集中处理。</p>
+<p><strong>PCIe Gen6 SSD 量产开始。</strong> 铠侠 CM10、ScaleFlux FC6116、铠侠 GP1 都是 Gen6 产品。主控竞速加速：Marvell Bravera SC6、慧荣 MonTitan SM8466、群联 PS5303-X3 均推出 PCIe 6.0 方案，主控标称顺序读取达 28 GB/s（Marvell Bravera SC6、慧荣 SM8466）。Gen7 已进议程（CDFP X16 线缆、PCIe L0p 电源分析）。</p>
+<p><strong>QLC 企业级 SSD + Checkpoint 分层。</strong> 铠侠 LC9 245.76TB QLC NVMe SSD 展出。美光 6600 ION 单盘 245TB、DapuStor R6060 在 FMS 2026 展出 E2 形态 512TB 版本（原 E3.L/E1.L 形态最大 245TB）。AI 数据中心的 checkpoint、向量库、冷数据需要巨大容量，QLC 不再只是"便宜消费盘"标签。单盘容量突破 245TB 后，高性能 SSD 主控功耗突破 45W，板载冷板式液冷在 EDSFF（E1.S/E3.S）形态下从选配变成行业标准。</p>
+<p>Checkpoint 场景催生了 SLC + QLC 异构分层的工程标准解法：</p>
+<ul>
+<li><strong>Burst Phase</strong>：Checkpoint 触发时，数据全速写入 SLC 层（或 SSD 内部 pSLC 区域），GPU 快速解除冻结恢复计算</li>
+<li><strong>Destaging Phase</strong>：GPU 恢复训练后，后台将 SLC 数据以大块顺序写方式下沉至 QLC 层，写放大接近 1.0，最大程度延长 QLC 寿命</li>
+<li><strong>Recovery Phase</strong>：故障恢复时从 QLC 层读取 Checkpoint，QLC 读性能与 TLC 接近，恢复速度快</li>
+</ul>
+<p>GPU 太贵——写入每多 1 分钟，几千张 GPU 就白烧 1 分钟电费。SLC+QLC 分层从"可选优化"变成了万卡集群的"必须做"。</p>
+<h2 id="article-section-25">七、预判</h2>
+<h3 id="article-section-26">预判一：HBF 比 zHBM 先到市场</h3>
+<p>SK Hynix 将在 2027 年下半年推出 HBF Grade 1 产品（8 层堆叠，约 0.4 TB/s，256GB），比 Samsung zHBM 的 2029 年量产早 12-18 个月。开放标准的先发优势会吸引更多厂商跟进 HBF 联盟。验证窗口：2027 年 Q3。</p>
+<h3 id="article-section-27">预判二：GPU-Direct SSD + ICMSP 在 2027 年进入 NVIDIA 参考设计</h3>
+<p>铠侠 GP1 的 NVIDIA 专场是信号。ICMSP 已经把 TTFT 降了 82.7%——如果 NVIDIA 在 2027 年的 roadmap 中把 GPU-Direct SSD 列为可选内存扩展层、把 ICMSP 纳入推理框架默认支持，这个架构从"铠侠+Solidigm 独家"变成"行业标配"。验证窗口：2027 年 GTC。</p>
+<h3 id="article-section-28">预判三：CXL 内存池的大规模部署仍然面临结构性阻力</h3>
+<p>FMS 2026 上 CXL 产业链看起来接近可部署——控制器试产、交换芯片量产、内存模组系统验证。但从"产业链准备好"到"超大规模 CSP 在生产环境大规模使用"之间，还有几个结构性问题没有答案。</p>
+<p>首先是 CPU 厂商的意愿。CXL 把内存从 CPU 控制下解放出来做池化，等于削弱了 CPU 的平台锁定。Intel 和 AMD 对 CXL 内存池化的支持一直半心半意——支持协议但不积极推生态。</p>
+<p>其次是软件栈。操作系统对 CXL 内存池的 hot-plug、NUMA affinity、page migration 支持还在早期。大规模生产部署需要内核层面的深度适配，不是插上模组就能用。</p>
+<p>第三是 NVIDIA 不推 CXL。NVIDIA 推的是 ICMSP/SCADA（GPU 直接管存储），不是 CXL（CPU 管远端内存）。在 AI 推理负载中，GPU 直接寻址存储的路线比 CPU 中转的 CXL 更强势。CXL 的主场可能不在 AI 推理，而在传统数据库和虚拟化场景。</p>
+<p>更务实的判断：CXL 内存池在 2027 年可能进入小规模生产验证（少数 CSP 的非 AI 负载），但"超大规模 CSP 在 AI 推理中大规模使用 CXL"还缺乏足够的结构性驱动力。验证窗口：2027 年底前是否有 CSP 公开 CXL 内存池在 AI 负载上的生产数据——如果没有，说明这条路比行业预期的更慢。</p>
+<h3 id="article-section-29">开放问题</h3>
+<ul>
+<li><strong>HBF 联盟扩员</strong>：NVIDIA、AMD、Meta 会不会加入？如果 NVIDIA 加入，HBF 标准的生态势能将质变。但 NVIDIA 可能选择不加入——保持 cuFile 独立性比加入任何存储标准联盟更符合它的平台战略</li>
+<li><strong>调度软件之争</strong>：硬件有了，但操作系统和推理框架的自动分层调度能力还没跟上。NVIDIA 的 cuFile + ICMSP 在抢这个位置。标准组织（SNIA/NVMe）也在推 NVMe FDP 等数据放置标准。两条线在竞争：NVIDIA 想做封闭平台，行业标准想做开放抽象。这和 CUDA vs SYCL/OpenCL 的竞争结构如出一辙</li>
+</ul>
+<h2 id="article-section-30">与我们的接力</h2>
+<ul>
+<li><a href="/zh/thinking/kv-cache-scheduling-7-percent/" rel="noopener noreferrer">推理经济学篇三：KV Cache 调度工程</a>讨论了"压缩到 7% 之后怎么办"——FMS 2026 给出了硬件层答案：CXL 内存池和 GPU-Direct SSD 做分层管理，NVIDIA ICMSP 把 SSD 变成 KV Cache 的正式内存节点</li>
+<li><a href="/zh/thinking/storage-supercycle-ramageddon/" rel="noopener noreferrer">存储超级周期：RAMageddon</a>预判 AI 推理将重写存储层级——FMS 2026 用 HBF 标准和网络化的存储架构确认了这个判断。存储芯片增长率从春季预测的 249.5% 上调至 302%</li>
+<li><a href="/zh/thinking/inference-pricing-physics-floor/" rel="noopener noreferrer">推理经济学篇一：推理定价拆解</a>从物理成本倒推推理定价——Micron"内存占系统价值 50%"意味着推理成本的主要变量正从 GPU 算力转向内存和存储带宽</li>
+<li><a href="/zh/thinking/agent-storage-paradigm/" rel="noopener noreferrer">Agent 存储范式：FMS 三年风向迁移</a>预判 KV Cache 将变成跨层级存储对象、Agent 将产生随机 IOPS 压力——FMS 2026 用 GP1（1000 万 IOPS、512 字节粒度）和 ICMSP 直接验证了这两个判断</li>
+</ul>
+<p>FMS 改名了。当一个会议的名字都装不下它讨论的内容，这个行业正在经历的不是产品周期，是架构重写。而这次重写的核心，是存储层级正在变成一张可以共享、可以调度的网。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 FMS 2026 官方议程及公开报道、Samsung/SK Hynix/Kioxia/Micron/NVIDIA 官方新闻稿与产品页面、WSTS 2026 春季预测及 Q2 更新、OCP 发布的 HBF 规范文档撰写。不构成投资建议。文中数据截至 2026 年 8 月 9 日。</p>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>德意志银行 FMS 2026 期间与 Micron 管理层会晤研报（2026-08-06），数据中心高级副总裁 Jeremy Werner。 <a href="#fnref1" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>WSTS（世界半导体贸易统计组织）2026 年 6 月春季预测；2026 年 8 月 Q2 更新将全年预测上调至 $1.655 万亿，存储芯片增长率进一步上调至 302%。 <a href="#fnref2" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>东方财富 2026-08-04 报道引用产业链信源。 <a href="#fnref3" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn4" class="footnote-item"><p>NVIDIA/Solidigm/AIC 联合发布数据，属厂商公布结果，待独立 benchmark 验证。ICMSP 架构细节及 82.7%/67% 数据来源于 FMS 2026 技术演讲 PPT；SCADA 性能数据来源于 NVIDIA FMS 2026 keynote。截至撰稿时未见独立 benchmark。 <a href="#fnref4" class="footnote-backref" rel="noopener noreferrer">↩︎</a> <a href="#fnref4:1" class="footnote-backref" rel="noopener noreferrer">↩︎</a> <a href="#fnref4:2" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn5" class="footnote-item"><p>Samsung 官方产品页面列出 HBM4E 规格（64GB/16H/4 TB/s/16 Gbps），未标注样品出货月份。同花顺财经 2026-08-07 报道称 SK Hynix 于 6 月向客户交付 12 层 HBM4E 样品。 <a href="#fnref5" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn6" class="footnote-item"><p>GP1 的 50 DWPD 数据来自 FMS 2026 期间厂商公布材料，铠侠官方获奖新闻稿未列此项参数。 <a href="#fnref6" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《FMS 2026：存储层级正在被网络化》，Locsic，2026-08-11，https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《FMS 2026：存储层级正在被网络化》，Locsic，2026-08-11，https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 分钟阅读</span></span>
+                <strong>当 SSD 变成内存：AI 推理正在重写存储层级</strong>
+                <em>2026 年上半年，三个事实摆在一起看，矛盾尖锐得很难忽视。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-storage-paradigm-reassessment/">
+                <span class="related-card-meta"><time datetime="2026-08-11">2026-08-11</time><span>53 分钟阅读</span></span>
+                <strong>Agent 存储范式重估：FMS 2026 之后，推演变成了产品</strong>
+                <em>一个月前的四阶段框架用 FMS 2026 实际产品验证和修正。阶段三和阶段四在同时发生。总线维度深度推演：CPU 主导→GPU+DPU 主导的三条新路径对 Agent 部署的影响。ICMSP/Mooncake/DualPath 多路线并列。NAND 物理推演链从 512B 写到 WAF 恶化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-storage-paradigm/">
+                <span class="related-card-meta"><time datetime="2026-07-17">2026-07-17</time><span>23 分钟阅读</span></span>
+                <strong>当存储变成 Agent 的工作记忆：FMS 三年风向迁移与技术路线推演</strong>
+                <em>Agent 存储范式分析：KV Cache 跨层级化、Agent 随机 IOPS 压力、四阶段演进框架。FMS 2026 已验证核心预判，框架已修正。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/storage-supercycle-ramageddon/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>4 分钟阅读</span></span>
+                <strong>RAMageddon：AI 数据中心的内存饥荒与存储超级周期</strong>
+                <em>AI 推理将重写存储层级。HBM 利润率超 GPU，NAND 弹性最大，中国两有一缺。FMS 2026 已验证存储层级重写判断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/agent-storage-paradigm-reassessment/"><span>上一篇</span><strong>Agent 存储范式重估：FMS 2026 之后，推演变成了产品</strong></a><a href="/zh/thinking/harness-self-evolution/"><span>下一篇</span><strong>Harness 能不能自己进化？</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">存储</span><span class="tag">HBM</span><span class="tag">CXL</span><span class="tag">FMS</span><span class="tag">HBF</span><span class="tag">ICMSP</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、层级模型的裂缝</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、总线技术：连接方式正在被重写</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>封装内：存储介质直接连进处理器</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>服务器内：CXL 3.2 从&quot;外挂内存&quot;走向&quot;多主机共享&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>系统级：GPU 直接管理存储队列</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>三、存储介质：网络上的不同价位节点</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>HBM4/HBM4E：封装内最高带宽节点</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>HBF：介于 HBM 和 SSD 之间的新品类</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>zHBM：Samsung 的 3D 集成路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>CXL 内存池：解决搁浅内存</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>GPU-Direct SSD：SSD 变成内存节点</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>NAND 介质迭代：容量层的物理基础</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>介质图谱：不是层级，是光谱</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>四、协议演进：谁控制调度接口</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>cuFile + SCADA：GPU 接管存储调度</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>ICMSP：SSD 获得内存语义</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>NVMe FDP：行业标准的数据放置</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>核心判断：控制调度接口的人定义规则</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>五、产业分叉：三条路线的博弈</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Samsung：封闭整合路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>OCP / HBF 联盟：开放标准路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>NVIDIA：平台协同路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>镜像计算行业</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>六、NAND、接口和 Checkpoint 工程</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>七、预判</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>预判一：HBF 比 zHBM 先到市场</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>预判二：GPU-Direct SSD + ICMSP 在 2027 年进入 NVIDIA 参考设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>预判三：CXL 内存池的大规模部署仍然面临结构性阻力</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>开放问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-30" data-detail-toc-link="article-section-30"><span>与我们的接力</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

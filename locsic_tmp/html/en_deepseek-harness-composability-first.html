@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Laws Before Code: DeepSeek Harness and Composability-First Design — Locsic</title>
+  <meta name="description" content="A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Laws Before Code: DeepSeek Harness and Composability-First Design — Locsic" />
+  <meta property="og:description" content="A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/deepseek-harness-composability-first/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/deepseek-harness-composability-first/en-fig1-config-vs-composable.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Laws Before Code: DeepSeek Harness and Composability-First Design — Locsic" />
+  <meta name="twitter:description" content="A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/deepseek-harness-composability-first/en-fig1-config-vs-composable.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/deepseek-harness-composability-first/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/deepseek-harness-composability-first/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/deepseek-harness-composability-first/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/deepseek-harness-composability-first/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/deepseek-harness-composability-first/"},"headline":"Laws Before Code: DeepSeek Harness and Composability-First Design","description":"A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws.","image":["https://locsic.com/media/articles/deepseek-harness-composability-first/en-fig1-config-vs-composable.png","https://locsic.com/media/articles/deepseek-harness-composability-first/en-fig2-lineage-30y.png","https://locsic.com/media/articles/deepseek-harness-composability-first/en-fig3-harvest-decision.png"],"inLanguage":"en","keywords":"AI 基础设施, The Future of Software, Software, Developer Tools, AI Coding, Work Surface, Verification, AI Reshapes Work, AI, Agent, ResearchStudio, Loop Engineering","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://github.com/deepseek-ai/deepseek-harness"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/deepseek-harness-composability-first/","datePublished":"2026-08-18T00:56:49.036Z","dateModified":"2026-08-18T00:56:49.036Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Laws Before Code: DeepSeek Harness and Composability-First Design","item":"https://locsic.com/thinking/deepseek-harness-composability-first/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/deepseek-harness-composability-first/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/deepseek-harness-composability-first/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/deepseek-harness-composability-first/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Laws Before Code: DeepSeek Harness and Composability-First Design</h1>
+        <p class="detail-summary js-detail-summary">A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws. DSH does not shrink the composition space; it algebrizes every composition dimension. Most teams need not fork—the laws transplant wholesale, and this piece provides the harvest list and a three-way decision tree.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-18</span><span>Thinking</span><span>55 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="21c84d61f60d66022caa62c580230ff63e8fcc1bebef5e3067112616d39bce09"><blockquote>
+<p>When any two plugins meet, who decides? Most frameworks answer: "check the registration order." DeepSeek Harness answers with a set of laws you can write into a code-review checklist.</p>
+</blockquote>
+<p>This is the third piece in the DSH series. The first covered the competitive landscape; the second dissected the engineering structure of the source tree. This one answers a more fundamental question: when we call a framework "plugin-based," what exactly are we demanding? Agent systems fear this question more than traditional software does, because an agent's workload is composition-dense by nature—loops, tools, policies, memory, sandboxes, UI. Every layer invites outside hands, and every hand can step on another.</p>
+<h2 id="article-section-1">Prologue: Three Failure Modes of Compositional Runaway</h2>
+<p>Late on the night of August 13, DeepSeek open-sourced Harness under MIT. Within three days stars hit 39.7K. Beneath the noise, a quieter fact deserves more attention: in this 219-package repository, how any two third-party components compose has an actual answer. Most systems that claim to be plugin-based compose by luck.</p>
+<p>Start with three common failure modes. These are not straw men—they are the walls almost every plugin-based system hits in its second year.</p>
+<p>Failure mode one: hooks arm-wrestling. Two extensions both need to modify the same request: one injects retrieval results into the context, the other redacts sensitive information. The framework provides priority-ranked hooks, so the executed outcome depends on registration order. If redaction runs first, injected content slips past it; if injection runs first, users report "after redaction the model can no longer see key information." The maintainer's answer: "try adjusting the load order." This class of issue never finishes closing, because the conflict has no semantics, only timing. Switch machines, change one config, and the result flips. Whoever fixes the bug can only pray the reproduction environment doesn't change.</p>
+<p>Failure mode two: deep-merge hell. Configuration has four layers: framework defaults, distribution presets, the user directory, and command-line arguments. After a deep merge, no one can mechanically answer which layer a field's final value came from. You changed it and nothing happened, because there was one more layer above your three; you changed nothing and it changed anyway, because an upstream default quietly shifted. Engineer hours spent debugging configuration grow linearly with layer count, linearly with field count—and the two multiply. Most platforms do not die of missing features; they die when configuration can no longer be reasoned about.</p>
+<p>Failure mode three: nondeterministic teardown order. Plugin A takes a handle to plugin B during registration; at unload, B leaves first, and A's cleanup code hangs in mid-air. The more frequent the hot reloads, the more visible the leaks. Worse, it doesn't reproduce: timing-dependent problems never leave a stable scene, so the report can only say "leaks occasionally; restarting fixes it."</p>
+<p>The three failure modes share one name: compositional runaway. Each plugin is individually correct; nobody owns the combination. In traditional software, compositional runaway is a maintenance-cost problem; in agent systems it is a security problem—the behavioral gaps that policy plugins, permission plugins, and tool plugins compose into are precisely the channels for privilege escalation.</p>
+<p>Distinguish two words. <strong>Configurable</strong> means many switches; <strong>composable</strong> means the combination of any switches obeys laws. A hooks system is configurable: when two hooks conflict, the outcome depends on registration order and luck. Waterfall plus a monotonic guard is composable: under any combination of listeners, the outcome is still given by laws. This distinction is the key to reading DSH's architecture, and the dividing line between a real agent platform and a monolith with a shell.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/deepseek-harness-composability-first/en-fig1-config-vs-composable.png" alt="Configurable versus composable" loading="lazy" decoding="async" width="2700" height="1580" srcset="/media/articles/deepseek-harness-composability-first/image.locsic-64830c525c5ecd6e-640.webp 640w, /media/articles/deepseek-harness-composability-first/image.locsic-64830c525c5ecd6e-960.webp 960w, /media/articles/deepseek-harness-composability-first/image.locsic-64830c525c5ecd6e-1440.webp 1440w, /media/articles/deepseek-harness-composability-first/en-fig1-config-vs-composable.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Configurable versus composable</figcaption></figure>
+<h2 id="article-section-2">One Meta-Constraint, Eight Dimensions</h2>
+<p>Every key design in the DSH source shares a single constraint:</p>
+<blockquote>
+<p>The composition of arbitrary third-party components must remain predictable, without relying on "this particular combination having been designed by the core team."</p>
+</blockquote>
+<p>Two roads lead away from this constraint. The traditional harness shrinks the composition space: a monolithic core plus limited hooks, and third parties who want to change core behavior go through review, PRs, and core-team arbitration. This works while the ecosystem is small; once it grows, the arbitration queue bursts first. Extenders stop waiting and simply fork, and the ecosystem fragments. DSH takes the other road: algebrize every composition dimension. Each dimension carries explicit composition laws, the semantics of any combination are computable, and the core team never vets combinations one by one.</p>
+<p>Eight dimensions, one table to see them all:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Common industry practice</th>
+<th>DSH mechanism</th>
+<th>Composition law</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Lifecycle</td>
+<td>init/dispose callback pairs</td>
+<td>effect stack</td>
+<td>Undo order mirrors registration order</td>
+</tr>
+<tr>
+<td>State</td>
+<td>Mutable objects plus side-channel logs</td>
+<td>event log</td>
+<td>Session semantics = fold(log)</td>
+</tr>
+<tr>
+<td>Interception</td>
+<td>Priority hooks</td>
+<td>waterfall</td>
+<td>Wrapping is associative; vetoes are absorbing</td>
+</tr>
+<tr>
+<td>Policy</td>
+<td>Symmetric allow/deny chains</td>
+<td>monotonic guard</td>
+<td>deny is the absorbing element</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>Direct module imports</td>
+<td>Definition/Provider/Consumer seam</td>
+<td>Provider replacement = a configuration change</td>
+</tr>
+<tr>
+<td>Execution</td>
+<td>Hardcoded local</td>
+<td>execution world</td>
+<td>Tools are pure consumers of the world</td>
+</tr>
+<tr>
+<td>Configuration</td>
+<td>Deep merge</td>
+<td>patch algebra</td>
+<td>Whole-row replacement; layer order is decidable</td>
+</tr>
+<tr>
+<td>Trust</td>
+<td>Boundaries plus roles</td>
+<td>per-call capability</td>
+<td>Permissions attenuate per call</td>
+</tr>
+</tbody>
+</table></div>
+<p>The table is an index; four rows deserve their mechanisms spelled out.</p>
+<p>On the lifecycle row, the effect stack runs one layer deeper than "callback pairs": every registration a plugin performs in its context—subscribing to events, starting timers, spawning subprocesses—pushes the corresponding undo action onto the stack. Unloading is a stack rollback: reverse order, idempotent, with a well-defined intermediate state even when startup fails halfway. Failure mode three structurally cannot exist: teardown order is always the mirror of registration order, and there is no such thing as "A's cleanup dangling while it waits for B to leave."</p>
+<p>On the state row, fold is a mathematical word with a plain meaning: current state is not stored in a mutable object but "replayed" out of the log from start to finish. Each appended event makes state the cumulative projection of all events. Want to edit history? That operation does not exist: appending new events is possible; mutating old ones has no entry point. It sounds heavy; in practice it is incremental—projection caches keep replay cost proportional to the number of new events alone.</p>
+<p>On the policy row, the crux of the monotonic guard is that the verdict space holds exactly two values: keep the status quo, or deny. With multiple guards participating, the verdict equals "does a deny exist," independent of order, duplication, and count. The act of overriding a denial has no expression in this verdict space: it is not forbidden—it cannot even be expressed.</p>
+<p>On the configuration row, patch algebra means configuration is not a tree merged and re-merged but a table of rows. Each layer has exactly two actions: insert a new row, or replace an existing row wholesale by id. The final state is the fold of the empty table in layer order. To know where a field's value comes from, find the last layer that touched the row; the answer is unique and mechanically decidable.</p>
+<p>Being honest about the boundary: six of the eight dimensions are formalized into checkable laws, corresponding to the six E/L/W/G/S/P families in the source, each with implementation anchors. The execution and trust dimensions stop at the mechanism level—mechanisms exist, safe defaults exist, but formalized guarantees do not. That is not a defect; it is precision: review checklists can follow formalization wherever it reaches, and the parts that are not formalized do not pretend to carry guarantees.</p>
+<p>One further proposition deserves separate mention. DSH's session state and model-visible input equal a function of four parameters: the activated plugin set, the patch sequence, the event-log prefix, and the scope tree. The external world—filesystem, network, credential resolution—is explicitly declared as free variables. The three kinds of noise that make traditional systems hard to debug are structurally eliminated in this design: no implicit global state (all state is a projection of the log); no unaccounted registration (to register is to push onto the stack, replayable); no out-of-order commits (tool results are committed in model order, and on abort, calls that never started get synthesized error results, so the log can always reconstruct what the model saw).</p>
+<p>The way to test this proposition is equally unforgiving: resume and replay share the same validation path, and a session constructed from the log can necessarily be persisted again. You cannot build a session that "only lives in memory." For teams running evaluations and controlled experiments, the weight of that sentence is self-evident.</p>
+<h2 id="article-section-3">Twelve Theses, Four Axes</h2>
+<p>DSH's design positions condense into twelve theses. More important than the list is where they come from: each thesis is a trade-off taken along one stress axis, and agent platforms cannot escape four of them.</p>
+<p>The time axis asks what changes and at what cadence. The state axis asks what must be auditable and replayable. The interaction axis asks whether order still counts when multiple parties participate. The trust axis asks who decides across boundaries, and what to do when you don't know. The twelve theses sit on the four axes: T1 the loop is a plugin, T7 execution is a world, and T11 capability through the seam, on the time axis; T2 facts are immutable, T3 registration is an effect, and T8 configuration is an algebra, on the state axis; T4 interception has exactly one verb, T5 policy must be monotonic, and T12 composition pruned by scope, on the interaction axis; T6 capability travels per call, T9 the type graph extends to the wire, and T10 honesty over completeness, on the trust axis.</p>
+<p>Six of them, expanded.</p>
+<p><strong>T1: The loop is a plugin.</strong> Rationale: the biggest variable in the agent domain is the loop itself—reasoning paradigms iterate monthly, from single-step tool calls to multi-agent orchestration to probabilistic planning, and every paradigm shift rewrites the loop. Implementation: DSH makes the agent loop a plugin, and the official architecture doc states plainly that "changing the loop means updating the architecture doc"—loop replacement is a supported first-class operation, not a hack. The loop kernel reduces to a state-machine skeleton with all policy externalized. Cost: the framework tax comes due before product validation; for teams whose loop strategy has already converged, this abstraction is pure overhead. Signal: an 18-month-plus product horizon with an unconverged loop strategy makes it worth it; a one-off delivery does not.</p>
+<p><strong>T2: Facts are immutable; views are derivable.</strong> Rationale: the hardest problem in LLM systems is behavioral attribution—why the model did that. Attribution requires history that cannot be tampered with and views that can be redefined. Implementation: the session log is deep-frozen on append; context compression replaces only the "surface projection"—the view layer the model sees—while the raw record stays replayable forever. Audit, replay, fork, and comparison views are all guaranteed by this one structure, no extra machinery required. Cost: storage for full persistence, mitigated by zstd compression, and projection consistency that needs ongoing maintenance. Signal: adopt in systems that need audit, replay, or controlled experiments; purely forward-only conversations can degrade to mutable history plus backups.</p>
+<p><strong>T4: Interception has exactly one verb.</strong> Rationale: multiple interception verbs inevitably arm-wrestle when combined—the root of failure mode one. Implementation: waterfall is the sole interception mechanism; listeners wrap the next chain, not calling next is a veto, and a veto is a first-class behavior rather than an exception path. There are four interception points: before a step (rewrite or veto the step), before the request (modify the request), on the stream (wrap streaming output), and around tool execution (full lifecycle). The loop core carries zero policy branches. The payoff: when third parties need to change core behavior, the core team never arbitrates priorities. Cost: interception is less expressive than editing the core directly, and writing async waterfalls carries a mental cost. Signal: adopt when third-party extensions need to change core behavior; with first-party extensions only, hooks suffice.</p>
+<p><strong>T5: Policy must be monotonic.</strong> Rationale: multi-party decisions must be independent of participation order, and mathematically a lattice plus an absorbing element is the minimal order-independent construction. Implementation: before tool execution, a guard has exactly two choices—keep the status quo, or give a denial reason. The key is where this lives: the decision type has no allow constructor. That is not a discipline convention; a violation cannot even be expressed at the type level. How multiple guards' denial reasons are presented follows explicit rules, but a reason is merely the verdict's payload and never changes the verdict itself. The cost is just as concrete: this cannot express an override. What a security guard denies, a later user allow cannot reverse. Such needs must travel through new events—an approval chain produces new decided facts; the law is not amended. The law's boundary is itself designed. Signal: mandatory with three or more policy sources (user, team, security); optional with a single source.</p>
+<p><strong>T8: Configuration is an algebra, not a merge.</strong> Rationale: under deep merge, the provenance of final values is undecidable—the root of configuration hell. Implementation: patch has exactly two operations, insert a new row or replace a row wholesale by id, and system state is the fold of the empty table in layer order. "I changed it and it didn't take" becomes an answerable question: find the last layer that touched the row. Layer swaps in the loader are transactional—the new layer imports successfully before the old one is disposed, and failures roll back—so hot reload never leaves half-state. Cost: no partial-field inheritance; child layers must write whole rows. Signal: adopt at three or more configuration layers.</p>
+<p><strong>T10: Honesty over completeness.</strong> Rationale: trust boundaries are held up by "no pretending"—a partial masquerading as full is more dangerous than a missing feature. Implementation: sandbox backends self-report full or partial, and the Windows ACL sandbox is honestly labeled partial; approvals deny when nobody answers; capability facts drive the schema, so the tool surface the model sees is determined by capabilities that actually exist—if the sandbox isn't there, the model doesn't see sandbox parameters and never gets the chance to wish for parameters that don't exist. Cost: the feature list looks shorter. Signal: mandatory for production and compliance settings.</p>
+<p>The remaining six close out in one table; the formula is the same throughout: rationale, implementation, cost, signal.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Thesis</th>
+<th>One line</th>
+<th>Adoption signal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T3 Registration is an effect</td>
+<td>Rollback under partial failure must be well-defined</td>
+<td>You need hot reload or dynamic loading</td>
+</tr>
+<tr>
+<td>T6 Capability travels per call</td>
+<td>Permission attenuation follows the call chain, not the principal</td>
+<td>Agent chains cross permission domains</td>
+</tr>
+<tr>
+<td>T7 Execution is a world</td>
+<td>Going remote collapses to N+M, not N×M</td>
+<td>You run execution both locally and remotely</td>
+</tr>
+<tr>
+<td>T9 The type graph extends to the wire</td>
+<td>Interface, types, and wire protocol are one</td>
+<td>Multiple clients share one host</td>
+</tr>
+<tr>
+<td>T11 Capability through the seam</td>
+<td>Partition modules around "what will change"</td>
+<td>Two or more candidate implementations exist</td>
+</tr>
+<tr>
+<td>T12 Composition pruned by scope</td>
+<td>Inheritance and isolation solved with one primitive</td>
+<td>Multiple agents in one process</td>
+</tr>
+</tbody>
+</table></div>
+<p>The four axes also work as a generator. Faced with a new design question, first ask which axis it presses on and which thesis it pushes against from behind. Example: "the approval flow needs majority voting." Majority voting is a non-monotonic aggregation and conflicts with T5. Either fold the vote into a single decided event (DSH's approach), or know clearly that you are leaving T5's zone of protection. Conversely, the spots on the axes where no thesis sits are the new blanks: budget and cost constraints lie outside the four axes, and DSH has no corresponding thesis either. That blank returns in the next piece.</p>
+<h2 id="article-section-4">The Laws Are a Portable Asset</h2>
+<p>The most transplantable thing in DSH is not the code; it is the laws. Eight law families—six formalized into checkable laws, plus two companion families for scope and scheduling—each eliminating one class of ordering bug. Five representatives, three things each: what the law says, which mechanism makes it hold, what it eliminates.</p>
+<p><strong>E1, the reverse-order law.</strong> Undo order mirrors registration order: if A depends on B, B registers first and A must tear down first. The mechanism is the effect stack—registration pushes, unload rolls the stack back—idempotent, with well-defined state under partial failure. It eliminates nondeterministic teardown order: the antidote to failure mode three.</p>
+<p><strong>W3, veto absorption.</strong> When a listener does not call next, the whole chain's outcome is "did not happen." A veto is a first-class, explicit behavior—not an exception path, and never in need of priority arbitration. The core implementation is about ten lines. It eliminates priority arm-wrestling among scattered interceptors: the antidote to failure mode one.</p>
+<p><strong>G1, the absorption law.</strong> The verdict of multiple guards depends only on "does a deny exist"—independent of order, repetition, and count. The guarantee lives at the type level: the decision type has no allow constructor. It eliminates policy registration order changing verdicts.</p>
+<p><strong>P1, decidable ownership.</strong> Any config field's final value equals "the whole row of the last layer that touched it." Provenance is mechanically decidable; deep-merge ambiguity structurally cannot exist. It eliminates configuration hell: the antidote to failure mode two.</p>
+<p><strong>L1, the denotation law.</strong> Session semantics are uniquely determined by the event sequence, with no hidden state beyond it. All "current state" is a fold over the log; all "what the model saw" is derived from the projection. It eliminates implicit global state and "mutating history breaks replay."</p>
+<p>Collected into one table:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Mechanism</th>
+<th>Ordering bug eliminated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Effect stack in reverse order</td>
+<td>Nondeterministic teardown order</td>
+</tr>
+<tr>
+<td>Model-order commits</td>
+<td>Tool completion order ≠ causal order</td>
+</tr>
+<tr>
+<td>Monotonic guard</td>
+<td>Policy registration order changing verdicts</td>
+</tr>
+<tr>
+<td>Patch whole-row replacement</td>
+<td>Deep-merge ambiguity</td>
+</tr>
+<tr>
+<td>Waterfall as the only verb</td>
+<td>Priority arm-wrestling among scattered interceptors</td>
+</tr>
+<tr>
+<td>Surface projection</td>
+<td>Mutating history breaking replay</td>
+</tr>
+<tr>
+<td>Scope upward admission</td>
+<td>Event visibility leaking to uninvolved agents</td>
+</tr>
+<tr>
+<td>Per-call capability</td>
+<td>Low-privilege call chains touching high-privilege resources</td>
+</tr>
+</tbody>
+</table></div>
+<p>These laws do not depend on DSH's infrastructure. The guard monotonicity law needs only a type without an allow; the waterfall core is about ten lines; the patch algebra is a loader of about one hundred lines. The unit of harvest is a law plus its minimal implementation, not a package.</p>
+<p>How do laws turn into design? Walk "move execution to remote" through the five-step method—a migration that actually happened in this repository.</p>
+<p>Requirement: move the agent's entire execution surface—files, processes, terminal, LSP—from local to a remote E2B sandbox, without touching tool code. Step one, count: N tool classes times M execution environments equals N×M sets of remote adapters; assume twenty tool classes and four sandboxes and you get eighty adapter sets—unsustainable. Step two, find the thesis: T7 says execution is a world and tools are pure consumers of the world; bind file-path resolution and executable-lookup semantics to the "world" parameter and the combinatorics collapse to N+M. Step three, the operational path: swap in the two providers fs-e2b and subprocess-e2b, and Bash, PTY, and LSP change nothing. The abstraction's boundary is explicitly documented too: decisions that "must live in the same world as execution" (for instance, the LSP language-server process lives with the code) stay inside the world—you learn it from the doc, not the hard way. Step four, find the law: T8's patch algebra guarantees the migration is a configuration change; the --dump-config output matches the live run, reviewable and rollback-able. Step five, reason backward: without the world abstraction, one move to remote equals rewriting every tool once—and even after the move, the next execution-environment swap repeats the whole exercise.</p>
+<p>Step five is the one most often skipped, and the most valuable. The backward-reasoning paragraph is exactly the "alternatives not adopted" section of a design document; rejected alternatives fall out of it mechanically.</p>
+<p>One last note on use: a law being unable to express something and a law being violated are two different things. G1 cannot express an override—that is a design boundary, and override needs go through new events; an allow constructor slipping into the guard type is a violation of the law—a bug. Conflating the two breeds two errors: letting a bug pass as a boundary, or forcing a fix on a boundary as if it were a bug.</p>
+<h2 id="article-section-5">A Thirty-Year Lineage, an Itemized Cost List</h2>
+<p>DSH did not appear out of nowhere. Stretch the timeline and it stands at the end of a thirty-year bloodline: in 1968, THE's layered system proposed hierarchical decomposition; in 1985, the Mach microkernel turned "what enters the kernel" into an explicit question; in 2000, OSGi brought Java a service registry and bundle lifecycle; in 2004, Eclipse RCP built the extension-point system; in 2015, the VS Code extension host gave the plugin model a soft landing on the product side; in 2020, Koishi/Cordis turned this machinery into a TypeScript-native, effect-stack plugin framework for the chatbot domain; in 2026, DSH transplanted the full set into the agent loop.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/deepseek-harness-composability-first/en-fig2-lineage-30y.png" alt="Thirty-year lineage" loading="lazy" decoding="async" width="2700" height="1008" srcset="/media/articles/deepseek-harness-composability-first/image.locsic-b3aa1cba54646cfa-640.webp 640w, /media/articles/deepseek-harness-composability-first/image.locsic-b3aa1cba54646cfa-960.webp 960w, /media/articles/deepseek-harness-composability-first/image.locsic-b3aa1cba54646cfa-1440.webp 1440w, /media/articles/deepseek-harness-composability-first/en-fig2-lineage-30y.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Thirty-year lineage</figcaption></figure>
+<p>Against its predecessors, DSH advances three things substantively. The loop itself is swappable: VS Code never made the editor's core loop replaceable; DSH made the agent loop a plugin. Configuration composition is an explicit algebra: OSGi's config-admin never achieved a layer-order law without deep merging. Extensions are typed: declaration merging plus type generation gives the services and events in the registry compile-time types, which OSGi-era registries never had.</p>
+<p>There is one counter-conventional choice in timing. VS Code shipped the product first and opened a stable extension API about a year later; DSH does framework-ization before product maturity. The rationale matches T1: the loop still iterates monthly, and hardcoding equals rewriting at every shift. The other side of the bet: the concept tax comes due before revenue.</p>
+<p>Seen from another angle, the agent domain is re-running platform history in compression: 2023–2025 were monolithic CLI products; 2025 brought restricted extension via hooks and skills; 2026 brought full framework-ization. The debates that OS and platforms took thirty years to settle, agent harnesses settled in three. The difference is cadence: platform history began platformizing after products matured; the agent domain is platformizing and validating products at the same time. That is both the opportunity and the risk—the opportunity is that the landscape is still unsettled; the risk is that nobody can afford the cost of waiting.</p>
+<p>History's mirror is Mach versus Linux. Mach's concepts—microkernel, capabilities, client-server—all won in the long run; Linux won the market at hand. Hold a double expectation for DSH: if the loop paradigm converges and hardens, the microkernel's marginal value declines; if iteration continues, this architecture is a moat.</p>
+<p>The cost list deserves equal airing. The concept inventory is about 45 first-class concepts; a competent TS engineer needs an estimated two to four weeks to go from running it to modifying core plugins, and one to two months to independently design seams and patch layers. The hot path carries constant-factor costs: one JSON snapshot plus deep freeze per assistant chunk, and full event persistence. Algorithmic complexity is not the issue—incremental caches are everywhere, and incremental projections always equal full recomputation. These constants are what correctness-first buys you.</p>
+<p>There is also a list of over-engineering candidates, each defensible and each with a chronic ailment: a per-file 100% coverage hard gate is right for a framework team and a luxury for a product team; dual JSONL and SQLite persistence backends mean long-term double maintenance, and the community will eventually converge on one; multi-client type generation is over-investment in a single-client scenario; the Windows ACL sandbox's honest partial label is a plus, but its SID, DACL, and hard-link maintenance surface is out of proportion to its user share. The governance ledger: 219 packages, a bilingual documentation gate, and an estimated two to four core maintainers. A small team copying this process wholesale will be dragged down by the process itself.</p>
+<h2 id="article-section-6">What You Can Take Away</h2>
+<p>Not every team should fork. Four questions walk the decision tree: Is your product horizon 18 months or more with an unconverged loop strategy? Is the team 5 or more people who can keep 1–2 dedicated to the framework layer? Can you accept rc-stage breaking changes—pinning a commit and owning the migration yourself? Do you need audit and replay? Yes on the first three: build on. Stuck on the third: harvest P1 and watch upstream. No on the first question but you need audit: harvest the first two P1 steps. Neither: harvest the foundations and stop there.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/deepseek-harness-composability-first/en-fig3-harvest-decision.png" alt="Decision tree: Harvest versus Build-on" loading="lazy" decoding="async" width="2700" height="1435" srcset="/media/articles/deepseek-harness-composability-first/image.locsic-28db6e72fc554466-640.webp 640w, /media/articles/deepseek-harness-composability-first/image.locsic-28db6e72fc554466-960.webp 960w, /media/articles/deepseek-harness-composability-first/image.locsic-28db6e72fc554466-1440.webp 1440w, /media/articles/deepseek-harness-composability-first/en-fig3-harvest-decision.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Decision tree: Harvest versus Build-on</figcaption></figure>
+<p>Harvest: import not a line of DSH code; transplant the laws. The one-week-scale P0 list has six items:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>Minimal implementation</th>
+<th>Bug eliminated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monotonic guard</td>
+<td>One type plus one fold</td>
+<td>Policy-order roulette</td>
+</tr>
+<tr>
+<td>Waterfall as the unified interceptor</td>
+<td>~10 lines plus discipline</td>
+<td>If-spaghetti at interception points</td>
+</tr>
+<tr>
+<td>Patch whole-row replacement</td>
+<td>A ~100-line loader</td>
+<td>Deep-merge hell</td>
+</tr>
+<tr>
+<td>Model-order commits</td>
+<td>A committed pointer in the scheduler</td>
+<td>Causal confusion in tool results</td>
+</tr>
+<tr>
+<td>fail-closed defaults</td>
+<td>Discipline</td>
+<td>Silent privilege downgrade</td>
+</tr>
+<tr>
+<td>Capability-fact-driven schema</td>
+<td>Getters plus conditional fields</td>
+<td>The model wishing for capabilities that don't exist</td>
+</tr>
+</tbody>
+</table></div>
+<p>This fits 95% of teams. Immediate payoff, zero risk; the one thing to guard against is translational drift—bring the laws whole. A guard without the type constraint is just a convention, and conventions lose to deadlines; a waterfall without the "one verb" discipline degenerates into new hooks, and the arm-wrestling resumes somewhere else.</p>
+<p>Harvest has a second tier. Above the P0 sits a quarter-scale four-piece set, and the order matters: an effect-stack plugin kernel, an event-sourced session, the Definition/Provider/Consumer seam, a tool pipeline—each piece is the foundation of the next. Without the effect stack, hot reload stays unreliable; without event sourcing, pipeline decisions stay unauditable. Teams that reach this tier are holding not just patterns but a maintainable platform layer.</p>
+<p>Build-on: pin a commit or fork the core five-piece set—the session, loop, and tool core packages plus the vendored cordis and include—and build your product on top. Prerequisites: 5 or more people, a horizon of 18 months or more, dedicated framework-layer maintenance, and tolerance for rc-stage turbulence. The fork's lifeline is the modification log of the vendored Cordis: every local patch on record, each with a reason; when upstream evolves, that log is what holds the merge window open. Maintain it as a contract, not as a README.</p>
+<p>Watch: teams with an existing in-house stack should wait until the session format's version rises above 1 and the API carries a stability commitment before re-evaluating. rc-stage formats carry no migration promise; building a production plugin ecosystem on one right now means renting your foundation from someone else.</p>
+<p>The one-line version: horizon under 18 months or a converged loop—harvest the P0 and build your own loop; a platform team that accepts turbulence—build on; everyone else—watch.</p>
+<h2 id="article-section-7">Coda: It Can Execute; It Cannot Learn</h2>
+<p>Spread DSH's event log out and count the downstream consumers—seven: resume, fork, transcript, telemetry, titles, statistics, plus snapshot replay during testing. Every behavior is replayable, every decision auditable, every model-visible input reconstructible. Put another way, all the raw feedstock for an experience collector is already in place, and its storage bill is already being paid.</p>
+<p>The one thing missing is an eighth consumer: a learner that distills experience from history and feeds it back into the system. No policy optimization, no prompt evolution, no tool-pruning suggestions. The architecture has paved the road up to the door; the learning loop itself is the blank.</p>
+<p>For those building the next generation of platforms, this blank is worth more than what has been implemented. The next piece lays out a complete reference design: how the eighth consumer enters; why every adaptation it makes must travel the supervised pipeline of "propose, approve, land, observe"; and why DSH's monotonic policy semilattice is precisely the safety foundation a self-improving system needs.</p>
+<hr />
+<p><strong>Declaration:</strong> This article was written from a source reading of the DeepSeek Harness open-source repository (<a href="http://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/deepseek-harness</a>, v0.1.0-rc.5, analysis baseline commit 47f9438, re-verified 2026-08-17 with no drift); the first two pieces of the series are on this site. The judgments in this piece are the author's own views and do not constitute investment advice. Data as of August 17, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/deepseek-harness-composability-first/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/deepseek-harness-composability-first/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Laws Before Code: DeepSeek Harness and Composability-First Design&quot;, Locsic, 2026-08-18, https://locsic.com/thinking/deepseek-harness-composability-first/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Laws Before Code: DeepSeek Harness and Composability-First Design&quot;, Locsic, 2026-08-18, https://locsic.com/thinking/deepseek-harness-composability-first/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>25 min read</span></span>
+                <strong>DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code</strong>
+                <em>Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer. But this OS can only execute, not learn—the architecture provides every interface for evolution, but the feedback loop is empty.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/mcp-2026-spec-major-revision/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>49 min read</span></span>
+                <strong>MCP Protocol 2026-07-28 Major Revision: From Tool-Calling Protocol to Infrastructure</strong>
+                <em>On July 28, 2026, MCP published its largest specification revision since inception. Statelessness, MRTR, Tasks extension, and formal extension system collectively push MCP from a developer-facing tool-calling protocol toward enterprise-grade production infrastructure.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/meta-muse-code-runtime/">
+                <span class="related-card-meta"><time datetime="2026-08-07">2026-08-07</time><span>28 min read</span></span>
+                <strong>When Agents Learn to Remember: Meta Muse Code&#039;s Runtime Philosophy</strong>
+                <em>Meta releases Muse Code, its first AI coding agent. Performance isn&#039;t the strongest, but three runtime architecture choices — persistent background agents, event-log-driven crash recovery, and trading developer data for radical price cuts — point to agent execution environment competition entering the runtime layer.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/deepseek-harness-learning-loop/"><span>Newer</span><strong>The Eighth Consumer: A Review-Gated Learning Loop for the Agent Harness</strong></a><a href="/thinking/glm53-post-training-scaling/"><span>Older</span><strong>A Generational Upgrade Without a New Engine: GLM-5.3 and the Second Half of Post-Training</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Prologue: Three Failure Modes of Compositional Runaway</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>One Meta-Constraint, Eight Dimensions</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Twelve Theses, Four Axes</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>The Laws Are a Portable Asset</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>A Thirty-Year Lineage, an Itemized Cost List</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>What You Can Take Away</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Coda: It Can Execute; It Cannot Learn</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-17</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

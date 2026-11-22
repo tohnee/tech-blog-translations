@@ -1,0 +1,2584 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动 — Locsic</title>
+  <meta name="description" content="从操作系统到智能系统——Google 全栈 Agent 化飞轮完成第一轮闭环。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动 — Locsic" />
+  <meta property="og:description" content="从操作系统到智能系统——Google 全栈 Agent 化飞轮完成第一轮闭环。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Google" />
+  <meta property="article:tag" content="Gemini" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="Search" />
+  <meta property="article:tag" content="Android" />
+  <meta property="article:tag" content="I/O 2026" />
+  <meta property="article:tag" content="TPU" />
+  <meta property="article:tag" content="Googlebook" />
+  <meta property="article:tag" content="Android XR" />
+  <meta property="article:tag" content="软件的未来" />
+  <meta property="article:tag" content="Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动 — Locsic" />
+  <meta name="twitter:description" content="从操作系统到智能系统——Google 全栈 Agent 化飞轮完成第一轮闭环。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/"},"headline":"Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动","description":"从操作系统到智能系统——Google 全栈 Agent 化飞轮完成第一轮闭环。","image":["https://locsic.com/og-default.png","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-3-5-flash-header.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-social.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/ai-mode-search.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-halo.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/googlebook-laptop.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/project-genie-social.webp"],"inLanguage":"zh-CN","keywords":"AI, Google, Gemini, Agent, Search, Android, I/O 2026, TPU, Googlebook, Android XR, 软件的未来, Software","articleSection":"思考","about":[{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"},{"@type":"Thing","name":"AI 重构工作方式","url":"https://locsic.com/zh/observe/ai-reshapes-work/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/","datePublished":"2026-05-21T03:56:17.439Z","dateModified":"2026-05-21T03:56:17.439Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动","item":"https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动</h1>
+        <p class="detail-summary js-detail-summary">从操作系统到智能系统——Google 全栈 Agent 化飞轮完成第一轮闭环。3.2Q tokens/月、Gemini 3.5 Flash、Omni 视频生成、Antigravity 2.0 Agent 基座、Gemini Spark 24/7 个人 Agent、AI Mode 10亿 MAU、Googlebook、Android XR 眼镜，以及 $1800-1900 亿 Capex 的 ROI 深度推算。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-21</span><span>思考</span><span>35 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/future-of-software/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>软件的未来</strong>
+    </a><a href="/zh/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>AI 重构工作方式</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="86ca1022d431ad9e7b0c69da1f1cea9fcfd77b38a8de4a03e1e2abafb40f485a"><blockquote>
+<p>时间：2026年5月19-20日 · Shoreline Amphitheatre · Sundar Pichai 主题演讲
+核心主题：<strong>从操作系统到智能系统（Intelligence System）——全栈 Agent 化飞轮完成第一轮闭环</strong>
+增强版说明：在原文基础上增加深度技术分析、Mermaid 架构图、竞品对比、成本推算和商业模式分析</p>
+</blockquote>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg" alt="Google I/O 2026 Keynote — Token 增长规模（来源：Google 官方直播）" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-f6ee06cc9455d4b3-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Google I/O 2026 Keynote — Token 增长规模（来源：Google 官方直播）</figcaption></figure>
+<hr />
+<h2 id="article-section-1">一、规模基线：Google 的 AI 飞轮有多大了？</h2>
+<p>Sundar 开场用三个数字定调：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>月处理 Token 量</td>
+<td><strong>3.2 quadrillion</strong>（3200万亿），同比 7x 增长（去年 480T）</td>
+</tr>
+<tr>
+<td>Gemini 月活用户</td>
+<td><strong>9 亿+</strong>（去年同期 4 亿）</td>
+</tr>
+<tr>
+<td>AI Overviews 月活</td>
+<td><strong>25 亿</strong></td>
+</tr>
+<tr>
+<td>AI Mode 月活</td>
+<td><strong>10 亿</strong>（仅上线一年）</td>
+</tr>
+<tr>
+<td>10 亿+ 用户产品</td>
+<td><strong>13 个</strong>（其中 5 个超 30 亿）</td>
+</tr>
+<tr>
+<td>开发者</td>
+<td><strong>850 万+</strong> 月活开发者使用 Google 模型</td>
+</tr>
+<tr>
+<td>API 吞吐</td>
+<td><strong>190 亿 tokens/分钟</strong></td>
+</tr>
+<tr>
+<td>年 Capex</td>
+<td><strong>1800-1900 亿美元</strong>（2022 年 310 亿的 6 倍）</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些数字不是虚荣指标——Token 是 AI 任务的原子单位，3.2 quadrillion/month 意味着 AI 已经是 Google 的<strong>承重基础设施</strong>，不是实验项目。</p>
+<h3 id="article-section-2">🔬 深度技术分析：3.2Q Tokens/Month 的基础设施推算</h3>
+<h4>Token 处理规模增长曲线（2022-2026）</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">xychart-beta
+    title "Google 月 Token 处理量增长（2022-2026，单位：万亿）"
+    x-axis ["2022", "2023", "2024-H2", "2025-H1", "2025-I/O", "2026-I/O"]
+    y-axis "月处理 Token 量（万亿）" 0 --&gt; 3500
+    line [5, 30, 120, 250, 480, 3200]
+</pre></figure><p><strong>关键推算：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>推算维度</th>
+<th>数值</th>
+<th>计算逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>月 Token 量</td>
+<td>3.2Q = 3.2 × 10¹⁵</td>
+<td>官方数据</td>
+</tr>
+<tr>
+<td>峰值 Token/秒</td>
+<td>~1.2M tok/s</td>
+<td>3.2Q ÷ (30 × 24 × 3600)，假设均匀分布</td>
+</tr>
+<tr>
+<td>峰值 Token/秒（含波动）</td>
+<td>~3-5M tok/s</td>
+<td>考虑 3-4x 日内峰值</td>
+</tr>
+<tr>
+<td>所需 TPU v5p 等效芯片</td>
+<td>~200-400 万片</td>
+<td>基于 TPU v5p ~5T tok/s/chip/year，考虑推理/训练混合负载</td>
+</tr>
+<tr>
+<td>TPU 第八代（Ironwood）等效</td>
+<td>~50-100 万片</td>
+<td>假设 Ironwood 性能是 v5p 的 4x</td>
+</tr>
+<tr>
+<td>数据中心电力需求</td>
+<td>~2-4 GW</td>
+<td>基于 Ironwood ~500W/chip，含冷却和配套设施</td>
+</tr>
+<tr>
+<td>数据中心面积</td>
+<td>~200-400 万 sq ft</td>
+<td>基于 ~5MW/sq ft 的典型密度</td>
+</tr>
+<tr>
+<td>年电力成本</td>
+<td>~$30-60 亿</td>
+<td>按 $0.06-0.08/kWh 工业电价</td>
+</tr>
+<tr>
+<td>Capex 回收周期</td>
+<td>~3-5 年</td>
+<td>$1800-1900 亿年 Capex ÷ 年增量收入</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键洞察：</strong></p>
+<ol>
+<li><strong>3.2Q tokens/month 的增长曲线是超指数级的</strong>——从 2024 年底的约 120T 到 2026 年的 3200T，不到两年增长 27x。这不是线性扩展，而是飞轮效应：更好的模型 → 更多用户 → 更多数据 → 更多基础设施 → 更好的模型。</li>
+<li><strong>190 亿 tokens/分钟的峰值吞吐</strong>意味着 Google 的推理基础设施已经接近传统互联网 CDN 级别的规模。这个数字对应的并发请求数大约在 <strong>数千万级</strong>（假设平均请求 2K tokens）。</li>
+<li><strong>$1800-1900 亿 Capex 的核心问题是 ROI</strong>——如果按 Gemini API 均价 ~$3/M tokens 推算，3.2Q tokens/month 对应 ~$96 亿/月的潜在 API 收入天花板（实际远低于此，因为大部分是内部消耗和免费层）。这意味着基础设施投资的回收可能需要 3-5 年以上的时间窗口。</li>
+</ol>
+<hr />
+<h3 id="article-section-3">🔬 Google 全栈飞轮架构图</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "基础设施层 Infrastructure"
+        TPU["TPU Ironwood&lt;br/&gt;第8代"]
+        GCP["Google Cloud&lt;br/&gt;Agentic Data Cloud"]
+        ENERGY["数据中心&lt;br/&gt;~3-4 GW 电力"]
+    end
+
+    subgraph "模型层 Models"
+        FLASH["Gemini 3.5 Flash&lt;br/&gt;Agent/Coding 核心"]
+        PRO["Gemini 3.5 Pro&lt;br/&gt;下月发布"]
+        OMNI["Gemini Omni&lt;br/&gt;Any→Any 多模态"]
+        VEO["Veo 3.1&lt;br/&gt;视频生成"]
+        IMAGEN["Imagen 4&lt;br/&gt;文生图"]
+        LYRIA["Lyria 2&lt;br/&gt;音乐生成"]
+    end
+
+    subgraph "Agent 基座 Agent Platform"
+        AG["Antigravity 2.0&lt;br/&gt;Desktop/CLI/SDK"]
+        MAA["Managed Agents API&lt;br/&gt;托管沙箱"]
+        SPARK["Gemini Spark&lt;br/&gt;24/7 个人 Agent"]
+        FIREBASE["Firebase&lt;br/&gt;开发全链路"]
+    end
+
+    subgraph "消费入口 Consumer"
+        SEARCH["Search&lt;br/&gt;AI Mode 10亿+ MAU"]
+        GEMINI_APP["Gemini App&lt;br/&gt;9亿+ MAU"]
+        ANDROID["Android 17&lt;br/&gt;Gemini Intelligence"]
+        WORKSPACE["Workspace&lt;br/&gt;企业 AI 层"]
+    end
+
+    subgraph "硬件载体 Hardware"
+        GBOOK["Googlebook&lt;br/&gt;Intelligence Laptop"]
+        XR["Android XR 眼镜&lt;br/&gt;Gentle Monster/Warby Parker"]
+        PIXEL["Pixel / Samsung"]
+    end
+
+    TPU --&gt; FLASH
+    TPU --&gt; PRO
+    TPU --&gt; OMNI
+    GCP --&gt; MAA
+    ENERGY --&gt; TPU
+
+    FLASH --&gt; AG
+    FLASH --&gt; MAA
+    OMNI --&gt; VEO
+    OMNI --&gt; IMAGEN
+    FLASH --&gt; SPARK
+
+    AG --&gt; SEARCH
+    MAA --&gt; WORKSPACE
+    SPARK --&gt; GEMINI_APP
+    AG --&gt; FIREBASE
+
+    SEARCH --&gt; GBOOK
+    GEMINI_APP --&gt; XR
+    ANDROID --&gt; PIXEL
+    WORKSPACE --&gt; GBOOK
+</pre></figure><hr />
+<h2 id="article-section-4">二、模型层：Gemini 3.5 Flash + Gemini Omni</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-3-5-flash-header.webp" alt="Gemini 3.5 Flash 官方博客封面（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="338" /><figcaption>Gemini 3.5 Flash 官方博客封面（来源：Google Blog）</figcaption></figure>
+<h3 id="article-section-5">2.1 Gemini 3.5 Flash —— "Flash 不再是廉价档"</h3>
+<p>这是 I/O 2026 技术含量最高的发布。Google 定位为"最强的 agent/coding 模型"（注意不是最强绝对智能），<strong>GA 即日可用</strong>。</p>
+<p><strong>核心规格：</strong></p>
+<ul>
+<li>上下文窗口：<strong>1M tokens</strong></li>
+<li>最大输出：<strong>65K tokens</strong></li>
+<li>Thinking 级别：4 档（minimal / low / medium / high），medium 为新默认</li>
+<li>跨轮次「思维保持」（Thought Preservation）</li>
+<li>输入模态：文本 + 图片 + 视频 + 语音</li>
+<li>价格：$1.50 / $9.00（输入/输出每百万 token），缓存输入 90% 折扣</li>
+</ul>
+<p><strong>关键 Benchmark：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>分数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal-Bench 2.1</td>
+<td>76.2%</td>
+</tr>
+<tr>
+<td>GDPval-AA (Agentic Elo)</td>
+<td>1656</td>
+</tr>
+<tr>
+<td>MCP Atlas</td>
+<td>83.6%</td>
+</tr>
+<tr>
+<td>MMMU-Pro</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>Artificial Analysis Intelligence Index</td>
+<td>55（+9 vs Gemini 3 Flash）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>速度：</strong></p>
+<ul>
+<li>官方宣称比同级前沿模型快 <strong>4x</strong></li>
+<li>Antigravity 内最高 <strong>12x</strong>（约 867 tok/s）</li>
+<li>独立测速 &gt; 280 output tok/s</li>
+</ul>
+<p><strong>值得注意的信号：</strong></p>
+<ul>
+<li>Flash 标签正在吸收原来 Pro 的定位——价格也水涨船高（Artificial Analysis 报告运行成本是 Gemini 3 Flash 的 5.5x，比 Gemini 3.1 Pro 贵 75%）</li>
+<li>Gemini 3.5 Pro <strong>下月发布</strong>，Flash 先行是为了快速铺量 agent 场景</li>
+<li>幻觉率下降 31 个百分点（在 Artificial Analysis 全知测试中降至 61%）</li>
+</ul>
+<p><strong>外部评价：</strong></p>
+<ul>
+<li>正面："insane evals for a Flash model"、"Google is back"</li>
+<li>质疑：MRCR 和 ARC-AGI-2 表现一般，价格不再 Flash；GPT-5.5-medium 在某些 slice 上可能更优</li>
+</ul>
+<h3 id="article-section-6">🔬 深度技术分析：Gemini 3.5 Flash 技术架构</h3>
+<h4>Thinking 4 档机制与推理成本分析</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "Thinking Level"
+        MIN["Minimal&lt;br/&gt;~1x token 成本"]
+        LOW["Low&lt;br/&gt;~2-3x token 成本"]
+        MED["Medium&lt;br/&gt;~5-8x token 成本&lt;br/&gt;【新默认】"]
+        HIGH["High&lt;br/&gt;~15-20x token 成本"]
+    end
+
+    MIN --&gt;|+推理| LOW
+    LOW --&gt;|+推理| MED
+    MED --&gt;|+推理| HIGH
+
+    subgraph "输出特征"
+        SPEED["速度: High &gt; Med &gt; Low &gt; Min"]
+        QUALITY["质量: High &gt; Med &gt; Low &gt; Min"]
+        COST["成本: High &gt;&gt; Med &gt; Low &gt; Min"]
+    end
+</pre></figure><p><strong>Thinking 4 档成本推算表：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Thinking Level</th>
+<th>估算 Thinking Token 消耗</th>
+<th>有效输入成本</th>
+<th>有效输出成本</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimal</td>
+<td>~500-1K tokens</td>
+<td>~$1.50/M</td>
+<td>~$9.00/M</td>
+<td>简单问答、格式转换</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>~2K-5K tokens</td>
+<td>~$1.50/M + ~$1.50/M(think)</td>
+<td>~$9.00/M</td>
+<td>日常对话、基础编码</td>
+</tr>
+<tr>
+<td><strong>Medium（默认）</strong></td>
+<td>~5K-15K tokens</td>
+<td>~$1.50/M + ~$4.50/M(think)</td>
+<td>~$9.00/M</td>
+<td>Agent 编排、复杂编码、分析</td>
+</tr>
+<tr>
+<td>High</td>
+<td>~20K-50K+ tokens</td>
+<td>~$1.50/M + ~$15-30/M(think)</td>
+<td>~$9.00/M</td>
+<td>困难推理、多步规划</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键洞察：</strong></p>
+<ol>
+<li><strong>Thinking Token 的隐性成本</strong>——Google 没有公开 Thinking Token 的定价细节，但基于行业惯例（Anthropic 的 extended thinking 也消耗额外 token），medium 默认意味着每次 API 调用的实际成本比标称价格高 3-5x。</li>
+<li><strong>Flash 定位的战略漂移</strong>——Gemini 3.5 Flash 的运行成本是 Gemini 3 Flash 的 5.5x，比 Gemini 3.1 Pro 还贵 75%。"Flash"这个标签正在从"便宜快速"漂移到"旗舰级但相对快速"。这对开发者的成本预期管理是一个风险。</li>
+<li><strong>Antigravity 内 12x 加速的秘密</strong>——867 tok/s 的输出速度可能来自：a) 自定义 KV cache 优化；b) 推测解码（speculative decoding）配合更小的 draft model；c) 内部批处理优化。这暗示 Google 内部有一套未公开的推理加速栈。</li>
+</ol>
+<h4>Thought Preservation 技术含义</h4>
+<p>Thought Preservation（跨轮次思维保持）是一个被低估的技术特性。传统 LLM 对话中，每轮对话只有文本历史作为上下文；Thought Preservation 意味着：</p>
+<pre><code>传统模式：
+  User → [Text History + System Prompt] → Model → Response
+
+Thought Preservation 模式：
+  User → [Text History + System Prompt + Previous Thinking Chains] → Model → Response
+  ↑ 模型可以"看到"之前轮次的内部推理过程
+</code></pre>
+<p><strong>实现挑战：</strong></p>
+<ul>
+<li><strong>上下文窗口压力</strong>：如果保留所有 thinking token，10 轮对话可能消耗 100K+ tokens 仅用于思维链历史</li>
+<li><strong>选择性保留策略</strong>：Google 可能采用了某种"思维压缩"机制——不是保留原始 thinking token，而是保留推理的结构化摘要</li>
+<li><strong>隐私考量</strong>：Thinking token 可能包含对用户输入的推理细节，跨轮次保留增加了数据暴露面</li>
+<li><strong>一致性风险</strong>：如果前面轮次的 thinking 有错误，保留这些 thinking 可能导致错误放大</li>
+</ul>
+<p><strong>对 Agent 场景的价值：</strong>
+这是 Antigravity 和 Spark 的关键技术支撑。Agent 需要跨多轮执行保持任务上下文和推理一致性，Thought Preservation 提供了比单纯文本历史更丰富的状态传递机制。</p>
+<h4>Gemini 3.5 Flash 技术架构</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "输入管线 Input Pipeline"
+        TEXT["文本输入&lt;br/&gt;Tokenization"]
+        IMAGE["图片输入&lt;br/&gt;ViT Encoding"]
+        VIDEO["视频输入&lt;br/&gt;帧采样 + ViT"]
+        AUDIO["语音输入&lt;br/&gt;ASR + 语义编码"]
+    end
+
+    TEXT --&gt; FUSION["多模态融合层&lt;br/&gt;Cross-Attention Fusion"]
+    IMAGE --&gt; FUSION
+    VIDEO --&gt; FUSION
+    AUDIO --&gt; FUSION
+
+    FUSION --&gt; CONTEXT["上下文管理&lt;br/&gt;1M Token Window&lt;br/&gt;+ KV Cache"]
+    CONTEXT --&gt; THINK["Thinking Engine&lt;br/&gt;4-Level Adaptive"]
+    
+    THINK --&gt; |"Minimal"| OUT_FAST["快速输出&lt;br/&gt;~280+ tok/s"]
+    THINK --&gt; |"Medium（默认）"| OUT_MED["标准推理输出&lt;br/&gt;~150 tok/s"]
+    THINK --&gt; |"High"| OUT_DEEP["深度推理输出&lt;br/&gt;~50 tok/s"]
+
+    subgraph "Thought Preservation"
+        TP_STORE["思维链存储"]
+        TP_COMPRESS["思维压缩"]
+        TP_RETRIEVE["跨轮次检索"]
+    end
+
+    THINK &lt;--&gt; TP_STORE
+    TP_STORE --&gt; TP_COMPRESS
+    TP_COMPRESS --&gt; TP_RETRIEVE
+    TP_RETRIEVE --&gt; CONTEXT
+</pre></figure><hr />
+<h3 id="article-section-7">2.2 Gemini Omni —— 从理解到创造的统一入口</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg" alt="Gemini Omni Keynote 展示（来源：Google I/O 2026 直播）" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-33747bc0caedc862-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Gemini Omni Keynote 展示（来源：Google I/O 2026 直播）</figcaption></figure>
+<p><strong>定位：</strong> 将 Gemini 的推理/世界知识与 Google 生成式媒体栈合并，实现「any input → any output」。首发聚焦 <strong>视频</strong>。</p>
+<p><strong>核心能力：</strong></p>
+<ul>
+<li>输入：文本 / 图片 / 音频 / 视频</li>
+<li>输出：视频生成与编辑（初始最长 10 秒，含原生音频）</li>
+<li>多轮编辑：场景/角色一致性保持</li>
+<li>"Reimagine"：用对话式指令重新想象用户上传的视频素材</li>
+<li>更强的物理世界理解和运动一致性</li>
+</ul>
+<p><strong>发布节奏：</strong></p>
+<ul>
+<li>付费用户：Gemini App / Flow 即日可用</li>
+<li>YouTube Shorts/Create：本周免费开放</li>
+<li>API：未来几周</li>
+</ul>
+<p><strong>战略意义：</strong> Omni 不只是又一个视频模型——它是 Google 统一「多模态理解 + 媒体编辑 + 世界建模 + Agent 接口」的入口。和 DeepMind 的 world model 长线战略一致。</p>
+<p><strong>关联产品矩阵：</strong></p>
+<ul>
+<li><strong>Veo 3.1</strong>：文本→视频生成，已上线 Vertex AI，支持「首尾帧」/「场景扩展」/「对象插入」等高级编辑</li>
+<li><strong>Imagen 4</strong>：Google 最高质量文生图模型</li>
+<li><strong>Lyria 2</strong>：AI 音乐生成</li>
+<li><strong>Flow / Flow Music</strong>：Google 的创意工作站，集成了以上所有模型</li>
+<li><strong>Nano Banana</strong>：已累计生成 <strong>500 亿张图片</strong></li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-social.webp" alt="Gemini Omni 官方社交图（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="338" /><figcaption>Gemini Omni 官方社交图（来源：Google Blog）</figcaption></figure>
+<h3 id="article-section-8">🔬 深度技术分析：Omni "Any→Any" 技术架构推演</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "输入编码器 Encoders"
+        I_TEXT["Text Encoder&lt;br/&gt;Gemini Tokenizer"]
+        I_IMAGE["Image Encoder&lt;br/&gt;ViT + Patch Embedding"]
+        I_AUDIO["Audio Encoder&lt;br/&gt;SoundStream/EnCodec"]
+        I_VIDEO["Video Encoder&lt;br/&gt;时空 Tokenizer"]
+    end
+
+    subgraph "统一潜空间 Unified Latent Space"
+        LATENT["多模态 Latent&lt;br/&gt;Diffusion Foundation&lt;br/&gt;+ World Model"]
+    end
+
+    subgraph "输出解码器 Decoders"
+        O_TEXT["Text Decoder&lt;br/&gt;Gemini LM Head"]
+        O_IMAGE["Image Decoder&lt;br/&gt;Diffusion + VAE"]
+        O_AUDIO["Audio Decoder&lt;br/&gt;Neural Vocoder"]
+        O_VIDEO["Video Decoder&lt;br/&gt;Temporal Diffusion&lt;br/&gt;+ 原生音频"]
+    end
+
+    I_TEXT --&gt; LATENT
+    I_IMAGE --&gt; LATENT
+    I_AUDIO --&gt; LATENT
+    I_VIDEO --&gt; LATENT
+
+    LATENT --&gt; O_TEXT
+    LATENT --&gt; O_IMAGE
+    LATENT --&gt; O_AUDIO
+    LATENT --&gt; O_VIDEO
+
+    subgraph "关键技术创新"
+        CONSISTENCY["场景/角色一致性&lt;br/&gt;Identity Preservation"]
+        PHYSICS["物理世界理解&lt;br/&gt;Physics Simulation"]
+        MULTI_TURN["多轮编辑&lt;br/&gt;Diffusion Inversion"]
+    end
+
+    LATENT --&gt; CONSISTENCY
+    CONSISTENCY --&gt; PHYSICS
+    PHYSICS --&gt; MULTI_TURN
+</pre></figure><p><strong>"Any Input → Any Output" 的技术架构推演：</strong></p>
+<p>Omni 的核心突破不是单个模态的质量，而是将所有模态映射到统一的 latent space。这意味着：</p>
+<ol>
+<li><strong>统一 Latent Space</strong>——Omni 可能采用了类似于 UniDiffuser 或 CM3leon 的架构思路，将所有模态编码到同一个高维空间，然后从这个空间解码到目标模态。这比级联式 pipeline（文本→图像→视频→音频）更高效。</li>
+<li><strong>多轮编辑的技术基础</strong>——Reimagine 功能暗示 Omni 支持 latent space 的 inversion 和编辑。用户上传视频后，Omni 将其编码到 latent space，然后用文本指令在 latent space 中定位和修改特定属性（风格、对象、场景），最后解码回视频。</li>
+<li><strong>原生音频生成的意义</strong>——10 秒视频包含原生音频，这意味着 Omni 的视频解码器和音频解码器是联合训练的，共享了时空表示。这是目前竞争对手（Sora、Runway Gen-4）都不完全具备的能力。</li>
+<li><strong>与 Agent 层的连接</strong>——Omni 作为 Gemini 生态的一部分，可以被 Antigravity Agent 直接调用。这意味着 Agent 不仅能处理文本/代码，还能生成和编辑多媒体内容。</li>
+</ol>
+<hr />
+<h2 id="article-section-9">三、Agent 层：Antigravity 2.0 + Gemini Spark</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg" alt="Gemini App Neural Expressive 设计（来源：Google I/O 2026 直播）" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-eec00cc2c21aecf3-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Gemini App Neural Expressive 设计（来源：Google I/O 2026 直播）</figcaption></figure>
+<p>这是本次 I/O 最重要的架构性变化——Google 不再把 Agent 当作聊天模型的薄包装，而是构建了完整的执行基座。</p>
+<h3 id="article-section-10">3.1 Antigravity 2.0 —— Google 的 Agent 操作系统</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desktop App</strong></td>
+<td>Agent-first 桌面，核心对话 + Artifacts + 多 Agent 编排</td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>命令行版 Agent 执行环境</td>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>面向开发者的 Agent 开发包</td>
+</tr>
+<tr>
+<td><strong>Managed Agents API</strong></td>
+<td>单次 API 调用即可创建 Agent + 托管 Linux 沙箱（Bash/Python/Node、文件操作、浏览、自定义 Skills）</td>
+</tr>
+<tr>
+<td><strong>AI Studio → Antigravity</strong></td>
+<td>一键导出</td>
+</tr>
+<tr>
+<td><strong>Android 原生</strong></td>
+<td>AI Studio 支持生成 Android 应用</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>标志性 Demo：</strong></p>
+<blockquote>
+<p>用 Antigravity + Gemini 3.5 Flash，93 个并行子 Agent 花了 12 小时构建了一个完整操作系统。15,000+ 次模型请求，消耗 26 亿 tokens。</p>
+</blockquote>
+<p>虽然这是精心设计的 demo，但它揭示了 Google 想让开发者采用的架构：<strong>很多快的 Agent 协作，而不是一个慢的巨型模型单干。</strong></p>
+<p>Jeff Dean 的原话：3.5 Flash 是"deploy sub-agents that collaborate, run high-frequency iterative loops, and solve real-world problems at scale"的强力引擎。</p>
+<p><strong>外部评价：</strong></p>
+<ul>
+<li>正面：这是 Google 对 Codex / Claude Code / OpenClaw 的回应，基础设施故事更强</li>
+<li>批评：品牌和产品混乱——Gemini CLI vs Antigravity CLI 傻傻分不清，UX 设计被吐槽</li>
+</ul>
+<h3 id="article-section-11">🔬 深度技术分析：Antigravity 2.0 架构全拆解</h3>
+<h4>Antigravity 2.0 组件架构关系图</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "开发者入口 Developer Entry Points"
+        DESKTOP["Antigravity Desktop&lt;br/&gt;Agent-first IDE&lt;br/&gt;对话 + Artifacts + 多Agent编排"]
+        CLI["Antigravity CLI&lt;br/&gt;命令行 Agent 执行"]
+        SDK["Antigravity SDK&lt;br/&gt;Python/TypeScript SDK"]
+        STUDIO["AI Studio&lt;br/&gt;Prompt → Agent 一键导出"]
+    end
+
+    subgraph "运行时 Runtime"
+        LOCAL_RT["本地运行时&lt;br/&gt;Desktop/CLI 内置"]
+        MANAGED_RT["Managed Agents Runtime&lt;br/&gt;Google Cloud 托管"]
+    end
+
+    subgraph "托管沙箱 Managed Sandbox"
+        SANDBOX["Linux 沙箱环境"]
+        BASH["Bash 执行"]
+        PYTHON["Python 运行时"]
+        NODE["Node.js 运行时"]
+        FILES["文件系统操作"]
+        BROWSER["Headless Browser&lt;br/&gt;网页浏览"]
+        SKILLS["自定义 Skills&lt;br/&gt;技能注册表"]
+    end
+
+    subgraph "编排层 Orchestration"
+        ORCHESTRATOR["Agent Orchestrator&lt;br/&gt;单Agent/多Agent编排"]
+        SINGLE["单 Agent 模式&lt;br/&gt;简单任务"]
+        MULTI["多 Agent 协作&lt;br/&gt;复杂任务分解"]
+    end
+
+    subgraph "模型后端 Model Backend"
+        FLASH_BE["Gemini 3.5 Flash&lt;br/&gt;高频推理"]
+        PRO_BE["Gemini 3.5 Pro&lt;br/&gt;深度推理"]
+        API_BE["Gemini API&lt;br/&gt;1M Context + Thinking"]
+    end
+
+    DESKTOP --&gt; LOCAL_RT
+    CLI --&gt; LOCAL_RT
+    SDK --&gt; LOCAL_RT
+    SDK --&gt; MANAGED_RT
+    STUDIO --&gt; DESKTOP
+
+    MANAGED_RT --&gt; SANDBOX
+    SANDBOX --&gt; BASH
+    SANDBOX --&gt; PYTHON
+    SANDBOX --&gt; NODE
+    SANDBOX --&gt; FILES
+    SANDBOX --&gt; BROWSER
+    SANDBOX --&gt; SKILLS
+
+    LOCAL_RT --&gt; ORCHESTRATOR
+    MANAGED_RT --&gt; ORCHESTRATOR
+
+    ORCHESTRATOR --&gt; SINGLE
+    ORCHESTRATOR --&gt; MULTI
+
+    SINGLE --&gt; FLASH_BE
+    MULTI --&gt; FLASH_BE
+    SINGLE --&gt; PRO_BE
+</pre></figure><h4>Managed Agents API 沙箱安全模型推演</h4>
+<p>Google 官方只提到"安全远程环境"和"Linux 沙箱"，没有披露具体技术实现。基于 Google Cloud 的现有技术栈和行业实践，推演如下：</p>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "安全边界 Security Boundary"
+        API_GATEWAY["API Gateway&lt;br/&gt;认证 + 限流"]
+        ORCHESTRATOR_S["Agent Orchestrator&lt;br/&gt;任务调度"]
+    end
+
+    subgraph "沙箱选项（推演）"
+        OPT1["选项1: gVisor&lt;br/&gt;用户态内核&lt;br/&gt;系统调用过滤&lt;br/&gt;★★★☆☆ 隔离性"]
+        OPT2["选项2: Firecracker microVM&lt;br/&gt;轻量虚拟机&lt;br/&gt;硬件级隔离&lt;br/&gt;★★★★★ 隔离性"]
+        OPT3["选项3: Linux Namespace&lt;br/&gt;+ cgroup + seccomp&lt;br/&gt;容器级隔离&lt;br/&gt;★★★☆☆ 隔离性"]
+    end
+
+    subgraph "安全控制"
+        NETWORK["网络隔离&lt;br/&gt;出站白名单"]
+        STORAGE["存储隔离&lt;br/&gt;临时文件系统"]
+        RESOURCE["资源限制&lt;br/&gt;CPU/Mem/Time"]
+        AUDIT["审计日志&lt;br/&gt;所有操作记录"]
+    end
+
+    API_GATEWAY --&gt; ORCHESTRATOR_S
+    ORCHESTRATOR_S --&gt; OPT1
+    ORCHESTRATOR_S --&gt; OPT2
+    ORCHESTRATOR_S --&gt; OPT3
+
+    OPT1 --&gt; NETWORK
+    OPT2 --&gt; NETWORK
+    OPT3 --&gt; NETWORK
+    OPT1 --&gt; STORAGE
+    OPT2 --&gt; STORAGE
+    OPT3 --&gt; STORAGE
+    OPT1 --&gt; RESOURCE
+    OPT2 --&gt; RESOURCE
+    OPT3 --&gt; RESOURCE
+
+    NETWORK --&gt; AUDIT
+    STORAGE --&gt; AUDIT
+    RESOURCE --&gt; AUDIT
+</pre></figure><p><strong>最可能的实现方案推演：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>可能性</th>
+<th>理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firecracker microVM</strong></td>
+<td>★★★★☆</td>
+<td>Google Cloud 已有 Firecracker 经验（通过 Kata Containers），硬件级隔离最安全，启动时间 ~125ms 可接受</td>
+</tr>
+<tr>
+<td><strong>gVisor</strong></td>
+<td>★★★☆☆</td>
+<td>Google 自研，但性能开销较大，不适合高频 Agent 场景</td>
+</tr>
+<tr>
+<td><strong>Linux Namespace + cgroup</strong></td>
+<td>★★☆☆☆</td>
+<td>隔离性不够，多租户风险较高</td>
+</tr>
+<tr>
+<td><strong>混合方案</strong></td>
+<td>★★★★★</td>
+<td>最可能：Firecracker 做基础隔离 + 自定义 seccomp 做系统调用过滤 + 网络策略做出站控制</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>安全边界设计的关键问题：</strong></p>
+<ol>
+<li><strong>网络出口控制</strong>——Agent 需要"浏览网页"，但又不能成为 DDoS 放大器或数据外泄通道。可能的方案是：出站请求通过 Google 的代理网关，带速率限制和域名白名单。</li>
+<li><strong>文件系统生命周期</strong>——"临时文件系统"意味着 Agent 的文件在任务结束后被销毁。这排除了持久化攻击的可能，但也限制了有状态 Agent 的能力。</li>
+<li><strong>技能注册的安全审查</strong>——自定义 Skills 的代码是否经过静态分析？是否有运行时监控？Google 没有披露，但这直接关系到供应链安全。</li>
+</ol>
+<h4>Agent 生命周期管理</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Created: API 调用 / CLI 启动
+    Created --&gt; Initializing: 分配沙箱 + 加载 Skills
+    Initializing --&gt; Ready: 环境就绪
+    Ready --&gt; Executing: 接收任务
+    Executing --&gt; Thinking: 推理中
+    Thinking --&gt; Acting: 生成动作
+    Acting --&gt; Observing: 执行动作 + 获取结果
+    Observing --&gt; Thinking: 继续推理
+    Thinking --&gt; WaitingConfirm: 需要用户确认
+    WaitingConfirm --&gt; Executing: 用户批准
+    WaitingConfirm --&gt; Aborted: 用户拒绝
+    Executing --&gt; Completed: 任务完成
+    Executing --&gt; Failed: 错误/超时
+    Failed --&gt; Retrying: 自动重试
+    Retrying --&gt; Executing: 重试成功
+    Retrying --&gt; Failed: 重试耗尽
+    Completed --&gt; Cleanup: 回收资源
+    Failed --&gt; Cleanup: 回收资源
+    Aborted --&gt; Cleanup: 回收资源
+    Cleanup --&gt; [*]: 沙箱销毁
+</pre></figure><p><strong>关键设计推演：</strong></p>
+<ul>
+<li><strong>创建阶段</strong>：API 调用触发沙箱分配（Firecracker microVM 启动 ~125ms），加载预配置的 Skills 和环境变量</li>
+<li><strong>执行循环</strong>：遵循经典的 ReAct（Reasoning + Acting）模式——思考 → 生成动作 → 执行 → 观察结果 → 继续思考</li>
+<li><strong>确认机制</strong>：高风险操作（删除文件、发送邮件、支付）触发确认等待，Google 可能维护了一个"操作风险等级表"</li>
+<li><strong>故障恢复</strong>：Agent 应该有检查点（checkpoint）机制——如果中途中断，可以从上一个检查点恢复，而不是从头开始</li>
+<li><strong>资源回收</strong>：任务完成后沙箱被销毁，文件系统清空，审计日志归档</li>
+</ul>
+<h4>技能注册机制和自定义 Skills</h4>
+<pre><code>Skill 注册结构（推演）:
+{
+  "skill_id": "web-scraper",
+  "name": "Web Scraper",
+  "description": "Extract structured data from web pages",
+  "runtime": "python",           // 执行环境
+  "entry_point": "scraper.py",   // 入口文件
+  "permissions": [               // 所需权限
+    "network.outbound.https",
+    "filesystem.read",
+    "filesystem.write.temp"
+  ],
+  "dependencies": [              // 依赖包
+    "beautifulsoup4",
+    "requests"
+  ],
+  "input_schema": { ... },       // 输入参数 schema
+  "output_schema": { ... }       // 输出参数 schema
+}
+</code></pre>
+<p><strong>自定义 Skills 的实现方式（推演）：</strong></p>
+<ol>
+<li><strong>声明式注册</strong>——通过 YAML/JSON 配置文件声明 Skill 的元数据、权限需求和依赖</li>
+<li><strong>代码上传</strong>——将 Skill 代码打包上传到 Agent 的环境中</li>
+<li><strong>运行时加载</strong>——Agent 在执行时根据任务需要动态加载对应的 Skill</li>
+<li><strong>权限控制</strong>——每个 Skill 有独立的权限声明，沙箱在执行时按权限白名单控制</li>
+</ol>
+<h4>单 Agent vs 多 Agent 协作编排策略</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "单 Agent 模式"
+        SA_TASK["任务"] --&gt; SA_AGENT["Agent&lt;br/&gt;+ 全部 Skills"]
+        SA_AGENT --&gt; SA_RESULT["结果"]
+    end
+
+    subgraph "多 Agent 编排模式"
+        MA_TASK["复杂任务"] --&gt; MA_ORCH["Orchestrator&lt;br/&gt;任务分解 + 分配"]
+        MA_ORCH --&gt; MA_A1["Agent 1&lt;br/&gt;编码"]
+        MA_ORCH --&gt; MA_A2["Agent 2&lt;br/&gt;测试"]
+        MA_ORCH --&gt; MA_A3["Agent 3&lt;br/&gt;文档"]
+        MA_A1 --&gt;|代码| MA_A2
+        MA_A2 --&gt;|测试结果| MA_A1
+        MA_A1 --&gt; MA_ORCH
+        MA_A2 --&gt; MA_ORCH
+        MA_A3 --&gt; MA_ORCH
+        MA_ORCH --&gt; MA_RESULT["整合结果"]
+    end
+</pre></figure><p><strong>编排策略选择（推演）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>适用场景</th>
+<th>优势</th>
+<th>劣势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>单 Agent</strong></td>
+<td>简单任务、线性流程</td>
+<td>简单、低延迟、低成本</td>
+<td>无法并行、复杂任务容易迷失</td>
+</tr>
+<tr>
+<td><strong>主从编排</strong></td>
+<td>可分解的子任务</td>
+<td>并行加速、任务清晰</td>
+<td>通信开销、上下文共享困难</td>
+</tr>
+<tr>
+<td><strong>管道编排</strong></td>
+<td>有依赖关系的步骤</td>
+<td>自然的依赖管理</td>
+<td>无法并行、单点瓶颈</td>
+</tr>
+<tr>
+<td><strong>对等协作</strong></td>
+<td>探索性任务</td>
+<td>灵活、自组织</td>
+<td>难以控制、可能循环依赖</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-12">🔬 93 个 Agent 构建操作系统的 Demo 技术拆解</h3>
+<p>这是本次 I/O 最具话题性的 demo。让我们深度拆解其技术含义。</p>
+<h4>消耗分析</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+<th>推算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Agent 数量</td>
+<td>93</td>
+<td>官方数据</td>
+</tr>
+<tr>
+<td>总 Token 消耗</td>
+<td>26 亿（2.6B）</td>
+<td>官方数据</td>
+</tr>
+<tr>
+<td>总模型请求</td>
+<td>15,000+</td>
+<td>官方数据</td>
+</tr>
+<tr>
+<td>总耗时</td>
+<td>12 小时</td>
+<td>官方数据</td>
+</tr>
+<tr>
+<td><strong>每 Agent 平均 Token</strong></td>
+<td><strong>~2800 万</strong></td>
+<td>2.6B ÷ 93</td>
+</tr>
+<tr>
+<td><strong>每 Agent 平均请求</strong></td>
+<td><strong>~161 次</strong></td>
+<td>15,000 ÷ 93</td>
+</tr>
+<tr>
+<td><strong>每请求平均 Token</strong></td>
+<td><strong>~17.3 万</strong></td>
+<td>2.6B ÷ 15,000</td>
+</tr>
+<tr>
+<td><strong>每请求平均耗时</strong></td>
+<td><strong>~2.88 秒</strong></td>
+<td>12h ÷ 15,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>每 Agent 2800 万 token 的含义：</strong></p>
+<ul>
+<li>如果按 Gemini 3.5 Flash 的 $1.50/$9.00 定价（假设输入/输出各半），每 Agent 的 Token 成本约 $126（输入 14M × $1.50/M + 输出 14M × $9.00/M）</li>
+<li>93 个 Agent 总成本约 <strong>$11,718</strong></li>
+<li>但如果使用 Thinking Token（medium 级别），实际成本可能翻 3-5x，达到 <strong>$35,000-60,000</strong></li>
+<li>如果按批量折扣和内部定价，实际成本可能远低于此</li>
+</ul>
+<h4>并行度分析</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">gantt
+    title 93 Agent OS 构建 Demo 调度推演
+    dateFormat X
+    axisFormat %H
+
+    section 阶段1: 架构设计
+    Master Agent 架构规划     :a1, 0, 3600
+    子系统划分               :a2, 3600, 7200
+
+    section 阶段2: 核心模块 (并行)
+    内核 Agent (×5)          :b1, 7200, 18000
+    驱动 Agent (×8)          :b2, 7200, 21600
+    文件系统 Agent (×6)      :b3, 7200, 25200
+    内存管理 Agent (×4)      :b4, 7200, 18000
+
+    section 阶段3: 用户空间 (并行)
+    Shell Agent (×3)         :c1, 18000, 28800
+    工具链 Agent (×10)       :c2, 18000, 32400
+    UI Agent (×8)            :c3, 21600, 36000
+    网络栈 Agent (×6)        :c4, 18000, 32400
+
+    section 阶段4: 集成测试
+    集成 Agent (×15)         :d1, 32400, 39600
+    测试 Agent (×20)         :d2, 36000, 43200
+
+    section 阶段5: 调试修复
+    修复 Agent (×8)          :e1, 39600, 43200
+</pre></figure><p><strong>并行度推演：</strong></p>
+<p>93 个 Agent 不可能全部并行——存在明确的依赖关系。推演的并行度分布：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>Agent 数</th>
+<th>并行度</th>
+<th>依赖关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>架构设计</td>
+<td>1-3</td>
+<td>串行</td>
+<td>无（起始点）</td>
+</tr>
+<tr>
+<td>核心模块开发</td>
+<td>20-25</td>
+<td>~20 并行</td>
+<td>依赖架构设计完成</td>
+</tr>
+<tr>
+<td>用户空间开发</td>
+<td>25-30</td>
+<td>~25 并行</td>
+<td>部分依赖核心模块</td>
+</tr>
+<tr>
+<td>集成测试</td>
+<td>15-20</td>
+<td>~15 并行</td>
+<td>依赖开发完成</td>
+</tr>
+<tr>
+<td>调试修复</td>
+<td>8-10</td>
+<td>~8 并行</td>
+<td>依赖测试结果</td>
+</tr>
+<tr>
+<td><strong>最大并行度</strong></td>
+<td></td>
+<td><strong>~25-30</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>与人类开发者工作量对比：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>93 Agent Demo</th>
+<th>等效人类团队</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>时间</td>
+<td>12 小时</td>
+<td>6-12 个月（10 人团队）</td>
+</tr>
+<tr>
+<td>人力</td>
+<td>93 Agent × 12h = 1,116 Agent-hours</td>
+<td>10 人 × 1,600h = 16,000 人时</td>
+</tr>
+<tr>
+<td>成本（Token）</td>
+<td>~$12,000-60,000</td>
+<td>~$800K-1.6M（含工资+设施）</td>
+</tr>
+<tr>
+<td>成本效率</td>
+<td></td>
+<td><strong>13-130x 成本优势</strong></td>
+</tr>
+<tr>
+<td>代码质量</td>
+<td>Demo 级别（可能无法生产使用）</td>
+<td>生产级别</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键洞察：</strong> 这个 Demo 的真正价值不在于"AI 替代了 10 个程序员"，而在于展示了<strong>多 Agent 协作的编排模式</strong>——93 个 Agent 如何被分解、调度、通信和合并。这是 Agent 基础设施能力的展示，不是代码生成能力的展示。</p>
+<hr />
+<h3 id="article-section-13">3.2 Gemini Spark —— 24/7 个人 Agent</h3>
+<p>本次 I/O 消费端最激进的发布。</p>
+<p><strong>核心概念：</strong></p>
+<ul>
+<li>你有一个专属 Gmail 地址，<strong>像给同事发邮件一样给 Spark 布置任务</strong></li>
+<li>Spark 运行在 <strong>Google Cloud 专用虚拟机</strong> 上，24/7 在线</li>
+<li>原生集成 Gmail、Calendar、Drive、Docs、Chrome 浏览</li>
+<li><strong>设备关机也能继续工作</strong></li>
+<li>执行重大操作前会请求你的确认</li>
+</ul>
+<p><strong>典型场景：</strong></p>
+<ul>
+<li>"帮我监控这三个新闻源的更新，每天早上发一个摘要"</li>
+<li>"研究所有 2027 款电动 SUV 的对比评测，给我一个表格"</li>
+<li>"帮我安排下周所有会议，避开已有日程"</li>
+</ul>
+<p><strong>可用性：</strong> AI Ultra 订阅用户（$200/月）下周开始</p>
+<p><strong>行业解读：</strong> Google 基本上跳过了 chatbot 时代，直接进入 persistent personal agent 时代。Spark 的存在意味着 Google 认为聊天窗口不是 AI 的最终形态——后台运行的、有邮箱地址的、能浏览网页的 Agent 才是。</p>
+<h3 id="article-section-14">🔬 深度技术分析：Gemini Spark 全拆解</h3>
+<h4>Spark 24/7 Agent 工作流</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "用户接口 User Interface"
+        EMAIL["Gmail&lt;br/&gt;任务邮件"]
+        VOICE["Gemini Voice&lt;br/&gt;语音指令"]
+        APP["Gemini App&lt;br/&gt;对话接口"]
+    end
+
+    subgraph "Spark 引擎 Spark Engine"
+        PARSER["任务解析器&lt;br/&gt;Intent + Entity Extraction"]
+        QUEUE["任务队列&lt;br/&gt;优先级 + 调度"]
+        EXECUTOR["执行引擎&lt;br/&gt;Antigravity Runtime"]
+        NOTIFIER["通知引擎&lt;br/&gt;Email / Push"]
+    end
+
+    subgraph "Google Workspace 集成"
+        G_GMAIL["Gmail API&lt;br/&gt;读写邮件"]
+        G_CAL["Calendar API&lt;br/&gt;日程管理"]
+        G_DRIVE["Drive API&lt;br/&gt;文件操作"]
+        G_DOCS["Docs API&lt;br/&gt;文档编辑"]
+        G_CHROME["Chrome&lt;br/&gt;Autobrowse&lt;br/&gt;网页操作"]
+    end
+
+    subgraph "安全层 Security"
+        CONFIRM["确认机制&lt;br/&gt;高风险操作"]
+        AUDIT_S["审计日志"]
+        ISOLATION["数据隔离"]
+    end
+
+    EMAIL --&gt; PARSER
+    VOICE --&gt; PARSER
+    APP --&gt; PARSER
+    PARSER --&gt; QUEUE
+    QUEUE --&gt; EXECUTOR
+    EXECUTOR --&gt; G_GMAIL
+    EXECUTOR --&gt; G_CAL
+    EXECUTOR --&gt; G_DRIVE
+    EXECUTOR --&gt; G_DOCS
+    EXECUTOR --&gt; G_CHROME
+    EXECUTOR --&gt; CONFIRM
+    CONFIRM --&gt;|批准| EXECUTOR
+    CONFIRM --&gt; NOTIFIER
+    G_GMAIL --&gt; AUDIT_S
+    G_CAL --&gt; AUDIT_S
+    EXECUTOR --&gt; ISOLATION
+</pre></figure><h4>持久化 Agent 的状态管理机制</h4>
+<p>Spark 作为 24/7 持久化 Agent，其状态管理是核心技术挑战：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>状态类型</th>
+<th>存储方式</th>
+<th>生命周期</th>
+<th>推演</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>任务队列</strong></td>
+<td>Google Cloud Firestore/Spanner</td>
+<td>持久，直到任务完成或取消</td>
+<td>需要支持优先级、依赖关系和定时触发</td>
+</tr>
+<tr>
+<td><strong>执行上下文</strong></td>
+<td>Gemini Thought Preservation</td>
+<td>跨会话保持</td>
+<td>通过跨轮次思维链保持任务连贯性</td>
+</tr>
+<tr>
+<td><strong>用户偏好</strong></td>
+<td>用户 Profile 存储</td>
+<td>长期持久</td>
+<td>逐步学习用户的习惯、风格和偏好</td>
+</tr>
+<tr>
+<td><strong>临时工作文件</strong></td>
+<td>Google Drive 临时文件夹</td>
+<td>任务期间存在</td>
+<td>研究报告、表格草稿等中间产物</td>
+</tr>
+<tr>
+<td><strong>浏览器状态</strong></td>
+<td>Headless Chrome Session</td>
+<td>任务期间保持</td>
+<td>保持登录态、Cookie、浏览历史</td>
+</tr>
+<tr>
+<td><strong>通知状态</strong></td>
+<td>Gmail/推送队列</td>
+<td>即时消费</td>
+<td>任务完成通知、确认请求等</td>
+</tr>
+</tbody>
+</table></div>
+<h4>权限模型：确认机制的边界条件</h4>
+<p>这是 Spark 安全设计中最关键的问题。基于 Google 的公开描述和行业实践，推演如下：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>操作类型</th>
+<th>风险等级</th>
+<th>是否需要确认</th>
+<th>推演理由</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>读取邮件</td>
+<td>低</td>
+<td>❌ 自动执行</td>
+<td>只读操作，风险可控</td>
+</tr>
+<tr>
+<td>搜索网页</td>
+<td>低</td>
+<td>❌ 自动执行</td>
+<td>公开信息，无副作用</td>
+</tr>
+<tr>
+<td>生成文档草稿</td>
+<td>低</td>
+<td>❌ 自动执行</td>
+<td>草稿可以人工审核</td>
+</tr>
+<tr>
+<td>发送日历邀请</td>
+<td>中</td>
+<td>⚠️ 可能需要</td>
+<td>涉及第三方，但可撤销</td>
+</tr>
+<tr>
+<td>发送邮件</td>
+<td>中-高</td>
+<td>✅ 大概率需要</td>
+<td>不可撤销，代表用户身份</td>
+</tr>
+<tr>
+<td>修改现有文档</td>
+<td>中</td>
+<td>⚠️ 可能需要</td>
+<td>可通过版本历史恢复</td>
+</tr>
+<tr>
+<td>删除文件/邮件</td>
+<td>高</td>
+<td>✅ 需要确认</td>
+<td>不可逆操作</td>
+</tr>
+<tr>
+<td>支付/购买</td>
+<td>极高</td>
+<td>✅ 必须确认</td>
+<td>财务风险</td>
+</tr>
+<tr>
+<td>修改系统设置</td>
+<td>极高</td>
+<td>✅ 必须确认</td>
+<td>安全风险</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>确认机制的"黄金区间"问题：</strong></p>
+<ul>
+<li>如果确认太少 → 用户不信任，不敢用</li>
+<li>如果确认太多 → 摩擦太大，用户放弃使用</li>
+<li>Google 的最优策略可能是<strong>自适应确认</strong>——初期更保守（多确认），随着模型学习用户偏好逐渐放宽</li>
+</ul>
+<h4>与 Google Workspace 集成架构</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">sequenceDiagram
+    participant User as 用户
+    participant Spark as Spark Engine
+    participant Gmail as Gmail API
+    participant Calendar as Calendar API
+    participant Drive as Drive API
+    participant Chrome as Chrome Autobrowse
+    participant Gemini as Gemini 3.5 Flash
+
+    User-&gt;&gt;Spark: 发邮件 "帮我安排下周会议"
+    Spark-&gt;&gt;Gemini: 解析任务意图
+    Gemini--&gt;&gt;Spark: 任务拆解：1.查看日程 2.联系参会者 3.创建邀请
+
+    loop 查看已有日程
+        Spark-&gt;&gt;Calendar: 获取下周日程
+        Calendar--&gt;&gt;Spark: 返回日程数据
+    end
+
+    loop 搜索可用时间
+        Spark-&gt;&gt;Gmail: 检查相关邮件线程
+        Gmail--&gt;&gt;Spark: 返回邮件内容
+    end
+
+    Spark-&gt;&gt;Gemini: 综合分析 + 生成会议方案
+    Gemini--&gt;&gt;Spark: 会议方案（3个选项）
+
+    Spark-&gt;&gt;User: 推送确认请求
+    User-&gt;&gt;Spark: 确认方案A
+
+    Spark-&gt;&gt;Calendar: 创建会议邀请
+    Calendar--&gt;&gt;Spark: 创建成功
+
+    Spark-&gt;&gt;Gmail: 发送邀请邮件
+    Gmail--&gt;&gt;Spark: 发送成功
+
+    Spark-&gt;&gt;User: 通知完成
+</pre></figure><h4>竞品对比：Spark vs OpenAI Operator vs Anthropic Computer Use</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Google Spark</th>
+<th>OpenAI Operator</th>
+<th>Anthropic Computer Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>运行模式</strong></td>
+<td>24/7 持久化，后台运行</td>
+<td>按需会话式</td>
+<td>按需会话式</td>
+</tr>
+<tr>
+<td><strong>任务接口</strong></td>
+<td>邮件 + 语音 + App</td>
+<td>聊天窗口</td>
+<td>聊天窗口</td>
+</tr>
+<tr>
+<td><strong>执行环境</strong></td>
+<td>Google Cloud VM</td>
+<td>沙箱浏览器</td>
+<td>沙箱桌面</td>
+</tr>
+<tr>
+<td><strong>生态集成</strong></td>
+<td>Gmail/Calendar/Drive/Docs/Chrome</td>
+<td>Web 操作为主</td>
+<td>桌面应用操作</td>
+</tr>
+<tr>
+<td><strong>状态持久化</strong></td>
+<td>✅ 跨会话</td>
+<td>❌ 会话内</td>
+<td>❌ 会话内</td>
+</tr>
+<tr>
+<td><strong>离线执行</strong></td>
+<td>✅ 设备关机继续</td>
+<td>❌ 需在线</td>
+<td>❌ 需在线</td>
+</tr>
+<tr>
+<td><strong>确认机制</strong></td>
+<td>自适应（推演）</td>
+<td>明确确认</td>
+<td>明确确认</td>
+</tr>
+<tr>
+<td><strong>定价</strong></td>
+<td>$200/月（含在 Ultra）</td>
+<td>含在 ChatGPT Pro</td>
+<td>含在 Max 订阅</td>
+</tr>
+<tr>
+<td><strong>成熟度</strong></td>
+<td>首发预览</td>
+<td>已发布迭代</td>
+<td>已发布迭代</td>
+</tr>
+<tr>
+<td><strong>核心优势</strong></td>
+<td>持久化 + 生态集成</td>
+<td>Web 交互能力强</td>
+<td>桌面操作能力强</td>
+</tr>
+<tr>
+<td><strong>核心劣势</strong></td>
+<td>Google 生态锁定</td>
+<td>无持久化能力</td>
+<td>无持久化能力</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键洞察：</strong> Spark 的持久化能力是其最大的差异化优势。Operator 和 Computer Use 都是"你问我做"的请求-响应模式，而 Spark 是"你托我盯"的委托-监控模式。这是 Agent 范式的本质差异。</p>
+<h3 id="article-section-15">🔬 Agent 安全与信任分析</h3>
+<h4>Spark/Antigravity 的安全边界设计</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>安全维度</th>
+<th>Antigravity</th>
+<th>Spark</th>
+<th>分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>执行环境</strong></td>
+<td>托管 Linux 沙箱</td>
+<td>Google Cloud VM</td>
+<td>Antigravity 更严格（沙箱），Spark 更宽松（VM）</td>
+</tr>
+<tr>
+<td><strong>网络访问</strong></td>
+<td>受限（推演：白名单）</td>
+<td>完整浏览器访问</td>
+<td>Spark 需要浏览网页，攻击面更大</td>
+</tr>
+<tr>
+<td><strong>数据范围</strong></td>
+<td>用户上传的代码/文件</td>
+<td>用户全部 Workspace 数据</td>
+<td>Spark 接触面远大于 Antigravity</td>
+</tr>
+<tr>
+<td><strong>操作权限</strong></td>
+<td>代码执行 + 文件操作</td>
+<td>邮件/日历/文档/浏览</td>
+<td>Spark 权限更广泛，风险更高</td>
+</tr>
+<tr>
+<td><strong>审计能力</strong></td>
+<td>完整操作日志（推演）</td>
+<td>完整操作日志（推演）</td>
+<td>两者都需要强审计</td>
+</tr>
+</tbody>
+</table></div>
+<h4>与传统应用权限模型的本质区别</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>传统应用</th>
+<th>AI Agent</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>权限粒度</strong></td>
+<td>API 级别（读/写）</td>
+<td>任务级别（自主决策）</td>
+</tr>
+<tr>
+<td><strong>操作可预测性</strong></td>
+<td>高（确定性代码路径）</td>
+<td>低（模型推理驱动）</td>
+</tr>
+<tr>
+<td><strong>错误模式</strong></td>
+<td>Bug/崩溃</td>
+<td>幻觉/误解/过度执行</td>
+</tr>
+<tr>
+<td><strong>责任归属</strong></td>
+<td>明确（开发者）</td>
+<td>模糊（模型 + 开发者 + 用户）</td>
+</tr>
+<tr>
+<td><strong>审计复杂度</strong></td>
+<td>低（日志结构化）</td>
+<td>高（需理解模型推理链）</td>
+</tr>
+<tr>
+<td><strong>修复方式</strong></td>
+<td>代码修复</td>
+<td>Prompt 调整 + 系统约束</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心挑战：</strong> 传统应用的权限模型是"白名单"——应用只能做被授权的事。AI Agent 的权限模型更像是"灰名单"——Agent 可以做授权范围内的事，但"范围"本身是由模型推理动态定义的，而不是静态代码决定的。这使得传统的安全审计方法（权限审查、渗透测试）变得不够用。</p>
+<hr />
+<h2 id="article-section-16">四、Search：从检索引擎到 Agent 监控平台</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/ai-mode-search.webp" alt="AI Mode in Google Search（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="337" /><figcaption>AI Mode in Google Search（来源：Google Blog）</figcaption></figure>
+<h3 id="article-section-17">4.1 AI Mode 规模化</h3>
+<ul>
+<li>AI Mode 已有 <strong>10 亿月活</strong>，查询量每季度翻倍</li>
+<li>重新设计的搜索框，支持多模态输入</li>
+<li><strong>Generative UI</strong>：搜索可以根据你的查询动态生成可视化工具和模拟器（利用 Antigravity + Gemini 3.5 Flash）</li>
+</ul>
+<p>这是 Search 体验的一次本质变化——搜索不再只是返回蓝色链接或 AI 摘要，而是直接在你的查询场景中<strong>生成可交互的工具</strong>。例如搜索"比较两款相机的参数"，Search 会动态生成一个交互式对比工具，而不只是展示文字。</p>
+<h3 id="article-section-18">4.2 Information Agents</h3>
+<ul>
+<li><strong>持久监控任务</strong>：设定后持续追踪 web/新闻/社交媒体/实时信号</li>
+<li><strong>综合更新</strong>：附带链接和可执行操作</li>
+<li>今年夏天对 Pro/Ultra 用户开放</li>
+</ul>
+<p><strong>战略转变：</strong> Search 从「你问，我答」变成「你设，我盯」。检索/排名退居底层，Agent 监控 + 生成的应用小程序成为新的用户界面。这对整个 SEO 行业和内容生态的影响将是深远的。</p>
+<h3 id="article-section-19">4.3 Ask YouTube</h3>
+<p>Google 还展示了 Ask YouTube 功能，允许用户以对话方式直接查询 YouTube 视频内容，获得基于视频内容本身的回答，而不仅仅是搜索视频标题和描述。</p>
+<h3 id="article-section-20">🔬 深度技术分析：Search 范式转移</h3>
+<h4>Search 架构演进</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Search 1.0（1998-2023）&lt;br/&gt;检索引擎"
+        S1_CRAWL["爬虫&lt;br/&gt;Web Index"]
+        S1_RANK["PageRank + ML 排序"]
+        S1_RESULT["蓝色链接&lt;br/&gt;10 条结果"]
+    end
+
+    subgraph "Search 2.0（2023-2025）&lt;br/&gt;AI 摘要引擎"
+        S2_CRAWL["爬虫 + 实时索引"]
+        S2_RAG["RAG&lt;br/&gt;检索 + 生成"]
+        S2_RESULT["AI Overview&lt;br/&gt;摘要 + 来源链接"]
+    end
+
+    subgraph "Search 3.0（2026-）&lt;br/&gt;Agent 监控平台"
+        S3_AGENT["Information Agents&lt;br/&gt;持久监控"]
+        S3_GENUI["Generative UI&lt;br/&gt;动态交互工具"]
+        S3_RESULT["定制化信息流&lt;br/&gt;+ 交互工具"]
+    end
+
+    S1_CRAWL --&gt; S1_RANK --&gt; S1_RESULT
+    S2_CRAWL --&gt; S2_RAG --&gt; S2_RESULT
+    S3_AGENT --&gt; S3_GENUI --&gt; S3_RESULT
+</pre></figure><h4>Generative UI 技术实现推演</h4>
+<p>"搜索根据查询动态生成可交互的工具"——这在技术上如何实现？</p>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">sequenceDiagram
+    participant User as 用户
+    participant Search as Search AI Mode
+    participant Agent as Antigravity Agent
+    participant GenUI as Generative UI Engine
+    participant Render as 前端渲染
+
+    User-&gt;&gt;Search: "比较 Sony A7IV 和 Canon R6II"
+    Search-&gt;&gt;Agent: 解析意图 → 对比工具需求
+    Agent-&gt;&gt;Agent: 调用 Gemini 3.5 Flash&lt;br/&gt;提取参数 + 生成 UI 描述
+    Agent-&gt;&gt;GenUI: UI 规格描述&lt;br/&gt;（结构化 JSON）
+    GenUI-&gt;&gt;GenUI: 安全沙箱生成&lt;br/&gt;React/Svelte 组件
+    GenUI-&gt;&gt;Render: 编译后的 UI 组件
+    Render-&gt;&gt;User: 渲染交互式对比工具
+
+    User-&gt;&gt;Render: 拖动滑块调整 ISO
+    Render-&gt;&gt;Agent: 参数变更请求
+    Agent-&gt;&gt;Agent: 重新计算对比结果
+    Agent-&gt;&gt;Render: 更新数据
+</pre></figure><p><strong>技术实现推演：</strong></p>
+<ol>
+<li><strong>意图识别 + UI Schema 生成</strong>——Gemini 3.5 Flash 理解查询意图后，生成一个结构化的 UI Schema（可能基于 JSON Schema 或类似的 DSL），描述需要的组件类型（表格、图表、滑块等）和数据绑定关系。</li>
+<li><strong>组件生成沙箱</strong>——Antigravity Agent 在沙箱中根据 Schema 生成前端组件代码（可能是 React/Web Components），经过安全审计后编译为可执行代码。</li>
+<li><strong>安全渲染</strong>——生成的 UI 组件在沙箱化的 iframe 或 Web Worker 中渲染，限制其对 DOM 和网络的访问。</li>
+<li><strong>交互循环</strong>——用户的交互操作触发新的 Agent 请求，Agent 返回更新数据，UI 实时更新。</li>
+</ol>
+<p><strong>SEO 的影响：</strong></p>
+<ul>
+<li><strong>传统 SEO 衰退</strong>：如果 Search 不再返回蓝色链接，排名优化的价值断崖式下降</li>
+<li><strong>Agent SEO 新赛道</strong>：优化内容以便 Agent 检索和引用成为新的优化方向</li>
+<li><strong>结构化数据更重要</strong>：Agent 更容易从结构化数据中提取信息</li>
+<li><strong>广告模式重构</strong>：蓝色链接旁边的广告位消失，广告需要融入 Generative UI</li>
+</ul>
+<hr />
+<h2 id="article-section-21">五、Android 17 + Gemini Intelligence</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-halo.webp" alt="Android Halo — Agent 任务通知空间（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Android Halo — Agent 任务通知空间（来源：Google Blog）</figcaption></figure>
+<h3 id="article-section-22">5.1 Gemini Intelligence：从 OS 到 Intelligence System</h3>
+<p>Google 将 Gemini Intelligence 定义为 Android 的下一层进化——不只是预装一个 AI 助手，而是让 AI 成为操作系统的核心调度层。</p>
+<p><strong>关键能力：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>智能日程管理</td>
+<td>AI 理解你的习惯和偏好，主动提议日程安排</td>
+</tr>
+<tr>
+<td>跨应用自动填充</td>
+<td>从 Gmail / Drive / Calendar 等提取数据，自动填充文档和表单</td>
+</tr>
+<tr>
+<td>AI 生成 Widget</td>
+<td>用自然语言描述想要的桌面 Widget，系统自动生成</td>
+</tr>
+<tr>
+<td>屏幕自动化 (Screen Automation)</td>
+<td>Gemini 可以操作屏幕上的 UI 元素，完成多步任务</td>
+</tr>
+<tr>
+<td>Chrome Autobrowse</td>
+<td>在 Chrome 中自动浏览、填表、提取信息</td>
+</tr>
+<tr>
+<td>语音转文字增强</td>
+<td>AI 自动去除"嗯""啊"，输出干净文本</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-23">5.2 Android 17 界面和生态更新</h3>
+<ul>
+<li><strong>Material 3 Expressive</strong> 设计语言全面铺开：更富表现力的字体和更流畅的动画</li>
+<li><strong>Google Maps 边到边全屏</strong>：沉浸式导航体验</li>
+<li><strong>Instagram Edits Smart Enhance</strong>：设备端 AI 图片/视频增强（与 Meta 合作）</li>
+<li><strong>Adobe Premiere 登陆 Android</strong>：含 YouTube Shorts 专用模板和效果</li>
+<li><strong>实时威胁检测</strong>：系统级安全增强</li>
+</ul>
+<h3 id="article-section-24">5.3 设备覆盖和发布节奏</h3>
+<p>Gemini Intelligence 将覆盖手机、手表、车载、眼镜、笔记本电脑——Google 在构建一个 Gemini 覆盖所有屏幕的统一体验层。</p>
+<ul>
+<li>首批设备：今年夏天，Samsung Galaxy 和 Google Pixel</li>
+<li>后续扩展到其他 OEM 和设备类型</li>
+</ul>
+<h3 id="article-section-25">🔬 深度技术分析：Gemini Intelligence 系统架构</h3>
+<h4>Gemini Intelligence 在 Android 中的系统架构</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "应用层 Applications"
+        APP_3RD["第三方应用"]
+        APP_GOOGLE["Google 应用&lt;br/&gt;Gmail/Maps/Chrome/..."]
+        APP_SYSTEM["系统应用&lt;br/&gt;设置/电话/消息"]
+    end
+
+    subgraph "Gemini Intelligence Layer"
+        GI_API["Gemini API&lt;br/&gt;开发者接口"]
+        GI_SERVICE["Gemini System Service&lt;br/&gt;核心调度服务"]
+        GI_ONDEVICE["设备端模型&lt;br/&gt;Gemini Nano"]
+        GI_CLOUD["云端模型&lt;br/&gt;Gemini 3.5 Flash"]
+        GI_AGENT["Agent Runtime&lt;br/&gt;任务编排引擎"]
+    end
+
+    subgraph "系统能力 System Capabilities"
+        SCREEN_READ["屏幕理解&lt;br/&gt;UI Element Tree"]
+        ACTION_EXEC["动作执行&lt;br/&gt;Accessibility API"]
+        NOTIF_CTRL["通知管理"]
+        WIDGET_GEN["Widget 生成引擎"]
+        AUTO_FILL["智能填充"]
+    end
+
+    subgraph "Android Framework"
+        FRAMEWORK["Android 17 Framework&lt;br/&gt;Activity Manager / Window Manager"]
+        LINUX_KERNEL["Linux Kernel"]
+    end
+
+    APP_3RD --&gt; GI_API
+    APP_GOOGLE --&gt; GI_SERVICE
+    APP_SYSTEM --&gt; GI_SERVICE
+
+    GI_API --&gt; GI_SERVICE
+    GI_SERVICE --&gt; GI_ONDEVICE
+    GI_SERVICE --&gt; GI_CLOUD
+    GI_SERVICE --&gt; GI_AGENT
+
+    GI_AGENT --&gt; SCREEN_READ
+    GI_AGENT --&gt; ACTION_EXEC
+    GI_AGENT --&gt; NOTIF_CTRL
+    GI_AGENT --&gt; WIDGET_GEN
+    GI_AGENT --&gt; AUTO_FILL
+
+    SCREEN_READ --&gt; FRAMEWORK
+    ACTION_EXEC --&gt; FRAMEWORK
+    NOTIF_CTRL --&gt; FRAMEWORK
+    WIDGET_GEN --&gt; FRAMEWORK
+    AUTO_FILL --&gt; FRAMEWORK
+
+    FRAMEWORK --&gt; LINUX_KERNEL
+</pre></figure><p><strong>关键架构推演：</strong></p>
+<ol>
+<li><strong>Gemini System Service</strong>——这是 Android 中的一个系统级服务（类似于 SystemUI 或 ActivityManager），运行在独立进程中，拥有系统级权限。它接收来自各应用的 AI 请求，并调度到设备端模型（Nano）或云端模型（Flash）。</li>
+<li><strong>屏幕自动化的技术基础</strong>——Screen Automation 依赖 Android 的 Accessibility Service API。Gemini 通过这个 API 获取屏幕上所有 UI 元素的语义树（类似 DOM），然后用模型推理决定点击/滑动/输入等操作。这与 Anthropic 的 Computer Use 概念类似，但底层实现更结构化（基于 UI 树而非视觉像素）。</li>
+<li><strong>设备端 + 云端混合</strong>——简单任务（语音转文字、自动填充）使用设备端 Gemini Nano，复杂任务（日程管理、信息研究）使用云端 Gemini 3.5 Flash。这种混合策略在延迟和成本之间取得平衡。</li>
+<li><strong>隐私挑战</strong>——Screen Automation 意味着 Gemini 可以"看到"用户屏幕上的所有内容，包括密码、银行信息、私人消息。Google 必须有非常严格的隔离机制来防止这些数据被发送到云端或用于训练。</li>
+</ol>
+<hr />
+<h2 id="article-section-26">六、Googlebook —— 全新产品品类</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/googlebook-laptop.webp" alt="Googlebook 官方产品图（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Googlebook 官方产品图（来源：Google Blog）</figcaption></figure>
+<p><strong>定位：</strong> 从零开始为 Gemini Intelligence 设计的笔记本电脑——Chromebook 的精神继任者，但更高定位。</p>
+<p><strong>架构：</strong></p>
+<ul>
+<li>基于 Android 技术栈 + ChromeOS 世界级浏览器体验</li>
+<li>Gemini Intelligence 作为连接层贯穿每个交互</li>
+<li><strong>不是取代 Chromebook</strong>，而是一个全新的高端品类</li>
+<li>Google 明确说这是一个"intelligence system"而不是传统 OS</li>
+</ul>
+<p><strong>核心特性：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>特性</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Magic Pointer</strong></td>
+<td>AI 光标，理解上下文并提供智能建议</td>
+</tr>
+<tr>
+<td><strong>自定义 Widget</strong></td>
+<td>用 prompt 描述需求，系统生成桌面 Widget</td>
+</tr>
+<tr>
+<td><strong>Cast My Apps</strong></td>
+<td>手机应用无缝投射到桌面运行</td>
+</tr>
+<tr>
+<td><strong>Glowbar</strong></td>
+<td>硬件特色设计元素</td>
+</tr>
+<tr>
+<td><strong>无缝文件同步</strong></td>
+<td>手机和笔记本间自动同步</td>
+</tr>
+<tr>
+<td><strong>快速特性迁移</strong></td>
+<td>因为基于 Android，手机特性可以更快带到笔记本上</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>意义：</strong> Google 终于找到了一个把 Android 带入笔记本的可信路径。这不再是 Android 桌面模式那种生硬的移植，而是 Gemini 优先、Android 技术栈驱动、ChromeOS 浏览器优势保留的全新计算范式。</p>
+<p><strong>隐含信息：</strong> Google 没有明确说 OS 就是"Android"，而是说"Android 和周围的所有技术是其重要组成部分"——这暗示 Googlebook 可能是 Android 和 ChromeOS 的混合体，或者说是两条技术栈的融合起点。</p>
+<h3 id="article-section-27">🔬 深度技术分析：Googlebook 技术栈</h3>
+<h4>Googlebook 技术栈架构（Android + ChromeOS 融合）</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "用户交互层"
+        MAGIC_PTR["Magic Pointer&lt;br/&gt;AI 光标"]
+        WIDGET_G["AI 生成 Widget"]
+        GLOWBAR["Glowbar&lt;br/&gt;硬件交互"]
+    end
+
+    subgraph "Gemini Intelligence Layer"
+        GI_DESKTOP["Gemini Desktop Service&lt;br/&gt;笔记本优化版"]
+        GI_AGENT_D["Desktop Agent Runtime&lt;br/&gt;桌面任务编排"]
+    end
+
+    subgraph "融合 OS 层 Fusion OS"
+        ANDROID_RUNTIME["Android Runtime&lt;br/&gt;ART + App 兼容层"]
+        CHROME_RUNTIME["Chrome Runtime&lt;br/&gt;浏览器引擎"]
+        CAST_ENGINE["Cast My Apps&lt;br/&gt;手机应用投射引擎"]
+        FILE_SYNC["文件同步引擎&lt;br/&gt;手机 ↔ 笔记本"]
+    end
+
+    subgraph "Linux 内核层"
+        KERNEL["Linux Kernel&lt;br/&gt;桌面优化配置"]
+        DRIVER["硬件驱动&lt;br/&gt;笔记本外设"]
+        GPU_ACCEL["GPU 加速&lt;br/&gt;AI 推理"]
+    end
+
+    MAGIC_PTR --&gt; GI_DESKTOP
+    WIDGET_G --&gt; GI_DESKTOP
+    GI_DESKTOP --&gt; GI_AGENT_D
+    GI_AGENT_D --&gt; ANDROID_RUNTIME
+    GI_AGENT_D --&gt; CHROME_RUNTIME
+    CAST_ENGINE --&gt; ANDROID_RUNTIME
+    FILE_SYNC --&gt; KERNEL
+    ANDROID_RUNTIME --&gt; KERNEL
+    CHROME_RUNTIME --&gt; KERNEL
+    KERNEL --&gt; DRIVER
+    KERNEL --&gt; GPU_ACCEL
+</pre></figure><p><strong>技术融合推演：</strong></p>
+<p>Googlebook 的 OS 不是简单的"Android 桌面版"或"ChromeOS + Android 应用"，而是一个融合体：</p>
+<ol>
+<li><strong>Android Runtime 提供 App 兼容性</strong>——Googlebook 可以运行所有 Android 应用，Cast My Apps 更是让手机应用无缝投射到桌面。这是 ChromeOS 的 Android 兼容层从未达到的体验。</li>
+<li><strong>Chrome Runtime 提供浏览器体验</strong>——ChromeOS 的浏览器优势（性能、Web 兼容性、扩展生态）被保留。这是纯 Android 桌面模式缺失的。</li>
+<li><strong>Gemini Intelligence 作为统一交互层</strong>——Magic Pointer、AI Widget 等不是独立功能，而是 Gemini Intelligence 在桌面环境的自然延伸。这意味着 Googlebook 的每个交互都可能有 AI 参与。</li>
+<li><strong>硬件 AI 加速</strong>——考虑到 Googlebook 的定位，很可能搭载 NPU/TPU 芯片用于设备端 AI 推理，支持部分 Gemini Intelligence 功能的离线运行。</li>
+</ol>
+<p><strong>战略意义：</strong> Googlebook 是 Google 对 "AI PC" 赛道的回答——不是在传统 PC 上堆 AI 功能（微软 Copilot+ PC），而是从 AI 原生出发重新设计计算设备。风险在于：市场是否准备好了接受一个全新的 OS 生态。</p>
+<hr />
+<h2 id="article-section-28">七、Android XR 智能眼镜</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg" alt="Samsung × Google × Gentle Monster 智能眼镜（来源：Wired）" loading="lazy" decoding="async" width="1080" height="1350" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-fdf1732c819016b5-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-fdf1732c819016b5-960.webp 960w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg 1080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Samsung × Google × Gentle Monster 智能眼镜（来源：Wired）</figcaption></figure>
+<p><strong>最接近消费者现实的一次智能眼镜发布。</strong></p>
+<h3 id="article-section-29">7.1 产品形态</h3>
+<ul>
+<li><strong>两个设计合作伙伴：</strong>
+<ul>
+<li><strong>Gentle Monster</strong>（时尚前卫路线）</li>
+<li><strong>Warby Parker</strong>（日常可穿戴路线）</li>
+</ul>
+</li>
+<li><strong>硬件合作：Samsung</strong>（负责工程制造）</li>
+<li><strong>兼容性：</strong> Android + iOS</li>
+<li><strong>定位：</strong> 手机的伴侣设备（通过蓝牙/WiFi 连接手机处理计算密集型任务）</li>
+</ul>
+<h3 id="article-section-30">7.2 功能</h3>
+<ul>
+<li>实时语音导航（Google Maps + Gemini）</li>
+<li>通知推送</li>
+<li>实时语音/文字翻译</li>
+<li>Gemini 语音控制</li>
+<li>免手拍照</li>
+</ul>
+<h3 id="article-section-31">7.3 I/O 现场Demo</h3>
+<ul>
+<li>通过语音导航步行路线</li>
+<li>用 Gemini + DoorDash 免手点咖啡</li>
+<li>AI 文本摘要和日历更新</li>
+<li>全程不需要掏出手机</li>
+</ul>
+<h3 id="article-section-32">7.4 评价</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg" alt="Android XR 智能眼镜 — Warby Parker 设计（来源：Wired）" loading="lazy" decoding="async" width="1080" height="1350" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-1a681b2b4ed363c0-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-1a681b2b4ed363c0-960.webp 960w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg 1080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Android XR 智能眼镜 — Warby Parker 设计（来源：Wired）</figcaption></figure>
+<p>比之前所有 Google 眼镜尝试都更像可能出现在街上的产品。关键改变有三点：</p>
+<ol>
+<li><strong>不自己做硬件设计了</strong>，交给 Gentle Monster 和 Warby Parker——让专业的人做专业的事</li>
+<li><strong>伴侣设备定位</strong>而非独立计算设备——降低了重量、功耗和价格的门槛</li>
+<li><strong>Gemini 全天集成</strong>——不是 AR 显示屏，而是 AI 语音助手 + 必要时的轻量视觉反馈</li>
+</ol>
+<p><strong>发售时间：</strong> 今年秋天。价格和详细规格尚未公布。</p>
+<hr />
+<h2 id="article-section-33">八、开发者工具 &amp; Cloud</h2>
+<h3 id="article-section-34">8.1 开发者工具全景</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>工具</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Antigravity Desktop</strong></td>
+<td>Agent-first 桌面 IDE，核心对话 + Artifacts + 多 Agent 编排</td>
+</tr>
+<tr>
+<td><strong>Antigravity CLI</strong></td>
+<td>命令行版 Agent 执行环境</td>
+</tr>
+<tr>
+<td><strong>Antigravity SDK</strong></td>
+<td>面向开发者的 Agent 开发包</td>
+</tr>
+<tr>
+<td><strong>Managed Agents API</strong></td>
+<td>单 API 调用创建托管 Agent，Google 托管 Linux 沙箱</td>
+</tr>
+<tr>
+<td><strong>Gemini API 升级</strong></td>
+<td>支持 3.5 Flash + Omni，thought preservation</td>
+</tr>
+<tr>
+<td><strong>AI Studio → Antigravity</strong></td>
+<td>一键导出 Prompt 为 Agent</td>
+</tr>
+<tr>
+<td><strong>AI Studio Android</strong></td>
+<td>原生 Android 应用生成</td>
+</tr>
+<tr>
+<td><strong>Firebase 集成</strong></td>
+<td>Agent 开发全链路</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-35">8.2 Managed Agents API 技术细节</h3>
+<p>这是面向企业开发者的关键发布：</p>
+<ul>
+<li><strong>单次 API 调用</strong>即可创建一个自定义 Agent</li>
+<li>Agent 运行在 Google 托管的安全远程环境中</li>
+<li>支持 Bash / Python / Node 执行</li>
+<li>支持文件操作、网页浏览、自定义 Skills</li>
+<li>内置安全沙箱和审计日志</li>
+</ul>
+<h3 id="article-section-36">8.3 Google Cloud</h3>
+<ul>
+<li><strong>Gemini Enterprise Agent Platform</strong>：企业级 Agent 开发平台</li>
+<li><strong>Agentic Data Cloud</strong>：为 Agent 场景设计的数据基础设施</li>
+<li><strong>AI Content Detection API</strong>：AI 生成内容检测，即日可用</li>
+<li><strong>TPU 第八代（Ironwood）</strong>：此前已在 Cloud Next '26 公布</li>
+<li><strong>Gemini 3.5 Flash</strong> 即日可在 Agent Platform 上使用</li>
+<li><strong>Workspace Intelligence</strong>：企业 Workspace 的 AI 层升级</li>
+</ul>
+<hr />
+<h2 id="article-section-37">九、安全、内容溯源与定价</h2>
+<h3 id="article-section-38">9.1 SynthID 全栈扩展</h3>
+<ul>
+<li>SynthID 标记扩展到 Search、Gemini、Chrome、硬件/媒体全栈</li>
+<li><strong>跨行业合作</strong>：Google 联合 <strong>OpenAI、NVIDIA、Kakao、ElevenLabs</strong> 推广 SynthID 标准</li>
+<li>新的 AI Content Detection API 供企业使用</li>
+</ul>
+<p><strong>容易被低估的信号：</strong> Google 在推动 SynthID 成为行业标准。如果成功，Google 将在 AI 内容溯源领域获得<strong>规则制定权</strong>——这在监管日益收紧的环境下是一个巨大的战略资产。</p>
+<h3 id="article-section-39">9.2 定价策略调整</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>档位</th>
+<th>月费</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Free</td>
+<td>$0</td>
+<td>基础 Gemini 使用</td>
+</tr>
+<tr>
+<td>AI+</td>
+<td><strong>新增 $100/月</strong></td>
+<td>面向进阶用户</td>
+</tr>
+<tr>
+<td>AI Ultra</td>
+<td><strong>$200/月</strong>（从 $250 降价）</td>
+<td>含 Spark、Omni、最高级模型</td>
+</tr>
+<tr>
+<td>Gemini API</td>
+<td>按量付费</td>
+<td>Flash: $1.50/$9.00 per M tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>策略解读：</strong> Google 在用更激进的定价争夺高端用户（开发者 + 创作者），同时通过 Ultra 降价扩大用户基数。$100 档的引入填补了免费和 $200 之间的空白。</p>
+<h3 id="article-section-40">🔬 深度技术分析：定价策略与商业模式</h3>
+<h4>定价策略 vs 竞争对手对比</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "Google"
+        G_FREE["AI Free&lt;br/&gt;$0/月"]
+        G_PLUS["AI+&lt;br/&gt;$100/月"]
+        G_ULTRA["AI Ultra&lt;br/&gt;$200/月&lt;br/&gt;含 Spark + Omni"]
+    end
+
+    subgraph "OpenAI"
+        O_FREE["Free&lt;br/&gt;$0/月"]
+        O_PLUS["Plus&lt;br/&gt;$20/月"]
+        O_PRO["Pro&lt;br/&gt;$200/月&lt;br/&gt;含 Operator"]
+    end
+
+    subgraph "Anthropic"
+        A_FREE["Free&lt;br/&gt;$0/月"]
+        A_PRO["Pro&lt;br/&gt;$20/月"]
+        A_MAX["Max&lt;br/&gt;$100-200/月&lt;br/&gt;含 Computer Use"]
+    end
+
+    G_FREE -.-&gt;|"竞争"| O_FREE
+    G_PLUS -.-&gt;|"竞争"| O_PRO
+    G_ULTRA -.-&gt;|"竞争"| O_PRO
+</pre></figure><p><strong>定价策略深度分析：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Google</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>免费层</strong></td>
+<td>Gemini App 基础功能</td>
+<td>ChatGPT 基础</td>
+<td>Claude 基础</td>
+</tr>
+<tr>
+<td><strong>中端</strong></td>
+<td>AI+ $100/月（新）</td>
+<td>Plus $20/月</td>
+<td>Pro $20/月</td>
+</tr>
+<tr>
+<td><strong>高端</strong></td>
+<td>Ultra $200/月</td>
+<td>Pro $200/月</td>
+<td>Max $100-200/月</td>
+</tr>
+<tr>
+<td><strong>API 定价</strong></td>
+<td>Flash $1.50/$9.00/M</td>
+<td>GPT-5.5 ~$5/$15/M</td>
+<td>Sonnet 4 ~$3/$15/M</td>
+</tr>
+<tr>
+<td><strong>核心差异</strong></td>
+<td>Spark 持久化 Agent</td>
+<td>Operator Web Agent</td>
+<td>Computer Use 桌面Agent</td>
+</tr>
+<tr>
+<td><strong>硬件捆绑</strong></td>
+<td>Googlebook/XR 眼镜</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>搜索捆绑</strong></td>
+<td>AI Mode 10亿+</td>
+<td>SearchGPT</td>
+<td>无</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>$200/月 Ultra 的 ARPU 分析：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>估算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ultra 订阅收入</td>
+<td>$200/月/用户</td>
+</tr>
+<tr>
+<td>Spark 运行成本（VM + Token）</td>
+<td>$30-80/月/用户（推演）</td>
+</tr>
+<tr>
+<td>Omni/Veo 使用成本</td>
+<td>$10-30/月/用户（推演）</td>
+</tr>
+<tr>
+<td>毛利率</td>
+<td>~50-70%</td>
+</tr>
+<tr>
+<td>年 ARPU</td>
+<td>$2,400</td>
+</tr>
+<tr>
+<td>目标用户数（估算）</td>
+<td>50-100 万（第一年）</td>
+</tr>
+<tr>
+<td>年收入贡献</td>
+<td>$12-24 亿</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-41">十、其他值得关注的产品更新</h2>
+<h3 id="article-section-42">10.1 Gemini App 消费端</h3>
+<ul>
+<li><strong>"Neural Expressive" 设计语言</strong>：全新的视觉体系</li>
+<li><strong>Gemini Live Voice</strong>：inline/instant 语音对话，无需等待</li>
+<li><strong>Daily Brief</strong>：个性化每日摘要，整合邮箱/日历/任务</li>
+<li><strong>macOS App</strong>：桌面端原生应用</li>
+<li><strong>Spark + Voice Desktop 工作流</strong>：即将推出</li>
+</ul>
+<h3 id="article-section-43">10.2 Workspace</h3>
+<ul>
+<li>Gemini Intelligence 深度集成到 Gmail、Docs、Sheets、Slides</li>
+<li>Agent 驱动的自动化工作流</li>
+</ul>
+<h3 id="article-section-44">10.3 Project Genie + Street View</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/project-genie-social.webp" alt="Project Genie + Street View（来源：Google Blog）" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Project Genie + Street View（来源：Google Blog）</figcaption></figure>
+<ul>
+<li>用 AI 模拟真实世界的地点和场景</li>
+<li>基于 Street View 数据的交互式世界构建</li>
+</ul>
+<h3 id="article-section-45">10.4 Gemini for Science</h3>
+<ul>
+<li>新的科学工具和实验集合</li>
+<li>扩展科学探索的规模和精度</li>
+</ul>
+<h3 id="article-section-46">10.5 SIMA 2</h3>
+<ul>
+<li>AI Agent 可以在虚拟 3D 世界中游玩、推理和学习</li>
+</ul>
+<hr />
+<h2 id="article-section-47">十一、整体判断</h2>
+<h3 id="article-section-48">Google 在做什么？——全栈飞轮闭环</h3>
+<p>每一层同步推进，互相强化。单独看任何发布都是增量的，放在一起看是<strong>结构性的</strong>。</p>
+<p>Business Engineer 的分析很精准：<em>"Read any single announcement in isolation, and it is incremental. Read them together, and you see something structural: the full-stack flywheel completing its first revolution."</em></p>
+<h3 id="article-section-49">Google 的优势</h3>
+<ol>
+<li><strong>分发优势</strong>：13 个 10 亿+ 用户的产品，Gemini 覆盖 230+ 国家 70+ 语言</li>
+<li><strong>基础设施</strong>：3.2Q tokens/month 的运行经验 + TPU 自研，850 万开发者</li>
+<li><strong>多模态整合</strong>：Omni 把理解、生成、编辑、世界建模统一了，竞争对手目前没有对等方案</li>
+<li><strong>Agent 基座</strong>：Antigravity 比"套壳聊天"深了几个数量级——从 IDE 到 CLI 到 SDK 到托管平台，全链路</li>
+<li><strong>硬件品类扩展</strong>：Googlebook + XR 眼镜同时在两个方向（笔记本和穿戴）布局</li>
+</ol>
+<h3 id="article-section-50">风险和疑虑</h3>
+<ol>
+<li><strong>产品命名混乱</strong>：Gemini CLI vs Antigravity CLI，Flash 越来越贵却还叫 Flash——普通用户甚至开发者都困惑</li>
+<li><strong>价格通胀</strong>：Flash 运行成本是前代 5.5x，Artificial Analysis 明确指出性价比不如预期，Flash 标签正在失去其原始含义</li>
+<li><strong>Benchmark 自报</strong>：Google 自测数据太漂亮，第三方结论更审慎。部分 benchmark（MRCR、ARC-AGI-2、TerminalBench-Hard）表现并不突出</li>
+<li><strong>Agent 安全与信任</strong>：Spark 可以发邮件、浏览网页、操作日历——权限边界在哪？出错谁负责？Google 说"重大操作前会请求确认"，但定义和执行细节不明</li>
+<li><strong>新品类风险</strong>：Googlebook 和 XR 眼镜都是新品类，消费者接受度未知。Google 的硬件历史（Nest、Stadia、Glass）并不让人完全放心</li>
+<li><strong>锁定风险</strong>：企业将业务逻辑构建在 Antigravity / Managed Agents 上后，迁移成本会很高</li>
+</ol>
+<h3 id="article-section-51">对行业的信号</h3>
+<ol>
+<li><strong>Agent 是主战场</strong>，聊天模型只是过渡态。Google、OpenAI、Anthropic 都在朝这个方向走，但 Google 的全栈布局最完整</li>
+<li><strong>视频生成进入实用阶段</strong>——Omni + Veo 3.1 + Flow 构成从创意到成品的完整创作链，10 秒带音频的视频生成已经是可用产品</li>
+<li><strong>智能眼镜可能是下一个终端</strong>——Google 选择和时尚品牌合作而非自己做硬件，是正确的姿态。Meta Ray-Ban 已经验证了需求</li>
+<li><strong>AI 正在成为文明级基础设施</strong>——3200万亿 token/月的规模意味着 AI 已经不是"功能"，而是像电力一样的底层服务</li>
+<li><strong>Search 的范式转移</strong>：从检索到监控 + 生成，SEO 行业和内容生态将面临深层重构</li>
+<li><strong>个人 Agent 的商业化元年</strong>：Spark 的 $200/月定价意味着 Google 认为足够多的人愿意为 24/7 AI 助手付费</li>
+</ol>
+<hr />
+<h2 id="article-section-52">十二、竞争格局深度分析</h2>
+<h3 id="article-section-53">🔬 Google vs OpenAI vs Anthropic 全栈能力对比</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "全栈能力对比"
+        direction TB
+
+        subgraph "Google — 全栈最完整"
+            G_MODEL["✅ 顶级模型&lt;br/&gt;Gemini 3.5 Flash/Pro"]
+            G_SEARCH["✅ 搜索引擎&lt;br/&gt;AI Mode 10亿+"]
+            G_OS["✅ 操作系统&lt;br/&gt;Android 17"]
+            G_CLOUD["✅ 云基础设施&lt;br/&gt;TPU + GCP"]
+            G_HW["⚠️ 硬件&lt;br/&gt;Pixel/XR/Googlebook"]
+            G_AGENT["✅ Agent 平台&lt;br/&gt;Antigravity + Spark"]
+            G_MEDIA["✅ 媒体生成&lt;br/&gt;Omni + Veo + Imagen"]
+            G_WORKSPACE["✅ 生产力工具&lt;br/&gt;Workspace"]
+        end
+
+        subgraph "OpenAI — 模型+应用最强"
+            O_MODEL["✅ 顶级模型&lt;br/&gt;GPT-5.5"]
+            O_SEARCH["⚠️ SearchGPT&lt;br/&gt;规模有限"]
+            O_OS["❌ 无操作系统"]
+            O_CLOUD["⚠️ Azure 合作&lt;br/&gt;无自有基础设施"]
+            O_HW["❌ 无硬件"]
+            O_AGENT["✅ Agent 平台&lt;br/&gt;Codex + Operator"]
+            O_MEDIA["⚠️ Sora&lt;br/&gt;仅视频"]
+            O_WORKSPACE["❌ 无生产力工具"]
+        end
+
+        subgraph "Anthropic — 安全+研究最强"
+            A_MODEL["✅ 顶级模型&lt;br/&gt;Claude Opus 4"]
+            A_SEARCH["❌ 无搜索引擎"]
+            A_OS["❌ 无操作系统"]
+            A_CLOUD["⚠️ AWS 合作&lt;br/&gt;无自有基础设施"]
+            A_HW["❌ 无硬件"]
+            A_AGENT["✅ Agent 平台&lt;br/&gt;Claude Code + Computer Use"]
+            A_MEDIA["❌ 无媒体生成"]
+            A_WORKSPACE["❌ 无生产力工具"]
+        end
+    end
+</pre></figure><h3 id="article-section-54">竞品深度对比表</h3>
+<h4>模型层：Gemini 3.5 Flash vs GPT-5.5-medium vs Claude Sonnet 4</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Gemini 3.5 Flash</th>
+<th>GPT-5.5-medium（估）</th>
+<th>Claude Sonnet 4（估）</th>
+<th>分析</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>推理/代码</strong></td>
+<td>Terminal-Bench 2.1: 76.2%</td>
+<td>~72-75%</td>
+<td>~70-74%</td>
+<td>Flash 略领先</td>
+</tr>
+<tr>
+<td><strong>Agent 能力</strong></td>
+<td>GDPval-AA: 1656</td>
+<td>~1620-1640</td>
+<td>~1600-1630</td>
+<td>Flash 明显领先</td>
+</tr>
+<tr>
+<td><strong>工具调用</strong></td>
+<td>MCP Atlas: 83.6%</td>
+<td>~80-82%</td>
+<td>~78-81%</td>
+<td>Flash 领先</td>
+</tr>
+<tr>
+<td><strong>多模态</strong></td>
+<td>MMMU-Pro: 84%</td>
+<td>~80-82%</td>
+<td>~75-78%</td>
+<td>Flash 显著领先</td>
+</tr>
+<tr>
+<td><strong>推理速度</strong></td>
+<td>280+ tok/s</td>
+<td>~120-150 tok/s</td>
+<td>~100-120 tok/s</td>
+<td>Flash 2-3x 快</td>
+</tr>
+<tr>
+<td><strong>价格（输入）</strong></td>
+<td>$1.50/M</td>
+<td>~$5/M</td>
+<td>~$3/M</td>
+<td>Flash 最便宜</td>
+</tr>
+<tr>
+<td><strong>价格（输出）</strong></td>
+<td>$9.00/M</td>
+<td>~$15/M</td>
+<td>~$15/M</td>
+<td>Flash 最便宜</td>
+</tr>
+<tr>
+<td><strong>上下文窗口</strong></td>
+<td>1M</td>
+<td>~256K-1M</td>
+<td>~200K</td>
+<td>Flash 最大</td>
+</tr>
+<tr>
+<td><strong>幻觉率</strong></td>
+<td>61%（仍偏高）</td>
+<td>~55-60%</td>
+<td>~50-55%</td>
+<td>Sonnet 更可靠</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Agent 平台：Antigravity vs Codex vs Claude Code</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Antigravity 2.0</th>
+<th>OpenAI Codex</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>入口</strong></td>
+<td>Desktop + CLI + SDK</td>
+<td>Cloud + CLI</td>
+<td>CLI + API</td>
+</tr>
+<tr>
+<td><strong>执行环境</strong></td>
+<td>Google 托管沙箱</td>
+<td>OpenAI 沙箱</td>
+<td>本地 + 沙箱</td>
+</tr>
+<tr>
+<td><strong>编程语言</strong></td>
+<td>Bash/Python/Node</td>
+<td>Python/JS</td>
+<td>Bash/Python/Node</td>
+</tr>
+<tr>
+<td><strong>多 Agent</strong></td>
+<td>✅ 原生支持（93 Agent Demo）</td>
+<td>⚠️ 有限支持</td>
+<td>⚠️ 通过工具编排</td>
+</tr>
+<tr>
+<td><strong>自定义 Skills</strong></td>
+<td>✅ 支持</td>
+<td>❌ 不支持</td>
+<td>⚠️ 通过 MCP</td>
+</tr>
+<tr>
+<td><strong>IDE 集成</strong></td>
+<td>Desktop App</td>
+<td>ChatGPT 内嵌</td>
+<td>VS Code / JetBrains</td>
+</tr>
+<tr>
+<td><strong>文件操作</strong></td>
+<td>✅ 完整</td>
+<td>✅ 完整</td>
+<td>✅ 完整</td>
+</tr>
+<tr>
+<td><strong>网页浏览</strong></td>
+<td>✅ 内置</td>
+<td>✅ 内置</td>
+<td>⚠️ 有限</td>
+</tr>
+<tr>
+<td><strong>Android 集成</strong></td>
+<td>✅ 原生</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>成熟度</strong></td>
+<td>首发预览</td>
+<td>已迭代多版本</td>
+<td>已迭代多版本</td>
+</tr>
+<tr>
+<td><strong>品牌清晰度</strong></td>
+<td>❌ 混乱（Gemini CLI vs Antigravity CLI）</td>
+<td>✅ 清晰</td>
+<td>✅ 清晰</td>
+</tr>
+</tbody>
+</table></div>
+<h4>硬件生态：Google vs Apple vs Meta</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Google</th>
+<th>Apple</th>
+<th>Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>手机</strong></td>
+<td>Pixel + Samsung 生态</td>
+<td>iPhone</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>笔记本</strong></td>
+<td>Googlebook（新品类）</td>
+<td>MacBook</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>智能眼镜</strong></td>
+<td>Android XR（秋天上市）</td>
+<td>Vision Pro</td>
+<td>Ray-Ban Meta ✅</td>
+</tr>
+<tr>
+<td><strong>手表</strong></td>
+<td>Wear OS</td>
+<td>Apple Watch</td>
+<td>Meta Watch（已停）</td>
+</tr>
+<tr>
+<td><strong>车载</strong></td>
+<td>Android Auto</td>
+<td>CarPlay</td>
+<td>无</td>
+</tr>
+<tr>
+<td><strong>AI 芯片</strong></td>
+<td>TPU Ironwood</td>
+<td>Apple Neural Engine</td>
+<td>MTIA v2</td>
+</tr>
+<tr>
+<td><strong>AI OS 层</strong></td>
+<td>Gemini Intelligence</td>
+<td>Apple Intelligence</td>
+<td>Meta AI</td>
+</tr>
+<tr>
+<td><strong>硬件设计</strong></td>
+<td>合作（Samsung/Gentle Monster）</td>
+<td>自研</td>
+<td>合作（Ray-Ban/EssilorLuxottica）</td>
+</tr>
+<tr>
+<td><strong>硬件成功记录</strong></td>
+<td>⚠️ 混合（Pixel 成功，Stadia 失败）</td>
+<td>✅ 强</td>
+<td>⚠️ Quest 成功，其他失败</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="article-section-55">🔬 商业模式推演</h3>
+<h4>AI+ $100/月档的目标用户画像</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>用户画像</th>
+<th>需求</th>
+<th>付费意愿</th>
+<th>预估规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>重度创作者</strong></td>
+<td>Omni + Veo 高质量视频生成</td>
+<td>高</td>
+<td>200-500 万</td>
+</tr>
+<tr>
+<td><strong>专业开发者</strong></td>
+<td>更多 API 调用 + 高级模型</td>
+<td>中-高</td>
+<td>500-1000 万</td>
+</tr>
+<tr>
+<td><strong>知识工作者</strong></td>
+<td>Workspace AI 增强 + 深度分析</td>
+<td>中</td>
+<td>1000-2000 万</td>
+</tr>
+<tr>
+<td><strong>AI 爱好者</strong></td>
+<td>最新模型 + 高级功能</td>
+<td>中</td>
+<td>500-1000 万</td>
+</tr>
+<tr>
+<td><strong>预估 TAM</strong></td>
+<td></td>
+<td></td>
+<td><strong>2200-4500 万</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Managed Agents API 定价逻辑和 TAM 估算</h4>
+<p><strong>定价逻辑推演：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>成本项</th>
+<th>估算</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token 消耗</td>
+<td>$1.50-9.00/M tokens</td>
+<td>按量计费</td>
+</tr>
+<tr>
+<td>沙箱计算</td>
+<td>~$0.05-0.20/小时</td>
+<td>Firecracker VM 成本</td>
+</tr>
+<tr>
+<td>存储临时文件</td>
+<td>~$0.01-0.05/GB</td>
+<td>临时存储成本</td>
+</tr>
+<tr>
+<td>网络流量</td>
+<td>~$0.01-0.10/GB</td>
+<td>出站流量成本</td>
+</tr>
+<tr>
+<td><strong>单个 Agent 任务总成本</strong></td>
+<td><strong>$0.50-50/任务</strong></td>
+<td>取决于任务复杂度</td>
+</tr>
+<tr>
+<td><strong>平台加价率</strong></td>
+<td><strong>2-5x</strong></td>
+<td>SaaS 标准加价</td>
+</tr>
+<tr>
+<td><strong>单价范围</strong></td>
+<td><strong>$1-250/任务</strong></td>
+<td>从简单到复杂</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TAM 估算：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>市场层</th>
+<th>规模</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>开发者工具</strong></td>
+<td>$50-100 亿/年</td>
+<td>替代部分 CI/CD、测试、运维工具</td>
+</tr>
+<tr>
+<td><strong>企业自动化</strong></td>
+<td>$100-300 亿/年</td>
+<td>替代 RPA、工作流自动化</td>
+</tr>
+<tr>
+<td><strong>AI Agent 即服务</strong></td>
+<td>$200-500 亿/年</td>
+<td>新市场（Agent 托管 + 编排）</td>
+</tr>
+<tr>
+<td><strong>总可寻址市场</strong></td>
+<td><strong>$350-900 亿/年</strong></td>
+<td>5-10 年时间窗口</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Search AI Mode 对广告商业模式的影响</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>当前模式</th>
+<th>AI Mode 模式</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>广告形式</strong></td>
+<td>蓝色链接 + 文字广告</td>
+<td>Generative UI 中的原生广告</td>
+<td>广告需要重新设计</td>
+</tr>
+<tr>
+<td><strong>广告位数量</strong></td>
+<td>10+ 广告位/页</td>
+<td>1-3 广告位/查询</td>
+<td>广告位减少 50-70%</td>
+</tr>
+<tr>
+<td><strong>点击价值</strong></td>
+<td>高（用户主动点击）</td>
+<td>可能降低（Agent 直接给出答案）</td>
+<td>CPC 下降</td>
+</tr>
+<tr>
+<td><strong>广告相关性</strong></td>
+<td>中（关键词匹配）</td>
+<td>极高（语义理解）</td>
+<td>转化率可能提升</td>
+</tr>
+<tr>
+<td><strong>衡量方式</strong></td>
+<td>CPM/CPC</td>
+<td>可能转向 CPA/订阅</td>
+<td>商业模式重构</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键风险：</strong> 如果 Search 从"10 条蓝色链接"变成"1 个 AI 回答 + Generative UI"，广告位的减少可能对 Google 的核心收入产生显著冲击。Google 的策略可能是：</p>
+<ol>
+<li><strong>在 Generative UI 中嵌入原生广告</strong>（对比工具中的产品推荐）</li>
+<li><strong>用 Information Agents 创造新的广告场景</strong>（监控类任务中的商业推荐）</li>
+<li><strong>通过 AI+ 和 Ultra 订阅弥补广告收入下降</strong></li>
+</ol>
+<h4>3.2Q Tokens/Month 的成本结构推算</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>成本项</th>
+<th>年估算</th>
+<th>计算逻辑</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPU/计算</strong></td>
+<td>$600-900 亿</td>
+<td>Capex 的主要部分</td>
+</tr>
+<tr>
+<td><strong>数据中心设施</strong></td>
+<td>$200-300 亿</td>
+<td>建筑、冷却、电力设施</td>
+</tr>
+<tr>
+<td><strong>电力</strong></td>
+<td>$30-60 亿</td>
+<td>基于 ~3-4 GW × $0.06-0.08/kWh</td>
+</tr>
+<tr>
+<td><strong>网络带宽</strong></td>
+<td>$20-40 亿</td>
+<td>全球 CDN 和骨干网</td>
+</tr>
+<tr>
+<td><strong>人员</strong></td>
+<td>$50-80 亿</td>
+<td>AI 研究员 + 工程师</td>
+</tr>
+<tr>
+<td><strong>软件/许可</strong></td>
+<td>$10-20 亿</td>
+<td>第三方软件和服务</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td><strong>$910-1400 亿/年</strong></td>
+<td>与 $1800-1900 亿 Capex + $300-500 亿 Opex 量级一致</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>收入覆盖分析：</strong></p>
+<ul>
+<li>Google 2025 年总收入约 $4000 亿+</li>
+<li>AI 相关收入（API + 订阅 + 搜索增量）估算 $200-400 亿/年</li>
+<li><strong>AI 基础设施投资占收入比约 25-35%</strong>——这是战略押注级别的投入</li>
+</ul>
+<hr />
+<p><em>分析基于 Google I/O 2026 主题演讲（2026-05-19）、Google 官方博客、Latent Space AINews、Artificial Analysis、The Verge、Wired、Engadget、PCMag 等多个来源。第三方 benchmark 数据来自 Artificial Analysis 和 Arena。深度技术推演基于公开信息和行业实践，标记为"推演"的部分为分析师推算，非官方确认。</em></p>
+<p><em>增强版 v2 · 2026-05-20 · 深度技术分析版</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动》，Locsic，2026-05-21，https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动》，Locsic，2026-05-21，https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 分钟阅读</span></span>
+                <strong>DeepSeek Harness 与中国 Agent Harness 六强格局</strong>
+                <em>DeepSeek Harness 适合要把内部工具接入 Agent、定制调试界面的开发者。ZCode 适合已使用 GLM、希望让 Agent 按验收目标修改代码和运行测试的团队。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 分钟阅读</span></span>
+                <strong>当 Agent 需要一个“工位”：OpenAI 收购 Ona 背后的执行环境战争</strong>
+                <em>OpenAI 收购 Ona 不是买工具，而是买判断力。本文拆解 Agent 执行环境的技术层级、大厂策略差异和独立平台格局。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-toolchain-productization/">
+                <span class="related-card-meta"><time datetime="2026-07-11">2026-07-11</time><span>42 分钟阅读</span></span>
+                <strong>Agent 工具链的产品化：当 Loop Engineering 的六块积木变成市场</strong>
+                <em>从 Claude Cowork 到 ChatGPT Work，从 MCP 到 Agent Gateway，Loop Engineering 的六块积木正在结晶为五层产品市场。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-payment-protocol-war/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>28 分钟阅读</span></span>
+                <strong>Agent 支付协议战争：当 AI 开始花钱</strong>
+                <em>过去 18 个月，Agent 支付从零到六大协议并立。Visa 和 Mastercard 分别押注消费者端和机器端，AI 公司、支付网络和加密基础设施在标准、责任、监管三条战线上争夺。文章拆解六大协议的技术定位、Visa × OpenAI 的六步购买流程、分层结算的必然性，以及五个未解决的核心问题。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/nvidia-q1-fy2027-earnings-deep-analysis/"><span>上一篇</span><strong>NVIDIA Q1 FY2027 财报深度分析：$81.6B 背后的技术信号与战略博弈</strong></a><a href="/zh/thinking/cpx-lpu-inference-paradigm-shift/"><span>下一篇</span><strong>CPX 之死与 LPU 之生：AI 推理架构的范式转移</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Google</span><span class="tag">Gemini</span><span class="tag">Agent</span><span class="tag">Search</span><span class="tag">Android</span><span class="tag">I/O 2026</span><span class="tag">TPU</span><span class="tag">Googlebook</span><span class="tag">Android XR</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、规模基线：Google 的 AI 飞轮有多大了？</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>🔬 深度技术分析：3.2Q Tokens/Month 的基础设施推算</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>🔬 Google 全栈飞轮架构图</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>二、模型层：Gemini 3.5 Flash + Gemini Omni</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.1 Gemini 3.5 Flash —— &quot;Flash 不再是廉价档&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>🔬 深度技术分析：Gemini 3.5 Flash 技术架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.2 Gemini Omni —— 从理解到创造的统一入口</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>🔬 深度技术分析：Omni &quot;Any→Any&quot; 技术架构推演</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>三、Agent 层：Antigravity 2.0 + Gemini Spark</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.1 Antigravity 2.0 —— Google 的 Agent 操作系统</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>🔬 深度技术分析：Antigravity 2.0 架构全拆解</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>🔬 93 个 Agent 构建操作系统的 Demo 技术拆解</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.2 Gemini Spark —— 24/7 个人 Agent</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>🔬 深度技术分析：Gemini Spark 全拆解</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>🔬 Agent 安全与信任分析</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>四、Search：从检索引擎到 Agent 监控平台</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>4.1 AI Mode 规模化</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.2 Information Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.3 Ask YouTube</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>🔬 深度技术分析：Search 范式转移</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>五、Android 17 + Gemini Intelligence</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5.1 Gemini Intelligence：从 OS 到 Intelligence System</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>5.2 Android 17 界面和生态更新</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>5.3 设备覆盖和发布节奏</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>🔬 深度技术分析：Gemini Intelligence 系统架构</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>六、Googlebook —— 全新产品品类</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>🔬 深度技术分析：Googlebook 技术栈</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>七、Android XR 智能眼镜</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>7.1 产品形态</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>7.2 功能</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>7.3 I/O 现场Demo</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>7.4 评价</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>八、开发者工具 &amp; Cloud</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>8.1 开发者工具全景</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>8.2 Managed Agents API 技术细节</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>8.3 Google Cloud</span></a><a class="detail-toc-link depth-h2" href="#article-section-37" data-detail-toc-link="article-section-37"><span>九、安全、内容溯源与定价</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>9.1 SynthID 全栈扩展</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>9.2 定价策略调整</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>🔬 深度技术分析：定价策略与商业模式</span></a><a class="detail-toc-link depth-h2" href="#article-section-41" data-detail-toc-link="article-section-41"><span>十、其他值得关注的产品更新</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>10.1 Gemini App 消费端</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>10.2 Workspace</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>10.3 Project Genie + Street View</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>10.4 Gemini for Science</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>10.5 SIMA 2</span></a><a class="detail-toc-link depth-h2" href="#article-section-47" data-detail-toc-link="article-section-47"><span>十一、整体判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>Google 在做什么？——全栈飞轮闭环</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>Google 的优势</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>风险和疑虑</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>对行业的信号</span></a><a class="detail-toc-link depth-h2" href="#article-section-52" data-detail-toc-link="article-section-52"><span>十二、竞争格局深度分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>🔬 Google vs OpenAI vs Anthropic 全栈能力对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>竞品深度对比表</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>🔬 商业模式推演</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-05-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

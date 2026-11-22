@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>KV Cache 调度工程：当压缩到 7% 之后 — Locsic</title>
+  <meta name="description" content="V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。 KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="KV Cache 调度工程：当压缩到 7% 之后 — Locsic" />
+  <meta property="og:description" content="V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。 KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/kv-cache-scheduling-7-percent/fig3-csa-hca-scheduling.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI推理" />
+  <meta property="article:tag" content="KV Cache" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KV Cache 调度工程：当压缩到 7% 之后 — Locsic" />
+  <meta name="twitter:description" content="V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。 KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/kv-cache-scheduling-7-percent/fig3-csa-hca-scheduling.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/"},"headline":"KV Cache 调度工程：当压缩到 7% 之后","description":"V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。 KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万…","image":["https://locsic.com/media/articles/kv-cache-scheduling-7-percent/fig3-csa-hca-scheduling.png"],"inLanguage":"zh-CN","keywords":"AI推理, KV Cache, DeepSeek, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/","datePublished":"2026-08-08T09:00:34.126Z","dateModified":"2026-08-11T02:00:47.912Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"KV Cache 调度工程：当压缩到 7% 之后","item":"https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/kv-cache-scheduling-7-percent/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kv-cache-scheduling-7-percent/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kv-cache-scheduling-7-percent/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">KV Cache 调度工程：当压缩到 7% 之后</h1>
+        <p class="detail-summary js-detail-summary">V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-08</span><span>思考</span><span>90 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="0b41f1619a0db252232817c7bc73f19b4011891a44c36bbd5ecd6b02fcd6ec18"><h2 id="article-section-1">KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变</h2>
+<blockquote>
+<p><strong>推理经济学三部曲</strong> · DeepSeek V4 Flash 输出 2 元/百万 token，Claude Sonnet 5 输出 107 元。53 倍差距不是补贴——是物理。本系列从定价倒推到架构选择到工程调度，拆解一个 Token 的物理成本到底由什么决定。</p>
+</blockquote>
+<blockquote>
+<p>整理日期：2026-08-08
+定位：LLM 记忆架构演进系列的工程深化篇
+依赖：memory/llm-memory-architecture-evolution.md + 推理定价物理底线分析
+锚定模型：DeepSeek V4 Flash / V4 Pro（CSA+HCA 混合注意力，2026-04 技术报告）</p>
+</blockquote>
+<h2 id="article-section-2">引言：一张表看清 V4 改变了什么</h2>
+<p>在 V3 时代，KV cache 管理的核心矛盾是"装不下"——671B 参数的 MoE 模型已经吃掉大部分 HBM，剩下的空间要精打细算。V4 的 CSA+HCA 混合注意力把 KV cache 压到了 V3.2 的 7%（Flash）到 10%（Pro），这个数量级的改变让调度问题的性质发生了根本转变。</p>
+<p>先看参数表：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>V3 (MLA)</th>
+<th>V3.2 (MLA 优化)</th>
+<th>V4 Flash (CSA+HCA)</th>
+<th>V4 Pro (CSA+HCA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数</td>
+<td>671B</td>
+<td>~700B</td>
+<td>284B</td>
+<td>1.6T</td>
+</tr>
+<tr>
+<td>激活参数</td>
+<td>37B</td>
+<td>~40B</td>
+<td>13B</td>
+<td>49B</td>
+</tr>
+<tr>
+<td>注意力机制</td>
+<td>MLA</td>
+<td>MLA 优化版</td>
+<td>CSA+HCA 混合</td>
+<td>CSA+HCA 混合</td>
+</tr>
+<tr>
+<td>KV cache / token（FP8）</td>
+<td>~31 KB</td>
+<td>~90 bytes（基于 V4 技术报告相对比例反推，绝对值待验证）</td>
+<td>~6.3 bytes（V3.2 的 7%）</td>
+<td>~9 bytes（V3.2 的 10%）</td>
+</tr>
+<tr>
+<td>4K 上下文每请求</td>
+<td>~121 MB</td>
+<td>~350 KB</td>
+<td>~25 KB</td>
+<td>~36 KB</td>
+</tr>
+<tr>
+<td>100 并发 × 3.2K tokens</td>
+<td>~9.9 GB</td>
+<td>~28.8 MB</td>
+<td>~2.0 MB</td>
+<td>~2.9 MB</td>
+</tr>
+<tr>
+<td>定价（$/Mtoken）</td>
+<td>$9-10</td>
+<td>—</td>
+<td>¥2（Flash）</td>
+<td>$0.87（Pro）</td>
+</tr>
+</tbody>
+</table></div>
+<p>一个直观的数字：在 V4 Flash 上跑 100 个并发请求、每个平均 3,200 tokens 上下文，全部 KV cache 加起来 <strong>仅 2 MB</strong>。这不是打字错误——2 MB，连 HBM 的零头都占不到。</p>
+<p>这意味着 KV cache 冷热调度的重心从"装不下"变成了"搬得快"。问题没有消失，但变形了。</p>
+<h2 id="article-section-3">一、问题重新定义</h2>
+<p>KV cache 管理不是简单的"装不下就卸载"。它是一个有多约束的在线调度问题。但在 V4 时代，约束条件已经与 V3 时代截然不同。</p>
+<p><strong>三个同时发生的物理过程：</strong></p>
+<ol>
+<li><strong>Decode 步</strong>：每生成一个 token，需要读全部 KV cache（attention 计算）+ 读激活权重</li>
+<li><strong>KV 增长</strong>：每生成一个 token，KV cache 增加若干字节——但在 V4 Flash 上，每 token 仅 ~6.3 bytes，4K 上下文总共 ~25 KB</li>
+<li><strong>请求生命周期</strong>：请求到达 → prefill（KV cache 一次性生成）→ decode（KV cache 逐步增长）→ 完成（KV cache 可丢弃或缓存复用）</li>
+</ol>
+<p><strong>V4 时代的调度约束（与 V3 对比）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>约束</th>
+<th>V3 时代</th>
+<th>V4 时代</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM 容量</td>
+<td>80GB，已被权重占去 50-90%，KV cache 争夺剩余空间</td>
+<td>80GB，V4 Flash 激活权重仅 ~13 GB/GPU，剩余 ~67 GB，KV cache 仅占 ~2 MB</td>
+</tr>
+<tr>
+<td>HBM 带宽</td>
+<td>权重读取和 KV cache 读取竞争同一带宽</td>
+<td>KV cache 读取带宽可忽略，瓶颈转移到 MoE 专家加载</td>
+</tr>
+<tr>
+<td>延迟预算</td>
+<td>交互 ~50ms，KV cache page-in 可能成瓶颈</td>
+<td>交互 ~50ms，KV cache page-in 可忽略</td>
+</tr>
+<tr>
+<td>真正的瓶颈</td>
+<td>KV cache 容量 + prefill 计算</td>
+<td>Prefill 计算节省 + MoE 专家加载带宽 + PCIe 带宽（PD 分离时）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心问题已经变形：</strong> 给定 N 个并发请求，V4 上 KV cache 容量不再是约束。真正的问题是：① 如何通过 prefix 共享最大化减少 prefill 重复计算（因为 KV cache 小到几乎免费，但 prefill 的计算成本没有降低）；② CSA 层的稀疏选择模式如何影响 KV cache 的读取（大部分 KV cache 在 attention 计算时根本不被读取）；③ PD 分离架构下，KV cache 在 GPU 间通过 PCIe 传输时如何调度。</p>
+<h2 id="article-section-4">二、什么决定冷热？Attention 的访问模式</h2>
+<p>这一节的原理在 V3 和 V4 上都成立——attention 访问模式决定冷热，与模型架构无关。但 V4 的 CSA+HCA 架构在硬件层面就做了冷热分级，这是本质区别（详见第六章）。</p>
+<p>CPU cache 的冷热由时间和空间局部性决定。KV cache 的冷热由 <strong>attention 访问模式</strong> 决定——这是本质区别。</p>
+<h3 id="article-section-5">发现一：Attention Sink</h3>
+<p>Liu et al. (2023) 发现 transformer 的注意力有"锚点效应"：<strong>前几个 token 和最后几个 token 接收到的注意力分数异常高</strong>，无论后面的 query 是什么。</p>
+<p>这意味着 KV cache 中存在天然的热点：</p>
+<ul>
+<li><strong>前 ~64 token（attention sink）</strong>：几乎所有后续 query 都会 attend 到 → 永远热</li>
+<li><strong>最近窗口（如最后 128 token）</strong>：recency bias，高概率被 attend → 热</li>
+<li><strong>中间段</strong>：大部分情况下 attention 分散且稀疏 → 冷候选</li>
+</ul>
+<p>工程含义：KV cache 的中间段是卸载的安全区。只要保留 sink token 和 recent window，attention 计算的精度损失通常可接受。</p>
+<h3 id="article-section-6">发现二：Prefix 共享</h3>
+<p>生产环境中大量请求共享前缀：</p>
+<ul>
+<li>System prompt（所有请求共享，几千 token）</li>
+<li>Few-shot examples（同一应用的请求共享）</li>
+<li>文档/代码上下文（同一 session 的多轮对话）</li>
+</ul>
+<p>DeepSeek 的实测数据（DualPath 论文披露）：在 API 服务中，约 30-40% 的 prefill 计算可以通过 prefix 复用消除。而在 Agent 多轮场景下，这个比例可达 <strong>98.7%</strong>。</p>
+<p>这意味着：<strong>共享前缀的 KV cache 是最高价值的热数据</strong>——一次计算，多次复用。在 V4 上，虽然 KV cache 本身极小，但 prefill 计算的 FLOP 消耗并没有减少（13B 激活参数 × 2 × prefix_length）。Prefix 共享的价值因此 <strong>相对上升</strong>。</p>
+<h3 id="article-section-7">发现三：语义重要性波动</h3>
+<p>并非所有中间 token 都冷。某些 token 在特定 query 下变得重要：</p>
+<ul>
+<li>实体名称、数字、关键词</li>
+<li>结构化数据中的字段标签</li>
+<li>代码中的函数签名</li>
+</ul>
+<p>但语义重要性是 query-dependent 的——无法预先确定哪些 token 会变热。这是与 CPU cache 的根本差异：<strong>热度的决定因素不是历史访问模式，而是未来的 query 内容。</strong></p>
+<h3 id="article-section-8">冷热分级模型（V4 视角）</h3>
+<p>综合三个发现，KV cache 的热度可以这样建模：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>等级</th>
+<th>位置</th>
+<th>占比（4K上下文）</th>
+<th>被attention概率</th>
+<th>V4 Flash 存储策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0 永久热</strong></td>
+<td>Attention sink（前 ~64 token）+ 系统prompt前缀</td>
+<td>~5-10%</td>
+<td>&gt;90%</td>
+<td>HBM 常驻（~1.6 KB，可忽略）</td>
+</tr>
+<tr>
+<td><strong>P1 近期热</strong></td>
+<td>最近窗口（如 128-256 token）</td>
+<td>~5-10%</td>
+<td>高（recency）</td>
+<td>HBM，滑动窗口</td>
+</tr>
+<tr>
+<td><strong>P2 温</strong></td>
+<td>共享前缀的非 sink 部分</td>
+<td>~20-40%</td>
+<td>中（prefix 复用时高）</td>
+<td>HBM（V4 上完全放得下）</td>
+</tr>
+<tr>
+<td><strong>P3 冷</strong></td>
+<td>CSA 层中被稀疏选择跳过的 KV 条目</td>
+<td>~40-60%</td>
+<td>极低（CSA 架构级跳过）</td>
+<td>可卸载，但 V4 上无需卸载</td>
+</tr>
+<tr>
+<td><strong>P4 可丢弃</strong></td>
+<td>已完成请求且无复用价值</td>
+<td>—</td>
+<td>0</td>
+<td>丢弃</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 V4 Flash 上，4K 上下文的全部 KV cache 仅 ~25 KB。即使 P3 冷段占 60%，也才 ~15 KB——卸载它到 DRAM 节省的空间不值得 page-in 的延迟开销。<strong>V4 时代，冷热分级的意义从"节省空间"变成了"减少带宽争抢"和"指导 prefix 复用"。</strong></p>
+<h2 id="article-section-9">三、现有系统的设计空间</h2>
+<h3 id="article-section-10">vLLM PagedAttention：虚拟内存模型</h3>
+<p><strong>核心设计</strong>：借鉴 OS 虚拟内存，把 KV cache 切成固定大小的 block（通常 16 token/block），用 block table 管理逻辑→物理映射。</p>
+<ul>
+<li><strong>优点</strong>：消除碎片化，block 级别分配/回收，支持非连续物理存储</li>
+<li><strong>冷热处理</strong>：P0/P1 在 HBM，P3 可以被 evict——但原始 PagedAttention 没有 DRAM/SSD 层级，evict 就是丢弃</li>
+<li><strong>Prefix 共享</strong>：通过 RadixAttention 扩展实现（后来 SGLang 的贡献）</li>
+<li><strong>局限</strong>：block 粒度固定（16 token），对于 attention sink 这类只有几个 token 的热点有内部碎片</li>
+<li><strong>V4 适配</strong>：V4 Flash 下一个 16-token block 仅 ~101 bytes，PagedAttention 的 block table 元数据可能比数据本身还大。需要增大 block 大小到 256-512 token，或改为基于 CSA block 的对齐</li>
+</ul>
+<h3 id="article-section-11">SGLang RadixAttention：前缀树复用</h3>
+<p><strong>核心设计</strong>：把所有活跃请求的 KV cache 按前缀组织成 Radix Tree。相同前缀的请求共享同一组 KV block。</p>
+<ul>
+<li><strong>优点</strong>：自动发现 prefix 共享，无需手动标注 system prompt</li>
+<li><strong>冷热处理</strong>：前缀树节点按引用计数管理。引用计数高的节点留 HBM，低的可以降级</li>
+<li><strong>局限</strong>：前缀匹配是精确匹配——"几乎相同但不完全一样"的前缀无法复用</li>
+<li><strong>V4 适配</strong>：在 V4 上，RadixAttention 的价值不在于节省 HBM 空间（KV cache 已经极小），而在于 <strong>节省 prefill 计算</strong>。每个共享前缀节点意味着一组请求不需要重新跑 prefill</li>
+</ul>
+<h3 id="article-section-12">DeepSeek 的实践：三级存储 + 前缀缓存（V4 生产环境）</h3>
+<p>DeepSeek V4 的生产环境已经在运行完整的三级存储架构。DualPath 论文（2026-02）确认了这一设计在 660B 生产模型上的运行状态。</p>
+<p><strong>层级架构：</strong></p>
+<pre><code>HBM（80GB）    ← 活跃请求的 KV cache + P0/P1 热点（V4 Flash 上 KV 仅占 ~2 MB）
+  ↕ PCIe Gen5（64 GB/s）
+DRAM（1-2TB）  ← Prefix 缓存池 + 跨请求 KV 复用
+  ↕ NVMe Gen5（7-14 GB/s）
+SSD（4-8TB）   ← 跨会话持久缓存 + Agent 长链路历史
+</code></pre>
+<p><strong>V4 时代的设计变化：</strong></p>
+<ol>
+<li><strong>HBM 层的角色改变</strong>：在 V3 时代，HBM 是稀缺资源，KV cache 和权重争夺同一块空间。V4 Flash 的 KV cache 仅 ~2 MB，HBM 的 KV 预算几乎无限——三级存储的第一级就够用了</li>
+<li><strong>DRAM/SSD 层的新角色</strong>：不再是"KV cache 溢出区"，而是"prefix 复用池"。价值不在于节省 HBM，而在于减少 prefill 计算</li>
+<li><strong>PD 分离架构</strong>：Prefill 节点（P 节点）和 Decode 节点（D 节点）分离，KV cache 需要通过网络从 P 传到 D。V4 的极小 KV cache 让这个传输几乎免费——6.3 bytes/token × 3200 tokens = 20 KB/请求，100 个请求仅 2 MB，PCIe 64 GB/s 下 0.03ms 传完</li>
+<li><strong>异步 page-in</strong> 仍然存在，但主要原因从"HBM 放不下"变成了"PD 分离时 KV cache 需要跨节点传输"</li>
+</ol>
+<h2 id="article-section-13">四、调度策略设计</h2>
+<h3 id="article-section-14">问题形式化</h3>
+<p>每步 decode 时的调度决策：</p>
+<p><strong>输入</strong>：</p>
+<ul>
+<li>当前 HBM 剩余空间 S_hbm（V4 Flash 上通常不是约束）</li>
+<li>所有活跃请求的 KV cache 状态（位于哪一级）</li>
+<li>每个请求的 attention 模式历史（CSA 层的稀疏选择记录）</li>
+<li>Prefix tree 状态（哪些前缀被多少请求共享）</li>
+</ul>
+<p><strong>输出</strong>：</p>
+<ul>
+<li>本步需要 page-in 到 HBM 的 block 列表（V4 上主要发生在 PD 分离架构中）</li>
+<li>本步需要从 HBM evict 到 DRAM 的 block 列表（V4 上极少发生）</li>
+<li>Prefix cache 的更新策略</li>
+</ul>
+<p><strong>目标（V4 时代的优先级重排）</strong>：</p>
+<ol>
+<li><strong>最大化 prefix cache 命中率</strong>（减少 prefill 计算——头等大事）</li>
+<li><strong>最小化 PD 分离时的 KV cache 传输延迟</strong>（跨节点带宽争抢）</li>
+<li><strong>最小化 decode 延迟</strong>（CSA 层的稀疏 KV 读取模式优化）</li>
+<li><s>最小化 HBM 占用</s>（已不再是约束）</li>
+</ol>
+<h3 id="article-section-15">策略一：分层 LRU + Attention Sink 豁免</h3>
+<p>最基础的策略。每级维护一个 LRU 队列，但 P0（attention sink）永远不 evict。</p>
+<ul>
+<li><strong>HBM 队列</strong>：P0（永久）→ P1（recent window 随 decode 滑动）→ P2（按 LRU）</li>
+<li><strong>DRAM 队列</strong>：从 HBM evict 来的 P2/P3，按 LRU</li>
+<li><strong>SSD 队列</strong>：从 DRAM evict 来的，按引用计数（prefix 复用价值）</li>
+</ul>
+<p><strong>V4 适配</strong>：在 V4 Flash 上，LRU 的角色大幅缩减。HBM 有 ~67 GB 可用空间（扣除 13B 激活权重的 ~13 GB），而全部 KV cache 仅 ~2 MB。LRU 队列永远不满——evict 永远不触发。这个策略退化成"所有 KV 都在 HBM"。</p>
+<p><strong>优点</strong>：简单，可预测，overhead 小。
+<strong>缺点</strong>：LRU 假设"最近访问的将来还会访问"——对 KV cache 不完全成立。但在 V4 上这个缺点不重要，因为根本没有 evict 压力。</p>
+<h3 id="article-section-16">策略二：Attention Score 驱动的预取</h3>
+<p>利用 attention 计算本身的信息。</p>
+<p><strong>核心观察</strong>：每步 decode 时，attention score 已经告诉你哪些历史 token 被关注了。可以把 attention score 高的 block 标记为"热"，低的标记为"冷"。</p>
+<p><strong>V4 适配</strong>：在 V4 上，CSA 层在架构级就做了类似的事情——只保留 top-k 压缩 KV 条目。策略二在 V4 上的角色从"调度优化"变成了"CSA 选择策略的软件干预"——如果推理引擎能获取 CSA 的选择模式，可以更精准地预取。</p>
+<p><strong>优点</strong>：精确反映实际访问模式。
+<strong>缺点</strong>：</p>
+<ul>
+<li>额外计算 overhead（统计 + 决策）</li>
+<li>CSA 层的选择由模型权重决定，不是运行时 attention score——干预空间有限</li>
+<li>HCA 层的密集注意力不需要预取优化</li>
+</ul>
+<h3 id="article-section-17">策略三：Prefix Tree + 引用计数</h3>
+<p>专门针对 P2（共享前缀）的管理。<strong>这是 V4 时代投入产出比最高的策略。</strong></p>
+<p><strong>设计</strong>：</p>
+<ol>
+<li>维护一棵 Radix Tree，每个节点代表一个 KV cache block 序列</li>
+<li>每个节点有引用计数 ref_count（多少活跃请求正在使用这个前缀）</li>
+<li>ref_count &gt; 0 的节点永远在 HBM（V4 上几乎所有节点都在 HBM，空间不是问题）</li>
+<li>ref_count = 0 但有复用历史的节点放 DRAM（prefix cache）</li>
+<li>DRAM 满时按"上次使用时间 + 历史命中率"综合评分 evict 到 SSD</li>
+</ol>
+<p><strong>关键优化——自适应前缀粒度</strong>：</p>
+<ul>
+<li>前缀树的分支粒度不固定。对于 system prompt 这种高度共享的前缀，用粗粒度（几百 token 一个节点）减少管理 overhead</li>
+<li>对于多轮对话中的上下文，用细粒度（几十 token）提高命中率</li>
+</ul>
+<p><strong>V4 上的核心价值</strong>：V4 Flash 的 prefill 计算量是 2 × 13B = 26 GFLOP/token。一个 1,500 token 的 system prompt 被复用 99 次，节省的 prefill FLOP 是 1,500 × 26 GFLOP × 99 = 3.86 PFLOP——相当于在 16 PFLOP/s 算力下节省 ~0.24s 的计算时间。而存储这些前缀的 KV cache 仅 1,500 × 6.3 bytes = 9.5 KB——存储成本可忽略，计算节省巨大。<strong>Prefix Tree 在 V4 上是纯粹的"算力节省器"。</strong></p>
+<h3 id="article-section-18">策略四：Speculative Prefetch（推测性预取）</h3>
+<p><strong>核心思想</strong>：不要等 decode 步发现需要某个 block 才去 page-in，提前预测。</p>
+<p><strong>信号源</strong>：</p>
+<ol>
+<li><strong>请求的 prompt 结构</strong>：如果是多轮对话，下一轮大概率会 attend 到上一轮的回答 → 提前把上一轮 KV cache 从 DRAM 拉回 HBM</li>
+<li><strong>CSA 选择模式历史</strong>：CSA 的 top-k 选择有一定的模式稳定性，如果过去 N 步中某些 KV 条目被持续选中，提前预取</li>
+<li><strong>Batch 内相关性</strong>：同一 batch 中类似请求的 CSA 选择模式可以互相参考</li>
+</ol>
+<p><strong>实现</strong>：在 decode 的间隙（GPU 在做矩阵乘法时）异步执行 page-in。V4 Flash 下一个 16-token block 的 KV cache ≈ 101 bytes。PCIe Gen5 64 GB/s 可以在 <strong>0.001ms</strong> 内传输 101 bytes——完全隐藏在 decode 的 10-15ms 计算时间里。</p>
+<p><strong>量化</strong>：V4 Flash 的 block 太小，使得 Speculative Prefetch 的工程价值在 V4 上主要体现在 <strong>PD 分离架构</strong>——Prefill 节点算完 KV cache 后，需要把 KV 传给 Decode 节点。提前预测哪些请求会被路由到哪个 D 节点，提前传输，才能真正消除延迟。</p>
+<h2 id="article-section-19">五、策略对比基准：数据告诉我们什么</h2>
+<p>前四节描述的四种策略是设计空间的四个象限。但工程师真正需要回答的问题是：在 V4 时代，这些策略的相对价值如何变化？</p>
+<h3 id="article-section-20">5.1 公开数据点</h3>
+<p>三个来源的生产级或论文级数据：</p>
+<p><strong>DeepSeek DualPath（2026-02 论文，660B 生产模型，V4 生产环境验证）</strong></p>
+<ul>
+<li>Workload：Agentic 多轮对话，平均 157 轮交互</li>
+<li>平均上下文长度：32,700 tokens</li>
+<li>每轮新增 token：仅 429（其余全部可复用）</li>
+<li><strong>KV-Cache 命中率：98.7%</strong>（(32700−429)/32700）</li>
+<li>Cache-Compute Ratio：22 GB/PFLOP</li>
+<li>双路径加载（Storage-to-Decode + Storage-to-Prefill）后，吞吐提升 <strong>1.87×/1.96×</strong></li>
+<li>核心瓶颈：不是算力，而是存储 I/O 带宽——PE 端 NIC 饱和，DE 端 NIC 空闲</li>
+<li><strong>V4 适配解读</strong>：DualPath 的核心发现在 V4 上更加极端——KV cache 更小，但 prefill 计算节省的价值更高。瓶颈从"存储 I/O 带宽"进一步聚焦到"网络带宽"（PD 分离时）</li>
+</ul>
+<p><strong>SGLang RadixAttention 论文及生产实测（多种 workload）</strong></p>
+<ul>
+<li>RadixAttention 相比无 prefix cache 的基线，缓存命中率提升 <strong>3-5×</strong></li>
+<li>分场景加速比（以 TTFT 衡量）：</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>传统 KV 缓存</th>
+<th>RadixAttention</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多轮对话</td>
+<td>1.0×</td>
+<td>3.2×</td>
+<td>+220%</td>
+</tr>
+<tr>
+<td>批量提示工程</td>
+<td>1.0×</td>
+<td>4.8×</td>
+<td>+380%</td>
+</tr>
+<tr>
+<td>代码生成</td>
+<td>1.0×</td>
+<td>2.7×</td>
+<td>+170%</td>
+</tr>
+<tr>
+<td>文档摘要</td>
+<td>1.0×</td>
+<td>5.1×</td>
+<td>+410%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>vLLM PagedAttention 论文</strong></p>
+<ul>
+<li>Block 级管理消除了内部/外部碎片，显存利用率从 ~60%（连续分配）提升到 ~95%+</li>
+<li>但原始 PagedAttention 没有 DRAM/SSD 层级——evict 即丢弃，不涉及跨层调度</li>
+<li>Prefix cache 作为后续扩展加入（vLLM Automatic Prefix Caching），命中率取决于 workload 的前缀重复度</li>
+<li><strong>V4 适配注释</strong>：PagedAttention 的 block 级管理在 V4 下面临粒度问题——16 token block 仅 ~101 bytes，block table 元数据 overhead 比例过高。需要重新设计 block 大小</li>
+</ul>
+<h3 id="article-section-21">5.2 四策略横向对比（V4 视角）</h3>
+<p>综合上述数据和工程推演，四种调度策略在 V4 时代的价值排序：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th style="text-align:center">策略一<br />
+LRU + Sink</th>
+<th style="text-align:center">策略二<br />
+Attn Score</th>
+<th style="text-align:center">策略三<br />
+Prefix Tree</th>
+<th style="text-align:center">策略四<br />
+Speculative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>V4 上的核心价值</strong></td>
+<td style="text-align:center">退化（无 evict 压力）</td>
+<td style="text-align:center">CSA 模式分析</td>
+<td style="text-align:center"><strong>Prefill 算力节省（最高 ROI）</strong></td>
+<td style="text-align:center">PD 分离传输优化</td>
+</tr>
+<tr>
+<td><strong>Prefix 命中率</strong></td>
+<td style="text-align:center">低</td>
+<td style="text-align:center">中</td>
+<td style="text-align:center"><strong>高（3-5× 提升）</strong></td>
+<td style="text-align:center">高（叠加预测）</td>
+</tr>
+<tr>
+<td><strong>非共享段优化</strong></td>
+<td style="text-align:center">无（无 evict 需求）</td>
+<td style="text-align:center">低（CSA 层已处理）</td>
+<td style="text-align:center">无</td>
+<td style="text-align:center">低</td>
+</tr>
+<tr>
+<td><strong>调度 overhead</strong></td>
+<td style="text-align:center">~0%</td>
+<td style="text-align:center">2-5%</td>
+<td style="text-align:center">1-3%</td>
+<td style="text-align:center">3-8%</td>
+</tr>
+<tr>
+<td><strong>延迟改善</strong></td>
+<td style="text-align:center">无</td>
+<td style="text-align:center">微弱</td>
+<td style="text-align:center"><strong>TTFT -60~70%</strong></td>
+<td style="text-align:center">PD 分离延迟 -30~50%</td>
+</tr>
+<tr>
+<td><strong>适用 workload</strong></td>
+<td style="text-align:center">简单部署</td>
+<td style="text-align:center">研究/长上下文</td>
+<td style="text-align:center"><strong>API 服务、多轮对话</strong></td>
+<td style="text-align:center">PD 分离、Agent</td>
+</tr>
+<tr>
+<td><strong>落地复杂度</strong></td>
+<td style="text-align:center">★☆☆</td>
+<td style="text-align:center">★★★☆</td>
+<td style="text-align:center">★★☆</td>
+<td style="text-align:center">★★★★</td>
+</tr>
+<tr>
+<td><strong>V4 生产验证</strong></td>
+<td style="text-align:center">基线</td>
+<td style="text-align:center">研究阶段</td>
+<td style="text-align:center">SGLang 生产部署</td>
+<td style="text-align:center">DualPath 已验证</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-22">5.3 关键判断</h3>
+<p>数据揭示了三个 V4 时代的工程结论：</p>
+<p><strong>判断一：Prefix 共享的价值在 V4 上不降反升。</strong> V3 时代 prefix 共享节省 HBM 空间 + 节省 prefill 计算，两个价值并存。V4 时代 HBM 空间不再紧张，但 prefill 计算的成本没有降低——每节省一次 prefill，等于节省 26 GFLOP/token（V4 Flash）。<strong>Prefix Tree 从"空间优化器"变成了"纯算力优化器"。</strong></p>
+<p><strong>判断二：Attention Score 驱动的调度在 V4 上价值大幅缩水。</strong> CSA 层在架构级已经做了"稀疏选择"——大部分 KV 条目在 attention 计算时根本不被读取。软件层的 attention score 统计在 CSA 之上能做的增量有限。唯一有价值的场景是分析 CSA 的选择模式，用于 PD 分离架构的预取决策。</p>
+<p><strong>判断三：Speculative Prefetch 的重心从"本地 page-in"转向"跨节点 KV 传输"。</strong> V4 Flash 的 KV cache 太小（~2 MB），本地 HBM↔DRAM 的 page-in 毫无压力。但在 PD 分离架构下，P 节点完成 prefill 后需要把 KV 传给 D 节点——提前预测路由并预传，才是 V4 时代 Speculative Prefetch 的主战场。</p>
+<p><strong>组合策略推荐（V4 时代）：</strong> 以策略三（Prefix Tree）为核心——这是投入产出比最高的优化。策略一（LRU）退化为默认兜底，无需特别投入。策略二（Attention Score）仅在 CSA 选择模式分析有研究价值。策略四（Speculative Prefetch）在 PD 分离部署中是关键优化。DeepSeek 的 DualPath 框架本质上就是策略三 + 策略四的组合。</p>
+<h2 id="article-section-23">六、CSA+HCA 对调度策略的复合影响</h2>
+<p>V4 的 CSA（压缩稀疏注意力）和 HCA（分层分块注意力）不只是压缩 KV cache——它们在架构级重新定义了"冷热"的含义。</p>
+<h3 id="article-section-24">四代注意力机制的对比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>标准 MHA</th>
+<th>V3 MLA</th>
+<th>V3.2 MLA 优化</th>
+<th>V4 Flash (CSA+HCA)</th>
+<th>V4 Pro (CSA+HCA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每 token KV cache</td>
+<td>~320 KB</td>
+<td>~31 KB (FP8)</td>
+<td>~90 bytes (FP8)</td>
+<td>~6.3 bytes (FP8)</td>
+<td>~9 bytes (FP8)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>标准 MHA 假设：</strong> 上表 ~320 KB 对应 ~100B 参数模型，96 层，64 头，128 head_dim，FP16。
+| 4K 上下文每请求 | ~1.3 GB | ~121 MB | ~350 KB | ~25 KB | ~36 KB |
+| HBM 可容纳请求数（80GB 扣权重后） | 7-8 | 27-28 | ~1万 | ~130万 | ~90万 |
+| 16-token block 大小 | 5.1 KB | 496 bytes | 1.4 KB | 101 bytes | 144 bytes |
+| HBM→DRAM page-in 延迟/block | 0.08ms | 0.007ms | 0.02ms | 0.002ms | 0.002ms |</p>
+</blockquote>
+<p><strong>KV cache 缩小的阶梯：</strong> 标准 MHA → V3 MLA 是 ~10× 压缩（压缩 latent 维度）。V3 MLA → V3.2 优化是进一步 ~340× 压缩（推测是更激进的 latent 维度 + 共享机制）。V3.2 → V4 Flash 是再 ~14× 压缩（CSA 的稀疏选择 + HCA 的块级压缩）。从 MHA 到 V4 Flash，总压缩比达到 <strong>~50,000×</strong>。</p>
+<h3 id="article-section-25">CSA 对调度的额外影响：架构级冷热分级</h3>
+<p>CSA 的核心机制是：在注意力计算前，用可学习的压缩网络对 KV 序列做 top-k 选择，只保留信息量高的 KV 条目参与 attention。这意味着：</p>
+<p><strong>大部分 KV cache 在 attention 计算时根本不被读取。</strong> 这不是"很少被读取"——是架构级的、确定性的跳过。CSA 层的 KV cache 天然分两级：</p>
+<ul>
+<li><strong>被选中的条目（热）</strong>：CSA 的 top-k 选择结果，当前步会被 attend</li>
+<li><strong>未被选中的条目（冷）</strong>：当前步不会被 attend，但未来 query 可能选中</li>
+</ul>
+<p>这比 V3 时代依赖 LRU 或 attention score 做冷热分级 <strong>激进得多</strong>。V3 的 MLA 是所有 KV 都参与 attention，冷热分级是软件层的调度决策。V4 的 CSA 是架构级就决定了哪些 KV 被读取，软件层只需要决定"不被读取的 KV 放在哪"。</p>
+<p><strong>工程含义：</strong> 在 V4 Flash 上，CSA 层的冷 KV 条目可以激进卸载——但实际上无需卸载，因为全部 KV cache（含冷条目）仅 ~2 MB。架构级的冷热分级更多是 <strong>信息价值</strong>——调度器可以利用 CSA 的选择模式来优化 prefix cache 的淘汰策略：如果某些 KV 条目在过去 N 步中从未被 CSA 选中，它们的复用价值确实低，可以从 prefix tree 中降级。</p>
+<h3 id="article-section-26">HCA 对调度的影响：密集注意力层不可卸载</h3>
+<p>与 CSA 相反，HCA（分层分块注意力）做的是块内标准注意力——所有 KV 条目都会参与计算。这意味着：</p>
+<ul>
+<li><strong>HCA 层的 KV cache 不能卸载</strong>：所有条目都可能被 attend，没有 CSA 那种架构级的跳过</li>
+<li><strong>HCA 层的 KV cache 是 "全热" 的</strong>：无论 query 是什么，块内所有 token 都会被读到</li>
+</ul>
+<p>CSA+HCA 混合架构因此创造了一种 <strong>天然的双层冷热结构</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>层类型</th>
+<th>KV 特性</th>
+<th>冷热状态</th>
+<th>调度策略</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSA 层</td>
+<td>稀疏选择，大部分 KV 不被读取</td>
+<td>架构级冷热分级</td>
+<td>可激进淘汰低选中率的 KV</td>
+</tr>
+<tr>
+<td>HCA 层</td>
+<td>密集注意力，所有 KV 被读取</td>
+<td>全热</td>
+<td>永远在 HBM（V4 上毫无压力）</td>
+</tr>
+</tbody>
+</table></div>
+<p>这个双层结构是 V4 独有的。V3 的 MLA 所有层都是同构的，冷热分级完全依赖软件。V4 的 CSA+HCA 在硬件级给出了冷热标签，软件调度器只需要在此基础上做 prefix 复用和 PD 分离的优化。</p>
+<h3 id="article-section-27">工程权衡：block 大小的再思考</h3>
+<p>V4 Flash 的每 token KV cache 仅 ~6.3 bytes。如果沿用 V3 时代的 16-token block：</p>
+<ul>
+<li>每 block 大小：16 × 6.3 = <strong>101 bytes</strong></li>
+<li>Block table 中每个条目（逻辑地址 + 物理地址 + 状态标记）：约 16-24 bytes</li>
+<li><strong>元数据占比：16-24%</strong></li>
+</ul>
+<p>这意味着接近 1/4 的 block 管理开销。V4 时代需要 <strong>大幅增大 block 大小</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Block 大小</th>
+<th>每 block KV 数据</th>
+<th>元数据占比</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 token</td>
+<td>101 bytes</td>
+<td>~20%</td>
+<td>不推荐</td>
+</tr>
+<tr>
+<td>64 token</td>
+<td>403 bytes</td>
+<td>~5%</td>
+<td>精细调度</td>
+</tr>
+<tr>
+<td>256 token</td>
+<td>1.6 KB</td>
+<td>~1.2%</td>
+<td><strong>推荐默认值</strong></td>
+</tr>
+<tr>
+<td>1024 token</td>
+<td>6.5 KB</td>
+<td>~0.3%</td>
+<td>粗粒度 prefix</td>
+</tr>
+</tbody>
+</table></div>
+<p>建议 V4 Flash 使用 <strong>256-token block</strong> 作为默认值。元数据 overhead 降至 ~1.2%，同时保持足够的调度粒度。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-scheduling-7-percent/fig3-csa-hca-scheduling.png" alt="V4 CSA+HCA 调度策略对比" loading="lazy" decoding="async" width="2250" height="1917" srcset="/media/articles/kv-cache-scheduling-7-percent/image.locsic-671e1e9d9c04a7e9-640.webp 640w, /media/articles/kv-cache-scheduling-7-percent/image.locsic-671e1e9d9c04a7e9-960.webp 960w, /media/articles/kv-cache-scheduling-7-percent/image.locsic-671e1e9d9c04a7e9-1440.webp 1440w, /media/articles/kv-cache-scheduling-7-percent/fig3-csa-hca-scheduling.png 2250w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>V4 CSA+HCA 调度策略对比</figcaption></figure>
+<h2 id="article-section-28">七、工程化挑战</h2>
+<h3 id="article-section-29">挑战一：PD 分离架构下的 KV cache 传输</h3>
+<p>V4 时代，KV cache 容量不再是瓶颈，但 <strong>Prefill-Decode 分离架构</strong> 引入了新的调度维度。</p>
+<p>PD 分离的核心流程：</p>
+<ol>
+<li>P 节点完成 prefill，生成 KV cache</li>
+<li>KV cache 从 P 节点传输到 D 节点</li>
+<li>D 节点开始 decode</li>
+</ol>
+<p><strong>V4 Flash 的传输成本：</strong></p>
+<ul>
+<li>每请求 KV cache：3,200 tokens × 6.3 bytes = 20.2 KB</li>
+<li>100 并发请求：2.02 MB</li>
+<li>PCIe Gen5 64 GB/s：传输时间 0.03ms（可忽略）</li>
+<li>万兆网络 10 GB/s：传输时间 0.2ms（仍然可忽略）</li>
+</ul>
+<p>这比 V3 时代（100 并发 × 3,200 × 31 KB = 9.9 GB，PCIe 传输需 0.15s）改善了 <strong>5,000 倍</strong>。PD 分离架构在 V4 上几乎无延迟代价。</p>
+<p><strong>但真正的瓶颈是网络带宽争抢。</strong> 如果同时有 MoE 专家参数在 GPU 间传输，KV cache 的传输需要和专家加载竞争同一 PCIe/NVLink 带宽。V4 Flash 的 284B 总参数分布在 8 个 GPU 上，每步 decode 需要加载路由选中的专家——专家加载带宽可能是 KV cache 传输的 <strong>数千倍</strong>。</p>
+<h3 id="article-section-30">挑战二：Block 合并与压缩</h3>
+<p>请求完成后，它的 KV cache 可能被释放或降级。但如果另一个请求与它共享部分前缀，需要 <strong>拆分 block</strong>：共享部分保留，独有部分释放。</p>
+<p>Radix Tree 天然支持这个——节点分裂/合并。V4 上的特殊之处是 block 太小（256-token block 仅 1.6 KB），合并/拆分操作的 overhead 相对较高。建议 V4 上的 Radix Tree 使用 <strong>更大的节点粒度</strong>（如 512-1024 token），减少操作频次。</p>
+<h3 id="article-section-31">挑战三：跨 GPU 的 KV cache 分布</h3>
+<p>多 GPU 张量并行时，KV cache 分散在不同 GPU 上。V4 Flash 的 CSA+HCA 层在不同 GPU 上的分布策略：</p>
+<ul>
+<li>CSA 层的 top-k 选择结果需要 allreduce 同步</li>
+<li>HCA 层的块内注意力在不同 GPU 上各算一部分</li>
+<li>但 KV cache 太小（每 GPU 上可能只有 ~0.25 MB），跨 GPU 同步开销远大于数据传输</li>
+</ul>
+<p>调度决策需要协调多个 GPU：</p>
+<ul>
+<li>同一请求的 KV cache 应该在同一个 GPU 上（避免跨 GPU 读取）</li>
+<li>Prefix 共享的 block 只需在一个 GPU 上存一份</li>
+<li><strong>V4 的新挑战</strong>：CSA 的 top-k 选择结果是模型权重决定的，不在运行时调度——调度器只能在 CSA 选择 "之下" 做 prefix 和 PD 优化</li>
+</ul>
+<h3 id="article-section-32">挑战四：精度损失</h3>
+<p>KV cache 从 HBM 卸载到 DRAM/SSD 本身不丢精度（位级精确）。V4 Flash 的 FP8 KV cache 已经是 8-bit 量化，进一步量化到 INT4 的收益有限：</p>
+<ul>
+<li>V4 Flash FP8：6.3 bytes/token（当前生产状态）</li>
+<li>理论 INT4：3.15 bytes/token（精度损失 3-5%）</li>
+<li><strong>绝对节省</strong>：3.15 bytes/token × 3,200 × 100 = 1 MB</li>
+</ul>
+<p>节省 1 MB HBM 不值得 3-5% 的精度损失。<strong>V4 时代，KV cache 量化基本没有必要</strong>——cache 已经太小了。分级量化策略（P0 FP8 / P3 INT4）的收益也不显著，因为 P3 段的全部 KV cache 可能只有 ~1 MB。</p>
+<h2 id="article-section-33">八、端到端案例：8×H100 跑 V4 Flash MoE</h2>
+<p>前面几节的定性分析需要一个"算完的案例"来检验。我们用一个具体的部署场景走一遍全流程。</p>
+<h3 id="article-section-34">8.1 场景设定</h3>
+<p><strong>硬件：8×H100 80GB 服务器</strong></p>
+<ul>
+<li>总 HBM：640 GB</li>
+<li>单卡带宽：3.35 TB/s</li>
+<li>8 卡聚合算力（FP8）：~16 PFLOP/s</li>
+<li>PCIe Gen5：64 GB/s</li>
+<li>DRAM：1 TB</li>
+<li>NVMe SSD：8 TB</li>
+</ul>
+<p><strong>模型：DeepSeek V4 Flash MoE</strong></p>
+<ul>
+<li>总参数：284B</li>
+<li>每 token 激活参数：13B</li>
+<li>注意力机制：CSA+HCA 混合</li>
+<li>KV cache 每 token（FP8）：<strong>~6.3 bytes</strong>（V3.2 MLA 的 7%）</li>
+<li>每 token 推理 FLOP：2 × 13B = 26 GFLOP</li>
+<li>原生上下文长度：1M tokens</li>
+</ul>
+<p><strong>权重部署：</strong> 284B FP8 ≈ 284 GB，跨 8 张 H100 分布。每卡分担 ~35.5 GB 权重。激活参数 13B 分摊到 8 卡 ≈ 1.6 GB/卡（共享层 + 路由专家），但每步实际加载的激活专家权重更大。保守估计每卡活跃权重 ~13 GB（含 MoE 路由的 all-to-all 通信缓冲），剩余 <strong>~67 GB/卡 可用于 KV cache 和其他缓冲</strong>。</p>
+<p><strong>KV cache 预算：</strong> 640 GB - 284 GB（权重）= <strong>356 GB</strong>。但实际 KV cache 仅需 ~2 MB（见下文），HBM 空间完全不是约束。</p>
+<h3 id="article-section-35">8.2 Workload</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>请求数</th>
+<th>上下文长度</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>长上下文（Agent 多轮）</td>
+<td>20</td>
+<td>8,000 tokens</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>短上下文（单轮问答）</td>
+<td>80</td>
+<td>2,000 tokens</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>100</strong></td>
+<td>平均 3,200 tokens</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>共享前缀：</strong></p>
+<ul>
+<li>System prompt：1,500 tokens（全部 100 个请求共享）</li>
+<li>Few-shot examples：500 tokens（每组 20 个请求共享，共 5 组）</li>
+</ul>
+<h3 id="article-section-36">8.3 策略 A：LRU + 无 Prefix 共享</h3>
+<p>每个请求独立计算全部 prefill。</p>
+<p><strong>Prefill 计算：</strong></p>
+<ul>
+<li>总 prefill token 数：20 × 8,000 + 80 × 2,000 = <strong>320,000 tokens</strong></li>
+<li>每 token prefill FLOP：2 × 13B = 26 GFLOP</li>
+<li>总 prefill FLOP：320,000 × 26 GFLOP = <strong>8.32 PFLOP</strong></li>
+<li>在 16 PFLOP/s 的聚合算力下：8.32 / 16 = <strong>0.52s</strong>（理论值）</li>
+<li>实际因 MoE 专家加载 overhead（284B 总参数跨 GPU 分布，每步需加载路由专家），约 <strong>0.7-0.9s</strong></li>
+</ul>
+<p><strong>KV cache 占用：</strong></p>
+<ul>
+<li>每 token FP8：6.3 bytes</li>
+<li>每请求（平均 3,200 tokens）：3,200 × 6.3 = <strong>20.2 KB</strong></li>
+<li>100 请求总计：100 × 20.2 KB = <strong>2.02 MB</strong></li>
+</ul>
+<p>KV cache 仅占 356 GB 预算的 <strong>0.0006%</strong>。V4 Flash 的 KV cache 在 8×H100 上几乎不存在。<strong>瓶颈完全在 prefill 计算和 MoE 专家加载带宽。</strong></p>
+<p><strong>有效 batch size：</strong> decode 阶段 100 个请求可全部并行，batch size = 100。事实上，由于 KV cache 几乎不占空间，batch size 的实际上限取决于 HBM 中能放多少激活权重的副本——理论上可以支持数千个并发请求。</p>
+<h3 id="article-section-37">8.4 策略 C：Prefix Tree + 引用计数</h3>
+<p>用 Radix Tree 管理共享前缀。</p>
+<p><strong>Prefix 复用节省的 prefill 计算：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>共享前缀</th>
+<th>Token 数</th>
+<th>重复次数</th>
+<th>节省的 prefill token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System prompt（全局）</td>
+<td>1,500</td>
+<td>99（第1个请求计算，其余复用）</td>
+<td>148,500</td>
+</tr>
+<tr>
+<td>Few-shot（5组×20请求）</td>
+<td>500</td>
+<td>19×5 = 95（每组第1个计算，其余19个复用）</td>
+<td>47,500</td>
+</tr>
+<tr>
+<td><strong>合计节省</strong></td>
+<td>—</td>
+<td>—</td>
+<td><strong>196,000 tokens</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>实际需要 prefill 的 token：320,000 - 196,000 = <strong>124,000 tokens</strong></li>
+<li>Prefill FLOP：124,000 × 26 GFLOP = <strong>3.22 PFLOP</strong></li>
+<li>Prefill 时间：3.22 / 16 ≈ <strong>0.20s</strong>（比策略 A 的 0.52s 缩短 <strong>61%</strong>）</li>
+<li>实际含 MoE overhead：约 <strong>0.3-0.4s</strong></li>
+</ul>
+<p><strong>TTFT（首 Token 延迟）对比：</strong></p>
+<ul>
+<li>策略 A 下，新请求需要等待全量 prefill 完成。2K 上下文的 TTFT ≈ 2,000 × 26 GFLOP / (16 PFLOP/s / 100) ≈ 3.25ms（100 路并行）。但实际因 batch 内争抢 MoE 专家加载带宽，TTFT 约 <strong>30-60ms</strong>。</li>
+<li>策略 C 下，80% 的 system prompt + few-shot 可从缓存直接读取，实际 prefill 仅需计算用户独特部分（~500 tokens for short requests）。TTFT 降至 <strong>10-20ms</strong>，<strong>下降约 60-70%</strong>。</li>
+</ul>
+<p><strong>Prefix cache 的存储成本：</strong></p>
+<ul>
+<li>System prompt KV cache：1,500 × 6.3 bytes = <strong>9.5 KB</strong></li>
+<li>5 组 Few-shot KV cache：5 × 500 × 6.3 bytes = <strong>15.8 KB</strong></li>
+<li>合计：<strong>25.3 KB</strong></li>
+<li>占用 HBM：可忽略</li>
+</ul>
+<h3 id="article-section-38">8.5 经济性：$/Mtoken</h3>
+<p>以 8×H100 服务器的小时租赁成本估算（云市场价约 <strong>$12/hr/GPU</strong>，8 卡 = <strong>$96/hr</strong>）：</p>
+<p><strong>Decode 成本（两种策略相同）：</strong></p>
+<ul>
+<li>13B 激活参数，每 token decode FLOP ≈ 2 × 13B = 26 GFLOP</li>
+<li>Batch size 100，每步生成 100 tokens</li>
+<li>每步 decode 时间：26 GFLOP × 100 / 16 PFLOP/s = 0.16ms（理论值）</li>
+<li>实际 decode 速度（含 MoE 专家加载、CSA 选择 overhead）：约 <strong>50-70 tokens/s/请求</strong>（注：篇一的 ~200 tok/s 是 decode-only 理论值；此处 50-70 是含 prefill 竞争 + MoE all-to-all + 实际调度的端到端值，3-4× 差距来自生产系统的非理想因素）</li>
+<li>100 并发 × 60 tokens/s = 6,000 tokens/s 总吞吐</li>
+<li>每小时生成：6,000 × 3,600 = 21.6M tokens</li>
+<li>Decode 成本：$96 / 21.6M = <strong>$4.4/Mtoken</strong></li>
+</ul>
+<p><strong>Prefill 成本（策略差异主要在这里）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>策略 A（无共享）</th>
+<th>策略 C（Prefix Tree）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>每请求 prefill token</td>
+<td>全量（平均 3,200）</td>
+<td>去重后（平均 1,615）</td>
+</tr>
+<tr>
+<td>每小时 prefill 请求轮次</td>
+<td>~3,600s / (0.8s + decode_time) ≈ 2,500 轮</td>
+<td>~3,600s / (0.45s + decode_time) ≈ 3,800 轮</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>综合 $/Mtoken：</strong></p>
+<ul>
+<li>策略 A：约 <strong>$6-7/Mtoken</strong>（prefill + decode 混合）</li>
+<li>策略 C：约 <strong>$4.5-5.5/Mtoken</strong></li>
+<li>差异约 <strong>20-25%</strong>——Prefix 共享的投入产出比仍然显著。此估算保守，未计入 prefix 命中后更紧凑的 batch 调度带来的 decode 侧间接收益</li>
+</ul>
+<p><strong>对标 V4 Flash 官方定价：</strong> ¥2/Mtoken（约 $0.28/Mtoken）。我们的 8×H100 部署成本远高于官方定价——这说明 DeepSeek 通过昇腾 950PR 硬件成本优势（单价约 H200 的 1/3.6）+ 更大的集群规模 + 更激进的 PD 分析实现了远低于 H100 集群的单价。H100 部署 V4 Flash 不是有竞争力的方案——但案例分析揭示了成本结构。</p>
+<h3 id="article-section-39">8.6 案例小结</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>策略 A（LRU）</th>
+<th>策略 C（Prefix Tree）</th>
+<th>差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill token 数</td>
+<td>320K</td>
+<td>124K</td>
+<td>-61%</td>
+</tr>
+<tr>
+<td>TTFT（短请求）</td>
+<td>30-60ms</td>
+<td>10-20ms</td>
+<td>-60~70%</td>
+</tr>
+<tr>
+<td>有效 batch size</td>
+<td>100（可扩至数千）</td>
+<td>100（可扩至数千）</td>
+<td>相同</td>
+</tr>
+<tr>
+<td>KV cache 占用</td>
+<td><strong>2.0 MB</strong></td>
+<td><strong>2.0 MB</strong> + 25 KB tree</td>
+<td><strong>可忽略</strong></td>
+</tr>
+<tr>
+<td>综合 $/Mtoken</td>
+<td>$6-7</td>
+<td>$4.5-5.5</td>
+<td>-20~25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>核心发现：V4 Flash 的 KV cache 已经小到不再是任何意义上的瓶颈——100 并发请求仅 2 MB，连 HBM 的零头都占不到。真正的战场转移到了三个地方：</strong></p>
+<ol>
+<li><strong>Prefill 计算节省</strong>：Prefix 共享是最高 ROI 的优化。每节省一次 prefill，等于节省 26 GFLOP/token。KV cache 小到免费存储，但 prefill 的计算一分钱也没省。</li>
+<li><strong>MoE 专家加载带宽</strong>：284B 总参数跨 8 GPU 分布，每步 decode 需要加载路由选中的专家。这是 V4 Flash 推理延迟的主要来源。</li>
+<li><strong>PCIe 带宽在 PD 分离架构下</strong>：P 节点和 D 节点之间的专家参数传输（不是 KV cache 传输——后者可忽略）</li>
+</ol>
+<p>这与 DeepSeek DualPath 论文的结论一致——在 98.7% 命中率下，推理瓶颈已从"算力"转移到"存储 I/O 带宽"。V4 Flash 上进一步转移到了"MoE 专家加载带宽"。</p>
+<h2 id="article-section-40">九、设计决策矩阵</h2>
+<p>把上述分析汇总为一个 V4 时代的设计决策框架：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>设计维度</th>
+<th>选项 A</th>
+<th>选项 B</th>
+<th>选项 C</th>
+<th>V4 推荐场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block 大小</td>
+<td>64 token</td>
+<td>256 token</td>
+<td>1024 token</td>
+<td><strong>B</strong>（256-token，平衡粒度与元数据 overhead）</td>
+</tr>
+<tr>
+<td>冷热判定</td>
+<td>LRU + sink 豁免</td>
+<td>CSA 选择模式分析</td>
+<td>Hybrid</td>
+<td><strong>B/C</strong>（利用 CSA 架构级信息）</td>
+</tr>
+<tr>
+<td>Prefix 管理</td>
+<td>Radix Tree + 引用计数</td>
+<td>Hash 表 + 手动标注</td>
+<td>无（不复用）</td>
+<td><strong>A</strong>（核心优化手段）</td>
+</tr>
+<tr>
+<td>量化策略</td>
+<td>全 FP8</td>
+<td>分级量化</td>
+<td>INT4</td>
+<td><strong>A</strong>（V4 上分级量化收益可忽略）</td>
+</tr>
+<tr>
+<td>SSD 缓存</td>
+<td>跨会话持久化</td>
+<td>仅当前会话</td>
+<td>无</td>
+<td>B/C（KV 太小，SSD 缓存主要存 prefix 映射表）</td>
+</tr>
+<tr>
+<td>预取策略</td>
+<td>无</td>
+<td>CSA 模式预测</td>
+<td>PD 分离预传</td>
+<td><strong>C</strong>（PD 分离时价值最大）</td>
+</tr>
+<tr>
+<td>并发规模</td>
+<td>~100 请求</td>
+<td>~1,000 请求</td>
+<td>~10,000 请求</td>
+<td><strong>B/C</strong>（KV 不限制，MoE 带宽限制）</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-41">十、开放问题</h2>
+<ol>
+<li>
+<p><strong>CSA 选择模式的可预测性</strong>：CSA 的 top-k 选择由模型权重决定，在给定输入下是确定的。如果离线分析 CSA 的选择模式（哪些 KV 条目被高频选中），可以指导 prefix cache 的淘汰策略。但这需要深入到模型内部的 instrumentation，当前推理框架（vLLM、SGLang）不支持。</p>
+</li>
+<li>
+<p><strong>MoE × KV cache 的联合调度</strong>：V4 Flash 中，每步 decode 激活 13B 参数（路由选中的专家）。被激活专家的参数和对应层的 KV cache 是"同时热"的——两者可以联合调度。但 V4 上 KV cache 太小，联合调度的收益主要在 <strong>专家参数预加载 + KV cache 读取的带宽分配</strong> 上。</p>
+</li>
+<li>
+<p><strong>PD 分离架构的最优路由</strong>：P 节点完成 prefill 后，需要把 KV cache 传给 D 节点。V4 Flash 的 KV cache 极小（20 KB/请求），传输本身不是问题。但选择哪个 D 节点——考虑到 D 节点上的 MoE 专家分布和当前负载——是一个有意义的调度问题。</p>
+</li>
+<li>
+<p><strong>超长上下文（1M tokens）下的新瓶颈</strong>：虽然 V4 Flash 的 KV cache 每 token 仅 6.3 bytes，但 1M tokens 上下文的 KV cache 总量 = 6.3 MB——仍然不大。真正的挑战是 CSA 在 1M 长度下的选择精度衰减，以及 HCA 的块间摘要在超长序列下的信息丢失。这是架构级问题，不是调度能解决的。</p>
+</li>
+</ol>
+<h2 id="article-section-42">十一、KV Cache 差分编码：CSA+HCA 之上的正交优化</h2>
+<p>开放问题中最值得展开的技术方向是 <strong>KV cache 差分编码（Delta Encoding）</strong>。如果它可行，可能在 CSA+HCA 的基础上进一步压缩 KV cache。</p>
+<p>但需要先承认一个 V4 时代的尴尬事实：<strong>CSA+HCA 已经把 KV cache 压到极低，差分编码的边际收益可能递减。</strong></p>
+<h3 id="article-section-43">11.1 问题</h3>
+<p>当前所有 KV cache 管理策略——无论 LRU、Attention Score 还是 Prefix Tree——都建立在同一个假设上：<strong>每个 token 的 KV 向量是独立的、完整的、不可压缩的</strong>。量化方案（FP8→INT4→TurboQuant 的极坐标压缩）在精度上做妥协，但不改变"逐 token 独立存储"的范式。</p>
+<p>CSA+HCA 改变了这个范式的一部分——CSA 在架构级做了稀疏选择，HCA 做了块级压缩。但被选中保留的 KV 条目仍然是独立存储的完整向量。差分编码针对的就是这部分。</p>
+<h3 id="article-section-44">11.2 技术原理：帧间预测类比</h3>
+<p>视频压缩领域有一个成熟的范式——<strong>帧间预测（Inter-frame Prediction）</strong>：</p>
+<ul>
+<li><strong>I 帧（关键帧）</strong>：完整存储</li>
+<li><strong>P 帧（预测帧）</strong>：只存相对于前一帧的运动矢量 + 残差</li>
+<li><strong>B 帧（双向预测帧）</strong>：参考前后帧做插值</li>
+</ul>
+<p>在自然语言序列中，<strong>语义连续的 token 段</strong>（如一句话中的连续词、一段代码中的连续行）的 KV 向量通常高度相似。如果把每个 token 的完整 KV 看作"I 帧"，那么：</p>
+<ul>
+<li><strong>KV Delta</strong>：只存 ΔKV_t = KV_t - KV_{t-1}（残差）</li>
+<li><strong>KV P-Frame</strong>：对语义连续段，只存一个"关键帧"+ 后续 token 的增量</li>
+<li><strong>KV B-Frame</strong>：对中间段，用前后关键帧插值</li>
+</ul>
+<h3 id="article-section-45">11.3 理论收益估算（以 V4 Flash 为基准）</h3>
+<p>V4 Flash CSA+HCA FP8 下，每 token KV cache 约 6.3 bytes。如果差分编码能将连续段的增量压缩到原始大小的 1/4（类比 H.264 的 P 帧压缩比）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>存储模式</th>
+<th>每 token 大小</th>
+<th>4K 上下文每请求</th>
+<th>压缩比（vs CSA+HCA）</th>
+<th>压缩比（vs 标准 MHA）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSA+HCA 原始（I 帧）</td>
+<td>6.3 bytes</td>
+<td>25 KB</td>
+<td>1×</td>
+<td>~50,000×</td>
+</tr>
+<tr>
+<td>CSA+HCA + 差分（I+P 混合，1:10）</td>
+<td>~1.2 bytes 均值</td>
+<td>4.8 KB</td>
+<td><strong>5.25×</strong></td>
+<td>~262,000×</td>
+</tr>
+<tr>
+<td>CSA+HCA + 极致差分（+ B 帧插值）</td>
+<td>~0.5 bytes 均值</td>
+<td>2.0 KB</td>
+<td><strong>12.6×</strong></td>
+<td>~630,000×</td>
+</tr>
+</tbody>
+</table></div>
+<p>对比当前主流压缩方案在 V4 Flash 上的效果：</p>
+<ul>
+<li>CSA+HCA 本身（vs 标准 MHA）：~50,000× 压缩</li>
+<li>INT4 量化（vs FP8）：2× 压缩（精度损失 3-5%）</li>
+<li>TurboQuant（Google 2026-03）：6× 压缩（精度零损失）</li>
+<li><strong>差分编码（理论，叠加在 CSA+HCA 上）：额外 5-13× 压缩</strong></li>
+</ul>
+<h3 id="article-section-46">11.4 边际收益递减的判断</h3>
+<p>这里必须做一个诚实的判断。</p>
+<p>在 V3 时代（MLA FP8 ~31 KB/token），差分编码的理论收益是 6-12× 压缩——从 31 KB 降到 2.5-5 KB。绝对节省 26-28 KB/token，对 100 并发请求来说是 8-9 GB HBM。意义重大。</p>
+<p>在 V4 Flash 时代（CSA+HCA FP8 ~6.3 bytes/token），差分编码的理论收益同样是 5-13× 压缩——从 6.3 bytes 降到 0.5-1.2 bytes。但绝对节省仅 5-6 bytes/token，对 100 并发请求来说只有 1.6-1.9 MB。<strong>节省 1.6 MB 在 640 GB HBM 上的意义接近于零。</strong></p>
+<p><strong>差分编码在 V4 上的价值不在于节省存储空间，而可能在于：</strong></p>
+<ol>
+<li><strong>减少 PD 分离时的 KV cache 传输量</strong>：虽然 V4 Flash 的 KV cache 已经很小（2 MB/100 请求），但在超大规模部署（10,000+ 并发请求 × 长上下文）下，PD 分离的网络带宽仍可能成为瓶颈。差分编码可以将传输量再降一个数量级。</li>
+<li><strong>减少 HBM 带宽争抢</strong>：虽然 KV cache 占用空间小，但每步 decode 都要读全部 KV。V4 Flash 的 3,200 tokens × 6.3 bytes = 20 KB/请求/步，100 并发 = 2 MB/步。差分编码后降到 ~0.4 MB/步——减少了 HBM 带宽占用，为 MoE 专家加载留出更多带宽。</li>
+<li><strong>超长上下文场景</strong>：1M tokens × 6.3 bytes = 6.3 MB/请求。100 个 1M 上下文请求 = 630 MB——开始有意义了。差分编码降到 ~120 MB，节省 510 MB HBM。在极端长上下文场景下，差分编码仍然有价值。</li>
+</ol>
+<h3 id="article-section-47">11.5 当前研究状态</h3>
+<p>截至 2026 年中，差分编码在标准 Transformer KV cache 中的应用仍处于早期探索阶段，但相邻领域已有重要线索：</p>
+<p><strong>线索一：上海交大 dLLM-Cache（2025）</strong>
+上海交大 EPIC Lab 在扩散式语言模型（dLLM）中提出了 dLLM-Cache，核心思路高度相似——<strong>识别相邻去噪步之间变化较小的特征，只更新变化较大的部分</strong>。实测在 LLaDA、Dream 等模型上实现 <strong>最高 9.1× 推理加速</strong>，零精度损失。这证明了"相邻步 KV 冗余"在非自回归模型中是可利用的。</p>
+<p><strong>线索二：Mamba/RWKV 的隐式差分</strong>
+状态空间模型（Mamba、RWV）天然使用递归状态更新——隐式地只保存"增量"。TTT-Linear（Stanford, 2024）将隐藏状态本身定义为一个可学习的模型，本质是极激进的差分压缩。这些架构证明了"不存完整历史 KV，只存压缩状态"在原理上是可行的。</p>
+<p><strong>线索三：Attention Score 稀疏性研究</strong>
+H2O、PyramidKV 等工作表明，在长上下文中，attention 分数高度集中在少数 token 上——95%+ 的 KV 向量对最终 attention 输出的贡献低于噪声阈值。这间接证明了大量 KV 向量是"可压缩冗余"。<strong>CSA 在架构级利用了这一点——它的 top-k 选择本质上就是 H2O 的思路固化到模型权重中。</strong></p>
+<p><strong>线索四：FlashMemory-DeepSeek-V4 论文（2026）</strong>
+DeepSeek 在 V4 发布同时公开了 FlashMemory 论文，描述了 V4 生产环境的 KV cache 管理框架。论文确认了 CSA+HCA 的 KV cache 压缩比例，并展示了在昇腾 950PR 硬件上的端到端延迟数据。这是目前最接近 V4 生产数据的公开文献。</p>
+<p><strong>空白地带：</strong> 将差分编码直接应用于标准 Transformer 的自回归 KV cache，且在 CSA+HCA 架构之上——目前没有公开发表的方案。这是一个明确的研究空白，但其商业价值在常规上下文长度（&lt;32K）下可能有限。</p>
+<h3 id="article-section-48">11.6 如果可行，意味着什么（V4 视角）</h3>
+<p><strong>对推理经济学的影响：</strong></p>
+<p>以 V4 Flash 为例（8×H100 部署，100 并发，平均 3,200 tokens）：</p>
+<ul>
+<li>当前 CSA+HCA FP8 KV cache：~2 MB（可忽略）</li>
+<li>差分编码后（假设 5× 压缩）：~0.4 MB（更加可忽略）</li>
+<li>节省的 1.6 MB HBM 没有任何实际意义</li>
+</ul>
+<p>但在 1M 超长上下文场景下：</p>
+<ul>
+<li>当前 CSA+HCA FP8 KV cache（100 并发 × 1M tokens）：630 MB</li>
+<li>差分编码后：~126 MB</li>
+<li>节省的 504 MB <strong>有意义</strong>——可以为 MoE 专家留出更多 HBM 空间</li>
+</ul>
+<p><strong>对架构演进的影响：</strong></p>
+<p>如果差分编码在 CSA+HCA 之上还能实现 5-13× 压缩，那么 1M token 超长上下文的 KV cache 成本从 ~6 MB/请求 降到 ~0.5-1.2 MB/请求。这让超长上下文推理的 <strong>带宽成本</strong>（而非存储成本）显著降低——每步 decode 需要读取的 KV 数据量减少，HBM 带宽争抢缓解。</p>
+<p><strong>对调度策略的影响：</strong></p>
+<p>差分编码改变冷热分级的框架。当 KV cache 被编码为"I 帧 + P 帧序列"后：</p>
+<ul>
+<li>I 帧天然是 P0（必须 HBM 常驻）</li>
+<li>P 帧天然是 P2/P3（极小体积，传输成本可忽略）</li>
+<li>PD 分离时的 KV 传输量进一步降低</li>
+</ul>
+<p>但在 V4 Flash 上，这个改善的绝对值太小，对常规场景几乎不可感知。</p>
+<p><strong>原创判断：</strong></p>
+<blockquote>
+<p>差分编码在 V3 时代是一个被低估的方向，在 V4 时代则面临边际收益递减的尴尬。</p>
+<p>CSA+HCA 已经在架构级做了激进的 KV 压缩——稀疏选择 + 块级压缩 + 条件记忆。差分编码是在这个已经极小的基数上再做压缩，绝对收益有限。但差分编码与 CSA+HCA 是 <strong>正交的</strong>——两者作用于不同维度（CSA 作用于"哪些 KV 被读取"，差分编码作用于"被读取的 KV 如何编码"）。在超长上下文（&gt;128K）场景下，正交叠加的价值仍然存在。</p>
+<p>更值得关注的方向是 <strong>CSA 选择模式的离线分析</strong>——如果能把 CSA 在不同输入下的 top-k 选择模式建模出来，就可以在不运行模型的情况下预测哪些 KV 条目会被选中。这比差分编码更有工程价值，因为它直接影响 prefix cache 的淘汰策略和 PD 分离的路由决策。</p>
+<p>差分编码不是 V4 时代的银弹。V4 时代真正的战场是 MoE 专家加载带宽、PD 分离路由优化、和 prefill 计算的最大化复用。</p>
+</blockquote>
+<blockquote>
+<p><strong>后续验证（2026-08-11）：</strong> 本文讨论的"压缩到 7% 之后怎么办"已在 FMS 2026 上获得硬件层答案——NVIDIA ICMSP 把 SSD 变成 KV Cache 的正式内存节点，CXL 内存池和 GPU-Direct SSD 构成分层管理。详见<a href="/zh/thinking/fms-2026-storage-hierarchy/" rel="noopener noreferrer">《FMS 2026：存储层级正在长出新的一层》</a>。</p>
+</blockquote>
+<h2 id="article-section-49">参考来源</h2>
+<ul>
+<li>DeepSeek V4 技术报告（2026-04）— V4 Flash（284B/13B）和 V4 Pro（1.6T/49B）架构，CSA+HCA 混合注意力，KV Cache 降至 V3.2 的 7%/10%</li>
+<li>FlashMemory-DeepSeek-V4 论文（2026）— V4 生产环境 KV cache 管理框架，CSA+HCA 端到端延迟数据</li>
+<li>Liu et al. "Lost in the Middle: How Language Models Use Long Contexts"（attention sink 现象）</li>
+<li>vLLM / PagedAttention 论文（Kwon et al., 2023）— Block 级虚拟内存管理，显存利用率 ~60%→95%+</li>
+<li>SGLang / RadixAttention 论文（Zheng et al., 2023）— 前缀树复用，缓存命中率提升 3-5×</li>
+<li>DeepSeek V3 技术报告（2024）— MLA 设计，671B MoE / 37B 激活，FP8（历史基准）</li>
+<li>DeepSeek DualPath 论文（2026-02）— 660B 生产模型，KV-Cache 命中率 98.7%，吞吐提升 1.87×/1.96×（V4 生产环境验证）</li>
+<li>TurboQuant（Google, 2026-03）— 极坐标量化 + JL 变换，6× 压缩零损失</li>
+<li>dLLM-Cache（上海交大 EPIC Lab, 2025）— 扩散语言模型 KV 缓存复用，9.1× 加速</li>
+<li>TTT-Linear（Stanford, 2024）— 可学习的隐藏状态，线性复杂度长上下文</li>
+<li>H2O、PyramidKV — Attention Score 稀疏性，KV 剪枝</li>
+<li>FlashAttention (Dao et al.) — KV 连续性约束的来源</li>
+<li>唐杰团队 LLM Memory 综述（2026-08）— 架构级记忆分类框架</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《KV Cache 调度工程：当压缩到 7% 之后》，Locsic，2026-08-08，https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《KV Cache 调度工程：当压缩到 7% 之后》，Locsic，2026-08-08，https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/deepinfer-architecture-performance-economics-production/">
+                <span class="related-card-meta"><time datetime="2026-10-23">2026-10-23</time><span>90 分钟阅读</span></span>
+                <strong>DeepInfer 深度解析：DeepSeek 如何把模型、缓存与调度一起设计成 Token 工厂</strong>
+                <em>从 DeepSeek 开源代码与官方技术报告出发，拆解 CED、CSA2、SWA 有界回放、Wide-EP、DSSpark 和异步调度，核查性能口径与推理经济性，并给出构建生产级服务的扩展接口、验证门槛及选型建议。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-pricing-physics-floor/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>38 分钟阅读</span></span>
+                <strong>推理定价拆解：一个 Token 的物理成本</strong>
+                <em>以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 分钟阅读</span></span>
+                <strong>显存的暴政：KV Cache 如何重塑 AI 推理的每一层</strong>
+                <em>1M上下文时代，KV Cache 成为推理成本的核心矛盾。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/memory-architecture-efficiency-limit/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>50 分钟阅读</span></span>
+                <strong>模型记忆架构的效率极限：从 MLA 到 CSA+HCA</strong>
+                <em>以 V4 Flash/Pro 架构选择为锚点，先理解唐杰团队记忆综述的三轴分类框架，再用生产数据检验其预测力。V4 放弃 MLA、KDA 和 Gated DeltaNet 进入生产级。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/harness-self-evolution/"><span>上一篇</span><strong>Harness 能不能自己进化？</strong></a><a href="/zh/thinking/memory-architecture-efficiency-limit/"><span>下一篇</span><strong>模型记忆架构的效率极限：从 MLA 到 CSA+HCA</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI推理</span><span class="tag">KV Cache</span><span class="tag">DeepSeek</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>KV Cache 冷热调度：当 V4 把缓存压到 7%，调度问题怎么变</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>引言：一张表看清 V4 改变了什么</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>一、问题重新定义</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>二、什么决定冷热？Attention 的访问模式</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>发现一：Attention Sink</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>发现二：Prefix 共享</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>发现三：语义重要性波动</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>冷热分级模型（V4 视角）</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>三、现有系统的设计空间</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>vLLM PagedAttention：虚拟内存模型</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>SGLang RadixAttention：前缀树复用</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>DeepSeek 的实践：三级存储 + 前缀缓存（V4 生产环境）</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>四、调度策略设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>问题形式化</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>策略一：分层 LRU + Attention Sink 豁免</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>策略二：Attention Score 驱动的预取</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>策略三：Prefix Tree + 引用计数</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>策略四：Speculative Prefetch（推测性预取）</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>五、策略对比基准：数据告诉我们什么</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5.1 公开数据点</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>5.2 四策略横向对比（V4 视角）</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5.3 关键判断</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>六、CSA+HCA 对调度策略的复合影响</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>四代注意力机制的对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>CSA 对调度的额外影响：架构级冷热分级</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>HCA 对调度的影响：密集注意力层不可卸载</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>工程权衡：block 大小的再思考</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>七、工程化挑战</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>挑战一：PD 分离架构下的 KV cache 传输</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>挑战二：Block 合并与压缩</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>挑战三：跨 GPU 的 KV cache 分布</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>挑战四：精度损失</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>八、端到端案例：8×H100 跑 V4 Flash MoE</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>8.1 场景设定</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>8.2 Workload</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>8.3 策略 A：LRU + 无 Prefix 共享</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>8.4 策略 C：Prefix Tree + 引用计数</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>8.5 经济性：$/Mtoken</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>8.6 案例小结</span></a><a class="detail-toc-link depth-h2" href="#article-section-40" data-detail-toc-link="article-section-40"><span>九、设计决策矩阵</span></a><a class="detail-toc-link depth-h2" href="#article-section-41" data-detail-toc-link="article-section-41"><span>十、开放问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>十一、KV Cache 差分编码：CSA+HCA 之上的正交优化</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>11.1 问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>11.2 技术原理：帧间预测类比</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>11.3 理论收益估算（以 V4 Flash 为基准）</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>11.4 边际收益递减的判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>11.5 当前研究状态</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>11.6 如果可行，意味着什么（V4 视角）</span></a><a class="detail-toc-link depth-h2" href="#article-section-49" data-detail-toc-link="article-section-49"><span>参考来源</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

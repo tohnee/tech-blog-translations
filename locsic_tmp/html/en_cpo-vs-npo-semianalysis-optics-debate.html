@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>CPO vs NPO: Yield, Repairability and Timing — Locsic</title>
+  <meta name="description" content="Compare CPO and NPO across yield, repairability, power, density and deployment timing, with evidence from NVIDIA Spectrum-X and AI data-center networks." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="CPO vs NPO: Yield, Repairability and Timing — Locsic" />
+  <meta property="og:description" content="Compare CPO and NPO across yield, repairability, power, density and deployment timing, with evidence from NVIDIA Spectrum-X and AI data-center networks." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="NPO" />
+  <meta property="article:tag" content="光学互联" />
+  <meta property="article:tag" content="SemiAnalysis" />
+  <meta property="article:tag" content="数据中心" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CPO vs NPO: Yield, Repairability and Timing — Locsic" />
+  <meta name="twitter:description" content="Compare CPO and NPO across yield, repairability, power, density and deployment timing, with evidence from NVIDIA Spectrum-X and AI data-center networks." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/"},"headline":"One Report Wiped Out Optical Stocks: Is CPO Actually Dead?","description":"Compare CPO and NPO across yield, repairability, power, density and deployment timing, with evidence from NVIDIA Spectrum-X and AI data-center networks.","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"CPO, NPO, 光学互联, SemiAnalysis, 数据中心, AI基础设施, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/","datePublished":"2026-06-12T14:29:46.130Z","dateModified":"2026-06-12T14:29:46.130Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"One Report Wiped Out Optical Stocks: Is CPO Actually Dead?","item":"https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/cpo-vs-npo-semianalysis-optics-debate/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">One Report Wiped Out Optical Stocks: Is CPO Actually Dead?</h1>
+        <p class="detail-summary js-detail-summary">On June 9, 2026, SemiAnalysis sent a research note to institutional clients titled &quot;Powered Down, Lights Off.&quot; By the end of the trading session, AAOI had dropped 14%, COHR 11%, GLW 9%, MRVL 9%, LITE 8%, and CIEN 7%. The entire optical networking sector got mauled in a single day.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-12</span><span>Thinking</span><span>11 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="d8743a272a91e2ae09058dc4851c5deaf1adb66533f15962c04fd597c0158299"><p>On June 9, 2026, SemiAnalysis sent a research note to institutional clients titled "Powered Down, Lights Off." By the end of the trading session, AAOI had dropped 14%, COHR 11%, GLW 9%, MRVL 9%, LITE 8%, and CIEN 7%. The entire optical networking sector got mauled in a single day.</p>
+<p>But if you actually read the report, it never says Co-Packaged Optics (CPO) is the wrong direction. It says the ramp is slower than the market expected. The market heard "slower" as "dead."</p>
+<p>What did the report actually say? Are the counterarguments convincing? And the more practical question: if CPO really is delayed, is Near-Packaged Optics (NPO) the better bet?</p>
+<h2 id="article-section-1">What the SemiAnalysis Report Says</h2>
+<p>The report covers two technology threads: 800VDC power distribution and CPO optical integration. Bundled together as an "AI infrastructure delay" narrative, they triggered a sector-wide selloff.</p>
+<h3 id="article-section-2">800VDC: NVIDIA's Single-End Approach Slips; Cloud-Driven ±400VDC Is Fine</h3>
+<p>800VDC is not one architecture but two.</p>
+<p>NVIDIA's single-end 800VDC was originally targeted for 2027 adoption. The report pushes it to 2028 and beyond. The reasoning is straightforward: Rubin base hardware does not need 800VDC and still runs on 50V. Only higher-power chips like Rubin Ultra and Feynman genuinely require 800VDC, and Rubin Ultra's design won't be finalized until the second half of 2026. Worse, converting grid power from 350-450V up to 800V and then back down to 50V is energy-inefficient. Cloud providers are unhappy with this conversion chain.</p>
+<p>The other track is ±400VDC, driven by hyperscale cloud providers for their custom silicon. This track is completely unaffected. Mass production begins in late 2026, with volume in Q1 2027. Its power distribution modules will also be compatible with NVIDIA hardware in the future.</p>
+<p>The report frames 800VDC as "delayed but not dead." When individual compute modules exceed 15kW power draw, native high-voltage DC distribution's efficiency advantage becomes compelling. It's a timing question, not a feasibility question.</p>
+<h3 id="article-section-3">CPO: Yield Arithmetic and the Repairability Problem</h3>
+<p>The report splits its CPO analysis into scale-out (switch-side) and scale-up (GPU-side).</p>
+<p>For scale-out, the core obstacle is yield. NVIDIA's Spectrum 6 CPO switch integrates 32 COUPE optical engines on a single chip. The report assumes 95% per-engine attach yield (already optimistic), which produces a system yield of 0.95 raised to the 32nd power: approximately 19%. To reach an 85% system yield break-even, per-engine yield must hit 99.5%.</p>
+<p>Beyond yield, there's a repairability crisis. The optical engines are soldered directly onto the substrate, co-packaged with ASICs worth tens of thousands of dollars. When a laser degrades or a fiber is damaged, the entire board must be pulled and sent back for repair. Traditional pluggable modules can be swapped in 30 seconds. CPO failures could mean week-long downtime. Cloud providers are deeply concerned about this operational model.</p>
+<p>There's also a technical detail: the report discloses that Spectrum 6's second-generation optical engine has an onboard insertion loss exceeding 3.5dB, consuming the entire optical channel tolerance. Performance is actually worse than the first generation. NVIDIA and TSMC have not yet identified the root cause and are redesigning the assembly process.</p>
+<p>For scale-up, the report is more aggressive. The market expected mass production in 2027-2028; the report pushes it to 2029. AWS, AMD's Feynman, and other core projects cluster around 2029. Embedded interposer optical engine technology won't mature until then. Some NVL576 units will ship in 2027-2028, but only for switch interconnect, not GPU-facing.</p>
+<h3 id="article-section-4">The Report Also Names NPO as an Accelerator</h3>
+<p>The report isn't purely bearish. It explicitly notes that some NPO (Near-Packaged Optics) projects may accelerate. NPO positions the optical engine near the ASIC but not inside the same package, keeping it independently replaceable. Implementation barriers are significantly lower.</p>
+<p>The report maintains positive views on Amphenol, Vertiv, and Legrand. It also identifies Chinese optical module makers Zhongji Innolight and Eoptolink as beneficiaries of CPO delays. It takes a cautious stance on Lumentum, Himax, Navitas, and Wolfspeed.</p>
+<h2 id="article-section-5">Four Lines of Counterattack</h2>
+<p>Within 48 hours of the report's release, at least four sets of rebuttals emerged.</p>
+<h3 id="article-section-6">Rebuttal 1: 0.95^32 Is Magic Math</h3>
+<p>GlobalSemiResearch published a lengthy SubStack rebuttal with a direct title: "Co-Packaged Optics Is Not Delayed. SemiAnalysis Is Just Wrong."</p>
+<p>The core attack is concentrated on one formula. The 0.95^32 calculation freezes yield at a static snapshot, assuming no screening, no binning, no redundancy, and no yield learning curve. Real advanced packaging lines use known-good-die screening: defective units are culled before they reach the substrate. The scenario of 32 engines randomly drawn from a 95%-yield batch doesn't happen on a real production line.</p>
+<p>The author calls the figure "not analysis but conjecture — a frightening number reverse-engineered to fit a bearish headline."</p>
+<p>This rebuttal has merit but also a weakness. Learning curves are real, but how fast do they climb? If going from 95% to 99.5% takes 18 months, SemiAnalysis's "2028-2029" could actually be right.</p>
+<h3 id="article-section-7">Rebuttal 2: Capacity Signals Contradict the Conclusion</h3>
+<p>Multiple supply chain analysts pointed out a simple inconsistency: if CPO is truly delayed at scale, certain investments make no sense.</p>
+<p>NVIDIA increased its laser orders from 40 million to 100 million units. Lumentum booked an entire final assembly production line. These are committed investments, not PowerPoint promises. Nobody expands capacity to this degree for a technology that won't ramp until 2029.</p>
+<p>This argument is powerful but not conclusive. Ordering components to prepare for volume production is different from achieving volume production yields. NVIDIA may be building capacity ahead of the yield learning curve.</p>
+<h3 id="article-section-8">Rebuttal 3: NVIDIA Officially Denies Delays</h3>
+<p>Gilad Shainer, NVIDIA's SVP of Networking, stated in a Computex interview that CPO shipments have no delays. Spectrum-X Ethernet Photonics is already in mass production. CoreWeave, Lambda, Meta, Microsoft, and Oracle are first customers.</p>
+<p>One side says "shipping"; the other says "delayed." But there's a subtle distinction: Shainer said "shipping," not "shipping at volume." The gap between first customer shipments and yield-profitable mass production can be over a year.</p>
+<h3 id="article-section-9">Rebuttal 4: The Market Misread the Report</h3>
+<p>PhotonCap's SubStack offered a different angle: the market got it wrong.</p>
+<p>SemiAnalysis said "ramp is slower than expected," not "CPO is dead." Between first production and broad availability sits a packaging capacity ramp. SA pointed at the speed of that ramp. Moreover, AAOI, LITE, and COHR operate across pluggable modules, NPO, and CPO. Treating them as pure CPO plays and dumping them is a category error.</p>
+<p>AAOI was up over 400% year-to-date. LITE was up over 150%. Their valuations priced in a perfect CPO ramp with zero room for error. SemiAnalysis didn't break the thesis; it broke the trade.</p>
+<h2 id="article-section-10">CPO vs NPO: Not Replacement, but Time Window</h2>
+<p>If CPO is genuinely delayed, is NPO better? It requires unpacking.</p>
+<h3 id="article-section-11">Physical Differences</h3>
+<p>NPO places the optical engine adjacent to the ASIC on the same high-performance substrate but outside the ASIC's package body. The electrical channel between them runs roughly 1-5cm.</p>
+<p>CPO places the optical engine on the same package substrate as the ASIC. The physical distance approaches zero. Per OIF standards, optical engine-to-ASIC distance is within 50mm, with channel loss limited to 10dB.</p>
+<p>This distance difference drives several key metrics. CPO has optimal power efficiency: NVIDIA's CPO solution consumes about 4-5W per 800G of bandwidth, compared to 16-17W for traditional 800G pluggable modules, a roughly 70% reduction. NPO sits between the two. CPO also has the highest density potential since optical engines live inside the package rather than consuming board space.</p>
+<p>But NPO offers three things CPO cannot provide.</p>
+<h3 id="article-section-12">Repairability</h3>
+<p>NPO's optical engine is an independent module. While most NPO implementations are soldered to the board, its independence means fault isolation is easier. A failed optical engine means replacing the optical engine; the ASIC survives.</p>
+<p>CPO offers no such option. 32 optical engines share a package with the ASIC. Any single engine failure can affect the entire package. This is the source of SemiAnalysis's "entire board goes back for repair" claim.</p>
+<p>In data center operations, this matters enormously. A large cluster has tens of thousands of switches. If each switch's mean time to repair (MTTR) goes from 30 seconds to one week, the availability model must be rewritten.</p>
+<h3 id="article-section-13">Thermal Isolation</h3>
+<p>NPO's optical engine is independently packaged and not directly exposed to the ASIC's thermal environment. Lasers are temperature-sensitive; thermal drift causes wavelength shifts that directly impact signal quality. CPO places optical engines next to ASICs drawing 500-1000W. Maintaining laser thermal stability in that environment is a genuine engineering challenge.</p>
+<h3 id="article-section-14">Supply Chain Value Distribution</h3>
+<p>This point is rarely discussed but crucial for understanding industry dynamics.</p>
+<p>Under CPO, optical engines are packaged into switch chips under NVIDIA and TSMC's leadership. Optical module makers (Zhongji Innolight, Eoptolink, Coherent, Lumentum) are demoted from system integrators to component suppliers. They sell chips and components, not systems.</p>
+<p>Under NPO, optical engines exist as independent modules. Optical module makers participate in the full chain: design, assembly, and delivery. Per supply chain technical leads, at equivalent data rates, NPO lets optical module makers capture roughly double the value content of CPO.</p>
+<p>This means the entire optical module supply chain has strong economic incentives to push NPO. This isn't technology preference; it's survival.</p>
+<h3 id="article-section-15">Assessment: NPO Is the Pragmatic Choice for 2026-2028; CPO Is the Endgame for 2029+</h3>
+<p>The laws of physics dictate that CPO's architectural advantages are irreversible. Zero distance means minimum power, minimum latency, maximum density. As per-port speeds push from 1.6T toward 3.2T or even 6.4T, copper channels and near-field electrical signaling will hit physical walls. CPO is the only answer.</p>
+<p>But in the 2026-2028 window, NPO is the more pragmatic path. Yield, repairability, thermal stability, and supply chain economics all point the same direction.</p>
+<p>The more likely evolution is not "CPO replaces NPO" but coexistence across different scenarios. Scale-out (switch-to-switch networking) migrates to NPO first, then gradually transitions to CPO. Scale-up (GPU-to-GPU interconnect), which demands extreme latency and bandwidth density, may need CPO from the start, but on a later timeline.</p>
+<h2 id="article-section-16">My Read</h2>
+<p>SemiAnalysis's direction is correct. Yield is a real bottleneck. Repairability is a genuine pain point. The Spectrum 6 insertion loss regression, if accurate, is serious. But the "delayed to 2029" conclusion is too absolute.</p>
+<p>The counterarguments' capacity signals are persuasive. NVIDIA adding laser orders to 100 million units and Lumentum booking an entire production line are real money behind real conviction. But "shipping" and "volume shipping at profitable yields" are different things with a wide gray zone between them.</p>
+<p>The truth is probably in the middle. Small-volume shipments and yield ramping begin in 2027. Scale production completes between 2028 and 2029. Not the "overnight explosion in 2027" the market originally priced, and not the "nothing until 2029" SemiAnalysis suggested.</p>
+<p>The real cause of the crash wasn't SemiAnalysis's persuasiveness. It was that optical stocks had run too far, too fast, with positions too crowded. AAOI up 400%+ year-to-date leaves zero margin for error. When a crowded trade meets a "not that fast" signal, panic turns a timing problem into a directional question. The direction holds; the tempo needs repricing.</p>
+<p>The NPO judgment is more certain. At OFC 2026, Google and other leading cloud providers announced NPO deployment plans. Optical module makers have economic incentives to push it. Cloud providers have operational reasons to choose it. Implementation barriers are lower than CPO. In 2026-2028, NPO's certainty is far higher than CPO's. This isn't betting CPO will fail; it's acknowledging that engineering reality lets intermediate solutions live longer than expected. Much like 5G Non-Standalone (NSA): everyone knew Standalone (SA) was the endgame, but NSA remains dominant today.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article is based on the SemiAnalysis report "Powered Down, Lights Off" (June 9, 2026), rebuttals from GlobalSemiResearch and PhotonCap on SubStack, Chinese-language analyses from TechFlow and Futubull community, and public information from OFC 2026 and Computex 2026. Not investment advice. Data as of June 12, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;One Report Wiped Out Optical Stocks: Is CPO Actually Dead?&quot;, Locsic, 2026-06-12, https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;One Report Wiped Out Optical Stocks: Is CPO Actually Dead?&quot;, Locsic, 2026-06-12, https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-usfp-cpo/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>42 min read</span></span>
+                <strong>OCP 2026: USFP and CPO Advance in Parallel — Optical Interconnect Choice Depends on Link Bottleneck and Service Boundary</strong>
+                <em>Optical interconnect choice depends on link bottleneck and service boundary</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/capex-derivation-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-07-15">2026-07-15</time><span>27 min read</span></span>
+                <strong>Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables</strong>
+                <em>AI data center optical interconnect is transitioning from pluggable to NPO/CPO. Who&#039;s at the bottleneck, where are the opportunities, and where are the supply gaps?</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/spacex-colossus-compute-reality/"><span>Newer</span><strong>Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality</strong></a><a href="/thinking/storage-supercycle-ramageddon/"><span>Older</span><strong>RAMageddon: The Memory Famine and Storage Supercycle in AI Data Centers</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">CPO</span><span class="tag">NPO</span><span class="tag">光学互联</span><span class="tag">SemiAnalysis</span><span class="tag">数据中心</span><span class="tag">AI基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>What the SemiAnalysis Report Says</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>800VDC: NVIDIA&#039;s Single-End Approach Slips; Cloud-Driven ±400VDC Is Fine</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>CPO: Yield Arithmetic and the Repairability Problem</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>The Report Also Names NPO as an Accelerator</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Four Lines of Counterattack</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Rebuttal 1: 0.95^32 Is Magic Math</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Rebuttal 2: Capacity Signals Contradict the Conclusion</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Rebuttal 3: NVIDIA Officially Denies Delays</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Rebuttal 4: The Market Misread the Report</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>CPO vs NPO: Not Replacement, but Time Window</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Physical Differences</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Repairability</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Thermal Isolation</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Supply Chain Value Distribution</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Assessment: NPO Is the Pragmatic Choice for 2026-2028; CPO Is the Endgame for 2029+</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>My Read</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-12</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

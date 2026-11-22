@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together — Locsic</title>
+  <meta name="description" content="The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together — Locsic" />
+  <meta property="og:description" content="The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/lingqu-service-layer-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/lingqu-service-layer-analysis/en-lingqu-fig3-ubs-core.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="华为" />
+  <meta property="article:tag" content="灵衢" />
+  <meta property="article:tag" content="超节点" />
+  <meta property="article:tag" content="服务层" />
+  <meta property="article:tag" content="内存池化" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together — Locsic" />
+  <meta name="twitter:description" content="The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/lingqu-service-layer-analysis/en-lingqu-fig3-ubs-core.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/lingqu-service-layer-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/lingqu-service-layer-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/lingqu-service-layer-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/lingqu-service-layer-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/lingqu-service-layer-analysis/"},"headline":"Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together","description":"The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU…","image":["https://locsic.com/media/articles/lingqu-service-layer-analysis/en-lingqu-fig3-ubs-core.png","https://locsic.com/media/articles/lingqu-service-layer-analysis/en-lingqu-fig4-app-chain.png"],"inLanguage":"en","keywords":"AI基础设施, 华为, 灵衢, 超节点, 服务层, 内存池化, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://atomgit.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/lingqu-service-layer-analysis/","datePublished":"2026-06-08T08:24:57.298Z","dateModified":"2026-06-08T12:35:35.162Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together","item":"https://locsic.com/thinking/lingqu-service-layer-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/lingqu-service-layer-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/lingqu-service-layer-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/lingqu-service-layer-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together</h1>
+        <p class="detail-summary js-detail-summary">The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU Direct storage bypass, and super-VM virtualization. This article dissects each component, compares with NVIDIA&#039;s service layer, assesses open-source alternatives, and deduces 15 service-layer functional spec gaps.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-08</span><span>Thinking</span><span>11 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="f1b093c1a81ad02d65de3eb30b654269d66630046c88a3124780d8cad972a293"><blockquote>
+<p>Part 2 · Lingqu Software Deep Dive Series</p>
+</blockquote>
+<p>The previous article analyzed the Lingqu kernel layer—how the UB OS Component enables Linux to understand the super-node. The kernel layer solves the problem of "the system can see the hardware," but it doesn't solve the problem of "how the hardware works together."</p>
+<p>8,192 NPUs, each with its own HBM and firmware. Without a service layer, they are 8,192 isolated islands. The official name of the Lingqu service layer is <strong>UB Service Core (UBS Core)</strong>, open-sourced in the openEuler community. Five core sub-components: Engine, Mem, Comm, IO, and Virt. These services operate on physical memory addresses, DMA descriptors, and NPU compute queues—not HTTP requests and JSON.</p>
+<p>This article dissects each of the five sub-components in turn, then analyzes the full application pipeline from training to inference, and finally compares against NVIDIA's counterpart solutions.</p>
+<hr />
+<h2 id="article-section-1">1. UBS Engine: The Distributed Brain of the Super-Node</h2>
+<h3 id="article-section-2">1.1 What Engine Manages</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lingqu-service-layer-analysis/en-lingqu-fig3-ubs-core.png" alt="UBS Core service layer architecture" loading="lazy" decoding="async" width="2040" height="1350" srcset="/media/articles/lingqu-service-layer-analysis/image.locsic-55ec20bae47abc1a-640.webp 640w, /media/articles/lingqu-service-layer-analysis/image.locsic-55ec20bae47abc1a-960.webp 960w, /media/articles/lingqu-service-layer-analysis/image.locsic-55ec20bae47abc1a-1440.webp 1440w, /media/articles/lingqu-service-layer-analysis/en-lingqu-fig3-ubs-core.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>UBS Core service layer architecture</figcaption></figure>
+<p>Resource allocation, fault isolation, and dynamic scheduling across 8,192 cards require a control plane. UBS Engine is that control plane—the "distributed OS kernel" for the entire super-node, managing the global view and dynamic scheduling of hardware resources.</p>
+<h3 id="article-section-3">1.2 Architecture</h3>
+<p><strong>Distributed self-election, no dependency on external coordination services.</strong> No ZooKeeper, no etcd. Engine handles leader election on its own. This means it doesn't introduce additional operational components, but it also means the correctness and performance of the election algorithm must be entirely guaranteed by Huawei.</p>
+<p><strong>N-1 high availability.</strong> N management nodes, tolerating up to N-1 simultaneous failures. This is an extremely aggressive fault-tolerance level—it means as long as one management node survives, the entire super-node's control plane stays operational. The cost is the resource overhead of management nodes and the complexity of the consensus protocol.</p>
+<p><strong>Resource pool management.</strong> Memory, NPU compute, DPU accelerators, SSU storage units—all hardware resources are abstracted into schedulable pools within Engine. Upper-layer services (Mem, Comm, IO) request resources from Engine, which allocates them based on topology affinity and load.</p>
+<p><strong>Software-defined compute.</strong> On-demand composition and allocation of resources—you can combine memory from node A + NPU from node B + SSU from node C into a logical compute unit that appears to upper-layer applications as a single execution environment.</p>
+<h3 id="article-section-4">1.3 Division of Labor with UBM</h3>
+<p>The kernel-layer UBM (UB Manager) runs as firmware on a dedicated chip, managing hardware topology—physical-layer link discovery, routing configuration, and fault isolation.</p>
+<p>UBS Engine manages the logical layer—on top of the physical topology discovered by UBM, it performs logical scheduling and allocation of resources.</p>
+<p>The benefit of this two-layer separation: when physical topology changes (e.g., removing a UB Switch), UBM automatically reconfigures routing, and Engine only needs to update its resource view. Engine doesn't need to understand the physical details of the UB protocol.</p>
+<h3 id="article-section-5">1.4 Open Questions</h3>
+<p>Several key questions remain unanswered:</p>
+<ol>
+<li><strong>How long does leader election take?</strong> In an 8,192-card cluster, what is the consensus protocol latency between management nodes? If the current leader fails, how long does it take for a backup to take over?</li>
+<li><strong>Resource view update frequency.</strong> NPU utilization, memory occupancy, link bandwidth—how often does Engine collect these? Is the granularity per-node or per-device?</li>
+<li><strong>Cross-super-node scheduling.</strong> One Engine manages one 8,192-card super-node. If two super-nodes need to coordinate (e.g., cross-Pod AllReduce), who orchestrates that?</li>
+</ol>
+<p>The answers to these questions directly impact Lingqu's reliability in production environments.</p>
+<hr />
+<h2 id="article-section-6">2. UBS Mem: Turning 128 Cabinets of Memory into One Pool</h2>
+<h3 id="article-section-7">2.1 512TB Spread Across 128 Cabinets</h3>
+<p>8,192 NPUs, each with 64GB HBM, totaling approximately 512TB. Physically distributed across 128 cabinets, each with its own CPU and DDR. During training, model parallelism requires cross-cabinet parameter sharing; during inference, KV Cache requires cross-instance context sharing. RDMA can achieve this but with microsecond-level latency (2-5μs), and requires the application to explicitly manage memory registration, QP connections, and data movement.</p>
+<p>Lingqu's approach: <strong>make remote memory look like local memory.</strong></p>
+<h3 id="article-section-8">2.2 Three Layers of Service</h3>
+<p><strong>SHMEM (Shared Memory).</strong> Multiple processes/nodes access the same physical memory block. The programming interface is similar to POSIX shared memory, but underlying data movement is handled by Lingqu hardware without OS involvement. Typical use cases: model parameter servers, embedding table sharing.</p>
+<p><strong>MemCache (Global Memory Cache).</strong> Similar to a distributed LRU cache, but the caching medium is remote memory rather than disk. When local HBM is insufficient, cold data is automatically migrated to idle HBM on remote nodes. Transparent to the application—the allocator thinks it's still getting data from local HBM, when it may actually come from an NPU three cabinets away.</p>
+<p><strong>MemStore (Persistent Memory Store).</strong> Similar to a distributed KV store, but the backend is Lingqu-interconnected memory rather than SSD. Use cases: high-frequency metadata, small indexes, inference request state information.</p>
+<h3 id="article-section-9">2.3 MemFabric: The Memory Weaving Layer</h3>
+<p>The foundation underlying all three services is <strong>MemFabric</strong>—a middleware layer that weaves physically distributed memory resources into a unified address space.</p>
+<p>What MemFabric does:</p>
+<ol>
+<li><strong>Global address allocation.</strong> Assigns a globally unique address to each physical memory block (based on the UB virtual address format <code>{NodeID, UASID, VA}</code>)</li>
+<li><strong>Access routing.</strong> When an application accesses a global address, MemFabric knows which physical node that address resides on and completes data movement via Lingqu hardware</li>
+<li><strong>Consistency management.</strong> Data ownership management in shared memory scenarios—at any given moment, only one owner can write to a shared memory block, but multiple nodes can read simultaneously</li>
+</ol>
+<p>MemFabric is not a concept unique to Lingqu. CXL Type 3 devices are doing something similar (the CXL.mem protocol), but CXL's coverage is intra-cabinet (limited by CXL switch cascading), while Lingqu's coverage spans the entire super-node (128 cabinets).</p>
+<h3 id="article-section-10">2.4 Key Performance Data</h3>
+<p>Confirmed performance data:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Latency</th>
+<th>Comparison</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cross-node memory access (Lingqu)</td>
+<td>300-400ns</td>
+<td>~2x slower than cross-NUMA, 5-10x faster than RDMA</td>
+</tr>
+<tr>
+<td>Memory borrowing overhead</td>
+<td>&lt;5% (at 25% borrowing ratio)</td>
+<td>Essentially transparent to applications</td>
+</tr>
+<tr>
+<td>Shared memory mapping time</td>
+<td>2-5s</td>
+<td>First mapping only; subsequent access uses hardware path</td>
+</tr>
+</tbody>
+</table></div>
+<p>300-400ns cross-node memory access is the core performance selling point of the Lingqu service layer. This means a process running in cabinet A can directly read data from an NPU's HBM in cabinet Z with a single load instruction, with latency only ~2x that of a cross-NUMA access.</p>
+<p>But note: this is hardware-level latency and does not include MemFabric's software overhead. In real applications, you also need to add address translation, permission checking, and consistency protocol overhead. Effective latency under real workloads needs to be validated with production data.</p>
+<h3 id="article-section-11">2.5 Comparison with CXL Memory Pooling</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Lingqu MemFabric</th>
+<th>CXL Type 3 Pooling</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Coverage</td>
+<td>Entire super-node (128 cabinets)</td>
+<td>Intra-cabinet (CXL switch cascading)</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>300-400ns</td>
+<td>100-200ns (intra-cabinet)</td>
+</tr>
+<tr>
+<td>Programming model</td>
+<td>Unified address space + NUMA extension</td>
+<td>CXL.mem protocol + upper-layer software management</td>
+</tr>
+<tr>
+<td>Ecosystem openness</td>
+<td>Huawei hardware only</td>
+<td>Broad support across chip/server vendors</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>v26.03 just integrated into K8s</td>
+<td>PCIe 6.0 CXL 3.1 spec published</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lingqu has wider coverage but higher latency; CXL has lower latency but narrower coverage. They are not directly competing—Lingqu solves "cross-cabinet memory unification," while CXL solves "intra-cabinet memory pooling." Theoretically they can coexist: CXL within cabinets, Lingqu between cabinets. But no practical implementation of such a hybrid approach has been seen yet.</p>
+<hr />
+<h2 id="article-section-12">3. UBS Comm: Replacing Ethernet and InfiniBand with the Lingqu Bus</h2>
+<h3 id="article-section-13">3.1 HCCL: Huawei's Collective Communication Library</h3>
+<p>The counterpart to NVIDIA's NCCL. AllReduce, AllGather, Broadcast, ReduceScatter—these collective communication operations are the core communication patterns in large model training. HCCL's performance directly determines training MFU (Model FLOPs Utilization).</p>
+<p>HCCL's communication path on the Lingqu super-node:</p>
+<pre><code>PyTorch/MindSpore → torch_npu/CANN → HCCL → URMA → Lingqu hardware
+</code></pre>
+<p>Compared to NVIDIA's path:</p>
+<pre><code>PyTorch → NCCL → cuMLIB → NVLink (intra-node) / IB (inter-node) → Ethernet/IP
+</code></pre>
+<p>The advantage of the Lingqu path: <strong>unified protocol stack.</strong> Both intra-node and inter-node communication goes through URMA, with no need to switch protocols between NVLink and IB as NVIDIA does. HCCL doesn't need to care whether the communication peer is in the same cabinet or three cabinets away.</p>
+<p>But this advantage rests on the topology-agnostic nature of the Lingqu interconnect—uniform enough latency and bandwidth between any two UBPUs. If there are obvious hotspots (e.g., inter-cabinet links becoming bandwidth bottlenecks), HCCL's ring/tree algorithms would need topology-aware optimization, and the complexity would be no lower than NCCL's.</p>
+<h3 id="article-section-14">3.2 URPC and Socket over UB</h3>
+<p><strong>URPC</strong>: High-performance RPC based on URMA. The programming model is similar to gRPC, but the underlying transport uses Lingqu shared memory instead of TCP. Suitable for low-latency cross-node calls in microservice architectures.</p>
+<p><strong>Socket over UB</strong>: Transparent acceleration for traditional TCP applications. Application-layer code remains unchanged; socket calls are redirected to the Lingqu bus. Latency drops from TCP's hundreds-of-microseconds range to 2-3μs.</p>
+<p><strong>Verbs over UB (RoUB)</strong>: Traditional RDMA applications (MPI, NCCL, etc.) can run on the Lingqu bus without code modifications. This is a compatibility layer that enables existing RDMA ecosystem applications to migrate to Lingqu hardware with zero changes.</p>
+<p>The significance of the compatibility layer lies in lowering migration barriers. But the performance ceiling of the compatibility layer depends on how efficiently Lingqu hardware simulates RDMA semantics. If RoUB merely "works" but underperforms compared to native URMA, users will eventually need to go through the SDK adaptation path.</p>
+<h3 id="article-section-15">3.3 Published Communication Performance Data</h3>
+<p>Published communication performance data:</p>
+<ul>
+<li>UB container network latency: 1.7-2.5μs (90% lower than TCP)</li>
+<li>Verbs over UB latency: close to native RDMA levels</li>
+</ul>
+<p>Missing key data:</p>
+<ul>
+<li>HCCL AllReduce actual bandwidth utilization at 8,192-card scale</li>
+<li>Communication performance differences across topologies (ring vs tree vs adaptive)</li>
+<li>Communication stability during long training runs (jitter, slowdowns)</li>
+</ul>
+<hr />
+<h2 id="article-section-16">4. UBS IO: NPUs Bypassing CPU to Access Storage Directly</h2>
+<h3 id="article-section-17">4.1 NPU Direct: A Killer Capability for Inference</h3>
+<p><strong>NPU Direct SSD/SSU</strong> is the most valuable capability of the Lingqu IO layer. NPUs bypass the CPU and system DRAM to directly read from and write to SSDs or Storage Service Units (SSUs).</p>
+<p>During the decode phase of large model inference, the HBM occupied by KV Cache grows linearly with sequence length. A 70B model with 128K context and batch size 32 can have KV Cache consuming 40-60GB HBM—nearly the entire HBM of a single 910B card. If KV Cache can be flushed directly from HBM to SSD, the inference memory bottleneck is opened up.</p>
+<p>Traditional path: <code>NPU HBM → PCIe → CPU DDR → NVMe SSD</code>. Two memory copies, two PCIe transfers, plus CPU DMA management overhead.</p>
+<p>Lingqu path: <code>NPU HBM → UB → SSU/SSD</code>. One Lingqu transfer, bypassing the CPU entirely.</p>
+<p>This capability is not unique to Lingqu. NVIDIA's GPUDirect Storage does the same thing. But GPUDirect Storage uses the NVMe-oF protocol (based on RDMA or TCP), requiring NVMe target configuration, network topology setup, and permissions management. Lingqu's NPU Direct uses the UB protocol, which requires no additional network configuration within the super-node—because the Lingqu bus already connects NPUs and SSUs together.</p>
+<h3 id="article-section-18">4.2 IO Cache and UBS OVS</h3>
+<p><strong>IO Cache</strong>: Global read-write cache. Frequently accessed data blocks (e.g., model weight files, tokenizer vocabularies) can be cached in Lingqu-interconnected remote memory, reducing SSD reads.</p>
+<p><strong>UBS OVS</strong>: Virtual network switching. Similar to Open vSwitch, but the data plane runs on the Lingqu bus. Used for network isolation of containers and virtual machines.</p>
+<p>These two components are infrastructure completeness features and do not constitute core differentiation.</p>
+<hr />
+<h2 id="article-section-19">5. UBS Virt: The Cross-Node "Super VM"</h2>
+<h3 id="article-section-20">5.1 Combining Multiple Physical Machines into One VM</h3>
+<p>Traditional virtualization divides one physical machine into multiple VMs. Lingqu's virtualization does the opposite—<strong>combining multiple physical machines into one VM</strong>.</p>
+<p>The "Super VM" leverages Lingqu's unified memory addressing to let a single VM span multiple physical nodes. Processes within the VM see a memory address space that crosses DDR and HBM across multiple cabinets.</p>
+<h3 id="article-section-21">5.2 Technical Approach</h3>
+<ul>
+<li><strong>UB device passthrough to VM</strong> (similar to SR-IOV / vfio): VMs directly access Lingqu devices</li>
+<li><strong>Cross-node device passthrough</strong>: VMs can use NPUs/SSUs on other physical nodes</li>
+<li><strong>VirtAgent</strong>: Virtualization management agent responsible for cross-node device coordination</li>
+<li><strong>Super Container / Super Process</strong>: Similar to Super VM but at a finer granularity</li>
+</ul>
+<h3 id="article-section-22">5.3 Boundary: A Selling Point for General Compute, a Supporting Role for AI</h3>
+<p>The core scenario for Super VM is general computing—traditional databases and data warehouses that need extremely large memory spaces. GaussDB has already adapted to the TaiShan 950 super-node's pooled memory, using cross-node unified addressing to aggregate distributed DDR into a single address space, avoiding database sharding.</p>
+<p>In AI scenarios, containers (K8s + openFuyao) are the mainstream deployment approach. The cross-node memory provided by Super VM offers limited benefit for inference—the bottleneck in inference is NPU HBM capacity and KV Cache management, not CPU-side memory size. In training scenarios, Super VM's isolation granularity is also too coarse. UBS Virt is a differentiated feature for general computing within the Lingqu software stack, not a core component for AI.</p>
+<hr />
+<h2 id="article-section-23">6. Application Integration: The Full Pipeline from Training to Inference</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lingqu-service-layer-analysis/en-lingqu-fig4-app-chain.png" alt="Application integration pipeline" loading="lazy" decoding="async" width="2040" height="1204" srcset="/media/articles/lingqu-service-layer-analysis/image.locsic-f79166e1279ad511-640.webp 640w, /media/articles/lingqu-service-layer-analysis/image.locsic-f79166e1279ad511-960.webp 960w, /media/articles/lingqu-service-layer-analysis/image.locsic-f79166e1279ad511-1440.webp 1440w, /media/articles/lingqu-service-layer-analysis/en-lingqu-fig4-app-chain.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Application integration pipeline</figcaption></figure>
+<p>The value of the Lingqu service layer is ultimately reflected in whether applications can run, and run well. From public materials, two main application pipelines can be reconstructed.</p>
+<h3 id="article-section-24">6.1 Training Pipeline</h3>
+<pre><code>PyTorch/MindSpore
+    ↓
+torch_npu / MindSpore CANN plugin
+    ↓
+CANN (Huawei Compute Acceleration Library)
+    ↓
+HCCL (collective communication)
+    ↓
+UBS Comm → URMA → Lingqu hardware
+</code></pre>
+<p>Verified: Huawei's collaboration with DeepSeek proved the feasibility of MoE architecture training on the Ascend platform. Specifically verified:</p>
+<ul>
+<li>Communication efficiency of MoE's dynamic expert routing on the Lingqu super-node</li>
+<li>Operator adaptation of DeepSeek's Multi-head Latent Attention on Ascend NPUs</li>
+<li>End-to-end training MFU levels</li>
+</ul>
+<p>Still missing:</p>
+<ul>
+<li>Adaptation progress of third-party training frameworks (Megatron-LM, DeepSpeed)</li>
+<li>Training efficiency of non-MoE architectures (dense models) on Lingqu</li>
+<li>A complete case study of training a model from scratch (including data processing, checkpoint management, resumable training)</li>
+</ul>
+<h3 id="article-section-25">6.2 Inference Pipeline</h3>
+<pre><code>Inference framework (vLLM-Ascend / MindIE)
+    ↓
+CANN
+    ↓
+UBS IO (NPU Direct SSD/SSU) + UBS Mem (pooled memory)
+    ↓
+Lingqu hardware
+</code></pre>
+<p>Inference scenarios depend more heavily on the Lingqu service layer:</p>
+<p><strong>KV Cache offloading.</strong> During the decode phase, KV Cache is flushed directly from NPU HBM to SSD/SSU, bypassing the CPU. This is a critical optimization for long-context inference.</p>
+<p><strong>Memory pooling for inference decode.</strong> Leveraging UBS Mem's shared memory, multiple inference instances can share the same model weights. Each instance only needs to store its own KV Cache and activation values.</p>
+<p><strong>Parallel inference for Speculative Decoding.</strong> Leveraging Lingqu's low-latency interconnect, multiple small models can perform speculation in parallel while the main model verifies.</p>
+<h3 id="article-section-26">6.3 Adaptation Status and Gaps</h3>
+<p><strong>Already working:</strong></p>
+<ul>
+<li>PyTorch + torch_npu + CANN: training is basically functional</li>
+<li>MindSpore + CANN: Huawei's in-house framework, deepest adaptation</li>
+<li>GaussDB: already adapted to super-node pooled memory</li>
+<li>openFuyao + K8s: container orchestration verified</li>
+</ul>
+<p><strong>In progress:</strong></p>
+<ul>
+<li>DeepSeek series: Huawei's priority adaptation target</li>
+<li>vLLM-Ascend: inference engine adaptation underway (vllm-ascend 0.11~0.14)</li>
+<li>Mooncake KVCache: distributed cache V3 architecture has partially merged capabilities</li>
+</ul>
+<p><strong>Notable gaps:</strong></p>
+<ul>
+<li>TensorFlow / JAX and other non-PyTorch frameworks</li>
+<li>Non-openEuler operating systems (Ubuntu/Debian/RHEL)</li>
+<li>Running Lingqu service layer on non-Huawei hardware</li>
+<li>Third-party ISV application adaptation</li>
+</ul>
+<hr />
+<h2 id="article-section-27">7. Comparison with NVIDIA's Service Layer</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Lingqu UBS Core</th>
+<th>NVIDIA (NCCL + GPUDirect + MIG)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Control plane</td>
+<td>UBS Engine (distributed self-election)</td>
+<td>No unified control plane; relies on upper-layer scheduling</td>
+</tr>
+<tr>
+<td>Memory pooling</td>
+<td>MemFabric (across 128 cabinets)</td>
+<td>GPUDirect (intra-node NVLink, inter-node CX)</td>
+</tr>
+<tr>
+<td>Communication library</td>
+<td>HCCL + URMA</td>
+<td>NCCL + NVLink/IB</td>
+</tr>
+<tr>
+<td>Storage direct access</td>
+<td>NPU Direct SSD/SSU</td>
+<td>GPUDirect Storage (NVMe-oF)</td>
+</tr>
+<tr>
+<td>Virtualization</td>
+<td>UBS Virt (Super VM)</td>
+<td>MIG (GPU partitioning)</td>
+</tr>
+<tr>
+<td>Programming model</td>
+<td>Unified (URMA full stack)</td>
+<td>Stitched (NVLink + PCIe + IB + GPUDirect)</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Huawei ecosystem</td>
+<td>Entire industry</td>
+</tr>
+</tbody>
+</table></div>
+<p>Lingqu's advantage lies in "unification"—a single protocol stack spanning intra-node and inter-node, so applications don't need to care about the physical location of communication peers. NVIDIA's advantage lies in "ecosystem"—every segment has mature standards and open-source implementations, with adaptation costs far lower than Lingqu's.</p>
+<p>The core judgment of this comparison is the same as for the kernel layer: <strong>the cost of unification is closedness; the cost of stitching is complexity.</strong> Lingqu has made correct technical choices at the software level (unified programming model, unified memory space), but the commercial value of these choices depends on ecosystem scale. If only Huawei's own hardware uses Lingqu, the advantage of unification is offset by the disadvantage of closedness.</p>
+<hr />
+<h2 id="article-section-28">8. Open-Source Substitution Assessment for the Service Layer</h2>
+<p>Drawing on the open-source substitution analysis materials from this series, here is the substitutability assessment for each service layer component:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Substitution available</th>
+<th>Key bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UBS Engine</td>
+<td>No direct substitute (etcd/consul can cover some functions)</td>
+<td>Deep binding with Lingqu hardware</td>
+</tr>
+<tr>
+<td>MemFabric</td>
+<td>Approximate (CXL Type 3, Lambda's pooled memory solution)</td>
+<td>Coverage far smaller than Lingqu's</td>
+</tr>
+<tr>
+<td>HCCL</td>
+<td>Yes (NCCL, RCCL, oneCCL)</td>
+<td>Backend needs adaptation to Lingqu URMA</td>
+</tr>
+<tr>
+<td>NPU Direct</td>
+<td>Comparable (GPUDirect Storage)</td>
+<td>GPUDirect uses NVMe-oF, doesn't depend on Lingqu</td>
+</tr>
+<tr>
+<td>UBS Virt</td>
+<td>Approximate (Kata Containers, cross-node CXL)</td>
+<td>Super VM has a narrow use case</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The most irreplaceable component is MemFabric.</strong> Unified memory addressing across 128 cabinets at scale has no equivalent solution on the market today. CXL's coverage is insufficient, RDMA's latency isn't low enough—no other technology can deliver cross-cabinet memory pooling at 300-400ns latency.</p>
+<p><strong>The most easily substituted are HCCL and UBS IO.</strong> NCCL is already the de facto standard, and GPUDirect Storage is in widespread use. If third-party chip vendors want to bypass Lingqu, these two components have mature alternative solutions.</p>
+<hr />
+<h2 id="article-section-29">9. Service Layer Functional Specification Gaps</h2>
+<p>Part 1 derived 32 FRs from the kernel layer perspective. The service layer sits above the kernel layer, solving the problem of "how hardware works together." Based on the analysis in the preceding eight sections of this article, the service layer has its own independent functional specification gaps.</p>
+<h3 id="article-section-30">9.1 Control Plane</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Specification</th>
+<th>Derivation Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL-1</td>
+<td>UBS Engine leader election time is measurable; backup takeover after leader failure &lt; SLA</td>
+<td>§1.4 Leader election time not publicly disclosed</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-2</td>
+<td>Resource collection granularity configurable: node-level vs device-level, collection frequency adjustable</td>
+<td>§1.4 Collection granularity not publicly disclosed</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-3</td>
+<td>Cross-super-node scheduling: coordination mechanism for multiple 8,192-card super-nodes</td>
+<td>§1.4 Who coordinates cross-Pod communication</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-4</td>
+<td>Engine global view consistency latency: time from resource state change to cluster-wide visibility</td>
+<td>§1.2 Distributed self-election + N-1 HA consistency cost</td>
+<td>❓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-31">9.2 Memory Services</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Specification</th>
+<th>Derivation Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL-5</td>
+<td>MemFabric software overhead is observable: how much is added on top of the pure hardware 300-400ns</td>
+<td>§2.4 Hardware-level latency excludes software overhead</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-6</td>
+<td>Shared memory owner switch latency's software protocol overhead is quantifiable</td>
+<td>§2.3 Consistency management—set_ownership is a software protocol</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-7</td>
+<td>MemCache eviction policy is configurable (LRU/LFU/custom), eviction trigger conditions are transparent</td>
+<td>§2.2 "Similar to distributed LRU cache" but policy not disclosed</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-8</td>
+<td>MemStore persistence semantics: is data recoverable after power loss</td>
+<td>§2.2 "Persistent memory store" but backend is memory, not SSD</td>
+<td>❓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-32">9.3 Communication Services</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Specification</th>
+<th>Derivation Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL-9</td>
+<td>HCCL AllReduce actual bandwidth utilization at 8,192-card scale</td>
+<td>§3.3 Key data missing</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-10</td>
+<td>HCCL topology awareness: selection logic and switchover conditions for ring/tree/adaptive strategies</td>
+<td>§3.1 Topology-agnostic assumption needs verification</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-11</td>
+<td>Communication stability during long training runs: conditions causing jitter and slowdowns</td>
+<td>§3.3 No public data</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-12</td>
+<td>RoUB compatibility layer performance overhead: latency penalty of mapping verbs API to URMA</td>
+<td>§3.2 Compatibility layer performance ceiling</td>
+<td>❓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-33">9.4 IO Services</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Specification</th>
+<th>Derivation Source</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SL-13</td>
+<td>NPU Direct transfer bandwidth and latency: actual HBM→SSU throughput</td>
+<td>§4.1 Path description only, no data</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-14</td>
+<td>NPU Direct concurrency: how many NPUs can simultaneously connect to the same SSU</td>
+<td>§4.1 Multi-instance shared storage scenario</td>
+<td>❓</td>
+</tr>
+<tr>
+<td>SL-15</td>
+<td>IO Cache hit rate is observable, cache capacity and eviction policy are transparent</td>
+<td>§4.2 "Global read-write cache" but no details</td>
+<td>❓</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-34">9.5 Service Layer Specification Summary</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ Implemented</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+<tr>
+<td>❓ Not publicly disclosed</td>
+<td>15</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>❌ Missing</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>All 15 items are undisclosed. This pattern is consistent with Part 1's kernel layer—clear architectural blueprints, blank engineering details.</p>
+<p>But the service layer's "undisclosed" status is more serious than the kernel layer's. The kernel layer's 11 "implemented" items at least prove core capabilities are running. For the service layer's five sub-components, the only public data points are latency benchmarks (300-400ns, 1.7-2.5μs) and the borrowing ratio (25%). Leader election time for the control plane, software overhead for memory services, bandwidth utilization for communication, and transfer throughput for IO—four sets of data essential for production deployment, none available.</p>
+<p>Part 3 will consolidate the functional specifications (SR-1 through SR-41) from the cloudification layer perspective, merging the kernel layer FRs and service layer SLs into a full-stack view.</p>
+<hr />
+<p><em>The next article will analyze the Lingqu cloudification layer—how openFuyao packages Lingqu capabilities for K8s users, the commercial value of InferNex inference cluster orchestration, and an overall strategic assessment of the Lingqu software stack.</em></p>
+<hr />
+<p><em>Sources: 灵衢系统软件架构&amp;部署公开课 PPT（牛涛）、openEuler UB Service Core 白皮书 2.0、APNet'21 "Huawei UB: Towards Compute-Native Networking" 技术报告（Bojie Li）、华为全联接大会 2025 徐直军主题演讲、comentropy 超节点产业链分析、KADC 2026 openFuyao 分论坛、openFuyao v26.03 Release Notes、ubs-core GitHub 仓库（<a href="http://atomgit.com" target="_blank" rel="noopener noreferrer">atomgit.com</a>）</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/lingqu-service-layer-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/lingqu-service-layer-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together&quot;, Locsic, 2026-06-08, https://locsic.com/thinking/lingqu-service-layer-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together&quot;, Locsic, 2026-06-08, https://locsic.com/thinking/lingqu-service-layer-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/lingqu-unifiedbus-2-1/">
+                <span class="related-card-meta"><time datetime="2026-09-22">2026-09-22</time><span>52 min read</span></span>
+                <strong>UnifiedBus 2.1: Compute Interconnect Sets Its Own Pace</strong>
+                <em>One day after Huawei Connect 2026 opened, the 586-page UnifiedBus Base Specification 2.1 landed: three new rate tiers, reliable reroute, fused-write transactions, 24-bit CNA — 12 categories of revision. The same forum also delivered a compatibility test spec and the first third-party silicon timeline. This piece takes apart 2.1 against 2.0 and reads two signals: the compute interconnect has started setting its own rate cadence, and the UnifiedBus ecosystem now has a timeline for stepping outside Huawei’s walls.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 min read</span></span>
+                <strong>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</strong>
+                <em>Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and URMA communication primitives. This article dissects the kernel layer module by module, compares it with NVIDIA&#039;s stitching approach, and reverse-engineers 32 functional requirements.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-cloud-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>13 min read</span></span>
+                <strong>Making K8s Understand Super-Nodes: openFuyao and the Lingqu Cloud-Layer Breakout</strong>
+                <em>The Lingqu cloud layer wraps hardware capabilities into K8s-native interfaces via openFuyao. InferNex inference cluster orchestration is the most commercially valuable component. This article analyzes openFuyao&#039;s architecture, InferNex competitiveness, hyperscale scheduling challenges, makes a strategic assessment of the entire Lingqu software stack, and reverse-engineers 41 system-level functional specifications across all three articles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/lingqu-cloud-layer-analysis/"><span>Newer</span><strong>Making K8s Understand Super-Nodes: openFuyao and the Lingqu Cloud-Layer Breakout</strong></a><a href="/thinking/lingqu-kernel-layer-analysis/"><span>Older</span><strong>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI基础设施</span><span class="tag">华为</span><span class="tag">灵衢</span><span class="tag">超节点</span><span class="tag">服务层</span><span class="tag">内存池化</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. UBS Engine: The Distributed Brain of the Super-Node</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 What Engine Manages</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 Division of Labor with UBM</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.4 Open Questions</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2. UBS Mem: Turning 128 Cabinets of Memory into One Pool</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.1 512TB Spread Across 128 Cabinets</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.2 Three Layers of Service</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.3 MemFabric: The Memory Weaving Layer</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.4 Key Performance Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.5 Comparison with CXL Memory Pooling</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3. UBS Comm: Replacing Ethernet and InfiniBand with the Lingqu Bus</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.1 HCCL: Huawei&#039;s Collective Communication Library</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.2 URPC and Socket over UB</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.3 Published Communication Performance Data</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>4. UBS IO: NPUs Bypassing CPU to Access Storage Directly</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>4.1 NPU Direct: A Killer Capability for Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.2 IO Cache and UBS OVS</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>5. UBS Virt: The Cross-Node &quot;Super VM&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5.1 Combining Multiple Physical Machines into One VM</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>5.2 Technical Approach</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5.3 Boundary: A Selling Point for General Compute, a Supporting Role for AI</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6. Application Integration: The Full Pipeline from Training to Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>6.1 Training Pipeline</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>6.2 Inference Pipeline</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>6.3 Adaptation Status and Gaps</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>7. Comparison with NVIDIA&#039;s Service Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>8. Open-Source Substitution Assessment for the Service Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>9. Service Layer Functional Specification Gaps</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>9.1 Control Plane</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>9.2 Memory Services</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>9.3 Communication Services</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>9.4 IO Services</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>9.5 Service Layer Specification Summary</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

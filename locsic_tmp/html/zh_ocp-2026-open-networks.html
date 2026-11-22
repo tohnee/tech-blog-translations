@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理 — Locsic</title>
+  <meta name="description" content="开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理 — Locsic" />
+  <meta property="og:description" content="开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ocp-2026-open-networks/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ocp-2026-open-networks/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="OCP" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Open Standards" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="Fabric" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理 — Locsic" />
+  <meta name="twitter:description" content="开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ocp-2026-open-networks/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ocp-2026-open-networks/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ocp-2026-open-networks/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ocp-2026-open-networks/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ocp-2026-open-networks/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ocp-2026-open-networks/"},"headline":"OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理","description":"开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。","image":["https://locsic.com/media/articles/ocp-2026-open-networks/cover-site.png","https://locsic.com/media/articles/ocp-2026-open-networks/fig1-network-three-layer-map.png","https://locsic.com/media/articles/ocp-2026-open-networks/fig2-icecube-blade-design.jpg","https://locsic.com/media/articles/ocp-2026-open-networks/fig3-metaroce-per-path-transport.png","https://locsic.com/media/articles/ocp-2026-open-networks/fig4-bag-fabric-connection.jpg"],"inLanguage":"zh-CN","keywords":"OCP, Networking, Open Standards, AI Infrastructure, Fabric, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/","https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/","https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/","https://www.opencompute.org/news/introducing-ospa-unifying-the-switch-platform-layer-for-open-networking/","https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/","https://engineering.fb.com/2026/02/09/data-center-engineering/building-prometheus-how-backend-aggregation-enables-gigawatt-scale-ai-clusters/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ocp-2026-open-networks/","datePublished":"2026-10-18T02:10:50.250Z","dateModified":"2026-10-18T02:10:50.250Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理","item":"https://locsic.com/zh/thinking/ocp-2026-open-networks/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ocp-2026-open-networks/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ocp-2026-open-networks/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ocp-2026-open-networks/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理</h1>
+        <p class="detail-summary js-detail-summary">开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-18</span><span>思考</span><span>35 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="75df0131fa40e82224e52297334240e5ac9f99565c0985407a181bc48f785182"><figure class="detail-cover"><img src="/media/articles/ocp-2026-open-networks/cover-site.png" alt="OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理：主站封面" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/ocp-2026-open-networks/image.locsic-b8d7fd6370328f3f-640.webp 640w, /media/articles/ocp-2026-open-networks/image.locsic-b8d7fd6370328f3f-960.webp 960w, /media/articles/ocp-2026-open-networks/image.locsic-b8d7fd6370328f3f-1440.webp 1440w, /media/articles/ocp-2026-open-networks/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">OCP2026｜AI网络开放继续深入</h2>
+<p>从交换芯片适配扩展到端点协同与平台管理</p>
+<p>开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。</p>
+<p>本文沿三层阅读这些变化。硬件层看IcePack与IceCube怎样把更高交换容量装进液冷机架；Fabric与端点协同层以FPF多平面为核心，解释更多路径为什么需要更聪明的端点；平台管理层看OSPA如何减少新设备反复适配的工作。MetaRoCE、UE 1.1与Falcon分别放回第二层的实现、标准和产品支持进度，不把它们当作同一场速度排名。[1][2][3][4]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-open-networks/fig1-network-three-layer-map.png" alt="图 1  开放网络的三层阅读导航" loading="lazy" decoding="async" width="2000" height="1120" srcset="/media/articles/ocp-2026-open-networks/image.locsic-d8358aedaf94e418-640.webp 640w, /media/articles/ocp-2026-open-networks/image.locsic-d8358aedaf94e418-960.webp 960w, /media/articles/ocp-2026-open-networks/image.locsic-d8358aedaf94e418-1440.webp 1440w, /media/articles/ocp-2026-open-networks/fig1-network-three-layer-map.png 2000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1  开放网络的三层阅读导航。三层阅读导航。硬件提供连接条件，Fabric与端点共同使用路径，平台管理负责设备导入和维护。作者据官方资料整理，截至2026年10月17日；本图按功能分组，不表示产品已互通。[1]</figcaption></figure>
+<h2 id="article-section-2">同一套网络软件开始支持更多交换硬件</h2>
+<p>Meta本届公布的IceCube交换刀片提供102.4 Tbps容量，达到其前代51.2T平台的两倍，并装入IcePack液冷网络机架。产品有Broadcom Tomahawk6C和NVIDIA Spectrum-6两种芯片版本，共同使用FBOSS网络操作系统及OCP SAI。后者为软件控制交换硬件提供共同接口，使芯片选择与上层软件之间可以保留更清晰的边界。[1]</p>
+<p>NVIDIA将Spectrum-6版本称为N-IceCube，并明确其进入IcePack平台。[2] 这比笼统说“开放网络支持多种芯片”更具体：运营方正在尝试围绕一套软件栈组织不同交换硬件。公开材料支持平台与合作进展的判断，但没有完整披露所有配置的交付节奏、量产数量和现场可靠性数据。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-open-networks/fig2-icecube-blade-design.jpg" alt="图 2  IceCube交换刀片设计" loading="lazy" decoding="async" width="1999" height="1007" srcset="/media/articles/ocp-2026-open-networks/image.locsic-45056becf08a0abf-640.webp 640w, /media/articles/ocp-2026-open-networks/image.locsic-45056becf08a0abf-960.webp 960w, /media/articles/ocp-2026-open-networks/image.locsic-45056becf08a0abf-1440.webp 1440w, /media/articles/ocp-2026-open-networks/fig2-icecube-blade-design.jpg 1999w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2  IceCube交换刀片设计。IceCube交换刀片官方设计图，展示前后接口以及供电、液冷连接。来源：Meta，2026年10月12日。[1]</figcaption></figure>
+<p>容量提高可以在适当拓扑下连接更多端点，或减少实现同等规模所需的设备和层级。它不会自动变成GPU作业提速：如果端点注入能力、光模块或上联配置没有同步改变，额外交换容量就可能暂时用不上。因此，102.4T说明产品获得了怎样的连接条件，实际收益还要沿数据路径往前看，到发送数据的主机端点为止。</p>
+<p>液冷把另一些条件也拉进了网络交付。交换刀片更换、歧管维护和冷却故障的影响范围，都需要与网络冗余一起考虑。过去分别由网络和设施团队处理的接口，开始出现在同一配置里。更高热密度因此既是扩容机会，也要求设备在散热、供电及维修方面具备可重复的系统设计。</p>
+<h2 id="article-section-3">FPF让端点与Fabric共同决定有效带宽</h2>
+<p>FPF是理解第二层变化最直接的案例。Meta的Flattened Planar Fabric让每个GPU经八条独立链路接入八个网络平面，由NIC在硬件中分配报文，并把原有三层Clos收敛为两层。Meta说明该方案已经在其基础设施运行，运行经验也正与云合作伙伴共享。[1] 这是一项实际系统经验，具体链路配置列在技术说明中。</p>
+<p>变化的重点不是平面数量，而是流量分配的责任向主机移动。交换机提供路径，NIC在发送时就参与选择，主机还需要获得路径状态。如果一个平面退出，继续向它平均分配流量会浪费可用带宽；如果一个平面只是变慢，系统又不能只用“连通或断开”两种状态处理。端点和交换机必须共同识别这些变化，才可能把剩余资源有效用起来。</p>
+<p>以一个说明性场景为例：某条路径的容量下降，但其他路径仍然健康。网络若继续等量分流，部分数据会不断积压在慢路径；若发送端调整分配比例，才有机会利用其他路径的余量。这个例子说明协同需要解决的问题，不是FPF在某个故障测试中的实测结果。是否能够及时发现退化、调整后是否出现新的拥塞，都取决于具体实现。</p>
+<p>多路径也改变了接收端看到的数据。同一操作的报文可能先后经过不同路径，到达顺序因此变化；一部分报文还可能丢失或重传。传输机制必须在这种情况下维持可靠完成，而应用仍希望继续使用明确、稳定的通信接口。拓扑、传输与应用语义便在这里连接起来：它们分属不同层，却不能各自独立选择最理想的行为。</p>
+<p>这解释了为什么只增加交换机路径，并不够完成多平面产品化。NIC如何分流、交换机如何反馈状态、传输怎样处理乱序和丢失，需要在同一套配置中验证。对运营方，真正有用的比较是相同GPU规模和负载下的有效通信时间，以及部分路径退化后的行为。健康状态下的线速只是其中一项证据。</p>
+<h2 id="article-section-4">传输开放分别推进实现 标准与硬件支持</h2>
+<p>本届几项传输消息，应放在FPF所代表的协同需求之后阅读。MetaRoCE的机制在2026年8月已经公开，本届Meta官方宣布实现开源。其设计围绕逐路径状态、乱序接收与有损网络上的可靠传输展开，回答的是端点怎样利用多条并不总是完美的路径。[1][5]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-open-networks/fig3-metaroce-per-path-transport.png" alt="图 3  MetaRoCE逐路径传输" loading="lazy" decoding="async" width="1999" height="1084" srcset="/media/articles/ocp-2026-open-networks/image.locsic-7323a3ec19e7ba5d-640.webp 640w, /media/articles/ocp-2026-open-networks/image.locsic-7323a3ec19e7ba5d-960.webp 960w, /media/articles/ocp-2026-open-networks/image.locsic-7323a3ec19e7ba5d-1440.webp 1440w, /media/articles/ocp-2026-open-networks/fig3-metaroce-per-path-transport.png 1999w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 3  MetaRoCE逐路径传输。MetaRoCE逐路径传输示意，展示端点对路径往返时间和拥塞状态的观察。来源：Meta，2026年8月24日；本届新增信息为官方宣布实现开源。[5]</figcaption></figure>
+<p>宣布开源为采用者进一步检查实现提供了方向，实际采用仍须确认代码位置、版本、许可证和硬件适配范围。一个实现即使可以取得，也未必直接适用于任意NIC；驱动、固件、测试环境以及应用完成和错误语义，都可能形成移植工作。本文对MetaRoCE开源进展的依据是官方公告，没有把它扩写为已核验的代码仓库或可部署版本。</p>
+<p>UEC在10月12日正式发布UE Specification 1.1，推进的是共同标准。新增能力涉及应用接口兼容、网络参与集合通信、拥塞信息传递和可编程控制，同时也包含面向Scale-up的优化。它由Ultra Ethernet Consortium发布，与OCP的ESUN是不同规范；双方的协作不能被理解为两个版本名称可以互换。各项机制的作用与性能边界放在技术说明，正文关注其对生态的影响：更多实现可以围绕共同语义和接口开发。[3]</p>
+<p>Falcon则体现未来硬件支持合作。Google与NVIDIA宣布，未来ConnectX-10 SuperNIC和BlueField DPU将支持Falcon Transport，结合硬件加速与DOCA软件，并以保留标准RDMA编程接口为目标。这是一项产品路线图，尚不能写成当前所有相关设备已经支持Falcon。[2]</p>
+<p>这些消息并不证明传输生态已经收敛为一种协议。它们分别推进实现公开、共同规范与硬件支持，也留下不同的适配工作。对计划采用开放网络的团队，合适的下一步不是先选一个名称，而是明确应用依赖哪些语义、目标端点能执行哪些机制，再检查标准与产品之间还有哪些空白。</p>
+<h2 id="article-section-5">OSPA把开放推进到交换机平台管理</h2>
+<p>第三层变化发生在数据转发之外。Meta、Microsoft和Alibaba发起OSPA，试图为交换机的平台管理建立共同参考架构。OCP在10月8日将其Revision 1.0.0 candidate标为正在基金会审核的贡献；它仍是候选规范，不能当作正式批准的最终版本。[4]</p>
+<p>这项工作的动因是一个具体的重复成本。SAI等接口帮助软件跨交换芯片适配，但同样的ASIC装进不同整机之后，电源、传感器、设备枚举和固件维护仍可能表现得不同。每增加一个硬件型号，软件团队就要重新接入这些平台功能。芯片升级越快，这些看似外围的工作越容易影响新设备导入速度。</p>
+<p>OSPA尝试统一供电管理、硬件访问、资产枚举、环境控制、固件恢复和诊断等平台接口。它不覆盖路由协议与转发表控制，因而也不取代FBOSS这样的网络操作系统。可以把它理解为补齐数据平面接口之外的设备管理边界：软件不仅要知道怎样转发数据，也要稳定地识别、监测、升级和恢复承载这些功能的整机。[4]</p>
+<p>这对不同参与者有不同价值。OEM和ODM有机会复用平台设计，减少按客户重复开发；运营方有机会用一致的日志、遥测和恢复流程导入更多硬件。收益能否兑现，取决于候选规范之后的实现、测试和版本治理。支持SAI的产品并不自动符合OSPA，参与起草的厂商也不意味着全部产品已经实现它。</p>
+<p>判断这类开放接口的实用价值，可以看更换供应商时剩下多少工作：哪些软件可以保留，哪些测试必须重做，哪些故障处理流程需要调整。多家硬件进入采购清单只是开始；若每次替换仍需大量一次性适配，供应选择就难以转化为持续的运营弹性。OSPA值得追踪，正因为它针对的是规格表之外、却反复消耗工程时间的部分。</p>
+<h2 id="article-section-6">BAG说明开放网络仍有距离边界</h2>
+<p>更大的本地Fabric还可能通过BAG等聚合层向多楼宇和园区扩展。Meta在2026年2月已经公开BAG，本届继续介绍运行机制和区域骨干网，应将它视为既有架构的扩展经验。园区、城域与广域也必须分别讨论，不能因为都称为Scale-across就忽略距离和控制域的差别。[1][6]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-open-networks/fig4-bag-fabric-connection.jpg" alt="图 4  BAG与本地Fabric的连接" loading="lazy" decoding="async" width="1234" height="1258" srcset="/media/articles/ocp-2026-open-networks/image.locsic-e588f69911f03302-640.webp 640w, /media/articles/ocp-2026-open-networks/image.locsic-e588f69911f03302-960.webp 960w, /media/articles/ocp-2026-open-networks/fig4-bag-fabric-connection.jpg 1234w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 4  BAG与本地Fabric的连接。BAG连接本地Fabric的逻辑拓扑。图中层级不是地理距离；BAG在本届大会前已有公开介绍。来源：Meta，2026年10月12日。[1]</figcaption></figure>
+<p>端点控制能更充分地使用现有路径，却无法消除光纤传播时间；多个平面可以提供替代路径，也不保证底层光纤路由彼此独立。高频同步应放在适合的低时延范围内，再依据模型的实际通信需求安排跨域流量。BAG为扩展提供结构，跨域有效产出仍要经过容量、竞争和故障条件的验证。</p>
+<p>Meta分享的云伙伴统一点到点与集合测试，也说明接口一致之后仍需共同交付基线。[1] 端点行为、拥塞策略、遥测和版本组合能够重复验证，不同来源的容量才有机会被稳定地统一使用。这一要求适用于跨园区扩展，也适用于更换一个本地网络供应商。</p>
+<h2 id="article-section-7">下一步是减少端点与平台的重复适配</h2>
+<p>本届网络开放的主线，是把可复用的边界从交换芯片继续向外推进。IceCube展示同一软件栈面向不同硬件的产品实践；FPF说明主机端点与Fabric必须共同工作；传输相关发布分别推进实现、标准和未来硬件支持；OSPA则尝试减少整机管理层的重复适配。它们带来的共同机会，是让硬件变化不再要求上层系统处处重新开始。</p>
+<p>因此，建设者应把开放性落实为可验证的迁移能力。换一代芯片或一家整机供应商后，应用接口是否稳定，路径退化时是否仍能维持可靠完成，设备枚举与固件恢复能否沿用共同流程，都比单独统计支持了多少协议更有意义。成熟度不同的发布可以同时值得跟踪，但必须分别进入试点、产品选型和长期规划。</p>
+<p>OCP 2026并未宣告所有网络层已经统一。它让下一步工作变得更清楚：在保持硬件选择的同时，降低端点协同和平台管理的集成成本。谁能够用清楚的接口、版本与测试证明这种可移植性，谁的开放网络方案才更容易被反复部署。</p>
+<h2 id="article-section-8">技术说明</h2>
+<h3 id="article-section-9">硬件容量与公开验证口径</h3>
+<p>IceCube公布102.4 Tbps、128×800G的交换容量，并有Tomahawk6C和Spectrum-6两种芯片版本；IcePack基于ORV3-HPRv1。官方设计图不能用来判断两个版本的全部结构相同，也不提供量产规模证明。[1][2]</p>
+<p>Meta披露的FPF配置为每GPU八条100G链路，分别进入八个平面，合计800G连接规模，而非每个平面都向该GPU提供800G。拓扑从三层Clos收敛为两层，主机与交换机共同参与故障控制；这些运行经验不能直接替任意客户配置保证性能。[1]</p>
+<p>2026年8月的MetaRoCE资料公开了64节点AMD GPU硬件验证和多平面故障场景。它们支持对机制的判断，不能单独证明百万GPU或任意广域距离上的生产指标。本届官方宣布实现开源；本文未核验具体代码仓库、版本、许可证及部署可用性。[1][5]</p>
+<h3 id="article-section-10">UE规范新增机制分别解决什么问题</h3>
+<p>UET Verbs兼容改进旨在降低应用迁移代价。保持应用接口并不代表底层完全无需修改，还需要确认实现支持的语义、资源模型和错误处理范围。[3]</p>
+<p>网络内集合通信INC把部分规约等操作放进网络。UEC用规约与广播的通信量说明某些过程可减少数据传输，并给出最多两倍通信收益的示例；这不是训练或推理整体提速两倍。应用在相关操作上花多少时间、交换机实现哪些运算、数值与故障语义是否满足要求，都会影响最终收益。[3]</p>
+<p>拥塞信号CSIG将沿途瓶颈信息带给端点，帮助控制算法依据更具体的网络状态调整；可编程拥塞管理PCM提供共同的编程接口，便于围绕工作负载开发控制策略。前者改善可见性，后者改善控制逻辑的表达与可移植性；实现某一项，不等于实现全部UE 1.1功能。[3]</p>
+<p>UE 1.1还包含面向Scale-up的优化。其发布机构为UEC，与OCP ESUN的范围和版本进度不同；UEC公告说明双方正在协调下一版ESUN及端点相关工作。ESUN的产品与规范进度另见Scale-up专题。[3]</p>
+<h3 id="article-section-11">采用时要固定的兼容边界</h3>
+<p>MetaRoCE的官方开源宣布、UE 1.1正式规范发布与Falcon未来硬件支持合作，是不同类别的证据。应用接口相似不能代替线上的协议兼容验证，公开规范也不能代替具体网卡、固件和驱动的实现清单。[1][2][3]</p>
+<p>OSPA处于候选审核阶段，范围为交换机平台管理；路由协议和转发控制不在其中。硬件层应确认端口、供电、散热与软件版本，端点协同层应确认分流、拥塞与故障处理，平台层应确认导入、升级和回退。测试保持工作负载与可靠性目标一致，才能比较不同组合。[4]</p>
+<h2 id="article-section-12">来源与口径</h2>
+<p>资料截至2026年10月17日。IceCube为本届公布的产品平台；FPF按Meta披露的运行经验描述；MetaRoCE区分8月机制介绍与本届官方宣布实现开源，未据此核验代码仓库与许可证；UE 1.1已发布但不归为OCP自有标准；OSPA为审核中的候选规范；Falcon支持为未来产品计划。文中的集成、采购及经济影响判断为作者分析，不是厂商性能承诺。</p>
+<p>[1] Meta，OCP Summit 2026 Powering AI with Open Innovations in Scale-Up Scale-Out and Scale-Across Networks，2026年10月12日<br />
+<a href="https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/" target="_blank" rel="noopener noreferrer">https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/</a>
+[2] NVIDIA，Amid Ecosystem Adoption NVIDIA Opens Vera Rubin Architecture to Help Scale AI Factories Worldwide，2026年10月12日，Spectrum-6与Falcon章节<br />
+<a href="https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/" target="_blank" rel="noopener noreferrer">https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/</a>
+[3] Ultra Ethernet Consortium，Ultra Ethernet Consortium Releases Specification 1.1 Advancing AI and HPC Networking，2026年10月12日<br />
+<a href="https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/" target="_blank" rel="noopener noreferrer">https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/</a>
+[4] OCP，Introducing OSPA Unifying the Switch Platform Layer for Open Networking，2026年10月8日<br />
+<a href="https://www.opencompute.org/news/introducing-ospa-unifying-the-switch-platform-layer-for-open-networking/" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/news/introducing-ospa-unifying-the-switch-platform-layer-for-open-networking/</a>
+[5] Meta，MetaRoCE A New RDMA Transport Built for AI-Scale Ethernet，2026年8月24日<br />
+<a href="https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/" target="_blank" rel="noopener noreferrer">https://engineering.fb.com/2026/08/24/networking-traffic/metaroce-rdma-transport-ai-ethernet/</a>
+[6] Meta，Building Prometheus How Backend Aggregation Enables Gigawatt-Scale AI Clusters，2026年2月9日<br />
+<a href="https://engineering.fb.com/2026/02/09/data-center-engineering/building-prometheus-how-backend-aggregation-enables-gigawatt-scale-ai-clusters/" target="_blank" rel="noopener noreferrer">https://engineering.fb.com/2026/02/09/data-center-engineering/building-prometheus-how-backend-aggregation-enables-gigawatt-scale-ai-clusters/</a></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ocp-2026-open-networks/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ocp-2026-open-networks/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-open-networks/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-open-networks/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 分钟阅读</span></span>
+                <strong>OCP 2026 全景分析：AI 基础设施的系统边界与产业机会</strong>
+                <em>OCP Global Summit 2026 全景分析：系统边界从芯片扩大到设施与电网，开放程度在机架、网络、供电、液冷、内存与安全各层分化。10 章拆解公开信号的成熟度边界，附录汇总重点对象与使用边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-tahan-esun/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>34 分钟阅读</span></span>
+                <strong>OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证</strong>
+                <em>2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。它们让以太网进入加速器紧耦合互联的路线更加具体，但还没有合并为一套已经采用ESUN、可任意混搭加速器的产品。[1]</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-usfp-cpo/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>42 分钟阅读</span></span>
+                <strong>OCP 2026 USFP 与 CPO 并行推进：光互连选型取决于链路瓶颈与维护边界</strong>
+                <em>2026年OCP大会上的光互连进展，正在形成三条面向不同瓶颈的路线。可插拔USFP希望在有限的交换机面板空间中继续增加连接能力；交换机CPO把光电转换移近交换芯片，缩短高速电路径；计算光学I/O则把光连接带到计算封装附近，服务加速器之间及计算系统内部的互连。对于建设Token工厂的企业，选择应从受限的链路开始，再看哪种产品边界适合自己的部署和维护体系。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-rack-wars/">
+                <span class="related-card-meta"><time datetime="2026-10-17">2026-10-17</time><span>52 分钟阅读</span></span>
+                <strong>OCP 2026 机架越来越开放：平台为何仍难替换</strong>
+                <em>芯片供应与部署能力正在共同约束 AI 基建。NVIDIA 扩大机架、设施和运维软件的开放范围，AMD 用 Helion 组织 agent 的执行与推理资源，Intel 则强调既有风冷设施里的扩容机会。三种路线争夺的都是更快上线的能力；但图纸可得、部件可换与平台可迁移，仍是三回事。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/ocp-2026-helion-vera-cpu/"><span>上一篇</span><strong>OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量</strong></a><a href="/zh/thinking/ocp-2026-usfp-cpo/"><span>下一篇</span><strong>OCP 2026 USFP 与 CPO 并行推进：光互连选型取决于链路瓶颈与维护边界</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">OCP</span><span class="tag">Networking</span><span class="tag">Open Standards</span><span class="tag">AI Infrastructure</span><span class="tag">Fabric</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>OCP2026｜AI网络开放继续深入</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>同一套网络软件开始支持更多交换硬件</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>FPF让端点与Fabric共同决定有效带宽</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>传输开放分别推进实现 标准与硬件支持</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>OSPA把开放推进到交换机平台管理</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>BAG说明开放网络仍有距离边界</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>下一步是减少端点与平台的重复适配</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>技术说明</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>硬件容量与公开验证口径</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>UE规范新增机制分别解决什么问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>采用时要固定的兼容边界</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>来源与口径</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

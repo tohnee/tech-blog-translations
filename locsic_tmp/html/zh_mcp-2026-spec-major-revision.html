@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施 — Locsic</title>
+  <meta name="description" content="2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施 — Locsic" />
+  <meta property="og:description" content="2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/mcp-2026-spec-major-revision/fig1-architecture.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="MCP" />
+  <meta property="article:tag" content="AI infrastructure" />
+  <meta property="article:tag" content="protocol" />
+  <meta property="article:tag" content="Anthropic" />
+  <meta property="article:tag" content="Linux Foundation" />
+  <meta property="article:tag" content="软件的未来" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施 — Locsic" />
+  <meta name="twitter:description" content="2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/mcp-2026-spec-major-revision/fig1-architecture.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/mcp-2026-spec-major-revision/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/mcp-2026-spec-major-revision/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/"},"headline":"MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施","description":"2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。","image":["https://locsic.com/media/articles/mcp-2026-spec-major-revision/fig1-architecture.png","https://locsic.com/media/articles/mcp-2026-spec-major-revision/fig2-mrtr-tasks.png"],"inLanguage":"zh-CN","keywords":"MCP, AI infrastructure, protocol, Anthropic, Linux Foundation, 软件的未来, Software, Developer Tools, AI Coding, Work Surface, Verification, AI 基础设施重构","articleSection":"思考","about":[{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"},{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://modelcontextprotocol.io/specification/2026-07-28%E3%80%81SEP-2322%EF%BC%88MRTR%EF%BC%89%E3%80%81Tasks","http://modelcontextprotocol.io/extensions/tasks/overview%E3%80%82%E6%95%B0%E6%8D%AE%E6%88%AA%E6%AD%A2"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/","datePublished":"2026-07-29T06:20:54.148Z","dateModified":"2026-07-29T06:20:54.148Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施","item":"https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/mcp-2026-spec-major-revision/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/mcp-2026-spec-major-revision/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/mcp-2026-spec-major-revision/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施</h1>
+        <p class="detail-summary js-detail-summary">2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-29</span><span>思考</span><span>49 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/future-of-software/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>软件的未来</strong>
+    </a><a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="c8db7493eaeb6459d36efcb850a022536673d8858fe30577a08e8dd23126ed9d"><blockquote>
+<p>2026 年 7 月 28 日，Model Context Protocol 发布了自诞生以来最大规模的规范修订。无状态化、多轮往返请求、异步任务扩展、正式扩展体系四项变化叠加在一起，把 MCP 从一个面向开发者的工具调用协议推向了企业级生产基础设施的位置。本文从协议规范、关键变化和生产就绪三个层面拆解这次改版。</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">一、新规范全貌</h2>
+<h3 id="article-section-2">1.1 MCP 的定位</h3>
+<p>MCP（Model Context Protocol）解决的核心问题是：AI 模型如何以标准方式调用外部工具和数据。</p>
+<p>在 MCP 出现之前，每个 AI 应用要自己实现工具调用机制。OpenAI 有 Function Calling，LangChain 有 Tool 抽象层，各家格式不兼容。一个工具如果要被三个不同的 AI 应用调用，就要写三套适配代码。</p>
+<p>MCP 定义了一层标准协议：任何工具只要实现 MCP Server 端，就能被任何支持 MCP 的 AI 应用直接调用。MCP 之于 AI 工具调用，大致相当于 USB 之于硬件接口——一个标准插头，插什么都能用。</p>
+<p>Anthropic 于 2024 年 11 月将协议开源。此后 OpenAI Agents SDK、Google Gemini API、Microsoft Copilot Studio、GitHub Copilot 陆续原生支持。协议已捐赠给 Linux Foundation，治理权中性化。下载量数据来自 CSDN 2026 年 7 月的技术分析文章，口径为各官方 SDK（TypeScript、Python、Java、C#、Kotlin）的累计下载量，约 9700 万次，具体分平台数字待进一步核实。</p>
+<h3 id="article-section-3">1.2 架构：Client-Host-Server 三层</h3>
+<p>MCP 采用三层架构：</p>
+<ul>
+<li>Host（宿主）：运行 LLM 的应用程序，如 Claude Desktop、Cursor IDE。Host 创建并管理多个 Client 实例，控制连接权限和生命周期，执行安全策略，协调 AI 集成，并根据 LLM 的 tool 调用意图选择对应的 Client/Server 路由请求。</li>
+<li>Client（客户端）：Host 内部的连接器。每个 Client 与一个 Server 一对一通信，在请求中携带协议版本和能力声明，路由消息双向流转。</li>
+<li>Server（服务端）：暴露三种核心原语（Resources、Tools、Prompts），以及 2026-07-28 新增的 Elicitation 机制。Server 是独立进程或远程服务，只接收必要的上下文信息，看不到完整对话历史。</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mcp-2026-spec-major-revision/fig1-architecture.png" alt="MCP Client-Host-Server 三层架构" loading="lazy" decoding="async" width="2179" height="1342" srcset="/media/articles/mcp-2026-spec-major-revision/image.locsic-9d367fefd287ef67-640.webp 640w, /media/articles/mcp-2026-spec-major-revision/image.locsic-9d367fefd287ef67-960.webp 960w, /media/articles/mcp-2026-spec-major-revision/image.locsic-9d367fefd287ef67-1440.webp 1440w, /media/articles/mcp-2026-spec-major-revision/fig1-architecture.png 2179w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MCP Client-Host-Server 三层架构</figcaption></figure>
+<p>控制层级如下：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>原语</th>
+<th>控制方</th>
+<th>说明</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompts</td>
+<td>用户控制</td>
+<td>交互式模板，由用户主动调用</td>
+<td>斜杠命令、菜单选项</td>
+</tr>
+<tr>
+<td>Resources</td>
+<td>应用控制</td>
+<td>附加上下文数据，由客户端管理</td>
+<td>文件内容、Git 历史</td>
+</tr>
+<tr>
+<td>Tools</td>
+<td>模型控制</td>
+<td>暴露给 LLM 的可执行函数</td>
+<td>API 调用、文件写入</td>
+</tr>
+</tbody>
+</table></div>
+<p>Elicitation（新增）：服务端在处理过程中向用户请求额外信息，支持表单和 URL 两种模式。它不是第四种原语，而是嵌入在 Tools/Prompts/Resources 调用过程中的交互机制。</p>
+<h3 id="article-section-4">1.3 设计原则</h3>
+<p>2026-07-28 版本重申了四条设计原则：</p>
+<ol>
+<li>Server 应该极其容易构建。Host 承担复杂的编排职责，Server 只聚焦于特定能力。</li>
+<li>Server 应该高度可组合。每个 Server 独立工作，多个 Server 可以无缝组合。</li>
+<li>Server 不应读取完整对话，也不应"看到"其他 Server。每个 Server 只接收必要的上下文信息，完整对话历史留在 Host。</li>
+<li>功能可以渐进式添加。核心协议提供最小必需功能，附加能力按需协商，保持向后兼容。</li>
+</ol>
+<h3 id="article-section-5">1.4 消息与模式</h3>
+<p>MCP 基于 JSON-RPC 2.0。每个请求带唯一 ID，必须包含 <code>_meta</code> 元数据（协议版本、客户端能力）。响应带 <code>resultType</code> 字段，支持多态结果：<code>complete</code>（成功完成）、<code>input_required</code>（需要额外输入，触发 MRTR）、<code>task</code>（创建了异步任务）。</p>
+<p>三种消息模式：</p>
+<ul>
+<li>Request-Response：标准请求-响应循环</li>
+<li>Multi Round-Trip Requests（MRTR）：服务端返回需要额外输入的响应，客户端补充信息后重试，详见第二节</li>
+<li>Subscribe-Notify：客户端通过 <code>subscriptions/listen</code> 订阅变更通知，服务端通过 SSE（Server-Sent Events，服务器推送的 HTTP 流）推送</li>
+</ul>
+<p>传输层方面，Streamable HTTP 移除了 GET 流端点和协议级 Session，改为纯无状态的 POST 请求模式。请求元数据通过三个标准 HTTP 头（<code>MCP-Protocol-Version</code>、<code>Mcp-Method</code>、<code>Mcp-Name</code>）镜像到 HTTP 层，让负载均衡器和网关可以不解包 body 就做路由决策。传输层的无状态化是整体无状态设计的一部分，机制细节在第二节展开。</p>
+<hr />
+<h2 id="article-section-6">二、关键变化的深入分析</h2>
+<h3 id="article-section-7">2.1 无状态化：协议的底层重写</h3>
+<p>旧规范（2025-11-25 及更早）采用"握手-会话"模式。客户端发送 <code>initialize</code> 请求，服务端分配 <code>Mcp-Session-Id</code>，后续所有请求必须携带这个 ID，绑定到固定服务实例。会话结束时发送 <code>initialized</code> 通知。这和传统 Web 的 Cookie/Session 机制逻辑一致。</p>
+<p>新规范（2026-07-28）彻底移除了这套机制：</p>
+<ul>
+<li>移除 <code>initialize</code> 握手和 <code>Mcp-Session-Id</code></li>
+<li>每个请求通过 <code>_meta</code> 字段自包含协议版本、客户端能力、身份凭证</li>
+<li>任意服务实例可独立处理任意请求</li>
+<li>连接不等于会话，同一 STDIO（标准输入输出）连接上可以交替发送不相关的请求</li>
+</ul>
+<p>规范原文："Servers MUST NOT rely on prior requests over the same connection to establish context."</p>
+<p>版本协商也从一次性握手变成了每次请求的行为。每个请求在 <code>_meta</code> 中携带 <code>protocolVersion</code>，服务端独立接受或拒绝，不支持时返回 <code>UnsupportedProtocolVersionError</code>（错误码 <code>-32022</code>），列出自己支持的版本。服务端必须实现 <code>server/discover</code> 方法，客户端可选择性地在发其他请求前调用它做前置能力发现，但不是必须的。</p>
+<p>这个变化对部署拓扑的影响：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>有状态（旧）</th>
+<th>无状态（新）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>水平扩展</td>
+<td>需要 sticky session，新实例接不住已有会话</td>
+<td>任意实例处理任意请求</td>
+</tr>
+<tr>
+<td>负载均衡</td>
+<td>必须保持会话亲和性</td>
+<td>标准 round-robin</td>
+</tr>
+<tr>
+<td>网关路由</td>
+<td>需穿透有状态连接</td>
+<td>普通 HTTP 路由</td>
+</tr>
+<tr>
+<td>容灾切换</td>
+<td>实例宕机会话丢失</td>
+<td>请求级重试</td>
+</tr>
+<tr>
+<td>连接断开</td>
+<td>会话上下文消失</td>
+<td>无影响</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这是 MCP 走向基础设施的必要条件。</strong> 有状态设计在原型阶段够用，但在生产环境中，它把部署架构锁死在了单实例或会话亲和模式上。无状态化打开了水平扩展、多区域容灾、Kubernetes 原生部署等全部生产级能力。</p>
+<p>但无状态不是免费的。每个请求现在要携带完整的元数据（协议版本、能力声明、身份信息），payload 体积增大。版本协商从一次握手变成每次请求，虽然省了往返但增加了每请求的处理开销。MRTR 中的 <code>requestState</code> blob 需要服务端加密生成、每次验证，对高 QPS 的简单工具调用来说是不成比例的成本。对于需要增量上下文构建的场景（比如多轮对话中逐步建立 Server 端的理解），新规范下需要把状态显式编码到每次请求中，或者通过 Tasks 扩展维护长生命周期的上下文，工程复杂度反而上升。</p>
+<p>旧规范下一些依赖有状态会话的自然用例，在新规范中变得困难。例如，一个 Server 想在第一次调用时了解客户端的环境（操作系统、项目结构），后续调用复用这些信息。旧规范下这发生在 <code>initialize</code> 握手中，零额外开销。新规范下，要么每次请求都传，要么用 <code>requestState</code> 编码，要么通过 Tasks 维持一个长期上下文。这是"无状态税"的具体体现。</p>
+<p>权衡的结果是：对于单次无状态工具调用这类常见场景，新规范净收益为正。对于需要持续会话上下文的场景，新规范引入了额外的工程负担。规范选择偏向前者，这是合理的工程判断，但不是没有代价。</p>
+<h3 id="article-section-8">2.2 MRTR：请求重试替代双向通道</h3>
+<p>旧规范允许服务端直接向客户端发起 JSON-RPC 请求（如 <code>sampling/createMessage</code>、<code>roots/list</code>）。这需要双向通信通道：客户端的请求挂着等待，服务端在处理中间反向调用客户端。有状态模型下可行，无状态模型下不成立。</p>
+<p>Multi Round-Trip Requests（MRTR）用请求重试加加密状态 blob 解决了这个问题。</p>
+<p>第一轮：客户端发 <code>tools/call</code>（id: 1），服务端发现需要额外信息，返回 <code>InputRequiredResult</code>（<code>resultType: "input_required"</code>），包含 <code>inputRequests</code>（描述需要什么信息）和 <code>requestState</code>（服务端上下文的不透明字符串）。</p>
+<p>第二轮：客户端收集到用户输入后，重新发送原始请求（id: 2，必须不同于 id: 1），附带 <code>inputResponses</code> 和原样的 <code>requestState</code>。任意服务实例处理这个重试请求，从 <code>requestState</code> 中恢复上下文，返回最终结果。</p>
+<p><code>requestState</code> 是这套机制的安全核心。客户端不得检查、解析或修改它。规范要求服务端将其视为攻击者可控输入：如果 <code>requestState</code> 影响授权或资源访问，服务端必须用 HMAC（基于哈希的消息认证码）或 AEAD（认证加密关联数据，Authenticated Encryption with Associated Data）保护完整性。防重放方面，规范建议在加密载荷中包含认证主体、短过期时间（TTL）、原始请求标识符。单次使用不保证：需要严格一次性语义的场景（如一次性兑换），服务端必须自行实现去重。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mcp-2026-spec-major-revision/fig2-mrtr-tasks.png" alt="MRTR 两轮交互流程与 Tasks 状态机" loading="lazy" decoding="async" width="2179" height="1649" srcset="/media/articles/mcp-2026-spec-major-revision/image.locsic-145660ae0d4984ec-640.webp 640w, /media/articles/mcp-2026-spec-major-revision/image.locsic-145660ae0d4984ec-960.webp 960w, /media/articles/mcp-2026-spec-major-revision/image.locsic-145660ae0d4984ec-1440.webp 1440w, /media/articles/mcp-2026-spec-major-revision/fig2-mrtr-tasks.png 2179w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MRTR 两轮交互流程与 Tasks 状态机</figcaption></figure>
+<p>MRTR 改变了 Server 的交互模型。旧模型中 Server 是被动的，等 Client 发请求后同步返回，需要更多信息时通过反向请求挂起当前处理。新模型中 Server 可以主动要求输入，但通过"返回而非反向调用"实现。Server 的逻辑变成一个状态机：每次收到请求时，根据 <code>requestState</code> 和新的 <code>inputResponses</code> 决定下一步。这个模式更像 Web 表单的 POST-Redirect-GET，牺牲一轮往返延迟，换来完全无状态的部署架构。</p>
+<p>MRTR 支持在 <code>tools/call</code>、<code>prompts/get</code>、<code>resources/read</code> 三种客户端请求上触发，覆盖了三种服务端向客户端的请求：Elicitation（向用户收集信息）、Sampling（请求客户端 LLM 补全）、List Roots（请求文件系统根目录，已废弃但保留兼容）。</p>
+<h3 id="article-section-9">2.3 Elicitation：结构化人机交互</h3>
+<p>Elicitation 是 MRTR 的第一个应用场景。Form Mode 收集结构化数据，URL Mode 处理敏感操作。</p>
+<p>Form Mode 通过 JSON Schema 定义期望的数据结构，客户端渲染表单。Schema 限制为扁平对象的原始类型（string、number、boolean、enum），不支持嵌套。这是刻意的简化，让客户端不需要完整的 JSON Schema UI 引擎就能渲染。安全约束明确：禁止通过 Form Mode 收集密码、API Key、Token 或支付凭证。</p>
+<p>URL Mode 用于 OAuth 授权、支付、第三方认证等场景。服务端返回 URL，用户在浏览器中完成操作，数据不经过 MCP 客户端。客户端的责任是显示目标域名、获取用户确认后打开浏览器。</p>
+<p>两种模式的分工把"谁处理敏感数据"的边界划清楚了。MCP 客户端不是密码管理员，不接触凭证。</p>
+<h3 id="article-section-10">2.4 Tasks 扩展：异步长任务</h3>
+<p>旧协议只能同步调用。一个工具调用如果跑几分钟，连接要么阻塞要么超时。对于 CI/CD（持续集成/持续部署）、批量数据处理、模型训练等场景不可行。</p>
+<p>Tasks 扩展补上了这块拼图。当服务端判断一个请求是长任务时，返回一个任务句柄：</p>
+<ol>
+<li>创建：<code>tools/call</code> 响应返回 <code>CreateTaskResult</code>（<code>resultType: "task"</code>），包含 <code>taskId</code>、初始状态、TTL、建议轮询间隔</li>
+<li>轮询：客户端定期调用 <code>tasks/get(taskId)</code> 获取状态</li>
+<li>中途交互：任务进入 <code>input_required</code> 状态时，客户端通过 <code>tasks/update</code> 提交用户输入</li>
+<li>终态：<code>completed</code>（含最终结果）、<code>failed</code>（含错误）、<code>cancelled</code></li>
+</ol>
+<p>关键特性：taskId 是持久化 handle，客户端断开重连后用同一个 ID 继续轮询。任务暂停在 <code>input_required</code> 等待人类确认后继续，让工作流中的审批环节成为原生支持。服务端可通过 <code>notifications/tasks</code> 推送状态变更替代轮询。</p>
+<p>需要注意的是，Tasks 是扩展，不是核心协议变更。核心协议仍然以同步调用为基础，Tasks 为需要异步的场景提供了一条可选路径。但这条路径的生态意义是实质性的：CI/CD 管道封装、数据处理流水线、人类审批工作流、外部异步任务系统集成，都可以在 MCP 框架内完成。</p>
+<h3 id="article-section-11">2.5 扩展体系：模块化演进</h3>
+<p>新规范建立了正式的扩展机制。官方扩展用 <code>io.modelcontextprotocol/{name}</code> 标识，第三方扩展用反向域名前缀（如 <code>com.example/my-extension</code>）。扩展通过 SEP（Specification Enhancement Proposal）流程标准化。</p>
+<p>协商在能力声明中进行：客户端在每次请求的 <code>clientCapabilities.extensions</code> 中声明支持的扩展，服务端在 <code>server/discover</code> 的响应中声明自己的。双方都不支持的扩展自动降级到核心协议行为。扩展默认关闭，需要开发者显式启用（opt-in）。</p>
+<p>当前扩展生态：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>扩展</th>
+<th>类型</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tasks</td>
+<td>官方</td>
+<td>异步长任务执行</td>
+</tr>
+<tr>
+<td>Apps</td>
+<td>官方</td>
+<td>对话内嵌交互式 UI</td>
+</tr>
+<tr>
+<td>OAuth Client Credentials</td>
+<td>官方</td>
+<td>机器间认证</td>
+</tr>
+<tr>
+<td>Enterprise-Managed Authorization</td>
+<td>官方</td>
+<td>企业集中式访问控制</td>
+</tr>
+<tr>
+<td>Skills over MCP</td>
+<td>社区讨论中</td>
+<td>Agent 工作流定义的发现与消费</td>
+</tr>
+</tbody>
+</table></div>
+<p>扩展体系让 MCP 的能力边界可以不修改核心规范就扩展。一个新能力先作为实验扩展孵化，验证后通过 SEP 升级为官方扩展。这比把所有功能塞进核心协议灵活得多，也降低了规范本身的复杂度。</p>
+<h3 id="article-section-12">2.6 其他重要变化</h3>
+<p>Roots 功能（向 Server 暴露文件系统根目录）标记为 deprecated（SEP-2577），12 个月宽限期后可移除。替代方案是通过 tool 参数、resource URI 或服务端配置传递文件路径。在无状态模型下，Roots 的"客户端声明可用目录"这一交互变成了冗余开销。</p>
+<p>Result 类型系统：每个响应的 <code>result</code> 必须包含 <code>resultType</code> 字段。客户端根据结果类型选择处理路径。向后兼容：缺省视为 <code>complete</code>。</p>
+<p>错误码重组：JSON-RPC 保留的 <code>-32000</code> 到 <code>-32099</code> 区间正式分区。<code>-32000</code> 到 <code>-32019</code> 为历史遗留不再分配新码。<code>-32020</code> 到 <code>-32099</code> 由规范定义，已有 <code>HeaderMismatch</code>（<code>-32020</code>）、<code>MissingRequiredClientCapability</code>（<code>-32021</code>）、<code>UnsupportedProtocolVersion</code>（<code>-32022</code>）。</p>
+<p>分页与缓存：<code>tools/list</code> 和 <code>resources/list</code> 支持 cursor 分页。响应可带 <code>ttlMs</code>（缓存有效期）和 <code>cacheScope</code>（public/private）。服务端建议返回确定性排序，同样的工具集不变化时排序一致，直接提高 LLM prompt cache 命中率。</p>
+<p>x-mcp-header：Tool 参数可标注此属性，在 Streamable HTTP 传输中映射为 <code>Mcp-Param-{name}</code> HTTP 头。负载均衡器和 WAF（Web Application Firewall）可基于参数值路由，不需要解析 JSON body。禁止标注敏感参数。</p>
+<p>OpenTelemetry 原生支持：<code>_meta</code> 保留 <code>traceparent</code>、<code>tracestate</code>、<code>baggage</code> 三个 W3C TraceContext 标准字段用于分布式追踪。一次 Agent 操作跨多个 MCP Server 时，调用链从协议层就能串联。</p>
+<p>JSON Schema 升级到 2020-12 版本。<code>$ref</code> 不得自动解引用网络 URI（SSRF，服务器端请求伪造防护），组合关键词建议设深度和数量限制（DoS 防护）。</p>
+<hr />
+<h2 id="article-section-13">三、生产就绪的结构性变化</h2>
+<p>从第二节的技术分析到生产落地，需要理解新规范在部署架构、安全模型和兼容性三个层面的结构性要求。</p>
+<h3 id="article-section-14">3.1 部署架构：云原生就绪</h3>
+<p>旧规范的部署本质上是单机的。一个 Host 进程通过 STDIO 连接本地 MCP Server，或通过 HTTP 连一个固定实例。Session 绑定让水平扩展不可行。</p>
+<p>新规范打开的部署模式：</p>
+<p>多副本负载均衡：MCP Server 像普通 HTTP 微服务一样部署多副本，前面放 round-robin 负载均衡。<code>MCP-Protocol-Version</code>、<code>Mcp-Method</code>、<code>Mcp-Name</code> 三个标准 HTTP 头让 API Gateway 可以按方法分流（<code>tools/call</code> 走计算密集型实例，<code>resources/read</code> 走缓存层），按工具名分发，按协议版本灰度。</p>
+<p>Kubernetes 原生：无状态意味着 Pod 可随时创建销毁。HPA（Horizontal Pod Autoscaler，水平自动伸缩）直接适用。滚动更新零停机。</p>
+<p>多区域容灾：请求可路由到任意区域，全局负载均衡器按延迟路由，区域故障自动切换，不需要跨区域复制会话状态。</p>
+<p>CDN 缓存：<code>cacheScope: "public"</code> 的 <code>tools/list</code> 响应可被 CDN 或代理缓存。工具列表变化不频繁，缓存命中率高。</p>
+<h3 id="article-section-15">3.2 安全模型：六个层面</h3>
+<p>新规范的安全设计比旧版本系统化得多。</p>
+<p>协议级原则：用户同意与控制（必须明确同意所有数据访问）、数据隐私（Host 获得同意后才暴露数据）、工具安全（工具代表任意代码执行，annotations 视为不可信除非来自可信 Server）。</p>
+<p>requestState 安全：影响授权或资源访问时必须用 HMAC 或 AEAD 保护。服务端必须视为攻击者可控输入。防重放建议包含认证主体、TTL、原始请求标识符。单次使用不保证。</p>
+<p>Elicitation 安全：Form Mode 禁止收集凭证，URL Mode 用于敏感操作，客户端必须显示是哪个 Server 在请求信息。</p>
+<p>传输安全：服务端必须验证 <code>Origin</code> 头防 DNS 重绑定，本地运行应只绑定 localhost，应对所有连接实现认证。<code>X-Accel-Buffering: no</code> 头确保 SSE 流不被反向代理缓冲。</p>
+<p>JSON Schema 安全：<code>$ref</code> 默认不解引用网络 URI，组合关键词建议设复杂度限制。</p>
+<p>扩展安全：默认关闭需显式启用，第三方扩展使用自有域名前缀避免冲突。</p>
+<h3 id="article-section-16">3.3 可观测性：协议级内建</h3>
+<p><code>_meta</code> 保留三个 OpenTelemetry 标准字段（<code>traceparent</code>、<code>tracestate</code>、<code>baggage</code>）用于 W3C TraceContext 分布式追踪。<code>io.modelcontextprotocol/logLevel</code> 让客户端按请求指定日志级别，Server 日志通过 <code>notifications/message</code> 推送。响应中的 <code>ttlMs</code> 和 <code>cacheScope</code> 让缓存行为可控可追踪。</p>
+<h3 id="article-section-17">3.4 向后兼容：双时代共存</h3>
+<p>新规范定义了完整的兼容矩阵。"双时代兼容"（Dual-era）指同时支持新旧两套协议的 Server 或 Client。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>客户端</th>
+<th>服务端</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modern</td>
+<td>Modern</td>
+<td>直接工作，版本不匹配返回错误并重试</td>
+</tr>
+<tr>
+<td>Modern</td>
+<td>Legacy</td>
+<td>客户端调 <code>server/discover</code> 探测，探测失败则报错不支持（无前向升级机制）</td>
+</tr>
+<tr>
+<td>双时代</td>
+<td>Modern</td>
+<td>探测返回 modern 结果，保持 modern 模式</td>
+</tr>
+<tr>
+<td>双时代</td>
+<td>Legacy</td>
+<td>探测失败后回退到 <code>initialize</code> 握手</td>
+</tr>
+<tr>
+<td>Legacy</td>
+<td>Modern</td>
+<td>失败，旧客户端无前向机制</td>
+</tr>
+<tr>
+<td>Legacy</td>
+<td>双时代</td>
+<td>按 <code>initialize</code> 请求走 legacy 语义</td>
+</tr>
+<tr>
+<td>Legacy</td>
+<td>Legacy</td>
+<td>按旧版本工作</td>
+</tr>
+</tbody>
+</table></div>
+<p>双时代 Server 通过检测客户端开场行为选择模式：带 <code>_meta</code> 的请求走 modern 语义，<code>initialize</code> 请求走 legacy 语义，可在同一端点上并发。这让生产环境可以渐进迁移：先升级到双时代，等所有客户端迁移完再切换到 Modern-only。</p>
+<h3 id="article-section-18">3.5 生产迁移清单</h3>
+<p><strong>必须做的</strong>：</p>
+<ol>
+<li>Server 端实现 <code>server/discover</code> 方法</li>
+<li>每个请求的 <code>_meta</code> 携带 <code>protocolVersion</code> 和 <code>clientCapabilities</code></li>
+<li>移除对 <code>initialize</code> 握手和 <code>Mcp-Session-Id</code> 的依赖</li>
+<li>Server 到 Client 的请求改为 MRTR 模式</li>
+<li><code>requestState</code> 用 AEAD 或 HMAC 保护完整性</li>
+<li>Streamable HTTP 请求携带三个标准头</li>
+</ol>
+<p><strong>应该做的</strong>：</p>
+<ol>
+<li>实现双时代支持，平滑过渡</li>
+<li>确定性排序返回工具列表，提高缓存命中率</li>
+<li>响应中带 <code>ttlMs</code> 和 <code>cacheScope</code></li>
+<li>对长任务评估 Tasks 扩展</li>
+<li>实现 OpenTelemetry trace context 传播</li>
+<li>评估 Elicitation 两种模式替换旧交互方案</li>
+</ol>
+<p><strong>不该做的</strong>：</p>
+<ol>
+<li>不要再用 Roots（已废弃）</li>
+<li>不要在 Form Mode 中收集凭证</li>
+<li>不要自动解引用外部 <code>$ref</code></li>
+<li>不要假设同一连接上的请求共享上下文</li>
+<li>不要让 <code>requestState</code> 包含未加密的敏感信息</li>
+</ol>
+<hr />
+<h2 id="article-section-19">结论</h2>
+<p><strong>MCP 2026-07-28 版本做了三件结构性的事。</strong></p>
+<p><strong>第一，把协议从有状态变成无状态。</strong> 这打开了水平扩展、负载均衡、多区域容灾、Kubernetes 原生部署等全部生产级能力。MCP 可以像普通微服务一样部署了。代价是每请求的元数据开销和 <code>requestState</code> 的加密成本，对简单工具调用场景是不成比例的额外负担，但对绝大多数生产部署来说净收益为正。</p>
+<p><strong>第二，用 MRTR 替代了双向通道。</strong> 请求重试加加密状态 blob 的模式，让任意实例都能处理任意重试，兼容了无状态架构下的服务端到客户端交互需求。代价是多一轮往返延迟。</p>
+<p><strong>第三，建立了扩展体系。</strong> Tasks、Apps、Elicitation 等能力作为可选扩展存在，不污染核心协议。Tasks 扩展让异步工作流在 MCP 框架内成为可能，但这仍是扩展层面的能力，不改变核心协议的同步性质。</p>
+<p>结合协议捐赠给 Linux Foundation 和主流厂商的支持，MCP 正在从"Anthropic 的工具协议"走向"行业中性的 AI 工具调用标准"。这个方向上，无状态化和扩展体系是两块关键的架构基石。</p>
+<p>下一步值得盯的是 Skills over MCP：如果 Agent 工作流定义可以通过 MCP 标准发现和消费，可能催生 Agent 生态的标准化能力市场。</p>
+<hr />
+<p><em>参考来源：MCP 官方规范 <a href="http://modelcontextprotocol.io/specification/2026-07-28%E3%80%81SEP-2322%EF%BC%88MRTR%EF%BC%89%E3%80%81Tasks" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io/specification/2026-07-28、SEP-2322（MRTR）、Tasks</a> 扩展文档 <a href="http://modelcontextprotocol.io/extensions/tasks/overview%E3%80%82%E6%95%B0%E6%8D%AE%E6%88%AA%E6%AD%A2" target="_blank" rel="noopener noreferrer">modelcontextprotocol.io/extensions/tasks/overview。数据截止</a> 2026 年 7 月 29 日。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施》，Locsic，2026-07-29，https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施》，Locsic，2026-07-29，https://locsic.com/zh/thinking/mcp-2026-spec-major-revision/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/deepseek-harness-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>25 分钟阅读</span></span>
+                <strong>DeepSeek Harness 架构设计分析：当「一切皆插件」从口号变成源码</strong>
+                <em>DSH 开源后的源码级架构分析。九个架构决策指向一个判断：DSH 在建 Agent 操作系统层。但这个操作系统只会执行不会学习——架构提供了进化的全部接口，反馈回路却是空的。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/anthropic-s1-prospectus-analysis/">
+                <span class="related-card-meta"><time datetime="2026-10-27">2026-10-27</time><span>67 分钟阅读</span></span>
+                <strong>Anthropic 招股书解读：经营已转盈，下一关是算力兑现</strong>
+                <em>Anthropic 的 Form S-1 显示：2026 年二季度公司实现 GAAP 经营盈利 9.74 亿美元，上半年收入 162.86 亿美元、约为上年同期 14 倍。本文拆解收入结构、盈利质量、现金流与 2656 亿美元量级的算力承诺，说明为何不能把它当普通订阅软件公司估值，并给出估值推演的四个前提与下一份修订披露的验证清单。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/anthropic-ipo-circular-ledger/">
+                <span class="related-card-meta"><time datetime="2026-09-14">2026-09-14</time><span>20 分钟阅读</span></span>
+                <strong>九千亿美元的循环账本：Anthropic 上市落定</strong>
+                <em>11 月 19 日，Anthropic 挂牌纳斯达克，发行价 83 美元。IPO 加私募募约 1073 亿美元，绿鞋全额执行后合计约 1195 亿，超过 SpaceX 最终结算的 862 亿，为史上最大 IPO。本站 9 月稿预期估值 2 万亿、募资最高 1000 亿。结果：估值定在七五折，溢价两日从 34% 收窄到 7%，未破发；募资破纪录；招股书把循环账摊得更极端：9009 亿美元算力承诺、照付不议、延伸到 2045 年，供应商与股东名单高度重合。技术侧，「不参与价格竞争」两个月内改写为跟随降价。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepseek-harness-composability-first/">
+                <span class="related-card-meta"><time datetime="2026-08-18">2026-08-18</time><span>55 分钟阅读</span></span>
+                <strong>定律先于代码：DeepSeek Harness 的可组合性设计论</strong>
+                <em>「可组合性优先」的理论提炼：一条元约束、八个维度、十二条设计论题、五族可移植的律。DSH 不是靠缩小组合空间获得可预测，而是把每个组合维度代数化。多数团队不必 fork——律可以整族抄走，本文给出收割清单与三条路决策树。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/amd-helios-supernode-analysis/"><span>上一篇</span><strong>AMD Helios 超节点拆解：用以太网做 Scale-Up，能不能撼动 NVLink 的城墙？</strong></a><a href="/zh/thinking/eda-infrastructure-planning-guide/"><span>下一篇</span><strong>给 EDA 工程师配服务器：一份被 80% 的人配错的硬件指南</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">MCP</span><span class="tag">AI infrastructure</span><span class="tag">protocol</span><span class="tag">Anthropic</span><span class="tag">Linux Foundation</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、新规范全貌</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 MCP 的定位</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 架构：Client-Host-Server 三层</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 设计原则</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.4 消息与模式</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>二、关键变化的深入分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.1 无状态化：协议的底层重写</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.2 MRTR：请求重试替代双向通道</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.3 Elicitation：结构化人机交互</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.4 Tasks 扩展：异步长任务</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.5 扩展体系：模块化演进</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>2.6 其他重要变化</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>三、生产就绪的结构性变化</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.1 部署架构：云原生就绪</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.2 安全模型：六个层面</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.3 可观测性：协议级内建</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>3.4 向后兼容：双时代共存</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>3.5 生产迁移清单</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>结论</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-07-29</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

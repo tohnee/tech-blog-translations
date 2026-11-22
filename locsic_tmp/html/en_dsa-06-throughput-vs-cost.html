@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Throughput Up 20%, Why Might Cost Rise? — Locsic</title>
+  <meta name="description" content="The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Throughput Up 20%, Why Might Cost Rise? — Locsic" />
+  <meta property="og:description" content="The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/dsa-06-throughput-vs-cost/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-06-throughput-vs-cost/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Throughput Up 20%, Why Might Cost Rise? — Locsic" />
+  <meta name="twitter:description" content="The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-06-throughput-vs-cost/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/dsa-06-throughput-vs-cost/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-06-throughput-vs-cost/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-06-throughput-vs-cost/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-06-throughput-vs-cost/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/dsa-06-throughput-vs-cost/"},"headline":"Throughput Up 20%, Why Might Cost Rise?","description":"The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints.","image":["https://locsic.com/media/articles/dsa-06-throughput-vs-cost/en-cover-site.png","https://locsic.com/media/articles/dsa-06-throughput-vs-cost/en-fig1-reversal.png","https://locsic.com/media/articles/dsa-06-throughput-vs-cost/en-fig2-curve.png"],"inLanguage":"en","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["https://docs.vllm.ai/en/stable/benchmarking/cli/","https://github.com/deepseek-ai/DeepGEMM-Ascend"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/dsa-06-throughput-vs-cost/","datePublished":"2026-10-08T09:31:18.702Z","dateModified":"2026-10-08T15:26:08.374Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Throughput Up 20%, Why Might Cost Rise?","item":"https://locsic.com/thinking/dsa-06-throughput-vs-cost/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/dsa-06-throughput-vs-cost/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-06-throughput-vs-cost/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-06-throughput-vs-cost/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Throughput Up 20%, Why Might Cost Rise?</h1>
+        <p class="detail-summary js-detail-summary">The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints. Kernel throughput is not service capacity: at one configuration, tokens 64 → 256 move MegaMoE from 266 to 659 TFLOPS. In this piece’s constructed example, the option 20% cheaper in resources with 20% higher raw throughput costs about 5.6% more per unit of effective output, with the break-even line near a 63.3% compliant share; one-time investment and recurring maintenance enter the payback period.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>Thinking</span><span>27 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="fb517d2262b76408d421db28a812ac216031511788018e445aecfaaceaca3991"><figure class="detail-cover"><img src="/media/articles/dsa-06-throughput-vs-cost/en-cover-site.png" alt="Throughput Up 20%, Why Might Cost Rise?" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-06-throughput-vs-cost/image.locsic-cdc7e4b30b01b4f5-640.webp 640w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-cdc7e4b30b01b4f5-960.webp 960w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-cdc7e4b30b01b4f5-1440.webp 1440w, /media/articles/dsa-06-throughput-vs-cost/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">From kernel throughput to service capacity to effective output</h2>
+<blockquote>
+<p><strong>Abstract</strong>: The unit for comparing performance is not how many tokens per second a device processes, but how much effective work each unit of cost completes under the same business constraints.</p>
+<ul>
+<li><strong>Kernel throughput is not service capacity</strong>: with the same configuration, tokens 64 → 256 move MegaMoE from 266 to 659 TFLOPS;</li>
+<li><strong>Cost can reverse</strong>: in this piece’s constructed example, B is 20% cheaper in resources with 20% higher raw throughput, yet costs about 5.6% more per unit of effective output; the break-even line sits near a 63.3% compliant share;</li>
+<li><strong>Count the whole bill</strong>: one-time investment and recurring maintenance enter the payback period, and each part’s technical choices land on different cost lines.</li>
+</ul>
+</blockquote>
+<p>The first five parts counted the technical ledger: resources, layouts, communication, attention, correctness. This part counts the economic one and puts the technical choices back into service objectives. Before counting, two questions must be settled: what unit to compare with, and what “throughput” refers to at each layer.</p>
+<p>The conclusion first: <strong>the unit of performance comparison is not tokens per second per device, but how much effective work per unit of cost under the same business constraints.</strong></p>
+<hr />
+<h3 id="article-section-2">1. Align the Metric Definitions First</h3>
+<p>Before comparing, confirm both sides measure the same thing. Take the client-side measurement definitions of the <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/" target="_blank" rel="noopener noreferrer">vLLM benchmark documentation</a>:</p>
+<ul>
+<li><strong>TTFT</strong>: time from sending the request to receiving the first streamed output;</li>
+<li><strong>TPOT</strong>: per-request average per-token latency, excluding the first token;</li>
+<li><strong>ITL</strong>: the interval between two consecutive streamed outputs.</li>
+</ul>
+<p>All three are called “latency,” but their windows and exclusions differ. If one streamed output carries multiple tokens, ITL and TPOT are not interchangeable. The vLLM documentation itself warns: metric terminology across benchmark tools is not standardized; compare measurement points and formulas, not names.</p>
+<hr />
+<h3 id="article-section-3">2. Kernel Throughput Is Not Service Capacity</h3>
+<p>The deeper problem: these metrics measure service-layer outcomes, while requests pass through one more conversion before becoming the shapes operators actually process.</p>
+<ul>
+<li><strong>Request length</strong> decides prefill computation and KV volume;</li>
+<li><strong>the arrival process</strong> decides queuing and bursts;</li>
+<li><strong>batching and expert routing</strong> decide the input rows of matrix multiplications. For a fixed model layer, N and K are set by that layer’s feature dimensions and matrix definitions and do not change with request volume; what batching and routing actually change is the input rows, in MoE the m_i each expert group receives. Part 2 computed how directly rows change the throughput a kernel can reach.</li>
+<li><strong>KV cache capacity</strong> decides whether new requests can still be admitted.</li>
+</ul>
+<p>So, <strong>kernel throughput is a number measured at a fixed shape; service capacity must be measured end to end under given request lengths, arrival process, scheduling, and cache conditions.</strong> Intra- and inter-batch interactions, queuing, scheduling, KV capacity, and caching all pull capacity away from any simple weighting of kernel numbers.</p>
+<p>This is not abstract. In MegaMoE’s official benchmarks, holding the configuration fixed (96 experts, hidden 7168) and raising only the token count from 64 to 256 moves compute throughput from 266 to 659 TFLOPS (<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>; the table does not mark a precision configuration). The kernel’s “throughput” is itself a function of token volume. Treating kernel peak as service capacity assumes the service’s shape forever stays at the benchmark point.</p>
+<hr />
+<h3 id="article-section-4">3. Cost Reversal and the Break-even Line</h3>
+<p>With definitions settled, the full account can be computed. All numbers below are hypothetical and correspond to no hardware quotation. Two options serve the same business at the same quality requirement:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align:right">Option A</th>
+<th style="text-align:right">Option B</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total running cost per hour</td>
+<td style="text-align:right">100 yuan</td>
+<td style="text-align:right">80 yuan</td>
+</tr>
+<tr>
+<td>Raw output throughput</td>
+<td style="text-align:right">10,000 Token/s</td>
+<td style="text-align:right">12,000 Token/s</td>
+</tr>
+<tr>
+<td>Token share from compliant requests</td>
+<td style="text-align:right">95%</td>
+<td style="text-align:right">60%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Define “compliant” first.</strong> A request is compliant only if it meets both the task’s quality requirement and the preset latency requirement. Sum the tokens output by compliant requests and divide by the same observation window: the compliant output, called “effective output” below. Failed and timed-out requests still consume resources and enter running costs and request statistics; they do not disappear for being non-compliant.</p>
+<p>Two notes:</p>
+<ul>
+<li>Effective output here is token-weighted and is not the same quantity as the request-counted goodput in benchmark tools.</li>
+<li>The third row is a <strong>token share</strong>, not a request share. With varying request lengths the two cannot be freely converted. The quality threshold is set by task agreement; there is no universal default.</li>
+</ul>
+<p><strong>Now the arithmetic.</strong> On the first two rows alone, B is cheaper with 20% higher throughput. Add the third row: effective outputs are Q_A = 9,500 Token/s and Q_B = 7,200 Token/s. Running cost per million effective tokens:</p>
+<ul>
+<li>C_A = 100 ÷ (9,500 × 3,600) × 10⁶ ≈ 2.92 yuan</li>
+<li>C_B = 80 ÷ (7,200 × 3,600) × 10⁶ ≈ 3.09 yuan</li>
+</ul>
+<p>The conclusion reverses: B’s resources cost 20% less, raw throughput is 20% higher, yet per-unit running cost on effective output is about 5.6% higher.</p>
+<p>The example proves nothing about which hardware is better; the numbers are constructed. What it proves: before comparing, you must define what output counts as completing the task. The correctness question of Part 5 enters the cost formula directly through the “compliant share” variable.</p>
+<p><strong>The break-even line.</strong> The example pushes one step further. Holding A’s cost and compliant share fixed, B matches A’s unit cost when its effective output reaches 80 × 9,500 ÷ 100 = 7,600 Token/s, which is about 63.3% of its 12,000 Token/s raw throughput. So 63.3% is this example’s break-even line:</p>
+<ul>
+<li>Reaching exactly 63.3% is only parity; above it, B gains the per-unit running-cost advantage.</li>
+<li>The line compares running costs only, excluding one-time investment.</li>
+<li>It moves with the two options’ cost ratio and throughput ratio; new quotations demand recomputation.</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-06-throughput-vs-cost/en-fig1-reversal.png" alt="Figure 1 The cost-reversal example: B leads on raw throughput and resource cost, A overtakes on effective output, at 2.92 versus 3.09 yuan per million effective tokens (constructed)" loading="lazy" decoding="async" width="2550" height="880" srcset="/media/articles/dsa-06-throughput-vs-cost/image.locsic-8ba51193906ec994-640.webp 640w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-8ba51193906ec994-960.webp 960w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-8ba51193906ec994-1440.webp 1440w, /media/articles/dsa-06-throughput-vs-cost/en-fig1-reversal.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 1 The cost-reversal example: B leads on raw throughput and resource cost, A overtakes on effective output, at 2.92 versus 3.09 yuan per million effective tokens (constructed)</figcaption></figure>
+<hr />
+<h3 id="article-section-5">4. From Single Points to Load Curves</h3>
+<p>The example used single points; the real object of comparison is a load curve. “Load” itself must first be defined through tool parameters. The relevant vLLM semantics:</p>
+<ul>
+<li><strong><code>--request-rate</code></strong>: a finite value means controlled arrival load, Poisson by default; <code>inf</code> means full-concurrency stress. The two measure different things; capacity questions take the finite rate.</li>
+<li><strong><code>--burstiness</code></strong>: effective only under finite rates, tuning arrival volatility with a Gamma distribution. 1.0 is plain Poisson; lower is burstier; higher is more uniform.</li>
+</ul>
+<p><strong>How to draw the curve.</strong> Raise the arrival rate step by step; at each tier record raw throughput, compliant throughput, TTFT and generation-latency distributions, and timeout and failure ratios. Watch the segment where non-compliance turns from sporadic events into systematic ones. What deserves comparison is the effective output stably sustained within the compliant range.</p>
+<p><strong>Do not miss client-side queuing.</strong> <code>--max-concurrency</code> caps the client’s in-flight requests to simulate backpressure, but it also moves queuing to the client: a request first waits for a concurrency slot, and after being sent the server may respond quickly. Looking only at post-send TTFT misses that wait. The documentation provides two metrics for this:</p>
+<ul>
+<li><code>client_queue_time</code>: time spent waiting for the client’s concurrency slot;</li>
+<li><code>e2el_including_client_queue</code>: under finite rates, the end-to-end duration counted from the moment the request should have started under the arrival plan, including client queuing.</li>
+</ul>
+<p>Put both into the comparison table. Otherwise two options’ “similar TTFT” may only mean one hides its waiting on the client. This is a note on measurement semantics, not a measured conclusion about any specific system.</p>
+<p><strong>Where the operating point sits is a business decision, not an engineering default.</strong> If throughput has entered its plateau and latency requirements are loose, the operable range can extend toward peak; as latency tightens or the cost of drops rises, the operating point moves forward. Headroom follows business volatility and recovery objectives, with no universal ratio. Leaving no headroom squeezes the room for absorbing bursts and recovering from failures. Volatility can be absorbed by capacity or traded against with short queuing, but both have limits.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-06-throughput-vs-cost/en-fig2-curve.png" alt="Figure 2 Load curves and the operable range: throughput plateaus, compliant throughput varies with load; as latency requirements tighten, the operating point moves forward (illustrative)" loading="lazy" decoding="async" width="2550" height="1510" srcset="/media/articles/dsa-06-throughput-vs-cost/image.locsic-c86b27993b966b93-640.webp 640w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-c86b27993b966b93-960.webp 960w, /media/articles/dsa-06-throughput-vs-cost/image.locsic-c86b27993b966b93-1440.webp 1440w, /media/articles/dsa-06-throughput-vs-cost/en-fig2-curve.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 2 Load curves and the operable range: throughput plateaus, compliant throughput varies with load; as latency requirements tighten, the operating point moves forward (illustrative)</figcaption></figure>
+<hr />
+<h3 id="article-section-6">5. Preconditions for Comparability: Consistency and Caching</h3>
+<p>Two consistencies must hold when comparing curves:</p>
+<ol>
+<li><strong>Workload consistency</strong>: the same request set, the same order and prefix distribution, the same cache policy (both from a clean start, or both warmed to their steady states). Both sides being “cold-started” does not automatically mean comparable, since public-prefix hits can occur inside a single run. What is controlled is these variables themselves, not a one-line label of “cold start” or “warm cache.”</li>
+<li><strong>Consistency of metric definitions and timing windows</strong>: numbers from cold and warm caches, or from different precision configurations, do not go into one table.</li>
+</ol>
+<p><strong>Caching deserves separate treatment.</strong> The vLLM documentation warns that repeated benchmarks against the same server may reuse prefix cache and inflate measured throughput. The right move is not to disable caching wholesale but to evaluate twice:</p>
+<ul>
+<li><strong>Controlled comparison</strong>: both sides under identical cache conditions, isolating the implementation difference;</li>
+<li><strong>Business replay</strong>: keeping the real repeated-prefix distribution, assessing the cache’s actual business benefit.</li>
+</ul>
+<p>A system serving mostly repeated document QA and one whose prompts almost never repeat should not share a cache-hit assumption. Using the former’s throughput to argue the latter’s procurement books someone else’s prefix-reuse gains as your own.</p>
+<hr />
+<h3 id="article-section-7">6. Beyond Running Costs: One-time Investment and Recurring Maintenance</h3>
+<p>Half the economic ledger is often missed: the spending that never appears on the hourly bill. It comes in two classes:</p>
+<ul>
+<li><strong>One-time investment</strong>: first-migration adaptation (layout conversion, pipeline rearrangement, interface hookup) and first acceptance (the workload of Part 5’s verification path).</li>
+<li><strong>Recurring maintenance</strong>: combination regression after version upgrades (Part 7), daily operations, and failure losses. These enter the period’s total cost or net savings as they occur; they are neither double-counted with one-time investment nor treated as pay-once-and-done.</li>
+</ul>
+<p><strong>The payback formula.</strong></p>
+<ul>
+<li>Payback period = one-time investment ÷ net savings per period</li>
+<li>Net savings per period = the two options’ running-cost difference − the difference in their extra maintenance costs (amortized to the period)</li>
+</ul>
+<p>The preconditions: equal task volume, equal compliance requirements, comparable time windows. Costs already counted in running costs are not deducted again from the maintenance difference. Net savings must be positive: if the new option’s net savings under these conditions is zero or negative, for instance higher running cost with lower effective output, it cannot recover the one-time investment. This piece gives the frame and fills in no numbers; substitute real quotations and loads, and the conclusion comes out by itself.</p>
+<p><strong>Which cost line each part’s technical choices land on:</strong></p>
+<ul>
+<li>Part 2’s layout conversion: on per-layer activations, it enters every request’s running time;</li>
+<li>Part 3’s padding and overlap quality: decides how much effective throughput the same bandwidth yields;</li>
+<li>Part 4’s supply line, the path moving KV data from device memory into the Cube core: decides attention latency and reachable batch sizes;</li>
+<li>Part 5’s verification path: a one-time investment that also shapes running cost through the compliant share;</li>
+<li>Part 7’s version upgrades: each demands a fresh round of regression testing.</li>
+</ul>
+<hr />
+<h3 id="article-section-8">Conclusion</h3>
+<p>This comparison method points at no particular hardware’s superiority; it changes which questions to ask:</p>
+<ul>
+<li>kernel throughput varies with shape;</li>
+<li>service capacity must be measured end to end under given conditions;</li>
+<li>procurement compares the running cost per unit of effective output under a given load and compliance requirement, and whether and how quickly the one-time investment is recovered.</li>
+</ul>
+<p>Part 7, the final part of the series, raises the view one more level: how to judge whether the ecosystem this wave of open source is building is truly accumulating, or merely releasing.</p>
+<hr />
+<p><strong>Sources and computation notes</strong>: This piece is based on vLLM public documentation, the DeepGEMM README, and this piece’s constructed examples, fact-checked as of October 7, 2026.</p>
+<ul>
+<li>The definitions of TTFT, TPOT, and ITL; the prefix-cache warning; the “metric terminology is not standardized; compare measurement points and formulas” note; and the semantics of <code>--request-rate</code>, <code>--burstiness</code>, <code>--max-concurrency</code>, <code>client_queue_time</code>, and <code>e2el_including_client_queue</code> (including its schedule-relative meaning) come from the <a href="https://docs.vllm.ai/en/stable/benchmarking/cli/" target="_blank" rel="noopener noreferrer">vLLM benchmark documentation</a> (stable page; the document itself carries no version number, and the field names follow that version).</li>
+<li>MegaMoE’s two data points under one configuration (96 experts, hidden 7168; tokens 64 → 256; throughput 266.4 → 659.2 TFLOPS) come from the <a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>, official results; the table does not mark a precision configuration, and no extrapolation to other shapes is implied.</li>
+<li>Section 3’s example and break-even derivation (100 vs 80 yuan; 10,000 vs 12,000 Token/s; 95% vs 60%; 2.92 vs 3.09 yuan; about 5.6%; about 63.3%; about 7,600 Token/s) are this piece’s constructed data and algebra, corresponding to no hardware quotation.</li>
+<li>The definition of compliant tokens, the split between one-time and recurring investment, and the payback frame are this piece’s judgment framework. No specific payback numbers are given.</li>
+</ul>
+<p>No hardware measurements were made. This is Part 6 of the DeepSeek Ascend open-source series.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/dsa-06-throughput-vs-cost/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/dsa-06-throughput-vs-cost/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Throughput Up 20%, Why Might Cost Rise?&quot;, Locsic, 2026-10-08, https://locsic.com/thinking/dsa-06-throughput-vs-cost/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Throughput Up 20%, Why Might Cost Rise?&quot;, Locsic, 2026-10-08, https://locsic.com/thinking/dsa-06-throughput-vs-cost/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 min read</span></span>
+                <strong>What Is DeepSeek Actually Migrating?</strong>
+                <em>If you understand migration as “load the weights, run generation,” you cannot explain why this open-source batch exists. One inference batches first, then computes layer by layer: within each layer, the indexer picks context positions and sparse attention reads KV by the index; then routing, dispatch, grouped GEMM, and combine complete the expert computation; beyond API compatibility, the scaling-factor arrangement, in-kernel pipelines, and synchronization still need Ascend-specific adaptation. This piece settles the two ledgers (37B activated per token, 671B resident service-wide) and draws the reuse/redo boundary.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 min read</span></span>
+                <strong>Why Does MoE Get Stuck on Communication?</strong>
+                <em>Measuring MoE communication by GB/s alone is not enough; four things must be tested separately: bandwidth, declining monotonically across the official five tiers from EP8 to EP128; padding, with alignment padding in this piece’s constructed example tripling processed slots; load, where a synchronous stage’s duration is set by the last device to finish; and overlap, whose gains depend on dependency structure and resource contention, measured by putting device streams, communication streams, and host-side issue/wait on one timeline.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-02-api-layout-shapes/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>29 min read</span></span>
+                <strong>Same API, Why Can’t It Be Dropped In Directly?</strong>
+                <em>API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed separately. On Ascend, UE8M0 scaling factors are packed pairwise into int16, so mathematically equivalent computation needs a different in-memory arrangement. Under the same N and K, M=128 and M=4096 reach 549 and 861 TFLOPS. This piece also constructs a counterexample: kernel time down 30%, the whole segment 5% slower; evaluation should compare what can be handed downstream directly.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-04-flashmla-supply-line/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>31 min read</span></span>
+                <strong>Why Is FlashMLA Fast?</strong>
+                <em>FlashMLA’s official 410/360 TFLOPS are sparse attention results measured under their own declared workload conditions. Behind them sit three kinds of arrangement: compute less, sparse selection reducing the attention items per query; move less, on-chip tiling and accumulation cutting intermediate round trips, where the online softmax state lives; pack tighter, the execution pipeline (64-head grouping, 1C2V, the UB-transfer supply line) deciding how fast the work completes. Each has its conditions; after the input shape changes, performance cannot be inferred from peak utilization.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/dsa-07-ecosystem-maturity/"><span>Newer</span><strong>How Do You Judge Whether a Cross-Platform Ecosystem Is Truly Mature?</strong></a><a href="/thinking/dsa-05-correctness-layers/"><span>Older</span><strong>Why Can “It Runs” Still Be Wrong?</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>From kernel throughput to service capacity to effective output</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. Align the Metric Definitions First</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. Kernel Throughput Is Not Service Capacity</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>3. Cost Reversal and the Break-even Line</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>4. From Single Points to Load Curves</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>5. Preconditions for Comparability: Consistency and Caching</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>6. Beyond Running Costs: One-time Investment and Recurring Maintenance</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Conclusion</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

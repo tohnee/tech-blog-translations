@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment — Locsic</title>
+  <meta name="description" content="DL 394 Gen 12, Alletra MPX 10000 MCP-native storage, GreenLake full-stack software, Cray technology repurposed. Six equipment gaps. 2027 will tell." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment — Locsic" />
+  <meta property="og:description" content="DL 394 Gen 12, Alletra MPX 10000 MCP-native storage, GreenLake full-stack software, Cray technology repurposed. Six equipment gaps. 2027 will tell." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/hpe-discover-2026-ai-factory/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hpe-discover-2026-ai-factory/en-fig-ai-factory-architecture.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="HPE" />
+  <meta property="article:tag" content="AI infrastructure" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="data center" />
+  <meta property="article:tag" content="agentic AI" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment — Locsic" />
+  <meta name="twitter:description" content="DL 394 Gen 12, Alletra MPX 10000 MCP-native storage, GreenLake full-stack software, Cray technology repurposed. Six equipment gaps. 2027 will tell." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hpe-discover-2026-ai-factory/en-fig-ai-factory-architecture.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/hpe-discover-2026-ai-factory/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hpe-discover-2026-ai-factory/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hpe-discover-2026-ai-factory/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hpe-discover-2026-ai-factory/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/hpe-discover-2026-ai-factory/"},"headline":"Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment","description":"DL 394 Gen 12, Alletra MPX 10000 MCP-native storage, GreenLake full-stack software, Cray technology repurposed. Six equipment gaps. 2027 will tell.","image":["https://locsic.com/media/articles/hpe-discover-2026-ai-factory/en-fig-ai-factory-architecture.png","https://locsic.com/media/articles/hpe-discover-2026-ai-factory/en-fig-mcp-data-path.png","https://locsic.com/media/articles/hpe-discover-2026-ai-factory/en-fig-cray-lineage.png"],"inLanguage":"en","keywords":"HPE, AI infrastructure, networking, data center, agentic AI, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://hpe.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/hpe-discover-2026-ai-factory/","datePublished":"2026-06-18T10:15:07.639Z","dateModified":"2026-06-18T10:22:07.160Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment","item":"https://locsic.com/thinking/hpe-discover-2026-ai-factory/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/hpe-discover-2026-ai-factory/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hpe-discover-2026-ai-factory/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hpe-discover-2026-ai-factory/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment</h1>
+        <p class="detail-summary js-detail-summary">DL 394 Gen 12, Alletra MPX 10000 MCP-native storage, GreenLake full-stack software, Cray technology repurposed. Six equipment gaps. 2027 will tell.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-18</span><span>Thinking</span><span>21 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="031cba3524d924e7752c34591b380cdc5e6babdb54c20fed267f417d3cfe15f3"><h2 id="article-section-1">Deconstructing the HPE AI Factory: The Integration Experiment of Compute, Storage, Software, and Cray</h2>
+<p>At HPE Discover in June 2026, CEO Antonio Neri said:</p>
+<p>"An AI factory does one thing: convert electrical power into tokens."</p>
+<p>This reframes AI infrastructure from "data center" to "factory" — an industrial system with input (electricity), output (tokens), yield rates (utilization), and production lines (the four layers of compute–network–storage–software).</p>
+<p>But a factory needs equipment. What equipment did HPE announce at Discover 2026? Which is genuinely new and which is repackaged? Where is Cray's supercomputing legacy in all this? This article takes the AI factory's equipment landscape apart, layer by layer.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hpe-discover-2026-ai-factory/en-fig-ai-factory-architecture.png" alt="AI Factory Four-Layer Architecture" loading="lazy" decoding="async" width="2700" height="1850" srcset="/media/articles/hpe-discover-2026-ai-factory/image.locsic-e89607550b5502ab-640.webp 640w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-e89607550b5502ab-960.webp 960w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-e89607550b5502ab-1440.webp 1440w, /media/articles/hpe-discover-2026-ai-factory/en-fig-ai-factory-architecture.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Factory Four-Layer Architecture</figcaption></figure>
+<h2 id="article-section-2">The Four-Layer Architecture of the AI Factory</h2>
+<p>At Discover 2026, HPE divided the AI factory into four deployment tiers and four technology layers.</p>
+<p><strong>Deployment tiers</strong> (from largest to smallest):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Scenario</th>
+<th>Typical Customer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sovereign</td>
+<td>National-scale AI infrastructure</td>
+<td>Government, defense, research institutions</td>
+</tr>
+<tr>
+<td>Service Provider</td>
+<td>Public cloud / AI inference service providers</td>
+<td>Vultr, CoreWeave, emerging GPU clouds</td>
+</tr>
+<tr>
+<td>Enterprise</td>
+<td>Private cloud AI</td>
+<td>Large enterprises, finance, healthcare</td>
+</tr>
+<tr>
+<td>Edge</td>
+<td>Distributed inference</td>
+<td>Branch offices, factories, retail stores</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Technology layers</strong>: Compute → Network → Storage → Software. We'll deconstruct each layer below.</p>
+<hr />
+<h2 id="article-section-3">The Compute Layer: From General-Purpose Servers to AI Factory Production Lines</h2>
+<h3 id="article-section-4">ProLiant DL 394 Gen 12: The Agent-Dedicated Server</h3>
+<p>The only entirely new compute product announced at Discover 2026. HPE officially positions it as "purpose-built for agentic AI and long-context workloads."</p>
+<p>The design intent behind this server is clear: AI agent workloads differ from traditional enterprise applications — they need to handle long contexts (hundreds of thousands of tokens of conversation history), require frequent vector retrieval, and demand multi-model coordination (a single agent might call three models simultaneously). This means data movement between CPU and GPU is more intensive than in traditional inference, requiring higher memory bandwidth.</p>
+<p>The "394" model number in the ProLiant family is a new sequence — the existing DL 360 (1U general-purpose), DL 380 (2U general-purpose), and DL 580 (4U multi-socket) don't include this model. HPE has opened a new product line dedicated to agent workloads.</p>
+<p><strong>Unpublished specifications</strong>: CPU model, GPU slot count, maximum memory, power consumption, liquid cooling support — none of these critical parameters were disclosed in the public coverage of Discover 2026. This is an information gap. In contrast, the Dell PowerEdge XE9680 (8 GPU slots) and Supermicro GPU SuperServer both published complete spec sheets at their respective launches.</p>
+<h3 id="article-section-5">Private Cloud AI: Multi-Node Inference at 256 GPUs</h3>
+<p>HPE's "Private Cloud AI" is not a single server but a pre-integrated AI platform. The most critical performance claims at Discover 2026:</p>
+<ul>
+<li><strong>Training GPU requirements reduced to one-quarter of the previous-generation Blackwell platform</strong></li>
+<li><strong>Inference cost reduced to one-tenth per million tokens</strong></li>
+<li><strong>Supports 256 GPUs across multiple nodes for inference</strong></li>
+<li><strong>Unified API gateway</strong>: a single interface to access frontier models (GPT, Claude, Gemini) and open-source models (Llama, DeepSeek)</li>
+<li><strong>Shared cache</strong>: reduces the cost of generating the first token</li>
+</ul>
+<p>What does "training GPU needs reduced to one-quarter" mean? If a task previously required 1,024 GPUs, it might now only need 256. This 4× efficiency gain is not HPE magic — HPE doesn't make its own GPUs; it uses NVIDIA's chips. The generational efficiency leap is NVIDIA's engineering achievement (Blackwell to Rubin). What HPE does is system-level integration optimization: network topology that reduces waiting, storage latency that eases I/O bottlenecks, liquid cooling that improves stability. These are marginal improvements, not the source of the 4× gain.</p>
+<h3 id="article-section-6">NVIDIA AI Computing by HPE: Hyperscale Delivery</h3>
+<p>HPE doesn't make its own GPUs, but it can rack and deliver NVIDIA's latest GPU systems. The case study at Discover 2026: cloud service provider Vultr deployed GB300 NVL72 systems through the "NVIDIA AI Computing by HPE" product portfolio, integrating NVIDIA Spectrum-X Ethernet and HPE liquid cooling technology.</p>
+<p>This case illustrates that HPE's role in large-scale AI cluster delivery is "systems integrator + infrastructure operations provider" — NVIDIA supplies the chips and networking; HPE supplies the servers, liquid cooling, operations software, and delivery capability.</p>
+<p>This role overlaps with Dell and Supermicro. The difference is that HPE also brings GreenLake's consumption-based model and Juniper's networking capabilities — Dell doesn't have Juniper; Supermicro doesn't have Mist AI.</p>
+<h3 id="article-section-7">Gaps in the Compute Layer</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Gap</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DL 394 Gen 12 full specs not published</td>
+<td>Customers can't directly benchmark against Dell XE9680, Supermicro</td>
+</tr>
+<tr>
+<td>Standard ProLiant Gen 12 full line</td>
+<td>Discover only showcased the 394; Gen 12 updates for other models (360/380/580) were not mentioned</td>
+</tr>
+<tr>
+<td>GPU dependency on NVIDIA</td>
+<td>HPE has no proprietary AI accelerator chip; product pricing power and differentiation are constrained</td>
+</tr>
+<tr>
+<td>AMD/Intel AI accelerator support</td>
+<td>No mention in public coverage of support for AMD Instinct or Intel Gaudi</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-8">The Storage Layer: Alletra MPX 10000</h2>
+<h3 id="article-section-9">A New Storage Paradigm?</h3>
+<p>The Alletra MPX 10000 was already announced before Discover 2026 (China debut in May 2026), but at Discover it was repositioned as "the storage layer of the AI factory."</p>
+<p>Core specifications:</p>
+<ul>
+<li><strong>Fully disaggregated architecture</strong>: compute nodes (storage controllers) and data nodes (disk/SSD shelves) separated, independently scalable</li>
+<li><strong>Native file + object unification</strong>: a single system simultaneously supports POSIX file access and S3 object access, no need for two storage pools</li>
+<li><strong>Inline data intelligence</strong>: metadata (tags, classifications, entities) extracted in real time at data ingest, no additional indexing service required</li>
+<li><strong>Native MCP protocol</strong>: AI agents can directly retrieve data from storage via MCP (Model Context Protocol)</li>
+<li><strong>NVIDIA-Certified Storage</strong>: validated through the NVIDIA-Certified Storage program</li>
+<li><strong>100% data availability guarantee</strong></li>
+</ul>
+<p>HPE claims 7–12× faster "time to value" compared to DIY environments — the context for this metric is that traditional enterprise storage requires months of configuration and tuning before going into production; the Alletra MPX is ready out of the box.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hpe-discover-2026-ai-factory/en-fig-mcp-data-path.png" alt="MCP Data Access Path: Traditional 3-Hop vs MCP 1-Hop, ~60% Lower Latency" loading="lazy" decoding="async" width="2700" height="1150" srcset="/media/articles/hpe-discover-2026-ai-factory/image.locsic-379097661b1d9d50-640.webp 640w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-379097661b1d9d50-960.webp 960w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-379097661b1d9d50-1440.webp 1440w, /media/articles/hpe-discover-2026-ai-factory/en-fig-mcp-data-path.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MCP Data Access Path: Traditional 3-Hop vs MCP 1-Hop, ~60% Lower Latency</figcaption></figure>
+<h3 id="article-section-10">Why Native MCP Protocol Support Matters</h3>
+<p>MCP (Model Context Protocol) is an open protocol launched by Anthropic that enables AI applications to access external data sources in a standardized way. The Alletra MPX 10000 natively supports MCP at the storage layer, meaning AI agents don't need to go through an intermediate application layer to access data — they can retrieve directly from storage.</p>
+<p>This is a significant architectural shift. The traditional data access path is: AI Agent → Application API → Database → Storage. With MCP, it becomes: AI Agent → MCP → Storage. One less middleware layer, lower latency, simpler architecture.</p>
+<p>Gartner predicts that by 2029, the global storage capacity required for generative AI will exceed 2 exabytes. The Alletra MPX 10000 is HPE's opening hand for this market.</p>
+<h3 id="article-section-11">The Storage Competitive Landscape</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Product</th>
+<th>Characteristics</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HPE</td>
+<td>Alletra MPX 10000</td>
+<td>Fully disaggregated, MCP-native, NVIDIA-certified</td>
+</tr>
+<tr>
+<td>Pure Storage</td>
+<td>FlashBlade // EXA</td>
+<td>AI-optimized, Evergreen consumption model</td>
+</tr>
+<tr>
+<td>NetApp</td>
+<td>ONTAP AI</td>
+<td>AFF A800 + NVIDIA DGXFoundry</td>
+</tr>
+<tr>
+<td>Dell</td>
+<td>PowerScale</td>
+<td>File storage + object storage</td>
+</tr>
+<tr>
+<td>VAST Data</td>
+<td>Universal Storage</td>
+<td>All-flash, disaggregated architecture</td>
+</tr>
+</tbody>
+</table></div>
+<p>HPE's differentiator: native MCP support is unique. Other vendors' storage products currently require an application layer to interact with AI agents. But how long this advantage lasts depends on the adoption speed of the MCP protocol — if MCP becomes an industry standard, other storage vendors will quickly follow.</p>
+<hr />
+<h2 id="article-section-12">The Software Layer: From Hardware Manager to AI Factory "Operating System"</h2>
+<p>HPE's software took center stage at Discover 2026 and can be broken down into three layers:</p>
+<h3 id="article-section-13">Layer 1: Infrastructure Operations</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>Origin</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GreenLake Intelligence</td>
+<td>HPE in-house</td>
+<td>AI-driven global operations (network + compute + storage + cloud)</td>
+</tr>
+<tr>
+<td>Marvis AI</td>
+<td>Juniper (Mist)</td>
+<td>Natural language interactive network operations</td>
+</tr>
+<tr>
+<td>Mist AI</td>
+<td>Juniper</td>
+<td>Wireless/wired network automation</td>
+</tr>
+<tr>
+<td>Aruba Central</td>
+<td>HPE</td>
+<td>Campus network management</td>
+</tr>
+<tr>
+<td>Apstra</td>
+<td>Juniper</td>
+<td>Data center network configuration automation</td>
+</tr>
+</tbody>
+</table></div>
+<p>These five platforms are being consolidated under a single GreenLake Intelligence interface. The ultimate goal of this consolidation: operations personnel face not five consoles, but one AI assistant (Marvis), able to ask in natural language, "Why is inference cluster latency 30% higher?" and have remediation auto-executed.</p>
+<p>But the engineering difficulty of this integration is extreme. The five platforms come from three different acquisitions (Juniper, Mist, Aruba), with different technology stacks, different data models, and different APIs. What HPE has achieved so far is "unified console" (UI integration); the distance to "unified AI engine" (data-layer integration) is at least 2–3 years.</p>
+<h3 id="article-section-14">Layer 2: Hybrid Cloud Management</h3>
+<p>CloudOps is a newly launched unified hybrid operations layer at Discover 2026, bringing together virtualization, data protection, and cloud management. This directly targets the migration needs of VMware customers — Broadcom's post-acquisition price hikes on VMware have driven large numbers of enterprises to seek alternatives.</p>
+<p>HPE CloudOps's selling point: a single platform that simultaneously manages private cloud (HPE GreenLake) and public cloud (AWS/Azure/GCP), plus virtualization management (replacing vCenter) and data protection (Zerto providing state rollback).</p>
+<p>The Unleash AI program already covers 60+ validated partners, forming an ecosystem network.</p>
+<h3 id="article-section-15">Layer 3: Agent Governance</h3>
+<p>This layer was the most underappreciated at Discover 2026. HPE embedded a "governance agent layer" within Private Cloud AI:</p>
+<ul>
+<li><strong>Zero-code agent registration</strong>: Agents built on any framework (LangChain, CrewAI, OpenAI Agents SDK, etc.) can be registered without code modifications</li>
+<li><strong>Three-layer identity model</strong>: User identity → Agent identity → Organizational identity, with independent permissions at each layer</li>
+<li><strong>NVIDIA Open Shell</strong>: Provides policy-isolated agent execution environments (sandboxes)</li>
+<li><strong>NVIDIA NeMo Cloud</strong>: Provides governed agent workflow blueprints</li>
+<li><strong>Zerto integration</strong>: Enables clean state rollback when an agent errs — essentially an "undo" button for agent operations</li>
+</ul>
+<p>These three layers together form the embryo of an "agent infrastructure operating system."</p>
+<h3 id="article-section-16">The Core Challenge of the Software Layer</h3>
+<p>HPE's historical software capability is not strong. Autonomy ($11.1B acquisition → $8.8B write-down → spun off) is one of the largest software debacles in the industry. Micro Focus (enterprise software) was fully divested. Vertica was retained but marginalized.</p>
+<p>The current software landscape is entirely concentrated in infrastructure operations — no applications, no AI frameworks, no large models. This positioning is more focused than Dell (trapped by VMware/Broadcom) and Cisco (bought Splunk for observability).</p>
+<p>But "five platforms unified into one AI engine" is an engineering feat HPE has never pulled off. This requires not just technical capability but organizational alignment — Juniper engineers, Aruba engineers, and Mist engineers collaborating within a single codebase.</p>
+<hr />
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hpe-discover-2026-ai-factory/en-fig-cray-lineage.png" alt="Cray Technology Lineage" loading="lazy" decoding="async" width="2700" height="535" srcset="/media/articles/hpe-discover-2026-ai-factory/image.locsic-05b82684529d01e5-640.webp 640w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-05b82684529d01e5-960.webp 960w, /media/articles/hpe-discover-2026-ai-factory/image.locsic-05b82684529d01e5-1440.webp 1440w, /media/articles/hpe-discover-2026-ai-factory/en-fig-cray-lineage.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cray Technology Lineage</figcaption></figure>
+<h2 id="article-section-17">Cray/HPC: Technology Repurposing or Brand Disappearance?</h2>
+<h3 id="article-section-18">Recalling the Cray Acquisition</h3>
+<p>In 2019, HPE acquired Cray for $1.3 billion. At the time, the industry interpreted this as a strategic move by HPE to compete head-to-head with Lenovo and Fujitsu in supercomputing. The core assets Cray brought:</p>
+<ul>
+<li><strong>Cray EX supercomputer architecture</strong>: modular, liquid-cooled, high-density</li>
+<li><strong>Slingshot interconnect</strong>: high-bandwidth, low-latency networking designed specifically for HPC workloads</li>
+<li><strong>Cray Programming Environment</strong>: the development toolchain for supercomputing</li>
+<li><strong>Customer relationships</strong>: U.S. Department of Energy (DOE), Oak Ridge (ORNL), Lawrence Livermore (LLNL), and others</li>
+</ul>
+<h3 id="article-section-19">Cray's Position at Discover 2026</h3>
+<p>The Cray brand still exists at Discover 2026 — <a href="http://hpe.com" target="_blank" rel="noopener noreferrer">hpe.com</a> has a dedicated "HPE Cray Supercomputing" product line. But:</p>
+<ul>
+<li><strong>No new supercomputing systems were announced</strong>. No new Exascale projects were declared.</li>
+<li><strong>Cray technology is being folded into the AI factory architecture</strong>. Liquid cooling technology is used for GB300 NVL72 deployments; high-density cabinet design is used for the "Sovereign AI" tier.</li>
+<li><strong>No dedicated Cray sessions</strong>. After being absorbed into the AI factory narrative, Cray had no standalone product roadmap presentation.</li>
+</ul>
+<h3 id="article-section-20">Slingshot vs. Juniper QFX: Two Networking Paths</h3>
+<p>HPE now has two data center networking technologies:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Juniper QFX</th>
+<th>Cray Slingshot</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design Target</td>
+<td>Enterprise AI, general-purpose data center</td>
+<td>HPC, supercomputing</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>Ethernet / RoCEv2</td>
+<td>Slingshot proprietary protocol + Ethernet-compatible</td>
+</tr>
+<tr>
+<td>Typical Scenario</td>
+<td>LLM training clusters</td>
+<td>Scientific computing, climate simulation, molecular dynamics</td>
+</tr>
+<tr>
+<td>Capacity</td>
+<td>QFX5240: 102T</td>
+<td>Slingshot 11: 13.6 Tbps/node</td>
+</tr>
+<tr>
+<td>Customers</td>
+<td>Enterprises, cloud service providers</td>
+<td>National labs, universities</td>
+</tr>
+</tbody>
+</table></div>
+<p>HPE did not present a side-by-side roadmap comparison of these two networking technologies at Discover. This is an integration risk: the two product lines heavily overlap technically but target different customers. In the long run, HPE may need to make a choice — preserve Slingshot for HPC scenarios, or fold it into Juniper's Ethernet roadmap.</p>
+<h3 id="article-section-21">The HPC → AI Technology Repurposing</h3>
+<p>The specific paths by which Cray technology enters AI factory scenarios:</p>
+<ul>
+<li><strong>Liquid cooling</strong>: Cray's direct liquid cooling (DLC) technology is used to cool high-power GPU systems like the GB300 NVL72</li>
+<li><strong>High-density cabinets</strong>: Cray EX cabinet design expertise is applied to hardware design for the "Sovereign AI" deployment tier</li>
+<li><strong>System-level integration</strong>: Cray's decades of experience building large-scale scientific computing systems directly applies to the system integration of 10,000-GPU AI clusters</li>
+</ul>
+<p>This "technology repurposing" logic holds up — supercomputing and AI factories have substantial overlap at the infrastructure level (high power, high density, liquid cooling, large-scale interconnects). But traditional HPC customers may worry: if HPE is shifting Cray's attention toward enterprise AI, will investment in traditional research supercomputing be reduced?</p>
+<p>Frontier (Oak Ridge National Laboratory, the world's first Exascale system) remains the flagship showcase of Cray's engineering legacy. But Discover 2026 did not announce a successor system to Frontier — this may simply be a matter of timing (Exascale system procurement cycles are 5–7 years), but silence itself is a signal.</p>
+<hr />
+<h2 id="article-section-22">The Energy Layer: The Engineering Challenge of Electricity → Tokens</h2>
+<p>Neri used a statistic in his keynote: the U.S. will face a 19-gigawatt power shortfall by 2028. Data centers are projected to account for nearly half of total U.S. electricity consumption by 2031.</p>
+<p>HPE's moves in the energy direction operate on two levels:</p>
+<p><strong>Level 1: Liquid cooling technology</strong>. HPE has its own liquid cooling solutions (derived from Cray's DLC technology plus in-house rack-level liquid cooling), deployed directly in the Vultr + GB300 NVL72 case. Liquid cooling is not optional — a single GB300 NVL72 rack draws over 120 kilowatts; air cooling is theoretically incapable of supporting it.</p>
+<p><strong>Level 2: Energy planning partnerships</strong>. HPE is collaborating with Siemens Energy, using HPE's AI tools to accelerate power grid engineering design and project construction. This is not HPE doing power infrastructure itself — it's selling AI tools to power companies.</p>
+<p>HPE's positioning in the energy direction is clear but not deep: it does liquid cooling hardware (it has products), does AI-assisted grid design (it has partnerships), but doesn't touch power generation or transmission (it's not a power company). Neri says "an AI factory is a device that converts electricity into tokens," but HPE is fundamentally only a supplier of the token-conversion machine, not a power supplier.</p>
+<hr />
+<h2 id="article-section-23">Six Gaps in the Equipment Layout</h2>
+<p>Looking at the AI factory's equipment landscape as a whole, six noteworthy gaps emerge:</p>
+<p><strong>1. DL 394 Gen 12 lacks specifications.</strong> A server positioned as "agent-dedicated" with no public GPU slot count, memory bandwidth, or power consumption — customers can't directly benchmark against the Dell XE9680 (8 GPUs) or Supermicro GPU SuperServer.</p>
+<p><strong>2. Standard server refresh gap.</strong> Discover 2026 only showcased one new model, the DL 394. Will the DL 360/380/580 in the ProLiant family receive Gen 12 updates? If only the 394 is new, then HPE's standard server product line is absent in this generation.</p>
+<p><strong>3. Zero new Cray supercomputing systems.</strong> No news of a next-generation Exascale system after Frontier. The supercomputing community's procurement cycle is 5–7 years, but if HPE doesn't announce a successor system in 2026, Lenovo and Atos will fill the gap.</p>
+<p><strong>4. Liquid cooling is not productized independently.</strong> HPE's liquid cooling technology appeared in the Vultr case study, but Discover 2026 did not launch a standalone liquid cooling product line or solution bundle. In contrast, CoolIT, Asperitas, and Boyd are all releasing new products.</p>
+<p><strong>5. AI Factory at Scale lacks standardized configurations.</strong> HPE repeatedly talks up the "AI factory" concept but provides no standardized configuration checklist comparable to NVIDIA's DGX SuperPOD — customers don't know exactly what equipment, how many racks, and what network topology an "AI factory" entails.</p>
+<p><strong>6. Complete GPU dependency on NVIDIA.</strong> HPE has no proprietary AI accelerator chip. Discover 2026 also had no mention of support for AMD Instinct MI400 or Intel Gaudi 3. This means HPE's AI factory has no differentiation from Dell or Supermicro at the GPU layer — everyone uses NVIDIA cards.</p>
+<hr />
+<h2 id="article-section-24">Conclusion: The Integration Experiment</h2>
+<p>HPE's AI factory is a "super integration experiment" — compute (ProLiant + Cray), networking (Juniper QFX + Aruba), storage (Alletra), software (GreenLake + Mist + CloudOps), all four layers with their own products, plus NVIDIA GPUs and partner ecosystems.</p>
+<p>No company in history has successfully integrated a full infrastructure stack spanning this breadth. IBM tried, but sold off its x86 server business. Dell tried, but was trapped by VMware's equity structure. Cisco tried, but abandoned hyperscale compute for UCS.</p>
+<p>Can HPE be the first? From the equipment landscape at Discover 2026, the direction is right: every layer has a credible product (DL 394, QFX5140, Alletra MPX, GreenLake Intelligence). But the number of gaps is also significant — spec transparency, the Cray roadmap, liquid cooling productization, GPU diversification. Each gap could become an angle of attack for competitors.</p>
+<p>The 2027 revenue numbers will deliver the first report card.</p>
+<hr />
+<p><strong>Disclosure:</strong> This article is based on public coverage of HPE Discover 2026, drawing comprehensively on reports from Zhiding Technology, Tencent News, Qiehao, and other media outlets. Product specifications are based on official HPE releases. The Gartner forecast data for Alletra MPX 10000 comes from publicly available reports. This does not constitute investment advice.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/hpe-discover-2026-ai-factory/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/hpe-discover-2026-ai-factory/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment&quot;, Locsic, 2026-06-18, https://locsic.com/thinking/hpe-discover-2026-ai-factory/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Decoding the HPE AI Factory: Compute, Storage, Software, and the Cray Integration Experiment&quot;, Locsic, 2026-06-18, https://locsic.com/thinking/hpe-discover-2026-ai-factory/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/hpe-discover-2026-strategy/">
+                <span class="related-card-meta"><time datetime="2026-06-18">2026-06-18</time><span>21 min read</span></span>
+                <strong>The $14 Billion Bet: HPE Discover 2026 Strategic Overview</strong>
+                <em>A decade of divestiture, then all-in on networking and AI factories. HPE&#039;s first test after the $14B Juniper acquisition: three core judgments, ten structural challenges. Right direction, hard execution.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hpe-discover-2026-network/">
+                <span class="related-card-meta"><time datetime="2026-06-18">2026-06-18</time><span>22 min read</span></span>
+                <strong>Network as the AI Control Plane: HPE&#039;s Networking Gamble</strong>
+                <em>QFX six-tier coverage from training to inference, GreenLake Intelligence four-entry consolidation. But HPE doesn&#039;t design its own switch chips. The integrator&#039;s margin is always lower than the chip definer&#039;s.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hpe-discover-2026-agent-infra/">
+                <span class="related-card-meta"><time datetime="2026-06-18">2026-06-18</time><span>16 min read</span></span>
+                <strong>When AI Agents Become Workloads: HPE&#039;s Agent Infrastructure Blueprint</strong>
+                <em>Zero-code registration, three-tier identity, NVIDIA sandbox, MCP-native storage. HPE is the first traditional vendor to build full-stack infrastructure for AI agents.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 min read</span></span>
+                <strong>OCP 2026 Panorama: AI Infrastructure’s System Boundaries and Industry Opportunities</strong>
+                <em>A panorama of OCP Global Summit 2026: the system boundary expands from chips to facilities and the grid, while openness diverges across racks, networking, power, liquid cooling, memory, and security. Ten chapters unpack the maturity boundaries of public signals; an appendix summarizes key items and their limits.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/hpe-discover-2026-network/"><span>Newer</span><strong>Network as the AI Control Plane: HPE&#039;s Networking Gamble</strong></a><a href="/thinking/hpe-discover-2026-agent-infra/"><span>Older</span><strong>When AI Agents Become Workloads: HPE&#039;s Agent Infrastructure Blueprint</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">HPE</span><span class="tag">AI infrastructure</span><span class="tag">networking</span><span class="tag">data center</span><span class="tag">agentic AI</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Deconstructing the HPE AI Factory: The Integration Experiment of Compute, Storage, Software, and Cray</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>The Four-Layer Architecture of the AI Factory</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>The Compute Layer: From General-Purpose Servers to AI Factory Production Lines</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>ProLiant DL 394 Gen 12: The Agent-Dedicated Server</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Private Cloud AI: Multi-Node Inference at 256 GPUs</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>NVIDIA AI Computing by HPE: Hyperscale Delivery</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Gaps in the Compute Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>The Storage Layer: Alletra MPX 10000</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>A New Storage Paradigm?</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Why Native MCP Protocol Support Matters</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>The Storage Competitive Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>The Software Layer: From Hardware Manager to AI Factory &quot;Operating System&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Layer 1: Infrastructure Operations</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Layer 2: Hybrid Cloud Management</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Layer 3: Agent Governance</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>The Core Challenge of the Software Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Cray/HPC: Technology Repurposing or Brand Disappearance?</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Recalling the Cray Acquisition</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Cray&#039;s Position at Discover 2026</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Slingshot vs. Juniper QFX: Two Networking Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>The HPC → AI Technology Repurposing</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>The Energy Layer: The Engineering Challenge of Electricity → Tokens</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Six Gaps in the Equipment Layout</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Conclusion: The Integration Experiment</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

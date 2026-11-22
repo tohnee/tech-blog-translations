@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Token 工厂投资：高租金，不等于好生意 — Locsic</title>
+  <meta name="description" content="高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。 假设一台服务器买价 700 万元，月租 23.5…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Token 工厂投资：高租金，不等于好生意 — Locsic" />
+  <meta property="og:description" content="高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。 假设一台服务器买价 700 万元，月租 23.5…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/token-factory-investment-high-rents/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/token-factory-investment-high-rents/cover-site-v3.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="token-economics" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Token 工厂投资：高租金，不等于好生意 — Locsic" />
+  <meta name="twitter:description" content="高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。 假设一台服务器买价 700 万元，月租 23.5…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/token-factory-investment-high-rents/cover-site-v3.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/token-factory-investment-high-rents/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/token-factory-investment-high-rents/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/token-factory-investment-high-rents/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/token-factory-investment-high-rents/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/token-factory-investment-high-rents/"},"headline":"Token 工厂投资：高租金，不等于好生意","description":"高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。 假设一台服务器买价 700 万元，月租 23.5…","image":["https://locsic.com/media/articles/token-factory-investment-high-rents/cover-site-v3.png","https://locsic.com/media/articles/token-factory-investment-high-rents/cashflow-zh.png"],"inLanguage":"zh-CN","keywords":"AI, infrastructure, token-economics, AI 基础设施重构, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://ppp.worldbank.org/intercreditor-arrangements"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/token-factory-investment-high-rents/","datePublished":"2026-10-13T05:34:48.154Z","dateModified":"2026-10-13T05:34:48.154Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Token 工厂投资：高租金，不等于好生意","item":"https://locsic.com/zh/thinking/token-factory-investment-high-rents/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/token-factory-investment-high-rents/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/token-factory-investment-high-rents/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/token-factory-investment-high-rents/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Token 工厂投资：高租金，不等于好生意</h1>
+        <p class="detail-summary js-detail-summary">高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-13</span><span>思考</span><span>20 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="6cbf2acf02cd40525acb7f5137398c6616c24bc330b739d9d969038ebfce79c4"><figure class="detail-cover"><img src="/media/articles/token-factory-investment-high-rents/cover-site-v3.png" alt="Token 工厂投资：高租金不等于好生意，黑白服务器概念封面" loading="lazy" width="1983" height="793" decoding="async" srcset="/media/articles/token-factory-investment-high-rents/image.locsic-dfa8ed5230d27c11-640.webp 640w, /media/articles/token-factory-investment-high-rents/image.locsic-dfa8ed5230d27c11-960.webp 960w, /media/articles/token-factory-investment-high-rents/image.locsic-dfa8ed5230d27c11-1440.webp 1440w, /media/articles/token-factory-investment-high-rents/cover-site-v3.png 1983w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>假设一台服务器买价 700 万元，月租 23.5 万元。两数相除，不到三十个月就能收回设备款。若客户愿意签五年，剩下的时间看上去都是利润。</p>
+<p>这种算法很容易让一项重资产投资显得诱人。它也漏掉了最重要的问题：租金从哪一天开始收，收租之前还要付多少钱，机器空着的时候谁承担成本，五年之后又能拿回多少现金。</p>
+<p>在一个一万张 B300 的参照项目里，加入设施、网络、建设期、税、周转资金和退出以后，即使五年累计产生正的名义收益，项目内部收益率仍只有约 7.3%，低于设定的 10% 门槛。这里的买价、租金与客户增长都是测算条件，不是已签成的交易；完整参数与敏感性分析见<a href="https://locsic.com/zh/thinking/token-factory-financial-model/" target="_blank" rel="noopener noreferrer">《一座万卡 Token 工厂的完整测算：投资、经营与退出》</a>。</p>
+<p>我的判断是，Token 工厂的投资理由不能停留在“算力紧缺”。紧缺可以解释今天的报价，却不能替投资人回答设备交付以后，谁持续付钱，以及这些钱是否足以补偿投入和风险。</p>
+<h2 id="article-section-1">高报价先证明卖方有议价权</h2>
+<p>算力紧缺时，采购设备和出售服务往往同时变贵。租金涨了，并不意味着新进入者的回报同比例改善；设备卖方可能先把预期收益收进售价。</p>
+<p>对已经持有设备的人，涨租可能直接改善现金流。对准备买设备的人，要比较的却是新的买价、新的交付日和未来能够签下的租金。同一张报价表，对两类投资者可以意味着完全不同的事情。</p>
+<p>远期采购也不是天然便宜。低价若伴随较高预付款、较晚交货或不充分的保修，省下的货款就要与等待占款、少收的租金及履约风险一起算。现货与远期不能只比每台多少钱，更不能把今天的高租金平移到一年后的投产日。</p>
+<p>万卡规模还会放大这种差异。1,250 台八卡服务器，每台采购价相差 100 万元，就是 12.5 亿元。我们的参照项目五年电量电费合计约 4.26 亿元；把它减少两成，未折现的节约额约为 0.85 亿元。两者发生时间不同，正式比较仍要折现，但这个数量级足以提醒人：设备交易条件值得投入不亚于能效优化的尽调精力。</p>
+<p>这不意味着电力和冷却不重要。它们决定能否开工、何时收费，以及承诺的服务能不能稳定交付。只是投资判断必须分清，有些条件决定项目能不能做，有些变量决定做成以后值不值得。</p>
+<h2 id="article-section-2">算力出租和 Token 服务各自有难题</h2>
+<p>出租算力，卖的是一段时间里的资源使用权。主要问题是租约期限、客户信用、可用性承诺，以及到期以后能以什么价格续租。</p>
+<p>经营 Token 服务，卖的是模型在约定质量和响应时间下完成的工作。除设备以外，还要有产品、接入、推理工程、计费、客户支持和模型更新能力。客户愿意购买多少，不能从 GPU 数量直接推出来。</p>
+<p>所以，闲置设备改做自营，并不会自然形成一个收入底线。没有付费客户，技术产能可以很大，营业收入仍然很小。即使有客户，也要比较扣除新增成本后的现金贡献，而不是拿自营毛收入与租金直接对照。</p>
+<p>反过来，自营也不必然比出租差。模型类型、上下文、等待时间、缓存计费和成交净价不同，单位收入可以相差很大。基于固定负载跑出的吞吐，只能证明某个服务配置的能力，不能代表所有客户都接受这项服务，更不能代替账单。</p>
+<p>在同一组参照条件下，部分 GLM-5.2、DeepSeek V4 Pro 服务在所设条件下可以比长租获得更高的单位经营利润，而 DeepSeek V4 Flash 产品可能无法覆盖分摊后的全部成本。这不矛盾：Token 服务并不是一种统一商品，不能给它们套一个通用单价，再宣布整个行业能赚或不能赚。</p>
+<p>值得研究的经营优势，正是能否找到愿意购买特定服务的客户，并以较低资源成本稳定履约。它比“持有一批热门 GPU”更难建立，也更需要连续验证。</p>
+<h2 id="article-section-3">机器很多，不代表已经买到了客户</h2>
+<p>把长租、短租和 Token 服务放在一起经营，可以增加选择，却不会自动创造订单。</p>
+<p>参照项目假设 500 台设备签下五年长租，持续贡献每年 14.1 亿元收入。但这五年共 70.5 亿元，只占全厂参照收入约 42%。其余约 58% 仍要由短租和 Token 客户兑现；长租本身也需要先取得真实合同。</p>
+<p>其中，Token 收入要从第一年的 5.12 亿元增长到第五年的 20.32 亿元，跨四个增长间隔，年复合增长约 41%。把这条线画进财务表很容易，现实里对应的是客户签约、接入、验收、放量和续约，每一步都可能晚于计划。</p>
+<p>动态调度只能在已经存在的机会之间提高资源利用。客户没有增加，把机器从短租池移到 Token 池，不会凭空增加需求；客户只接受某个模型，也不能因为另一个模型利润高，就把请求随意换过去。</p>
+<p>同样，短租设备只有六成时间被计费，不意味着剩下四成一定能再卖一次。合同是否允许，空闲窗口能否连续使用，模型加载和缓存恢复需要多久，都可能让名义空闲与可销售能力不同。</p>
+<p>因此，我更关心项目能否说明收入的来历：哪些是有约束力的最低付款，哪些是已经发生的复购，哪些只是待获取的客户机会。比起笼统的“利用率八成”，这样的拆分更能说明经营风险。</p>
+<h2 id="article-section-4">有现金流，仍然可能过不了投资门槛</h2>
+<p>设备前置投入很高，经营期间的现金流看上去就会很厚。忽略前面的购置款，只看后面的收款，会把资产回收误认为利润。</p>
+<p>参照项目的初始资本开支为 108 亿元，加启动支出、周转资金和最低经营现金，收费前资金需求约 113.5 亿元。五年经营自由现金约 129.0 亿元，退出与资金释放约 18.1 亿元，扣除投入后，名义净收益约 33.6 亿元。</p>
+<p>但这些现金并非同时发生。一年建设、五年经营以后，项目 IRR 约为 7.3%；按 10% 门槛折现，净现值约为负 9.4 亿元。这个结果并不是说经营没有价值，而是说在这组买价、订单和时间条件下，回报还不足以通过设定的要求。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/token-factory-investment-high-rents/cashflow-zh.png" alt="万卡参照项目从开工投入到五年经营退出的现金流，项目 IRR 7.27% 低于设定门槛" loading="lazy" decoding="async" width="2000" height="1600" srcset="/media/articles/token-factory-investment-high-rents/image.locsic-6af2eea917e5c854-640.webp 640w, /media/articles/token-factory-investment-high-rents/image.locsic-6af2eea917e5c854-960.webp 960w, /media/articles/token-factory-investment-high-rents/image.locsic-6af2eea917e5c854-1440.webp 1440w, /media/articles/token-factory-investment-high-rents/cashflow-zh.png 2000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>万卡参照项目从开工投入到五年经营退出的现金流，项目 IRR 7.27% 低于设定门槛</figcaption></figure>
+<p>融资不能把这道问题消掉。贷款改变股东什么时候出钱、什么时候拿钱，也带来还本付息和分配限制。利率比项目回报低，不等于股东就可以把经营现金全部分走。融资合同中的现金支付顺序与追加出资责任，会直接改变股东真正收到的回报。<a href="https://ppp.worldbank.org/intercreditor-arrangements" target="_blank" rel="noopener noreferrer">世界银行的项目融资说明</a>也将股权放在债权之后讨论，而非将非追索理解为无条件的损失转移。</p>
+<p>用参照经营条件反推，达到 10% 项目回报时，整机最高可付价格约为 604 万元。但它不是脱离业务的买入线：若 GLM、Pro 一半输入改按较低缓存价结算，其他条件按同一规则重算，价格上限就降到约 530 万元。</p>
+<p>最终能够承受多贵的设备，要由可收回的净现金决定。</p>
+<h2 id="article-section-5">在不可逆投入之前保留判断的机会</h2>
+<p>面对一项尚未通过回报门槛的项目，合理的下一步未必是停止研究，也不应是先把规模做起来。</p>
+<p>可以先用有上限的验证预算，把最影响结论的条件拿实：同等配置与交付条件的设备报价，能够验收的完整部署，以及客户实际愿意签的价格、用量和账期。然后再决定首期建设和采购规模。</p>
+<p>分期的价值在于，上一阶段没有证明的收入，不必立刻承担下一阶段全部投入。但共享设施、最低采购承诺和扩容费用仍然存在，不能把万卡总账简单除成十份，就当成十个独立的小项目。</p>
+<p>什么证据会让我改变判断？更低且能按时履约的采购成本；能够持续回款的客户承诺；在相同质量与服务条件下，确实降低成本或承接新增订单的技术改善。任何一项成立，都应该回到现金流里重新计算。</p>
+<p><strong>高租金可以让人注意到这门生意。真正支持投资的，是交付之后仍然成立的客户、成本和回款。</strong> 在这些条件还没有足够证据之前，拥有推迟采购、缩小首期和停止扩张的选择，可能比尽快持有更多设备更有价值。</p>
+<p>配套阅读：<a href="https://locsic.com/zh/thinking/token-factory-financial-model/" target="_blank" rel="noopener noreferrer">《一座万卡 Token 工厂的完整测算：投资、经营与退出》</a>，展开完整参数、现金流与敏感性分析。本文数字基于同一组参照条件，用于说明决策机制，不代表已成交项目或行业收益预测，不构成投资建议。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/token-factory-investment-high-rents/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/token-factory-investment-high-rents/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Token 工厂投资：高租金，不等于好生意》，Locsic，2026-10-13，https://locsic.com/zh/thinking/token-factory-investment-high-rents/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Token 工厂投资：高租金，不等于好生意》，Locsic，2026-10-13，https://locsic.com/zh/thinking/token-factory-investment-high-rents/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/token-factory-financial-model/">
+                <span class="related-card-meta"><time datetime="2026-10-13">2026-10-13</time><span>56 分钟阅读</span></span>
+                <strong>一座万卡 Token 工厂的完整测算：投资、经营与退出</strong>
+                <em>以 1,250 台八卡 B300、建设一年和经营五年为条件，拆解长租、短租与多模型 Token 服务，连接现金成本、税、融资和退出。参照项目 IRR 约 7.3%，并复算采购价格与缓存计价怎样改变投资门槛。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/tokenmaxxing-economics/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>18 分钟阅读</span></span>
+                <strong>当 Token 从成本变成资本：Tokenmaxxing 2.0 的经济学</strong>
+                <em>compounding correctness 的实证确立，让推理从运营成本变成资本支出——token 的经济性质正在改变 AI 基础设施的竞争格局</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/china-ai-market-2026/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>56 分钟阅读</span></span>
+                <strong>Gartner $2.6T AI 支出框架下的中国市场全景</strong>
+                <em>以 Gartner 的全球 AI 支出框架为背景，按计算、存储、网络、平台四维拆解中国市场的玩家格局、国产替代与交付约束。区分全球统计、中国市场估算和作者判断，保留截至 2026 年 7 月的研究快照。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/token-factory-financial-model/"><span>上一篇</span><strong>一座万卡 Token 工厂的完整测算：投资、经营与退出</strong></a><a href="/zh/thinking/token-factory-ledger/"><span>下一篇</span><strong>Token 工厂的账本：需求暴涨的另一面</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">token-economics</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>高报价先证明卖方有议价权</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>算力出租和 Token 服务各自有难题</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>机器很多，不代表已经买到了客户</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>有现金流，仍然可能过不了投资门槛</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>在不可逆投入之前保留判断的机会</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-13</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

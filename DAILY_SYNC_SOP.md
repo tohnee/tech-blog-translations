@@ -136,8 +136,17 @@
 ### 15. Hao AI Lab @ UCSD（haoailab-articles，2026-11-16 建库）
 
 - `haoailab.com/blogs/` 直连可抓。⚠️ Hugo 压缩输出：`href=` 后无引号，正则须 `href=(?:"|\')?https://haoailab\.com/blogs/([a-z0-9\-]+)`；排除 `index`。
-- 已收 10 篇（FastH3 本地/RTX/v2.1、FastVideo OmniRef、Jev、ORA、Pika H3、UniServe、可验证 LLM 基础设施等）。`detect_new.py` 已含 `haoailab` 源（每日自动检测）。
+- 已收 10 篇（FastH3 本地/RTX/v2.1、FastVideo OmniRef、Jev、ORA、Pika H3、UniServe、可验证 LLM 基础设施等）+ 2026-11-19 新增 RecSA、11-21 新增 Dreamverse Harness。`detect_new.py` 已含 `haoailab` 源（每日自动检测）。
 - 术语：FastH3/FastVideo/Pika/QAD/NVFP4/DiT/RTX/DGX Spark 保留英文；扩散模型/视频生成/解码器/量化/蒸馏中文。
+
+### 16. Locsic 观点（locsic-articles，2026-11-21 建库；AI infra 双语博客）
+
+- 站点：`locsic.com`（腾讯 EdgeOne CDN，双语：/thinking/ EN 原文 + /zh/thinking/ 官方中文）。**全量清单用 sitemap.xml 解析**（列表页只显示部分文章）。
+- ⚠️ **DNS 故障绕行**：EdgeOne 边缘调度不稳定，运营商 DNS 可能解析到拒连节点（36.150.72.68），谷歌 DNS 给正常节点（112.28.174.246）。两条修复路径：
+  1. `curl --resolve "locsic.com:443:112.28.174.246" <url>`
+  2. python 端 `curl_cffi.get("https://112.28.174.246/...", headers={"Host": "locsic.com"}, verify=False)`（IP 直连 + Host 头，SNI 宽松）
+- 已收 193 篇双语全量（EN 193 + ZH 官方中文 193，零翻译）。**短观点文阈值**：部分文章正文仅 250–460 字符，解析阈值须降至 150。**个别文章 EN 标注 "[EN pending — ZH authoritative]"**（先发中文后补英文），此类归档时注明。
+- 检测：无固定 RSS/API，增量用 sitemap diff（对比 /thinking/ 与 /zh/thinking/ 全量清单）。
 
 ## 收尾（每次必做）
 

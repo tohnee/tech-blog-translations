@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Microsoft ResearchStudio: IdeaSpark and AI Research — Locsic</title>
+  <meta name="description" content="A teardown of Microsoft ResearchStudio, IdeaSpark, composable skills, deterministic tools, hard quality gates, and the limits of AI-assisted research." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Microsoft ResearchStudio: IdeaSpark and AI Research — Locsic" />
+  <meta property="og:description" content="A teardown of Microsoft ResearchStudio, IdeaSpark, composable skills, deterministic tools, hard quality gates, and the limits of AI-assisted research." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/researchstudio-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="research" />
+  <meta property="article:tag" content="skill-engineering" />
+  <meta property="article:tag" content="researchstudio" />
+  <meta property="article:tag" content="microsoft" />
+  <meta property="article:tag" content="deep-analysis" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Microsoft ResearchStudio: IdeaSpark and AI Research — Locsic" />
+  <meta name="twitter:description" content="A teardown of Microsoft ResearchStudio, IdeaSpark, composable skills, deterministic tools, hard quality gates, and the limits of AI-assisted research." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/researchstudio-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/researchstudio-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/researchstudio-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/researchstudio-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/researchstudio-deep-analysis/"},"headline":"Inside Microsoft's ResearchStudio: Can AI Automate the First and Last Mile of Research?","description":"A teardown of Microsoft ResearchStudio, IdeaSpark, composable skills, deterministic tools, hard quality gates, and the limits of AI-assisted research.","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, research, skill-engineering, researchstudio, microsoft, deep-analysis, AI Reshapes Work, Agent, Loop Engineering, Workflows, Publishing, Operations","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["https://arxiv.org/abs/2607.04439","https://arxiv.org/abs/2607.04438","http://github.com/microsoft/ResearchStudio"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/researchstudio-deep-analysis/","datePublished":"2026-07-09T14:03:48.160Z","dateModified":"2026-11-09T06:47:36.580Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Inside Microsoft's ResearchStudio: Can AI Automate the First and Last Mile of Research?","item":"https://locsic.com/thinking/researchstudio-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/researchstudio-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/researchstudio-deep-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/researchstudio-deep-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?</h1>
+        <p class="detail-summary js-detail-summary">An engineering manifesto on skill engineering, a deep teardown of Microsoft Research&#039;s AI research system, and an epistemological question about how expertise is transmitted.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-09</span><span>Thinking</span><span>52 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="9aa88c7dd8b36f2f56757876e455298ed01b1e60f438937861a326c619c253b1"><blockquote>
+<p>An engineering manifesto on skill engineering, a deep teardown of Microsoft Research's AI research system, and an epistemological question about how expertise is transmitted.</p>
+</blockquote>
+<h2 id="article-section-1">Introduction: Two Papers, One Narrative</h2>
+<p>On July 3 and July 8, 2026, Microsoft Research (jointly with NTU, NUS, A*STAR, Tsinghua, Peking University, SJTU, and Westlake University) released two papers and a full open-source codebase:</p>
+<ul>
+<li><strong>ResearchStudio-Idea</strong> (<a href="https://arxiv.org/abs/2607.04439" target="_blank" rel="noopener noreferrer">paper</a>): Uses AI to mine innovation patterns from top-conference papers, helping researchers generate literature-backed, auditable research ideas.</li>
+<li><strong>ResearchStudio-Reel</strong> (<a href="https://arxiv.org/abs/2607.04438" target="_blank" rel="noopener noreferrer">paper</a>): One-click conversion of paper PDFs into editable posters, synchronized explainer videos, bilingual blogs, and interactive Reels.</li>
+</ul>
+<p>Both papers share the same engineering philosophy: <strong>thin agent-readable contracts, shared upstream assets, deterministic primitives, and hard pass/fail gates.</strong> Idea tackles the first mile of research—from vague direction to auditable proposal. Reel tackles the last mile—from accepted paper to distributable collateral.</p>
+<p>But what makes these papers genuinely noteworthy isn't "AI can do another new thing." It's that they demonstrate a system design paradigm that is crystallizing: <strong>encoding experience as skills, so AI acts like someone who has experience.</strong></p>
+<h2 id="article-section-2">I. What Is ResearchStudio?</h2>
+<h3 id="article-section-3">1.1 Idea: The First Mile</h3>
+<p>The core problem Idea solves isn't "generating ideas"—LLMs are already good at that. It solves: <strong>how to generate ideas that are literature-backed, auditable, and can survive reviewer scrutiny.</strong></p>
+<p>The system is built on a critical data foundation: <strong>1,947 ICLR/ICML/NeurIPS papers</strong> (2021–2025), including Oral papers, a high-citation subset, and rejected papers. From this corpus, the team extracted 31 innovation sub-patterns, condensed them into 15 reusable innovation patterns, and encoded each as a structured card.</p>
+<p>Idea's core skill is called <strong>IdeaSpark</strong>, which runs a 5-phase pipeline:</p>
+<pre><code>Research direction (vague) → Phase 0: Literature retrieval (4 sources in parallel)
+                           → Phase 1: Bottleneck identification (gap analysis)
+                           → Phase 2: Pattern-guided generation (select 1–3 patterns matching the gap)
+                           → Phase 3: Quality gauntlet (collision check + audit, 4 hard gates)
+                           → Phase 4: Feasibility expansion → structured Idea Card
+</code></pre>
+<p>Phase 3 is the linchpin of the entire system. It doesn't do soft scoring—"looks decent" doesn't pass. It runs 4 hard checks:</p>
+<ol>
+<li><strong>Gap-closure reject scan</strong>: Has an existing paper already done the exact same thing?</li>
+<li><strong>Recipe application</strong>: Is the pattern application merely mechanical duplication?</li>
+<li><strong>Anti-pattern substantive verification</strong>: Does it fall into a typical failure combination from rejected papers? (Three data-validated reject-favored combinations.)</li>
+<li><strong>Paper-pointed threat</strong>: Is there a specific paper that directly threatens novelty?</li>
+</ol>
+<p>If any check fails, the system doesn't "fix and continue"—it routes directly to a revise or abandon path.</p>
+<h3 id="article-section-4">1.2 Reel: The Last Mile</h3>
+<p>Reel solves a more concrete problem: within 72 hours of a paper acceptance, you need a poster, an explainer video, and a blog post. These used to be done manually. Reel automates the process with 5 skills.</p>
+<pre><code>Paper PDF → Paper2Assets (shared extraction, runs once)
+           ├→ Paper2Poster → editable PPT poster + PDF + PNG
+           ├→ Paper2Video → synchronized explainer video (TTS + editable master)
+           ├→ Paper2Blog → bilingual (EN/CN) Word blog
+           └→ Paper2Reel → interactive HTML viewer (video/slides/subtitles/blog sync)
+</code></pre>
+<p>Reel addresses three systematic deficiencies in prior work:</p>
+<ul>
+<li><strong>G1 (Isolated extraction)</strong>: Previously, each artifact re-extracted paper data independently, causing figure numbers and citations to drift across formats. Reel's Paper2Assets extracts once; all downstream skills share a single asset bundle.</li>
+<li><strong>G2 (One-shot rendering)</strong>: Previous outputs were PDF posters and MP4 videos—unalterable. Reel outputs native PPT and Word files that authors can edit in place.</li>
+<li><strong>G3 (Soft-score gating)</strong>: Previous systems used VLM aesthetic scores ("7.8/10 looks good") to judge quality, but a 7.8-scored poster might have empty critical sections. Reel uses a 5-level coverage signal (EMPTY / SPARSE / FULL / SPILLAGE / OVERFLOW) as hard gates—every section must reach FULL to pass.</li>
+</ul>
+<p><strong>Evaluation results</strong>: On a Paper2Poster benchmark of 100 papers, auto-generated posters beat paper authors' own posters on both aesthetics and information density, with win rates of 84%–93%.</p>
+<p><strong>Caveat</strong>: These results come from the paper authors evaluating against their own proposed baseline, not an independent third-party test. And the baseline (human authors' own posters) varies wildly in quality—many posters are indeed last-minute deadline productions.</p>
+<h2 id="article-section-5">II. Core Engineering Philosophy: Five Principles</h2>
+<p>Both papers share 5 consistent architectural principles. These aren't window dressing—they grew out of practice, and each one maps to a specific failure mode.</p>
+<h3 id="article-section-6">2.1 Thin agent-readable contracts</h3>
+<p>Skills don't pass each other long prompts. They pass lightweight structured contracts. Each phase's input/output format is rigidly specified—JSON schema or Markdown structure.</p>
+<p>The classic failure mode of traditional agent systems is the "telephone game": Agent A generates a wall of text for Agent B, B misinterprets it, and the error compounds. Thin contracts shrink the interface to minimum information: not "here's my understanding of the literature (3,000 words)," but "here are 12 gaps, each with a label and a vector."</p>
+<h3 id="article-section-7">2.2 Shared upstream assets</h3>
+<p>All downstream skills share a single extraction layer. Consistency is guaranteed by architecture, not by the LLM's self-discipline.</p>
+<p>This is a counterintuitive design. Intuitively, you'd think "let the LLM re-extract each time, it might find new things." In practice, the inconsistency cost of multiple extractions far outweighs any marginal information gain. Reel's Paper2Assets defines a shared bundle format; all paper2* skills read from the same source of truth.</p>
+<h3 id="article-section-8">2.3 Deterministic primitives</h3>
+<p>Formatting, layout, alignment checks—these operations are handled by deterministic code. The LLM only generates and evaluates; it doesn't perform operations that require reproducibility.</p>
+<p>This principle draws a clear line between agent and tool. Let the LLM tune CSS layout parameters? Unreliable. Let it judge "is this section too empty"? Fine. But the final verdict runs through deterministic code—<code>check_poster.py</code> measures each section's actual pixel fill ratio rather than relying on LLM guessing.</p>
+<h3 id="article-section-9">2.4 Hard pass/fail gates</h3>
+<p>No soft scoring. Every output must clear a hard gate.</p>
+<p>This is the most architecturally courageous principle. The problem with soft scoring is "vanishing gradient"—when you give a 7.8/10, the system doesn't know whether that score means "needs improvement" or "good enough." Hard gates collapse the judgment from a continuous space to a discrete one: FULL or not FULL. No middle ground.</p>
+<p>Idea's Phase 3 works the same way: collision checking isn't "similarity 0.72, possible conflict"—it's "paper XXX does the exact same mechanism." Either it collides or it doesn't.</p>
+<h3 id="article-section-10">2.5 Composable skills</h3>
+<p>Each skill can be used independently or composed into a full pipeline. Paper-Search can run standalone; Scoop-Check can run standalone; both can be orchestrated by IdeaSpark into a complete pipeline.</p>
+<p>The engineering value of composability is <strong>testability</strong>: you can verify each skill's I/O contract independently without running the entire pipeline to surface problems.</p>
+<p><strong>But the five principles have a cost.</strong> Thin contract's sentinel mechanism means each LLM interaction point requires a full context load/save cycle—the end-to-end latency of the complete pipeline is an order of magnitude higher than a single LLM call. Hard gates sacrifice flexibility—a poster that's "almost FULL" gets sent back, consuming extra tokens. These tradeoffs are acceptable at small scale, but in production deployment, costs accumulate rapidly.</p>
+<h2 id="article-section-11">III. Knowledge Compression and Experience Encoding</h2>
+<p>With the five principles established, we can engage a deeper question.</p>
+<h3 id="article-section-12">3.1 Training compresses knowledge; skills encode experience</h3>
+<p>Large language models compress human knowledge into weights through training. This captures "what the world is like"—facts, methods, conceptual associations. But professional competence has another dimension: <strong>"what judgment to make in what situation, what to avoid, what signal means stop."</strong></p>
+<p>That is experience. The traditional transmission of experience is apprenticeship—the master watching over your shoulder saying "that's wrong, start over." Skills make this process explicit, structured, and composable.</p>
+<p>Evidence of this distinction pervades the ResearchStudio codebase:</p>
+<ul>
+<li><strong>Knowledge layer</strong>: Facts, methods, and conclusions from 1,947 papers → compressed in LLM weights</li>
+<li><strong>Experience layer</strong>:
+<ul>
+<li>15 ideation patterns = an experiential abstraction of "how successful papers think"</li>
+<li><code>anti-patterns.md</code> = an experiential encoding of "what traps rejected papers fell into" (three data-validated reject-favored combinations, with specific failure mode descriptions and required mitigations)</li>
+<li>Phase 2's design of not loading anti-patterns during generation = the lesson that "knowing the taboos during generation introduces bias"</li>
+<li>Hard pass/fail gates = the experiential boundary of "what states are absolutely unacceptable"</li>
+</ul>
+</li>
+</ul>
+<h3 id="article-section-13">3.2 A Three-Layer Competence Model</h3>
+<p>Extrapolating, we can model AI professional competence in three layers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Carrier</th>
+<th>Transmission</th>
+<th>Question Answered</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge</td>
+<td>Model weights</td>
+<td>Training compression</td>
+<td>"What is the world like?"</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td>Skill</td>
+<td>Contract orchestration</td>
+<td>"What judgment to make in this situation?"</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>Phase gate + audit</td>
+<td>Hard gate enforcement</td>
+<td>"What state is absolutely unacceptable?"</td>
+</tr>
+</tbody>
+</table></div>
+<p>An LLM has only the first layer, so it "knows but can't do." Add the second layer, and it starts "generating directions like someone who has read many papers." Add the third layer, and it "guards quality like an experienced mentor."</p>
+<p>ResearchStudio's IdeaSpark Phase 3 is a textbook "judgment layer"—it doesn't generate content, doesn't modify content. It does one thing: <strong>checks whether the generated idea falls into a historically observed failure mode.</strong> This is exactly the core behavior of a human mentor reviewing a student's proposal.</p>
+<h3 id="article-section-14">3.3 Why skills are more precise than fine-tuning</h3>
+<p>In theory, you could fine-tune these experiences into the model. But skills have three advantages fine-tuning cannot match:</p>
+<ol>
+<li><strong>Auditable</strong>: Every entry in <code>anti-patterns.md</code> is backed by $n_O$, $n_R$, $p_O$, and $\Delta p_O$ data. You can see exactly what the model is basing its judgments on. Fine-tuned weights are a black box.</li>
+<li><strong>Composable</strong>: IdeaSpark's 15 patterns can be combined on demand; Paper-Search can be called independently. Fine-tuning is monolithic—you can't take it apart.</li>
+<li><strong>Evolvable</strong>: New experience can be written directly into skill files without retraining. ResearchStudio went from shipping Idea (7/3) to shipping Reel (7/8) in just 5 days—because the skill architecture was designed from the start.</li>
+</ol>
+<h3 id="article-section-15">3.4 The Duality of Experience: Good, Bad, and the Cage of Expertise</h3>
+<p>Here lies a harder question: <strong>experience is inherently biased.</strong></p>
+<p>Not all experience is good experience. In ResearchStudio's data, rejected papers also have their own patterns—if the system naively extracted patterns from rejected papers, it would propagate failure as success. The team's solution: use <strong>acceptance rate as a quality signal</strong>. Success patterns are extracted only from Oral papers, while reject-favored combinations are separately flagged as anti-patterns. This uses outcome data (whether a paper was accepted or rejected) to distinguish good experience from bad.</p>
+<p>But this isn't general enough. The deeper question is: <strong>how should experience be automatically extracted? How should it be continuously optimized? How do we prevent it from becoming a cage for thought?</strong></p>
+<p><strong>The extraction problem.</strong> ResearchStudio uses a manually designed taxonomy pipeline—clustering → human review → induction into pattern cards. This is not an automatable closed loop. Ideally, experience extraction should be a continuous process: the system generates new successes and failures during real use, which feed back into the experience library and auto-update pattern cards. ResearchStudio is currently a static "experience snapshot"—the experience from 1,947 papers is frozen at 2025.</p>
+<p><strong>Good/bad discrimination.</strong> Outcome data is great when available, but many domains lack clear accept/reject signals. Is an article good? Was an engineering decision correct? Was an investment thesis accurate? When there's no ground truth, discriminating experience requires either manual review (like peer review for papers) or delayed feedback (reader reactions after publication, system behavior after deployment). This means a skill system needs a <strong>manual audit entry point</strong> and a <strong>delayed feedback loop</strong>—not "design once and done," but continuous calibration through use.</p>
+<p><strong>The cage of experience.</strong> This is the deepest problem. During pattern-guided generation, the model tends to select known patterns—what the paper calls saturation bias. ResearchStudio mitigates this with saturation-aware pattern picking (overused patterns require additional novelty justification), but this is a stopgap. Genuinely breakthrough work often <strong>doesn't belong to any known pattern</strong>—GPT itself doesn't fit any ICLR pattern; Transformer didn't belong to any contemporary taxonomy either.</p>
+<p>ResearchStudio has an implicit answer to this: <strong>experience is scaffolding, not a ceiling.</strong> The role of skills is to bring the model up to the level of a "competent practitioner"—which is already far above a bare LLM. But skills don't prevent the model from stepping outside patterns—Phase 2's pattern selection allows multi-pattern combination, and anti-patterns function as "risk signals," not "prohibitions." Experience tells you "this path tends to get rejected," but doesn't stop you from walking it.</p>
+<p>This is a delicate balance: <strong>strong enough constraints to guarantee a floor, weak enough not to seal the ceiling.</strong> Hard gates ensure no garbage output, but pattern guidance doesn't prevent you from proposing entirely new angles. Like an experienced mentor—they'll tell you which pits to avoid, but they won't tell you there's only one path to take.</p>
+<p>Whether this balance holds long-term depends on an unverified assumption: <strong>can the most important innovations in a domain always be approximated through combinations of existing patterns?</strong> If yes, skill-based systems can approach or even surpass human experts. If not—if truly breakthrough innovation always comes from outside the distribution—then the skill system's ceiling is "excellent practitioner," not "pioneer."</p>
+<p>ResearchStudio doesn't answer this question, nor should it—it's an open question for the entire AI for Science field.</p>
+<h2 id="article-section-16">IV. Teardown: Code-Level Analysis</h2>
+<p>We cloned ResearchStudio and actually ran the entry stages of the core pipelines. Here are our first-hand findings.</p>
+<p><strong>Disclosure</strong>: The full pipeline's core generation stages (IdeaSpark Phases 1–4, Paper2Poster) depend on top-tier closed models (Claude Opus-4.6+ / GPT-5.5); we did not complete local runs in our test environment. The results below cover the system's deterministic layers—retrieval and extraction—validating the architectural design, but not the LLM-driven generation and audit stages.</p>
+<h3 id="article-section-17">4.1 Skill File Structure</h3>
+<p>Each ResearchStudio skill consists of four regions:</p>
+<pre><code>skills/idea_spark/
+├── SKILL.md          # Contract: what the skill does, I/O, when to use it
+├── scripts/          # Deterministic primitives: retrieval, validation, rendering
+│   ├── run.py
+│   ├── search_arxiv.py
+│   ├── search_semanticscholar.py
+│   └── validators/   # Phase 3 hard gate implementations
+├── references/       # Experience encoding: pattern cards, anti-patterns, schemas
+│   ├── ideation-patterns/
+│   ├── ideation-sub-patterns/
+│   └── anti-patterns.md
+└── (output in RUN_DIR)
+</code></pre>
+<p><code>SKILL.md</code> is the core—it's not documentation, but a <strong>machine-readable contract</strong>. It starts with YAML frontmatter (name, description, allowed-tools), followed by design principles, usage conditions, phase definitions, and hard gate rules. Claude Code and OpenAI Codex read this file directly to execute the skill.</p>
+<h3 id="article-section-18">4.2 How Thin Contracts Actually Work</h3>
+<p>Our most interesting finding was the actual runtime mechanism of thin contracts. <code>run.py</code> is a deterministic orchestrator, but it contains zero LLM calls. When the pipeline needs an LLM judgment (e.g., Phase 0's intent extraction), <code>run.py</code>:</p>
+<ol>
+<li><strong>Stops</strong> and writes a sentinel file (<code>.intent_extraction_pending</code>)</li>
+<li>The sentinel contains a JSON describing "what I need"—rubric file path, input data, expected output format</li>
+<li>The outer harness (Claude Code or Codex) reads the sentinel, performs LLM inference</li>
+<li>Passes the result back to <code>run.py</code>, and the pipeline continues</li>
+</ol>
+<p>This is the literal meaning of thin contract: <strong>skills don't pass prompts; they pass contracts.</strong> Each interaction point is a minimized JSON structure, not a natural-language conversation.</p>
+<p>This design means IdeaSpark isn't bound to any specific LLM—its retrieval, validation, and rendering are all deterministic Python. Only points requiring judgment invoke an LLM. In theory, you could drive it with any model's harness.</p>
+<h3 id="article-section-19">4.3 In Practice: Phase 0 Literature Retrieval</h3>
+<p>We ran Phase 0 to completion on a test server. Input: "Efficient LLM inference on edge devices with limited memory."</p>
+<p><strong>Connector check:</strong> Available connectors included arXiv, OpenAlex, and Semantic Scholar; OpenReview was not configured.</p>
+<p><strong>Retrieval results</strong>: 3 data sources queried in parallel (Semantic Scholar returned 0 results), yielding approximately 28 papers. Each paper includes structured fields: title, abstract, year, citation count, authors, source. Representative results include EdgeShard (edge collaborative inference), MEI4LLM survey, and other highly relevant papers.</p>
+<p>After retrieval completes, <code>run.py</code> stops again and outputs a <code>.pattern_summary_pending</code> sentinel—requesting the outer LLM to classify each paper into 1–3 ideation patterns and generate <code>lit_table.md</code>.</p>
+<p><strong>Key observations:</strong></p>
+<ol>
+<li><strong>CPU-only operation.</strong> Phase 0's retrieval pipeline requires no GPU—just Python + network access. An ordinary server suffices.</li>
+<li><strong>Graceful degradation.</strong> Missing OpenReview credentials don't crash the system—it prints a prominent "CONNECTORS DEGRADED" warning and continues with available sources. This is pragmatic engineering design.</li>
+<li><strong>LLM decoupling.</strong> <code>run.py</code> itself calls no LLM API. All LLM interactions happen through sentinel files, making the pipeline drivable by any harness.</li>
+</ol>
+<h3 id="article-section-20">4.4 In Practice: Paper2Assets Paper Extraction</h3>
+<p>Beyond IdeaSpark, we also ran Reel's Paper2Assets—the entry point of the "last mile" pipeline.</p>
+<p>Using the ResearchStudio-Idea paper itself (<a href="https://arxiv.org/abs/2607.04439" target="_blank" rel="noopener noreferrer">paper</a>) as test input, Paper2Assets successfully completed:</p>
+<ul>
+<li><strong>Full-text extraction</strong>: 265,011 characters of layout-preserving text</li>
+<li><strong>Figure extraction</strong>: 7 paper figures (Figure 1–7), auto-cropped, totaling 2.6MB PNG</li>
+<li><strong>Caption parsing</strong>: 27 figure/table captions parsed into structured JSON</li>
+<li><strong>Metadata extraction</strong>: auto-identified arXiv ID, project URL, contact email</li>
+</ul>
+<p>But one <strong>engineering obstacle is worth noting</strong>: Paper2Assets depends on the system-level <code>pdftotext</code> (poppler-utils), which may not be installable in restricted environments. We substituted a Python PDF library for the pdftotext CLI. This shows that while Reel's toolchain is elegantly designed, running it in constrained production or test environments requires full system dependencies.</p>
+<p>During extraction, the PDF library emitted hundreds of rendering errors (XObject encoding issues in the arXiv PDF), but extract_pdf.py's fault-tolerant design ensured complete results—text and figures were fully extracted despite renderer-level issues. This validates the paper's "deterministic primitives + error tolerance" design philosophy.</p>
+<p><strong>Summary of both pipelines' test results:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Pipeline</th>
+<th>Component</th>
+<th>Result</th>
+<th>Environment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IdeaSpark Phase 0</td>
+<td>3-source literature retrieval</td>
+<td>28 papers, structured JSON</td>
+<td>CPU-only, ordinary server</td>
+</tr>
+<tr>
+<td>IdeaSpark Phase 0+</td>
+<td>Pattern summary</td>
+<td>20 papers classified into ideation patterns</td>
+<td>Open-source LLM as harness</td>
+</tr>
+<tr>
+<td>Paper2Assets</td>
+<td>PDF extraction</td>
+<td>7 figures + 27 captions + 265K chars text</td>
+<td>Python PDF library replacing pdftotext</td>
+</tr>
+<tr>
+<td>Paper2Poster</td>
+<td>Poster generation</td>
+<td><strong>Not completed</strong></td>
+<td>Requires LLM to generate 9-section spec</td>
+</tr>
+<tr>
+<td>IdeaSpark Phase 1–4</td>
+<td>Full ideation</td>
+<td><strong>Not completed</strong></td>
+<td>Requires top-tier models for generation and audit</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Bottom line: our testing covered approximately 20–30% of system functionality</strong>—the deterministic retrieval and extraction pipelines ran successfully, validating the architectural design; but the core LLM-driven generation and audit stages require stronger models. This is the explicit boundary of our experiment.</p>
+<h3 id="article-section-21">4.5 The 15 Innovation Patterns</h3>
+<p>Each pattern card contains the following structured fields:</p>
+<ul>
+<li><strong>Definition</strong>: What this pattern does</li>
+<li><strong>Operational signature</strong>: Abstracted steps of the concrete operation</li>
+<li><strong>When to apply</strong>: Applicable scenarios</li>
+<li><strong>Success conditions (from Oral)</strong>: What accepted papers got right</li>
+<li><strong>Failure modes (from Reject)</strong>: What rejected papers got wrong</li>
+<li><strong>Oral vs Reject gap</strong>: Key differences between acceptance and rejection</li>
+<li><strong>Reviewer expectations</strong>: What reviewers expect to see</li>
+<li><strong>Cognitive barriers</strong>: Why this pattern isn't easy to think of</li>
+<li><strong>Examples</strong>: Oral lessons and Reject lessons</li>
+</ul>
+<p>This isn't a "user manual"—it's an <strong>experience map</strong>. It tells the model not just "use this pattern," but also "what reviewers will check after you use it" and "where predecessors stumbled."</p>
+<h3 id="article-section-22">4.6 Anti-Patterns: Negative Encoding of Experience</h3>
+<p><code>anti-patterns.md</code> is one of the most brilliant designs in the entire system.</p>
+<p>It's not a "ban list"—it's a <strong>data-backed risk signal</strong>. Three reject-favored 2-way pattern combinations, each with specific numbers. For example, the most severe combination (<code>heterogeneous_decomposition</code> + <code>self_supervised_signal_engineering</code>) appears in the corpus with Oral 17 vs Reject 36, an Oral ratio of 32.1%, which is 26.3 percentage points below baseline. The failure mode of this combination is "you simultaneously fabricated grouping criteria and fabricated labels"—two unvalidated choices stacked together, leaving reviewers unable to determine which is doing the work.</p>
+<p>More critically: <strong>Phase 2 does not load <code>anti-patterns.md</code> during generation.</strong> The team found that if you tell the model "these combinations tend to get rejected" during the generation phase, the model deliberately avoids them, narrowing the solution space—this is called the Streisand effect. Experience is loaded only during the audit phase (Phase 3), as a risk signal rather than a generation constraint.</p>
+<p>This is an exquisitely precise experience encoding design: <strong>experience is loaded at the right moment and deliberately hidden at the wrong one.</strong></p>
+<h2 id="article-section-23">V. Design Proposal: A More Challenging Scenario — From Signals to Analysis Briefs</h2>
+<p>We can map ResearchStudio's pipeline to a harder scenario: <strong>transforming a daily stream of technology signals into structured analysis briefs with quality gates.</strong></p>
+<p>This is not a minor efficiency improvement. Topic engines and cover image pipelines make existing work faster. The signal-to-analysis scenario confronts a real problem that even ResearchStudio hasn't solved.</p>
+<h3 id="article-section-24">Pipeline Mapping</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ResearchStudio Idea</th>
+<th>Our Proposal</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,947 ML conference papers (labeled accept/reject)</td>
+<td>Our article archive + daily signal stream, but <strong>no accepted/rejected labels</strong></td>
+</tr>
+<tr>
+<td>15 ideation patterns (from Oral papers)</td>
+<td>"Analysis angle patterns" distilled from our writing practice, but <strong>no negative example library</strong> to quantify good vs bad experience</td>
+</tr>
+<tr>
+<td>Phase 0 literature retrieval (4 sources)</td>
+<td>Signal collection pipeline, but <strong>streaming instead of one-shot retrieval</strong></td>
+</tr>
+<tr>
+<td>Phase 2 pattern-guided generation</td>
+<td>Cluster signals → match analysis angle patterns → generate brief framework</td>
+</tr>
+<tr>
+<td>Phase 3 quality gauntlet (4 hard checks)</td>
+<td>Novelty gate + collision check (against existing articles) + information density gate (enough signals to support analysis) + judgmentability gate (is the angle strong enough to form a clear judgment)</td>
+</tr>
+<tr>
+<td>Output: Idea Card</td>
+<td>Output: Analysis Brief (angle, core judgment, risks, signal chain)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-25">Why This Scenario Is Harder</h3>
+<p><strong>No accept/reject signals.</strong> ResearchStudio distinguishes good experience from bad using paper acceptance rates—this is labeled data. In our scenario, there is no gold standard for article quality. Page views? Citations? Phoenix's approval? All of these signals are delayed, biased, and incomplete. Without outcome data, experience extraction and discrimination fall back to human judgment—this is our real engineering bottleneck.</p>
+<p><strong>Signals are streaming, not static.</strong> IdeaSpark's literature retrieval is one-shot: 1,947 papers are fixed, and results are fixed. Our signals stream in daily—today's signal may make yesterday's ignored topic relevant. The pipeline needs incremental updates and dynamic priority.</p>
+<p><strong>Closed-model constraints are tighter.</strong> ResearchStudio chose Claude Opus-4.6+ and GPT-5.5 because they can handle complex audit tasks. On non-frontier models, Phase 3's four hard checks may have significantly lower accuracy—higher false positive rates mean good topics get rejected. This isn't just an efficiency issue; it's a trust issue. If the automated gate is unreliable, you won't use it as the first-pass filter.</p>
+<h3 id="article-section-26">What We Learn from This Scenario</h3>
+<p>Mapping ResearchStudio's pipeline to our domain reveals:</p>
+<ol>
+<li><strong>The biggest gap isn't model capability—it's feedback data.</strong> We lack a systematic way to judge whether an analysis article is good. This isn't a technology problem; it's a workflow problem—we need a "signal-to-outcome" tracking mechanism.</li>
+<li><strong>Thin contracts transfer directly.</strong> Our daily signal pipeline (collection → filtering → formatting → delivery) is essentially a three-layer contract chain from "signal acquisition" to "signal delivery." The format of each signal at each layer is deterministic—this is exactly a thin contract.</li>
+<li><strong>Hard gates are harder than we think.</strong> Not harder technically—harder to design. What state counts as "worth analyzing"? What signal density counts as "enough"? ResearchStudio's gates are anchored by paper acceptance rates; we have no such anchor. This requires trial and error.</li>
+</ol>
+<h2 id="article-section-27">VI. Assessment: What's Usable, What Isn't</h2>
+<h3 id="article-section-28">Directly Usable</h3>
+<ul>
+<li><strong>Skill structure as experience carrier</strong>: Immediately applicable. Our writing experience, terminology standards, and analysis angles can all be encoded as skill files.</li>
+<li><strong>Hard gate concept</strong>: Our existing pre-publication checklist is essentially a hard gate; it can be further refined into automated checks.</li>
+<li><strong>Shared assets design</strong>: Our daily signal pipeline (collection → filtering → formatting → delivery) is structurally identical to Reel's Paper2Assets—extract once, reuse everywhere.</li>
+</ul>
+<h3 id="article-section-29">Not Directly Usable</h3>
+<ul>
+<li><strong>IdeaSpark full pipeline</strong>: Depends on Claude Opus-4.6+ and GPT-5.5; compute cost is high (~2.6M tokens per paper). Non-frontier models lack the judgment for complex audit stages.</li>
+<li><strong>Paper2Poster's html2pptx</strong>: Depends on a large deterministic rendering toolchain (PyMuPDF, LibreOffice, Edge TTS); resource-constrained environments can't run it.</li>
+<li><strong>15 ML innovation patterns</strong>: These patterns are distilled from ML academic papers and don't directly apply to technology industry analysis. They need to be re-derived from our own writing practice.</li>
+</ul>
+<h3 id="article-section-30">Needs Adaptation</h3>
+<ul>
+<li>Replace the ML paper corpus with our domain signal sources</li>
+<li>Replace academic innovation patterns with tech analysis angle patterns</li>
+<li>Build a feedback tracking mechanism — a signal chain for judging whether an analysis article is good</li>
+<li>Design appropriate hard gate standards for analysis quality</li>
+</ul>
+<h2 id="article-section-31">VII. The Bigger Signal: Skill Engineering as First Principles</h2>
+<p>ResearchStudio isn't the only system moving in this direction. Anthropic's MCP (Model Context Protocol) standardizes the tool layer; various agent orchestration frameworks handle pipeline orchestration; skill systems serve as the experience carrier.</p>
+<p>What these systems share: <strong>the pursuit is no longer "bigger models," but "more precise experience encoding."</strong></p>
+<p>ResearchStudio proves something with 1,947 papers: <strong>domain experience can be structured, quantified, and composed.</strong> When experience becomes a skill, it transforms from "something in an expert's head" to "an asset the system can invoke at every decision point."</p>
+<p>This may be the real breakthrough for AI for Science (and AI for everything professional)—not bigger brains, but more precise encoding of intuition. And how far skills can go depends on that unanswered question: does truly breakthrough innovation always come from outside known patterns?</p>
+<hr />
+<p><em>This article is based on the two ResearchStudio papers (arXiv: 2607.04439, 2607.04438) and the open-source codebase (<a href="http://github.com/microsoft/ResearchStudio" target="_blank" rel="noopener noreferrer">github.com/microsoft/ResearchStudio</a>, MIT License).</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/researchstudio-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/researchstudio-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?&quot;, Locsic, 2026-07-09, https://locsic.com/thinking/researchstudio-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?&quot;, Locsic, 2026-07-09, https://locsic.com/thinking/researchstudio-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/intelligent-org-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-11-20">2026-11-20</time><span>18 min read</span></span>
+                <strong>Anatomy of the Intelligent Organization: Form, Collaboration, Mechanisms, and Architecture</strong>
+                <em>At Baidu World 2026, Robin Li called the next act of AI the intelligent organization. His reasoning: companies have replaced the electric motor without redesigning the factory. The claim has an economic-history basis: electrification&#039;s productivity dividend took roughly forty years to arrive, and what it waited for was the rearranged factory. But in every dimension the speech covered only the generative side and left out acceptance. Fill that side in, and the intelligent organization is four layers and three roles: Builder, Seller, and the Steward the speech never named, the acceptor who answers for machine work. It also needs four subsystems: measurement and incentives, memory, acceptance, and access and safety. Execution goes to machines; acceptance and accountability stay with people. How fast an organization evolves depends on its acceptance capacity.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/chia-agentic-chip-design/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>13 min read</span></span>
+                <strong>When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows</strong>
+                <em>From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously. Architects don&#039;t write RTL; architects design loops</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/glm53-post-training-scaling/">
+                <span class="related-card-meta"><time datetime="2026-08-15">2026-08-15</time><span>30 min read</span></span>
+                <strong>A Generational Upgrade Without a New Engine: GLM-5.3 and the Second Half of Post-Training</strong>
+                <em>GLM-5.3 ships on the exact same 743B base as GLM-5.2, with every gain from post-training: Terminal-Bench up six-fold, coding near Fable 5, CyberGym past Mythos 5 as the best open-weight score. We break down the environment factory mechanism (research/judge agents building environments autonomously), the economics of base reuse (vs DeepSeek V4-Flash&#039;s 284B beating a 1.6T preview), and the blind spots independent testing exposed — leaps within environment coverage, stagnation outside it.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/loop-engineering/"><span>Newer</span><strong>When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop</strong></a><a href="/thinking/china-ai-market-2026/"><span>Older</span><strong>China’s AI Infrastructure Market in 2026: Chips, Servers and Interconnects</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">research</span><span class="tag">skill-engineering</span><span class="tag">researchstudio</span><span class="tag">microsoft</span><span class="tag">deep-analysis</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Introduction: Two Papers, One Narrative</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. What Is ResearchStudio?</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 Idea: The First Mile</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Reel: The Last Mile</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>II. Core Engineering Philosophy: Five Principles</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.1 Thin agent-readable contracts</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.2 Shared upstream assets</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.3 Deterministic primitives</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.4 Hard pass/fail gates</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.5 Composable skills</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>III. Knowledge Compression and Experience Encoding</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3.1 Training compresses knowledge; skills encode experience</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.2 A Three-Layer Competence Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.3 Why skills are more precise than fine-tuning</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.4 The Duality of Experience: Good, Bad, and the Cage of Expertise</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>IV. Teardown: Code-Level Analysis</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>4.1 Skill File Structure</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.2 How Thin Contracts Actually Work</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.3 In Practice: Phase 0 Literature Retrieval</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.4 In Practice: Paper2Assets Paper Extraction</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>4.5 The 15 Innovation Patterns</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>4.6 Anti-Patterns: Negative Encoding of Experience</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>V. Design Proposal: A More Challenging Scenario — From Signals to Analysis Briefs</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Pipeline Mapping</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Why This Scenario Is Harder</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>What We Learn from This Scenario</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>VI. Assessment: What&#039;s Usable, What Isn&#039;t</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Directly Usable</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Not Directly Usable</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Needs Adaptation</span></a><a class="detail-toc-link depth-h2" href="#article-section-31" data-detail-toc-link="article-section-31"><span>VII. The Bigger Signal: Skill Engineering as First Principles</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-11-09</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

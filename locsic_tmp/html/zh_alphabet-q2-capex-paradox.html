@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论 — Locsic</title>
+  <meta name="description" content="Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24%。然后自由现金流变成负 59 亿。AI 基础设施的资本支出正在以超过 Alphabet 现金生成能力的速度增长。 Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24% 到 1198…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论 — Locsic" />
+  <meta property="og:description" content="Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24%。然后自由现金流变成负 59 亿。AI 基础设施的资本支出正在以超过 Alphabet 现金生成能力的速度增长。 Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24% 到 1198…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="alphabet" />
+  <meta property="article:tag" content="google" />
+  <meta property="article:tag" content="capex" />
+  <meta property="article:tag" content="earnings" />
+  <meta property="article:tag" content="cloud" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论 — Locsic" />
+  <meta name="twitter:description" content="Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24%。然后自由现金流变成负 59 亿。AI 基础设施的资本支出正在以超过 Alphabet 现金生成能力的速度增长。 Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24% 到 1198…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/alphabet-q2-capex-paradox/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/alphabet-q2-capex-paradox/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/"},"headline":"当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论","description":"Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24%。然后自由现金流变成负 59 亿。AI 基础设施的资本支出正在以超过 Alphabet 现金生成能力的速度增长。 Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24% 到 1198…","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"AI, infrastructure, alphabet, google, capex, earnings, cloud, AI 基础设施重构, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf","https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/","https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-slides.pdf","https://www.ft.com/content/b02f972c-c764-4006-9377-42563d9d5530","https://www.bloomberg.com/news/articles/2026-07-23/","https://www.cnbc.com/2026/07/22/google-earnings-q2-goog-live-updates.html","https://techcrunch.com/2026/07/22/google-justifies-its-massive-ai-spending-with-a-booming-cloud-business/","https://www.theverge.com/tech/969624/google-says-gemini-now-has-950-million-monthly-users","https://finbold.com/google-stock-just-wiped-138-billion-despite-massive-revenue-beat-heres-why/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/","datePublished":"2026-07-23T11:15:40.179Z","dateModified":"2026-07-23T11:15:40.179Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论","item":"https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/alphabet-q2-capex-paradox/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/alphabet-q2-capex-paradox/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/alphabet-q2-capex-paradox/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论</h1>
+        <p class="detail-summary js-detail-summary">Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24%。然后自由现金流变成负 59 亿。AI 基础设施的资本支出正在以超过 Alphabet 现金生成能力的速度增长。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-23</span><span>思考</span><span>22 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="df65fa838a1a473015ac8348513e7cf821d6abe56caedc2c4d39987c05e03ab5"><blockquote>
+<p>Google Cloud 收入同比增长 82%，Alphabet 总收入增长 24% 到 1198 亿美元。然后自由现金流变成负 59 亿。这是 Alphabet 上市以来第一次季度现金燃烧。</p>
+<p>收入在暴涨，现金在燃烧。这两个事实同时成立的原因只有一个：AI 基础设施的资本支出，正在以超过 Alphabet 现金生成能力的速度增长。更关键的问题是：这些投资能多快转化为收入？</p>
+</blockquote>
+<h2 id="article-section-1">Q2 2026：一张矛盾的成绩单</h2>
+<p>2026 年 7 月 22 日，Alphabet 发布 Q2 财报。数字本身就是一堂 AI 经济学课。</p>
+<p>收入侧全面超预期。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>Q2 2026</th>
+<th>同比增长</th>
+<th>市场预期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总收入</td>
+<td>$119.8B</td>
+<td>+24%</td>
+<td>$116.9B</td>
+</tr>
+<tr>
+<td>Google Cloud</td>
+<td>$24.8B</td>
+<td>+82%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Google Services</td>
+<td>$94.5B</td>
+<td>+15%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>YouTube 广告</td>
+<td>$11.06B</td>
+<td>+13%</td>
+<td>$10.8B</td>
+</tr>
+<tr>
+<td>Search 收入</td>
+<td>—</td>
+<td>+17%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Google Cloud 的 82% 增长在加速，收入年化运行率接近 1000 亿美元。Cloud backlog（已签约未确认收入的合同总额）从 Q1 的约 4600 亿增长到 <strong>5140 亿美元</strong>。近 90% 的财富 100 强在使用 Gemini Enterprise。</p>
+<p>利润侧需要剥离投资收益。 Alphabet Q2 报表净利润约 1120 亿美元，但其中约 990 亿来自 Anthropic、SpaceX 等投资标的的公允价值变动。这是资产负债表上的纸面财富，不是 AI 业务的经营成果。剔除投资收益后，经营利润的增长仍然强劲，但远没有报表数字那么夸张。在一篇讨论 AI capex 回报率的文章里，看经营利润比看报表净利润更有意义。</p>
+<p>现金侧出现历史性翻转。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>Q2 2026</th>
+<th>Q2 2025</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自由现金流</td>
+<td><strong>-$5.9B</strong></td>
+<td>正值</td>
+</tr>
+<tr>
+<td>资本支出（capex）</td>
+<td>$44.92B</td>
+<td>~$22B（+100%）</td>
+</tr>
+<tr>
+<td>全年 capex 指引</td>
+<td>$195-205B</td>
+<td>此前指引 $180-190B</td>
+</tr>
+</tbody>
+</table></div>
+<p>自由现金流转负。FT 的 Ryan McMorrow 指出，这是 Alphabet 上市以来首次季度现金燃烧。</p>
+<h2 id="article-section-2">59 亿美元去了哪里</h2>
+<p>自由现金流 = 经营现金流 - 资本支出。Alphabet 的经营现金流仍然是正的。问题出在 capex：Q2 达到 449.2 亿美元，同比翻倍。</p>
+<p>据 CNBC 报道，这些支出大约 60% 投向服务器（GPU + TPU），40% 投向数据中心建筑和网络设备。按全年 $2000 亿 capex 指引计算，意味着一年要采购约 1200 亿美元的服务器芯片和相关硬件。Google 同时是 NVIDIA 全球最大客户之一和自研 TPU（Tensor Processing Unit，Google 自研 AI 加速芯片）的最大买家。</p>
+<p>Pichai 在财报电话会上确认，Google 正在执行"有史以来最雄心勃勃的预训练运行"——Gemini 4。海量的算力需求正在吞噬现金。</p>
+<h2 id="article-section-3">$514B Backlog：需求不是问题，供给才是</h2>
+<p>Google Cloud 的合同积压达到 5140 亿美元。这个数字比 Alphabet 全年收入还多，比 Cloud 按当前运行率三年的收入总和还大。</p>
+<p>但 backlog 是跨多年的累计承诺。5140 亿美元不代表明年的收入，它代表的是企业客户对 Google Cloud AI 基础设施的长期信心。问题不是"需求够不够"，而是"Google 能多快建好数据中心、装好芯片，把这些合同转化为收入"。Pichai 在电话上说得很明确："supply constrained"——供给约束。</p>
+<p>Alphabet 的全年 capex 指引从 Q1 的 1800-1900 亿上调到 1950-2050 亿美元。作为对比：</p>
+<ul>
+<li>2024 全年 capex 约 520 亿美元</li>
+<li>2025 全年约 750 亿美元</li>
+<li>2026 指引：1950-2050 亿美元</li>
+</ul>
+<p>三年时间，年度 capex 接近 4 倍增长。</p>
+<h2 id="article-section-4">超大规模厂商的 capex 军备竞赛</h2>
+<p>Alphabet 不是唯一在烧钱的。超大规模厂商正在集体将巨额资本投入 AI 基础设施：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>近期季度 capex</th>
+<th>趋势</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alphabet</td>
+<td>$44.9B（Q2 2026）</td>
+<td>全年指引 $195-205B</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>~$45-50B/季度（FY2026）</td>
+<td>capex 已超过 Alphabet</td>
+</tr>
+<tr>
+<td>Meta</td>
+<td>~$30-35B/季度</td>
+<td>2026 指引显著上调</td>
+</tr>
+<tr>
+<td>Amazon</td>
+<td>~$30-40B/季度</td>
+<td>接近历史高位</td>
+</tr>
+<tr>
+<td>Oracle</td>
+<td>~$10-15B/季度</td>
+<td>大规模举债建设</td>
+</tr>
+</tbody>
+</table></div>
+<p>（Meta、Amazon、Oracle 数据为基于公开报道的估算区间，精确数字以其下一份财报为准。）</p>
+<p>当全球前五大科技公司每季度合计 capex 超过 1500 亿美元时，AI 基础设施的投资规模已经进入了一个历史上没有先例的区间。作为参照，全球电信行业在 1999-2001 年光纤建设高峰期的年度总投资约为 2000-2500 亿美元。区别在于：电信泡沫时期的需求最终被证明是幻觉，而 AI 的 Token 消费量是实打实在涨。</p>
+<h2 id="article-section-5">Token 经济：收入验证还远不够</h2>
+<p>Pichai 给出了 Token 规模的关键数据：</p>
+<ul>
+<li>模型 API 每分钟处理约 <strong>220 亿 Token</strong>，高于一季度前的 160 亿</li>
+<li>近 500 个 Cloud 客户在过去 12 个月各自处理超过 <strong>1 万亿 Token</strong></li>
+<li>超过 2000 家企业消耗超过 <strong>1000 亿 Token</strong></li>
+<li>Gemini App 月活 9.5 亿</li>
+<li>900 万开发者在 Google 平台构建</li>
+</ul>
+<p>每分钟 220 亿 Token 意味着月处理量约 960 万亿 Token。如果按 $0.5/百万 Token 的平均定价粗算，月收入约 <strong>4.8 亿美元</strong>，年化约 57 亿美元。</p>
+<p>57 亿美元的年化 Token 收入，对比 2000 亿美元的年化 capex，比例约 2.9%。</p>
+<p>当然，Token 定价因模型、上下文长度、是否多模态等因素差异巨大（Gemini Pro output token 定价可达 $5-10/百万 Token），实际付费 Token 的平均单价可能高于 $0.5。但 220 亿/分钟包含了免费层和 Gemini App 调用，实际付费比例低于总量。综合来看，Token API 收入占 Cloud 收入的比例目前约 5-6%，是 Cloud 收入的零头，不是支柱。</p>
+<p>这才是真正的张力所在：Alphabet 每年花 2000 亿美元建 AI 基础设施，但 Token 经济的年收入目前只有几十亿美元级别。</p>
+<h2 id="article-section-6">折旧的时间赛跑</h2>
+<p>资本支出在现金流量表上是一次性流出，但在利润表上以折旧的形式分多年摊销。</p>
+<p>CNBC 的 capex 拆分（60% 服务器 / 40% 数据中心和网络）可以帮我们更精确地估算折旧压力。以 2026 年 capex 2000 亿美元为例：</p>
+<ul>
+<li>60% 服务器 = 1200 亿美元，按 4 年折旧 → 年新增折旧 300 亿美元</li>
+<li>40% 数据中心 + 网络 = 800 亿美元，按 10 年加权平均折旧 → 年新增 80 亿美元</li>
+<li>2026 年 capex 的年化新增折旧约 380 亿美元</li>
+</ul>
+<p>加上历史 capex 的存量折旧，Alphabet 2027-2028 年的年度折旧费用可能达到 600-800 亿美元。</p>
+<p>这就是 AI 基础设施投资的核心时间压力：2025 和 2026 年投入的 capex，折旧从 2027 年开始集中体现。如果 Token 经济的收入规模到那时还没有量级跃升，利润率将面临系统性压力。</p>
+<p>历史上有可比性的是 AWS 的投资周期。Amazon 在 2010-2015 年 AWS 大规模投资期也长期 FCF 承压，但最终 Cloud 利润率远超预期。Alphabet 可能走同样的路。区别在于：AWS 投资期的 capex 规模是每年几十亿美元级别，Alphabet 现在是每个季度 450 亿级别。量级完全不同。</p>
+<h2 id="article-section-7">对产业链的信号</h2>
+<p><strong>对 GPU/NPU 供应商：</strong> capex 指引从 1800 亿上调到 2050 亿，说明在供给约束下采购仍在加速。Google 的 ~1200 亿服务器采购中，NVIDIA 和 TPU 各占多少未公开，但两者都受益。</p>
+<p><strong>对投资者：</strong> AI 基础设施的投资周期不是一两个季度的事。capex/收入比恢复正常之前，市场会持续质疑回报率。Alphabet 股价在 Q2 超预期后仍然下跌，说明投资者已经在给 capex 风险定价。赛道上所有人都在赌需求增速会跑赢折旧。这场赛跑的胜负，2027-2028 年见分晓。</p>
+<h2 id="article-section-8">结论</h2>
+<p>Alphabet Q2 的信号很清晰：AI 基础设施的投资回报不是一个"会不会来"的问题，而是一个**"来不来得及"**的问题。</p>
+<p>$2000 亿年化 capex 产生的折旧从 2027 年开始集中体现，而 Token 经济的年收入目前只有 ~57 亿美元。赛道上所有人都在赌需求增速会跑赢折旧。这场赛跑的胜负，会在 2027-2028 年见分晓。</p>
+<p>如果 Token 消费量保持当前增速（季度环比 ~40%），如果 Gemini Enterprise 的企业渗透继续深化，如果 Agent 工作负载真的爆发——这些 capex 就是前瞻性投资，折旧会被更高收入覆盖。</p>
+<p>如果其中任何一个假设落空，这些投资就会变成利润率的巨大压力。历史上电信行业在类似规模的基础设施投资后经历过行业洗牌。AI 的需求比电信泡沫更真实，但规模也更大。</p>
+<p><strong>$2000 亿/年的 capex 门槛还意味着另一件事：AI 基础设施正在从"技术竞争"变成"资本竞争"。</strong> 能留在牌桌上的玩家正在急剧减少。全球能承受这个级别 capex 的公司不超过五家。这不是一个开放的市场，这是一个在加速集中的市场。</p>
+<hr />
+<h3 id="article-section-9">数据来源</h3>
+<ol>
+<li><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-release.pdf" target="_blank" rel="noopener noreferrer">Alphabet Q2 2026 Earnings Release (PDF)</a></li>
+<li><a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q2-2026/" target="_blank" rel="noopener noreferrer">Sundar Pichai Q2 2026 Earnings Call Remarks — Google Blog</a></li>
+<li><a href="https://s206.q4cdn.com/479360582/files/doc_financials/2026/q2/2026q2-alphabet-earnings-slides.pdf" target="_blank" rel="noopener noreferrer">Alphabet Q2 2026 Earnings Slides (PDF)</a></li>
+<li><a href="https://www.ft.com/content/b02f972c-c764-4006-9377-42563d9d5530" target="_blank" rel="noopener noreferrer">FT: Google reports Q2 free cash flow at negative $5.9B</a></li>
+<li><a href="https://www.bloomberg.com/news/articles/2026-07-23/" target="_blank" rel="noopener noreferrer">Bloomberg: Google projects full-year capex $195B-$205B</a></li>
+<li><a href="https://www.cnbc.com/2026/07/22/google-earnings-q2-goog-live-updates.html" target="_blank" rel="noopener noreferrer">CNBC: Alphabet earnings Q2 2026 — capex 60% servers / 40% data centers</a></li>
+<li><a href="https://techcrunch.com/2026/07/22/google-justifies-its-massive-ai-spending-with-a-booming-cloud-business/" target="_blank" rel="noopener noreferrer">TechCrunch: Google justifies massive AI spending</a></li>
+<li><a href="https://www.theverge.com/tech/969624/google-says-gemini-now-has-950-million-monthly-users" target="_blank" rel="noopener noreferrer">The Verge: Gemini now has 950M MAUs</a></li>
+<li><a href="https://finbold.com/google-stock-just-wiped-138-billion-despite-massive-revenue-beat-heres-why/" target="_blank" rel="noopener noreferrer">finbold.com: Google stock wiped $138B despite revenue beat</a></li>
+</ol>
+<p>不构成投资建议。数据截止：2026 年 7 月 22 日 Alphabet Q2 2026 财报。Meta/Amazon/Oracle capex 为基于公开报道的估算区间。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论》，Locsic，2026-07-23，https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《当 Alphabet 一个季度烧掉 59 亿现金：AI 基础设施的资本支出悖论》，Locsic，2026-07-23，https://locsic.com/zh/thinking/alphabet-q2-capex-paradox/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/china-ai-market-2026/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>56 分钟阅读</span></span>
+                <strong>Gartner $2.6T AI 支出框架下的中国市场全景</strong>
+                <em>以 Gartner 的全球 AI 支出框架为背景，按计算、存储、网络、平台四维拆解中国市场的玩家格局、国产替代与交付约束。区分全球统计、中国市场估算和作者判断，保留截至 2026 年 7 月的研究快照。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/token-factory-investment-high-rents/">
+                <span class="related-card-meta"><time datetime="2026-10-13">2026-10-13</time><span>20 分钟阅读</span></span>
+                <strong>Token 工厂投资：高租金，不等于好生意</strong>
+                <em>高租金可以解释今天的紧缺，却不能保证设备交付后的回报。以万卡 B300 的参照项目为例，讨论采购时点、客户兑现、Token 计费与融资责任，说明怎样在不可逆投入之前验证一门生意。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 分钟阅读</span></span>
+                <strong>网络成为背板：Arista 把以太网打进机架</strong>
+                <em>10 月 7 日 Arista 发布 scale-up 架构 SU-144：单跳最多 144 个、跨机架 1024 个加速器，用以太网做背板、配套液冷机架参考设计。两层选择：协议上，ESUN 以 4 字节头和链路级可靠改造以太网，同内存语义的 UALink、NVLink 竞争；芯片上不自研，7060XE7 采用博通 Tomahawk 6。scale-up 的收入兑现，仍取决于开放阵营的实际部署。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/ai-native-organization-rewrite/"><span>上一篇</span><strong>面向未来：AI Native 组织会是什么样的？</strong></a><a href="/zh/thinking/waic-supernode-enterprise-decision/"><span>下一篇</span><strong>WAIC再观察：超节点的工程选择、技术兑现与企业决策</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">alphabet</span><span class="tag">google</span><span class="tag">capex</span><span class="tag">earnings</span><span class="tag">cloud</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Q2 2026：一张矛盾的成绩单</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>59 亿美元去了哪里</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>$514B Backlog：需求不是问题，供给才是</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>超大规模厂商的 capex 军备竞赛</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Token 经济：收入验证还远不够</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>折旧的时间赛跑</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>对产业链的信号</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>结论</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>数据来源</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-07-23</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

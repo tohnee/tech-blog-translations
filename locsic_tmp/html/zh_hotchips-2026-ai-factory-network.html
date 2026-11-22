@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度 — Locsic</title>
+  <meta name="description" content="Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度 — Locsic" />
+  <meta property="og:description" content="Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hotchips-2026-ai-factory-network/fig1-five-planes.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="芯片" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度 — Locsic" />
+  <meta name="twitter:description" content="Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hotchips-2026-ai-factory-network/fig1-five-planes.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/"},"headline":"AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度","description":"Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。","image":["https://locsic.com/media/articles/hotchips-2026-ai-factory-network/fig1-five-planes.png","https://locsic.com/media/articles/hotchips-2026-ai-factory-network/fig2-scale-jump-v2.png","https://locsic.com/media/articles/hotchips-2026-ai-factory-network/fig3-three-talks.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, 芯片, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/","datePublished":"2026-08-27T15:08:41.389Z","dateModified":"2026-08-29T12:59:19.353Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度","item":"https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/hotchips-2026-ai-factory-network/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hotchips-2026-ai-factory-network/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hotchips-2026-ai-factory-network/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度</h1>
+        <p class="detail-summary js-detail-summary">Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。Thor Ultra 的 MRC++（eRoCE）数据通路本届公布：8 平面 packet spray 与可编程拥塞控制。三条判断：负载分层决定网络分层、CPO 量产分水岭、网络 OS 化。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-27</span><span>思考</span><span>25 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="5d15bc5b9dd82c6e4b8147b3ad431827660916a1d00a2335c619ae06e1f55b67"><h2 id="article-section-1">引子</h2>
+<p>Day 2 的网络议程只有三场演讲：NVIDIA 的 Spectrum-X 多平面、BlueField-4，与 Broadcom 的 Thor Ultra。单看是两家公司的产品发布；放进同一时间轴，性质变了：网络从连接计算的工具，变成 AI 工厂的核心基础设施与操作系统。开放互连是 Hot Chips 2026 的第二条统一战线。本篇以五张网为组织框架：先讲清 NVIDIA 的答案，再把本届其他网络发布按位置归位——光层在 scale-out，工厂操作系统在 scale-in，Broadcom 的网卡在开放一侧。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/fig1-five-planes.png" alt="AI 工厂五张网：每张网服务的流量类别" loading="lazy" decoding="async" width="2550" height="1055" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-3c1f325cb1819bfe-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-3c1f325cb1819bfe-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-3c1f325cb1819bfe-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/fig1-five-planes.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI 工厂五张网：每张网服务的流量类别</figcaption></figure>
+<h2 id="article-section-2">一、Spectrum-X 多平面：五张专用网</h2>
+<p>NVIDIA 给 AI 工厂的网络设计是五张专用网。为什么是五张？AI 工厂里的流量至少有五类——芯片间的张量并行通信、跨机架的训练同步、跨园区的数据与模型流动、节点进出工厂的 IO、agent 的上下文与 KV 访问。它们的延迟敏感度相差数量级，带宽特征各异，故障隔离要求互相冲突。一张通用 fabric 想同时服务五类流量，只能靠调度器做优先级仲裁，而仲裁成本随规模发散。五张网的做法是把仲裁换成拓扑：每类流量有自己的平面、自己的硬件、自己的故障域。</p>
+<p><strong>Scale-up（芯片间）：NVLink。</strong> 张量并行与流水线并行要求 TB 级带宽、微秒级时延，这一层用以太网今天给不起，仍由 NVLink 承担：NVL72 机架由 spine 与 switch trays 构成 72 GPU 的单一域。开放性上，NVLink Fusion 把第三方 XPU 接入同一域，每颗 XPU 3.6Tb/s、72 颗一个域。这一层的要求最极端：带宽优先，其他指标让位。</p>
+<p><strong>Scale-out（集群东西向）：Spectrum-X 以太网。</strong> 训练梯度与数据管道在机架间流动，承载它的是专用以太网：102.4T 交换机与 1.6T SuperNIC，自适应路由与拥塞控制针对 AI 流量重新设计，官方标称 1.6× RDMA 带宽、3× 低抖动；多平面在这一层落地，8 个平面×4 条 rail。实测数据：多 job 环境下 DeepSeek V3 训练比 OTS 以太网快 1.9×，Nemotron Ultra 的 NCCL 操作最高快 14×。</p>
+<p><strong>Scale-across（园区间）：Spectrum-XGS。</strong> 多工厂、多园区互联要求距离感知：负载均衡与拥塞控制按链路长度调参，跨城市、跨州、跨大洲扩展，目标是压低跨数据中心时延。产品名 Spectrum-XGS，配套 ConnectX-9 800G，官方口径 1.9× 多园区性能。</p>
+<p><strong>Scale-in（节点侧）：BlueField-4 DPU。</strong> 本届新发布的平面，回答的问题是节点如何进入工厂：scale-in 的数据通路直接落在 BlueField-4 上，节点内的 IO 编排、安全与遥测由 DPU 承担，官方给的量化位置是 18× AI 工厂服务带宽、10× 包处理率、3× 低延迟。它是五张网里与计算最近的一张，主机的第一跳。</p>
+<p><strong>AI context（上下文）：Vera BlueField-4 存储处理器。</strong> 本届另一张新平面，服务的是 agent 负载的记忆与上下文访问：KV 体积大、读密集、跨节点共享、与存储系统天然耦合。NVIDIA 的选择是让存储侧的 BlueField-4 就近服务这类流量，独立成面，官方口径 2× 存储加速。agent 负载第一次被写进了网络拓扑的命名。</p>
+<p>五张网的分工见图 1。代价同样明确：五套运维、五套采购、五套故障域。收益要在 512K GPU 的尺度上看：通用 fabric 的调度成本随规模上升，物理分网的隔离收益在同一方向增长。官方经济性数据给了三个数：对比多层单轨省 1.7× scale-out 交换机；单平面失效时其余平面维持 90% 带宽，故障检测 2.68ms、恢复 100ms，整机 goodput 1.6×。64× 的尺度提升是这一切的结果：512K Rubin GPU 以 8 平面、4 rail 组织，每 GPU 1.6T scale-out，100T 交换机用 512×200G 端口构成平面，可寻址规模从 8K 推到 512K（见图 2）。物理分网带来的不只是隔离，还有可收敛的故障域。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/fig2-scale-jump-v2.png" alt="从 8K 到 512K：64 倍尺度提升" loading="lazy" decoding="async" width="2550" height="930" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-3c692676f7d0af8d-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-3c692676f7d0af8d-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-3c692676f7d0af8d-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/fig2-scale-jump-v2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>从 8K 到 512K：64 倍尺度提升</figcaption></figure>
+<h2 id="article-section-3">二、scale-out 的光层：CPO 量产</h2>
+<p>光互联在 scale-out 平面的交换层，这是第一处归位。AI 工厂的规模越大，光模块越多，光层的经济性直接决定 scale-out 的成本曲线。CPO 在本届从演示变成了量产：微环调制器量产，基于 TSMC COUPE 工艺的 3D 堆叠硅光引擎，可拆卸光纤连接器进入产品形态。我们此前在 corning-glassbridge 与 cpo-vs-npo 两篇里比较的是路线，玻璃桥与硅光 NPO 的耦合之争；本届给出的是量产数据：微环量产解决良率与成本曲线，激光器数量减 4×、功耗降 5×、MTBI 升 10×，直接改变部署经济性。</p>
+<p>量产落到产品上的位置，是 Spectrum-X 的 CPO 交换模块，部署经济性的改善直接发生在交换层。生产链条上有四家：TSMC、SPIL、Lumentum 与 Foxconn。演讲本身给了规模参照：AI 工厂中光互联的功耗约为计算功耗的 10%，CPO 每省一瓦，都会在工厂总功耗上放大。</p>
+<h2 id="article-section-4">三、scale-in 的载体：BlueField-4 与工厂 OS</h2>
+<p>第二处归位是 scale-in 平面。BlueField-4 承载这张网，但这颗芯片的角色不止数据通路。它的发布名说明它的位置：「BlueField-4 Spectrum-X scale-in 网络」，网卡与网络平面一起发布，scale-in 的数据通路就落在这颗芯片上。它是 Vera Rubin 七芯片系统的一员，聚合 7Tb/s 的 Astra 承担它的吞吐。ServeTheHome 的现场评语值得整句引用：「与 Thor Ultra 完全不同级别的设备」。800GbE 网卡与工厂操作系统之间，相差一个量级的系统定位。</p>
+<p>定位的变化有一条我们熟悉的线索：六月的 MRC 分析立过命题，把智能从交换机推到网卡，本届沿这条线走了两级。协议层，MRC 演进到 MRC++，数据通路已经公布。定位层，DPU 的定位从「替 CPU 承担辅助任务的卸载器」换成「AI 工厂操作系统」，获得工厂的数据面与 IO 编排权。</p>
+<p>编排权归哪一侧，NVIDIA 对 agentic 负载的官方分解给了一手答案：Prompt 与编排落在 CPU，上下文、观察、推理、行动落在 LLM，记忆跨 CPU、DPU、CUDA、LLM 与网络，安全落在 CPU 与 DPU。控制面的编排权留在主机，数据面与 IO 编排交给网卡。这与 Intel 篇对 Diamond Rapids 的分界互为印证：网络侧的「工厂 OS」指数据面，Intel 侧的「编排层」指控制面，两条线在机架交汇，各管一侧。</p>
+<h2 id="article-section-5">四、开放一侧：Thor Ultra 落在 scale-out 的 NIC 侧</h2>
+<p>唯一的非 NVIDIA 发布来自 Broadcom。Thor Ultra 定位在 scale-out 平面的网卡侧：同一个平面、开放生态的另一端。它的背景是 Broadcom-OpenAI 的 10GW 合作：自研加速器加以太网组网，2026 下半年起爬坡至 2029，单集群 100,000+ 芯片的宣称出自这个语境。产品谱系上，它把 Tomahawk Ultra（2025-07，片内互连）开创的路线从交换芯片延伸到了网卡。</p>
+<p>本届真正的新东西是 MRC++ 的数据通路，官方定义即增强型 RoCE（eRoCE）。四组能力各自回应上一代的痛点。上一代没有多路径，eRoCE 用逐 QP/逐包的 header entropy 做分流，交换侧 ECMP/E-ECMP/DLB 配合，网卡侧 packet spray 跨最多 8 个平面。上一代 Go-Back-N 重传浪费带宽，eRoCE 改 SACK/NACK 选择重传，配路径质量探针。RDMA 响应允许乱序放置，Send 与 Atomic 保序投递，接收端用位图重排。拥塞控制以接收端信用制（RCCC）为基线，P4-like 引擎承载可编程算法，把难调参变成可编程。两个「8」值得放在一起看：MRC++ 最多 spray 到 8 个平面，Spectrum-X 多平面恰好也是 8 个平面。NIC 与交换两侧对同一拓扑的对齐，是多平面从 NVIDIA 自有生态进入开放生态最直接的证据。</p>
+<p>这颗 5nm、24 亿晶体管的网卡芯片功耗 40-42W（整板不含光 50-55W），提供 PCIe Gen6 x16、8×100G SerDes 与 64K+ 队列对。初测在 Gen5 GPU 平台上进行（2 节点、每节点 8 GPU、16×400G）：all_gather 381.9 GB/s、all_reduce 383.9、reduce_scatter 380.2，三项都超过 96% 线速；TCP 单向 791 Gbps，RDMA 写 781 Gbps。与 ConnectX-8 的直接对比仍然缺席，但数据通路从「未公布」变成了「已公布」。Broadcom 给产品的定位是「QoS 与虚拟化支撑 XPU/CPU as a service」：网卡层的终点，是服务化算力。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/fig3-three-talks.png" alt="三场网络演讲的定位：NIC、DPU 与多平面交换" loading="lazy" decoding="async" width="2550" height="978" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-553a9567829bea96-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-553a9567829bea96-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-553a9567829bea96-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/fig3-three-talks.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>三场网络演讲的定位：NIC、DPU 与多平面交换</figcaption></figure>
+<h2 id="article-section-6">五、总结与判断</h2>
+<p>把三场演讲放回五张网的框架，格局就清楚了。NVIDIA 发布的是整套框架：交换层做多平面，光层做量产，节点侧做工厂 OS；Broadcom 的 Thor Ultra 落在 scale-out 的 NIC 侧，用 MRC++ 对齐了 8 平面拓扑。五张网里唯一没有开放阵营发布的一张是 scale-up：本届网络议程里它仍是 NVLink 的自有域，但挑战者已经在别处出现：微软在云自研篇里用以太网加自研传输层 ATL 对准的就是这一层。512K GPU 尺度的工厂怎么连，答案正在一块一块补齐。</p>
+<p><strong>判断一：负载分层决定网络分层，五张网的代价与收益在尺度上翻转。</strong> 五张网意味着五套运维、五套采购、五套故障域，碎片化的质疑有分量。但通用 fabric 的调度成本随规模上升，到 512K GPU 的尺度，物理分网的隔离收益开始超过五套运维的开销；省 1.7× 交换机、故障时保住 90% 带宽，都是这个翻转的量化证据。</p>
+<p><strong>判断二：CPO 量产是光互联的分水岭。</strong> 从演示到部署的分界线是量产指标。光互联功耗已约占计算功耗的 10%，功耗曲线与成本曲线共同决定光互联从交换侧向主机侧渗透的速度。</p>
+<p><strong>判断三：网络 OS 化，BlueField-4 的定位变化是系统级信号。</strong> 一部分编排权正从主机 CPU 与交换机转移到网卡侧，网络设备开始定义工厂的运行方式。网络从连接工具变成基础设施，最终形态是一套操作系统。</p>
+<p><strong>后续关注点</strong>：① Thor Ultra 与 ConnectX-8 的直接对比；② MRC++ 多平面在超大规模集群的实测；③ CPO 成本与功耗曲线；④ scale-in 与 AI context plane 的部署材料；⑤ 10GW 合作 2026H2 爬坡节奏。</p>
+<p><strong>前瞻承诺</strong>：MRC++ 超大规模实测、CPO 成本曲线两个节点，我们回来验证。</p>
+<hr />
+<p><em>数据截止 2026-08-28。事实来自 Hot Chips 2026 各厂商演讲材料与现场报道（ServeTheHome 等）；单源与转述口径已在文中标注。</em></p>
+<blockquote>
+<p>延伸阅读：<a href="/zh/thinking/hotchips-2026-overview/" rel="noopener noreferrer">Hot Chips 2026 总览</a> · <a href="/zh/thinking/hotchips-2026-memory-wall/" rel="noopener noreferrer">内存墙四路进攻</a> · <a href="/zh/thinking/hotchips-2026-intel-cpu-return/" rel="noopener noreferrer">Intel 三连发</a> · <a href="/zh/thinking/hotchips-2026-hyperscaler-silicon/" rel="noopener noreferrer">云自研第二代</a></p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度》，Locsic，2026-08-27，https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度》，Locsic，2026-08-27，https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/hotchips-2026-overview/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>32 分钟阅读</span></span>
+                <strong>Hot Chips 2026 总览：每 token 经济学逼出 decode 专门化</strong>
+                <em>两天 27 场议程收进一张地图，按四个方向盘点：CPU 编排层、内存墙、AI 加速器五条路线、AI 工厂网络。每 token 经济学与 decode 专门化两条主线指向同一结论：训练堆 FLOPS 的时代结束，推理时代的架构变量是内存带宽、数据搬运、异构分工。四条判断，四条可检验的预测。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/hotchips-2026-hyperscaler-silicon/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>14 分钟阅读</span></span>
+                <strong>云自研芯片第二代：训推分兵的三条路线</strong>
+                <em>三家云都拿出了第二代自研芯片：MTIA 400 双使命（含 MTIA 300 首颗训练芯片的实测坐标）、MAIA 200 以 SDLA 软件定义数据流承载 GPT-5.2（传输层 ATL 影响 Ultra Ethernet 标准）、TPU v8 训推拆两颗（Boardfly 1,152 芯片最多 7 跳、CAE 片上延迟降 5×），Cerebras CS-4 作对照组。三条判断：产业转折机制、双供应商主判断、TCO 待验最大变数。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/hotchips-2026-memory-wall/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>29 分钟阅读</span></span>
+                <strong>内存墙四路进攻：Hot Chips 2026 交出的硅片侧答卷</strong>
+                <em>美光四张账单测度这面墙：约 90% 封装面积用于存储、同容量晶圆消耗约三倍、约 17% 训练中断与 HBM 故障相关。三星押注 3D 直叠，SK 海力士深挖 2.5D，两条路线在 HBM5 节点正面相遇；d-Matrix 以 0.37 pJ/bit 实测将标尺从容量转向搬运能耗；LPDDR5X-PIM 与 CXL 把算力移入内存。四路进攻的硅片侧答卷：三条判断与六项跟踪点。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nvidia-q2fy27-hotchips-verification/">
+                <span class="related-card-meta"><time datetime="2026-08-31">2026-08-31</time><span>48 分钟阅读</span></span>
+                <strong>2026Q2 NVIDIA 千亿季度财报：从卖芯片到卖 AI 工厂</strong>
+                <em>营收 962 亿美元、指引首破千亿，NVIDIA 从「卖芯片」转向「卖 AI 工厂」的布局证据首次集齐。本文从四个层面展开：买家从少数云厂商扩散至所有机构（ACIE 400 亿、同比 +138%）；Hot Chips 五张网框架开始转化为收入（Spectrum-X 2.6 倍、BlueField-4、AI context 平面）；资本布局同步推进（Groq 200 亿交易、前沿实验室约 500 亿投资、5000 亿第三方资本平台）；逐张测算五张网的空间增量，并给出对网络业务与 Rubin 爬坡的预测。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/hotchips-2026-agent-cpu/"><span>上一篇</span><strong>Agent 把 CPU 拽回牌桌：Hot Chips 2026 服务器芯片的四道题</strong></a><a href="/zh/thinking/hotchips-2026-hyperscaler-silicon/"><span>下一篇</span><strong>云自研芯片第二代：训推分兵的三条路线</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">芯片</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>引子</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、Spectrum-X 多平面：五张专用网</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、scale-out 的光层：CPO 量产</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、scale-in 的载体：BlueField-4 与工厂 OS</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、开放一侧：Thor Ultra 落在 scale-out 的 NIC 侧</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>五、总结与判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-29</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

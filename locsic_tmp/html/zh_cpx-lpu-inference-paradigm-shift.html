@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>CPX 之死与 LPU 之生：AI 推理架构的范式转移 — Locsic</title>
+  <meta name="description" content="CPX 之死与 LPU 之生：AI 推理架构的范式转移 一、开场：CPX 之死与 LPU 之生 一场安静的葬礼 2026 年 3 月 17 日，San Jose，GTC 2026 主会场。Jensen Huang 照例穿着皮衣走上舞台，面对一万两千名开发者和分析师，开始了两个小时的主题演讲。他讲了 Vera…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="CPX 之死与 LPU 之生：AI 推理架构的范式转移 — Locsic" />
+  <meta property="og:description" content="CPX 之死与 LPU 之生：AI 推理架构的范式转移 一、开场：CPX 之死与 LPU 之生 一场安静的葬礼 2026 年 3 月 17 日，San Jose，GTC 2026 主会场。Jensen Huang 照例穿着皮衣走上舞台，面对一万两千名开发者和分析师，开始了两个小时的主题演讲。他讲了 Vera…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="LPU" />
+  <meta property="article:tag" content="推理" />
+  <meta property="article:tag" content="Groq" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="Feynman" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CPX 之死与 LPU 之生：AI 推理架构的范式转移 — Locsic" />
+  <meta name="twitter:description" content="CPX 之死与 LPU 之生：AI 推理架构的范式转移 一、开场：CPX 之死与 LPU 之生 一场安静的葬礼 2026 年 3 月 17 日，San Jose，GTC 2026 主会场。Jensen Huang 照例穿着皮衣走上舞台，面对一万两千名开发者和分析师，开始了两个小时的主题演讲。他讲了 Vera…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/"},"headline":"CPX 之死与 LPU 之生：AI 推理架构的范式转移","description":"CPX 之死与 LPU 之生：AI 推理架构的范式转移 一、开场：CPX 之死与 LPU 之生 一场安静的葬礼 2026 年 3 月 17 日，San Jose，GTC 2026 主会场。Jensen Huang 照例穿着皮衣走上舞台，面对一万两千名开发者和分析师，开始了两个小时的主题演讲。他讲了 Vera…","image":["https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png"],"inLanguage":"zh-CN","keywords":"AI, NVIDIA, GPU, LPU, 推理, Groq, Rubin, Feynman, AI 基础设施重构, Infrastructure, Supernode, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/","datePublished":"2026-05-20","dateModified":"2026-05-20T09:24:39.048Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"CPX 之死与 LPU 之生：AI 推理架构的范式转移","item":"https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/cpx-lpu-inference-paradigm-shift/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/cpx-lpu-inference-paradigm-shift/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">CPX 之死与 LPU 之生：AI 推理架构的范式转移</h1>
+        <p class="detail-summary js-detail-summary">CPX 之死与 LPU 之生：AI 推理架构的范式转移</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-20</span><span>思考</span><span>35 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="2cfe2a37eb67cad36fccba5d96b4ae9fb1ecf074d14940e45f2773e41de80d45"><hr />
+<h2 id="article-section-1">一、开场：CPX 之死与 LPU 之生</h2>
+<h3 id="article-section-2">一场安静的葬礼</h3>
+<p>2026 年 3 月 17 日，San Jose，GTC 2026 主会场。Jensen Huang 照例穿着皮衣走上舞台，面对一万两千名开发者和分析师，开始了两个小时的主题演讲。他讲了 Vera Rubin NVL72，讲了 DGX Cloud，讲了 agentic AI 的未来愿景。但有一个名字，一个仅仅六个月前还被 NVIDIA 定位为"推理专用 GPU"战略核心的名字——<strong>Rubin CPX</strong>——整场演讲中没有被提及一次。</p>
+<p>会后的幻灯片里，Rubin CPX 从产品路线图上消失了。取而代之的是一张全新的芯片：<strong>Groq 3 LPU</strong>。</p>
+<p>这不是一次简单的产品延期或技术迭代。这是一家市值三万亿美元的公司，在不到六个月的时间里，砍掉了自己设计的推理 GPU，转而采用一种从零开始的全新架构——片上 SRAM、无 HBM、确定性数据流执行。而为此，NVIDIA 支付了 200 亿美元的 licensing-and-acquihire 费用。</p>
+<h3 id="article-section-3">时间线：从发布到消失</h3>
+<ul>
+<li><strong>2025 年 9 月</strong>：NVIDIA 在 AI Infra Summit 上发布 Rubin CPX——一款基于 Rubin 架构的单 die 推理 GPU，搭载 128GB GDDR7 显存，30 PFLOPS NVFP4 算力，定位为百万 token 长上下文推理的专用芯片。</li>
+<li><strong>2025 年 10 月</strong>：GTC DC（GTC Fall）上，Rubin CPX 出现在 Vera Rubin 平台路线图中。NVIDIA 描绘了一个 disaggregated serving 愿景：Rubin GPU 负责训练和 prefill，CPX 负责纯 decode。</li>
+<li><strong>2025 年 12 月 24 日</strong>：NVIDIA 宣布以约 200 亿美元收购 Groq 的核心资产（非法律实体收购，而是 licensing + acquihire 结构）。Groq CEO Jonathan Ross 及核心团队加入 NVIDIA。这笔交易是 NVIDIA 史上最大一笔收购，也是 Groq 2025 年 9 月 69 亿估值的 2.9 倍溢价。</li>
+<li><strong>2026 年 3 月</strong>：GTC 2026，Rubin CPX 从路线图消失。Groq 3 LPU 及 LPX Rack 取代 CPX 成为 Vera Rubin 平台的推理加速方案。</li>
+</ul>
+<p>从产品发布到被砍，CPX 的公开生命周期不到六个月。而这六个月里发生了什么，值得深入拆解。</p>
+<h3 id="article-section-4">四个核心问题</h3>
+<p>本报告试图回答四个问题：</p>
+<ol>
+<li><strong>为什么 GPU 在推理场景下效率低下？</strong> 训练和推理共享同一硬件的时代是否正在终结？</li>
+<li><strong>CPX 的设计思路是什么？它差在哪里？</strong> NVIDIA 内部的推理 GPU 方案为什么不够好？</li>
+<li><strong>LPU 的架构本质是什么？</strong> 片上 SRAM + 确定性执行为什么能在推理场景碾压 GPU？</li>
+<li><strong>这对 AI 基础设施意味着什么？</strong> 从数据中心设计到算力经济学，推理架构范式转移的实际影响有多大？</li>
+</ol>
+<p>这不仅是 NVIDIA 一家公司的战略选择。这是整个 AI 行业从"训练为王"转向"推理为王"的硬件映射。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" alt="CPX → LPU 关键时间节点：2025-09 发布 CPX → 2025-12 收购 Groq → 2026-03 CPX 消失 → 2028 Feynman" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CPX → LPU 关键时间节点：2025-09 发布 CPX → 2025-12 收购 Groq → 2026-03 CPX 消失 → 2028 Feynman</figcaption></figure>
+<hr />
+<h2 id="article-section-5">二、推理瓶颈的本质：为什么 GPU 不够用</h2>
+<h3 id="article-section-6">训练 vs 推理：90% 的钱花在哪里</h3>
+<p>一个被反复引用但仍然被低估的事实：<strong>一个大型语言模型的生命周期中，80-90% 的计算成本发生在推理阶段，而非训练阶段。</strong></p>
+<p>以 GPT-4 级别的模型为例，训练一次可能花费数千万到上亿美元的算力成本。但模型一旦部署，每天面对数亿次请求、数千亿 token 的生成，推理的累积成本会迅速超过训练。据估计，AI 推理市场规模从 2025 年的约 1060 亿美元将增长到 2030 年的 2550 亿美元。</p>
+<p>然而，直到 2025 年，AI 硬件的军备竞赛几乎完全围绕训练展开。H100、B200、Rubin R100——每一代旗舰 GPU 的核心指标都是训练性能：更高 FP8/FP4 算力、更大 HBM 容量、更快 NVLink 互连。推理只是训练硬件的"附带任务"。</p>
+<p>这之所以成为一个问题，是因为训练和推理的计算模式截然不同：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>训练</th>
+<th>推理（Decode 阶段）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>计算模式</td>
+<td>大批量矩阵乘法，高密度并行</td>
+<td>逐 token 自回归生成，串行依赖</td>
+</tr>
+<tr>
+<td>瓶颈</td>
+<td>算力（FLOPS）</td>
+<td>内存带宽（bytes/s）</td>
+</tr>
+<tr>
+<td>批处理</td>
+<td>可以很大（数千样本同时处理）</td>
+<td>受延迟约束，batch size 通常很小</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>不需要（训练时所有 token 已知）</td>
+<td>需要维护，且随上下文长度线性增长</td>
+</tr>
+<tr>
+<td>硬件利用率</td>
+<td>算力利用率可达 60-80%</td>
+<td>带宽利用率低，算力利用率往往不到 10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>核心矛盾在于：<strong>训练是 compute-bound，推理（decode）是 memory-bandwidth-bound。</strong> 训练时你可以把 batch size 开到很大，让每个 CUDA core 都在满负荷做矩阵运算。但推理时，每生成一个 token，你都必须把整个模型权重和全部 KV Cache 从内存读一遍——而每张卡的带宽是固定的。</p>
+<h3 id="article-section-7">自回归的诅咒</h3>
+<p>大语言模型的推理（decode 阶段）有一个无法并行化的本质特征：<strong>自回归（autoregressive）生成</strong>。</p>
+<p>模型每生成一个 token，都需要：</p>
+<ol>
+<li>将上一步的输出作为新的输入</li>
+<li>用注意力机制（attention）查看之前所有的 token（KV Cache）</li>
+<li>经过完整的 forward pass 计算概率分布</li>
+<li>采样得到下一个 token</li>
+</ol>
+<p>这个过程是严格串行的——你无法在知道第 N 个 token 之前开始计算第 N+1 个 token。</p>
+<p>这意味着，无论你的芯片有多少 TFLOPS 算力，decode 阶段的速度上限取决于两个东西：</p>
+<ul>
+<li><strong>内存带宽</strong>：每秒能把多少字节从存储器搬到计算单元</li>
+<li><strong>KV Cache 访问时间</strong>：随着上下文变长，需要读取的数据量线性增长</li>
+</ul>
+<h3 id="article-section-8">HBM 带宽瓶颈：定量分析</h3>
+<p>让我们用实际数据来量化这个问题。</p>
+<p><strong>场景</strong>：一个 70B 参数模型，FP8 精度，推理 serving。</p>
+<ul>
+<li>模型权重：约 70 GB（FP8）</li>
+<li>KV Cache：取决于上下文长度。以 128K token 上下文为例，FP8 精度下约 20 GB</li>
+<li>每 decode 一步需要读取的数据量：约 90 GB（权重 + KV Cache）</li>
+</ul>
+<p>在主流 GPU 上的 decode 时间估算（仅内存读取时间）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>HBM 带宽</th>
+<th>读取 90 GB 时间</th>
+<th>理论最大 tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100 SXM</td>
+<td>3.35 TB/s</td>
+<td>~27 ms</td>
+<td>~37</td>
+</tr>
+<tr>
+<td>B200 SXM</td>
+<td>8 TB/s</td>
+<td>~11 ms</td>
+<td>~90</td>
+</tr>
+<tr>
+<td>Rubin R100 (288GB HBM4)</td>
+<td>22 TB/s</td>
+<td>~4 ms</td>
+<td>~250</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (SRAM)</td>
+<td>150 TB/s</td>
+<td>~0.6 ms</td>
+<td>~1,600+</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意这些数字是理想情况——实际推理中还有 attention 计算本身的开销、软件栈调度延迟、batch 管理等。但核心结论已经清晰：<strong>在 150 TB/s 的 SRAM 带宽面前，即使是 Rubin R100 的 22 TB/s HBM4 也慢了将近 7 倍。</strong></p>
+<p>而且这只是 128K 上下文。当上下文扩展到 1M token 时，KV Cache 在 FP8 下增长到约 160 GB。这意味着：</p>
+<ul>
+<li>H100：读取 230 GB（权重 + KV）需要 ~69 ms → 理论 ~14 tokens/s</li>
+<li>B200：读取 230 GB 需要 ~29 ms → 理论 ~35 tokens/s</li>
+<li>Rubin R100：读取 230 GB 需要 ~10.5 ms → 理论 ~95 tokens/s</li>
+<li>Groq 3 LPU：读取 230 GB 需要 ~1.5 ms → 理论 ~650+ tokens/s</li>
+</ul>
+<p><strong>上下文越长，带宽瓶颈越严重，SRAM 的优势越明显。</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png" alt="内存带宽对比：CPX 2 TB/s、H100 3.35 TB/s、B200 8 TB/s、R100 22 TB/s、LPU SRAM 150 TB/s" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>内存带宽对比：CPX 2 TB/s、H100 3.35 TB/s、B200 8 TB/s、R100 22 TB/s、LPU SRAM 150 TB/s</figcaption></figure>
+<h3 id="article-section-9">KV Cache：指数级压力</h3>
+<p>KV Cache 是推理场景独有的内存压力源，也是最容易被低估的成本因素。</p>
+<p>对于每个 token 的上下文，注意力机制需要为每一层、每一个 KV head 存储 key 和 value 张量。以 Llama 3 70B 类模型为例（80 层、8 KV heads、128 head dim），每个 token 的 KV Cache 大小为：</p>
+<blockquote>
+<p>2 × 80 layers × 8 heads × 128 dim × 2 bytes (BF16) ≈ 320 KB/token</p>
+</blockquote>
+<p>这意味着：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文长度</th>
+<th>BF16 KV Cache</th>
+<th>FP8 KV Cache</th>
+<th>FP4 KV Cache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32K tokens</td>
+<td>~10 GB</td>
+<td>~5 GB</td>
+<td>~2.5 GB</td>
+</tr>
+<tr>
+<td>128K tokens</td>
+<td>~41 GB</td>
+<td>~20 GB</td>
+<td>~10 GB</td>
+</tr>
+<tr>
+<td>256K tokens</td>
+<td>~82 GB</td>
+<td>~41 GB</td>
+<td>~20 GB</td>
+</tr>
+<tr>
+<td>1M tokens</td>
+<td>~320 GB</td>
+<td>~160 GB</td>
+<td>~80 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>在 1M token 上下文下，BF16 的 KV Cache 是 320 GB——没有一块 GPU 能装得下。即使是 FP4 的 80 GB，也需要占用 B200 几乎全部 HBM 容量，留给模型权重和 batch 的空间几乎为零。</p>
+<p>这还不是最糟糕的。每 decode 一步，attention 计算都需要读取<strong>完整的 KV Cache</strong>。这意味着 KV Cache 的大小直接决定了每一步的延迟——而且是线性关系。</p>
+<h3 id="article-section-10">Agentic AI：放大器</h3>
+<p>如果说长上下文推理让 GPU 的带宽瓶颈变得明显，那么 Agentic AI 就是把这个瓶颈放大到了系统级别。</p>
+<p>一个 AI Agent 完成一次任务，通常需要经历多轮 PRA 循环（Plan → Reflect → Act）：</p>
+<ul>
+<li>理解用户意图，制定计划</li>
+<li>调用工具，获取外部信息</li>
+<li>反思执行结果，调整策略</li>
+<li>可能失败后重试</li>
+<li>最终生成完整回复</li>
+</ul>
+<p>这意味着一个看似简单的用户查询，在 agent 内部可能触发 10-50 次 LLM 调用。每次调用都有自己的 prompt 和 context，累积的 token 消耗是一次普通聊天的 <strong>10-50 倍</strong>。</p>
+<p>行业估算，Agentic AI 的 token 消耗大约是传统聊天模式的 <strong>15 倍</strong>。而随着 agent 系统越来越复杂（多 agent 协作、长链条推理、复杂工具编排），这个倍数还在上升。</p>
+<p>推理成本的构成正在发生结构性变化：</p>
+<ul>
+<li><strong>2024 年</strong>：推理 = 主要是短上下文聊天，batch size 较大，GPU 利用率尚可</li>
+<li><strong>2025 年</strong>：RAG + 长文档处理开始普及，上下文长度从 32K 增长到 128K+</li>
+<li><strong>2026 年</strong>：Agentic AI 爆发，多轮调用 + 长上下文成为常态，推理算力需求指数级增长</li>
+</ul>
+<p>这就是 NVIDIA 面对的市场现实：训练市场正在从超大规模基座模型转向更高效的训练方法（混合专家、蒸馏、合成数据），增长曲线开始趋缓。但推理市场——尤其是 Agentic 推理——正在以更陡的曲线加速。<strong>硬件需要适应这个变化，而不是让软件去将就硬件。</strong></p>
+<hr />
+<h2 id="article-section-11">三、两条路线的碰撞：CPX vs LPU</h2>
+<h3 id="article-section-12">CPX：用 GPU 思维做推理</h3>
+<p>Rubin CPX 的设计思路可以概括为一句话：<strong>在 GPU 架构内，用更便宜的内存换取更大的容量。</strong></p>
+<p>CPX 的核心设计选择：</p>
+<ol>
+<li><strong>GDDR7 替代 HBM</strong>：128 GB GDDR7 显存，比 HBM 便宜得多，容量也更大。这对于存储大模型权重和 KV Cache 是合理的——128 GB 足以在单卡上容纳 70B FP8 模型（~70 GB）加上相当规模的 KV Cache。</li>
+<li><strong>单 die 设计</strong>：不同于 Rubin R100 的多 die 设计，CPX 采用单片 die，减少了 die-to-die 通信延迟，对 decode 阶段的串行计算更友好。</li>
+<li><strong>集成视频编解码</strong>：面向多模态推理，支持长视频理解等场景。</li>
+<li><strong>30 PFLOPS NVFP4 算力</strong>：继承 Rubin 架构的计算能力。</li>
+</ol>
+<p>从 NVIDIA 的角度看，这个设计有其合理性。在 2025 年 9 月发布时，CPX 是一个务实的选择：用成熟的 GDDR7 技术解决推理场景的容量问题，同时保持 GPU 编程模型的兼容性——CUDA 生态、TensorRT、现有的推理框架无需大幅改动。</p>
+<p><strong>但 CPX 有一个根本性的架构局限：带宽。</strong></p>
+<p>GDDR7 虽然比 GDDR6 快很多，但其带宽天花板大约在 1.5-2 TB/s（128 GB 配置下）。作为对比：</p>
+<ul>
+<li>H100 SXM（HBM3）：3.35 TB/s</li>
+<li>B200 SXM（HBM3e）：8 TB/s</li>
+<li>Rubin R100（HBM4）：22 TB/s</li>
+</ul>
+<p>也就是说，<strong>CPX 的内存带宽大约只有 Rubin R100 的 1/11。</strong> 对于 compute-bound 的训练场景，这可以接受——你靠大 batch 填满计算单元。但对于 memory-bandwidth-bound 的 decode 场景，这就是致命缺陷。</p>
+<p>NVIDIA 自己的数据也很说明问题。在 128K token 上下文、70B FP8 模型的 decode 场景下：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>内存带宽</th>
+<th>KV Cache 读取时间（128K FP8, ~20 GB）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPX (GDDR7, ~2 TB/s)</td>
+<td>~2 TB/s</td>
+<td>~10 ms</td>
+</tr>
+<tr>
+<td>Rubin R100 (HBM4)</td>
+<td>22 TB/s</td>
+<td>~0.9 ms</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (SRAM)</td>
+<td>150 TB/s</td>
+<td>~0.13 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>CPX 的 KV Cache 读取时间是 LPU 的 <strong>77 倍</strong>。这不是一个可以通过软件优化或更大的 batch size 弥补的差距——这是物理层面的架构差距。</p>
+<p>再看 1M token 上下文（FP8，KV Cache ~160 GB）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>权重+KV 总读取</th>
+<th>读取时间</th>
+<th>理论最大 tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPX (~2 TB/s)</td>
+<td>~230 GB</td>
+<td>~115 ms</td>
+<td>~9</td>
+</tr>
+<tr>
+<td>Rubin R100 (22 TB/s)</td>
+<td>~230 GB</td>
+<td>~10.5 ms</td>
+<td>~95</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (150 TB/s)</td>
+<td>~230 GB</td>
+<td>~1.5 ms</td>
+<td>~650+</td>
+</tr>
+</tbody>
+</table></div>
+<p>在百万 token 上下文下，CPX 只能跑到约 9 tokens/s——对于实时交互或 Agentic 场景来说几乎不可用。</p>
+<h3 id="article-section-13">LPU：推倒重来</h3>
+<p>Groq 3 LPU 代表了一种完全不同的思路：<strong>不试图让 GPU 更好地做推理，而是设计一个只能做推理但做得极好的芯片。</strong></p>
+<p>核心架构决策：</p>
+<p><strong>1. 片上 SRAM 替代一切外部存储</strong></p>
+<p>这是最根本的决定。LPU 没有 HBM、没有 GDDR、没有任何外部 DRAM。所有的权重和激活值都存储在 500 MB 的片上 SRAM 中。</p>
+<p>500 MB 听起来很小——毕竟 H100 有 80 GB HBM，Rubin R100 有 288 GB HBM4。但关键在于<strong>系统级聚合</strong>。Groq 3 LPX Rack 包含 256 颗 LPU 芯片，总 SRAM 容量 128 GB——足够装载一个 70B FP8 模型加上可观的 KV Cache。</p>
+<p>而带宽是碾压级的：</p>
+<ul>
+<li>每颗 LPU：150 TB/s SRAM 带宽</li>
+<li>整个 LPX Rack：聚合带宽达到 PB/s 级别</li>
+</ul>
+<p>作为对比，单颗 Rubin R100 的 HBM4 带宽是 22 TB/s。<strong>LPU 的片上带宽是 R100 的 6.8 倍，是 CPX 的 75 倍。</strong></p>
+<p><strong>2. 确定性数据流执行</strong></p>
+<p>GPU 的执行模型本质上是不确定的：线程调度由硬件动态管理，内存访问有 cache miss 的不确定性，DRAM 控制器有队列延迟的波动。这些不确定性在训练时无关紧要（训练可以容忍几毫秒的延迟波动），但在推理时——尤其是要求稳定的低延迟时——会显著影响性能预测和服务质量。</p>
+<p>LPU 采用了完全不同的方式：编译器在编译时就把每一条指令、每一个数据移动、每一个时钟周期都安排好了。芯片执行的是一个固定的数据流图（dataflow graph），每个时钟周期做完全相同的操作。没有 cache hierarchy，没有 speculative execution，没有 prefetching。</p>
+<p>这意味着：</p>
+<ul>
+<li><strong>延迟是确定性的</strong>：每个 token 的生成时间完全可预测</li>
+<li><strong>没有 cache miss</strong>：所有数据都在片上，不需要 cache</li>
+<li><strong>没有 DRAM 调度开销</strong>：没有 DRAM 控制器，没有 bank conflict</li>
+<li><strong>延迟与 batch size 无关</strong>（直到芯片容量上限）</li>
+</ul>
+<p>这种确定性在实际部署中是一个被低估的优势。对于一个需要保证 P99 延迟的推理服务，GPU 需要预留大量的性能裕量来应对延迟尖峰，而 LPU 可以工作在更接近理论峰值的水平。</p>
+<p><strong>3. 静态调度与编译器主导</strong></p>
+<p>LPU 的另一个核心特点：性能的优化几乎完全由编译器完成，而非运行时。这和 GPU 形成了鲜明对比——GPU 推理的性能高度依赖运行时调度（CUDA stream、kernel fusion、memory allocator 等）。</p>
+<p>在 LPU 的世界里，模型部署流程是：</p>
+<ol>
+<li>将模型编译成 LPU 数据流图</li>
+<li>编译器确定每个操作的时间片和资源分配</li>
+<li>芯片按编译好的计划执行</li>
+</ol>
+<p>这意味着编译时间较长（可能需要几十分钟到几小时），但一旦编译完成，运行时几乎没有开销。对于持续运行数周、数月的生产推理服务，这是理想的权衡。</p>
+<h3 id="article-section-14">关键参数对比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>Rubin CPX（原设计）</th>
+<th>Groq 3 LPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>架构类型</strong></td>
+<td>GPU（推理优化变体）</td>
+<td>LPU（专用推理处理器）</td>
+</tr>
+<tr>
+<td><strong>制造工艺</strong></td>
+<td>3nm (N3P)</td>
+<td>Samsung 4nm</td>
+</tr>
+<tr>
+<td><strong>晶体管数</strong></td>
+<td>未公布（预估 2000 亿+）</td>
+<td>980 亿</td>
+</tr>
+<tr>
+<td><strong>内存类型</strong></td>
+<td>GDDR7（off-chip DRAM）</td>
+<td>片上 SRAM（无外部存储）</td>
+</tr>
+<tr>
+<td><strong>内存容量（单芯片）</strong></td>
+<td>128 GB</td>
+<td>500 MB</td>
+</tr>
+<tr>
+<td><strong>内存带宽（单芯片）</strong></td>
+<td>~1.5-2 TB/s</td>
+<td>150 TB/s</td>
+</tr>
+<tr>
+<td><strong>算力（NVFP4）</strong></td>
+<td>30 PFLOPS</td>
+<td>~1.2 PFLOPS (FP8)</td>
+</tr>
+<tr>
+<td><strong>互连</strong></td>
+<td>NVLink（Rubin 平台内）</td>
+<td>96 条 112 Gbps C2C 链路</td>
+</tr>
+<tr>
+<td><strong>首 Token 延迟</strong></td>
+<td>未公布</td>
+<td>&lt; 0.1 s</td>
+</tr>
+<tr>
+<td><strong>设计目标</strong></td>
+<td>长上下文 decode + 多模态</td>
+<td>纯 autoregressive decode</td>
+</tr>
+<tr>
+<td><strong>灵活性</strong></td>
+<td>高（CUDA 生态兼容）</td>
+<td>低（专用编译器）</td>
+</tr>
+<tr>
+<td><strong>冷却方式</strong></td>
+<td>液冷（推测）</td>
+<td>全液冷（兼容MGX）</td>
+</tr>
+<tr>
+<td><strong>状态</strong></td>
+<td>已取消</td>
+<td>2026 Q3 量产</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-15">NVIDIA 为什么放弃 CPX</h3>
+<p>综合以上分析，NVIDIA 放弃 CPX 的原因可以归纳为四点：</p>
+<p><strong>1. 带宽差距是物理层面的，不是工程能弥补的</strong></p>
+<p>GDDR7 的带宽天花板（~2 TB/s）与 SRAM 的带宽（150 TB/s）之间是 75 倍的差距。这不是通过更好的缓存策略、更聪明的 batch 调度、或者更大的 batch size 能解决的。在 decode 阶段，你每个 token 都必须读取完整权重和 KV Cache，没有捷径。</p>
+<p><strong>2. CPX 在百万 token 上下文场景不可用</strong></p>
+<p>NVIDIA 自己的定位是"百万 token 推理"——代码生成、长视频理解、全文档 RAG。但在 1M token 上下文下，CPX 的 decode 速度只有约 9 tokens/s。对于需要实时交互的 Agentic AI 场景，这个速度远远不够。</p>
+<p><strong>3. LPU 的能效比碾压 GPU</strong></p>
+<p>NVIDIA 公布的数据显示，Groq 3 LPU 在推理场景的每瓦性能是 HBM GPU 的 <strong>35 倍</strong>。一个 700W 的 H100 跑 70B 模型约 3000 tokens/s（~4.3 tokens/watt），而 LPU 可以达到约 150 tokens/watt。对于数据中心运营商来说，这意味着同样的推理吞吐量，耗电量降低 97%。在 2026 年电力资源日益紧张的背景下，这不是一个可以忽略的数字。</p>
+<p><strong>4. CPX 的 GDDR7 优势（容量、成本）在系统级别被抵消</strong></p>
+<p>CPX 的核心卖点是 128 GB GDDR7——单芯片就能装下一个 70B 模型。但 LPU 通过 256 芯片聚合（128 GB 总 SRAM）达到了相同的系统级容量。虽然代价是更多的芯片数量，但每颗 LPU 的制造成本远低于一颗大 die GPU（Samsung 4nm vs TSMC N3P，SRAM-only vs 复杂 GPU logic），总体成本未必更高。</p>
+<p>而且，LPX 机架的成本结构通过使用成熟制程的 LPU 芯片获得了优势——SRAM-only 设计不需要昂贵的 HBM，大幅降低了单芯片成本。</p>
+<h3 id="article-section-16">一个更深层的战略信号</h3>
+<p>NVIDIA 花 200 亿美元买 Groq，不仅仅是买一个芯片设计。这是 NVIDIA 第一次承认：<strong>GPU 不是所有 AI 工作负载的最佳答案。</strong></p>
+<p>自 2012 年 AlexNet 以来，GPU 就是深度学习的代名词。训练用 GPU，推理用 GPU，所有东西都跑在 GPU 上。CUDA 生态构建了巨大的护城河。但推理的 memory-bandwidth-bound 本质，意味着当推理成为 AI 算力的主要消耗时，GPU 的通用性反而成了劣势。</p>
+<p>NVIDIA 选择在推理这个战场上引入一种全新架构，而不是继续优化 GPU——这个信号的意义，远大于 CPX vs LPU 的技术对比本身。</p>
+<hr />
+<h2 id="article-section-17">四、Groq 3 LPX 机架：256 颗 LPU 的系统工程</h2>
+<h3 id="article-section-18">4.1 从芯片到机架：架构全景</h3>
+<p>当 NVIDIA 在 GTC 2026 上展示 Groq 3 LPX 机架时，舞台中央站着的不是一颗芯片，而是一整个系统。这不是偶然——单颗 LPU（Language Processing Unit）只有 500 MB 片上 SRAM，装不下任何有实际意义的生产级大模型。LPU 的战斗力从机架级别才开始显现。</p>
+<p>LPX 机架的核心参数是一组让人过目难忘的数字：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>数值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LPU 芯片数</td>
+<td>256（32 托盘 × 8 芯片/托盘）</td>
+</tr>
+<tr>
+<td>聚合 SRAM 容量</td>
+<td>128 GB</td>
+</tr>
+<tr>
+<td>片上 SRAM 带宽</td>
+<td>40 PB/s</td>
+</tr>
+<tr>
+<td>AI 推理算力（FP8）</td>
+<td>315 PFLOPS</td>
+</tr>
+<tr>
+<td>Scale-up 带宽</td>
+<td>640 TB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>拆开来看：32 个 1U 液冷计算托盘，每个托盘集成 8 颗 LP30 芯片、一颗主机处理器和 fabric 扩展逻辑。每个托盘提供 4 GB SRAM、1.2 PB/s 带宽、9.6 PFLOPS FP8 算力和 20 TB/s 的 Scale-up 带宽。32 个这样的托盘通过 LPU C2C（Chip-to-Chip）spine 互连，构成一台完整的推理加速机架。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png" alt="LPX 机架架构（42U）：32 个计算托盘，每托盘 8×LPU + FPGA 调度器 + DDR5，C2C Spine 互连" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LPX 机架架构（42U）：32 个计算托盘，每托盘 8×LPU + FPGA 调度器 + DDR5，C2C Spine 互连</figcaption></figure>
+<p>这个架构选择本身就是一种声明：LPU 不是 GPU 的替代品，而是 GPU 的互补品。一个 LPX 机架可以装下一个 70B FP8 模型的全部权重（约 70 GB），还有余量留给 KV Cache。但对于更大的模型——万亿参数级别——它需要与 Vera Rubin NVL72 协同工作。</p>
+<h3 id="article-section-19">4.2 SRAM：1800 倍带宽优势的本质</h3>
+<p>LPX 机架最引人注目的数字是 40 PB/s 的聚合 SRAM 带宽。这个数字需要拆解来理解。</p>
+<p>单颗 LP30 芯片提供 150 TB/s 的片上 SRAM 带宽。作为对比，H100 SXM 的 HBM3 带宽是 3.35 TB/s，B200 SXM 的 HBM3e 带宽是 8 TB/s。按单芯片计算，LPU 的内存带宽是 H100 的约 45 倍。但更准确的比较对象是下一代 HBM4——三星和 SK 海力士规划的 HBM4 带宽约 22 TB/s。即使拿最激进的 HBM4 预期来看，SRAM 仍然快约 7 倍（单芯片维度）。</p>
+<p>1800 倍这个数字的来源是另一种算法：如果把整个 LPX 机架的 40 PB/s 聚合带宽与单颗 GPU 的 HBM4 带宽（22 TB/s）相比，40,000 / 22 ≈ 1,818。这个比较在技术上不太公平——它把 256 颗芯片的聚合带宽与一颗芯片做对比——但它精确地传递了一个信息：当你把推理任务分布到 256 颗 SRAM-first 芯片上时，内存带宽不再是瓶颈。</p>
+<p>这对 decode 阶段尤其关键。在自回归推理中，每生成一个 token 都需要把模型全部权重从内存读取一遍。以 70B FP8 模型（约 70 GB 权重）为例：</p>
+<ul>
+<li>H100（3.35 TB/s）：权重加载时间 ≈ 21 ms</li>
+<li>B200（8 TB/s）：权重加载时间 ≈ 8.75 ms</li>
+<li>单颗 LPU（150 TB/s）：权重加载时间 ≈ 0.47 ms</li>
+</ul>
+<p>当模型生成速度向 1000 tokens/s 迈进时，每 token 的预算只有 1 ms。只有 SRAM 能把内存访问时间压缩到这个量级以下。</p>
+<h3 id="article-section-20">4.3 FPGA 调度中枢：硬件可编程的代价与回报</h3>
+<p>每个 LPX 计算托盘内置一颗 FPGA 作为调度中枢。按行业价格估算，一颗中高端 FPGA 约 1.2 万美元，32 颗就是 38.4 万美元——这已经接近 LPX 机架元器件成本的 10-15%。</p>
+<p>为什么是 FPGA 而不是 ASIC？三个原因构成了逻辑闭环：</p>
+<p><strong>第一，调度策略在快速演化。</strong> Prefill/Decode 分离（PD分离）由 UCSD Hao AI Lab 首创，而 AFD（Attention-FFN Disaggregation）将这一理念推向了更细粒度的层面。MoE 模型中 expert 的路由策略、prefill/decode 的负载均衡比例、多租户场景下的优先级调度——这些都在以季度为单位迭代。如果做成固定功能的 ASIC，每一次策略变更都需要重新流片，周期 12-18 个月，成本数百万美元。FPGA 可以在几周内完成重新编程。</p>
+<p><strong>第二，负载均衡需要硬件级响应速度。</strong> 在 256 颗 LPU 的分布式推理流水线中，token 在芯片间的流动需要精确的时序同步。LPU 的确定性执行模型要求可编程的链路调度器来管理 C2C 连接的时序和数据路由，而 FPGA 提供了这种灵活性。</p>
+<p><strong>第三，故障隔离和系统韧性。</strong> 256 颗芯片的系统中，单颗芯片故障的概率不可忽视。FPGA 可以在硬件级别重新映射数据流，绕过故障节点，而不需要软件层面的降级。</p>
+<p>但 FPGA 的短板同样明显：<strong>编程门槛极高。</strong> FPGA 开发需要硬件描述语言（Verilog/VHDL）专业知识，全球能熟练进行高性能 FPGA 调度逻辑开发的工程师可能不超过几千人。这对 NVIDIA 的软件生态整合能力提出了极高要求——如何让 FPGA 的可编程性对上层框架（Dynamo、TensorRT-LLM）透明，决定了 LPX 能否被大规模采纳。</p>
+<h3 id="article-section-21">4.4 DDR5 后援内存：SRAM 的蓄水池</h3>
+<p>每个计算托盘可通过 fabric 扩展逻辑接入最多 256 GB DRAM，加上主机 CPU 侧的 128 GB，单托盘最大 DRAM 容量约 384 GB。整个机架的 DDR5 总量约 12 TB。</p>
+<p>这个存储层次的设计意图很清晰：<strong>SRAM 是热数据的高速公路，DDR5 是温数据的蓄水池。</strong> 在 decode 过程中，活跃权重和当前 KV Cache 驻留在 SRAM 中，以 40 PB/s 的速度被计算单元消费。但不是所有数据都需要这个速度——冷门的 MoE expert 权重、长上下文中的早期 KV Cache、等待被调用的模型层——这些可以暂存在 DDR5 中，在需要时通过 DMA 搬运到 SRAM。</p>
+<p>DDR5 还为模型切换提供了缓冲空间。当一个 LPX 机架需要从服务模型 A 切换到模型 B 时，模型 B 的权重可以从 DDR5 加载到 SRAM，而不需要从网络存储系统读取，大幅减少切换延迟。</p>
+<h3 id="article-section-22">4.5 全液冷与 MGX 兼容：部署的现实约束</h3>
+<p>LPX 机架采用全液冷设计，兼容 NVIDIA MGX（Modular GPU Accelerator）机架架构。</p>
+<p>这不仅仅是散热选择，更是部署经济学。传统风冷机架的功率密度上限约 30-40 kW，而 LPX + Vera Rubin NVL72 的组合机架功率可能超过 100 kW。液冷将功率密度上限推高到 150 kW 以上，使数据中心可以在不大幅改造设施的前提下部署 LPX。</p>
+<p>MGX 兼容性意味着 LPX 可以与 Vera Rubin NVL72 共享同一套机架基础设施、电源分配单元（PDU）和管理网络。对超大规模数据中心来说，这意味着不需要为 LPX 建设独立的机房区域——它就是 Vera Rubin 机柜旁边的另一个机柜。</p>
+<h3 id="article-section-23">4.6 供应链：富士康独家代工的风险与规模</h3>
+<p>计算托盘由富士康独家代工，计划 2026 Q3 开始出货，年产能目标 6000 台 LPX 机架，对应 153.6 万颗 LP30 芯片。独家代工意味着单一供应风险——富士康的产能波动（无论是因为需求冲突还是地缘因素）都会直接影响 LPX 的交付节奏。</p>
+<p>LP30 芯片基于三星 4nm 工艺制造（Groq 3 LPU 公开规格为三星 4nm，980 亿晶体管）。与 Rubin GPU 的台积电 N3P 相比，LPU 选择三星 4nm 的逻辑清晰：SRAM-first 架构不依赖先进制程的密度优势，三星 4nm 在 SRAM 密度和成本之间提供了更好的平衡。</p>
+<hr />
+<h2 id="article-section-24">五、GPU + LPU 异构协同：Dynamo 与 AFD</h2>
+<h3 id="article-section-25">5.1 AFD：为什么要把 Attention 和 FFN 拆开</h3>
+<p>Attention-FFN Disaggregation（AFD）是这个异构架构的理论基石。它源于一个对 Transformer 推理的精准观察：<strong>Attention 和 FFN 在推理时有截然不同的硬件需求。</strong></p>
+<p><strong>Attention（注意力层）</strong> 在 decode 阶段是内存容量密集型的。KV Cache 随上下文长度线性增长——一个百万 token 的上下文窗口，KV Cache 可能占用数十 GB 内存。这个数据需要持久化存储，且访问模式是不规则的（attention score 计算需要访问所有历史 token 的 KV）。</p>
+<p><strong>FFN（前馈网络）/ MoE Expert</strong> 在 decode 阶段是计算密集型+内存带宽密集型的。它不需要维护跨 token 的状态——每个 token 独立通过 FFN 投影——但它需要高速读取权重矩阵。这正是 SRAM 的强项：权重固定、访问模式规律、需要极致带宽。</p>
+<p>AFD（Attention-FFN Disaggregation）将 Prefill/Decode 分离的理念推向了更细粒度的层面——不是按阶段分离，而是按网络层类型分离。关键洞察是：在 MoE（混合专家）模型中，expert 并行本身就需要 all-to-all 通信。AFD 巧妙地搭了这趟便车——把 activation 在 Attention 和 FFN 之间的传递嵌入到已有的 expert routing 通信中，避免了纯 dense Transformer 中额外的通信开销。</p>
+<h3 id="article-section-26">5.2 GPU 负责 Prefill，LPU 负责 Decode：分工的逻辑</h3>
+<p>在 Vera Rubin NVL72 + LPX 的异构架构中，推理请求的生命周期被拆成了接力赛：</p>
+<p><strong>第一棒：GPU 处理 Prefill。</strong> 用户输入的 prompt 是一次性批量处理的矩阵乘法，高度 compute-bound。Rubin GPU 的 Tensor Cores 在这个阶段发挥极致 FLOPS 利用率——大规模 batch matmul 正是 GPU 的主场。Prefill 完成后，生成的 KV Cache 需要传递给下一棒。</p>
+<p><strong>第二棒：LPU 处理 Decode。</strong> 进入自回归 token 生成阶段后，每个 token 只需要做小 batch 的矩阵运算。在 GPU 上，这个阶段的 FLOPS 利用率只有 1-3%——计算单元大部分时间在等内存返回数据。而 LPU 的 SRAM 把这个等待时间压缩了 45 倍（单芯片维度），使 FLOPS 利用率接近峰值。</p>
+<p><strong>数据传递：KV Cache 从 GPU HBM 到 LPU SRAM。</strong> 这是整个架构中最关键、也是最脆弱的环节。KV Cache 从 GPU 的 HBM 通过 PCIe/CXL 或定制互连传输到 LPU 的 SRAM。传输延迟和带宽直接决定了系统的 TTFT（Time-to-First-Token）和请求切换开销。</p>
+<p>NVIDIA 官方的比喻很贴切：Vera Rubin NVL72 是"灵活的通用型主力"，负责训练和推理的高吞吐全流程；LPX 是"低延迟推理专用引擎"，专门加速 decode 循环中延迟敏感的 FFN/MoE 执行。两者合在一起，构成了一个"异构推理架构"——在保持 AI 工厂级总吞吐量的同时，提供交互式推理的低延迟体验。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png" alt="GPU Prefill + LPU Decode 异构推理流程：用户请求 → GPU 注意力计算/KV Cache 生成 → LPU 自回归 Decode → 流式输出" loading="lazy" decoding="async" width="1964" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png 1964w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>GPU Prefill + LPU Decode 异构推理流程：用户请求 → GPU 注意力计算/KV Cache 生成 → LPU 自回归 Decode → 流式输出</figcaption></figure>
+<h3 id="article-section-27">5.3 NVFusion：LPU 进入 CUDA 生态的技术路径</h3>
+<p>LPU 要被广泛采纳，必须解决一个根本问题：开发者不需要为一种新硬件重写代码。NVFusion 是 NVIDIA 对这个问题的回答——一种让 LPU 对开发者透明的技术路径。</p>
+<p>从已知信息推断，NVFusion 的工作方式类似于 CUDA 对不同 GPU 架构的抽象：上层框架（PyTorch、JAX、TensorRT-LLM）发出标准的张量操作，NVFusion 运行时将这些操作路由到合适的执行设备——compute-bound 的操作去 GPU，memory-bandwidth-bound 的操作去 LPU。开发者看到的仍然是一个统一的 CUDA 设备池。</p>
+<p>这种抽象的关键挑战在于 <strong>权重调度</strong>：模型权重需要在 GPU 和 LPU 之间动态分配。在 AFD 模式下，FFN/MoE 的权重驻留在 LPU SRAM 中，Attention 的权重和 KV Cache 驻留在 GPU HBM 中。权重从 GPU 到 LPU 的快速调度机制——如何在不中断推理服务的前提下完成权重加载和更新——是 NVFusion 运行时的核心工程难点。</p>
+<h3 id="article-section-28">5.4 软件栈：Dynamo 编排全流程</h3>
+<p>NVIDIA Dynamo 是整个异构推理架构的编排层，它负责管理从请求接收到 token 生成的完整生命周期。</p>
+<p><strong>Dynamo 的核心能力包括：</strong></p>
+<ol>
+<li>
+<p><strong>Prefill/Decode 分离调度。</strong> Dynamo 将推理请求拆分为 prefill 和 decode 两个阶段，分别路由到 GPU 和 LPU 集群。它管理 KV Cache 在两者之间的传递，并根据实时负载动态调整 GPU-LPU 的分配比例。</p>
+</li>
+<li>
+<p><strong>Streaming Tokens。</strong> Token 以流式方式返回给客户端，而不是等待整个序列生成完毕。在 Agentic 场景下，streaming 不只是体验优化——它是功能需求。推理、工具调用、代码生成都需要在 token 级别实时反馈，而非等一个完整响应。</p>
+</li>
+<li>
+<p><strong>Multi-Turn Agentic Harness。</strong> 这是 Dynamo 在 2026 年重点投入的方向。真实的 Agentic 推理是多轮结构化交互：assistant 的回复穿插推理（thinking）和工具调用（tool calls），用户（或 harness）的后续消息返回工具执行结果。Dynamo 需要精确管理每一轮的上下文状态——哪些 reasoning 应该保留到下一轮，哪些应该丢弃——这是模型特定、场景特定的策略，不能一概而论。</p>
+</li>
+</ol>
+<p>Dynamo 在实践中面临的挑战具体而真实。以 Anthropic 兼容 API 为例：Claude Code 等客户端在每个请求开头附带 session-specific 的 billing header，导致 KV Cache 无法跨会话复用。Dynamo 通过 <code>--strip-anthropic-preamble</code> 选项在 tokenize 之前剥离这个不稳定的 header。在一个 52K token prompt 的 B200 测试中，这一优化将 TTFT 从 912ms 降至 168ms——约 5 倍改善。</p>
+<h3 id="article-section-29">5.5 NVIDIA OpenShell：自主 Agent 的安全运行时</h3>
+<p>如果 Agentic AI 是目的地，OpenShell 是护城河。它是 NVIDIA 开源的自主 AI Agent 安全运行时，提供沙箱化的执行环境来保护数据和系统安全。</p>
+<p>OpenShell 解决的核心问题是：当一个 AI Agent 能够自主执行 shell 命令、访问文件系统、发起网络请求时，如何在保持能力的同时约束风险？这不是一个纯粹的软件问题——它涉及到 Agent 的权限模型、资源隔离、审计日志、以及故障时的安全降级。</p>
+<p>OpenShell 与 Dynamo 的关系是互补的：Dynamo 负责推理层的编排（token 怎么流、KV Cache 怎么管），OpenShell 负责执行层的安全（Agent 的工具调用怎么执行、边界在哪）。当 Agent 通过 Dynamo 的 <code>tool_call_dispatch</code> 事件发出工具调用时，实际执行发生在 OpenShell 的沙箱中。</p>
+<h3 id="article-section-30">5.6 潜在问题：异构执行的工程代价</h3>
+<p>GPU + LPU 异构架构在理论上的收益是清晰的，但在工程实践中面临三重挑战：</p>
+<p><strong>两套执行模型的一致性。</strong> GPU 是动态调度的——warp scheduler 在运行时决定指令的执行顺序，延迟可变。LPU 是确定性执行的——编译器在编译时精确安排每个时钟周期的操作。两种模型产生的数值结果应该在数学上等价，但在浮点精度和边界条件上可能存在微小差异。对于需要 GPU 和 LPU 协同处理同一模型的不同层的场景，这种差异是否会累积成可观测的质量退化，需要在生产环境中持续验证。</p>
+<p><strong>调试复杂度。</strong> 当一个推理请求同时涉及 GPU（prefill + attention）、LPU（FFN/MoE decode）和 FPGA（调度）三种硬件时，性能调优和故障定位的复杂度急剧上升。一个 latency spike 可能来自 GPU 的 HBM 访问竞争、LPU 的 C2C 通信拥塞、或 FPGA 的调度决策。目前的 profiling 工具是否足以在这种异构环境中提供端到端的可观测性，是一个开放问题。</p>
+<p><strong>故障隔离。</strong> 在纯 GPU 系统中，一颗 GPU 故障意味着该 GPU 上的请求需要重新路由到其他 GPU。在 GPU+LPU 异构系统中，一个组件的故障可能级联——如果负责某层 FFN 的 LPU 芯片故障，正在 decode 的请求无法继续，而 GPU 端的 KV Cache 已经生成。系统需要决定是丢弃请求、还是降级到纯 GPU 路径完成。这种故障切换逻辑的复杂性是纯 GPU 系统所没有的。</p>
+<hr />
+<h2 id="article-section-31">六、性能推演与成本分析</h2>
+<h3 id="article-section-32">6.1 "每兆瓦推理吞吐量提升 35 倍"——如何得出？</h3>
+<p>NVIDIA 在 GTC 2026 上宣称 Vera Rubin + LPX 相比 Hopper（H100）平台"每兆瓦推理吞吐量提升 35 倍"。这是一个分层构建的数字，需要逐层拆解。</p>
+<p><strong>第一层：Blackwell vs Hopper。</strong> 根据 SemiAnalysis InferenceX 的数据，GB300 NVL72 相比 Hopper 平台在 Agentic AI 场景下实现了约 50 倍的每兆瓦吞吐量提升和 35 倍的每 token 成本下降。这来自于 NVFP4 低精度推理、TensorRT-LLM 优化、NVLink 5 的带宽提升、以及 NVL72 机架级别的全互连架构。</p>
+<p><strong>第二层：Rubin vs Blackwell。</strong> NVIDIA 官方宣称 Vera Rubin NVL72 相比 Blackwell 实现了"每百万 token 成本降至 1/10"和"用 1/4 的 GPU 完成 AI 训练"。这意味着 Rubin 本身相对于 Blackwell 大约有 10 倍的推理效率提升。</p>
+<p><strong>第三层：Rubin + LPX vs Rubin 单独。</strong> LPX 的加入进一步加速了 decode 阶段。在 AFD 模式下，LPU 承担了 FFN/MoE decode 的全部工作负载，释放 GPU 用于 prefill 和 attention。综合效果取决于 workload 中 prefill/decode 的比例——对于长输出、多轮 Agentic 场景（decode 占比 &gt; 80%），LPX 的边际贡献最大。</p>
+<p>35 倍的数字来自 Hopper → Rubin 的约 10 倍提升，叠加 LPX 在 decode-heavy 场景下的额外 3-4 倍提升。<strong>前提条件是：</strong> MoE 模型架构（AFD 只对 MoE 有效）、长上下文+长输出的 Agentic workload、以及 GPU+LPU 异构部署的完整软件栈（Dynamo + NVFusion）就绪。</p>
+<h3 id="article-section-33">6.2 数据不一致：307 vs 315 PFLOPS，38.4 vs 40 PB/s</h3>
+<p>在 LPX 的公开资料中，存在两组不一致的数据：</p>
+<p><strong>PFLOPS：</strong> NVIDIA 官方技术博客给出的 LPX 机架算力是 315 PFLOPS（32 托盘 × 9.6 PFLOPS/托盘 = 307.2 PFLOPS）。315 与 307.2 的差异（约 2.5%）可能来自：对单托盘算力的四舍五入、或包含了调度 FPGA 的辅助算力贡献、或 NVIDIA 在不同场景下的标称方式差异（峰值 vs. 持续）。这属于正常的工程误差范围，不影响系统级评估。</p>
+<p><strong>带宽：</strong> 40 PB/s 与 38.4 PB/s（256 × 150 TB/s = 38,400 TB/s = 38.4 PB/s）的差异类似。40 PB/s 可能是 NVIDIA 的向上取整标称值，38.4 PB/s 是严格乘法的结果。差异约 4%，在聚合带宽的语境下可以理解。</p>
+<p>这些不一致不是致命问题，但它提醒我们：NVIDIA 的市场发布数据和技术规格之间存在系统性偏差——前者倾向于向上取整和理想化，后者更接近工程现实。在做成本分析时，应该使用较低的数字以保持保守。</p>
+<h3 id="article-section-34">6.3 Token 成本曲线：Blackwell → Rubin → Rubin + LPX</h3>
+<p>基于公开数据的 token 成本推演如下：</p>
+<p><strong>Blackwell 世代（2025-2026）：</strong> H100 的每百万 token 成本约 $0.26（70B FP8，on-demand）。B200 通过 FP8 量化和大 batch 优化降至约 $0.30（看似更高，但吞吐量大幅提升使得实际每 token 成本在优化配置下可降至 $0.16 左右）。GB300 NVL72 的出现带来了规模化效应——NVIDIA 称其相比 Hopper 有 35 倍成本优势。</p>
+<p><strong>Rubin 世代（2026-2027）：</strong> NVIDIA 官方宣称 Vera Rubin NVL72 相比 Blackwell 实现了 10 倍成本下降。如果 GB300 NVL72 的 token 成本是 Hopper 的 1/35，那么 Vera Rubin 的 token 成本大约是 Hopper 的 1/350。<strong>但</strong>这个数字需要在真实 workload 中验证——MoE 模型的 expert routing overhead、长上下文的 KV Cache 管理、以及多租户场景下的资源竞争都可能侵蚀理论优势。</p>
+<p><strong>Rubin + LPX：</strong> LPX 的加入主要在 decode 阶段进一步降低成本。对于 decode-heavy 的 Agentic workload，LPU 的 SRAM 带宽优势意味着每 watt 的 token 产出更高。粗略估算，相比纯 Rubin 方案，LPX 可以将 decode 阶段的每 token 成本再降低 2-3 倍（取决于 decode 占比）。</p>
+<p>NVIDIA 推荐的 GPU-to-LPU 部署比例是 3:1，即约 25% 的推理计算预算投入 LPU。这个比例对应的是以 dense LLM 推理（7B-70B）为主的 workload。对于 MoE 大模型（万亿参数级），LPU 的占比可能需要更高——因为更多的 FFN/MoE expert 层需要 LPU 的带宽来加速。</p>
+<h3 id="article-section-35">6.4 Rubin 出货占比下修：29% → 22% 的信号</h3>
+<p>SemiAnalysis 报告指出，Rubin 的出货占比从先前预期的 29% 下修至 22%。这个调整的含义是多重的：</p>
+<p><strong>乐观解读：</strong> Blackwell（B200/B300/GB300）的需求超预期，客户在 Rubin 成熟之前大量采购 Blackwell 系统。这意味着 AI 推理的市场需求在加速增长，现有硬件的消化能力强于预期。</p>
+<p><strong>审慎解读：</strong> Rubin 的量产爬坡遇到了预期外的困难——可能是 HBM4 供应链瓶颈、液冷基础设施不足、或是软件栈成熟度不够。LPX 作为 Rubin 平台的一部分，其出货节奏直接受 Rubin 整体进度影响。如果 Rubin 延后，LPX 也会延后。</p>
+<h3 id="article-section-36">6.5 实际部署约束</h3>
+<p>LPX 的理论性能很漂亮，但实际部署面临三重约束：</p>
+<p><strong>HBM4 供应链。</strong> Vera Rubin GPU 需要 HBM4，而 HBM4 的产能爬坡慢于预期。三星和 SK 海力士的 HBM4 产线在 2026 年仍处于早期阶段。如果 GPU 的 HBM4 供应不足，即使 LPX 机架就绪，整个异构系统也无法满负荷运行——因为 GPU 负责 prefill 和 attention，没有 GPU 就没有完整的推理流水线。</p>
+<p><strong>液冷工程。</strong> LPX 机架的全液冷设计要求数据中心具备相应的液冷基础设施。全球能够支持 100 kW+ 机柜密度的数据中心比例仍然很低（估计 &lt; 15%）。液冷的 capex 投入和运维复杂度构成了部署门槛。</p>
+<p><strong>FPGA 编程复杂度。</strong> 如前所述，FPGA 调度逻辑的开发和维护需要稀缺的专业人才。如果 NVIDIA 不能将 FPGA 的可编程性充分抽象化（通过工具链和自动化），LPX 的软件适配成本将成为大规模部署的障碍。</p>
+<h3 id="article-section-37">6.6 与纯 GPU 方案的 ROI 对比</h3>
+<p>最终的问题是：<strong>继续堆 GPU（B300/GB300），还是投资 GPU+LPU 异构方案？</strong></p>
+<p>纯 GPU 方案的优势是简单和灵活。同一套 GPU 集群可以跑训练、推理、fine-tuning、multimodal——没有任何 workload 被排除在外。Blackwell Ultra（B300）和 GB300 NVL72 已经在 Agentic AI 场景下实现了显著的效率提升。</p>
+<p>GPU+LPU 方案的优势是 decode 阶段的极致效率。对于 decode 占比 &gt; 80% 的 Agentic workload，LPU 的 SRAM 带宽可以将每 watt 的 token 产出提升一个数量级。但代价是架构复杂性（两套硬件、异构调度、FPGA 编程）和 workload 限制（LPX 只能跑 LLM decode，不能跑训练和 prefill）。</p>
+<p><strong>ROI 的临界点在于：</strong> 你的推理 workload 是否足够 decode-heavy、是否以 MoE 模型为主、是否需要 1000+ tokens/s 的交互速度。如果答案都是"是"，GPU+LPU 的投资回报周期可能在 12-18 个月内转正。如果 workload 多样化、模型尺寸跨幅大、或 batch-oriented 推理占主流，纯 GPU 方案在总拥有成本上可能仍然更优。</p>
+<p>一个务实的部署策略是 NVIDIA 推荐的 3:1 混合比例——75% GPU、25% LPU。这样可以在不牺牲灵活性的前提下，对最 latency-sensitive 的 decode workload 获得专用加速。随着 LPX 的软件生态成熟和定价公开，这个比例可以根据实际 ROI 数据动态调整。</p>
+<hr />
+<h2 id="article-section-38">七、供应链与市场格局</h2>
+<h3 id="article-section-39">HBM4：卡住Rubin脖子的第一个瓶颈</h3>
+<p>NVIDIA在2025年下半年将HBM4的单引脚速率目标从8Gbps激进提升至11.7Gbps——一个接近物理极限的数字。三大供应商被迫重新验证，量产节奏随之打乱。</p>
+<p>截至2026年5月，局面呈现明显的梯队分化：</p>
+<ul>
+<li><strong>SK海力士</strong>进展最快，2026 Q1已向NVIDIA供货，验证顺利推进，基本锁定首批HBM4主力供应商的位置。</li>
+<li><strong>美光</strong>进入高量产阶段，但验证节奏落后一个身位。</li>
+<li><strong>三星</strong>是最大变量：内部验证已通过并提供了客户样品，但DRAM良率仍<strong>低于60%</strong>——距离量产门槛的70%有相当距离。如果三星不能在Q2末之前将良率拉到合格线，NVIDIA的HBM4总供应量将被压缩约三分之一。</li>
+</ul>
+<p>这个缺口正在迫使NVIDIA做出一个不太情愿的妥协：<strong>考虑接受次高速版本的HBM4</strong>。这意味着部分Rubin GPU可能以低于设计规格的内存带宽出货，性能随之打折。对于一个以"Token成本降至Blackwell十分之一"为核心卖点的平台来说，内存带宽的任何缩水都直接影响经济模型。</p>
+<p>三家供应商预计2026 Q2末完成全部验证。如果时间线再次滑移，Rubin的Q3大规模出货计划将面临实质性风险。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png" alt="HBM4 供应状态（2026-05）：SK海力士已供货、美光验证中、三星良率不足" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>HBM4 供应状态（2026-05）：SK海力士已供货、美光验证中、三星良率不足</figcaption></figure>
+<h3 id="article-section-40">Rubin出货占比下修：从29%到22%</h3>
+<p>出货占比从29%下修至22%，表面看是7个百分点的微调，实际影响远大于此：</p>
+<ul>
+<li><strong>绝对数量</strong>：以NVIDIA FY2027数据中心收入基准计算，7个百分点对应约$50-70亿的营收延迟确认。</li>
+<li><strong>客户信心</strong>：微软、谷歌、亚马逊、Meta、Oracle五家首批客户已经签订了交付窗口。下修意味着部分客户将不得不延长Blackwell的运行周期，或转向ASIC方案补位。</li>
+<li><strong>机会成本</strong>：推迟的Rubin出货窗口正是Google TPU v6e和Amazon Trainium3加速渗透的时段。每一周的延迟都在把潜在客户推向自研ASIC。</li>
+</ul>
+<p>下修的根本原因不仅仅是HBM4验证。<strong>液冷工程复杂度</strong>是另一个被低估的制约因素——Vera Rubin NVL72机架功耗超过120kW，对数据中心的液冷基础设施提出了前所未有的要求。部分客户的数据中心改造进度跟不上芯片交付进度，形成了"芯片到了但机房没准备好"的尴尬局面。</p>
+<h3 id="article-section-41">SOCAMM2：CPU侧的内存革命</h3>
+<p>在GPU侧的HBM4抢尽注意力的同时，NVIDIA悄然推进了一个可能改变AI服务器内存架构的新标准：<strong>SOCAMM2</strong>。</p>
+<p>SOCAMM2（Small Outline Compute Accelerated Memory Module 2）由NVIDIA主导，与三星、SK海力士、美光联合开发。核心参数：</p>
+<ul>
+<li>基于LPDDR5X，128bit位宽，8533 MT/s</li>
+<li>单模块容量128GB</li>
+<li><strong>成本约为HBM的1/4</strong></li>
+<li><strong>可更换、可扩容</strong>——这一点在HBM世界不可想象</li>
+</ul>
+<p>SOCAMM2的定位不是替代HBM，而是为CPU侧提供大规模数据缓存。Vera CPU配备256GB SOCAMM2，为数据预处理、模型加载、KV Cache管理提供了充裕的低成本内存空间。</p>
+<p>这是一个聪明的分层策略：用HBM服务GPU计算核心的带宽饥饿，用SOCAMM2填充CPU侧的容量缺口，两者之间通过NVLink-C2C互联。成本结构由此优化——如果把256GB全用HBM实现，仅CPU侧内存成本就接近$8000；换成SOCAMM2，成本降至$2000以下。</p>
+<h3 id="article-section-42">富士康产能扩张：从1000到2000</h3>
+<p>富士康正在执行一项激进的产能扩张计划：将AI服务器机架的周产能从1000台提升至2000台。这不仅仅是产线的线性扩张——它要求：</p>
+<ul>
+<li><strong>液冷组装线</strong>的成倍扩充，每台Vera Rubin NVL72机架需要定制化的冷板和管路安装</li>
+<li><strong>测试产能</strong>的同步提升，72颗GPU+36颗CPU的互联测试单台耗时超过48小时</li>
+<li><strong>供应链协同</strong>：台积电N3P产线的Rubin芯片产出、三星4nm的LPU芯片产出、HBM4供应，三条线必须对齐到周级别的交付节奏</li>
+</ul>
+<p>富士康同时承担了Groq 3 LPX计算托盘的<strong>独家代工</strong>，并负责机柜组装的主要份额。2026年预计交付6000台LPX机架，2027年再追加10000台。这意味着富士康在AI服务器代工中的角色正在从"组装厂"向"系统级集成商"跃迁。</p>
+<h3 id="article-section-43">国内对标：元川微的LPU+</h3>
+<p>在NVIDIA + Groq之外，中国的LPU赛道正在出现第一个有分量的选手：<strong>元川微</strong>。</p>
+<p>2026年4月，元川微完成数亿元天使轮融资。投资方包括东方嘉富、元禾原点（十年前投了寒武纪）、峰瑞资本。创始人杨滨拥有22年华为无线基带经验——这个背景值得关注：基带处理器本质上就是一种高吞吐、确定性的信号处理芯片，其设计哲学与LPU的确定性执行模型天然契合。</p>
+<p>元川微的LPU+芯片宣称原生支持大语言模型、MoE架构和多模态推理。与Groq从推理加速切入的路径不同，LPU+试图在架构层面为MoE的稀疏专家路由提供硬件级支持，这意味着在DeepSeek、Qwen等国产MoE模型上可能有更高的效率优势。</p>
+<p>但现实挑战同样明显：Groq拥有NVIDIA的软件生态（NVFusion、Dynamo）和全球顶级客户背书；元川微需要从零构建软件栈，并在国内算力市场的价格战中找到利润空间。台积电CoWoS产能中，国内客户的份额仍然有限，先进封装可能成为另一个瓶颈。</p>
+<h3 id="article-section-44">推理市场格局：从GPU垄断到双轨制</h3>
+<p>CPX之死和LPU上位，正在改变AI基础设施的采购逻辑。</p>
+<p>过去，推理和训练共享同一套GPU基础设施，区别只在batch size和精度设置。NVIDIA的垄断地位无人撼动。但LPU的出现意味着<strong>推理第一次有了专用硬件的经济合理性</strong>。</p>
+<p>对于超大规模云厂商，新的采购决策树正在成形：</p>
+<ol>
+<li><strong>训练</strong>：继续使用GPU（Rubin NVL72），HBM的高带宽不可替代</li>
+<li><strong>Prefill（首Token生成）</strong>：GPU的算力优势仍然明显，特别是大batch场景</li>
+<li><strong>Decode（逐Token解码）</strong>：LPU的SRAM架构和确定性执行提供10倍以上的吞吐优势</li>
+</ol>
+<p>NVIDIA正在从一个"GPU垄断者"转变为"GPU+LPU双轨供应商"。这个转变对NVIDIA自身的组织、定价策略和客户关系都是全新的考验。Jon Peddie的评价精准到位："LPU不与GPU竞争，而是补完。"</p>
+<p>而对推理市场的后来者——Cerebras（$950亿市值IPO）、SambaNova、以及元川微——来说，NVIDIA自我革命比NVIDIA顽固防守更有利：它验证了专用推理硬件的市场存在性，教育了客户，打开了采购预算的品类窗口。</p>
+<hr />
+<h2 id="article-section-45">八、前瞻：Feynman与CPO的终极融合（2028+）</h2>
+<h3 id="article-section-46">一个芯片，两种灵魂</h3>
+<p>如果说Vera Rubin是NVIDIA学习如何让GPU和LPU共存的第一步，那么<strong>Feynman</strong>架构就是终极答案：不是让两种芯片在同一机架里协作，而是把它们做进同一颗芯片。</p>
+<p>Feynman基于台积电A16工艺——1.6nm，全球首款1nm以下AI芯片。GAA（Gate-All-Around）晶体管提供比FinFET更精确的电流控制，SPR（Super Power Rail）背面供电技术将电源网络从晶体管正面移到背面，释放出宝贵的布线资源。</p>
+<p>这些听起来像工艺节点的常规进步。但A16对Feynman的真正意义在于：<strong>背面供电释放的正面空间，为3D堆叠提供了物理条件。</strong></p>
+<h3 id="article-section-47">SoIC混合键合：LPU叠在GPU之上</h3>
+<p>Feynman的核心架构创新是<strong>SoIC（System on Integrated Chips）混合键合</strong>——将Groq LPU的计算单元直接堆叠在GPU主芯片之上。</p>
+<p>这不是简单的芯片封装，而是两个功能完全不同的计算架构在硅层面的垂直整合：</p>
+<ul>
+<li><strong>底层（GPU die）</strong>：负责训练和Prefill，高带宽计算，通过HBM获取模型权重</li>
+<li><strong>顶层（LPU die）</strong>：负责Decode，大量SRAM提供确定性高速推理，无HBM依赖</li>
+<li><strong>层间互连</strong>：SoIC混合键合的互连密度达到μm级别，层间带宽远超任何板级互联方案</li>
+</ul>
+<p>垂直堆叠解决了Vera Rubin架构中GPU和LPU之间通过FPGA和NVLink连接的延迟和带宽瓶颈。物理距离从"机架内跨板"缩短到"同一颗芯片内μm级跨层"，延迟下降几个数量级。</p>
+<p>理论推理性能达到<strong>50 PFLOPS</strong>——与Blackwell相比提升5倍。注意这个数字的含义：它不是单靠工艺微缩带来的性能增益，而是<strong>架构范式转换</strong>的成果。</p>
+<h3 id="article-section-48">CPO硅光互连：铜缆的终结者</h3>
+<p>Feynman架构的另一条腿是<strong>CPO（Co-Packaged Optics，共封装光学）</strong>。</p>
+<p>当单芯片功耗突破2000W、单机架功耗超过150kW时，铜缆互连的物理极限已经成为不可回避的瓶颈。信号衰减、功耗、体积、散热——铜在每一个维度都在逼近物理边界。</p>
+<p>CPO用硅光子技术替代铜缆：</p>
+<ul>
+<li><strong>传输损耗降低60%</strong>：光信号在硅波导中的衰减远低于电信号在铜线中的衰减</li>
+<li><strong>能耗降低70%以上</strong>：不需要信号放大和均衡电路</li>
+<li><strong>带宽密度提升</strong>：单光纤可承载多个波长的信号，等效带宽远超铜缆</li>
+<li><strong>物理体积缩减</strong>：光纤替代铜缆，机架内布线空间大幅释放</li>
+</ul>
+<p>CPO在Feynman中的角色不仅是GPU之间的互联，更是GPU+LPU垂直堆叠芯片之间的<strong>外部扩展互联</strong>。当一颗Feynman芯片同时包含GPU和LPU的完整推理能力时，多颗Feynman芯片之间的协同通信需要CPO级别的带宽和能效。</p>
+<h3 id="article-section-49">金刚石散热：2000W的现实挑战</h3>
+<p>单芯片功耗突破2000W意味着什么？</p>
+<p>当前最先进的直接芯片液冷（DLC）方案在1000W左右已经接近实用的舒适区。2000W将散热推入未知领域。Feynman引入了<strong>金刚石散热</strong>方案——利用人造金刚石极高的热导率（~2000 W/m·K，铜的5倍）作为芯片与冷板之间的热界面材料。</p>
+<p>金刚石散热在实验室中已验证可行性，但在大规模量产中的成本和可靠性仍是问号。人造金刚石的成本在快速下降，但与传统的热界面材料（TIM）相比仍然高出一个数量级。NVIDIA需要在散热性能和量产成本之间找到平衡点。</p>
+<h3 id="article-section-50">英特尔的参与：EMIB封装</h3>
+<p>一个容易被忽视的细节：NVIDIA对英特尔$50亿战略投资正在结出果实。<strong>英特尔EMIB（Embedded Multi-die Interconnect Bridge）封装技术将参与Feynman约25%的封装任务。</strong></p>
+<p>EMIB是一种高密度硅桥接技术，在有机封装基板中嵌入小型硅芯片，提供芯片之间的高密度互连。与台积电的CoWoS相比，EMIB在中等互连密度场景下有成本优势，且不需要整个封装都使用硅中介层。</p>
+<p>NVIDIA让英特尔分担约四分之一的封装任务，既是产能多元化（降低对台积电CoWoS产能的单一依赖），也是地缘政治风险管理。但这也意味着Feynman的封装良率将同时受台积电和英特尔两家工艺能力的影响——质量管控的复杂度显著上升。</p>
+<h3 id="article-section-51">工程挑战清单</h3>
+<p>Feynman在2028年的落地面临三重工程挑战：</p>
+<p><strong>1. 散热密度。</strong> 3D堆叠将两个热源叠在一起，局部热流密度可能超过100 W/cm²。即使使用金刚石散热，如何将热量从LPU层穿过GPU层传导到冷板，是一个尚未被完全解决的问题。</p>
+<p><strong>2. CUDA兼容性。</strong> LPU使用确定性执行模型，与传统GPU的SIMT架构有根本差异。NVFusion软件层需要确保现有的CUDA程序能透明地利用LPU资源，而不需要开发者重写代码。这个"透明性"的完成度将直接决定Feynman的生态壁垒。</p>
+<p><strong>3. 良率。</strong> 3D堆叠意味着两个die的良率相乘。如果GPU die良率80%，LPU die良率90%，堆叠后的整体良率只有72%。在A16工艺的初期阶段，单个die的良率可能远低于80%，堆叠后的有效产出率可能低到令人不安。</p>
+<hr />
+<h2 id="article-section-52">九、总结与判断</h2>
+<h3 id="article-section-53">CPX之死的深层含义</h3>
+<p>2025年9月，NVIDIA发布Rubin CPX——一颗使用GDDR7内存、专门面向大规模上下文推理的GPU。五个月后，CPX从路线图上消失，被Groq 3 LPU替代。</p>
+<p>表面看，这是一次产品线调整。深层看，这是NVIDIA<strong>第一次正式承认：推理需要专用架构，而不是"降配版训练GPU"。</strong></p>
+<p>CPX的设计思路是传统的：用更便宜的内存（GDDR7替代HBM）降低推理成本。但它仍然是一颗GPU，仍然受制于SIMT架构的并行调度模型，仍然在Decode阶段面临内存带宽瓶颈。</p>
+<p>LPU用一种完全不同的方式解决问题：抛弃HBM，用大量片上SRAM实现确定性内存访问；抛弃并行调度，用确定性执行消除调度开销。这不是"更好的GPU"，而是"另一种东西"。</p>
+<p>NVIDIA花$200亿收购Groq来换取这个认知转型，代价不菲。但比起在错误路线上继续投入CPX产品线的工程资源，这个学费值得。</p>
+<h3 id="article-section-54">LPU是互补，不是替代</h3>
+<p>一个正在成形的市场共识是：<strong>LPU不会取代GPU，而是与之形成功能互补。</strong></p>
+<ul>
+<li><strong>GPU擅长</strong>：训练、Prefill、高吞吐计算、灵活的模型适配</li>
+<li><strong>LPU擅长</strong>：Decode、低延迟推理、确定性吞吐、长上下文处理</li>
+</ul>
+<p>这种互补关系改变了AI基础设施的采购逻辑。过去，CTO/VP级别的算力采购决策是"买多少GPU"。现在，决策变成了"训练集群买多少GPU、推理集群买多少GPU+LPU的组合比例"。</p>
+<p>NVIDIA Dynamo软件栈正在将这个组合自动化：GPU负责Prefill（注意力计算），LPU专注Decode（逐Token生成），中间的AFD（Attention-FFN Disaggregation）机制在两者之间动态调度工作负载。从用户视角看，这是一个统一的推理服务；从硬件视角看，它是两种完全不同的芯片在协作。</p>
+<h3 id="article-section-55">短期风险（未来6个月）</h3>
+<p><strong>HBM4供应链</strong>是最大的短期风险。三星良率如果不能在Q2末突破70%门槛，NVIDIA将被迫接受次高速HBM4，Rubin的实际性能和成本竞争力都会打折扣。</p>
+<p><strong>FPGA成本</strong>是一个被低估的隐性成本。Groq 3 LPX机架每台标配32颗FPGA，单颗$1.2万，单机架FPGA硬件成本高达$38.4万。在一个标价数百万美元的机架中，这个比例可能看起来不大，但它意味着LPX的成本结构中有一块是无法通过芯片量产摊薄的——FPGA是可编程器件，单颗成本相对固定。</p>
+<p><strong>软件成熟度</strong>是第三个短期风险。NVFusion和Dynamo都是新软件栈，需要时间在生产环境中打磨。Groq被收购仅4个月就完成产品化，被称为"半导体史上最快产品化"——快是好事情，但快也意味着实战验证不足。</p>
+<h3 id="article-section-56">中期看点（2026 Q3-Q4）</h3>
+<p><strong>2026 Q3 LPX首批部署的实际性能数据</strong>将是关键观察窗口。6000台LPX机架的部署将产生第一批真实世界的benchmark数据：</p>
+<ul>
+<li>实际Token吞吐与理论值的差距</li>
+<li>LPU与GPU协同（AFD）的延迟表现</li>
+<li>液冷系统的长期稳定性</li>
+<li>不同模型架构（稠密 vs MoE）的效率差异</li>
+</ul>
+<p>这些数据将决定LPX是"继续扩大部署"还是"需要大幅调整"。对于正在评估推理基础设施的CTO来说，Q3的数据比任何产品宣讲都有说服力。</p>
+<h3 id="article-section-57">长期赌注（2028+）</h3>
+<p><strong>Feynman的3D堆叠能否真正解决GPU+LPU的物理距离问题？</strong></p>
+<p>这是NVIDIA在AI推理领域的终极赌注。如果SoIC混合键合和CPO硅光互连能够按计划在2028年落地，NVIDIA将拥有一个在单一芯片内同时覆盖训练和推理的完整方案，彻底消除GPU和LPU之间的互联延迟。</p>
+<p>但这个赌注的风险同样极端：</p>
+<ul>
+<li>A16工艺的量产良率尚不可知</li>
+<li>3D堆叠将散热问题从"平面"升级为"立体"</li>
+<li>金刚石散热的量产成本仍是未知数</li>
+<li>英特尔EMIB与台积电SoIC的混合封装质量管控</li>
+</ul>
+<p>如果Feynman成功，NVIDIA将在推理领域建立一代人的技术领先。如果失败——或延迟到2029-2030——竞争对手（Google TPU、Cerebras、乃至国内的元川微）将获得2-3年的窗口期来建立自己的推理生态。</p>
+<h3 id="article-section-58">最后的判断</h3>
+<p>NVIDIA正在做一件困难但正确的事情：<strong>用收购和自我颠覆来避免被颠覆。</strong> $200亿收购Groq不是一个防御性动作，而是一次进攻性的架构重构——把推理从一个"GPU降配任务"升级为一个需要专用硬件的核心业务。</p>
+<p>CPX之死不是失败，是学习。LPU上位不是权宜，是方向。Feynman不是愿景，是赌注。</p>
+<p>对于观察者来说，2026年Q3将是验证这一切的第一个真实数据点。在那之前，所有的50 PFLOPS和2000W都是纸面上的数字。</p>
+<hr />
+<h2 id="article-section-59">附录</h2>
+<h3 id="article-section-60">附录A：Vera Rubin NVL72 完整规格表</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPU</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>芯片名称</td>
+<td>Rubin GPU</td>
+</tr>
+<tr>
+<td>制程</td>
+<td>台积电 3nm (N3P)</td>
+</tr>
+<tr>
+<td>晶体管数量</td>
+<td>3360亿</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>288GB HBM4</td>
+</tr>
+<tr>
+<td>内存带宽</td>
+<td>22 TB/s</td>
+</tr>
+<tr>
+<td>互联</td>
+<td>NVLink 6，单GPU双向3.6 TB/s</td>
+</tr>
+<tr>
+<td>推理性能 (FP4)</td>
+<td>50 PFLOPS</td>
+</tr>
+<tr>
+<td>训练性能</td>
+<td>35 PFLOPS</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>芯片名称</td>
+<td>Vera CPU</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>88核 Olympus (Armv9.2)</td>
+</tr>
+<tr>
+<td>互联</td>
+<td>NVLink-C2C</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>256GB SOCAMM2 LPDDR5X</td>
+</tr>
+<tr>
+<td><strong>系统</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>GPU数量</td>
+<td>72颗 Rubin GPU</td>
+</tr>
+<tr>
+<td>CPU数量</td>
+<td>36颗 Vera CPU</td>
+</tr>
+<tr>
+<td>系统互联</td>
+<td>72 GPU无阻塞NVLink通信</td>
+</tr>
+<tr>
+<td>Token成本</td>
+<td>Blackwell的1/10</td>
+</tr>
+<tr>
+<td>2026年预计出货</td>
+<td>~12,000台 NVL72</td>
+</tr>
+<tr>
+<td>单机架价格</td>
+<td>约$1.8亿</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-61">附录B：Groq 3 LPU / LPX机架规格表</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LPU芯片</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>芯片名称</td>
+<td>Groq 3 LPU</td>
+</tr>
+<tr>
+<td>制程</td>
+<td>三星 4nm</td>
+</tr>
+<tr>
+<td>晶体管数量</td>
+<td>980亿</td>
+</tr>
+<tr>
+<td>片上SRAM</td>
+<td>500MB</td>
+</tr>
+<tr>
+<td>外部内存</td>
+<td>无HBM</td>
+</tr>
+<tr>
+<td>芯片带宽</td>
+<td>150 TB/s（HBM4的7倍）</td>
+</tr>
+<tr>
+<td>FP8算力</td>
+<td>1.2 PFLOPS</td>
+</tr>
+<tr>
+<td>首 Token延迟</td>
+<td>&lt; 0.1s</td>
+</tr>
+<tr>
+<td>C2C链路</td>
+<td>96条 112Gbps</td>
+</tr>
+<tr>
+<td><strong>LPX机架</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>FPGA数量</td>
+<td>32颗/机架（每计算托盘1颗）</td>
+</tr>
+<tr>
+<td>单颗FPGA价值</td>
+<td>~$1.2万</td>
+</tr>
+<tr>
+<td>单机架FPGA总成本</td>
+<td>~$38.4万</td>
+</tr>
+<tr>
+<td>代工</td>
+<td>富士康独家（计算托盘）</td>
+</tr>
+<tr>
+<td><strong>交付计划</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>2026年出货</td>
+<td>6000台 LPX机架</td>
+</tr>
+<tr>
+<td>2027年出货</td>
+<td>10000台 LPX机架</td>
+</tr>
+<tr>
+<td>2026年芯片出货</td>
+<td>150万颗 (LP30+LP35)</td>
+</tr>
+<tr>
+<td>2027年芯片出货</td>
+<td>250万颗</td>
+</tr>
+<tr>
+<td>2027年下一代</td>
+<td>LP40（支持NVLink）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-62">附录C：NVLink带宽演进表</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>世代</th>
+<th>NVLink版本</th>
+<th>单GPU双向带宽</th>
+<th>对应平台</th>
+<th>时间</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVLink 4</td>
+<td>4.0</td>
+<td>900 GB/s</td>
+<td>Hopper H100</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>NVLink 5</td>
+<td>5.0</td>
+<td>1.8 TB/s</td>
+<td>Blackwell B200</td>
+<td>2025</td>
+</tr>
+<tr>
+<td>NVLink 6</td>
+<td>6.0</td>
+<td>3.6 TB/s</td>
+<td>Vera Rubin NVL72</td>
+<td>2026 H2</td>
+</tr>
+<tr>
+<td>NVLink 7（预计）</td>
+<td>7.0</td>
+<td>~7.2 TB/s（预估）</td>
+<td>Feynman</td>
+<td>2028+</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>注：NVLink每代带宽基本翻倍。NVLink 7尚未官方确认，基于NVLink 6的翻倍趋势推算。</p>
+</blockquote>
+<h3 id="article-section-63">附录D：关键术语表</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>术语</th>
+<th>全称</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LPU</strong></td>
+<td>Language Processing Unit</td>
+<td>专用语言推理芯片，使用SRAM而非HBM，确定性执行模型，面向Decode场景优化</td>
+</tr>
+<tr>
+<td><strong>AFD</strong></td>
+<td>Attention-FFN Disaggregation</td>
+<td>注意力-前馈分离，GPU负责Prefill（注意力计算），LPU负责Decode（FFN计算）</td>
+</tr>
+<tr>
+<td><strong>CPO</strong></td>
+<td>Co-Packaged Optics</td>
+<td>共封装光学，将硅光子器件与计算芯片封装在一起，替代铜缆互联</td>
+</tr>
+<tr>
+<td><strong>SOCAMM2</strong></td>
+<td>Small Outline Compute Accelerated Memory Module 2</td>
+<td>基于LPDDR5X的模块化内存标准，成本约HBM的1/4，面向CPU侧大规模缓存</td>
+</tr>
+<tr>
+<td><strong>NVFusion</strong></td>
+<td>NVIDIA Fusion</td>
+<td>NVIDIA软件中间层，使LPU无缝嵌入CUDA生态，对开发者透明</td>
+</tr>
+<tr>
+<td><strong>SPR</strong></td>
+<td>Super Power Rail</td>
+<td>台积电A16工艺的背面供电技术，将电源网络从晶体管正面移至背面</td>
+</tr>
+<tr>
+<td><strong>SoIC</strong></td>
+<td>System on Integrated Chips</td>
+<td>台积电3D堆叠技术，通过混合键合实现芯片间μm级高密度互连</td>
+</tr>
+<tr>
+<td><strong>EMIB</strong></td>
+<td>Embedded Multi-die Interconnect Bridge</td>
+<td>英特尔封装技术，在有机基板中嵌入硅桥接实现高密度die间互连</td>
+</tr>
+<tr>
+<td><strong>GAA</strong></td>
+<td>Gate-All-Around</td>
+<td>全环绕栅极晶体管，A16工艺采用的晶体管架构，比FinFET有更精确的电流控制</td>
+</tr>
+<tr>
+<td><strong>Dynamo</strong></td>
+<td>NVIDIA Dynamo</td>
+<td>NVIDIA推理编排框架，支持多轮Agentic推理，Streaming Tokens + Tools</td>
+</tr>
+<tr>
+<td><strong>NVL</strong></td>
+<td>NVLink</td>
+<td>NVIDIA GPU互联架构，NVL72表示72颗GPU通过NVLink全互联</td>
+</tr>
+<tr>
+<td><strong>CPX</strong></td>
+<td>Context Processing eXtension</td>
+<td>已取消的Rubin推理GPU方案，使用GDDR7内存，2026-03被LPU替代</td>
+</tr>
+<tr>
+<td><strong>DLC</strong></td>
+<td>Direct Liquid Cooling</td>
+<td>直接芯片液冷，将冷却液直接导向芯片表面的散热方案</td>
+</tr>
+<tr>
+<td><strong>CoWoS</strong></td>
+<td>Chip on Wafer on Substrate</td>
+<td>台积电先进封装技术，2.5D硅中介层实现多芯片高密度集成</td>
+</tr>
+<tr>
+<td><strong>PD分离</strong></td>
+<td>Prefill-Decode Disaggregation</td>
+<td>将推理的Prefill和Decode阶段分配到不同硬件，由UCSD Hao AI Lab首创</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《CPX 之死与 LPU 之生：AI 推理架构的范式转移》，Locsic，2026-05-20，https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《CPX 之死与 LPU 之生：AI 推理架构的范式转移》，Locsic，2026-05-20，https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 分钟阅读</span></span>
+                <strong>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</strong>
+                <em>NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。本文沿超节点演进主线，解释 NVIDIA 为何砍掉 Rubin CPX、跳过 NVL144，以及「30 倍推理提升」为何其实是保守数字。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nvidia-rubin-respin-amd-mi450/">
+                <span class="related-card-meta"><time datetime="2026-06-04">2026-06-04</time><span>41 分钟阅读</span></span>
+                <strong>NVIDIA Rubin 重新流片：AMD GPU 产品力值得期待？</strong>
+                <em>富邦报告曝光 Rubin 因 MI450 竞争压力推回重做。从规格对比到 AMD AI infra 全栈分析——硬件架构、软件体系、客户案例、ROCm 生态现状。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/co-design-100x-ai-efficiency/">
+                <span class="related-card-meta"><time datetime="2026-07-05">2026-07-05</time><span>59 分钟阅读</span></span>
+                <strong>100 倍效率从哪里来：拆解 AI 软硬件协同设计的三层乘法</strong>
+                <em>SemiAnalysis 创始人 Dylan Patel 在 Sequoia Capital 播客中提出的 100x 框架：AI 效率的巨大提升不来自任何单一层，而是模型、kernel 和芯片三层协同设计的乘法效应。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/gpu-commoditization/">
+                <span class="related-card-meta"><time datetime="2026-07-11">2026-07-11</time><span>34 分钟阅读</span></span>
+                <strong>GPU 正在变成石油：当算力从稀缺资源变成可交易商品</strong>
+                <em>Ornn 推出 GPU 现货市场，Nvidia 两月跌去 1 万亿市值，Micron 翻了 3 倍。算力从稀缺资源变成可交易商品，HBM 取代 GPU 成为新瓶颈。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/"><span>上一篇</span><strong>Google I/O 2026 深度技术分析（增强版）：Agentic Gemini 时代的全面启动</strong></a><a href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/"><span>下一篇</span><strong>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">NVIDIA</span><span class="tag">GPU</span><span class="tag">LPU</span><span class="tag">推理</span><span class="tag">Groq</span><span class="tag">Rubin</span><span class="tag">Feynman</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、开场：CPX 之死与 LPU 之生</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一场安静的葬礼</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>时间线：从发布到消失</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四个核心问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>二、推理瓶颈的本质：为什么 GPU 不够用</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>训练 vs 推理：90% 的钱花在哪里</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>自回归的诅咒</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>HBM 带宽瓶颈：定量分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>KV Cache：指数级压力</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Agentic AI：放大器</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、两条路线的碰撞：CPX vs LPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>CPX：用 GPU 思维做推理</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>LPU：推倒重来</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>关键参数对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>NVIDIA 为什么放弃 CPX</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>一个更深层的战略信号</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>四、Groq 3 LPX 机架：256 颗 LPU 的系统工程</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.1 从芯片到机架：架构全景</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.2 SRAM：1800 倍带宽优势的本质</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.3 FPGA 调度中枢：硬件可编程的代价与回报</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>4.4 DDR5 后援内存：SRAM 的蓄水池</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>4.5 全液冷与 MGX 兼容：部署的现实约束</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>4.6 供应链：富士康独家代工的风险与规模</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>五、GPU + LPU 异构协同：Dynamo 与 AFD</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.1 AFD：为什么要把 Attention 和 FFN 拆开</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>5.2 GPU 负责 Prefill，LPU 负责 Decode：分工的逻辑</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>5.3 NVFusion：LPU 进入 CUDA 生态的技术路径</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>5.4 软件栈：Dynamo 编排全流程</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>5.5 NVIDIA OpenShell：自主 Agent 的安全运行时</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>5.6 潜在问题：异构执行的工程代价</span></a><a class="detail-toc-link depth-h2" href="#article-section-31" data-detail-toc-link="article-section-31"><span>六、性能推演与成本分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>6.1 &quot;每兆瓦推理吞吐量提升 35 倍&quot;——如何得出？</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>6.2 数据不一致：307 vs 315 PFLOPS，38.4 vs 40 PB/s</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>6.3 Token 成本曲线：Blackwell → Rubin → Rubin + LPX</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>6.4 Rubin 出货占比下修：29% → 22% 的信号</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>6.5 实际部署约束</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>6.6 与纯 GPU 方案的 ROI 对比</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>七、供应链与市场格局</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>HBM4：卡住Rubin脖子的第一个瓶颈</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>Rubin出货占比下修：从29%到22%</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>SOCAMM2：CPU侧的内存革命</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>富士康产能扩张：从1000到2000</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>国内对标：元川微的LPU+</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>推理市场格局：从GPU垄断到双轨制</span></a><a class="detail-toc-link depth-h2" href="#article-section-45" data-detail-toc-link="article-section-45"><span>八、前瞻：Feynman与CPO的终极融合（2028+）</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>一个芯片，两种灵魂</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>SoIC混合键合：LPU叠在GPU之上</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>CPO硅光互连：铜缆的终结者</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>金刚石散热：2000W的现实挑战</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>英特尔的参与：EMIB封装</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>工程挑战清单</span></a><a class="detail-toc-link depth-h2" href="#article-section-52" data-detail-toc-link="article-section-52"><span>九、总结与判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>CPX之死的深层含义</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>LPU是互补，不是替代</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>短期风险（未来6个月）</span></a><a class="detail-toc-link depth-h3" href="#article-section-56" data-detail-toc-link="article-section-56"><span>中期看点（2026 Q3-Q4）</span></a><a class="detail-toc-link depth-h3" href="#article-section-57" data-detail-toc-link="article-section-57"><span>长期赌注（2028+）</span></a><a class="detail-toc-link depth-h3" href="#article-section-58" data-detail-toc-link="article-section-58"><span>最后的判断</span></a><a class="detail-toc-link depth-h2" href="#article-section-59" data-detail-toc-link="article-section-59"><span>附录</span></a><a class="detail-toc-link depth-h3" href="#article-section-60" data-detail-toc-link="article-section-60"><span>附录A：Vera Rubin NVL72 完整规格表</span></a><a class="detail-toc-link depth-h3" href="#article-section-61" data-detail-toc-link="article-section-61"><span>附录B：Groq 3 LPU / LPX机架规格表</span></a><a class="detail-toc-link depth-h3" href="#article-section-62" data-detail-toc-link="article-section-62"><span>附录C：NVLink带宽演进表</span></a><a class="detail-toc-link depth-h3" href="#article-section-63" data-detail-toc-link="article-section-63"><span>附录D：关键术语表</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-05-20</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

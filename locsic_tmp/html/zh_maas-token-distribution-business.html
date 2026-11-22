@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Token 分发时代：MaaS 服务模式与商业解剖 — Locsic</title>
+  <meta name="description" content="中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。 2026 年 6 月，中国 MaaS（Model as a…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Token 分发时代：MaaS 服务模式与商业解剖 — Locsic" />
+  <meta property="og:description" content="中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。 2026 年 6 月，中国 MaaS（Model as a…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/maas-token-distribution-business/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/maas-token-distribution-business/fig1-pricing-vs-breakeven.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="MaaS" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="OpenRouter" />
+  <meta property="article:tag" content="中国AI市场" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Token 分发时代：MaaS 服务模式与商业解剖 — Locsic" />
+  <meta name="twitter:description" content="中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。 2026 年 6 月，中国 MaaS（Model as a…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/maas-token-distribution-business/fig1-pricing-vs-breakeven.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/maas-token-distribution-business/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/maas-token-distribution-business/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/maas-token-distribution-business/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/maas-token-distribution-business/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/maas-token-distribution-business/"},"headline":"Token 分发时代：MaaS 服务模式与商业解剖","description":"中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。 2026 年 6 月，中国 MaaS（Model as a…","image":["https://locsic.com/media/articles/maas-token-distribution-business/fig1-pricing-vs-breakeven.png","https://locsic.com/media/articles/maas-token-distribution-business/fig2-service-models.png","https://locsic.com/media/articles/maas-token-distribution-business/fig4-optimization-paths.png","https://locsic.com/media/articles/maas-token-distribution-business/fig5-china-maas-market.png"],"inLanguage":"zh-CN","keywords":"MaaS, AI基础设施, DeepSeek, OpenRouter, 中国AI市场, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://302.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/maas-token-distribution-business/","datePublished":"2026-06-16T14:39:09.288Z","dateModified":"2026-06-16T14:39:09.288Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Token 分发时代：MaaS 服务模式与商业解剖","item":"https://locsic.com/zh/thinking/maas-token-distribution-business/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/maas-token-distribution-business/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/maas-token-distribution-business/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/maas-token-distribution-business/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Token 分发时代：MaaS 服务模式与商业解剖</h1>
+        <p class="detail-summary js-detail-summary">中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-16</span><span>思考</span><span>27 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="1807cdf2a181b21aa77b2d0a2835e1c3bddd4bfddaef503846a52df3da93db2c"><p>2026 年 6 月，中国 MaaS（Model as a Service，模型即服务）市场出现了一个看似矛盾的现象：几乎所有主流厂商都在降价，有的直接跌穿成本线，但 token 消耗量反而暴涨。</p>
+<p>豆包（字节跳动）2024 年 5 月上线时日均处理 token 约 1200 亿。到 2026 年 3 月，这个数字突破了 120 万亿（来源：QuestMobile、鳌头财经报道）。两年约 1000 倍。与此同时，字节 2025 年算力相关开支超过 300 亿元，净利润同比下跌 70%。</p>
+<p>2026 年端午节前后，DeepSeek、阿里 qwen、字节豆包、智谱 GLM、百度文心、讯飞星火几乎同步宣布新一轮降价或限时低价套餐。智谱 GLM-4-Flash 直接免费，qwen-plus 从 4 元降到 2 元，豆包 pro 部分模型降价超过 80%。</p>
+<p>降价越狠，用得越多。经济学家管这叫杰文斯悖论（Jevons Paradox）：当资源使用效率提高时，总消耗量不降反升，因为更低的单价释放了此前被价格压制的需求。MaaS 正在重演这一幕。理解这个悖论，是理解整个 MaaS 市场所有参与者的生存策略的钥匙。</p>
+<p>一个关键问题随之浮现：5-7 元/百万 token 的保本线面前，MaaS 厂商如何生存？什么样的服务模式能扛住价格战？</p>
+<h2 id="article-section-1">一、保本线经济学</h2>
+<h3 id="article-section-2">1.1 算账：1 亿 token 的真实成本</h3>
+<p>先拆一笔账。以一个 700 亿参数级别的大模型（如 DeepSeek V3、qwen-max）为例，部署在 H100 80GB 集群上，处理 1 亿个 token 的真实成本：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>成本项</th>
+<th>明细</th>
+<th>元/亿 token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>算力（GPU 租赁）</td>
+<td>H100 80GB 单卡约 3 元/h（2026 年 6 月内部成本价），8 卡推理节点处理约 50K token/s</td>
+<td>140-180</td>
+</tr>
+<tr>
+<td>硬件折旧</td>
+<td>自建集群按 3 年折旧，含 HBM（高带宽内存）、NVMe、网络</td>
+<td>150-200</td>
+</tr>
+<tr>
+<td>运维（电力+网络+人力）</td>
+<td>液冷 PUE（Power Usage Effectiveness，能效比）1.15、网络带宽、运维团队</td>
+<td>100-150</td>
+</tr>
+<tr>
+<td>销售与平台</td>
+<td>客户获取、API 网关、监控计费</td>
+<td>40-60</td>
+</tr>
+<tr>
+<td>合计</td>
+<td></td>
+<td>430-590</td>
+</tr>
+</tbody>
+</table></div>
+<p>换算成每百万 token：4.3-5.9 元。加上品牌溢价、研发分摊、安全合规，保守估计保本线在 5-7 元/百万 token。</p>
+<p>这个数字的前提条件是：自建集群、70-100B 参数模型、连续批处理利用率 70% 以上。如果用云上 GPU 按需租用，成本会再涨 30-50%。</p>
+<p>关键变量有几个：输入输出比（输出 token 消耗的计算量是输入的 3-5 倍）、KV Cache 命中率（缓存命中则无需重复 Prefill）、模型规模（MoE 即 Mixture of Experts，混合专家架构的激活参数远小于总参数）。这些变量是 MaaS 成本优化的核心战场，后文会展开。</p>
+<h3 id="article-section-3">1.2 六月定价分布</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maas-token-distribution-business/fig1-pricing-vs-breakeven.png" alt="六月定价 vs 保本线" loading="lazy" decoding="async" width="3300" height="1603" srcset="/media/articles/maas-token-distribution-business/image.locsic-52b76972ae4a2be6-640.webp 640w, /media/articles/maas-token-distribution-business/image.locsic-52b76972ae4a2be6-960.webp 960w, /media/articles/maas-token-distribution-business/image.locsic-52b76972ae4a2be6-1440.webp 1440w, /media/articles/maas-token-distribution-business/fig1-pricing-vs-breakeven.png 3300w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>六月定价 vs 保本线</figcaption></figure>
+<p>2026 年 6 月主流模型的定价分布：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>定价（元/百万 token）</th>
+<th>与保本线关系</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>阿里 qwen-plus</td>
+<td>2</td>
+<td>远低于保本线</td>
+</tr>
+<tr>
+<td>火山豆包 pro</td>
+<td>2-4</td>
+<td>低于保本线</td>
+</tr>
+<tr>
+<td>智谱 GLM-5.1</td>
+<td>5</td>
+<td>接近保本线</td>
+</tr>
+<tr>
+<td>DeepSeek V4-Pro</td>
+<td>6</td>
+<td>贴保本线</td>
+</tr>
+<tr>
+<td>百度文心 4.5</td>
+<td>8</td>
+<td>略高于保本线</td>
+</tr>
+<tr>
+<td>OpenAI GPT-5.5</td>
+<td>~210（$30）</td>
+<td>远高于保本线</td>
+</tr>
+<tr>
+<td>Anthropic Claude 4.5</td>
+<td>~105（$15）</td>
+<td>远高于保本线</td>
+</tr>
+<tr>
+<td>Google Gemini 2.5 Pro</td>
+<td>~70（$10）</td>
+<td>远高于保本线</td>
+</tr>
+</tbody>
+</table></div>
+<p>国内定价普遍压在保本线附近或以下，海外三巨头维持 10-20 倍溢价。</p>
+<p>这组数据的直接含义：国内 MaaS 如果只靠 token 差价赚钱，绝大部分厂商是亏损的。qwen-plus 2 元/百万 token 的定价，距离保本线差 3-5 元，意味着阿里每处理 1 亿 token 亏 300-500 元。</p>
+<p>但阿里不会真的亏。原因在于 MaaS 的收入结构远不只是 token 差价。IaaS 云服务器、数据库、数据湖、安全产品、企业定制服务，这些才是真正的利润来源。qwen-plus 的低价是流量入口，把开发者拉进阿里云生态，再通过 IaaS 变现。</p>
+<h3 id="article-section-4">1.3 Token 末日的数学</h3>
+<p>理解 MaaS 商业逻辑，需要拆解 token 消耗的乘数效应。</p>
+<p>一个用户直接对话场景：输入 1000 token，输出 500 token，单次消耗 1500 token。</p>
+<p>一个 AI 智能体（Agent）场景：用户发一条指令，Agent 拆解为 3-5 个子任务，每个子任务需要 1-3 轮工具调用，每轮调用平均 2000-5000 token。单条指令的典型消耗在 2 万到 5 万 token 之间，极端情况下可超 7 万。比直接对话高 10-30 倍。</p>
+<p>豆包的 120 万亿日 token，大量来自字节系产品（抖音、飞书、今日头条）的 AI 功能调用。这些调用的 token 消耗量巨大，但单 token 对字节的商业价值也很高：AI 摘要提升了内容消费效率，AI 搜索提升了广告匹配精度。</p>
+<p>杰文斯悖论之所以成立，是因为 AI 的边际效用不是线性下降的。每多处理一批 token，就多一个可以被智能体完成的任务，多一个可以被优化的业务流程。需求的天花板远没有触及。正因如此，聚合路由和平台模式才有了存在的基础：总需求在膨胀，但单价在下降，碎片化的调用需要中间层来消化。</p>
+<h2 id="article-section-5">二、四种服务模式</h2>
+<p>理解 MaaS 市场，关键不是看谁降价最狠，而是看不同的服务模式如何共存。目前市场上有四种清晰可辨的模式。</p>
+<h3 id="article-section-6">2.1 直营型</h3>
+<p>典型玩家：DeepSeek、字节豆包、阿里 qwen、OpenAI、Anthropic。</p>
+<p>核心特征是自有模型、自有品牌、直接触达终端用户或开发者。定价权完全掌握在自己手里，模型迭代的节奏和方向由内部决定。</p>
+<p>DeepSeek 是直营型里最特殊的一个。它的策略是用工程优化替代规模摊薄：通过 MoE 动态路由、注意力稀疏化、PD 分离、INT4 量化等自研技术栈，把单 token 成本从行业基线的 $0.12 降到约 $0.005（来源：DeepSeek V3 技术报告，降幅 96%）。这使得 DeepSeek 能在 6 元/百万 token 的价位上接近保本线，同时维持模型质量。DeepSeek 不需要云生态来补贴亏损，但它缺乏分发渠道，开发者需要主动去找 DeepSeek API，而不是被云平台裹挟进来。</p>
+<p>OpenAI 和 Anthropic 是海外直营型的代表，走的是完全相反的路：高定价维持 60-70% 的毛利，靠模型效果和品牌溢价赚钱。GPT-5.5 定价 $30/百万 token，是 DeepSeek 的 35 倍。这个价差能维持多久，取决于模型效果的差距能维持多久。</p>
+<h3 id="article-section-7">2.2 云生态型</h3>
+<p>典型玩家：火山引擎（字节）、阿里云百炼、百度智能云、华为云 MaaS。</p>
+<p>这是中国 MaaS 市场份额最大的模式。IDC 2025 年数据：火山引擎占 49.5%，阿里云 28%，百度 10%。三者合计 87.5%。</p>
+<p>云生态型的核心逻辑是"总包"：不只卖 token，而是卖一整套 AI 基础设施，包括算力、存储、数据库、模型服务、数据治理、安全合规、企业定制。MaaS 定价可以低于保本线，因为利润从 IaaS 和周边服务回收。</p>
+<p>这种模式的优势在于生态粘性。一个企业把 AI 模型部署在火山引擎上，它的数据、工作流、监控体系都绑定了火山引擎，迁移成本极高。劣势是 MaaS 与 IaaS 的内部左右互搏：MaaS 降价越多，IaaS 的 GPU 消耗越大，但 MaaS 本身亏得也越多，需要 IaaS 利润来填。</p>
+<p>华为云 MaaS 是一个值得关注的变体。它走"模型中立"路线，不只用盘古模型，还集成 DeepSeek、GLM、qwen、Llama 等第三方模型。2026 年 4 月出海东南亚 9 国，同时支持盘古和 DeepSeek V4、GLM-5.1 等第三方模型。华为的筹码是昇腾芯片加 CloudMatrix 超节点架构，用自有硬件绑定模型服务，跟 NVIDIA 生态做区隔。在政企市场，华为的合规能力和私有化部署经验是额外的护城河，这不是纯技术维度能衡量的。</p>
+<h3 id="article-section-8">2.3 聚合路由型</h3>
+<p>典型玩家：OpenRouter、硅基流动（SiliconFlow）、<a href="http://302.AI" target="_blank" rel="noopener noreferrer">302.AI</a>、CatRouter、诗云 API。</p>
+<p>核心特征是模型中立、统一 API、智能路由。不拥有模型，而是做模型之间的"调度器"。</p>
+<p>OpenRouter 是这个模式的标杆案例。2026 年 5 月完成 B 轮融资 1.13 亿美元（CapitalG 领投，NVentures 跟投），估值 13 亿美元（半年翻倍）。年化收入约 5000 万美元，半年涨 5 倍。周处理 25 万亿 token，月度约 100 万亿，用户超 800 万，抽佣约 5.5%（来源：OpenRouter B 轮融资公告，2026 年 5 月）。</p>
+<p>硅基流动是中国版的聚合路由型。2026 年 6 月完成 20 亿元+融资，日 token 处理量达万亿级别，营收同比增长 10 倍。它同时是 OpenRouter 上中国模型的通道（中国模型占 OpenRouter 周调用量的 41.3%）和国内开发者的模型聚合入口。</p>
+<p>聚合型的核心价值来自四个能力：多模型 failover（单模型宕机自动切换）、智能路由（按任务类型、成本、性能自动选最优模型）、跨供应商计费对账（企业一张发票管所有模型）、跨境通道（中国模型出海、海外模型进中国）。</p>
+<p>风险同样清晰。上游模型厂在推行"去中间层"策略，OpenAI 和 Anthropic 直接给企业大客户签约，绕过聚合层。模型厂自建聚合（Anthropic Console、Google Vertex AI Model Garden）也在蚕食聚合型的生态位。如果模型效果差距缩小，"按效果路由"的价值就会下降，聚合型只剩"按价格路由"这层薄利。但杰文斯悖论在这里提供了一个反向支撑：总需求膨胀速度远快于效果收敛速度，碎片化的调用场景（Agent 工作流、多模型协作）反而更需要路由层来消化复杂性。</p>
+<h3 id="article-section-9">2.4 平台型</h3>
+<p>典型玩家：Hugging Face、Replicate、Cloudflare Workers AI、Dify。</p>
+<p>核心特征是开发者生态驱动。Hugging Face 不只提供模型推理，更是一个模型仓库、数据集平台和社区。开发者可以自选模型、自调参数、自行部署。Cloudflare Workers AI 把推理直接嵌在边缘网络里，延迟低到极致。</p>
+<p>平台型的商业化路径最窄。Hugging Face 靠企业版订阅和推理托管收费，但大量开发者只使用免费层。Replicate 按 token 计费，但单价高于直营型。Dify 定位在 Agent 开发平台，通过工作流编排和模型路由收费，但规模远小于聚合型。</p>
+<p>平台型的长期价值在于长尾覆盖。当模型数量从几十个膨胀到几百个，企业不可能和每家模型厂逐一对接。平台型在这个位置提供了"逛模型超市"的体验。此外，开源模型（Llama、Qwen 开源版、DeepSeek 开源权重）的快速发展正在扩大平台型的价值：越来越多的企业选择在 Hugging Face 或 Dify 上自建推理，绕过 MaaS 直接使用开源权重。这对直营型和云生态型的中低端市场构成了长期侵蚀。</p>
+<h3 id="article-section-10">2.5 四种模式的竞合关系</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maas-token-distribution-business/fig2-service-models.png" alt="四种 MaaS 服务模式对比" loading="lazy" decoding="async" width="3300" height="2416" srcset="/media/articles/maas-token-distribution-business/image.locsic-d09579d1a2a9b873-640.webp 640w, /media/articles/maas-token-distribution-business/image.locsic-d09579d1a2a9b873-960.webp 960w, /media/articles/maas-token-distribution-business/image.locsic-d09579d1a2a9b873-1440.webp 1440w, /media/articles/maas-token-distribution-business/fig2-service-models.png 3300w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>四种 MaaS 服务模式对比</figcaption></figure>
+<p>这四种模式不是彼此替代的，而是嵌套的。一个典型企业的 AI 技术栈可能是这样的：用阿里云的 IaaS 做算力底座（云生态型），通过硅基流动统一 API 接入多个模型（聚合路由型），在 Dify 上编排 Agent 工作流（平台型），同时对核心任务直连 DeepSeek 或 GPT-5.5（直营型）。</p>
+<p>谁吃掉谁？短期不会。每种模式在各自的位置上提供了不可替代的价值：算力、路由、编排、模型。但利润分配的方向是明确的：越靠近算力底层（云生态型），利润越厚；越靠近模型层（直营型），定价权越强；中间层（聚合型、平台型）活得最辛苦。</p>
+<p>还有一个容易被忽略的变量：大企业自建推理。银行、保险、政务等对数据安全和合规有刚性要求的行业，倾向于自建 GPU 集群、部署开源模型或购买私有化部署服务，而不是使用公共 MaaS。这直接限制了 MaaS 市场的潜在规模。IDC 估计，中国企业 AI 推理支出中，自建和私有化部署占比超过 40%，且在政务和金融领域超过 60%。华为云在这个层面有天然优势，因为它同时卖芯片和私有化方案。</p>
+<h2 id="article-section-11">三、三条路径：谁在怎么赢</h2>
+<p>MaaS 市场的竞争不只是价格战，而是三条路径的赛跑。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maas-token-distribution-business/fig4-optimization-paths.png" alt="三种典型玩家的优化路径" loading="lazy" decoding="async" width="3300" height="1613" srcset="/media/articles/maas-token-distribution-business/image.locsic-897aeb1c4e235537-640.webp 640w, /media/articles/maas-token-distribution-business/image.locsic-897aeb1c4e235537-960.webp 960w, /media/articles/maas-token-distribution-business/image.locsic-897aeb1c4e235537-1440.webp 1440w, /media/articles/maas-token-distribution-business/fig4-optimization-paths.png 3300w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>三种典型玩家的优化路径</figcaption></figure>
+<p>DeepSeek 走技术硬核路线。自研全栈推理引擎，把 MoE 动态路由、注意力稀疏化、PD 分离、INT4 量化全部做到极致，单 token 成本从行业基线 $0.12 打到约 $0.005，降幅 96%（来源：DeepSeek V3 技术报告）。用工程优势抵消规模劣势，靠单 token 成本低维持定价竞争力。但它的天花板在分发渠道：没有云生态，开发者需要主动来找它。</p>
+<p>火山引擎走规模加生态路线。十万卡级别的集群规模把单位 GPU 成本压到行业最低，叠加字节系产品（抖音、飞书、今日头条）的内部调用量构建数据飞轮，再通过 IaaS 粘性锁定企业客户。MaaS 定价低到可以白送，只要 IaaS 和周边服务赚回来。它还有一张牌：订阅与按量混合计费。Coding Plan 从 40 元/月降到 9.9 元/月（首两月 2.5 折），经典的 SaaS 漏斗逻辑。火山的天花板在工程深度，核心推理引擎依赖开源的 vLLM/SGLang。</p>
+<p>OpenRouter 走轻资产聚合路线。不持有算力、不做推理优化，专注在统一 API、智能路由、跨厂计费和跨境通道。800 万用户、月处理 100 万亿 token，抽佣 5.5% 贡献了超过 5000 万美元的年化收入。它的天花板在上游模型厂的"去中间层"策略。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>DeepSeek</th>
+<th>火山引擎</th>
+<th>OpenRouter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心优势</td>
+<td>自研推理引擎，单 token 成本行业最低</td>
+<td>十万卡规模 + 字节生态绑定</td>
+<td>轻资产，800 万用户，统一 API</td>
+</tr>
+<tr>
+<td>商务模式</td>
+<td>纯 token 定价</td>
+<td>订阅 + 按量 + 生态绑定 + IaaS 变现</td>
+<td>5.5% 抽佣 + 跨境通道</td>
+</tr>
+<tr>
+<td>天花板</td>
+<td>缺分发渠道</td>
+<td>依赖开源推理引擎</td>
+<td>上游模型厂自建聚合</td>
+</tr>
+</tbody>
+</table></div>
+<p>技术优化的细节（六个杠杆如何叠加实现 96% 的成本下降）是另一篇文章的容量。这里只需记住一个判断：杰文斯悖论意味着技术优化把成本压低了 96%，但总 token 消耗量涨了上千倍。整个行业的算力支出不是减少了，而是增加了。字节 2025 年 300 亿+ 的算力账就是证据。</p>
+<h2 id="article-section-12">四、中国 MaaS 市场格局</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maas-token-distribution-business/fig5-china-maas-market.png" alt="中国 MaaS 市场份额演变" loading="lazy" decoding="async" width="3300" height="2692" srcset="/media/articles/maas-token-distribution-business/image.locsic-b0358bd40d371fe4-640.webp 640w, /media/articles/maas-token-distribution-business/image.locsic-b0358bd40d371fe4-960.webp 960w, /media/articles/maas-token-distribution-business/image.locsic-b0358bd40d371fe4-1440.webp 1440w, /media/articles/maas-token-distribution-business/fig5-china-maas-market.png 3300w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>中国 MaaS 市场份额演变</figcaption></figure>
+<p>回顾中国 MaaS 市场过去两年的演变。</p>
+<p>2024 年初，格局分散，百度、阿里、字节、华为各有阵地，没有明显的头部。到 2025 年底，火山引擎凭借豆包的爆发式增长和字节系产品的内部调用量，以 49.5% 的份额坐稳第一。阿里依靠通义系列和阿里云 IaaS 的庞大客户基础占 28%，百度占 10%。</p>
+<p>2026 年上半年的主要变量有三个。</p>
+<p>第一，DeepSeek V4 的发布。DeepSeek 在技术圈建立了"性价比之王"的口碑，V4-Pro 在多个主流评测（MMLU、HumanEval、Chatbot Arena）中与海外旗舰模型的综合差距收窄到 5-10%。但 DeepSeek 不做云生态，直接收入份额有限，更多是通过硅基流动等聚合平台间接渗透市场。它的真正影响在于锚定了行业的价格底线：只要有 DeepSeek 在，其他厂商就很难把定价拉高。</p>
+<p>第二，硅基流动的崛起。以聚合路由切入，同时拿下国内开发者和 OpenRouter 通道，日 token 处理量达万亿级别。2026 年 6 月完成 20 亿元+融资，营收同比增长 10 倍。硅基流动的商业模式能成立，恰恰是杰文斯悖论的间接验证：总需求膨胀到一定规模后，碎片化调用的路由需求本身就是一门大生意。这个增速意味着它可能在 2027 年挑战百度的第三位置。但风险也很清晰：一旦火山或阿里在聚合路由上发力，硅基流动的生态位会被直接挤压。</p>
+<p>第三，华为云 MaaS 出海。2026 年 4 月在新加坡发布，覆盖东南亚 9 国，集成盘古、GLM-5.1、DeepSeek 等多源模型。华为的策略是用昇腾芯片加 CloudMatrix 超节点做差异化，跟 NVIDIA 生态做区隔。为什么选东南亚而不是中东或拉美？因为东南亚的 AI 需求增长最快（印尼、越南的 AI 采用率年增速超过 200%），且对中国芯片的监管阻力最小。在东南亚和"一带一路"市场，华为的政企关系优势和合规能力可能比模型效果更有说服力。</p>
+<p>还有一个结构性变量不容忽视：监管。中国的模型备案制、内容审核要求、数据出境限制，构成了 MaaS 市场实打实的准入门槛。火山引擎在消费端份额最大，但华为云在政企市场的优势很大程度上来自合规能力，而不仅仅是硬件。百度的份额虽然下滑，但它在搜索和教育领域的合规积累让它不会轻易出局。监管壁垒让中国 MaaS 市场的竞争格局不会简单演化为"赢家通吃"。</p>
+<h2 id="article-section-13">五、风险与展望</h2>
+<h3 id="article-section-14">近期压力（6-12 个月）</h3>
+<p>Token 消耗增速快于成本下降速度。杰文斯悖论意味着降价越多、烧钱越狠。字节 2025 年算力开支 300 亿+、净利润 -70%，其他厂商的情况类似。如果融资环境收紧或母公司战略调整，MaaS 部门可能面临预算压缩。但这里有一个反直觉的缓冲：杰文斯悖论也意味着 token 消耗量暴涨带来的总盘子在扩大，即使单 token 亏损，总营收仍在增长。只要现金流能转，MaaS 就能继续烧。</p>
+<p>模型同质化是更现实的压力。当 Claude、GPT、Gemini、DeepSeek、qwen 之间的效果差距缩小到 5-10%，"用最好的模型"不再是刚需，"用最便宜的模型"成为默认选项。这对直营型里成本控制好的玩家（DeepSeek）是利好，对聚合型是中性（路由价值从效果路由转向价格路由），对高定价的海外厂商是真正的威胁。</p>
+<p>开源模型的角色在这个阶段变得关键。Llama 4、Qwen 开源版、DeepSeek 开源权重让任何人都能自建推理。Hugging Face 上的开源模型下载量在 2026 年 Q1 同比增长 340%。这对 MaaS 的中低端市场构成直接侵蚀：如果开发者可以免费跑一个效果达到旗舰模型 85% 的开源模型，为什么要付 API 费？这不是远期威胁，而是正在发生的事实。</p>
+<h3 id="article-section-15">中期分化（12-24 个月）</h3>
+<p>分层定价会从"可选"变成"标配"。输入/输出/缓存的三档定价将覆盖主流 MaaS 服务，高精度推理（如数学、代码）和低精度推理（如闲聊、摘要）的价差会拉大到 10 倍以上。这意味着 MaaS 的收入结构会更复杂，也更健康。</p>
+<p>聚合层可能出现分化。顶层 2-3 家吃掉 70% 以上的路由流量（OpenRouter 和硅基流动最有希望），垂直领域聚合（代码、视频、医疗、金融）占 20%，剩下的被云厂和模型厂自建聚合吞掉。底层聚合型的生存空间会持续收窄。</p>
+<h3 id="article-section-16">远期变量（24 个月以上）</h3>
+<p>NVIDIA 收购 Groq 是一个信号。Groq 的 LPU（Language Processing Unit）用确定性执行替代 GPU 的动态调度，在延迟敏感型推理场景有独特优势。NVIDIA 把 LPU 技术整合进 CUDA 生态后，PD 分离的硬件基础会更成熟，推理成本可能再降一个台阶。如果推理硬件从 GPU 切换到专用加速器，整个 MaaS 的成本结构会被重写。</p>
+<p>新推理范式可能在文本领域重现。Diffusion 模型在图像生成领域已经展示了自回归的替代方案。Google 的 DiffusionGemma 在文本生成上的实验表明，扩散范式在某些场景下可以实现更高的吞吐量。如果这个方向成熟，推理引擎的技术栈需要重构。</p>
+<p>国产芯片的临界点也在逼近。华为昇腾 950 已经在华为云 MaaS 上商用，阿里含光在做推理优化。如果国产芯片在 2027-2028 年突破 H100 的性价比拐点，中国 MaaS 的成本结构会被根本性改写。到那时，杰文斯悖论的下一轮循环又会开始：成本更低，需求更大，总支出继续涨。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于公开信息撰写，综合参考了 IDC《中国企业级 MaaS 市场报告》（2025）、QuestMobile 豆包 token 数据报道（2026）、DeepSeek V3 技术报告、OpenRouter B 轮融资官方公告（2026 年 5 月）、百度百科 OpenRouter 词条、财联社/华尔街见闻硅基流动融资报道、LMSYS Chatbot Arena 评测数据，以及各厂商官网定价页面。不构成投资建议。文中数据截至 2026 年 6 月 16 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/maas-token-distribution-business/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/maas-token-distribution-business/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Token 分发时代：MaaS 服务模式与商业解剖》，Locsic，2026-06-16，https://locsic.com/zh/thinking/maas-token-distribution-business/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Token 分发时代：MaaS 服务模式与商业解剖》，Locsic，2026-06-16，https://locsic.com/zh/thinking/maas-token-distribution-business/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/maas-inference-tech-stack/">
+                <span class="related-card-meta"><time datetime="2026-06-16">2026-06-16</time><span>24 分钟阅读</span></span>
+                <strong>MaaS 推理技术栈：六个杠杆如何把成本打掉 96%</strong>
+                <em>DeepSeek 把单 token 推理成本降低 96% 的技术拆解。六个杠杆的原理与效果，推理引擎对比，以及前沿方向。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepinfer-architecture-performance-economics-production/">
+                <span class="related-card-meta"><time datetime="2026-10-23">2026-10-23</time><span>90 分钟阅读</span></span>
+                <strong>DeepInfer 深度解析：DeepSeek 如何把模型、缓存与调度一起设计成 Token 工厂</strong>
+                <em>从 DeepSeek 开源代码与官方技术报告出发，拆解 CED、CSA2、SWA 有界回放、Wide-EP、DSSpark 和异步调度，核查性能口径与推理经济性，并给出构建生产级服务的扩展接口、验证门槛及选型建议。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 分钟阅读</span></span>
+                <strong>MoE 为什么容易卡在通信上？</strong>
+                <em>衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/maas-inference-tech-stack/"><span>上一篇</span><strong>MaaS 推理技术栈：六个杠杆如何把成本打掉 96%</strong></a><a href="/zh/thinking/kv-cache-deep-dive/"><span>下一篇</span><strong>显存的暴政：KV Cache 如何重塑 AI 推理的每一层</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">MaaS</span><span class="tag">AI基础设施</span><span class="tag">DeepSeek</span><span class="tag">OpenRouter</span><span class="tag">中国AI市场</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、保本线经济学</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 算账：1 亿 token 的真实成本</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 六月定价分布</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 Token 末日的数学</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>二、四种服务模式</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.1 直营型</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.2 云生态型</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.3 聚合路由型</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.4 平台型</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.5 四种模式的竞合关系</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、三条路径：谁在怎么赢</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>四、中国 MaaS 市场格局</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>五、风险与展望</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>近期压力（6-12 个月）</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>中期分化（12-24 个月）</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>远期变量（24 个月以上）</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-16</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

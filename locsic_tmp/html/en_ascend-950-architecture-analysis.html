@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Ascend 950: Huawei&#039;s Third Path — Locsic</title>
+  <meta name="description" content="Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Ascend 950: Huawei&#039;s Third Path — Locsic" />
+  <meta property="og:description" content="Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Huawei" />
+  <meta property="article:tag" content="Ascend" />
+  <meta property="article:tag" content="NPU" />
+  <meta property="article:tag" content="SuperPod" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="CompetitiveAnalysis" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Ascend 950: Huawei&#039;s Third Path — Locsic" />
+  <meta name="twitter:description" content="Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/ascend-950-architecture-analysis/"},"headline":"Ascend 950: Huawei's Third Path","description":"Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at…","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, Huawei, Ascend, NPU, SuperPod, DeepSeek, CompetitiveAnalysis, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/ascend-950-architecture-analysis/","datePublished":"2026-05-23T05:09:25.645Z","dateModified":"2026-05-23T09:58:35.680Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Ascend 950: Huawei's Third Path","item":"https://locsic.com/thinking/ascend-950-architecture-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/ascend-950-architecture-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ascend-950-architecture-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ascend-950-architecture-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Ascend 950: Huawei&#039;s Third Path</h1>
+        <p class="detail-summary js-detail-summary">Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at $1.1-1.3/NPU-hour.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-23</span><span>Thinking</span><span>55 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="78ca6323990fa8a2d1adf1065ebdc7909a7a1252912f2f0cfcd01840bb03a5c4"><h2 id="article-section-1">Ascend 950: Huawei's Third Path</h2>
+<p>Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at $1.1-1.3/NPU-hour.</p>
+<p>[EN pending — ZH authoritative]</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/ascend-950-architecture-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/ascend-950-architecture-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Ascend 950: Huawei&#039;s Third Path&quot;, Locsic, 2026-05-23, https://locsic.com/thinking/ascend-950-architecture-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Ascend 950: Huawei&#039;s Third Path&quot;, Locsic, 2026-05-23, https://locsic.com/thinking/ascend-950-architecture-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/v4pro-pdc-disaggregated-serving-guide/">
+                <span class="related-card-meta"><time datetime="2026-05-24">2026-05-24</time><span>35 min read</span></span>
+                <strong>PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs</strong>
+                <em>Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units? How many GPUs/NPUs per P/D unit? How should internal parallelism be configured? This article not only presents conclusions but fully shows how every key number is derived—readers can follow the derivation chain and verify for themselves.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 min read</span></span>
+                <strong>What Is DeepSeek Actually Migrating?</strong>
+                <em>If you understand migration as “load the weights, run generation,” you cannot explain why this open-source batch exists. One inference batches first, then computes layer by layer: within each layer, the indexer picks context positions and sparse attention reads KV by the index; then routing, dispatch, grouped GEMM, and combine complete the expert computation; beyond API compatibility, the scaling-factor arrangement, in-kernel pipelines, and synchronization still need Ascend-specific adaptation. This piece settles the two ledgers (37B activated per token, 671B resident service-wide) and draws the reuse/redo boundary.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 min read</span></span>
+                <strong>Why Does MoE Get Stuck on Communication?</strong>
+                <em>Measuring MoE communication by GB/s alone is not enough; four things must be tested separately: bandwidth, declining monotonically across the official five tiers from EP8 to EP128; padding, with alignment padding in this piece’s constructed example tripling processed slots; load, where a synchronous stage’s duration is set by the last device to finish; and overlap, whose gains depend on dependency structure and resource contention, measured by putting device streams, communication streams, and host-side issue/wait on one timeline.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/v4pro-pdc-disaggregated-serving-guide/"><span>Newer</span><strong>PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs</strong></a><a href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/"><span>Older</span><strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Huawei</span><span class="tag">Ascend</span><span class="tag">NPU</span><span class="tag">SuperPod</span><span class="tag">DeepSeek</span><span class="tag">CompetitiveAnalysis</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Ascend 950: Huawei&#039;s Third Path</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-23</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

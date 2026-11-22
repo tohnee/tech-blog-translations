@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>AI 可观测性的三层盲区 — Locsic</title>
+  <meta name="description" content="当监控系统说&quot;一切正常&quot;时,AI 系统正在悄悄烧钱、走偏、失控 传统 APM 告诉你&quot;200 OK,延迟 250ms&quot;。 但它没告诉你的是:这次请求花了 $1.74 的 token、推理引擎的 KV Cache 命中率不到 20%、Agent 早在中段就走偏了后面全是浪费。更残酷的现实是,UC Berkeley…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="AI 可观测性的三层盲区 — Locsic" />
+  <meta property="og:description" content="当监控系统说&quot;一切正常&quot;时,AI 系统正在悄悄烧钱、走偏、失控 传统 APM 告诉你&quot;200 OK,延迟 250ms&quot;。 但它没告诉你的是:这次请求花了 $1.74 的 token、推理引擎的 KV Cache 命中率不到 20%、Agent 早在中段就走偏了后面全是浪费。更残酷的现实是,UC Berkeley…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ai-observability-overview/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ai-observability-overview/zh-fig1-three-layer-blindspots.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="observability" />
+  <meta property="article:tag" content="LLM" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="agent" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 可观测性的三层盲区 — Locsic" />
+  <meta name="twitter:description" content="当监控系统说&quot;一切正常&quot;时,AI 系统正在悄悄烧钱、走偏、失控 传统 APM 告诉你&quot;200 OK,延迟 250ms&quot;。 但它没告诉你的是:这次请求花了 $1.74 的 token、推理引擎的 KV Cache 命中率不到 20%、Agent 早在中段就走偏了后面全是浪费。更残酷的现实是,UC Berkeley…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ai-observability-overview/zh-fig1-three-layer-blindspots.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ai-observability-overview/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-observability-overview/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-observability-overview/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-observability-overview/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ai-observability-overview/"},"headline":"AI 可观测性的三层盲区","description":"当监控系统说\"一切正常\"时,AI 系统正在悄悄烧钱、走偏、失控 传统 APM 告诉你\"200 OK,延迟 250ms\"。 但它没告诉你的是:这次请求花了 $1.74 的 token、推理引擎的 KV Cache 命中率不到 20%、Agent 早在中段就走偏了后面全是浪费。更残酷的现实是,UC Berkeley…","image":["https://locsic.com/media/articles/ai-observability-overview/zh-fig1-three-layer-blindspots.png","https://locsic.com/media/articles/ai-observability-overview/zh-fig2-feedback-loop.png"],"inLanguage":"zh-CN","keywords":"AI, observability, LLM, inference, agent, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://blog.csdn.net/ZXSXJ/article/details/162061057"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ai-observability-overview/","datePublished":"2026-06-21T02:41:08.233Z","dateModified":"2026-06-21T04:24:16.863Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"AI 可观测性的三层盲区","item":"https://locsic.com/zh/thinking/ai-observability-overview/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ai-observability-overview/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-observability-overview/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-observability-overview/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">AI 可观测性的三层盲区</h1>
+        <p class="detail-summary js-detail-summary">当监控系统说&quot;一切正常&quot;时,AI 系统正在悄悄烧钱、走偏、失控</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-21</span><span>思考</span><span>18 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="5bbcf8193fdd5a142e9a4dac6e713a3cc24b03708d7de713aad050157b8716ab"><h2 id="article-section-1">AI 可观测性的三层盲区</h2>
+<p>当监控系统说"一切正常"时,AI 系统正在悄悄烧钱、走偏、失控</p>
+<blockquote>
+<p>传统 APM 告诉你"200 OK,延迟 250ms"。
+但它没告诉你的是:这次请求花了 $1.74 的 token、推理引擎的 KV Cache 命中率不到 20%、Agent 早在中段就走偏了后面全是浪费。更残酷的现实是,UC Berkeley 等团队的研究发现多 Agent 系统在 AppWorld 测试中故障率高达 86.7%[1]--而传统监控对此完全不知情。</p>
+</blockquote>
+<h2 id="article-section-2">一个悖论</h2>
+<p>2026 年,企业 AI 支出突破万亿美元,其中网络基础设施占比持续攀升。但行业调研显示,多数 AI 业务的性能瓶颈最终定位在网络层而非算力层--而传统监控工具对此视而不见。</p>
+<p>Salesforce 的工程师团队遇到了同样的问题:他们的 Agentforce 平台有 60 多个 AI 功能、600 名用户、超过 4 亿条记录。当 Agent 出错时,工程师需要<strong>两周</strong>才能定位问题。不是因为问题复杂,而是因为他们看不到 Agent 内部发生了什么。后来他们建了专门的 Query-Driven Observability 平台,调试时间从两周缩到一天。</p>
+<p>这不是 Salesforce 的个别问题。这是整个 AI 行业的基础设施缺口。</p>
+<h2 id="article-section-3">传统 APM 的 "200 OK 综合征"</h2>
+<p>传统应用性能监控(APM)--Datadog、New Relic、Grafana--是为请求-响应模型设计的:</p>
+<pre><code>请求进来 → 服务处理 → 响应发出
+监控:延迟、错误率、吞吐、CPU/内存利用率
+</code></pre>
+<p>这套模型在 Web 服务时代完美工作。但 AI 系统完全不符合这个模型:</p>
+<p><strong>一次 AI 请求不是一个操作,是一条决策链。</strong> 一个 Agent 收到"帮我分析竞品的定价策略",它需要:搜索竞品信息 → 读取定价页面 → 提取数据 → 分析模式 → 生成报告。每一步都可能失败、走偏、或产生幻觉。传统 APM 看到的是"200 OK,总耗时 45 秒"--一切正常。</p>
+<p>但正常吗?</p>
+<ul>
+<li>那 45 秒里,Agent 的实际推理用了 8 秒,剩下 37 秒在等 API 返回和重试失败的搜索</li>
+<li>它消耗了 100,000 个 input token 和 3,200 个 output token,按 Claude Opus 定价($15/$75 per M tokens)计算成本 $1.74</li>
+<li>其中约 80,000 个 input token 是 system prompt 和工具定义--真正有价值的用户 prompt 只有 800 token</li>
+<li>推理引擎的 KV Cache 命中率不到 20%,大部分推理在重新计算已经算过的东西</li>
+<li>Agent 在第 4 步搜错了竞品名字,后面 6 步全在分析一个错误的对象</li>
+</ul>
+<p><strong>传统 APM 看不到这些。</strong> 这不是工具的缺陷,是观测模型的代际差。</p>
+<h2 id="article-section-4">三层盲区</h2>
+<p>AI 系统的可观测性缺口可以分成三层,每一层对应传统监控完全看不到的一个维度:</p>
+<h3 id="article-section-5">第一层：Token 经济学盲区——你不知道花了多少钱</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-overview/zh-fig1-three-layer-blindspots.png" alt="AI 可观测性的三层盲区" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-overview/image.locsic-c6e6db0318f99b60-640.webp 640w, /media/articles/ai-observability-overview/image.locsic-c6e6db0318f99b60-960.webp 960w, /media/articles/ai-observability-overview/image.locsic-c6e6db0318f99b60-1440.webp 1440w, /media/articles/ai-observability-overview/zh-fig1-three-layer-blindspots.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI 可观测性的三层盲区</figcaption></figure>
+<p>大多数企业用 AI API 时只看月度账单总额。但这个总额背后的分解是黑箱：</p>
+<ul>
+<li><strong>Prompt 成本膨胀</strong>:FutureAGI 的分析显示,在典型 Coding Agent 工作负载中(12 工程师 / 8 个 MCP server / 每天 22 会话),MCP 协议开销(工具定义 + 响应序列化)占总 token 支出的 41-58%[2]。真正来自用户的 prompt 只占 15-20%。但你按 100% 的 token 付费。</li>
+<li><strong>Context 窗口的边际成本</strong>:从 4K 到 32K context 的成本增长相对温和,但从 128K 到 1M 是指数级的。Chroma 的 Context Rot 研究发现超过 32K token 后准确率即开始衰减。且 Attention O(n2) 复杂度意味着上下文翻倍、计算量变四倍--实测长上下文吞吐可暴跌 50 倍。</li>
+<li><strong>MoE 定价悖论</strong>:DeepSeek V3 总参数 671B 但每次推理只激活 37B(5.5%)。它按激活参数定价(¥2/M input,约 GPT-4o 的 1/12)。这正在系统性压低前沿模型的定价权。</li>
+<li><strong>Model routing 的意外代价</strong>:RouteLLM(LMSYS, 2024)显示 MT-Bench 上可省 85% 成本而保留 95% 性能--但在 MMLU 上只能省 45%[3]。路由收益高度依赖任务类型。</li>
+</ul>
+<blockquote>
+<p><strong>Token 经济学盲区的现实</strong>:你为 token 付费,但你不知道每个 token 的价值。在典型 Agent 工作负载中,约 85% 的 input token 是"基础设施成本"(prompt 模板、工具定义),只有 15% 是"价值创造成本"(用户实际需求和模型实际生成)。没有 token 级别的成本追踪,企业的 AI 支出优化只能靠猜。</p>
+</blockquote>
+<h3 id="article-section-6">第二层:推理引擎黑盒--200 OK 但慢了 3 倍</h3>
+<p>当推理服务变慢时,传统监控告诉你的是"GPU 利用率 95%"。但 GPU 利用率 95% 意味着什么?是计算密集型操作在吃满 Tensor Core,还是 memory-bound 操作在等 HBM 带宽?</p>
+<p>推理引擎内部的性能瓶颈分布在多个层面:</p>
+<p><strong>Prefill 与 Decode 的不对称</strong>。一次推理请求分两个阶段:prefill(处理输入 prompt,一次性消化所有 input token)和 decode(逐个生成 output token)。Prefill 是 compute-bound--GPU 的 Tensor Core 在全速运转。Decode 是 memory-bound--每个 token 生成都需要从 HBM 读取整个模型权重,但计算量很小。这意味着同样一个 GPU,prefill 阶段的吞吐可能是 decode 阶段的 10-50 倍。</p>
+<p><strong>KV Cache 的存储困境</strong>。Transformer 架构需要缓存之前所有 token 的 Key/Value 矩阵。一个 128 层、128 head 的模型,在 128K context 下,KV Cache 占用约 128GB--超过单张 H100 的 80GB 显存。这就是为什么 Agent 工作负载(动辄 100K+ token 上下文)会成为推理引擎的噩梦。</p>
+<p><strong>MoE Expert Routing 的通信开销</strong>。MoE 模型每次推理只激活一小部分"专家",但所有专家的权重都需要在线。在多 GPU 部署中,不同 GPU 持有不同专家,每次推理可能需要跨 GPU 取权重。这个 All-to-All 通信开销在极端情况下可以占推理总时间的 30-40%。</p>
+<p><strong>Speculative Decoding 的 accept rate 波动</strong>。用小模型先猜几个 token 再让大模型验证--猜对了 2-4 倍加速,猜错了回退重来。但 accept rate(猜对率)在不同任务上差异巨大:代码生成可能 70-85%,开放域创意写作可能只有 30-40%。传统监控只看到"平均加速 2x",看不到具体哪类请求在拖低平均值。</p>
+<blockquote>
+<p><strong>推理引擎黑盒的根源</strong>:推理不是单一操作,而是 prefill、decode、KV Cache 访问、expert routing、attention 计算的复杂交织。传统 APM 停留在"请求级"粒度,但推理优化的收益在"kernel 级"--GPU 上每个 CUDA kernel 的执行时间和资源利用率。这之间的粒度差距大约是 1000 倍。</p>
+</blockquote>
+<h3 id="article-section-7">第三层:Agent 决策路径--第 7 步就走偏了</h3>
+<p>这是最深也最不成熟的一层。</p>
+<p>一个 Agent 做任务不是一次 API 调用,是一条包含多个推理步骤和工具调用的决策链。每个步骤的输出成为下一步的输入。<strong>链条中任何一步出错,错误都会向后传播并放大。</strong></p>
+<p>Agent 的失败模式完全不同于传统软件:</p>
+<p><strong>"走偏"而非"报错"</strong>。传统软件失败时返回 500 错误码。Agent 失败时返回一段看起来合理的文字--它选错了工具,但调用成功了;它误解了返回值,但生成了一个"自信但不正确"的结论。没有错误码,没有异常。传统 APM 看到 200 OK,但实际上方向已经偏了。</p>
+<p><strong>循环死锁</strong>。Agent 可能陷入"搜索 → 读 → 搜索同一个东西 → 再读"的循环。每一步都成功执行(200 OK),但整个链条在空转。这类问题在传统系统中不存在--传统服务不会"决定"再调一次已经调过的 API。</p>
+<p><strong>上下文膨胀</strong>。Agent 每一步都把工具返回结果加到 context 里。到第 15 步,context 可能已经 200K token--推理质量随上下文增长显著衰减("Lost in the Middle"现象)。更长的上下文不仅增加成本,还降低质量。</p>
+<p><strong>多 Agent handoff 的信息丢失</strong>。Agent A 完成自己的部分后把结果交给 Agent B。但 B 的 context 里没有 A 的推理过程--只有 A 的最终输出。A 在推理中考虑但最终放弃的备选方案、A 对数据质量的判断、A 对边界条件的顾虑--这些全部丢失。B 拿着一个被压缩过的结果做下一步决策,信息量远不如 A 完整。</p>
+<blockquote>
+<p><strong>Agent 决策路径盲区的根源</strong>:Agent 的观测需求从"请求追踪"变成了"推理追踪"--不是"这个请求经过了哪些服务",而是"这个 Agent 在想什么、为什么做了这个选择、它考虑过但放弃的选项是什么"。传统 APM 的分布式 trace 无法表达这种语义级别的决策路径。</p>
+</blockquote>
+<h2 id="article-section-8">三层不是独立的,是叠加的</h2>
+<p>这三层盲区在实际系统中同时存在,而且互相放大:</p>
+<ul>
+<li>一个 Agent 因为<strong>上下文膨胀</strong>(第三层)导致每次推理的 token 消耗翻倍(第一层)</li>
+<li>推理引擎因为 KV Cache 容量不足(第二层)开始做 KV Cache eviction,导致推理质量下降</li>
+<li>推理质量下降让 Agent 需要更多步骤才能完成任务(第三层),进一步增加 token 消耗(第一层)</li>
+</ul>
+<p>这是一个负反馈循环。<strong>传统监控看不到这个循环的存在</strong>——它只看到“请求成功了，耗时较长，GPU 利用率高”。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-overview/zh-fig2-feedback-loop.png" alt="三层盲区的负反馈循环" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-overview/image.locsic-13c5bb01c95208ca-640.webp 640w, /media/articles/ai-observability-overview/image.locsic-13c5bb01c95208ca-960.webp 960w, /media/articles/ai-observability-overview/image.locsic-13c5bb01c95208ca-1440.webp 1440w, /media/articles/ai-observability-overview/zh-fig2-feedback-loop.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>三层盲区的负反馈循环</figcaption></figure>
+<h2 id="article-section-9">谁在做什么</h2>
+<p><strong>LLM 应用观测(Layer 1-2)</strong>:Langfuse(开源,ClickHouse 后端)是目前最成熟的选择。Arize Phoenix 在 ML 工程师群体中有优势。两者都基于 OpenInference 的 OpenTelemetry 语义约定--这是让不同工具之间数据互通的基础。</p>
+<p><strong>推理引擎 Profiling(Layer 2)</strong>:Graphsignal 做连续高分辨率 profiling,把推理过程拆成 prefill / decode / KV Cache / expert routing 的细粒度时间线。vLLM 和 SGLang 自身也在增强内置 metrics。更激进的方向是 autodebug--一个自主 agent,部署推理服务 → 收集 telemetry → 分析瓶颈 → 自动调整配置 → 重新部署,无限循环。</p>
+<p><strong>Agent 观测(Layer 3)</strong>:这是最不成熟也最有价值的方向。agent-run 在试图定义 Agent 观测的开放标准。Atla 做 Agent thought / tool call 的实时可视化。Deconvolute 从安全角度做 MCP tool call 的 policy-as-code 防火墙。但这个领域还没有出现"Langfuse 级别"的事实标准。</p>
+<h2 id="article-section-10">端到端观测体系建设：全局把握，阶段细化</h2>
+<p>三层盲区的分析揭示了观测对象，但真正的挑战是：一个组织应该<strong>如何系统性地建设 AI 观测能力</strong>？不是东打一耙西打一耙地装工具，而是从全局架构出发，分阶段细化。</p>
+<h3 id="article-section-11">三层各观测什么</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>观测核心</th>
+<th>关键问题</th>
+<th>典型观测对象</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>第一层：Token 与 API</strong></td>
+<td>成本与用量</td>
+<td>"钱花在哪了？值不值？"</td>
+<td>API 调用、token 构成、模型路由、prompt caching</td>
+</tr>
+<tr>
+<td><strong>第二层：推理引擎</strong></td>
+<td>性能与效率</td>
+<td>"GPU 在干什么？为什么慢？"</td>
+<td>Prefill/decode 延迟、KV Cache、attention kernel、MoE 调度</td>
+</tr>
+<tr>
+<td><strong>第三层：Agent 决策</strong></td>
+<td>质量与正确性</td>
+<td>"Agent 走对了吗？哪一步偏了？"</td>
+<td>步骤 trace、工具调用、走偏检测、handoff 质量</td>
+</tr>
+</tbody>
+</table></div>
+<p>每层的详细观测矩阵见各 Deep Dive 文章。但三层不是独立的选择题——它们是<strong>同一个请求在不同粒度上的投影</strong>。</p>
+<h3 id="article-section-12">端到端：一个请求穿越三层</h3>
+<p>想象一个用户发送"帮我分析竞品定价"的请求。这个请求从进入到完成，穿越了所有三层：</p>
+<pre><code>用户请求
+  |
+  |- 第一层：API Gateway 记录 HTTP 请求
+  |    -&gt; token_count、model、cost、latency
+  |    -&gt; "这次调用花了 $0.03，用了 GPT-4o"
+  |
+  |- 第一层：应用中间件分解 token
+  |    -&gt; system_prompt: 3000 / tools: 1500 / history: 8000 / user: 200
+  |    -&gt; "95% 是基础设施 token"
+  |
+  |- 第二层：推理引擎处理请求
+  |    -&gt; prefill: 320ms (compute-bound) / decode: 3850ms (memory-bound)
+  |    -&gt; KV Cache 命中率: 60% / batch_size: 24
+  |    -&gt; "KV Cache 够用，decode 是瓶颈"
+  |
+  |- 第三层：Agent 执行 15 步任务
+  |    -&gt; Step 1-3: 正确探索 / Step 4: 混淆竞品产品线
+  |    -&gt; 后续 11 步基于错误前提 / token 浪费率: 81%
+  |    -&gt; "Agent 在第 4 步就走偏了"
+  |
+  `- 返回结果（看起来正确，实际错误）
+</code></pre>
+<p><strong>关键洞察</strong>：传统监控只看到最后一步——"请求成功，耗时 45 秒"。三层观测告诉你的是：这次请求花了 $1.74（第一层），其中 81% 的 token 浪费在错误路径上（第三层），推理引擎本身没有瓶颈（第二层）。</p>
+<h3 id="article-section-13">统一 Trace ID：把三层串起来</h3>
+<p>三层观测数据分散在不同工具里——Langfuse 记 token 成本、vLLM Prometheus 记引擎 metrics、agent-run 记步骤 trace。如果没有关联，你只能分别看三个 dashboard，人工拼接因果关系。</p>
+<p>解决方案是<strong>统一 Trace ID 贯穿三层</strong>：</p>
+<pre><code>HTTP Request (trace_id: abc123)
+  |
+  |- OTel Span: llm.call (trace_id: abc123, span_id: 001)
+  |    attributes: model=gpt-4o, tokens=87000, cost=$1.74
+  |
+  |- OTel Span: inference.prefill (trace_id: abc123, span_id: 002, parent: 001)
+  |    attributes: duration=320ms, input_tokens=35200
+  |
+  |- OTel Span: inference.decode (trace_id: abc123, span_id: 003, parent: 001)
+  |    attributes: duration=3850ms, output_tokens=800, kv_cache_hit=60%
+  |
+  |- OTel Span: agent.step.4 (trace_id: abc123, span_id: 004, parent: 001)
+  |    attributes: type=tool_call, tool=web_search, drift_score=0.3
+  |
+  `- OTel Span: agent.step.5-15 (trace_id: abc123, span_id: 005-015)
+       attributes: wasted_tokens=161400, drift_detected=true
+</code></pre>
+<p>OpenTelemetry + OpenInference 正在推动这个关联标准。一旦三层共享 trace_id，你就能做到：</p>
+<ul>
+<li>账单异常 → 自动定位到是哪个 trace 的哪个 step 烧了 token</li>
+<li>推理延迟异常 → 自动找到对应的 Agent 步骤是否在空转</li>
+<li>Agent 走偏 → 自动查看当时的推理引擎是否 KV Cache 不足</li>
+</ul>
+<h3 id="article-section-14">建设节奏：三阶段渐进</h3>
+<p>不要试图一次性建成所有观测能力。按以下节奏推进：</p>
+<p><strong>阶段一（第 1-2 周）：成本可见</strong></p>
+<ul>
+<li>部署 API client wrapper，记录每次调用的 token 构成和成本</li>
+<li>接入 Langfuse（或 Phoenix），建立基础 LLM call tracing</li>
+<li>输出：月度账单按应用/部门/用户分解，知道钱花在哪</li>
+<li>对应第一层的基础能力</li>
+</ul>
+<p><strong>阶段二（第 3-6 周）：引擎透明</strong></p>
+<ul>
+<li>启用 vLLM Prometheus exporter，收集 TTFT/TPOT/KV Cache metrics</li>
+<li>部署 DCGM exporter，收集 GPU 利用率/功耗/带宽</li>
+<li>建立 Grafana dashboard，把请求级和引擎级指标并排展示</li>
+<li>输出：能回答"为什么这次请求慢了 3 倍"</li>
+<li>对应第二层的基础能力</li>
+</ul>
+<p><strong>阶段三（第 7-12 周）：决策可追溯</strong></p>
+<ul>
+<li>在 Agent runtime 中植入 OTel spans（每个 thought/tool call/error 一个 span）</li>
+<li>实现走偏检测（先从行为模式异常开始，成本低）</li>
+<li>部署 Deconvolute 或类似工具做工具调用审计</li>
+<li>输出：能回答"Agent 在哪一步走偏了，浪费了多少 token"</li>
+<li>对应第三层的基础能力</li>
+</ul>
+<p><strong>持续迭代</strong>：</p>
+<ul>
+<li>三个阶段建完后，再反向打通三层关联（统一 trace ID）</li>
+<li>加入语义偏移检测（成本高，放在最后）</li>
+<li>探索自动调优方向（AVO、自适应 batching）</li>
+</ul>
+<h3 id="article-section-15">观测不是目的，干预才是</h3>
+<p>观测体系的终局不是三个漂亮的 dashboard，而是一个<strong>闭环控制系统</strong>：</p>
+<p>观测 → 诊断 → 决策 → 执行 → 验证</p>
+<ul>
+<li>观测：三层 metrics + trace + log</li>
+<li>诊断：异常检测 + 根因分析（三层关联）</li>
+<li>决策：自动或人工确定优化策略</li>
+<li>执行：调整路由、扩缩容、修改 prompt、纠正 Agent</li>
+<li>验证：观测指标是否改善</li>
+</ul>
+<p>这个闭环的运转速度决定了 AI 系统的运营效率。在传统软件中，这个闭环的周期是"天"（告警 → 排查 → 修复 → 部署）。在 AI 系统中，目标是压缩到"分钟"甚至"秒"——这就是 autodebug 方向的终极价值。</p>
+<h2 id="article-section-16">最大的缺口</h2>
+<p>可观测性工具在涌现,但有一个结构性缺口没人填:<strong>三层之间的关联</strong>。</p>
+<p>当 Agent 任务的月度账单异常升高时(第一层异常),你无法自动定位到是因为推理引擎的 KV Cache 命中率下降(第二层),导致 Agent 需要更多步骤才能完成任务(第三层)。三层的观测数据分散在不同工具里,没有统一的 trace ID 把它们串起来。</p>
+<p>OpenTelemetry + OpenInference 在试图建立这个关联--从 HTTP 请求到 LLM call 到推理引擎 metrics 到 Agent step--但目前的实现还远不够完整。这可能是 2026-2027 年 AI 基础设施领域最大的产品机会。</p>
+<h2 id="article-section-17">终局:从"看问题"到"自动修问题"</h2>
+<p>可观测性的终极目标不是事后分析,而是实时干预。</p>
+<p>当系统检测到 Agent 在循环死锁 → 自动注入"你似乎在重复搜索同一信息,请换个方向"的提示。当推理引擎的 KV Cache 命中率低于阈值 → 自动调整 batch 策略或启用跨节点 KV Cache 共享。当 token 成本异常升高 → 自动路由到更便宜的模型或压缩 prompt。</p>
+<p>这就是 autodebug 方向的终局--<strong>可观测性不再是独立于系统的观测层,而是系统自我优化的反馈回路</strong>。推理引擎从"配置后运行"变成"运行中自优化"。Agent 从"人工调试"变成"自动检测走偏并纠正"。</p>
+<p>在那一天到来之前,当前绝大多数 AI 系统仍在缺少这三层观测能力的情况下运行--不是没有监控,而是监控的维度对不上 AI 的工作方式。</p>
+<hr />
+<h4>引用</h4>
+<p>[1] Berger et al., "Why Do Multi-Agent LLM Systems Fail?" arXiv:2503.13657 (2025). UC Berkeley &amp; Intesa Sanpaolo. 提出 MASFT(Multi-Agent System Failure Taxonomy),识别 14 种故障模式,3 大类。</p>
+<p>[2] FutureAGI, MCP Token Overhead Analysis. 见 <a href="https://blog.csdn.net/ZXSXJ/article/details/162061057" target="_blank" rel="noopener noreferrer">Codex vs Claude Code: MCP 工程化</a> 引用。代表性工作负载:12 工程师 / 8 MCP server / 每天 22 会话 / 每会话 30 轮。</p>
+<p>[3] Osmulski et al., "RouteLLM: Learning to Route LLMs with Preference Data", arXiv:2410.02062 (2024). LMSYS Org.</p>
+<p><em>本文是 AI 可观测性系列的主文。后续三篇 Deep Dive 将分别深入 Token 经济学、推理引擎内部机制(到 CUDA kernel 级别)、以及 Agent 决策路径观测。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ai-observability-overview/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ai-observability-overview/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《AI 可观测性的三层盲区》，Locsic，2026-06-21，https://locsic.com/zh/thinking/ai-observability-overview/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《AI 可观测性的三层盲区》，Locsic，2026-06-21，https://locsic.com/zh/thinking/ai-observability-overview/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/looped-transformer-recurrent-depth/">
+                <span class="related-card-meta"><time datetime="2026-09-05">2026-09-05</time><span>40 分钟阅读</span></span>
+                <strong>Loop Transformer 走上前线：OpenAI、智谱和学界为什么同时盯上同一组层</strong>
+                <em>循环深度把模型深度从架构常量变成运行时变量。本文梳理这条路线七年的谱系与工艺边界：Huginn 完成立论，Nanbeige 完成量产验证，Astra 与智谱把它带进前沿叙事；收益的边界与可监控性的代价同样清楚。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 分钟阅读</span></span>
+                <strong>当 SSD 变成内存：AI 推理正在重写存储层级</strong>
+                <em>2026 年上半年，三个事实摆在一起看，矛盾尖锐得很难忽视。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/amd-taalas-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-08-07">2026-08-07</time><span>46 分钟阅读</span></span>
+                <strong>模型即计算机：AMD 为什么要买下 Taalas</strong>
+                <em>Taalas 把模型权重直接蚀刻进硅片掩膜 ROM，消除 HBM 依赖，推理速度达 GPU 的 48 倍。AMD 收购后可能将其作为 Helios 机架的 decode 加速器，与 Cerebras 形成分层互补——但 MoE 架构和模型迭代速度是关键制约。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 分钟阅读</span></span>
+                <strong>KV Cache 基础设施化：当缓存层脱离推理引擎</strong>
+                <em>从工作负载物理特征反推系统设计。六大集群挑战、排除 CXL 后的硬件推演、AFD 带宽经济学、KV Memory Node 架构想定。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/ai-observability-dd1-token-economics/"><span>上一篇</span><strong>一张推理账单的解剖</strong></a><a href="/zh/thinking/hpe-discover-2026-strategy/"><span>下一篇</span><strong>140 亿美元的对赌：HPE Discover 2026 战略全景分析</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">observability</span><span class="tag">LLM</span><span class="tag">inference</span><span class="tag">agent</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>AI 可观测性的三层盲区</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一个悖论</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>传统 APM 的 &quot;200 OK 综合征&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三层盲区</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>第一层：Token 经济学盲区——你不知道花了多少钱</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>第二层:推理引擎黑盒--200 OK 但慢了 3 倍</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>第三层:Agent 决策路径--第 7 步就走偏了</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>三层不是独立的,是叠加的</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>谁在做什么</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>端到端观测体系建设：全局把握，阶段细化</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三层各观测什么</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>端到端：一个请求穿越三层</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>统一 Trace ID：把三层串起来</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>建设节奏：三阶段渐进</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>观测不是目的，干预才是</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>最大的缺口</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>终局:从&quot;看问题&quot;到&quot;自动修问题&quot;</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

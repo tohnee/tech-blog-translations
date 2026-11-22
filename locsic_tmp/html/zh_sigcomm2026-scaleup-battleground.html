@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史 — Locsic</title>
+  <meta name="description" content="NVL72/CloudMatrix384 量产把机架内互联变成真正的网络：测量先行（FabricPerf/PingPoint）、拓扑成本革命（华为 BST 成本减半）、数据面（Elastic QP）、PCIe 池化（TurboBus 回收 60% 闲置带宽）、晶上传输层首篇（Credit-Guided）。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史 — Locsic" />
+  <meta property="og:description" content="NVL72/CloudMatrix384 量产把机架内互联变成真正的网络：测量先行（FabricPerf/PingPoint）、拓扑成本革命（华为 BST 成本减半）、数据面（Elastic QP）、PCIe 池化（TurboBus 回收 60% 闲置带宽）、晶上传输层首篇（Credit-Guided）。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig1-history-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="SIGCOMM" />
+  <meta property="article:tag" content="scale-up" />
+  <meta property="article:tag" content="supernode" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史 — Locsic" />
+  <meta name="twitter:description" content="NVL72/CloudMatrix384 量产把机架内互联变成真正的网络：测量先行（FabricPerf/PingPoint）、拓扑成本革命（华为 BST 成本减半）、数据面（Elastic QP）、PCIe 池化（TurboBus 回收 60% 闲置带宽）、晶上传输层首篇（Credit-Guided）。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig1-history-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/"},"headline":"Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史","description":"NVL72/CloudMatrix384 量产把机架内互联变成真正的网络：测量先行（FabricPerf/PingPoint）、拓扑成本革命（华为 BST 成本减半）、数据面（Elastic QP）、PCIe 池化（TurboBus 回收 60% 闲置带宽）、晶上传输层首篇（Credit-Guided）。","image":["https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig1-history-v2.png","https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig2-turbobus-v2.png"],"inLanguage":"zh-CN","keywords":"SIGCOMM, scale-up, supernode, AI 基础设施重构, AI, Infrastructure, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/","datePublished":"2026-08-22T15:54:27.756Z","dateModified":"2026-08-22T15:54:27.756Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史","item":"https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/sigcomm2026-scaleup-battleground/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/sigcomm2026-scaleup-battleground/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史</h1>
+        <p class="detail-summary js-detail-summary">NVL72/CloudMatrix384 量产把机架内互联变成真正的网络：测量先行（FabricPerf/PingPoint）、拓扑成本革命（华为 BST 成本减半）、数据面（Elastic QP）、PCIe 池化（TurboBus 回收 60% 闲置带宽）、晶上传输层首篇（Credit-Guided）。scale-out 2015-2020 研究史逐层复刻，节奏更快，现在是它的 2016 年。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-22</span><span>思考</span><span>33 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="230d0d1aca0afdc3e72660422f813feec375be29029196bdd0367a069ab2d707"><h2 id="article-section-1">1. 新技术宣称</h2>
+<p>过去十年，"数据中心网络"指的是跨服务器的 scale-out 网络——Clos 拓扑、BGP/ECMP、RDMA、拥塞控制，SIGCOMM 的主战场。2026 年，一个新的网络域正在同一批研究者手里成型：<strong>scale-up 域，GPU 到 GPU 的机架内互联，以及它向下延伸的 chiplet 网络和晶上网络</strong>。</p>
+<p>证据是结构性的。本届 SIGCOMM 给了 Scale-Up Fabrics 一个专门的 session（RS8，四篇），而相关论文散布在 RS1（TurboBus）、RS15（Scale-up PIFO）、RS17（Harvest、Credit-Guided wafer-scale）、RS9（光子 fabric，其中 Opus 归篇4 光子线），合计九篇，本篇以其中八篇为主体，横跨测量、拓扑、数据面、调度、传输层五个层面。</p>
+<p>把这个 session 分布与 scale-out 网络的研究史对齐，会看到一个几乎逐层复刻的模式：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>研究阶段</th>
+<th>Scale-out（2015-2020）</th>
+<th>Scale-up（2026 SIGCOMM）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>测量</td>
+<td>Pingmesh/Hostspot/测量系列</td>
+<td>FabricPerf（NVLink fabric）、PingPoint（chiplet 网络）</td>
+</tr>
+<tr>
+<td>拓扑</td>
+<td>F10/BCube/Jupiter/各种 Clos 变体</td>
+<td>Balanced Sparse Tree（华为）、Opus（光子）</td>
+</tr>
+<tr>
+<td>数据面</td>
+<td>SNP/SilkRoad/可编程转发</td>
+<td>Elastic QP（机架级细粒度数据面）</td>
+</tr>
+<tr>
+<td>调度/传输</td>
+<td>PIAS/PIFO/拥塞控制系列</td>
+<td>Scale-up PIFO、Credit-Guided（晶上）、Harvest（光调度）</td>
+</tr>
+<tr>
+<td>资源共享</td>
+<td>多租户带宽管理</td>
+<td>TurboBus（PCIe 池化）</td>
+</tr>
+</tbody>
+</table></div>
+<p>测量先行、工具未定型——这是"2016 年的 scale-out"状态。差别在于节奏：scale-up 的这一轮压缩在更短的时间里完成，因为需求端（NVL72/576、CloudMatrix384、GB200 NVL576 的量产）比当年云计算的扩张更急。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig1-history-v2.png" alt="研究史复刻对照表：scale-out 2015-2020 的五个研究阶段与 scale-up 2026 逐层对应，测量/拓扑/数据面/调度/资源共享" loading="lazy" decoding="async" width="2120" height="1253" srcset="/media/articles/sigcomm2026-scaleup-battleground/image.locsic-c7b3f4a4ca9dc4e1-640.webp 640w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-c7b3f4a4ca9dc4e1-960.webp 960w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-c7b3f4a4ca9dc4e1-1440.webp 1440w, /media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig1-history-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>研究史复刻对照表：scale-out 2015-2020 的五个研究阶段与 scale-up 2026 逐层对应，测量/拓扑/数据面/调度/资源共享</figcaption></figure>
+<p><strong>为什么 scale-up 突然值得一个研究议程？</strong> 三个推动力：其一，PD 分离与 MoE（混合专家模型）训练把机架内流量推上新的量级，机架内互联从"系统总线"变成"真正的网络"：有拓扑选择、有拥塞、有调度问题；其二，超节点的物理时延非均匀（UBEP 的"同步税"与拓扑盲调度问题），逻辑统一地址空间掩盖的物理异构性需要被显式管理；其三，PCIe/NVLink/UB 资源在多任务间的共享（TurboBus 显示 60%+ 的 PCIe 带宽闲置）——资源池化在机架内重新发明。</p>
+<h2 id="article-section-2">2. 逐篇深读：八篇论文</h2>
+<h3 id="article-section-3">2.1 FabricPerf：没有网卡的网络怎么测</h3>
+<p>NVLink fabric 给测量出了一个悖论：它是一个真实的多跳网络，有拓扑、有拥塞、有微妙的路径行为，但里面没有一块网卡。传统网络测量的整套方法论——插探针、抓包、读网卡计数器——在这里全部失效。你想诊断一个 AllGather 为什么慢，手里连 ping 都没有。</p>
+<p>FabricPerf（港大）的方法论转换是这篇论文真正的贡献：<strong>把网络遥测变成 GPU kernel profiling 问题</strong>。通信 kernel（SEND/RECV）在 GPU 上的执行足迹——启动延迟、吞吐波动、通道间的不平衡——本身就携带了 fabric 的行为信息；扩展 GPU instrumentation 工具，就能从软件侧反推网络状态。诊断的对象换了层，问题没变。</p>
+<p>顺着这条思路的工程产出很实：用 work-stealing 机制重平衡通信通道，通道利用 +46%，AllGather 吞吐 +17.5GB/s；调 LLC 读命中率，带宽再 +16GB/s。对运维来说，这是今天就能用的调优手册——不需要交换机开放任何接口。</p>
+<p>有效性边界也来自方法论本身：kernel 足迹是间接证据，fabric 内部的排队细节（哪一跳、哪个端口）反推不出来。权宜之计的价值是现在就能用，代价是分辨率有限——这正是"测量先行"阶段的典型状态。</p>
+<h3 id="article-section-4">2.2 PingPoint：再往下钻一层，chiplet 之间的网络</h3>
+<p>PingPoint（UW-Madison）把同一个问题再往下推一层：<strong>Accelerator Chiplet Network（ACN）</strong>，compute chiplet、IO chiplet、内存 stack 之间的网络。chiplet 已成为加速器的主流形态，ACN 的行为越来越主导应用性能；但它比 NVLink fabric 更难测——连主机侧都没有，GPU 那套 kernel profiling 也够不着。</p>
+<p>PingPoint 用探针注入加与计算共存的低开销分析做出首个工作（摘要口径，全文细节见其论文）。这篇的价值在占位：第一个把"chiplet 网络可观测性"立为问题的论文，后来的标准化讨论都要从它出发。</p>
+<h3 id="article-section-5">2.3 Balanced Sparse Tree：万卡时代的拓扑经济学</h3>
+<p>scale-up 域的第一篇拓扑设计论文来自华为九位作者 + 上交（对应 scale-out 的 Clos 变体时代）。它的问题很直接：字节跳动已建 12288 GPU 集群训 175B 模型（BST 论文引述的公开部署信息，引文），万卡规模下，拓扑成本本身成了第一变量。三层 Clos 的全互联在高基数交换芯片上要付出功耗和成本的双重代价，而 NVL72 级的机架互联向上扩展时，同样的钱怎么花值得重新算。</p>
+<p>BST 的答案是稀疏树：保留 Clos 的分层结构但砍掉冗余链路，配合 Ranktable 编排把通信约束在组内、消掉组间拥塞。账算下来：<strong>同等规模成本减半</strong>（对比 3 层 Clos），对比 Zettafly 再扩 1.7×。</p>
+<p>有效性成立，但它是华为生态内的设计：BST 的编排假设与 UB/超节点形态绑定，跨生态直接搬不动。它的意义在于把"拓扑成本"重新变成研究问题——scale-out 时代 2015 年前后也发生过同样的事。</p>
+<h3 id="article-section-6">2.4 Elastic QP：机架级数据面的软件路线</h3>
+<p>数据面层的问题：scale-up fabric 上的 queue pair 是粗粒度静态分配的，小消息场景的速率上不去，带宽利用率差。Elastic QP（UW + UW-Madison）把 QP 弹性化，做成机架级细粒度数据面；小消息速率最高 11.03× 于 RDMA 基线（论文摘要口径），测试床是 BlueField-3 DPA + ConnectX-8（2×400G）。</p>
+<p>这篇延续了这个组在高效 RDMA 上的长期积累。值得记的位置关系：它与华为 BST 构成同一问题的两条路线——软件栈路线（改数据面、吃商用硬件）对硬件拓扑路线（改结构、要新基建）。哪条先规模化，取决于 NVLink 类 fabric 开放数据面接口的速度。</p>
+<h3 id="article-section-7">2.5 Scale-up PIFO：把可编程调度抽象搬进机架</h3>
+<p>P4 时代给交换机世界留下了 PIFO 抽象（可编程调度的理论模型）；复旦的 Scale-up PIFO 把它搬进 scale-up 互连。问题：机架内互连的调度现在是固定的硬件逻辑，想改调度算法就要改芯片；PIFO 在交换机里解决的问题——让调度算法可编程——在机架内同样存在。</p>
+<p>做法：并行多 PIFO 队列交错部署，代价是峰值调度误差。结果：误差降至 1/64（对照简单并行 PIFO 的 Errmax≈K/R=1562），硬件复杂度降 51%。P4 时代的编程抽象在机架内复刻，这本身就是"研究问题互相输出"的证据（见 §3 观察三）。</p>
+<h3 id="article-section-8">2.6 Credit-Guided：晶上网络的第一篇传输层论文</h3>
+<p>中科院计算所的这篇占了一个更远的位置：<strong>晶上网络（wafer-scale on-chip network）的第一篇传输层论文</strong>。晶上架构（Cerebras 类）把整个加速器做在一片晶圆上，片上网络第一次大到需要传输层语义——拥塞控制、尾延迟管理，这些主机网络的概念进了硅片。</p>
+<p>它的动机量化值得记：分子动力学负载对尾延迟极其敏感，每跳尾延迟相对膨胀 10%，吞吐就掉到基线的 22-40%。这个敏感性数字把"片上也要传输层"从直觉变成了测量事实。解法是 credit 机制的片上版本——数据中心拥塞控制的经典工具，又一次跨域移植。</p>
+<p>离生产最远的一篇，但作为首篇占位，五年维度的期权价值已经显现。</p>
+<h3 id="article-section-9">2.7 TurboBus：PCIe 池化，scale-up fabric 的第一个高价值应用</h3>
+<p>HKUST 的这篇讲了一个反直觉的故事。GPU 内存 offloading（KV cache 外卸、弹性训练）把瓶颈推到 GPU-CPU 传输：最高占端到端时间的 90%。直觉反应是"PCIe 带宽不够用"。但 TurboBus 的测量显示：<strong>全集群 60% 以上的 PCIe 带宽同时闲置</strong>。单链路瓶颈、整体欠载——每块 GPU 各自的 PCIe 独立工作，突发负载把各自的链路打满，别人的链路闲着。</p>
+<p>错配的结构性解法是池化：TurboBus 让 GPU 经 scale-up fabric 借邻居 GPU 的 PCIe 链路中继数据。FlexGen 类负载（offload 率 f≈90%）借 4 条链路最高 3.0× 加速；按需模型加载的首 token 延迟最高 -40%（距解析最优 5% 以内）；KV-cache-offload 推理吞吐最高 1.6×，训练迭代最高 +7%，对共址负载开销 &lt;1%。</p>
+<p><strong>scale-up fabric 的第一个高价值应用不是集合通信，而是 PCIe 池化</strong>，这是机架内资源共享的新抽象。可落地性是八篇里最直接的：任何有 NVLink 机架的玩家都能复刻，特权 daemon 保证隔离。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig2-turbobus-v2.png" alt="TurboBus PCIe 池化架构：左图单链路瓶颈与 60%+ 闲置并存，右图经 scale-up fabric 借邻居链路中继，FlexGen 借 4 条链路 3.0×" loading="lazy" decoding="async" width="2120" height="1529" srcset="/media/articles/sigcomm2026-scaleup-battleground/image.locsic-41d51dd5a8371d48-640.webp 640w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-41d51dd5a8371d48-960.webp 960w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-41d51dd5a8371d48-1440.webp 1440w, /media/articles/sigcomm2026-scaleup-battleground/zh-p3-fig2-turbobus-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>TurboBus PCIe 池化架构：左图单链路瓶颈与 60%+ 闲置并存，右图经 scale-up fabric 借邻居链路中继，FlexGen 借 4 条链路 3.0×</figcaption></figure>
+<h3 id="article-section-10">2.8 Harvest：光子交叉</h3>
+<p>Purdue + MSR 的光子交换调度（详见篇4），此处作为 scale-up 域的物理层演进注脚：光电路交换进机架域后，拓扑本身成为可重配置资源，调度问题随之而来。</p>
+<h2 id="article-section-11">3. 路线分析</h2>
+<p>八篇论文构成的不是并列热点，而是一个网络研究域从零成型的标准路径：</p>
+<p><strong>观察一：测量缺口是这个领域最大的缺口。</strong> scale-out 时代有 ping/traceroute/tcpdump/perfSONA 完整工具链；scale-up 域今天只有 FabricPerf/PingPoint 两篇论文。FabricPerf 的"kernel profiling 反推网络"是权宜之计。真正需要的是 fabric 原生遥测（NVLink/UB 的链路级计数器开放、chiplet NoC 的探针标准）。工具链成型之日，才是这个领域从"测量先行"进入"系统优化"阶段之时。</p>
+<p><strong>观察二：华为在 scale-up 域完成三点布局。</strong> BST（拓扑）+ UBEP（通信库，篇2）+ UB 生态本身，从物理互联到拓扑到通信库的完整纵深。对照 NVIDIA：NVLink/NVSwitch 是事实标准但没有论文（Meta 的 100K+ GPU 论文替它做了部署侧背书）。华为路线是"把生态每一层都做成可发表的学术输出"。这既是学术话语权策略，也反映了国产栈必须自建每一层的现实。</p>
+<p><strong>观察三：scale-up 与 scale-out 的研究问题开始互相输出。</strong> PIFO 抽象从交换机进 scale-up（Scale-up PIFO）；credit 拥塞控制从数据中心进晶上（Credit-Guided）；PCIe 池化从网络带宽管理复制到总线域（TurboBus）。反向输出也在发生：OptCCL 的拓扑建模已经把"host 内互联"作为一等约束。当两个域共享抽象层，融合（而不仅仅是并存）就开始了。</p>
+<p><strong>观察四：向下延伸的三个尺度同时被打开。</strong> 机架（NVL72 级 fabric）→ chiplet（ACN）→ 晶上（wafer-scale）。PingPoint 与 Credit-Guided 分别占领了后两个尺度的首篇位置。"首篇"的价值在学术议程设置，后来者必须引用它们。</p>
+<h2 id="article-section-12">4. 证据核对</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>主张</th>
+<th>数字</th>
+<th>出处</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>offloading 转移占端到端 90%；PCIe 闲置 60%+</td>
+<td>GPU offload 负载实测</td>
+<td>TurboBus 摘要+§2</td>
+</tr>
+<tr>
+<td>TurboBus FlexGen 3.0×（借 4 链路）；首 token -40%（距最优 5% 内）；推理 1.6×/训练 +7%/共址 &lt;1%</td>
+<td>offload 率 f≈90% 场景</td>
+<td>TurboBus 摘要+§5</td>
+</tr>
+<tr>
+<td>BST 成本 -50% vs 3 层 Clos；1.7× vs Zettafly</td>
+<td>拓扑成本模型</td>
+<td>BST 摘要+§5</td>
+</tr>
+<tr>
+<td>FabricPerf 通道重平衡 +46%（吞吐 +17.5GB/s）；LLC 调优 +16GB/s</td>
+<td>AllGather</td>
+<td>FabricPerf 摘要</td>
+</tr>
+<tr>
+<td>Elastic QP 小消息速率最高 11.03× vs RDMA 基线</td>
+<td>摘要口径</td>
+<td>Elastic QP 摘要</td>
+</tr>
+<tr>
+<td>Scale-up PIFO 峰值误差降至 1/64、复杂度 -51%</td>
+<td>vs 简单并行 PIFO（Errmax≈K/R=1562）</td>
+<td>Scale-up PIFO 摘要</td>
+</tr>
+<tr>
+<td>Harvest vs BvN: RD 7.3×/Swing 10×/pA2A 5.3×</td>
+<td>光重配置调度</td>
+<td>Harvest §6</td>
+</tr>
+<tr>
+<td>wafer-scale 每跳尾延迟相对膨胀 +10% → 吞吐掉至基线 22-40%</td>
+<td>MD 负载扰动实验</td>
+<td>Credit-Guided §2 敏感性</td>
+</tr>
+<tr>
+<td>字节 12288 GPU 集群训 175B 模型</td>
+<td>BST 引言引用</td>
+<td>BST §1 引文</td>
+</tr>
+</tbody>
+</table></div>
+<p>口径说明：PingPoint 的"8×" overhead 改善数字在已读部分未能锚定完整上下文，正文未使用；Elastic QP 的"1024×"缩放声称同样待锚定后再进正文——两处留待终稿前补核。</p>
+<h2 id="article-section-13">5. 技术评估与预测</h2>
+<p><strong>一、scale-up 域会在 2-3 年内长出自己的"明星抽象"。</strong> scale-out 时代给了世界 SDN/P4/eBPF；scale-up 的候选是：fabric 原生遥测接口、跨 PCIe/NVLink/UB 的统一编程层、机架内资源池化的隔离原语（TurboBus 的特权 daemon 是雏形）。哪一个胜出现在判断为时尚早，但日程表大致可推：2027 年测量与遥测、2028 年编程抽象。</p>
+<p><strong>二、PCIe 池化是 scale-up fabric 的近期商业落点。</strong> TurboBus 的价值不在学术深度而在工程可译性：NVL72 机架里的 PCIe 带宽管理软件，可以是交换芯片厂、服务器厂、云厂任何一方的产品线。60% 闲置带宽的回收对 offloading 类负载（KV cache 外卸、弹性训练）是直接的成本下降。</p>
+<p><strong>三、chiplet 网络的标准之争是下一场。</strong> PingPoint 打开 ACN 测量之后，UCIe 生态（chiplet 互连标准）之上的网络层标准化会被提上日程。谁定义 chiplet 间的遥测与 QoS 接口，谁就锁定了下一代的 chiplet 供应链话语权。中科院计算所同时出现在 wafer-scale（Credit-Guided）一线不是偶然。</p>
+<p><strong>四、可落地性：华为生态内立即可用（BST+UBEP 是成套的）；以太网生态等 EPIC/盛科的芯片落地；PCIe 池化（TurboBus 思路）任何有 NVLink 机架的玩家都可复刻。</strong> 晶上网络离生产最远，但作为 Cerebras 类架构的配套研究，五年维度的期权价值已经显现。</p>
+<p><strong>五、对 locsic 前文的对账。</strong> 我们在超节点系列（waic/灵衢/kadc）中的判断"互联协议只是地基，通信库与拓扑是用户可感知层"被 BST+UBEP 的组合直接验证；"scale-up 正在复刻 scale-out 研究史"在 6 月的 nvidia-supernode-evolution 中已提出，本届论文分布给出了学术侧的完整佐证：研究史的复刻比产业史的复刻更整齐。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于八篇论文（FabricPerf/PingPoint/BST/Elastic QP/TurboBus/Harvest/Scale-up PIFO/Credit-Guided，全文或摘要，正文逐处标注）+ 篇2 UBEP 交叉引用。BST 的 12288 GPU 为论文引述的公开部署信息（一手出处未核）；PingPoint 的 8× 数字未能锚定完整上下文，正文未使用。文中数据截至 2026 年 8 月 22 日。</p>
+<p><em>本篇为 SIGCOMM 2026 深读系列篇3。前篇：总览、KV Cache 网络公民、Collectives 运行时。下篇预告：《光网络的 P4 时刻还没到，但语言先来了》（篇4，λλ 与光子软件栈）。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史》，Locsic，2026-08-22，https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Scale-Up 是新的数据中心网络：SIGCOMM 2026 重走 2015-2020 研究史》，Locsic，2026-08-22，https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/waic-supernode-enterprise-decision/">
+                <span class="related-card-meta"><time datetime="2026-07-22">2026-07-22</time><span>45 分钟阅读</span></span>
+                <strong>WAIC再观察：超节点的工程选择、技术兑现与企业决策</strong>
+                <em>企业是否应该采购超节点，不取决于厂商能否把1024张卡装进一个系统，而取决于四件事：企业的主力模型是否已经受到通信瓶颈限制，现有数据中心能否承受百千瓦级机柜，软件团队能否承担平台迁移，以及系统在未来三年能否保持足够高的有效利用率。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ascend-960-npo-superpod/">
+                <span class="related-card-meta"><time datetime="2026-09-17">2026-09-17</time><span>31 分钟阅读</span></span>
+                <strong>昇腾 960：制程不动，算力翻倍</strong>
+                <em>制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 分钟阅读</span></span>
+                <strong>NVLink 的护城河与裂缝：Scale-Up 互联的开放之战</strong>
+                <em>72 张 GPU 的 MoE 模型里，token 路由的 all-to-all 每步等最慢一跳。微秒级延迟是灾难，百纳秒才是解药。当 GPU 从 8 卡跳到 72、1024、8192 卡，网络从搬数据的管道变成共享内存的背板。本文从 GPU 为什么要互联谈起，拆解 Scale-Up 平面面对的七堵墙、内存语义的五根柱子、NVLink 十年决策、UALink/SUE/EthLink/华为灵衢各自出发点、四种分歧的商业逻辑，以及架构师如何决策域大小与 TCO。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-2-1/">
+                <span class="related-card-meta"><time datetime="2026-09-22">2026-09-22</time><span>52 分钟阅读</span></span>
+                <strong>灵衢 2.1：计算互联自己定速率</strong>
+                <em>华为全联接大会 2026 次日，《灵衢基础规范 2.1》以 586 页发布：三档新速率、可靠重路由、融合写事务、24 位 CNA，共 12 类修订；同场还落下兼容测试规范与首个第三方芯片时间表。本文拆解 2.1 对 2.0 的延续与边界，读两条信号：计算互联开始自己定速率节奏；灵衢生态第一次有了走出华为围墙的时间线。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/sigcomm2026-collectives-runtime/"><span>上一篇</span><strong>Collectives 从库变成运行时：SIGCOMM 2026 的集合通信转折点</strong></a><a href="/zh/thinking/sigcomm2026-kv-cache-network-citizen/"><span>下一篇</span><strong>KV Cache 成为网络公民：SIGCOMM 2026 把推理的存储问题翻译成网络问题</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">SIGCOMM</span><span class="tag">scale-up</span><span class="tag">supernode</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. 新技术宣称</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. 逐篇深读：八篇论文</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2.1 FabricPerf：没有网卡的网络怎么测</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.2 PingPoint：再往下钻一层，chiplet 之间的网络</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.3 Balanced Sparse Tree：万卡时代的拓扑经济学</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.4 Elastic QP：机架级数据面的软件路线</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.5 Scale-up PIFO：把可编程调度抽象搬进机架</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.6 Credit-Guided：晶上网络的第一篇传输层论文</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.7 TurboBus：PCIe 池化，scale-up fabric 的第一个高价值应用</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.8 Harvest：光子交叉</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3. 路线分析</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>4. 证据核对</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>5. 技术评估与预测</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

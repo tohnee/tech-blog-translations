@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics — Locsic</title>
+  <meta name="description" content="Open-weight releases carry a record of the instant before training began: the way a GPU fills a model&#039;s initial weights differs by chip generation, and a…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics — Locsic" />
+  <meta property="og:description" content="Open-weight releases carry a record of the instant before training began: the way a GPU fills a model&#039;s initial weights differs by chip generation, and a…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/blackwell-fingerprint-forensics/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="出口管制" />
+  <meta property="article:tag" content="英伟达" />
+  <meta property="article:tag" content="开源模型" />
+  <meta property="article:tag" content="权重取证" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics — Locsic" />
+  <meta name="twitter:description" content="Open-weight releases carry a record of the instant before training began: the way a GPU fills a model&#039;s initial weights differs by chip generation, and a…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/blackwell-fingerprint-forensics/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/blackwell-fingerprint-forensics/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/blackwell-fingerprint-forensics/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/blackwell-fingerprint-forensics/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/blackwell-fingerprint-forensics/"},"headline":"Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics","description":"Open-weight releases carry a record of the instant before training began: the way a GPU fills a model's initial weights differs by chip generation, and a…","image":["https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-cover-site.png","https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-fig1-grid-placement.png","https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-fig2-sm-ladder.png","https://locsic.com/media/articles/blackwell-fingerprint-forensics/en-fig3-sigma-bars.png"],"inLanguage":"en","keywords":"出口管制, 英伟达, 开源模型, 权重取证, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://github.com/macrogrants/checkpoint-forensics","http://github.com/pytorch/pytorch"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/blackwell-fingerprint-forensics/","datePublished":"2026-11-13T09:18:08.673Z","dateModified":"2026-11-13T09:18:08.673Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics","item":"https://locsic.com/thinking/blackwell-fingerprint-forensics/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/blackwell-fingerprint-forensics/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/blackwell-fingerprint-forensics/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/blackwell-fingerprint-forensics/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics</h1>
+        <p class="detail-summary js-detail-summary">Open-weight releases carry a record of the instant before training began: the way a GPU fills a model&#039;s initial weights differs by chip generation, and a small fraction of that arrangement survives untouched to release. A one-person study reads from this that six of this year&#039;s models from four Chinese labs were initialized on export-controlled Blackwell—backed by physical reproduction and an 8-sigma chance baseline. But the fingerprint points to initialization hardware and access, not to location, ownership, or wrongdoing. This article explains how the method works, how strong the evidence is, and where its limits lie.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-11-13</span><span>Thinking</span><span>47 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="8269a4ff50a747ca4dc8e6503ff51d4ca05521f18967a5a4cda89c01ac419385"><figure class="detail-cover"><img src="/media/articles/blackwell-fingerprint-forensics/en-cover-site.png" alt="Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/blackwell-fingerprint-forensics/image.locsic-37680caab1f67e51-640.webp 640w, /media/articles/blackwell-fingerprint-forensics/image.locsic-37680caab1f67e51-960.webp 960w, /media/articles/blackwell-fingerprint-forensics/image.locsic-37680caab1f67e51-1440.webp 1440w, /media/articles/blackwell-fingerprint-forensics/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><blockquote>
+<p>When a lab open-sources a model, the weights it hands over carry a record of the instant before training began: the way a GPU fills billions of initial values differs by chip generation, and a small fraction of that arrangement survives all the way to release. A one-person study reads from this that six of this year's models from four Chinese labs were initialized on export-controlled Blackwell—and the author even rented a GB200 to reproduce it live. But that is exactly as far as the fingerprint reaches: where the chips are, who owns them, whether rules were broken—the weights say nothing. How the method works, how strong the evidence is, and where the limits sit are what this article is about.</p>
+</blockquote>
+<p>Set the random seed to 953049583 and run unmodified PyTorch on a B300: of 469 selected rows of weights from DeepSeek-V4-Flash, 461 are regenerated with correlations above 0.99, and 445 of them match the published version bit for bit.</p>
+<p>This is not retraining a model. It repeats a single action that happens before training starts: assigning initial values to parameters. Some of the weights that went through months of training and were then packaged for release still look exactly the way they did at the beginning.</p>
+<p>On November 12, 2026, Will DePue published a study on his personal site, Unemployment Labs: six models released since April by DeepSeek, Moonshot AI, MiniMax, and Ant Group carry numerical fingerprints consistent with initialization on NVIDIA Blackwell, while earlier models from the same lineages mostly carry Hopper traces. The claim is easy to compress into a sensational headline, but the report's evidence is considerably more precise than a headline: what it traces is how initial weights were generated, which supports a judgment about initialization hardware. What the rest of the training ran on, where the chips are, who owns them, and whether export rules were violated requires other evidence.</p>
+<p>The report was published as personal research, is not peer-reviewed, and contains no response from any of the named labs; the model readings and reproduction experiments below all come from the author's disclosure. On November 13 the report linked a public verification repository with some preserved weights, reconstruction scripts, and machine checks—the check runs on a laptop in seconds, and a second script repeats it with unmodified PyTorch on a GPU. The full search process and statistical treatment remain outside the repository and need separate examination. On the author's background, only verifiable facts: DePue says he formerly worked at OpenAI on Sora 1&amp;2 development and o3/4o post-training, and his X and LinkedIn bios both read "ex-/prev OpenAI." This article does not speculate about motives; all findings are relayed as a single study's claims.</p>
+<p>The report measures evidence strength in sigma (standard deviations)—the higher the number, the further the observation sits from a chance match. Each of the six models' strongest readings falls between 49σ and 1,385σ; how that scale was set, and how much weight it can bear, is the subject of Section 3.</p>
+<h2 id="article-section-1">1. Random Numbers Have a Shift Schedule</h2>
+<p>To understand the method, go back to when the model did not yet know anything.</p>
+<p>Before training begins, parameters need initial values. In the implementation the report examines, those values come from the Philox pseudorandom algorithm: the numbers look disordered, yet they can be regenerated exactly when the algorithm, its state, and the execution conditions are fixed. The random seed is where the process starts.</p>
+<p>Regenerating a set of weights, however, takes more than producing the same numbers—the numbers must also land in the same positions.</p>
+<p>To fill enormous parameter tensors quickly, PyTorch divides the work among many GPU threads; each thread owns a stream of random numbers and a set of write positions. The framework picks the thread grid from device attributes such as the SM count (an SM is a streaming multiprocessor, a group of compute units). Change the grid and the same random stream lands in different places in the weights. On the initialization path the report examines, when the tensor is large enough, the total thread count reaches SM count × 2,048. Several hardware configurations thus produce distinct arrangements:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Hardware configuration</th>
+<th>SMs</th>
+<th>Initialization thread grid</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ampere A100 / A800</td>
+<td>108</td>
+<td>221,184</td>
+</tr>
+<tr>
+<td>Hopper H100 SXM / H200 / H800</td>
+<td>132</td>
+<td>270,336</td>
+</tr>
+<tr>
+<td>Blackwell B200 / B300</td>
+<td>148</td>
+<td>303,104</td>
+</tr>
+<tr>
+<td>Blackwell GB200 / GB300</td>
+<td>152</td>
+<td>311,296</td>
+</tr>
+</tbody>
+</table></div>
+<p>The 148 and 152 figures correspond to two Blackwell configurations; they cannot further distinguish a B200 from a B300, or a GB200 from a GB300. The thread counts likewise refer specifically to the execution grid this initialization path selects.</p>
+<p>Shrink the scale and it becomes intuitive. A toy GPU with 6 SMs and 8 threads per SM has 48 threads taking turns filling a row of boxes: thread 0 handles boxes 1, 49, and 97, writing every 48th box. A 5-SM toy GPU has 40 threads. Keep the random-number conditions identical, and thread 0 still generates the same numbers—but they now land in boxes 1, 41, and 81. Same numbers, different positions. In the toy matrix the report shows, only about 6 percent of positions still agree between the two arrangements.</p>
+<p>In this simplified model, the seed decides what numbers each thread generates, and the thread grid decides where they are written. During the search, both conditions must hold simultaneously: right seed, wrong grid, and the correct numbers land in the wrong places; right grid, wrong seed, and a different set of numbers is generated entirely.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/blackwell-fingerprint-forensics/en-fig1-grid-placement.png" alt="fig1 The same seed under two different thread grids" loading="lazy" decoding="async" width="1920" height="1591" srcset="/media/articles/blackwell-fingerprint-forensics/image.locsic-e4222267acc0bf15-640.webp 640w, /media/articles/blackwell-fingerprint-forensics/image.locsic-e4222267acc0bf15-960.webp 960w, /media/articles/blackwell-fingerprint-forensics/image.locsic-e4222267acc0bf15-1440.webp 1440w, /media/articles/blackwell-fingerprint-forensics/en-fig1-grid-placement.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig1 The same seed under two different thread grids</figcaption></figure>
+<p>The genuinely surprising part is that the arrangement can survive to the end of training.</p>
+<p>The first class of traces comes from parameters that still hold their initialization structure, including embedding rows that never received meaningful updates—weights bound to rare tokens that training never touched. They can be compared directly against values regenerated from candidate seeds and layouts (the report's "exact copy," correlation r&gt;0.999; clipped or rounded models drop to r≈0.98), and some samples reproduce bit for bit on real machines. "Highly correlated" and "bit-for-bit identical" are different things: the former says two sets of numbers move together; the latter requires the stored representations to be exactly the same—a much more specific result.</p>
+<p>The second class hides inside parameters that training did change. A final weight equals its initial value plus every training adjustment; as long as the adjustments do not completely swamp the initial differences, a faint association can still be detected across enough parameters. The report ran this analysis over all 42 layers of V4-Flash, averaging about 745,000 weights per layer: under the Blackwell layout, parameters with larger starting values end slightly larger (r=0.066, 57σ); under Hopper the relationship vanishes. The correlation is weak; the sample size makes it detectable. The author notes himself that this is "a finding in these weights, not a property guaranteed to survive every training run."</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/blackwell-fingerprint-forensics/en-fig2-sm-ladder.png" alt="fig2 The four-generation thread-count ladder, Ampere through two Blackwell generations" loading="lazy" decoding="async" width="1920" height="1415" srcset="/media/articles/blackwell-fingerprint-forensics/image.locsic-3194c2af2627e202-640.webp 640w, /media/articles/blackwell-fingerprint-forensics/image.locsic-3194c2af2627e202-960.webp 960w, /media/articles/blackwell-fingerprint-forensics/image.locsic-3194c2af2627e202-1440.webp 1440w, /media/articles/blackwell-fingerprint-forensics/en-fig2-sm-ladder.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig2 The four-generation thread-count ladder, Ampere through two Blackwell generations</figcaption></figure>
+<h2 id="article-section-2">2. Six Models, Two Blackwell Layouts</h2>
+<p>Following this thread, the report reads two Blackwell-consistent layouts in six models from four labs.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Lab</th>
+<th>Model (released)</th>
+<th>Layout read</th>
+<th>Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeepSeek</td>
+<td>V4-Flash (2026-04)</td>
+<td>148 SM: B200/B300</td>
+<td>1,385σ, exact copy</td>
+</tr>
+<tr>
+<td>DeepSeek</td>
+<td>V4-Pro (2026-04)</td>
+<td>152 SM: GB200/GB300</td>
+<td>49σ, partial survival</td>
+</tr>
+<tr>
+<td>Moonshot AI</td>
+<td>Kimi K3 (2026-07)</td>
+<td>152 SM: GB200/GB300</td>
+<td>305σ, exact copy</td>
+</tr>
+<tr>
+<td>Moonshot AI</td>
+<td>K3.1-Pro (2026-11)</td>
+<td>152 SM: GB200/GB300</td>
+<td>same seed as K3, 305σ</td>
+</tr>
+<tr>
+<td>MiniMax</td>
+<td>M3 (2026-06)</td>
+<td>148 SM: B200/B300</td>
+<td>323σ, exact copy</td>
+</tr>
+<tr>
+<td>Ant Group</td>
+<td>Ling-3.1-flash (2026-10)</td>
+<td>152 SM: GB200/GB300</td>
+<td>244σ, untrained rows r≈0.98</td>
+</tr>
+</tbody>
+</table></div>
+<p>The σ values are standardized match scores computed under a specific statistical model; they measure how far the observation sits from a random baseline and cannot be read as "the probability the attribution is correct." The report's own phrasing for what these readings mean is restrained: the fingerprints "support, but do not by themselves prove" that training ran on Blackwell.</p>
+<p>Lined up by series, the models form a suggestive timeline. DeepSeek's Blackwell layouts appear from V4, MiniMax's from M3, Moonshot's from K3, Ant's at Ling-3.1-flash; the corresponding earlier versions—V3, M2.7, K2.5, Ling-3.0—all read as Hopper, and some of DeepSeek's earliest models carry Ampere (108 SM) traces. Note that these timestamps come from release dates: they mark when the new initialization signature appears in public models, not when a lab acquired hardware or started using it.</p>
+<p>The same report provides a Hopper control: Zhipu's GLM-5.3, Alibaba's Qwen3.8 and Qwen3.5-397B, Tencent's Hy4-preview, StepFun's Step-5-Preview, and Xiaomi's MiMo-V2.5-Pro—five labs, six models—all read as the 132-SM layout (41–478σ). That layout is compatible with the H100 SXM, H200, and H800 alike; the method cannot split them. The same method gives readings for labs that never switched chips, and reports honestly when it cannot read a model at all.</p>
+<p>K3.1-Pro shares its seed with K3, and the author suggests the former may be a checkpoint of the latter with further post-training. Shared seeds alone, though, do not establish lineage—DeepSeek's V3 and V4-Flash also share one seed (953049583) in the report.</p>
+<h2 id="article-section-3">3. Making the Match Withstand Scrutiny</h2>
+<p>Finding an arrangement inside a mountain of numbers does not automatically mean a hardware fingerprint. The larger the search space, the more opportunities for a beautiful result to appear by accident.</p>
+<p>The report first runs hold-out validation: search for a seed and layout using one set of weights, then use that combination to predict a second set that played no part in the search, without going back to tune. A match that extends to numbers never used in the selection carries more weight than a high score inside the searched sample.</p>
+<p>Next, a reference line for chance. The full search covers roughly 6 trillion seed-and-layout combinations; under the author's normal model, the chance probability of a single 5σ match is about one in 3.5 million—tiny for one experiment, less so across trillions of attempts. The report therefore uses about 8σ as the reference line for the best accidental match across the whole search. All six models clear it: 49σ to 1,385σ, with the weakest individual test at 20σ. These numbers carry one premise: that the statistical model correctly describes the random variation in the data. A higher score rules out chance under that model; it does not automatically rule out some other generation mechanism.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/blackwell-fingerprint-forensics/en-fig3-sigma-bars.png" alt="fig3 Evidence strength: the 8σ chance line, six Blackwell readings, and the Hopper control" loading="lazy" decoding="async" width="1920" height="1702" srcset="/media/articles/blackwell-fingerprint-forensics/image.locsic-b7b9d2a6fb3000e1-640.webp 640w, /media/articles/blackwell-fingerprint-forensics/image.locsic-b7b9d2a6fb3000e1-960.webp 960w, /media/articles/blackwell-fingerprint-forensics/image.locsic-b7b9d2a6fb3000e1-1440.webp 1440w, /media/articles/blackwell-fingerprint-forensics/en-fig3-sigma-bars.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig3 Evidence strength: the 8σ chance line, six Blackwell readings, and the Hopper control</figcaption></figure>
+<p>Compared with the huge σ numbers, the physical reproductions are the easiest part to grasp. The author ran stock PyTorch with DeepSeek's seed 953049583 on an H100 and a B300: the H100 reproduced all 57,344 preserved values of V3 bit for bit but could not reproduce V4-Flash; the B300 went the other way, reproducing 461 of V4-Flash's 469 selected rows (445 entire rows bit-for-bit, 8 partly changed by training) but nothing of V3. Adding one to the seed produced no matching rows on either machine. The author also rented a GB200 and, using Moonshot's seed 20256586, reproduced all 13 of Kimi K3's preserved rows—seed plus one, and the matches vanished. The two-way controls constrain the result together: the match depends on a specific seed and a specific layout.</p>
+<p>The report also ran a consistency check against models with public hardware disclosures: all 24 read correctly, including the Pythia family on A100s, Llama 3.1 on H100s, and Nemotron-3 Ultra, whose technical report lists a GB200 training phase. Valuable—but it cannot be converted into "100 percent accuracy": 11 of the 24 are step-zero checkpoints, and related models are not independent. The check validates consistency with known cases, not accuracy for all models.</p>
+<p>One alternative explanation is harder: AMD. An MI300X normally runs 304 compute units; it can be partitioned into two groups of 152 or configured to use only 148, and its random-number implementation can produce the same underlying sequences—the author confirmed on real hardware that such unusual configurations do reproduce the 148/152 layouts. Identical layouts therefore do not by themselves identify the vendor. The discriminator is a subtle difference in numerical implementation: among 377 values in V4-Flash's preserved weights where two implementation paths produce different results, 363 match NVIDIA and 0 match AMD. Between the paths the report tested, this provides the harder vendor distinction for V4-Flash ("conclusive" meaning NVIDIA rather than AMD—not "trained on Blackwell throughout"). The same test could not settle the other five models, and the author deems AMD "very unlikely"—it would require deliberately configuring an entire cluster to a Blackwell unit count, and Ant Group's public cuLA repository already contains benchmarks run on a GB300 in late March. One more layer: the MI300X is itself export-controlled for China; even if the AMD branch held, the only thing that changes is which vendor's controlled chips, not the "controlled hardware" conclusion.</p>
+<h2 id="article-section-4">4. After Initialization, How Far Does the Evidence Reach?</h2>
+<p>The method's discriminating power comes from traces left jointly by hardware attributes and software implementation. PyTorch's <code>DistributionTemplates.h</code> selects the thread grid from device attributes, then generates and writes random numbers by thread index and grid stride—on the standard, unmodified path the report examines, a Hopper configuration does not naturally produce the two Blackwell layouts. But it can be inferred from the source that software can change grid selection and index mapping, and CUDA thread blocks can be scheduled in batches across a limited number of SMs. So this fingerprint cannot be written as a physically unfakeable hardware signature; its attributive force rests on the specific implementation and the routine initialization path.</p>
+<p>Even accepting Blackwell initialization, the model's subsequent training history is not thereby revealed. Weights can be generated on system A and moved to system B for training; an existing checkpoint can continue training on another class of device. If NVIDIA hardware did the initializing and Ascend chips later joined the compute, the surviving initialization trace does not necessarily reveal the latter; conversely, a Hopper fingerprint does not rule out later training on Blackwell. Kimi K3's evidence is that "at least 64 separately seeded processes each left the same 152-SM layout"—which strengthens the consistency of the initialization layout, cannot be converted into 64 GPUs, and says nothing about the full training cluster's size.</p>
+<p>Location and channel are another layer. A string of numbers in the weights carries no data-center address and no purchase contract. In the report's words: "The weights also cannot reveal who owned the chips or where they were located," and "by itself, it does not establish that chips were smuggled into China or that an export-control violation occurred." Channels outside China plainly exist: the report notes Blackwell systems can be rented from data centers outside China; the concrete precedent is Megaspeed—NVIDIA's October 2025 statement said it "is running a small commercial cloud, like many other companies throughout the world, as allowed by U.S. export control rules" abroad; in the same period Singapore police had opened a case, and, as The New York Times reported at the time, the U.S. Commerce Department was investigating too. The evidence lands in a middle state: <strong>access to controlled hardware now has technical evidence; how, and where, remains unknown.</strong> At least three explanations remain open—rental abroad under current rules, smuggling into China, other unidentified channels. The report does not pick one; neither does this article.</p>
+<h2 id="article-section-5">5. From Weights to Ten Thousand GPUs—Through How Many Assumptions?</h2>
+<p>The report also tries to estimate how much Blackwell lies behind these models. The first assumption goes up front, in the report's own words: "assuming each model was trained on the hardware that initialized it." Accept that, and the arithmetic is simple—GPU count ≈ total training compute ÷ (effective per-GPU throughput × training time). Total compute is estimated from active parameters, training tokens, and attention overhead; effective throughput is mostly taken at 20 percent of peak (25 percent for DeepSeek, which reported 39 percent for its previous model); durations are inferred from release timelines; H100 equivalents convert at NVIDIA's published peaks—a B200/B300 ≈ 2.3, a GB200/GB300 ≈ 2.5.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Model</th>
+<th>H100 equivalents</th>
+<th>Blackwell, best estimate</th>
+<th>Range</th>
+<th>Assumed run</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4-Flash</td>
+<td>3,500</td>
+<td>1,500</td>
+<td>250–5,000</td>
+<td>50 days</td>
+</tr>
+<tr>
+<td>V4-Pro</td>
+<td>7,500</td>
+<td>3,000</td>
+<td>750–6,500</td>
+<td>70 days</td>
+</tr>
+<tr>
+<td>Kimi K3</td>
+<td>11,500</td>
+<td>4,500</td>
+<td>1,000–9,500</td>
+<td>70 days</td>
+</tr>
+<tr>
+<td>M3</td>
+<td>3,500</td>
+<td>1,500</td>
+<td>200–7,000</td>
+<td>60 days</td>
+</tr>
+<tr>
+<td>Ling-3.1-flash</td>
+<td>4,000</td>
+<td>1,500</td>
+<td>400–6,500</td>
+<td>100 days</td>
+</tr>
+<tr>
+<td>Sum of runs</td>
+<td>~30,000</td>
+<td>~12,000</td>
+<td>7,000–22,000</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Under these assumptions, the largest single run is Kimi K3 at a central estimate of about 4,500 GPUs. The five runs' configured estimates add to about 12,000—a figure to read carefully: the same GPUs can be reused across time and tasks, and without start-and-end dates or resource-sharing information, the sum cannot be read as "the four labs together own 12,000 Blackwells." The 7,000–22,000 range is the author's own aggregate, not the per-row bounds summed; how it was aggregated is not shown in the report. The formula is sensitive to its inputs: halve the duration and the GPU count doubles; overestimate efficiency and the count is underestimated; overestimate tokens and it goes the other way. And these inputs are precisely what a fingerprint cannot answer—DeepSeek's token counts are the lab's own, the other three labs' are the author's estimates from an unpublished method, and no run's actual efficiency or duration has been directly confirmed. Two public cases show how widely the same hardware generation varies: Mistral Large 4 used 3,800 Grace Blackwell GPUs; Microsoft's MAI-Base-2 used 16,000 over 38 days.</p>
+<p>The money conversion goes a step further. The report cites a Wall Street Journal deal—about 36,000 Blackwell chips, more than $2.5 billion—averaging roughly $70,000 per GPU, then scales the largest single run to $200–300 million. Note that an averaged deal value may include whole systems, interconnect, or other costs; it is not a bare-chip price, and it implies nothing about what the labs actually paid.</p>
+<p>These estimates were revised the day of publication: the first version assumed NVIDIA's benchmark efficiency and gave 2,000–3,000 GPUs and $150–200 million for the largest run; a same-day revision note said disclosed Blackwell runs have been less efficient, and the numbers went up. The report's own verdict on this layer, verbatim: "We are not confident in these estimates." Weight matching can be very strong while cluster size remains very uncertain—the two rest on different evidence, and neither can borrow the other's certainty.</p>
+<h2 id="article-section-6">6. Another History Inside the Open Weights</h2>
+<p>Beyond hardware attribution, the report demonstrates another possibility: tracing a model's own engineering history from its weights. Moonshot's K2.7-Code has 254 preserved rows in a stable 80/20 blend—about 80 percent inheriting K2.5's Hopper-layout values, about 20 percent a fresh draw matching the 148-SM layout, with the same blend in every row. The author reads this as a "merged checkpoint rather than mixed hardware." The thread extends the question from "where were the initial values generated" to "how one model inherits and combines another."</p>
+<p>But the weights are often silent. Closed models offer nothing to read. Baidu's ERNIE-5.5, trained with PaddlePaddle, gave up its seed (2760) but no hardware layout. Some Qwen models were initialized on CPUs, leaving no GPU fingerprint. Meituan's LongCat-2.0 and DeepSeek's V4.1-Flash both went undetected by the search (LongCat's model card says it was trained "entirely on AI ASIC superpods," and a since-deleted fine-tuning configuration points to Ascend 910). These results only say the method read no signal; they cannot prove a given chip never participated, nor answer why initialization practices changed.</p>
+<p>V4.1-Flash deserves its own look, and a timeline makes it clearer. In June 2025 a DeepSeek engineer wrote on GitHub, "we don't have SM100 GPUs" (SM100 is Blackwell). From April 2026, the V4 series' initialization fingerprints read as Blackwell. DeepSeek's public DeepInfer lists exactly two supported targets—NVIDIA SM100 and Ascend 950—with its published benchmarks run on SM100 (we covered this in our DeepInfer deep dive; Gregory Maxwell made the same point on Hacker News). And the model DeepInfer currently supports is V4.1-Flash—precisely the model this report could not read. Both facts can hold at once: what hardware an inference engine supports, and whether a model's final weights retain a recognizable initialization structure, are different questions.</p>
+<p>In my view, the value of this work is that it turns a piece of initialization history previously dependent on lab disclosure into a question anyone can test against the weights. It proposes an explicit generation mechanism and supplies hold-out checks, wrong-seed controls, cross-hardware reproduction, and alternative-implementation checks—each with a concrete object others can re-examine. Publishing partial verification material is still a distance from an independently reproduced research chain; the next advances will come from independent researchers—whether the same results fall out of the raw weights, which conclusions hold only under particular versions or settings, and whether alternative explanations remain unexcluded.</p>
+<p>The debate over compute thus gains a class of material anyone can check: the models' own weights. Those nearly untouched initial numbers may preserve a stretch of engineering history. Explain as much as can be read, no more; leave the rest to future evidence—and to three things worth watching: whether the named labs respond, rebut, or sue; whether PyTorch/cuRAND upstream changes its default layout behavior (<code>DistributionTemplates.h</code>), since the forensics window begins to close the moment the implementation details it depends on change; and whether export-control enforcement (entity-list pace, rules on overseas rental) tightens because of this report—that is the other storyline, where the Jensen Huang case and the Megaspeed timeline live. This article does not pull that storyline in; it only points to the join.</p>
+<hr />
+<p><strong>Related reading</strong>: <em>DeepInfer Deep Dive: How DeepSeek Designs Model, Cache, and Scheduling into a Token Factory</em> | <em>Two Cracks in the Export Control Wall: Apple Courts CXMT, GLM-5.2 Rivals Mythos</em> | <em>AI Compute Demand Trends: November 2026</em></p>
+<hr />
+<p><strong>Sources</strong>: Will DePue, "Top Chinese Frontier AI Models Carry the Fingerprint of Export-Controlled NVIDIA Blackwell GPUs" (Unemployment Labs, published Nov 12, 2026; this article uses the version consulted Nov 13); public verification repository <a href="http://github.com/macrogrants/checkpoint-forensics" target="_blank" rel="noopener noreferrer">github.com/macrogrants/checkpoint-forensics</a> (Nov 13, 2026); Hacker News discussion (item 50474883); CNBC, Oct 10, 2025 (NVIDIA statement); NYT, Oct 9, 2025 (Commerce probe, via CNBC); WSJ, March 2026 (unit price, as cited in the report); PyTorch <code>DistributionTemplates.h</code> (<a href="http://github.com/pytorch/pytorch" target="_blank" rel="noopener noreferrer">github.com/pytorch/pytorch</a>); model weights and technical reports per the original report's Sources section.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/blackwell-fingerprint-forensics/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/blackwell-fingerprint-forensics/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics&quot;, Locsic, 2026-11-13, https://locsic.com/thinking/blackwell-fingerprint-forensics/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics&quot;, Locsic, 2026-11-13, https://locsic.com/thinking/blackwell-fingerprint-forensics/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/nvidia-history-platform-decisions/">
+                <span class="related-card-meta"><time datetime="2026-11-13">2026-11-13</time><span>87 min read</span></span>
+                <strong>NVIDIA&#039;s Key Choices and Jensen Huang&#039;s Judgment: From Graphics to AI Infrastructure</strong>
+                <em>Over thirty-plus years, one company changed direction again and again—abandoning some bets, holding others for a very long time. CUDA waited a decade for deep learning; Mellanox pushed the boundary of computing past the server; the rack became the new unit of product. This retrospective follows the key events to examine NVIDIA&#039;s transition path, Jensen Huang&#039;s eye for positioning, and how he decided, with 31 sources anchored in SEC filings and primary documents, closing at the new stage after his resignation.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/analog-chip-800v-datacenter-power-revolution/">
+                <span class="related-card-meta"><time datetime="2026-05-31">2026-05-31</time><span>77 min read</span></span>
+                <strong>The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape</strong>
+                <em>As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC. This physics-enforced transformation is spawning a new analog chip market growing from $7.9 billion to $27 billion—and Chinese companies are positioned further ahead in it than most people realize.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/nvidia-history-platform-decisions/"><span>Newer</span><strong>NVIDIA&#039;s Key Choices and Jensen Huang&#039;s Judgment: From Graphics to AI Infrastructure</strong></a><a href="/thinking/google-vertical-integration/"><span>Older</span><strong>Chips, Networks, and Power Plants: Google&#039;s Vertical Integration Loop</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">出口管制</span><span class="tag">英伟达</span><span class="tag">开源模型</span><span class="tag">权重取证</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Random Numbers Have a Shift Schedule</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Six Models, Two Blackwell Layouts</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. Making the Match Withstand Scrutiny</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. After Initialization, How Far Does the Evidence Reach?</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>5. From Weights to Ten Thousand GPUs—Through How Many Assumptions?</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>6. Another History Inside the Open Weights</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-11-13</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

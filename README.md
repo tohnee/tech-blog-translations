@@ -1,9 +1,9 @@
 # 优秀 AI / 技术博客文章归档与中文翻译
 
-收录 31 个高质量技术博客来源的全量文章归档与完整中文翻译
-（英文存档 `30` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
+收录 32 个高质量技术博客来源的全量文章归档与完整中文翻译
+（英文存档 `31` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8156** 篇，中文译文 **3021** 篇。
+> 累计：英文/原文归档 **8349** 篇，中文译文 **3214** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
@@ -41,6 +41,7 @@
 | SOSP 2026 录用论文 | sigops.org | [sosp2026-articles/](sosp2026-articles/)（1） | [sosp2026-articles-zh/](sosp2026-articles-zh/)（1） | 1 / 1 | — · [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [haoailab-articles/](haoailab-articles/)（12） | [haoailab-articles-zh/](haoailab-articles-zh/)（12） | 12 / 12 | — · [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [aiecs-articles/](aiecs-articles/)（1） | [aiecs-articles-zh/](aiecs-articles-zh/)（1） | 1 / 1 | — · [目录](aiecs-articles-zh/README.md) |
+| Locsic 观点（AI infra 双语博客） | locsic.com | [locsic-articles/](locsic-articles/)（193） | [locsic-articles-zh/](locsic-articles-zh/)（193） | 193 / 193 | — · [目录](locsic-articles-zh/README.md) |
 
 ## 说明
 
@@ -71,6 +72,7 @@
 - **SOSP 2026 录用论文**：2026-11-16 建库：SOSP 2026 官方录用名单（论文标题保留英文）
 - **Hao AI Lab @ UCSD**：2026-11-16 建库：FastVideo/FastH3/ORA/UniServe 等博客全量归档+翻译
 - **AI Engineer Code Summit 演讲**：2026-11-17 建库：大会演讲字幕转写+全译（yt-dlp 代理拉字幕/音频，自动字幕修正 ASR 错词）
+- **Locsic 观点（AI infra 双语博客）**：2026-11-21 建库：193 篇双语全量（EN 原文层 + 官方中文层直收录）；抓取须强制解析 EdgeOne 正常边缘 IP（--resolve / Host 头直连）
 
 - 三个 Google 来源（DeepMind / Gemini / Google Blog）另有合并详表索引：[google-articles-zh-README.md](google-articles-zh-README.md)
 - 翻译均为全文完整翻译，术语一致性由各 `TRANSLATION_GUIDE_*.md` 规范约束；公式保留原始 LaTeX，代码块不译

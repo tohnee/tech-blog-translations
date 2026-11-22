@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>推理定价拆解：一个 Token 的物理成本 — Locsic</title>
+  <meta name="description" content="以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。 推理定价的物理底线：一个 Token 到底值多少钱 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万 token，Claude…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="推理定价拆解：一个 Token 的物理成本 — Locsic" />
+  <meta property="og:description" content="以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。 推理定价的物理底线：一个 Token 到底值多少钱 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万 token，Claude…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/inference-pricing-physics-floor/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/inference-pricing-physics-floor/fig1-pricing-batch.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI推理" />
+  <meta property="article:tag" content="Token经济学" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="推理定价拆解：一个 Token 的物理成本 — Locsic" />
+  <meta name="twitter:description" content="以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。 推理定价的物理底线：一个 Token 到底值多少钱 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万 token，Claude…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/inference-pricing-physics-floor/fig1-pricing-batch.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/inference-pricing-physics-floor/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/inference-pricing-physics-floor/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/inference-pricing-physics-floor/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/inference-pricing-physics-floor/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/inference-pricing-physics-floor/"},"headline":"推理定价拆解：一个 Token 的物理成本","description":"以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。 推理定价的物理底线：一个 Token 到底值多少钱 推理经济学三部曲 · DeepSeek V4 Flash 输出 2 元/百万 token，Claude…","image":["https://locsic.com/media/articles/inference-pricing-physics-floor/fig1-pricing-batch.png"],"inLanguage":"zh-CN","keywords":"AI推理, Token经济学, DeepSeek, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/inference-pricing-physics-floor/","datePublished":"2026-08-08T09:00:19.794Z","dateModified":"2026-08-11T02:01:10.582Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"推理定价拆解：一个 Token 的物理成本","item":"https://locsic.com/zh/thinking/inference-pricing-physics-floor/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/inference-pricing-physics-floor/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/inference-pricing-physics-floor/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/inference-pricing-physics-floor/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">推理定价拆解：一个 Token 的物理成本</h1>
+        <p class="detail-summary js-detail-summary">以 V4 Flash/Pro 双模型定价倒推物理成本线，70%/83% 两档毛利交叉验证。FMS 2026 数据已加入——内存占系统价值 50%。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-08</span><span>思考</span><span>38 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="f287e0f6372b78292d9b715854dcab50185dc964de55cf2de72e3295d5bed3d0"><h2 id="article-section-1">推理定价的物理底线：一个 Token 到底值多少钱</h2>
+<blockquote>
+<p><strong>推理经济学三部曲</strong> · DeepSeek V4 Flash 输出 2 元/百万 token，Claude Sonnet 5 输出 107 元。53 倍差距不是补贴——是物理。本系列从定价倒推到架构选择到工程调度，拆解一个 Token 的物理成本到底由什么决定。</p>
+</blockquote>
+<p>DeepSeek V4 Flash 输出 2 元/M token（平峰）。V4 Pro 输出 6 元/M。Claude Sonnet 5 输出约 107 元/M（$15）。从 Flash 到 Claude 是 53 倍差距，从 Pro 到 Claude 是 18 倍。</p>
+<p>常规解释停留在商业层面：补贴定价、品牌溢价。本文换一个方向：<strong>以 DeepSeek V4 技术报告披露的 Flash 和 Pro 双模型架构数据为基础，倒推各自的物理成本线，算出集群必须实现什么推理指标，然后验证这些指标是否可达。</strong></p>
+<p>一个前置数据点：OpenCode CEO Dax Raad 在 DeepSeek 涨价后公开表示，OpenCode 自己租 GPU 也能做到 DeepSeek 同样的价格水平——这意味着 DeepSeek 定价并非亏本倾销，而是有可观利润空间。业内解读这一说法指向约 <strong>6 倍加价</strong>（售价 ≈ 6 × 成本，毛利率 ~83%）。本文先用保守的 70% 毛利基线做倒推，再与 83% 毛利交叉验证。</p>
+<h2 id="article-section-2">基线：V4 双模型官方定价</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>输出定价（平峰）</th>
+<th>输入（缓存命中）</th>
+<th>输入（缓存未命中）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4-Flash</td>
+<td><strong>2 元/M</strong></td>
+<td>0.02 元/M</td>
+<td>1 元/M</td>
+</tr>
+<tr>
+<td>V4-Pro</td>
+<td><strong>6 元/M</strong></td>
+<td>0.025 元/M</td>
+<td>3 元/M</td>
+</tr>
+</tbody>
+</table></div>
+<p>峰谷定价：高峰时段（工作日 9-12, 14-18）×2。以下均以平峰输出价为基线。</p>
+<p>关键观察：Pro 价格是 Flash 的 3 倍。这不是任意定价——它追踪两个模型的物理成本比例。下面逐步拆解。</p>
+<h2 id="article-section-3">V4 架构：技术报告的关键数字</h2>
+<p>DeepSeek V4 技术报告（2026 年 4 月，全名 <em>Towards Highly Efficient Million-Token Context Intelligence</em>，55 页）披露了两个模型的详细架构参数。<strong>Flash 和 Pro 不只是参数规模不同，它们的推理效率指标也不同：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>V4-Flash</th>
+<th>V4-Pro</th>
+<th>V3.2（基线）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数</td>
+<td>284B</td>
+<td>1.6T</td>
+<td>—</td>
+</tr>
+<tr>
+<td><strong>每 token 激活参数</strong></td>
+<td><strong>13B</strong></td>
+<td><strong>49B</strong></td>
+<td>37B</td>
+</tr>
+<tr>
+<td>上下文窗口</td>
+<td>1M</td>
+<td>1M</td>
+<td>128K</td>
+</tr>
+<tr>
+<td><strong>单 token FLOPs</strong></td>
+<td><strong>V3.2 的 10%</strong></td>
+<td><strong>V3.2 的 27%</strong></td>
+<td>100%</td>
+</tr>
+<tr>
+<td><strong>KV cache 大小</strong></td>
+<td><strong>V3.2 的 7%</strong></td>
+<td><strong>V3.2 的 10%</strong></td>
+<td>100%</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意：Flash 不只是"缩小的 Pro"。它的 FLOPs 效率比 Pro 更激进（10% vs 27%），KV cache 压缩也更猛（7% vs 10%）。两个模型都是独立预训练的 MoE，不是蒸馏关系。</p>
+<p>三个架构创新支撑这些数字：</p>
+<ol>
+<li>
+<p><strong>Hybrid Attention（CSA + HCA 交替叠加）</strong>：KV cache 大幅压缩的核心。CSA（压缩稀疏注意力）先把每 m 个 token 的 KV 压缩为 1 个条目，再用 Lightning Indexer 做 top-k 稀疏选择。HCA（重度压缩注意力）把每 m'（m' ≫ m）个 token 压为 1 个条目，保持密集注意力。两者交替叠加，底层 CSA 负责精细局部依赖，高层 HCA 负责大幅压缩远端上下文。</p>
+</li>
+<li>
+<p><strong>mHC（流形约束超连接）</strong>：替代传统残差连接，在万亿参数 MoE 上稳定训练。不影响推理经济学但影响训练效率。</p>
+</li>
+<li>
+<p><strong>MoE 细节调整</strong>：affinity score 激活函数改为 Sqrt(Softplus(·))，前几层 dense FFN 改为 Hash routing MoE。MTP（Multi-Token Prediction）跟 V3 一致，部署时用于投机采样。</p>
+</li>
+</ol>
+<p>Engram（条件记忆模块）没进 V4，留在未来方向（V5）。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/inference-pricing-physics-floor/fig1-pricing-batch.png" alt="V4 双模型定价 vs 物理成本底线" loading="lazy" decoding="async" width="2250" height="2030" srcset="/media/articles/inference-pricing-physics-floor/image.locsic-d66120c934c8cef3-640.webp 640w, /media/articles/inference-pricing-physics-floor/image.locsic-d66120c934c8cef3-960.webp 960w, /media/articles/inference-pricing-physics-floor/image.locsic-d66120c934c8cef3-1440.webp 1440w, /media/articles/inference-pricing-physics-floor/fig1-pricing-batch.png 2250w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>V4 双模型定价 vs 物理成本底线</figcaption></figure>
+<h2 id="article-section-4">双线索倒推：Flash 和 Pro 各自的物理指标</h2>
+<h3 id="article-section-5">GPU 小时成本（中国自建数据中心）</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>估算</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬件折旧</td>
+<td>H100/H800 级 ~$25K/GPU，4 年直线</td>
+</tr>
+<tr>
+<td>功耗 + 电费</td>
+<td>700W × ¥0.5/kWh</td>
+</tr>
+<tr>
+<td>设施（PUE 1.3-1.5）</td>
+<td>硬件成本 40%</td>
+</tr>
+<tr>
+<td><strong>小时成本</strong></td>
+<td><strong>¥20-33/hr</strong>（自建到公有云采购价）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-6">两档毛利基线下的所需吞吐</h3>
+<p>OpenCode CEO 的 "6 倍加价" 说法意味着 ~83% 毛利率。与 70% 基线交叉验证：</p>
+<p><strong>V4-Flash（2 元/M）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>毛利假设</th>
+<th>成本线</th>
+<th>GPU 预算（60% TCO）</th>
+<th>¥33/hr 所需吞吐</th>
+<th>¥20/hr 所需吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70%（保守基线）</td>
+<td>0.60 元/M</td>
+<td>0.36 元/M</td>
+<td><strong>25,470 tok/s</strong></td>
+<td><strong>15,430 tok/s</strong></td>
+</tr>
+<tr>
+<td>83%（OpenCode CEO 口径）</td>
+<td>0.33 元/M</td>
+<td>0.20 元/M</td>
+<td><strong>46,250 tok/s</strong></td>
+<td><strong>28,000 tok/s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>V4-Pro（6 元/M）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>毛利假设</th>
+<th>成本线</th>
+<th>GPU 预算（60% TCO）</th>
+<th>¥33/hr 所需吞吐</th>
+<th>¥20/hr 所需吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>70%（保守基线）</td>
+<td>1.80 元/M</td>
+<td>1.08 元/M</td>
+<td><strong>8,490 tok/s</strong></td>
+<td><strong>5,140 tok/s</strong></td>
+</tr>
+<tr>
+<td>83%（OpenCode CEO 口径）</td>
+<td>1.00 元/M</td>
+<td>0.60 元/M</td>
+<td><strong>15,400 tok/s</strong></td>
+<td><strong>9,330 tok/s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>下文先以 70% 毛利保守基线推演，再在 batch 逐档经济表中标注 83% 毛利的对应位置。</p>
+<h2 id="article-section-7">V4 能达到这些吞吐吗？</h2>
+<h3 id="article-section-8">单请求 roofline 对比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>指标</th>
+<th>V4-Flash</th>
+<th>V4-Pro</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>激活参数（FP8，1 byte/param）</td>
+<td>13 GB</td>
+<td>49 GB</td>
+</tr>
+<tr>
+<td>H100 decode 上限（3.35 TB/s）</td>
+<td><strong>257.7 tok/s</strong></td>
+<td><strong>68.4 tok/s</strong></td>
+</tr>
+<tr>
+<td>H200 decode 上限（4.8 TB/s）</td>
+<td><strong>369.2 tok/s</strong></td>
+<td><strong>98.0 tok/s</strong></td>
+</tr>
+<tr>
+<td>4K 上下文 KV cache</td>
+<td>~25 KB（7% of V3.2）</td>
+<td>~36 KB（10% of V3.2）</td>
+</tr>
+</tbody>
+</table></div>
+<p>Flash 的单请求速度是 Pro 的 <strong>3.77 倍</strong>——和定价的 3 倍比例高度吻合。</p>
+<h3 id="article-section-9">KV cache 容量约束——在两个模型上都几乎消失</h3>
+<p>V4 Hybrid Attention 的 KV cache 压缩效果（基于 V3.2 MLA ~90 bytes/token 推算）：</p>
+<ul>
+<li>V4-Pro：~9 bytes/token（V3.2 的 10%）</li>
+<li>V4-Flash：~6.3 bytes/token（V3.2 的 7%）</li>
+</ul>
+<p>80GB HBM 减去激活权重后的剩余空间：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>激活权重占用</th>
+<th>HBM 剩余</th>
+<th>4K 上下文理论可容纳请求数</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V4-Flash</td>
+<td>13 GB</td>
+<td>67 GB</td>
+<td><strong>268 万</strong>（25 KB/请求）</td>
+</tr>
+<tr>
+<td>V4-Pro</td>
+<td>49 GB</td>
+<td>31 GB</td>
+<td><strong>86 万</strong>（36 KB/请求）</td>
+</tr>
+</tbody>
+</table></div>
+<p>KV cache 容量约束在两个模型上实质消失了——batch 不再被 HBM 容量钉死，而是被推理引擎调度能力和网络带宽钉死。</p>
+<blockquote>
+<p><strong>一手验证：</strong> DeepSeek 的三级存储调度不是定价反推的推测。2026 年 2 月发表的 DualPath 论文（联手清华、北大）确认：在 660B 规模的生产模型上，Agent 场景的 KV-Cache 命中率超过 95%，<strong>存储 I/O 带宽（而非计算）已成为推理瓶颈</strong>。DualPath 重新设计了存储到预填充/解码引擎的双路径加载，离线吞吐提升 1.87×，在线提升 1.96×。DeepSeek 开源的 3FS 分布式文件系统（专为 AI 训练/推理设计）是这套存储基础设施的公开组件。</p>
+</blockquote>
+<h3 id="article-section-10">实际 batch 的限制因素</h3>
+<p>KV cache 不再是瓶颈，什么限制 batch？三个因素：</p>
+<ol>
+<li><strong>推理引擎调度 overhead</strong>：vLLM/SGLang 的 block manager 在 batch &gt;500 时 overhead 显著上升</li>
+<li><strong>网络带宽（PD 分离架构下）</strong>：prefill 和 decode 节点间 KV cache 传输受网卡带宽限制</li>
+<li><strong>尾延迟</strong>：batch 越大，最慢请求拖住整个 batch 的步进延迟</li>
+</ol>
+<h2 id="article-section-11">Batch 逐档经济表：Flash 和 Pro 的对比</h2>
+<p>这是理解推理定价的关键。下表逐档推演两个模型在 H100 上的 batch 经济性：</p>
+<p><strong>前置参数：</strong> FP8 量化，MTP 1.8× 加速，GPU 成本 ¥33/hr，TP=8 后单请求有效速度约为 roofline 的 78%（估算：MoE all-to-all 通信 + MTP 投采失败率 + 调度 overhead ≈ 22% 损失，与 vLLM/SGLang 生产系统实测一致）。</p>
+<h3 id="article-section-12">V4-Flash Batch 逐档（有效 decode ~200 tok/s）</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Batch</th>
+<th>KV cache 介质</th>
+<th>单步延迟</th>
+<th>单 GPU tok/s（含 MTP）</th>
+<th>每小时产出</th>
+<th>成本/M</th>
+<th>70%毛利底线</th>
+<th>83%毛利底线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>纯 HBM</td>
+<td>~4ms</td>
+<td>2,880</td>
+<td>10.4M</td>
+<td>3.17 元</td>
+<td><strong>10.6 元</strong></td>
+<td>18.6 元</td>
+</tr>
+<tr>
+<td>16</td>
+<td>纯 HBM</td>
+<td>~6ms</td>
+<td>5,760</td>
+<td>20.7M</td>
+<td>1.59 元</td>
+<td><strong>5.30 元</strong></td>
+<td>9.35 元</td>
+</tr>
+<tr>
+<td>32</td>
+<td>HBM + DRAM</td>
+<td>~12ms</td>
+<td>11,520</td>
+<td>41.5M</td>
+<td>0.80 元</td>
+<td><strong>2.65 元</strong></td>
+<td>4.67 元</td>
+</tr>
+<tr>
+<td>64</td>
+<td>三级存储</td>
+<td>~20ms</td>
+<td>21,700¹</td>
+<td>78.1M</td>
+<td>0.42 元</td>
+<td><strong>1.41 元</strong></td>
+<td>2.49 元</td>
+</tr>
+<tr>
+<td>100</td>
+<td>三级存储</td>
+<td>~35ms</td>
+<td>36,000</td>
+<td>129.6M</td>
+<td>0.25 元</td>
+<td><strong>0.85 元</strong></td>
+<td>1.50 元</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>¹ Batch 64 理论值 64×200×1.8 = 23,040，实际 21,700 含 ~6% 调度 overhead（block manager + MoE all-to-all 通信尾延迟）。</p>
+</blockquote>
+<h3 id="article-section-13">V4-Pro Batch 逐档（有效 decode ~53 tok/s）</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Batch</th>
+<th>KV cache 介质</th>
+<th>单步延迟</th>
+<th>单 GPU tok/s（含 MTP）</th>
+<th>每小时产出</th>
+<th>成本/M</th>
+<th>70%毛利底线</th>
+<th>83%毛利底线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8</td>
+<td>纯 HBM</td>
+<td>~15ms</td>
+<td>763</td>
+<td>2.7M</td>
+<td>12.2 元</td>
+<td><strong>40.7 元</strong></td>
+<td>71.8 元</td>
+</tr>
+<tr>
+<td>16</td>
+<td>纯 HBM</td>
+<td>~22ms</td>
+<td>1,526</td>
+<td>5.5M</td>
+<td>6.0 元</td>
+<td><strong>20.0 元</strong></td>
+<td>35.3 元</td>
+</tr>
+<tr>
+<td>32</td>
+<td>HBM + DRAM</td>
+<td>~40ms</td>
+<td>3,053</td>
+<td>11.0M</td>
+<td>3.0 元</td>
+<td><strong>10.0 元</strong></td>
+<td>17.6 元</td>
+</tr>
+<tr>
+<td>64</td>
+<td>三级存储</td>
+<td>~60ms</td>
+<td>5,800</td>
+<td>20.9M</td>
+<td>1.58 元</td>
+<td><strong>5.27 元</strong></td>
+<td>9.29 元</td>
+</tr>
+<tr>
+<td>100</td>
+<td>三级存储</td>
+<td>~90ms</td>
+<td>9,540</td>
+<td>34.3M</td>
+<td>0.96 元</td>
+<td><strong>3.20 元</strong></td>
+<td>5.65 元</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-14">读法</h3>
+<p><strong>Flash（70% 毛利基线）：</strong> 盈亏平衡点在 batch 32 附近。batch 64+ 时利润充分。</p>
+<p><strong>Flash（83% 毛利 = OpenCode CEO 口径）：</strong> 盈亏平衡点上移到 batch 48-64 之间。当前售价 2 元对应 batch ~80 的水平——这恰好是 DeepSeek 生产系统的典型运行区间（DualPath 论文披露 Agent 场景 95%+ KV-Cache 命中率意味着高 batch 运行）。<strong>OpenCode CEO 的 "6 倍利润" 说法与 batch ~80 的计算完全一致。</strong></p>
+<p><strong>Pro（70% 毛利基线）：</strong> 盈亏平衡点在 batch 16-32 之间。batch 64+ 时利润空间打开。</p>
+<p><strong>Pro（83% 毛利）：</strong> 需要 batch 32+。Pro 的延迟更高（batch 100 时 ~90ms vs Flash ~35ms），适合吞吐场景而非交互场景。</p>
+<p><strong>交叉点分析：</strong> batch 64 时，Flash 每 GPU 每小时产出 78.1M token、Pro 产出 20.9M token——Flash 吞吐是 Pro 的 3.7 倍。但 Pro 售价是 Flash 的 3 倍。<strong>单位 GPU 的收入 Flash 略高于 Pro</strong>（156 元 vs 125 元），说明 Flash 对 DeepSeek 的单位 GPU 经济更友好——这也解释了为什么 Flash 定价更激进。</p>
+<blockquote>
+<p><strong>DeepSeek DualPath 论文的印证：</strong> Agent 场景 95%+ KV-Cache 命中率意味着大部分生产请求在 batch 64+ 水平运作。论文中 660B 模型（介于 V4-Flash 284B 和 V4-Pro 1.6T 之间）的实测数据确认了这个 batch 区间的可行性。</p>
+</blockquote>
+<h2 id="article-section-15">那 DeepSeek 为什么涨价？</h2>
+<p>如果两个模型的单位推理都赚钱，涨价的原因是什么？</p>
+<p><strong>容量瓶颈，不是成本瓶颈。</strong></p>
+<p>8 月 4 日 V4 Flash API 因"前所未有的访问量"出现性能下降。原因链条：</p>
+<ol>
+<li>需求暴涨（OpenCode 平台单日 8 万亿 token）→ 集群满载</li>
+<li>排队请求堆积 → 推理引擎被迫降低 batch → 有效吞吐下降</li>
+<li>吞吐下降 → 更多排队 → 用户感知延迟和错误率上升</li>
+<li><strong>涨价是压缩需求的手段，不是因为单位推理亏钱</strong></li>
+</ol>
+<p>跟电力市场的逻辑一样：高峰时段电价翻倍不是因为发电成本翻倍，是因为发电机全部满载、边际成本变成"建新发电机的折旧"。</p>
+<p><strong>涨价幅度预测：</strong> 涨到需求回落到集群承载力以内就够了。考虑到 V4 Flash 当前周调用量 7.22 万亿 token（全球第一），需求弹性较低——预估 Flash 均衡价 <strong>4-6 元/M</strong>（涨幅 100-200%），Pro 相应上浮。</p>
+<h2 id="article-section-16">53 倍差距的物理拆解</h2>
+<p>同样方法倒推 Claude Sonnet 5（$15/M ≈ 107 元/M）：</p>
+<ul>
+<li>70% 毛利 → GPU 预算 19 元/M → 所需吞吐 <strong>482 tok/s/GPU</strong></li>
+<li>Dense 架构（推测 100B+ 参数全激活），batch 受 KV cache 容量钉死在个位数</li>
+<li>聚合约 400-500 tok/s——刚好</li>
+</ul>
+<h3 id="article-section-17">两个比较维度</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>比较</th>
+<th>定价倍数</th>
+<th>物理因素（见下文分解）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude vs V4-Flash（107÷2 = <strong>53×</strong>）</td>
+<td>~50-70×</td>
+<td>三个独立维度组合</td>
+</tr>
+<tr>
+<td>Claude vs V4-Pro（107÷6 = <strong>18×</strong>）</td>
+<td>~15-25×</td>
+<td>同框架，Pro 各因子较小</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>因子分解到 53× 的组合逻辑（这些因子不是全部叠乘——有些是互斥的）：</strong></p>
+<p>Flash vs Claude 的 53× 差距来自三个独立的物理维度：</p>
+<ol>
+<li><strong>Per-token 计算效率差（叠乘）</strong>：激活参数 100B+ vs 13B = 7.7× × MTP 1.8× = <strong>~14×</strong>。同一 batch 下 Flash 每 token 所需 HBM 带宽比 Claude 少 14 倍。假设 Claude 以 BF16 推理，FP8 带来额外 ~1.5× 加速，此因子合计 ~21×。</li>
+<li><strong>有效 batch 差（独立维度，不与因子 1 简单叠乘）</strong>：KV cache 压缩允许 Flash 跑 batch ~80+，Dense + 标准 MHA 的 Claude batch 钉死在 2-8。有效 batch 差约 <strong>10-40×</strong>。</li>
+<li><strong>地理成本（小因子，叠乘）</strong>：中国电费/自建数据中心 vs 美国云 = ~1.5×（Claude 推理用美国云 H100/H200，DeepSeek 自建数据中心用 H800/昇腾 950PR，电费 ~¥0.5/kWh）。</li>
+</ol>
+<p>组合方式：因子 1（~21×）× 因子 3（~1.5×）= ~31× 的 per-token 计算成本差。再乘因子 2（batch 差 10-40×）会得到理论叠乘 ~300-1200×——但 batch 差和 per-token 差不是完全独立的（高 batch 的调度 overhead 递减、尾延迟增长），需打强耦合折扣。合理估计：<strong>~50-70× 的总差距</strong>，与实际 53× 吻合。</p>
+<p>Pro vs Claude 的 18× 同理：因子 1 = 2.0× × 1.8× × 1.5× = ~5.4×；因子 2 = ~5-8×（Pro batch ~32-64 vs Claude 2-8）；因子 3 = 1.5×。组合后 ~15-25×。</p>
+<p><strong>关键发现：Claude vs Pro 的差距只有 18 倍，且物理因素可以完全解释。</strong> 真正"不可思议"的便宜是 Flash（53 倍），不是 Pro。DeepSeek 的双模型策略实质上覆盖了两个价位：Pro 与 Claude/GPT 的差距是"合理物理差距"，Flash 则把物理效率推到极致后多出了一个数量级的定价空间。</p>
+<p><strong>物理因素占绝对主导。</strong> 这不是"DeepSeek 在补贴"，是"V4 架构在物理上更高效"。Claude 的 $15/M 也不是纯品牌溢价——dense 架构的物理底线就在那个位置。</p>
+<h2 id="article-section-18">对 Muse Code 的含义</h2>
+<p>Muse Code $0.20/M（≈1.4 元/M）。倒推 70% 毛利所需吞吐 = <strong>36,670 tok/s/GPU</strong>。</p>
+<p>V4-Flash 在 batch=100 时已达 36,000 tok/s/GPU。如果 Muse Spark 1.2 的架构效率接近 V4-Flash（13B 级激活 + 类似 KV 压缩），$0.20/M <strong>在物理上可达</strong>。</p>
+<p>关键问题：Muse Spark 1.2 的架构到底是什么？Meta 有三条路径：</p>
+<ol>
+<li>架构接近 V4-Flash 级别（13B 激活 + 激进 KV 压缩）→ 物理可持续</li>
+<li>架构常规（37B+ 激活）→ 不可持续，需靠数据补贴</li>
+<li>MTIA 自研芯片进一步压低成本 → 更宽裕</li>
+</ol>
+<h2 id="article-section-19">预判</h2>
+<ol>
+<li>
+<p><strong>V4-Flash 涨价后均衡价 4-6 元/M。</strong> 驱动力是需求管理而非单位成本。涨价后毛利极高（85%+），但这是供需平衡价。</p>
+</li>
+<li>
+<p><strong>V4 双模型的定价精确追踪激活参数比例。</strong> Flash 13B → 2 元，Pro 49B → 6 元，比例 3.75× 映射到定价 3×。OpenCode CEO 的 "6 倍利润" 说法指向 ~83% 毛利率，对应 batch ~80 的运行水平——与 DeepSeek 生产系统实测数据吻合。未来如果出现更激进的小激活模型（5B 级），物理底线允许定价到 <strong>0.5 元/M 以下</strong>。</p>
+</li>
+<li>
+<p><strong>Claude 12 个月内转向稀疏激活。</strong> Dense 架构的利润空间正在被竞争压缩。如果 Claude 转向类似 V4-Pro 的 49B 激活 + Hybrid Attention，物理底线可降到 $2-3/M。</p>
+</li>
+<li>
+<p><strong>下一代推理竞争的焦点是 KV cache 压缩。</strong> V4-Flash 已把 KV cache 压到 V3.2 的 7%。继续压缩的技术空间（CSA 稀疏选择、Engram 查找、KV 差分编码）是下一个数量级的来源。</p>
+</li>
+<li>
+<p><strong>验证节点：</strong></p>
+<ul>
+<li>DeepSeek 涨价幅度。Flash 4-6 元 → 验证需求管理假设。</li>
+<li>V4 开源后 SGLang/vLLM 社区实测吞吐。单 GPU 聚合 &gt;15,000 tok/s（Flash）/ &gt;5,000 tok/s（Pro）→ 验证本文推算。</li>
+<li>Anthropic 2026 Q4 是否发布稀疏激活模型。</li>
+<li>Meta 是否在 6 个月内调整 Muse Code 定价。</li>
+</ul>
+</li>
+</ol>
+<blockquote>
+<p><strong>后续验证（2026-08-11）：</strong> 本文从物理成本倒推推理定价的分析框架已被 FMS 2026 数据佐证——Micron 确认内存占 AI 服务器系统价值已接近 50%，推理成本的主要变量正从 GPU 算力转向内存和存储带宽。详见<a href="/zh/thinking/fms-2026-storage-hierarchy/" rel="noopener noreferrer">《FMS 2026：存储层级正在长出新的一层》</a>。</p>
+</blockquote>
+<hr />
+<p><em>声明：DeepSeek V4 定价来自官网公开信息（2026-08-08）。架构数据来自 V4 技术报告（2026-04 开源，55 页）。GPU TCO 为行业估算。Claude 架构参数为推测。70% 毛利为保守分析基线，83% 毛利参考 OpenCode CEO Dax Raad 2026 年 8 月 X/Twitter 公开帖文。不构成投资建议。数据截止 2026 年 8 月 8 日。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/inference-pricing-physics-floor/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/inference-pricing-physics-floor/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《推理定价拆解：一个 Token 的物理成本》，Locsic，2026-08-08，https://locsic.com/zh/thinking/inference-pricing-physics-floor/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《推理定价拆解：一个 Token 的物理成本》，Locsic，2026-08-08，https://locsic.com/zh/thinking/inference-pricing-physics-floor/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kv-cache-scheduling-7-percent/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>90 分钟阅读</span></span>
+                <strong>KV Cache 调度工程：当压缩到 7% 之后</strong>
+                <em>V4 Flash CSA+HCA 架构级冷热分级，策略对比基准，端到端案例 8×H100，差分编码前瞻。FMS 2026 硬件层验证已加入。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepinfer-architecture-performance-economics-production/">
+                <span class="related-card-meta"><time datetime="2026-10-23">2026-10-23</time><span>90 分钟阅读</span></span>
+                <strong>DeepInfer 深度解析：DeepSeek 如何把模型、缓存与调度一起设计成 Token 工厂</strong>
+                <em>从 DeepSeek 开源代码与官方技术报告出发，拆解 CED、CSA2、SWA 有界回放、Wide-EP、DSSpark 和异步调度，核查性能口径与推理经济性，并给出构建生产级服务的扩展接口、验证门槛及选型建议。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/maas-token-distribution-business/">
+                <span class="related-card-meta"><time datetime="2026-06-16">2026-06-16</time><span>27 分钟阅读</span></span>
+                <strong>Token 分发时代：MaaS 服务模式与商业解剖</strong>
+                <em>中国 MaaS 市场保本线 5-7 元/百万 token，主流厂商定价普遍压在保本线以下。四种服务模式（直营/云生态/聚合路由/平台）如何共存？三条竞争路径各自的优劣与天花板。杰文斯悖论贯穿全文。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsec-agent-training-sandbox/">
+                <span class="related-card-meta"><time datetime="2026-09-29">2026-09-29</time><span>49 分钟阅读</span></span>
+                <strong>DeepSeek DSec：每天服务约 300 万个沙盒的训练基础设施</strong>
+                <em>DeepSeek 的 DSec 每天服务约 300 万个沙盒，让 Agent 在真实环境中执行训练任务。本文拆解它如何用独立环境层和按需读取减少准备开销，用内存共享与回收、CPU 调度承载大量会话，并在 GPU 作业被抢占后保留执行进度。公开实验验证了部分机制的收益，但尚不足以确定环境与 GPU 的配比。判断这类平台的价值，还要看有效训练轨迹的供给、恢复开销和整体成本。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/memory-architecture-efficiency-limit/"><span>上一篇</span><strong>模型记忆架构的效率极限：从 MLA 到 CSA+HCA</strong></a><a href="/zh/thinking/meta-muse-code-runtime/"><span>下一篇</span><strong>当 Agent 学会不忘记：Meta Muse Code 的运行时哲学</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI推理</span><span class="tag">Token经济学</span><span class="tag">DeepSeek</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>推理定价的物理底线：一个 Token 到底值多少钱</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>基线：V4 双模型官方定价</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>V4 架构：技术报告的关键数字</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>双线索倒推：Flash 和 Pro 各自的物理指标</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>GPU 小时成本（中国自建数据中心）</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>两档毛利基线下的所需吞吐</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>V4 能达到这些吞吐吗？</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>单请求 roofline 对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>KV cache 容量约束——在两个模型上都几乎消失</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>实际 batch 的限制因素</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Batch 逐档经济表：Flash 和 Pro 的对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>V4-Flash Batch 逐档（有效 decode ~200 tok/s）</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>V4-Pro Batch 逐档（有效 decode ~53 tok/s）</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>读法</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>那 DeepSeek 为什么涨价？</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>53 倍差距的物理拆解</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>两个比较维度</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>对 Muse Code 的含义</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>预判</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

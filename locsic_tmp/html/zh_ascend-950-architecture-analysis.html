@@ -1,0 +1,2284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>昇腾 950：华为 AI 芯片的第三条路 — Locsic</title>
+  <meta name="description" content="按架构师报告校准：B300 36PFLOPS dense FP8、新增 SLA-safe EP 粒度配置表、高利用率下 B300 全面更优、950DT 打平临界值 $1.1-1.3/NPU-hour。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="昇腾 950：华为 AI 芯片的第三条路 — Locsic" />
+  <meta property="og:description" content="按架构师报告校准：B300 36PFLOPS dense FP8、新增 SLA-safe EP 粒度配置表、高利用率下 B300 全面更优、950DT 打平临界值 $1.1-1.3/NPU-hour。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Huawei" />
+  <meta property="article:tag" content="Ascend" />
+  <meta property="article:tag" content="NPU" />
+  <meta property="article:tag" content="SuperPod" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="CompetitiveAnalysis" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="昇腾 950：华为 AI 芯片的第三条路 — Locsic" />
+  <meta name="twitter:description" content="按架构师报告校准：B300 36PFLOPS dense FP8、新增 SLA-safe EP 粒度配置表、高利用率下 B300 全面更优、950DT 打平临界值 $1.1-1.3/NPU-hour。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ascend-950-architecture-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ascend-950-architecture-analysis/"},"headline":"昇腾 950：华为 AI 芯片的第三条路","description":"按架构师报告校准：B300 36PFLOPS dense FP8、新增 SLA-safe EP 粒度配置表、高利用率下 B300 全面更优、950DT 打平临界值 $1.1-1.3/NPU-hour。","image":["https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-02.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-cube.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-precision.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-03.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-hif8.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-cv-fusion.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-nddma.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-04.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-sync.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/wp-fig-supernode.jpg","https://locsic.com/media/articles/ascend-950-architecture-analysis/01-chip-timeline.svg","https://locsic.com/media/articles/ascend-950-architecture-analysis/12-hif8-precision.svg","https://locsic.com/media/articles/ascend-950-architecture-analysis/05-five-layer-interconnect.svg","https://locsic.com/media/articles/ascend-950-architecture-analysis/13-ub-protocol-stack.svg","https://locsic.com/media/articles/ascend-950-architecture-analysis/10-product-roadmap.svg"],"inLanguage":"zh-CN","keywords":"AI, Huawei, Ascend, NPU, SuperPod, DeepSeek, CompetitiveAnalysis, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://comentropy.org/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ascend-950-architecture-analysis/","datePublished":"2026-05-23T05:09:25.645Z","dateModified":"2026-05-23T09:58:35.680Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"昇腾 950：华为 AI 芯片的第三条路","item":"https://locsic.com/zh/thinking/ascend-950-architecture-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ascend-950-architecture-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ascend-950-architecture-analysis/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ascend-950-architecture-analysis/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">昇腾 950：华为 AI 芯片的第三条路</h1>
+        <p class="detail-summary js-detail-summary">按架构师报告校准：B300 36PFLOPS dense FP8、新增 SLA-safe EP 粒度配置表、高利用率下 B300 全面更优、950DT 打平临界值 $1.1-1.3/NPU-hour。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-23</span><span>思考</span><span>55 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="9644013ac5e5f7804b890cc8875c76d1de7f4377bd18bfe5c6bffc18149f2457"><blockquote>
+<p>2026 年 5 月 | 基于华为《昇腾 950 NPU 架构白皮书》及公开信息的竞争力分析
+本文不是白皮书搬运。白皮书规格数据作为论据嵌入分析，完整规格表见附录。</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">一、核心论点</h2>
+<p>昇腾 950 单卡 FP8 算力只有 NVIDIA B300 的 <strong>23%</strong>（FP4 只有 <strong>15%</strong>）。</p>
+<p>这个数字看起来不值得讨论。但它的互联带宽<strong>反超 12%</strong>（2016 vs 1800 GB/s），超节点 Scale-Up 上限是 NVL72 的 <strong>114 倍</strong>（8192 vs 72 卡），集群最大规模<strong>超过 128K 卡</strong>。</p>
+<p>华为不是在追赶 B300。它在赌一件事：<strong>AI 模型的瓶颈正在从"单卡算力"转向"卡间通信"</strong>。MoE（混合专家）架构让每个 Token 只激活一小部分参数，跨专家的 All-to-All 通信成为训练和推理的真正瓶颈。华为赌的就是这个转折点。</p>
+<p>如果赌对了——MoE 和稀疏化继续深化——系统级互联优势的价值会持续放大。如果赌错了——稠密模型回归或算法突破降低了通信需求——单卡算力的结构性差距将长期存在。</p>
+<p>本文从五个维度展开论证：<strong>华为赌了什么（二章）、怎么实现（三/四章）、值不值（五章）、对手怎么打（六章）、迁移怎么做（七章）</strong>。</p>
+<hr />
+<h2 id="article-section-2">二、两条路线：华为 vs NVIDIA</h2>
+<h3 id="article-section-3">2.1 封装创新 vs 制程追赶</h3>
+<p>950 的核心架构决策是 <strong>Chiplet UMA</strong>：2 个 AI Die + 2 个 IO Die 合封，通过 D2D Clink 互联，对外呈现为单一地址空间。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/01-chip-timeline.svg" alt="芯片三代演进时间线" loading="lazy" decoding="async" width="900" height="320" /><figcaption>芯片三代演进时间线</figcaption></figure>
+<p>这不是临时方案。华为在制程被限制的条件下，选择了一条和 NVIDIA 单 Die + HBM3e 截然不同的路线：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>华为路线</th>
+<th>NVIDIA 路线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心策略</td>
+<td>封装创新弥补制程差距</td>
+<td>制程领先 → 单 Die 极致性能</td>
+</tr>
+<tr>
+<td>芯片架构</td>
+<td>Chiplet: 2×AI Die + 2×IO Die</td>
+<td>单 Die（Blackwell）</td>
+</tr>
+<tr>
+<td>内存方案</td>
+<td>自研 HiBL/HiZQ</td>
+<td>HBM3e（三星/SK海力士）</td>
+</tr>
+<tr>
+<td>互联策略</td>
+<td>开放协议 UB 2.0 + 全栈自研</td>
+<td>NVLink 5.0（封闭）</td>
+</tr>
+<tr>
+<td>扩展上限</td>
+<td>8192 卡超节点</td>
+<td>72 卡 NVL72</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>赌注的本质：封装和互联的进步速度，能否快到弥补制程代差？</strong></p>
+<p>封装侧进展可信——Chiplet UMA 的 Die 间延迟足够低，72 Lane HiLink SerDes × 112Gbps 提供 2016 GB/s 双向带宽。但风险同样明显：</p>
+<ul>
+<li><strong>Die 面积利用率</strong>：D2D 互联占用 Die 面积，这部分在单 Die 方案中可用于计算</li>
+<li><strong>合封良率</strong>：4-Die 合封良率随 Die 数量指数增长</li>
+<li><strong>功耗开销</strong>：Die 间通信有额外功耗，950 满配 ~600W（vs B300 ~1400W，但算力只有 23%）</li>
+</ul>
+<p><strong>判断</strong>：封装路线是当前制裁条件下的最优解，但是<strong>有天花板的选择</strong>。如果制程限制长期存在，华为需要在"天花板到来之前"通过互联和系统级创新建立足够深的护城河。</p>
+<h3 id="article-section-4">2.2 互联反超：MoE 时代的结构性转折</h3>
+<p><strong>2016 GB/s vs 1800 GB/s</strong>——这是 950 规格表中最值得关注的数字。</p>
+<p>为什么？因为 AI 模型的架构演化正在改变"什么才是瓶颈"。</p>
+<p><strong>MoE 之前</strong>（GPT-4 稠密模型时代）：训练和推理的主要瓶颈是单卡矩阵乘法算力。NVIDIA 的单 Die 极致路线完美匹配这个需求。</p>
+<p><strong>MoE 之后</strong>（DeepSeek V4、盘古 Ultra MoE）：每个 Token 只激活 3-5% 的参数，但需要跨所有专家做 All-to-All 通信。通信量随专家数和并行度急剧上升。在这个场景下：</p>
+<ul>
+<li><strong>UB On Chip Switch</strong>：IO Die 内 9 个 Port 可独立转发，<strong>不进入计算 Die，不占用 DRAM 带宽</strong></li>
+<li><strong>CCU 硬化集合通信</strong>：AllReduce / AllGather / All-to-All 都有专用硬件加速，不占用 AI Core 算力</li>
+<li><strong>UB Memory Load/Store 语义</strong>：小规模通信可以直接用同步访存，对 MoE Token 路由特别有利——数据量小但延迟敏感</li>
+</ul>
+<p><strong>另一面</strong>：NVIDIA 不是没有应对。NVL72 把 72 卡做成一个 NVLink 域，GB300 NVL4 用 Grace CPU + 4 个 B300 组成共享内存节点。NVIDIA 的思路是"系统级也做创新，但不改变单 Die 优先的根本路线"。两者的区别是：华为的 Scale-Up 上限是 <strong>8192 卡</strong>，NVIDIA 是 <strong>72 卡</strong>——差了两个数量级。</p>
+<p><strong>判断</strong>：互联反超不是单点优势，是对 AI 模型演化方向的系统性押注。窗口期有限——NVIDIA 正在通过 NVL72 / NVL576 缩小差距。</p>
+<h3 id="article-section-5">2.3 自研 HBM：被逼出来的供应链方案</h3>
+<p>950 的另一个关键赌注是<strong>自研内存</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>模块</th>
+<th>单卡容量</th>
+<th>单卡带宽</th>
+<th>定位</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>950PR</strong></td>
+<td>8×HiBL 1.0</td>
+<td>128 / 112 GB</td>
+<td>1.6 / 1.4 TB/s</td>
+<td>推理优先</td>
+</tr>
+<tr>
+<td><strong>950DT</strong></td>
+<td>4×HiZQ 2.0</td>
+<td>144 / 96 GB</td>
+<td>4 TB/s</td>
+<td>训练+推理</td>
+</tr>
+</tbody>
+</table></div>
+<p>对比 B300 的 288 GB HBM3e / 8 TB/s 带宽，950DT 带宽只有 <strong>50%</strong>，容量只有 <strong>50%</strong>。</p>
+<p><strong>为什么 950PR 用 8 个模块而 950DT 只用 4 个？</strong> HiBL 是低成本方案，单模块带宽低，需要更多模块并行才能达到 1.6 TB/s。HiZQ 是高性能方案，4 个模块就能做到 4 TB/s。</p>
+<p><strong>判断</strong>：自研 HBM 是出口管制下的被迫选择。短期内是供应链安全方案，但带宽差距（4 vs 8 TB/s）会持续制约单卡性能。华为需要自研 HBM 的迭代速度跟得上 JEDEC 标准，否则差距越拉越大。</p>
+<h3 id="article-section-6">2.4 规格对比卡片</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Ascend 950DT</th>
+<th>NVIDIA B300</th>
+<th>比值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP8 算力</td>
+<td>1034 TFLOPS</td>
+<td>4500 TFLOPS</td>
+<td>0.23×</td>
+</tr>
+<tr>
+<td>FP4 算力</td>
+<td>2007 TFLOPS</td>
+<td>13,125 TFLOPS</td>
+<td>0.15×</td>
+</tr>
+<tr>
+<td>BF16 算力</td>
+<td>547 TFLOPS</td>
+<td>2250 TFLOPS</td>
+<td>0.24×</td>
+</tr>
+<tr>
+<td>HBM 容量</td>
+<td>144 GB (HiZQ)</td>
+<td>288 GB (HBM3e)</td>
+<td>0.5×</td>
+</tr>
+<tr>
+<td>内存带宽</td>
+<td>4 TB/s</td>
+<td>8 TB/s</td>
+<td>0.5×</td>
+</tr>
+<tr>
+<td><strong>互联带宽</strong></td>
+<td><strong>2016 GB/s</strong></td>
+<td><strong>1800 GB/s</strong></td>
+<td><strong>1.12×</strong></td>
+</tr>
+<tr>
+<td>L2 Cache</td>
+<td>128 MB</td>
+<td>~32 MB</td>
+<td>4×</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>~600W</td>
+<td>~1400W</td>
+<td>0.43×</td>
+</tr>
+<tr>
+<td>FP8/W</td>
+<td>~1.72 TFLOPS/W</td>
+<td>~3.21 TFLOPS/W</td>
+<td>0.54×</td>
+</tr>
+</tbody>
+</table></div>
+<p>完整规格表见附录 A。</p>
+<hr />
+<h2 id="article-section-7">三、950 架构及技术详细分析</h2>
+<blockquote>
+<p>本章深入拆解 950 的芯片架构。关注商业判断的读者可以跳过，直接进入第四章。</p>
+</blockquote>
+<h3 id="article-section-8">3.1 Chiplet UMA：2+2 合封的工程实现</h3>
+<p>950 的物理架构是 <strong>2×AI Die + 2×IO Die + Memory 模块</strong>，通过 D2D Clink 合封为统一地址空间。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg" alt="昇腾 950 芯片架构总示意图 — 白皮书图 3-1" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>昇腾 950 芯片架构总示意图 — 白皮书图 3-1</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 3-1</em></p>
+<p>两个 AI Die 各自承载一半的 AI 子系统，通过 IO Die 的 HiLink SerDes 对外通信。IO Die 同时承担 UB 协议处理、On Chip Switch 转发、PCIe 控制器等 IO 功能，<strong>不占用 AI Die 的计算资源</strong>。</p>
+<p>950PR 和 950DT 的差异仅在 Memory 模块：PR 配 8 个 HiBL 1.0（低成本、高容量），DT 配 4 个 HiZQ 2.0（高带宽）。</p>
+<h3 id="article-section-9">3.2 第三代 DaVinci：AI Core 架构</h3>
+<p>每个 AI 子系统包含 <strong>1 个 Cube Core + 2 个 Vector Core</strong>。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-02.jpg" alt="AI Core 架构及 SRAM 示意图 — 白皮书图 4-1" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-02.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Core 架构及 SRAM 示意图 — 白皮书图 4-1</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-1</em></p>
+<h4>3.2.1 Cube Core（张量计算）</h4>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-cube.jpg" alt="Cube Core 处理架构示意图 — 白皮书图 4-2" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-cube.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cube Core 处理架构示意图 — 白皮书图 4-2</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-2</em></p>
+<p>新增精度格式：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>格式</th>
+<th>相对 BF16 算力</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MXFP4</td>
+<td><strong>4×</strong></td>
+<td>算力跃升最大</td>
+</tr>
+<tr>
+<td>HiF8 / MXFP8 / FP8</td>
+<td><strong>2×</strong></td>
+<td>三种 8-bit 格式共享同一算力档位</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>2×</td>
+<td>整数张量计算</td>
+</tr>
+<tr>
+<td>BF16 / FP16</td>
+<td>1×（基准）</td>
+<td>传统浮点</td>
+</tr>
+<tr>
+<td>TF32</td>
+<td>0.5×</td>
+<td>兼容性格式</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-precision.jpg" alt="Cube Core 数值精度示意 — 白皮书图 4-3" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-precision.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cube Core 数值精度示意 — 白皮书图 4-3</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-3</em></p>
+<p><strong>Cube Core 独有能力：</strong></p>
+<ul>
+<li><strong>随路量化</strong>：L0C Buffer → Unified Buffer 回写阶段，直接完成 FP32/INT32 → BF16/FP16/FP8/INT8 的量化 + 排布转换</li>
+<li><strong>更大 L0C Buffer（256KB）</strong>：支持 256×256 tile，提高数据复用率</li>
+<li>针对 <strong>GEMM / FlashAttention</strong> 等关键算子优化缓存复用</li>
+</ul>
+<h4>3.2.2 Vector Core（向量计算）</h4>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-03.jpg" alt="Vector Core 架构 — 白皮书图 4-5" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-03.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vector Core 架构 — 白皮书图 4-5</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-5</em></p>
+<p>Vector Core 处理非矩阵运算：激活函数、归一化、类型转换、元素级运算。950DT 满配 Vector FP16/BF16 算力为 <strong>60 TFLOPS</strong>，与 Cube Core 的 486 TFLOPS (BF16) 之比约为 <strong>1:8</strong>。</p>
+<h3 id="article-section-10">3.3 HiF8：自研锥形精度格式</h3>
+<p>华为自研的 HiF8 是 950 值得关注的技术选择：</p>
+<ul>
+<li><strong>38 个阶码</strong>（vs FP8 E4M3 的 18 个），动态范围 [-22, 15]，接近 FP16</li>
+<li><strong>变长尾数</strong>：靠近 1 的数值精度高，远离 1 渐低——"锥形精度"</li>
+<li><strong>不需要 MX 缩放因子</strong>：简化量化流程</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/12-hif8-precision.svg" alt="HiF8 vs FP8 vs FP16 锥形精度对比" loading="lazy" decoding="async" width="800" height="420" /><figcaption>HiF8 vs FP8 vs FP16 锥形精度对比</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-hif8.jpg" alt="HiF8 数值精度示意 — 白皮书图 4-4" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-hif8.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>HiF8 数值精度示意 — 白皮书图 4-4</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-4</em></p>
+<p><strong>设计上的优势</strong>：38 个阶码意味着 HiF8 的动态范围几乎是 FP8 E4M3 的两倍，不需要额外的缩放因子就能覆盖训练中的梯度分布。</p>
+<p><strong>生态上的风险</strong>：PyTorch、TensorFlow、vLLM 都不认识 HiF8。需要 CANN 编译器做格式转换。在没有第三方验证的情况下，客户更可能选择"已知可用"的 FP8/MXFP8，而不是"理论更好"的 HiF8。</p>
+<h3 id="article-section-11">3.4 SIMT 双模：降低 CUDA 迁移门槛</h3>
+<p><strong>910C 时代的问题</strong>：纯 SIMD 架构。CUDA 的 SIMT 编程模型不能直接映射，大量 CUDA 自定义优化无法移植。</p>
+<p><strong>950 的变化</strong>：SIMD + SIMT 双执行模式。SIMD 处理结构化计算（GEMM、卷积），SIMT 支持线程级并行，CUDA 的线程组织模型（Thread / Warp / Block）可以更直接映射。</p>
+<p><strong>注意</strong>：SIMT 不是 CUDA 兼容层。它提供了更接近 CUDA 的执行模型，但编译器优化、算子库适配、调试工具都需要时间成熟。</p>
+<h3 id="article-section-12">3.5 CV 融合通路</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-cv-fusion.jpg" alt="AI Core Cube-Vector 融合示意 — 白皮书图 4-6" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-cv-fusion.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Core Cube-Vector 融合示意 — 白皮书图 4-6</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-6</em></p>
+<p>Cube Core 和 Vector Core 之间的直连数据通路。FlashAttention 等 Cube-Vector 混合算子不需要中间 Buffer，减少一次数据搬移。对注意力机制的计算效率有直接提升。</p>
+<h3 id="article-section-13">3.6 NDDMA 与随路量化</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-nddma.jpg" alt="NDDMA 指令示意 — 白皮书图 4-7" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-nddma.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NDDMA 指令示意 — 白皮书图 4-7</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-7</em></p>
+<ul>
+<li><strong>NDDMA</strong>：硬件层面完成 reshape / transpose / 数据排布转换，替代 CUDA 中的独立 kernel</li>
+<li><strong>随路量化</strong>：L0C → UB 回写时直接完成 FP32→FP8/INT8 量化，不需要额外 kernel</li>
+<li>两者结合，减少了 kernel launch 开销和数据搬移次数</li>
+</ul>
+<h3 id="article-section-14">3.7 内存层级</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-04.jpg" alt="内存层次结构 — 白皮书图 4-9" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-04.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>内存层次结构 — 白皮书图 4-9</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-9</em></p>
+<pre><code>L0A / L0B (Cube 输入) → L0C (Cube 输出, 256KB) → UB (Unified Buffer)
+  → L1 Cache → L2 Cache (128MB, 512B line + 128B Sector) → HBM (HiBL/HiZQ) → UB Memory (跨卡)
+</code></pre>
+<p><strong>128B Sector-Cache</strong> 是针对 MoE 的关键设计：MoE 稀疏激活和 KV Cache 压缩场景下，带宽效率比 910C 的 512B 颗粒度提升 <strong>4 倍</strong>。</p>
+<h3 id="article-section-15">3.8 同步机制与调度</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-sync.jpg" alt="新同步机制代码示例 — 白皮书图 4-8" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-sync.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>新同步机制代码示例 — 白皮书图 4-8</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-8</em></p>
+<ul>
+<li><strong>BufferID 同步</strong>：替代传统的事件同步，开销更低</li>
+<li><strong>STARS2.0 硬件调度器</strong>：支持 2048 条任务流下沉到 Device，减少 CPU-GPU 同步开销</li>
+</ul>
+<h3 id="article-section-16">3.9 AI CPU 与 DVPP</h3>
+<ul>
+<li><strong>Linx816 CPU</strong>：自研 ARMv8-A 双线程，950PR 8C16T / 950DT 8C16T</li>
+<li><strong>DVPP</strong>：4×VPC + 8×JPEGD + 4×JPEGE，支持 STARS 直接硬件调度</li>
+</ul>
+<hr />
+<h2 id="article-section-17">四、SuperPoD：华为系统工程的极致表达</h2>
+<h3 id="article-section-18">4.1 互联详细设计：从 Die 到百万卡</h3>
+<p>华为的互联不是"加交换机连更多卡"。它是一套从 Die 内部延伸到机房级别的完整架构，白皮书花了两章详细描述——华为自己也认为这是 950 最核心的差异化。</p>
+<h4>五层互联架构</h4>
+<p><strong>第一层：Die 内部</strong></p>
+<ul>
+<li>2×AI Die + 2×IO Die 通过 D2D Clink 互联，统一地址空间</li>
+<li>72 Lane HiLink SerDes × 112Gbps = 18 个 x4 Port</li>
+<li><strong>UB On Chip Switch</strong>：IO Die 内 9 Port 独立转发，经 NoC 完成，<strong>不进入计算 Die，不占用 DRAM 带宽</strong></li>
+<li>对外总双向带宽 <strong>2016 GB/s</strong></li>
+</ul>
+<p><strong>第二层：节点内（2 CPU + 8 NPU）</strong></p>
+<ul>
+<li><strong>2 个 Host CPU + 8 个 NPU</strong> = 1 个 OS 节点（CPU 支持鲲鹏及 x86）</li>
+<li>计算板：每板出 7×x4 UB 端口，FullMesh 连接</li>
+<li>交换板：L2 Switch 配置，每板 4 或 8 端口</li>
+</ul>
+<p><strong>第三层：柜内 Scale-Up（64 NPU / 8 节点）</strong></p>
+<ul>
+<li>8 节点（64 NPU + 16 CPU）= 1 个计算柜</li>
+<li>2D-FullMesh 铜缆直连 + UB Switch 芯片</li>
+<li>单柜功率密度 &gt;120 kW，液冷</li>
+</ul>
+<p><strong>64 张 950DT 提供 66 PFLOPS FP8 算力</strong>——已超出 8×B300 的 36 PFLOPS。这是 950 最小的"完整作战单元"。</p>
+<p><strong>第四层：柜间 Scale-Up（8192 NPU）</strong></p>
+<ul>
+<li>128 计算柜 + 32 互联柜 = 160 柜</li>
+<li><strong>全光互联</strong> + OCS（光路交换）</li>
+<li>总互联带宽 <strong>16.3 PB/s</strong></li>
+<li>跨柜时延 <strong>2.1 μs</strong></li>
+</ul>
+<p>8192 卡的 Scale-Up 域是 NVL72 的 <strong>114 倍</strong>。在一个共享内存域内，8192 张卡可以直接 Load/Store 互相访问——不需要消息传递，不需要协议转换。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/05-five-layer-interconnect.svg" alt="五层互联架构总览" loading="lazy" decoding="async" width="900" height="620" /><figcaption>五层互联架构总览</figcaption></figure>
+<p><strong>第五层：Scale-Out（&gt;128K 卡）</strong></p>
+<ul>
+<li>支持 UBoE 和 RoCE 两种协议</li>
+<li>基于 UB Switch 或 UBoE 搭载以太 Switch 组网扩展</li>
+<li>集群规模支持<strong>超过 128K 卡</strong></li>
+</ul>
+<h4>带宽端到端分析</h4>
+<p>一个 Token 的数据从 Die A 的 AI Core 发到 Die B 的 AI Core，完整路径：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>段</th>
+<th>路径</th>
+<th>带宽</th>
+<th>延迟</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Core → L2</td>
+<td>片内总线</td>
+<td>~8 TB/s</td>
+<td>~10 ns</td>
+</tr>
+<tr>
+<td>L2 → HBM</td>
+<td>DDR-like 接口</td>
+<td>4 TB/s</td>
+<td>~100 ns</td>
+</tr>
+<tr>
+<td>AI Die → IO Die</td>
+<td>D2D Clink</td>
+<td>~1 TB/s</td>
+<td>~20 ns</td>
+</tr>
+<tr>
+<td>IO Die → IO Die（片内转发）</td>
+<td>UB On Chip Switch (NoC)</td>
+<td>数 Tbps 级</td>
+<td>~50 ns</td>
+</tr>
+<tr>
+<td>芯片 → 芯片（节点内）</td>
+<td>HiLink × 7 Port</td>
+<td>~1.75 TB/s</td>
+<td>~200 ns</td>
+</tr>
+<tr>
+<td>节点 → 节点（柜内）</td>
+<td>UB Switch + 铜缆</td>
+<td>~数百 GB/s</td>
+<td>~1 μs</td>
+</tr>
+<tr>
+<td>柜 → 柜（光互联）</td>
+<td>OCS + 光纤</td>
+<td>16.3 PB/s 总量</td>
+<td>~2.1 μs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键发现</strong>：单跳通信时延从片内的 200ns 到跨柜的 2.1μs，只差一个数量级。这意味着在 8192 卡的 Scale-Up 域内，MoE 的 All-to-All 延迟是可控的——这是华为互联设计的核心价值。</p>
+<h4>超节点组网能力</h4>
+<p>白皮书 4.7 节确认了多种组网形态：</p>
+<ol>
+<li><strong>超大内存池</strong>：NPU 可通过 UB 端口直接访问 CPU 的超大内存池（高带宽低延迟）</li>
+<li><strong>超大存储资源池</strong>：NPU 通过 UB 端口直接访问存储资源池，<strong>不需要中间存储协议转换</strong></li>
+<li><strong>以太互通</strong>：通过 UB Switch 提供 UB→Ethernet 转换；950 芯片可直接通过 UBoE 接入以太网</li>
+</ol>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-supernode.jpg" alt="昇腾 950 超节点示意图 — 白皮书图 4-17" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-50e16857aef8871f-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-50e16857aef8871f-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-50e16857aef8871f-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-supernode.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>昇腾 950 超节点示意图 — 白皮书图 4-17</figcaption></figure>
+<p><em>来源：华为《昇腾 950 NPU 架构白皮书》图 4-17</em></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/13-ub-protocol-stack.svg" alt="灵衢 UB 协议栈分层" loading="lazy" decoding="async" width="600" height="480" /><figcaption>灵衢 UB 协议栈分层</figcaption></figure>
+<h3 id="article-section-19">4.2 整机柜创新</h3>
+<p>互联架构决定"能连多少卡"，SuperPoD 的竞争力不止于此。从芯片到机柜的工程创新决定了 8192 卡集群能否真正跑起来。</p>
+<p><strong>机柜架构："计算柜 + 互联柜"分离</strong></p>
+<ul>
+<li>128 计算柜 + 32 互联柜 = 160 柜，共 8192 张 950DT</li>
+<li>每计算柜：16 台 1U 服务器，64 张 NPU（8 节点 × 8 卡）</li>
+<li>互联柜：部署 UB Switch + OCS 光交换设备</li>
+<li>分离设计使计算柜可独立维护，互联柜按需扩展</li>
+</ul>
+<p><strong>散热：全液冷强制，无风冷选项</strong></p>
+<p>单柜 &gt;120 kW，风冷压不住。华为的液冷方案：</p>
+<ul>
+<li><strong>分布式独立冷板</strong>：每颗 NPU 单独冷板，精细化散热</li>
+<li><strong>机柜式 CDU</strong>：集中分配冷却液，减少机柜空间占用</li>
+<li><strong>EPDM 材质液冷软管 + 浮动接头</strong>：缓解热膨胀和振动应力，"零漏液"</li>
+<li><strong>iCooling 智能温控</strong>：NPU 核心温度稳定在 45°C 以下，<strong>PUE 1.12</strong></li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>散热方式</th>
+<th>PUE</th>
+<th>规模</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Atlas 950 SuperPoD</strong></td>
+<td>冷板式全液冷</td>
+<td><strong>1.12</strong></td>
+<td>8192 卡</td>
+</tr>
+<tr>
+<td>NVIDIA NVL72</td>
+<td>全液冷</td>
+<td>~1.15</td>
+<td>72 卡</td>
+</tr>
+<tr>
+<td>超聚变 FusionPod</td>
+<td>冷板 + 液冷背门</td>
+<td><strong>1.06</strong></td>
+<td>64 卡</td>
+</tr>
+<tr>
+<td>中科曙光 ScaleX640</td>
+<td>浸没相变液冷</td>
+<td>—</td>
+<td>640 卡</td>
+</tr>
+</tbody>
+</table></div>
+<p>华为的 PUE 1.12 不是最低（超聚变 1.06），但 8192 卡规模的工程难度和 64 卡完全不同。</p>
+<p><strong>供电：HVDC + 预制化交付</strong></p>
+<ul>
+<li>高压直流（HVDC）减少 AC-DC 转换损耗</li>
+<li>智能功耗管理：根据负载动态调整芯片频率和电压</li>
+<li><strong>整机柜预制化交付</strong>：现场仅连接冷却管路和电源母线，部署周期缩短 <strong>80%+</strong></li>
+</ul>
+<p><strong>可靠性：99.99% 可用性目标</strong></p>
+<p>万卡集群面临"木桶效应"——单卡故障导致全集群停摆不可接受：</p>
+<ul>
+<li>硬件层：片上 ECC + 巡检 + 行失效隔离；UB 链路层重传 + 端到端可靠重传</li>
+<li>系统层：故障预测、快速隔离、任务迁移，单点故障影响域约束在最小子集</li>
+<li>关键部件支持<strong>在线热插拔</strong></li>
+</ul>
+<p><strong>内存：1152TB 统一内存池</strong></p>
+<ul>
+<li>任意 NPU 可透明访问其他 NPU 的 HBM + CPU DDR（统一编址）</li>
+<li>HBM → DDR → SSD 三级层次：热数据 HBM，温数据 DDR，冷数据 SSD</li>
+<li>总容量 <strong>1152TB</strong>（vs NVL72 的 30.5TB）——<strong>38 倍</strong></li>
+</ul>
+<h3 id="article-section-20">4.3 全球超节点竞品定位</h3>
+<p>当前全球超节点方案分三个层级：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>方案</th>
+<th>规模</th>
+<th>定位</th>
+<th>关键特征</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>超大规模</strong></td>
+<td><strong>华为 Atlas SuperPoD A5</strong></td>
+<td><strong>8192 卡</strong></td>
+<td>国家级智算中心</td>
+<td>UB-Mesh + OCS + 可私有化</td>
+</tr>
+<tr>
+<td></td>
+<td>谷歌 TPU v7 Pod</td>
+<td>9216 卡</td>
+<td>云端 AI 基础设施</td>
+<td>3D Torus + OCS + <strong>仅云服务</strong></td>
+</tr>
+<tr>
+<td><strong>大规模</strong></td>
+<td>阿里磐久 AL128</td>
+<td>128 卡</td>
+<td>云服务商</td>
+<td>一云多芯，开放架构</td>
+</tr>
+<tr>
+<td></td>
+<td>中科曙光 ScaleX640</td>
+<td>640 卡</td>
+<td>HPC+AI</td>
+<td>浸没相变液冷</td>
+</tr>
+<tr>
+<td></td>
+<td>百度天池 512</td>
+<td>512 卡</td>
+<td>大模型训练</td>
+<td>自研 CDU</td>
+</tr>
+<tr>
+<td><strong>中型</strong></td>
+<td><strong>NVIDIA NVL72</strong></td>
+<td><strong>72 卡</strong></td>
+<td>企业级</td>
+<td>单 Die 极致算力</td>
+</tr>
+<tr>
+<td></td>
+<td>AMD Helios 72</td>
+<td>72 卡</td>
+<td>开放替代</td>
+<td>UALink 开放生态</td>
+</tr>
+<tr>
+<td></td>
+<td>腾讯 ETH-X 64</td>
+<td>64 卡</td>
+<td>开源方案</td>
+<td>RoCEv2 开放协议</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>华为和谷歌是仅有的两个做到 8000+ 卡 Scale-Up 的方案。</strong> 但两者有根本区别：</p>
+<ul>
+<li><strong>华为</strong>：支持私有化部署，开放灵衢协议，面向全球销售硬件</li>
+<li><strong>谷歌</strong>：仅通过 Google Cloud 提供服务，不支持私有化，生态封闭（JAX/TensorFlow only）</li>
+</ul>
+<p>华为的"开放 + 可私有化"定位在中国市场有独特优势——政府和大型国企的数据安全要求决定了不可能把训练数据放在 Google Cloud 上。</p>
+<p><strong>产品路线图：</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/10-product-roadmap.svg" alt="产品路线图" loading="lazy" decoding="async" width="860" height="400" /><figcaption>产品路线图</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>产品</th>
+<th>代号</th>
+<th>芯片</th>
+<th>卡数</th>
+<th>机柜</th>
+<th>上市</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Atlas 900 A3</td>
+<td>A3</td>
+<td>910C</td>
+<td>384</td>
+<td>16</td>
+<td>2025.3（已部署 300+）</td>
+</tr>
+<tr>
+<td><strong>Atlas 950</strong></td>
+<td><strong>A5</strong></td>
+<td><strong>950DT</strong></td>
+<td><strong>8,192</strong></td>
+<td><strong>160</strong></td>
+<td><strong>2026 Q4</strong></td>
+</tr>
+<tr>
+<td>Atlas 960</td>
+<td>A6</td>
+<td>960</td>
+<td>15,488</td>
+<td>220</td>
+<td>2027 Q4</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-21">五、客户视角：推理/训练的真实经济性</h2>
+<h3 id="article-section-22">5.1 SIMT 对开发体验的改变</h3>
+<p>这是 950 对开发者最重要的变化。</p>
+<p><strong>910C 时代</strong>：纯 SIMD，CUDA 的 SIMT 编程模型不能直接映射。开发者要么用 AscendC 重写算子，要么等 CANN 官方库覆盖。</p>
+<p><strong>950 时代</strong>：SIMD + SIMT 双模。SIMT 模式支持线程级并行，CUDA 代码结构可以更直接映射。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>迁移场景</th>
+<th>910C（SIMD only）</th>
+<th>950（SIMD + SIMT）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准算子</td>
+<td>CANN 直接覆盖</td>
+<td>同左</td>
+</tr>
+<tr>
+<td>自定义融合算子</td>
+<td>必须用 AscendC 重写</td>
+<td>SIMT 可移植 CUDA 代码结构</td>
+</tr>
+<tr>
+<td>FlashAttention 类优化</td>
+<td>需专门适配</td>
+<td>CV 融合 + SIMT 降低适配难度</td>
+</tr>
+<tr>
+<td>Warp-level 操作</td>
+<td>无法映射</td>
+<td>SIMT 支持线程级同步</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>CV 融合通路</strong>、<strong>NDDMA 指令</strong>、<strong>随路量化</strong>、<strong>128B Sector-Cache</strong> 这些硬件特性进一步降低了软件适配成本。但要注意：SIMT 不是 CUDA 兼容层，它降低的是"移植门槛"而非"运行成本"。</p>
+<h3 id="article-section-23">5.2 推理测算：PDC 分离架构的完整推导</h3>
+<blockquote>
+<p>本章给出完整的推理测算。核心修正：30/100/400 tok/s 是<strong>单会话输出速度</strong>（不是集群吞吐），P/D 比例由上下文长度 L、平均输出长度 O、prefix cache 命中率 h 共同决定。校准锚点：CloudMatrix384 论文 [arXiv:2506.12708] + DeepSeek V3/R1 生产数据。</p>
+</blockquote>
+<h4>5.2.1 模型参数（V4 技术报告确认）</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>符号</th>
+<th>值</th>
+<th>推导/来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>总参数</td>
+<td>P_total</td>
+<td>1.6T</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>激活参数/token</td>
+<td>P_active</td>
+<td>49B</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>路由专家数</td>
+<td>E</td>
+<td>384</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>共享专家数</td>
+<td>E_s</td>
+<td>1</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>激活专家/token</td>
+<td>topK</td>
+<td>6</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>Transformer 层数</td>
+<td>L_layers</td>
+<td>61</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>Hidden dim</td>
+<td>d</td>
+<td>7,168</td>
+<td>V4 技术报告</td>
+</tr>
+<tr>
+<td>每路由专家参数</td>
+<td>P_e</td>
+<td>66M/层，4.03B 总计</td>
+<td>3 × d × 3072 × L_layers</td>
+</tr>
+<tr>
+<td>稠密参数</td>
+<td>P_dense</td>
+<td>24.5B</td>
+<td>P_total - E × P_e</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>kv_per_tok</td>
+<td>12.2 KB/token</td>
+<td>CSA 4× + HCA 128× 加权</td>
+</tr>
+<tr>
+<td>上下文长度</td>
+<td>L_max</td>
+<td>1M tokens</td>
+<td>V4 技术报告</td>
+</tr>
+</tbody>
+</table></div>
+<p>验证：384 × 4.03B + 24.5B = 1,568B ≈ 1.6T ✓；6 × 4.03B + 24.5B = 48.7B ≈ 49B ✓</p>
+<p><strong>每路由专家只有 66M 参数/层</strong>，稠密部分（注意力 + 共享专家）占每卡工作量的 99.7%。MoE 路由专家虽然多，但单个极小。</p>
+<h4>5.2.2 每.token 计算量：Attention 随上下文增长</h4>
+<p>推理中每个 token 的 FLOPs 不只是 2 × P_active——attention 计算量随上下文长度 L 增长：</p>
+<pre><code>F_decode(L) = 2 × P_active + 4 × d² × L / L_layers
+            ≈ 0.098 + 0.202 × L_M    TFLOP/output token
+
+F_prefill(L) = 2 × P_active + 2 × d² × L / L_layers
+             ≈ 0.098 + 0.101 × L_M    TFLOP/input token
+</code></pre>
+<p><em>注：prefill 的 attention 从 0 到 L 累积，平均 attention 长度约为 decode 的一半，所以 attention 项取 decode 的一半。L_M = L/10⁶。</em></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>F_decode (TFLOP/token)</th>
+<th>F_prefill (TFLOP/token)</th>
+<th>Attention 占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>0.099</td>
+<td>0.098</td>
+<td>&lt;1%</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>0.105</td>
+<td>0.101</td>
+<td>5-7%</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>0.124</td>
+<td>0.111</td>
+<td>18-21%</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>0.150</td>
+<td>0.124</td>
+<td>31-35%</td>
+</tr>
+<tr>
+<td>1M</td>
+<td><strong>0.300</strong></td>
+<td><strong>0.199</strong></td>
+<td><strong>51-67%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1M 上下文时 attention 占 decode 计算量的 67%</strong>。这使得 prefill 的 FLOPs 随 L² 增长（prefill 处理整个序列），长上下文的 prefill 成本急剧上升。</p>
+<h4>5.2.3 硬件效率校准</h4>
+<p><strong>η 不能用理论峰值。</strong> 从 DeepSeek V3/R1 生产系统校准：</p>
+<p>DeepSeek 披露的 V3/R1 H800 系统：EP32 prefill + EP144 decode，24 小时平均 KV 长度 4989，平均输出速度 20-22 tok/s，单 8×H800 节点平均 decode 吞吐 ~14.8K output tok/s。</p>
+<p><strong>校准后的硬件参数：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>B300</th>
+<th>950DT</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8卡节点 dense FP8</td>
+<td>36 PFLOPS</td>
+<td>8 PFLOPS</td>
+<td>B300: DGX B300 官方 FP8 72 PFLOPS sparse → dense 约一半 = 36；950DT: ~1 PFLOP × 8</td>
+</tr>
+<tr>
+<td>η_prefill</td>
+<td>0.45</td>
+<td>0.45</td>
+<td>生产系统校准</td>
+</tr>
+<tr>
+<td>η_decode</td>
+<td>0.14</td>
+<td>0.12</td>
+<td>decode 效率更低（batch 调度、MoE 路由开销、通信）</td>
+</tr>
+<tr>
+<td>HBM 容量</td>
+<td>288 GB</td>
+<td>144 GB (可用 ~130GB)</td>
+<td></td>
+</tr>
+<tr>
+<td>HBM 带宽</td>
+<td>8 TB/s</td>
+<td>4 TB/s</td>
+<td></td>
+</tr>
+<tr>
+<td>$/GPU-hour</td>
+<td>$5.00</td>
+<td>$2.00</td>
+<td>规划假设，非市场报价</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：950DT $2/NPU-hour 是规划值。实际成本取决于华为内部折旧/电力/运维。如能压到 $1/NPU-hour，长上下文竞争力显著提升。</em></p>
+<h4>5.2.4 单节点吞吐</h4>
+<p>8 卡节点的有效吞吐：</p>
+<pre><code>S_P(L) = 8 × η_P × C_FP8 × 1000 / F_prefill(L)    (K input tok/s)
+S_D(L) = 8 × η_D × C_FP8 × 1000 / F_decode(L)      (K output tok/s)
+</code></pre>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>B300 P (K tok/s)</th>
+<th>B300 D (K tok/s)</th>
+<th>950DT P (K tok/s)</th>
+<th>950DT D (K tok/s)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>164.6</td>
+<td>51.0</td>
+<td>36.6</td>
+<td>9.7</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>159.9</td>
+<td>48.2</td>
+<td>35.5</td>
+<td>9.2</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>145.6</td>
+<td>40.5</td>
+<td>32.4</td>
+<td>7.7</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>130.1</td>
+<td>33.4</td>
+<td>28.9</td>
+<td>6.4</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>79.4</td>
+<td>16.3</td>
+<td>17.7</td>
+<td>3.1</td>
+</tr>
+</tbody>
+</table></div>
+<p>B300 的 prefill 吞吐是 950DT 的 ~4.5×，decode 吞吐约 ~5.2×。1M 时吞吐普遍下降——attention 计算量暴涨。</p>
+<h4>5.2.5 P/D 配比：单会话速度下的正确推导</h4>
+<p><strong>问题</strong>：单会话输出速度为 r（tok/s），同时 C 个活跃会话，平均输出 O 个 token，上下文长度 L，prefix cache 命中率 h。</p>
+<pre><code>D 端总吞吐 = C × r                       ← 每个会话每秒生成 r 个 token
+P 端总吞吐 = C × r × L/O × (1-h)         ← 每完成一个会话需处理 L 个 input token
+</code></pre>
+<p><strong>P/D 节点比：</strong></p>
+<pre><code>N_P / N_D = [C×r×L(1-h)/O] / S_P(L)  ÷  [C×r] / S_D(L)
+          = (L/O) × (1-h) × S_D(L) / S_P(L)
+</code></pre>
+<p><strong>关键洞察</strong>：r（单会话速度）同时放大 P 和 D 的需求，但<strong>不改变 P/D 比例</strong>。真正决定 P/D 比的是：</p>
+<ul>
+<li><strong>L/O</strong>：上下文越长、输出越短 → P 端越重</li>
+<li><strong>h</strong>：cache 命中率越高 → P 端越轻</li>
+<li><strong>S_D/S_P</strong>：decode 相对 prefill 的吞吐比</li>
+</ul>
+<p><strong>P/D 比例表（O=512, h=0）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>B300 P:D</th>
+<th>950DT P:D</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>2.3 : 1</td>
+<td>2.1 : 1</td>
+<td>P 和 D 接近</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>17 : 1</td>
+<td>16 : 1</td>
+<td>P 开始膨胀</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>65 : 1</td>
+<td>57 : 1</td>
+<td>P 远超 D</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>119 : 1</td>
+<td>105 : 1</td>
+<td></td>
+</tr>
+<tr>
+<td>1M</td>
+<td><strong>382 : 1</strong></td>
+<td><strong>327 : 1</strong></td>
+<td>P 完全主导</td>
+</tr>
+</tbody>
+</table></div>
+<p>没有 cache 的 1M 服务：每生成 512 个 output token 要处理 100 万个 input token——P 端需要 359 个节点来喂 1 个 D 节点。<strong>这不是 950DT 的问题，是所有 1M 服务的共同挑战。</strong></p>
+<p><strong>有 prefix cache（h=0.56）时：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>B300 P:D</th>
+<th>950DT P:D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>1.0 : 1</td>
+<td>0.9 : 1</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>8.3 : 1</td>
+<td>7.1 : 1</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>31 : 1</td>
+<td>27 : 1</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>57 : 1</td>
+<td>50 : 1</td>
+</tr>
+<tr>
+<td>1M</td>
+<td><strong>177 : 1</strong></td>
+<td><strong>152 : 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cache 使 P:D 降了一半，但 1M 仍然是 158:1。</strong></p>
+<p><strong>平均输出长度对 P/D 的影响（h=0.56）：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>O</th>
+<th>1M P:D (950DT)</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>512</td>
+<td>158 : 1</td>
+<td>短输出，P 爆炸</td>
+</tr>
+<tr>
+<td>2048</td>
+<td>40 : 1</td>
+<td>中等输出，P 仍重</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>20 : 1</td>
+<td>长输出，P 可控</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>结论</strong>：1M 服务必须在 cache 命中率高（&gt;80%）+ 输出较长（&gt;2048 token）的条件下才经济。短输出 + 长上下文 + 冷 cache 是最差的组合。</p>
+<h4>5.2.6 KV Cache 容量</h4>
+<pre><code>KV/sequence ≈ 5.3 × L_M  GB
+</code></pre>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>KV/sequence</th>
+<th>950DT 并发 (130GB)</th>
+<th>B300 并发 (260GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>0.021 GB</td>
+<td>6,190</td>
+<td>12,381</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>0.170 GB</td>
+<td>765</td>
+<td>1,529</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>0.678 GB</td>
+<td>192</td>
+<td>383</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>1.357 GB</td>
+<td>96</td>
+<td>192</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>5.300 GB</td>
+<td>25</td>
+<td>49</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：这是 compressed CSA/HCA KV。如全量缓存 SWA（滑动窗口），体积约 8× 放大，并发容量相应降低。</em></p>
+<p>C 层（Cache）的传输带宽需求：</p>
+<pre><code>B_C = (C × r / O) × KV(L)
+</code></pre>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>C=100, r=100, O=512, L=1M</th>
+<th>C 层 KV 流量</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>压缩 KV</td>
+<td>5.3 GB/seq</td>
+<td>103 GB/s</td>
+</tr>
+<tr>
+<td>全量 SWA</td>
+<td>~42 GB/seq</td>
+<td>~824 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>1M 场景下 C 层带宽压力巨大。这是为什么 V4 技术报告区分了 full/periodic/zero SWA caching 策略。</p>
+<h4>5.2.7 TTFT：冷 prefill 延迟</h4>
+<p>单 8 卡 P 节点，冷 prefill，无排队：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>B300 TTFT</th>
+<th>950DT TTFT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>22 ms</td>
+<td>112 ms</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>184 ms</td>
+<td>922 ms</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>810 ms</td>
+<td>4.05 s</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>1.81 s</td>
+<td>9.06 s</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>11.9 s</td>
+<td>59.4 s</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>要达到冷前缀 TTFT ≤ 1s 需要多少 P 节点：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>B300 P 节点</th>
+<th>950DT P 节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>1</td>
+<td>1</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>2</td>
+<td>10</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>12</td>
+<td>60</td>
+</tr>
+</tbody>
+</table></div>
+<p>950DT 不适合独立承担长上下文 prefill。华为官方把 950PR 定位为 prefill、950DT 定位为 decode/训练，正是这个原因。<strong>推荐 PDC 架构是 950PR-P + 950DT-D + Cache 层。</strong></p>
+<p>如果只能用 950DT 做 P，需要 supernode 级 context parallel 才能压下 128K+ 的 TTFT。</p>
+<h4>5.2.8 校准锚点：CloudMatrix384</h4>
+<p>华为论文实测数据是吞吐校准的独立验证：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CM384 实测</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>硬件</td>
+<td>384×910C (310T, 1.2 TB/s BW, 64GB HBM)</td>
+</tr>
+<tr>
+<td>模型</td>
+<td>DeepSeek-R1 671B (256专家, topK=8, MLA)</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td><strong>1,943 tok/s/NPU → 总计 621,760 tok/s</strong></td>
+</tr>
+<tr>
+<td>Prefill</td>
+<td>6,688 tok/s/NPU</td>
+</tr>
+<tr>
+<td>架构</td>
+<td>EP320, PDC 分离</td>
+</tr>
+</tbody>
+</table></div>
+<p>CM384 的 decode 吞吐 1,943 tok/s/NPU 对应 η_decode ≈ 0.12（与我们的校准值一致），验证了效率假设的合理性。</p>
+<h4>5.2.9 PDC 部署三要素</h4>
+<p><strong>① P/D 配比 = (L/O) × (1-h) × S_D/S_P</strong></p>
+<p>不再是简单的"吞吐匹配"。P/D 比例由业务参数（L, O, h）和硬件能力（S_D/S_P）共同决定。</p>
+<p><strong>② GPU 卡数分配</strong></p>
+<p>D 端节点数（60% 利用率留 p90 余量）：</p>
+<pre><code>N_D = ⌈C × r / (0.6 × S_D(L))⌉
+</code></pre>
+<p>P 端节点数：</p>
+<pre><code>N_P = ⌈C × r × L × (1-h) / (O × S_P(L))⌉
+</code></pre>
+<p><strong>③ 并行策略</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Prefill</th>
+<th>Decode</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>主策略</strong></td>
+<td>TP（计算瓶颈）</td>
+<td>EP + TP（带宽瓶颈）</td>
+</tr>
+<tr>
+<td>EP</td>
+<td>可用（大 batch 下 EP 减少 AllReduce）</td>
+<td>拆分路由专家 → 释放 KV 空间</td>
+</tr>
+<tr>
+<td>TP</td>
+<td>拆分算力 → 线性提速</td>
+<td>拆分稠密权重 → 降低 TPOT</td>
+</tr>
+<tr>
+<td>PP</td>
+<td>不用</td>
+<td>不用</td>
+</tr>
+<tr>
+<td>推荐</td>
+<td>B300: EP64/96; 950DT: EP64/128</td>
+<td>30t: EP128-192; 100t: EP192+MTP; 400t: EP384+MTP</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>EP 建议与 DeepSeek 生产实践</strong>：DeepSeek V3/R1 线上用 EP32 prefill + EP144 decode + 32 redundant experts。对 V4-Pro 384 专家，等比例放大建议 decode EP192-384 + 48 redundant experts。</p>
+<h3 id="article-section-24">5.3 完整配置表：单会话速度 + 并发</h3>
+<p>默认业务负载：<strong>C=100 活跃会话, O=512 output tokens, h=0.56, D 端 60% 利用率</strong></p>
+<p>百万 output token 成本：</p>
+<pre><code>$/M_out = 8(N_P + N_D) × c_GPU / (C × r × 3600/10⁶)
+</code></pre>
+<h4>5.3.1 B300 容量下界（$/GPU-hour = $5）</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ctx</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>P1/D1, <strong>16 GPU</strong>, $7.4/M</td>
+<td>P1/D1, <strong>16 GPU</strong>, $2.2/M</td>
+<td>P1/D2, <strong>24 GPU</strong>, $0.8/M</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>P1/D1, <strong>16 GPU</strong>, $7.4/M</td>
+<td>P2/D1, <strong>24 GPU</strong>, $3.3/M</td>
+<td>P7/D2, <strong>72 GPU</strong>, $2.5/M</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>P3/D1, <strong>32 GPU</strong>, $14.8/M</td>
+<td>P8/D1, <strong>72 GPU</strong>, $10.0/M</td>
+<td>P31/D2, <strong>264 GPU</strong>, $9.2/M</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P6/D1, <strong>56 GPU</strong>, $25.9/M</td>
+<td>P17/D1, <strong>144 GPU</strong>, $20.0/M</td>
+<td>P68/D2, <strong>560 GPU</strong>, $19.4/M</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P32/D1, <strong>264 GPU</strong>, $122.2/M</td>
+<td>P106/D1, <strong>856 GPU</strong>, $118.9/M</td>
+<td>P423/D4, <strong>3416 GPU</strong>, $118.6/M</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>B300 1M 特征</strong>：成本几乎不随速度档变化（30/100/400 的 $/M 差距 &lt;3%），因为成本由 P 端主导。</p>
+<h4>5.3.2 B300 SLA-safe 生产配置</h4>
+<p>容量下界是数学最小值，生产中为满足 TPOT p90 &lt; 50ms 需要 EP 最小粒度约束：</p>
+<ul>
+<li><strong>P 层</strong>：最小 EP64（= 8 个 8卡节点 = 64 GPU）</li>
+<li><strong>D 层 30 tok/s</strong>：EP128（= 16 节点）</li>
+<li><strong>D 层 100 tok/s</strong>：EP192（= 24 节点）</li>
+<li><strong>D 层 400 tok/s</strong>：EP384（= 48 节点）</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ctx</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>P8/D16, <strong>192 GPU</strong>, $88.9/M</td>
+<td>P8/D24, <strong>256 GPU</strong>, $35.6/M</td>
+<td>P8/D48, <strong>448 GPU</strong>, $15.6/M</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>P8/D16, <strong>192 GPU</strong>, $88.9/M</td>
+<td>P8/D24, <strong>256 GPU</strong>, $35.6/M</td>
+<td>P8/D48, <strong>448 GPU</strong>, $15.6/M</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>P8/D16, <strong>192 GPU</strong>, $88.9/M</td>
+<td>P8/D24, <strong>256 GPU</strong>, $35.6/M</td>
+<td>P32/D48, <strong>640 GPU</strong>, $22.2/M</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P8/D16, <strong>192 GPU</strong>, $88.9/M</td>
+<td>P24/D24, <strong>384 GPU</strong>, $53.3/M</td>
+<td>P72/D48, <strong>960 GPU</strong>, $33.3/M</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P32/D16, <strong>384 GPU</strong>, $177.8/M</td>
+<td>P112/D24, <strong>1088 GPU</strong>, $151.1/M</td>
+<td>P424/D48, <strong>3776 GPU</strong>, $131.1/M</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：SLA-safe 配置向上取整到 EP 粒度。短上下文时 P 端有较多余量（EP64 最小约束），但确保 TPOT p90。长上下文时 P 端主导成本，与容量下界接近。</em></p>
+<h4>5.3.3 950DT 容量下界（$/NPU-hour = $2）</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ctx</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>P1/D1, <strong>16 NPU</strong>, $3.0/M</td>
+<td>P1/D2, <strong>24 NPU</strong>, $1.3/M</td>
+<td>P4/D7, <strong>88 NPU</strong>, $1.2/M</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>P3/D1, <strong>32 NPU</strong>, $5.9/M</td>
+<td>P8/D2, <strong>80 NPU</strong>, $4.4/M</td>
+<td>P31/D8, <strong>312 NPU</strong>, $4.3/M</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>P11/D1, <strong>96 NPU</strong>, $17.8/M</td>
+<td>P34/D3, <strong>296 NPU</strong>, $16.4/M</td>
+<td>P136/D9, <strong>1160 NPU</strong>, $16.1/M</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P23/D1, <strong>192 NPU</strong>, $35.6/M</td>
+<td>P76/D3, <strong>632 NPU</strong>, $35.1/M</td>
+<td>P303/D11, <strong>2512 NPU</strong>, $34.9/M</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P143/D2, <strong>1160 NPU</strong>, $214.8/M</td>
+<td>P476/D6, <strong>3856 NPU</strong>, $214.2/M</td>
+<td>P1901/D21, <strong>15376 NPU</strong>, $213.6/M</td>
+</tr>
+</tbody>
+</table></div>
+<h4>5.3.4 950DT SLA-safe 生产配置（Supernode）</h4>
+<ul>
+<li><strong>P 层</strong>：最小 EP128（= 16 个 8-NPU 节点）</li>
+<li><strong>D 层 30 tok/s</strong>：EP192（= 24 节点）</li>
+<li><strong>D 层 100/400 tok/s</strong>：EP384（= 48 节点）</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ctx</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>P16/D24, <strong>320 NPU</strong>, $59.3/M</td>
+<td>P16/D48, <strong>512 NPU</strong>, $28.4/M</td>
+<td>P16/D48, <strong>512 NPU</strong>, $7.1/M</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>P16/D24, <strong>320 NPU</strong>, $59.3/M</td>
+<td>P16/D48, <strong>512 NPU</strong>, $28.4/M</td>
+<td>P32/D48, <strong>640 NPU</strong>, $8.9/M</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>P16/D24, <strong>320 NPU</strong>, $59.3/M</td>
+<td>P32/D48, <strong>640 NPU</strong>, $23.7/M</td>
+<td>P128/D48, <strong>1408 NPU</strong>, $15.6/M</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P32/D24, <strong>448 NPU</strong>, $82.9/M</td>
+<td>P96/D48, <strong>1152 NPU</strong>, $42.5/M</td>
+<td>P384/D48, <strong>3456 NPU</strong>, $30.2/M</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P160/D24, <strong>1472 NPU</strong>, $272.7/M</td>
+<td>P480/D48, <strong>4224 NPU</strong>, $234.7/M</td>
+<td>P1920/D48, <strong>15744 NPU</strong>, $173.7/M</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：950DT SLA-safe 配置需要更大 EP 度。Supernode 的价值在此体现：EP384 D unit 内 UB 全互联，延迟可控。</em></p>
+<h4>5.3.5 成本对比</h4>
+<p><strong>容量下界 vs SLA-safe 的区别</strong>：容量下界是数学最小值，适用于 sizing 理解；SLA-safe 是生产配置，向上取整到 EP 粒度确保 TPOT。</p>
+<p><strong>高利用率吞吐匹配下（架构师校准），B300 在所有上下文都是成本最低</strong>：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ctx</th>
+<th>速度</th>
+<th>B300 $/M</th>
+<th>950DT $/M</th>
+<th>B300 优胜</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>100</td>
+<td><strong>$35.6</strong></td>
+<td>$28.4</td>
+<td>950DT 便宜 20%</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>100</td>
+<td><strong>$35.6</strong></td>
+<td>$28.4</td>
+<td>950DT 便宜 20%</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>100</td>
+<td><strong>$35.6</strong></td>
+<td>$23.7</td>
+<td>950DT 便宜 33%</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>100</td>
+<td><strong>$53.3</strong></td>
+<td>$42.5</td>
+<td>950DT 便宜 20%</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>100</td>
+<td><strong>$151.1</strong></td>
+<td>$234.7</td>
+<td><strong>B300 便宜 36%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><em>注：SLA-safe 配置下，4K-256K 因 EP 粒度约束固定了 P/D 节点数，950DT NPU-hour 单价优势 ($2 vs $5) 使其短上下文更便宜。但 1M 时 P 端需求暴增，B300 算力优势摊薄固定成本。</em></p>
+<p><strong>950DT 在 1M 打平 B300 的条件</strong>：</p>
+<pre><code>$5 × 1088/4224 ≈ $1.3/NPU-hour (SLA-safe)
+$5 × 856/3856 ≈ $1.1/NPU-hour (容量下界)
+</code></pre>
+<p>950DT 全栈成本需压到 <strong>$1.1-1.3/NPU-hour</strong> 以下，1M 推理才能与 B300 竞争。</p>
+<h4>5.3.4 输出长度对成本的影响</h4>
+<p>以 1M 上下文、100 tok/s、B300 为例：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>O</th>
+<th>h</th>
+<th>P:D</th>
+<th>P 节点</th>
+<th>总 GPU</th>
+<th>$/M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>512</td>
+<td>0.56</td>
+<td>185:1</td>
+<td>103</td>
+<td>832</td>
+<td>$115.6</td>
+</tr>
+<tr>
+<td>2048</td>
+<td>0.56</td>
+<td>46:1</td>
+<td>26</td>
+<td>216</td>
+<td>$30.0</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>0.56</td>
+<td>23:1</td>
+<td>13</td>
+<td>120</td>
+<td>$16.7</td>
+</tr>
+<tr>
+<td>512</td>
+<td>0.90</td>
+<td>37:1</td>
+<td>21</td>
+<td>176</td>
+<td>$24.4</td>
+</tr>
+<tr>
+<td>4096</td>
+<td>0.90</td>
+<td>5:1</td>
+<td>3</td>
+<td>32</td>
+<td>$4.4</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>长输出 + 高 cache 命中 = 成本降 26 倍</strong>（$115 → $4.4 /M）。1M 服务的经济性高度依赖业务场景。</p>
+<h3 id="article-section-25">5.4 华为推荐 PDC 架构</h3>
+<h4>5.4.1 为什么不能用纯 950DT 做 P+D</h4>
+<p>950DT 的 prefill 效率是 B300 的 1/5（FP8 算力 1 PFLOPS vs 5 PFLOPS）。1M 冷前缀 TTFT = 59.4 秒（vs B300 11.9 秒）。要压到 ≤1 秒需要 60 个 8-NPU 节点做 P。</p>
+<p>华为自己也把 950PR 定位为 prefill，950DT 定位为 decode/训练。正确架构是异构 PDC。</p>
+<h4>5.4.2 推荐：950PR-P + 950DT-D + Cache</h4>
+<pre><code>P 层：950PR supernode slice  →  长上下文 prefill, chunked prefill, context parallel
+D 层：950DT EP384             →  decode, large EP, MTP/speculative decoding
+C 层：Kunpeng + NVMe + NPU memory pool + UB/RDMA  →  compressed KV, prefix cache, routing affinity
+</code></pre>
+<p>CloudMatrix384 已经验证了 prefill/decode/cache 解耦 + UB all-to-all + 超大 EP 的思路。对 V4-Pro 384 路由专家，<strong>EP384 是 decode 的天然切分点</strong>：理想情况下一颗 NPU 管一个路由专家。</p>
+<h4>5.4.3 Supernode 下的 P/D 比例限制</h4>
+<p>即使有 supernode，P/D 的数学关系不会消失。以 950DT, O=512, h=0.56：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>上下文</th>
+<th>P:D</th>
+<th>D 端 1 个 EP384 unit 需要的 P 节点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32K</td>
+<td>7.1 : 1</td>
+<td>7 个 8-NPU 节点</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>27 : 1</td>
+<td>27 个 8-NPU 节点</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>50 : 1</td>
+<td>50 个 8-NPU 节点</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>152 : 1</td>
+<td><strong>7,296 个 8-NPU 节点（不现实）</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>1M、短输出、半冷前缀下，把 EP384 D unit 完全喂满需要 ~7600 个 P 节点——不可能。</strong></p>
+<p>正确做法：</p>
+<ol>
+<li>1M 场景不追求 D 满载，优先 TTFT 和 SLA</li>
+<li>提高 cache 命中率（h=0.90 时 P:D 降到 ~18:1）</li>
+<li>将长输出业务与 1M 上下文绑定（O=4096 时 P:D 降到 ~20:1）</li>
+<li>P 层用 950PR（prefill 专用），不用 950DT</li>
+<li>C 层做强 cache affinity，避免重复 prefill</li>
+</ol>
+<p>如果 O=4096 且 h=0.90：950DT 1M 的 P:D ≈ <strong>4.5 : 1</strong>——这才是 supernode 上健康的 1M 服务状态。</p>
+<h3 id="article-section-26">5.5 训练场景</h3>
+<p>950PR 定位推理，训练需等 2026 Q4 的 950DT。</p>
+<p><strong>训练内存需求</strong>（V4-Pro 1.6T FP8）：</p>
+<ul>
+<li>权重 + 梯度 + 优化器 ≈ 4.8 TB</li>
+<li>最低 37 张卡装下</li>
+<li>训练通信更密集（All-to-All + AllReduce 交替），需更多并行度</li>
+<li><strong>512-1024 卡</strong>（8-16 柜）是训练甜点：UB 全光互联 + CCU 硬化 + 足够的 pipeline 并行度</li>
+</ul>
+<p>V4 技术报告确认 V4-Pro 用 32T+ tokens 预训练，Muon 优化器。华为内部已用 6000+ 卡 950DT 训练盘古 Ultra MoE 718B，但未经外部客户验证。</p>
+<h3 id="article-section-27">5.6 客户分层</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>客户类型</th>
+<th>是否适合 950</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>供应链安全需求（政府/国企）</td>
+<td>✅ 适合</td>
+<td>不受出口管制，数据不出境</td>
+</tr>
+<tr>
+<td>短上下文推理（≤4K）</td>
+<td>✅ 适合</td>
+<td>NPU-hour 成本低，SLA-safe 下 EP 粒度使 950DT 有优势</td>
+</tr>
+<tr>
+<td>长上下文 MoE 推理（128K+）</td>
+<td>⚠️ 需 950PR-P</td>
+<td>纯 950DT 做 P 成本过高，需异构 PDC</td>
+</tr>
+<tr>
+<td>大规模 MoE 训练</td>
+<td>⚠️ 等 950DT</td>
+<td>512+ 卡区间优势最大，但需等 2026 Q4</td>
+</tr>
+<tr>
+<td>成本敏感推理服务</td>
+<td>⚠️ 有条件</td>
+<td>仅限短上下文 + 长 output 场景</td>
+</tr>
+<tr>
+<td>单卡延迟敏感推理</td>
+<td>❌ 不适合</td>
+<td>FP8 算力只有 B300 的 23%</td>
+</tr>
+<tr>
+<td>小规模部署（&lt;64 卡）</td>
+<td>❌ 不适合</td>
+<td>系统级优势需要 64+ 卡才能发挥</td>
+</tr>
+<tr>
+<td>1M 上下文推理（短输出）</td>
+<td>❌ 不经济</td>
+<td>P:D &gt;158:1，P 端成本爆炸</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-28">六、薄弱点：对手会怎么打</h2>
+<h3 id="article-section-29">6.1 单卡算力差距是结构性现实</h3>
+<p>FP8 算力只有 B300 的 23%。这不是"优化一下就能追上"的差距，是制程和架构路线决定的。</p>
+<p><strong>Prefill 端的差距最为致命。</strong> 950DT 单 8-NPU 节点 prefill 吞吐只有 B300 的 1/4.5。128K 上下文冷 prefill 需 4 秒（vs B300 0.9 秒），1M 需 55 秒（vs B300 12 秒）。在 P/D 比例公式中，S_P 越低 → N_P 越大 → 总成本越高。SLA-safe 配置下，1M 场景 B300 成本比 950DT 低 36%。</p>
+<p><strong>NVIDIA 会怎么说</strong>："你的 decode 吞吐和我相当（都是 HBM 带宽瓶颈），但 prefill 慢 4.5 倍。实际服务中 prefill 开销不能忽略——尤其 128K+ 上下文，你的 P 端节点数是我的 5 倍。用户等 55 秒 prefill 1M token，体验远不如 B300 的 12 秒。软件生态、运维成熟度、社区支持都是额外成本。"</p>
+<h3 id="article-section-30">6.2 HiF8：设计精巧但生态孤立</h3>
+<ul>
+<li>没有框架原生支持（PyTorch/TensorFlow/vLLM 都不认识）</li>
+<li>没有量化工具链</li>
+<li>训练精度未经第三方验证</li>
+<li>客户会选择"已知可用"的 FP8/MXFP8</li>
+</ul>
+<p><strong>NVIDIA 会怎么说</strong>："FP8 是行业标准。HiF8 是华为自己的格式，你想锁死在他的生态里吗？"</p>
+<h3 id="article-section-31">6.3 软件生态的真实差距</h3>
+<p>这不是"差多少"的问题，是"差多少年"的问题。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>CUDA</th>
+<th>CANN</th>
+<th>差距本质</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自定义算子</td>
+<td>20 年积累</td>
+<td>SIMT 刚起步</td>
+<td><strong>大</strong></td>
+</tr>
+<tr>
+<td>算子库覆盖</td>
+<td>全面</td>
+<td>主流已覆盖</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td>性能调优</td>
+<td>Nsight 完整</td>
+<td>msprof 完善中</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td>社区</td>
+<td>全球百万级</td>
+<td>中国为主</td>
+<td><strong>中</strong></td>
+</tr>
+<tr>
+<td>调试</td>
+<td>cuda-gdb 成熟</td>
+<td>改善中</td>
+<td><strong>中</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>CUDA 20 年积累的隐性知识（StackOverflow 上的每一个回答、每一个踩坑经验）不可能在 2-3 年内追平。</p>
+<h3 id="article-section-32">6.4 未验证的不确定性</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>风险项</th>
+<th>状态</th>
+<th>影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HiF8 实际训练精度</td>
+<td>未验证</td>
+<td>如验证失败，自研精度格式价值归零</td>
+</tr>
+<tr>
+<td>自研 HBM 量产能力</td>
+<td>未验证</td>
+<td>决定交付节奏</td>
+</tr>
+<tr>
+<td>超节点 8192 卡线性加速比</td>
+<td>仅华为内部数据</td>
+<td>外部客户验证前不能确信</td>
+</tr>
+<tr>
+<td>950DT 上市时间</td>
+<td>2026 Q4</td>
+<td>NVIDIA 下一代可能也快了</td>
+</tr>
+<tr>
+<td>950DT 96GB 低配版定位</td>
+<td>可能导致客户混乱</td>
+<td>训练卡显存比推理卡少</td>
+</tr>
+<tr>
+<td>950DT $/NPU-hour 能否压到 $1</td>
+<td>未验证</td>
+<td>决定 32K+ 场景能否与 B300 竞争</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-33">七、迁移地图：哪些要重写</h2>
+<h3 id="article-section-34">7.1 三层迁移难度</h3>
+<p><strong>第一层：直接跑（0-1 天）</strong></p>
+<ul>
+<li>API 调用 → 无感知</li>
+<li>PyTorch 标准推理 → <code>device="npu"</code> + torch_npu</li>
+<li>vLLM/HuggingFace 标准 → vLLM-Ascend</li>
+</ul>
+<p><strong>第二层：需要适配（1-2 周）</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>950 的缓解</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>自定义融合算子</td>
+<td>SIMT 降低移植门槛</td>
+</tr>
+<tr>
+<td>FlashAttention 类优化</td>
+<td>CV 融合通路加速</td>
+</tr>
+<tr>
+<td>MoE All-to-All</td>
+<td>CCU 硬化 + HCCL</td>
+</tr>
+<tr>
+<td>数据排布转换</td>
+<td>NDDMA 硬件完成</td>
+</tr>
+<tr>
+<td>KV Cache 量化</td>
+<td>随路量化硬件完成</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>第三层：需要重写（2-4 周+）</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Warp-level primitives</td>
+<td>高 — SIMT 不完全覆盖</td>
+</tr>
+<tr>
+<td>三级异构注意力（V4）</td>
+<td>中高 — 需要 CANN 专门适配</td>
+</tr>
+<tr>
+<td>自定义通信 kernel</td>
+<td>高 — HCCL vs NCCL 差异</td>
+</tr>
+<tr>
+<td>训练框架全量迁移</td>
+<td>很高（1-3 月）</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-35">7.2 V4-Pro 迁移走一遍真实路径</h3>
+<ol>
+<li>
+<p><strong>KV Cache 管理</strong>：三级压缩需要统一内存管理。950 的 128B Sector-Cache 带宽效率提升 4×，但需重写 Cache 管理逻辑。→ <strong>1-2 周</strong></p>
+</li>
+<li>
+<p><strong>注意力算子重写</strong>：Compressor → RMSNorm → RoPE → Cache Insert 融合链，需 CV 融合 + SIMT 重写。→ <strong>1-2 周</strong></p>
+</li>
+<li>
+<p><strong>MoE All-to-All</strong>：HCCL 替代 NCCL，CCU 硬化加速。V4 动态路由需额外调优。→ <strong>1 周</strong></p>
+</li>
+<li>
+<p><strong>FP4 兼容</strong>：V4 使用 FP4 量化感知训练（QAT）+ FP4 索引器。950 支持 MXFP4（OCP 标准格式），如 V4 用 NVIDIA FP4 E2M1 则需格式转换。→ <strong>1-3 天</strong></p>
+</li>
+<li>
+<p><strong>部署规模</strong>：V4-Pro 384 专家 → EP=384 是甜点（384 张 950DT，每卡 1 专家）。8×B300 的 EP=8 只有 6.8K tok/s，远低于 384×950DT 的 74.6K tok/s。→ <strong>部署规模完全不同</strong></p>
+</li>
+</ol>
+<p><strong>总迁移时间：4-6 周（不含训练）</strong></p>
+<h3 id="article-section-36">7.3 迁移总结</h3>
+<pre><code>┌─────────────────────────────────────────────────────┐
+│               CUDA → 昇腾 950 迁移地图               │
+├───────────────┬─────────────┬───────────────────────┤
+│   直接跑       │   需要适配   │   需要重写             │
+│   (0-1 天)    │   (1-2 周)  │   (2-4 周+)           │
+├───────────────┼─────────────┼───────────────────────┤
+│ · API 调用    │ · 融合算子   │ · Warp-level 操作     │
+│ · PyTorch    │ · FlashAttn │ · 三级异构注意力       │
+│ · vLLM 标准  │ · MoE A2A   │ · 自定义通信 kernel   │
+│               │ · 数据排布   │ · 训练框架全量迁移     │
+│               │ · KV Cache  │ · FP4 格式转换(待确认) │
+└───────────────┴─────────────┴───────────────────────┘
+</code></pre>
+<p><strong>关键判断</strong>：标准推理迁移门槛已很低。MoE 推理需 4-6 周适配。训练迁移需 1-3 个月，建议等 950DT 上市后由华为 FAE 配合。</p>
+<hr />
+<h2 id="article-section-37">八、判断汇总</h2>
+<h3 id="article-section-38">8.1 确定性最高的判断</h3>
+<ol>
+<li>
+<p><strong>Chiplet UMA 是制裁条件下的最优解，但有天花板。</strong> 如果制程限制长期存在，封装路线的性能上限最终会被单 Die 方案拉开。</p>
+</li>
+<li>
+<p><strong>互联反超是真实的系统性优势。</strong> 2016 GB/s + UB On Chip Switch + CCU + 8192 卡超节点，是一整套系统级通信设计。MoE 场景下价值最大。</p>
+</li>
+<li>
+<p><strong>SIMT 是降低 CUDA 迁移门槛的关键一步。</strong> 但 SIMT 不是 CUDA 兼容层，降低的是“移植门槛”而非“运行成本”。</p>
+</li>
+<li>
+<p><strong>950DT 在 SLA-safe 配置下，4K-256K 因 EP 粒度固定有成本优势</strong>（NPU-hour 单价低，$2 vs $5）。但 1M 时 P 端需求暴增，B300 算力优势使其成本反而低 36%。高利用率吞吐匹配下 B300 全面更优。</p>
+</li>
+<li>
+<p><strong>长上下文 (128K+) P 端成本是核心瓶颈——这对所有硬件都成立。</strong> 1M 上下文 P:D &gt;152:1（h=0.56），成本由 P 端主导。Cache 命中率 + 输出长度是长上下文服务经济性的关键变量，不是 decode 速度。</p>
+</li>
+<li>
+<p><strong>推荐华为 PDC 架构为 950PR-P + 950DT-D + Cache 层。</strong> 纯 950DT 做 P+D 在 32K+ 场景不经济，因为 950DT prefill 效率只有 B300 的 1/5。</p>
+</li>
+</ol>
+<h3 id="article-section-39">8.2 最大的不确定性</h3>
+<ol>
+<li>
+<p><strong>950DT $/NPU-hour。</strong> 决定 32K+ 场景能否与 B300 竞争的临界值是 <strong>$1/NPU-hour</strong>。高于此值，1M 推理成本约为 B300 的 2 倍。</p>
+</li>
+<li>
+<p><strong>HiF8 实际训练精度。</strong> 设计优于 FP8 E4M3，但无第三方验证。</p>
+</li>
+<li>
+<p><strong>自研 HBM 量产能力。</strong> HiBL/HiZQ 良率直接决定交付。</p>
+</li>
+<li>
+<p><strong>超节点 8192 卡实际训练效率。</strong> 华为内部数据好看，但外部客户的模型、数据、调度策略都不同。</p>
+</li>
+<li>
+<p><strong>950DT 上市时间与 NPU-hour 成本。</strong> 2026 Q4 上市，实际 $/NPU-hour 是否能压到 $1 以下，决定长上下文场景的竞争力。</p>
+</li>
+</ol>
+<h3 id="article-section-40">8.3 观察时间线</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>关键事件</th>
+<th>验证什么</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>2026 Q1</strong></td>
+<td>950PR 量产 + Atlas 350 上市</td>
+<td>✅ 已完成</td>
+</tr>
+<tr>
+<td><strong>2026 Q2-Q3</strong></td>
+<td>外部客户 950PR 推理部署</td>
+<td>推理迁移真实成本</td>
+</tr>
+<tr>
+<td><strong>2026 Q4</strong></td>
+<td>950DT 量产 + Atlas 950 SuperPoD</td>
+<td>训练能力、HBM 产能、超节点效率</td>
+</tr>
+<tr>
+<td>2027 H1</td>
+<td>外部客户大规模训练案例</td>
+<td>HCCL 在 MoE 训练中的实际表现</td>
+</tr>
+<tr>
+<td>2027 Q4</td>
+<td>Atlas 960 / Ascend 970</td>
+<td>封装路线的代际进步速度</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-41">附录 A：完整规格表</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>规格项</th>
+<th>昇腾 950PR</th>
+<th>昇腾 950DT</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>芯片物理架构</strong></td>
+<td>2×AI Die + 2×IO Die + <strong>8</strong>×Memory 模块</td>
+<td>2×AI Die + 2×IO Die + <strong>4</strong>×Memory 模块</td>
+</tr>
+<tr>
+<td><strong>AI 子系统</strong></td>
+<td>32/28</td>
+<td>36/32/28</td>
+</tr>
+<tr>
+<td> Cube Core 数量</td>
+<td>32/28</td>
+<td>36/32/28</td>
+</tr>
+<tr>
+<td> Vector Core 数量</td>
+<td>64/56</td>
+<td>72/64/56</td>
+</tr>
+<tr>
+<td><strong>Cube+Vector 总算力</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td> MXFP4 (TFLOPS)</td>
+<td>1784 / 1561</td>
+<td>2007 / 1784 / 1561</td>
+</tr>
+<tr>
+<td> HiF8/MXFP8/FP8 (TFLOPS)</td>
+<td>919 / 804</td>
+<td>1034 / 919 / 804</td>
+</tr>
+<tr>
+<td> INT8 (TOPS)</td>
+<td>919 / 804</td>
+<td>1034 / 919 / 804</td>
+</tr>
+<tr>
+<td> BF16/FP16 (TFLOPS)</td>
+<td>486 / 425</td>
+<td>547 / 486 / 425</td>
+</tr>
+<tr>
+<td> TF32 (TFLOPS)</td>
+<td>243 / 212</td>
+<td>273 / 243 / 212</td>
+</tr>
+<tr>
+<td><strong>Cube 独立算力</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td> MXFP4 (TFLOPS)</td>
+<td>1730 / 1513</td>
+<td>1946 / 1730 / 1513</td>
+</tr>
+<tr>
+<td> HiF8/MXFP8/FP8 (TFLOPS)</td>
+<td>865 / 756</td>
+<td>973 / 865 / 756</td>
+</tr>
+<tr>
+<td> BF16/FP16 (TFLOPS)</td>
+<td>432 / 378</td>
+<td>486 / 432 / 378</td>
+</tr>
+<tr>
+<td><strong>Vector 独立算力</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td> FP16/BF16 (TFLOPS)</td>
+<td>54 / 47</td>
+<td><strong>60 / 54 / 47</strong></td>
+</tr>
+<tr>
+<td> FP32 (TFLOPS)</td>
+<td>27 / 23</td>
+<td>30 / 27 / 23</td>
+</tr>
+<tr>
+<td> INT8 (TOPS)</td>
+<td>54 / 47</td>
+<td>60 / 54 / 47</td>
+</tr>
+<tr>
+<td><strong>Memory</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td> 容量 (GB)</td>
+<td>128 / 112</td>
+<td><strong>144 / 96</strong></td>
+</tr>
+<tr>
+<td> 带宽 (TB/s)</td>
+<td>1.6 / 1.4</td>
+<td><strong>4</strong></td>
+</tr>
+<tr>
+<td><strong>AI CPU</strong></td>
+<td>Linx816 8C16T / 6C12T / 4C8T</td>
+<td>Linx816 8C16T / 6C12T</td>
+</tr>
+<tr>
+<td><strong>DVPP</strong></td>
+<td>VPC 4/2 Core; JPEGD 8 Core; JPEGE 4/2 Core</td>
+<td>VPC 4/2 Core; JPEGD 8 Core; JPEGE 4/2 Core</td>
+</tr>
+<tr>
+<td><strong>L2 Cache</strong></td>
+<td>128 / 112 MB</td>
+<td>128 MB</td>
+</tr>
+<tr>
+<td><strong>IO 规格</strong></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td> UB 带宽</td>
+<td>18 Port × 112Gbps，<strong>2016 GB/s 双向</strong></td>
+<td>同 950PR</td>
+</tr>
+<tr>
+<td> UBoE</td>
+<td>2×400Gbps</td>
+<td>同 950PR</td>
+</tr>
+<tr>
+<td> PCIe</td>
+<td>PCIe 5.0 x16，128GB/s 双向</td>
+<td>同 950PR</td>
+</tr>
+</tbody>
+</table></div>
+<p><em>数据来源：华为《昇腾 950 NPU 架构白皮书》表 3-1</em></p>
+<h2 id="article-section-42">附录 B：芯片架构关键图</h2>
+<h3 id="article-section-43">B.1 芯片物理架构</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg" alt="昇腾 950 芯片架构总示意图 — 白皮书图 3-1" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-fd92e18b4f1440c8-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-01.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>昇腾 950 芯片架构总示意图 — 白皮书图 3-1</figcaption></figure>
+<h3 id="article-section-44">B.2 AI Core 架构</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-02.jpg" alt="AI Core 架构及 SRAM — 白皮书图 4-1" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-d5f5f7247cecdc14-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-02.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Core 架构及 SRAM — 白皮书图 4-1</figcaption></figure>
+<h3 id="article-section-45">B.3 Cube Core</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-cube.jpg" alt="Cube Core 处理架构 — 白皮书图 4-2" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-44067d02d6f61c76-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-cube.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cube Core 处理架构 — 白皮书图 4-2</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-precision.jpg" alt="Cube Core 精度格式 — 白皮书图 4-3" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-60c5ec0ec4741bbe-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-precision.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cube Core 精度格式 — 白皮书图 4-3</figcaption></figure>
+<h3 id="article-section-46">B.4 Vector Core</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-03.jpg" alt="Vector Core 架构 — 白皮书图 4-5" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-4352ab03f7e90601-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-03.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vector Core 架构 — 白皮书图 4-5</figcaption></figure>
+<h3 id="article-section-47">B.5 HiF8 数值精度</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-hif8.jpg" alt="HiF8 数值精度 — 白皮书图 4-4" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-676b00eb17c4a346-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-hif8.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>HiF8 数值精度 — 白皮书图 4-4</figcaption></figure>
+<h3 id="article-section-48">B.6 CV 融合</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-cv-fusion.jpg" alt="CV 融合示意 — 白皮书图 4-6" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-604a939a8326d359-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-cv-fusion.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CV 融合示意 — 白皮书图 4-6</figcaption></figure>
+<h3 id="article-section-49">B.7 NDDMA 与同步</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-nddma.jpg" alt="NDDMA 指令 — 白皮书图 4-7" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-b365a13b5f2ac1c5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-nddma.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NDDMA 指令 — 白皮书图 4-7</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-sync.jpg" alt="同步机制 — 白皮书图 4-8" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-c85aa2ff1aaa7ba5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-sync.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>同步机制 — 白皮书图 4-8</figcaption></figure>
+<h3 id="article-section-50">B.8 内存层次</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-950-architecture-analysis/wp-fig-04.jpg" alt="内存层次结构 — 白皮书图 4-9" loading="lazy" decoding="async" width="2622" height="1206" srcset="/media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-640.webp 640w, /media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-960.webp 960w, /media/articles/ascend-950-architecture-analysis/image.locsic-122cbe655ff4a9a5-1440.webp 1440w, /media/articles/ascend-950-architecture-analysis/wp-fig-04.jpg 2622w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>内存层次结构 — 白皮书图 4-9</figcaption></figure>
+<h2 id="article-section-51">附录 C：信息来源</h2>
+<p><strong>主要来源：</strong></p>
+<ul>
+<li><strong>华为《昇腾 950 NPU 架构白皮书》(2026)</strong> — 全部精确规格的第一来源</li>
+<li>华为 HC 2025 徐直军 / 杨超斌主题演讲</li>
+<li><strong>华为 CloudMatrix384 论文</strong> [arXiv:2506.12708]（2025-06）— CloudMatrix384 超节点 + DeepSeek-R1 实测性能数据</li>
+</ul>
+<p><strong>补充来源：</strong></p>
+<ul>
+<li>昇腾 CANN 官方公众号《CANN NEXT 系列干货：面向 Ascend 950 的架构详解》(2026)</li>
+<li>共熵产业与标准创新服务中心 (<a href="http://comentropy.org" target="_blank" rel="noopener noreferrer">comentropy.org</a>) 超节点算力革命系列</li>
+<li>华源证券研报《关注 26 年起国产超节点液冷新增量》(2026-04)</li>
+<li>华金证券研报 2026-04-13</li>
+<li>华西证券研报 2025-09-22</li>
+<li>观察者网 2026-02-10 采访张爱军</li>
+<li>vLLM 官方博客 DeepSeek V4 架构文档</li>
+</ul>
+<hr />
+<p><em>本文分析基于华为《昇腾 950 NPU 架构白皮书》及公开信息。白皮书架构参数为官方确认数据。性能 TPS 数据来自 HC 2025 演讲，未经第三方独立验证。灵衢 2.0 大规模部署（8192 卡）的实际可靠性尚需 2026 Q4 上市后验证。成本估算基于公开定价信息和行业经验值，实际成本因部署规模、利用率、运维模式等因素会有显著差异。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ascend-950-architecture-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《昇腾 950：华为 AI 芯片的第三条路》，Locsic，2026-05-23，https://locsic.com/zh/thinking/ascend-950-architecture-analysis/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《昇腾 950：华为 AI 芯片的第三条路》，Locsic，2026-05-23，https://locsic.com/zh/thinking/ascend-950-architecture-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 分钟阅读</span></span>
+                <strong>灵衢协议深度分析：中国算力突围的互联赌注</strong>
+                <em>灵衢（UnifiedBus）如何连接计算与内存，五层协议栈与 NVLink、UALink、以太网路线有什么差异？本文按原理、选型和产业判断提供阅读路径，区分协议能力、8192 卡产品规划与实测性能，并衔接灵衢 2.1 的后续变化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/v4pro-pdc-disaggregated-serving-guide/">
+                <span class="related-card-meta"><time datetime="2026-05-24">2026-05-24</time><span>35 分钟阅读</span></span>
+                <strong>DeepSeek V4-Pro 的 PDC 分离推理：从计算原理到部署配置</strong>
+                <em>面向 NVIDIA B300 与华为 Ascend 950 Supernode，回答三个问题：几个 P 对几个 D？P/D 各用多少 GPU/NPU？内部并行怎么配？ 本文不仅给结论，更完整展示每个关键数字是怎么算出来的——读者可以跟着推导链自己验证。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 分钟阅读</span></span>
+                <strong>MoE 为什么容易卡在通信上？</strong>
+                <em>衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/v4pro-pdc-disaggregated-serving-guide/"><span>上一篇</span><strong>DeepSeek V4-Pro 的 PDC 分离推理：从计算原理到部署配置</strong></a><a href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/"><span>下一篇</span><strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Huawei</span><span class="tag">Ascend</span><span class="tag">NPU</span><span class="tag">SuperPod</span><span class="tag">DeepSeek</span><span class="tag">CompetitiveAnalysis</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、核心论点</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、两条路线：华为 vs NVIDIA</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2.1 封装创新 vs 制程追赶</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.2 互联反超：MoE 时代的结构性转折</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.3 自研 HBM：被逼出来的供应链方案</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.4 规格对比卡片</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>三、950 架构及技术详细分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 Chiplet UMA：2+2 合封的工程实现</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 第三代 DaVinci：AI Core 架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 HiF8：自研锥形精度格式</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3.4 SIMT 双模：降低 CUDA 迁移门槛</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3.5 CV 融合通路</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.6 NDDMA 与随路量化</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.7 内存层级</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.8 同步机制与调度</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.9 AI CPU 与 DVPP</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>四、SuperPoD：华为系统工程的极致表达</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.1 互联详细设计：从 Die 到百万卡</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.2 整机柜创新</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.3 全球超节点竞品定位</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>五、客户视角：推理/训练的真实经济性</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5.1 SIMT 对开发体验的改变</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>5.2 推理测算：PDC 分离架构的完整推导</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>5.3 完整配置表：单会话速度 + 并发</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.4 华为推荐 PDC 架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>5.5 训练场景</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>5.6 客户分层</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>六、薄弱点：对手会怎么打</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>6.1 单卡算力差距是结构性现实</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>6.2 HiF8：设计精巧但生态孤立</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>6.3 软件生态的真实差距</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>6.4 未验证的不确定性</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>七、迁移地图：哪些要重写</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>7.1 三层迁移难度</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>7.2 V4-Pro 迁移走一遍真实路径</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>7.3 迁移总结</span></a><a class="detail-toc-link depth-h2" href="#article-section-37" data-detail-toc-link="article-section-37"><span>八、判断汇总</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>8.1 确定性最高的判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>8.2 最大的不确定性</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>8.3 观察时间线</span></a><a class="detail-toc-link depth-h2" href="#article-section-41" data-detail-toc-link="article-section-41"><span>附录 A：完整规格表</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>附录 B：芯片架构关键图</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>B.1 芯片物理架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>B.2 AI Core 架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>B.3 Cube Core</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>B.4 Vector Core</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>B.5 HiF8 数值精度</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>B.6 CV 融合</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>B.7 NDDMA 与同步</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>B.8 内存层次</span></a><a class="detail-toc-link depth-h2" href="#article-section-51" data-detail-toc-link="article-section-51"><span>附录 C：信息来源</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-05-23</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

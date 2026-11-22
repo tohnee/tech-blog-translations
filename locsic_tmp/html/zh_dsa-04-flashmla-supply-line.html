@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>FlashMLA 为什么快？ — Locsic</title>
+  <meta name="description" content="FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="FlashMLA 为什么快？ — Locsic" />
+  <meta property="og:description" content="FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-04-flashmla-supply-line/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FlashMLA 为什么快？ — Locsic" />
+  <meta name="twitter:description" content="FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-04-flashmla-supply-line/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-04-flashmla-supply-line/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-04-flashmla-supply-line/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/"},"headline":"FlashMLA 为什么快？","description":"FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。","image":["https://locsic.com/media/articles/dsa-04-flashmla-supply-line/cover-site.png","https://locsic.com/media/articles/dsa-04-flashmla-supply-line/fig1-supply-line.png","https://locsic.com/media/articles/dsa-04-flashmla-supply-line/fig2-three-gains.png"],"inLanguage":"zh-CN","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://github.com/deepseek-ai/FlashMLA","https://github.com/deepseek-ai/FlashMLA/blob/main/docs/20260930-ascend-prefill-deep-dive.md"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/","datePublished":"2026-10-08T09:30:53.614Z","dateModified":"2026-10-08T15:26:01.372Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"FlashMLA 为什么快？","item":"https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/dsa-04-flashmla-supply-line/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-04-flashmla-supply-line/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-04-flashmla-supply-line/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">FlashMLA 为什么快？</h1>
+        <p class="detail-summary js-detail-summary">FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。三类安排各有适用条件；换输入形状后，性能不能凭峰值利用率推断。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>思考</span><span>31 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="7ad2f8ead9d75471555ae74f733ced146e5532ac00e9d8a536c5f15742f0dc00"><figure class="detail-cover"><img src="/media/articles/dsa-04-flashmla-supply-line/cover-site.png" alt="FlashMLA 为什么快？" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-04-flashmla-supply-line/image.locsic-e9134c3657404ddc-640.webp 640w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-e9134c3657404ddc-960.webp 960w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-e9134c3657404ddc-1440.webp 1440w, /media/articles/dsa-04-flashmla-supply-line/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">——逐项拆开 95% 背后的设计取舍</h2>
+<blockquote>
+<p><strong>摘要</strong>：FlashMLA 官方公布的 410/360 TFLOPS，是在各自声明的负载条件下测得的稀疏注意力成绩。成绩背后有三类性质不同的安排：</p>
+<ul>
+<li><strong>少算</strong>：稀疏选择减少每个查询要计算的注意力项。本文按 2,048/131,072 的设定推算。</li>
+<li><strong>少搬</strong>：在片上分块计算并累加结果，减少中间结果在显存和片上存储之间的往返。在线 softmax 的状态就保存在这一层。</li>
+<li><strong>排紧</strong>：执行流水决定这些工作完成得多快，具体包括每核 64 头分组、1C2V 配比，以及经 UB 中转的数据供给线。</li>
+</ul>
+<p>三类安排各自减少一类工作，也各有适用条件。换一种输入形状后，性能不能凭峰值利用率推断。</p>
+</blockquote>
+<p>FlashMLA 官方公布的成绩是：Prefill 最高 410 TFLOPS，Decoding 最高 360 TFLOPS，分别达到硬件峰值的 95% 和 83%（<a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener noreferrer">README 与昇腾技术报告</a>）。</p>
+<p>百分比本身能说明的有限。它表明计算资源用得很充分，却没有说明实现为此做了哪些安排。本篇沿着官方技术报告的决策链逐步展开（<a href="https://github.com/deepseek-ai/FlashMLA/blob/main/docs/20260930-ascend-prefill-deep-dive.md" target="_blank" rel="noopener noreferrer">昇腾 Prefill 深度报告</a>）。起点是算法要维护什么状态，然后依次看四个设计问题如何得到回答：</p>
+<ol>
+<li>每个 AI Core 处理多少个头；</li>
+<li>输出累加器放在哪里；</li>
+<li>配几个向量核；</li>
+<li>数据走哪条路进入 Cube 核。</li>
+</ol>
+<p>最后看这些决定如何组成一条流水线。走完这条链，「快」就不只是一个数字了。</p>
+<hr />
+<h3 id="article-section-2">一、起点：算法本身要维护什么</h3>
+<p>这个内核计算的是 DeepSeek Sparse Attention（DSA）的前向。它按一张索引表，让每个 q token 只关注「最重要」的那部分 KV 位置。对单个 q token，计算分四步：</p>
+<ol>
+<li>按索引取出 KV，得到 <code>gathered_kv</code>；</li>
+<li>计算得分 P = QKᵀ；</li>
+<li>计算 S = softmax(P × <code>sm_scale</code>)；</li>
+<li>计算 out = S·V。</li>
+</ol>
+<p><strong>先认识后文反复出现的几个部件。</strong></p>
+<ul>
+<li><strong>AI Core</strong>：昇腾芯片上的计算单元。每个 AI Core 有一个 <strong>Cube 核</strong>负责矩阵乘，还有<strong>向量核</strong>负责逐元素计算并协助搬运数据。</li>
+<li><strong>L1</strong>：数据进入 Cube 核之前的输入缓冲。</li>
+<li><strong>L0C</strong>：Cube 核一侧专用的累加缓冲。</li>
+<li><strong>UB</strong>（统一缓冲）：位于向量核一侧。</li>
+<li><strong>MTE2</strong>：把数据从设备内存读入片上的搬运通路。</li>
+<li><strong>FixPipe</strong>：把 L0C 中的结果搬到 UB 的专用通路。</li>
+</ul>
+<p>第五节的供给线图会画出完整的数据通路。本节只用到一个事实：<strong>L0C 中的结果必须经 FixPipe 才能搬出。</strong></p>
+<p><strong>在线 softmax：分块处理，同时维护全局状态。</strong> softmax 需要整行数据才能算出，而 KV 是分块处理的，每块包含 <code>B_TOPK</code> 个选中位置（通常为 64 或 96）。因此实现采用和 FlashAttention 同源的在线 softmax，全程维护四个状态，全部为 float32：</p>
+<ul>
+<li><code>running_max</code>：行最大值；</li>
+<li><code>running_max_for_softmax</code>：缩放时使用的参考最大值；</li>
+<li><code>running_sumexp</code>：指数和；</li>
+<li><code>out_accum</code>：输出累加器。</li>
+</ul>
+<p>最终输出按累计的指数和归一化。</p>
+<p><strong>skip-scale：不到阈值就不重算尺度。</strong> 重缩放有一个触发阈值。只有当真实最大值与当前缩放所用参考最大值之差超过阈值（内核中通常取 6）时，才重新计算尺度。原因是旧的累计量是在旧参考最大值下得到的，要乘以 exp(旧参考最大值 − 新最大值) 才能和新尺度对齐。如果没有触发，就跳过这次重缩放，当前块的指数和、SV 乘法和输出累加照常进行。这个做法叫 skip-scale。</p>
+<p>这个技巧在 NPU 上收益尤其大，原因后面会反复出现。如果输出累加器放在 Cube 核一侧的 L0C，缩放就不能原地完成，必须先经 FixPipe 搬到 UB，再由向量核做乘加。每次重缩放都要走这条通路。第三节会看到，最终设计正因如此把累加器固定放在 UB。</p>
+<p>跳过重缩放，省下的不只是计算，还有 FixPipe、UB 和向量核的带宽，以及功耗。功耗降下来，频率才能提上去。算法层面的一个判断，直接改变了执行层面要消耗的资源。</p>
+<hr />
+<h3 id="article-section-3">二、每核多少个头：64 这个数字从哪里来</h3>
+<p>第一个设计问题是：每个 AI Core 处理多少个 q 头？报告给出了一个可以直接跟着算的模型。</p>
+<ul>
+<li><strong>算力侧</strong>：Cube 核满载时，每核每周期完成 4096 次 FMA。</li>
+<li><strong>访存侧</strong>：L2 总带宽 5 TB/s，除以 32 个核和 1650 MHz 主频，折合每核每周期约 95 字节。</li>
+</ul>
+<p>设头数为 <code>h_q</code>，选中位置数为 <code>topk</code>，维度 d = 512。按一个头组算完单个 q token 的全部选中位置，两类周期分别为：</p>
+<pre><code>矩阵计算周期 ≈ h_q × topk × 2d ÷ 4096
+              （一次 QKᵀ 加一次 SV）
+
+数据搬运周期 ≈ (h_q × d × 4 + topk × d × 2) ÷ 每核每周期字节数（约 95）
+              （读 Q、写输出各按 2 字节计，KV 只读一次）
+</code></pre>
+<p>这里的周期数是整段选中位置的总量。第一节的 <code>B_TOPK</code> 只是循环分块的大小。</p>
+<p>代入四档头数（访存周期按未取整的约 94.7 字节／周期计算）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">h_q</th>
+<th style="text-align:right">topk</th>
+<th style="text-align:right">计算周期</th>
+<th style="text-align:right">访存周期</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">16</td>
+<td style="text-align:right">512</td>
+<td style="text-align:right">2,048</td>
+<td style="text-align:right">5,883</td>
+</tr>
+<tr>
+<td style="text-align:right">32</td>
+<td style="text-align:right">1024</td>
+<td style="text-align:right">8,192</td>
+<td style="text-align:right">11,765</td>
+</tr>
+<tr>
+<td style="text-align:right">64</td>
+<td style="text-align:right">1024</td>
+<td style="text-align:right">16,384</td>
+<td style="text-align:right">12,457</td>
+</tr>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">1024</td>
+<td style="text-align:right">32,768</td>
+<td style="text-align:right">13,841</td>
+</tr>
+</tbody>
+</table></div>
+<p>注：报告原文给出每个头数在 topk=512 与 topk=1024 两档下的完整数据；本表第一行取 512 档，其余三行取 1024 档，数字均为报告原值，跨行比较只用于看趋势。</p>
+<p>规律很清楚：</p>
+<ul>
+<li><strong>少于 64 头</strong>：访存周期明显多于计算周期，内核受带宽限制；</li>
+<li><strong>64 头</strong>：计算周期已经超过访存周期（16,384 对 12,457），两者比较接近，转折就发生在 64 附近；</li>
+<li><strong>超过 64 头</strong>：计算周期越来越多地超过访存周期，耗时越来越由计算决定。</li>
+</ul>
+<p><strong>那为什么不用 128 头？</strong> 有两个硬件事实挡住了：</p>
+<ul>
+<li><strong>L0C 放不下。</strong> 128 头的输出累加矩阵为 128 × 512 × 4 字节 = 256 KB，会单独占满 L0C。累加器只能移到向量核一侧，同时需要两个向量核配合，执行「搬一段、累加一段」的细粒度流水。报告直言，这种流水非常难写。</li>
+<li><strong>吞吐不会更高。</strong> 微基准测试显示，矩阵乘指令（MMAD）的行数达到 64 就足以让 Cube 核满载，128 头带不来更高的吞吐。</li>
+</ul>
+<p>于是 64 头成了设计点：它正好落在访存与计算的转折附近，也恰好是 Cube 核开始满载的位置。</p>
+<hr />
+<h3 id="article-section-4">三、累加器放在哪里：L0C 不能原地乘标量</h3>
+<p>在线 softmax 直接引出了下一个设计问题：输出累加器放在哪里？这里碰到一条硬件约束：<strong>L0C 中的数据只能经 FixPipe 搬出，或者被 Cube 核当作累加器使用，不能原地乘以一个标量。</strong> 而重缩放要做的，恰恰是给已经累积的输出乘一个因子。</p>
+<p>报告比较了两种方案：</p>
+<ul>
+<li><strong>方案一：累加器固定放在向量核一侧的 UB。</strong> Cube 核每块算出的部分结果暂存在 L0C，需要时经 FixPipe 搬到 UB，加到 UB 中的累加器上。</li>
+<li><strong>方案二：累加器留在 Cube 核一侧。</strong> 需要缩放时，把累加结果经 FixPipe 搬到向量核一侧，乘以缩放因子，再放回 Cube 核。放回这一步要借助一次「乘单位矩阵」的矩阵乘。</li>
+</ul>
+<p>方案二的代价可以精确算出。放回的那一步是一次 64×64×512 的 float 矩阵乘。出于精度要求必须关闭 HF32，此时 Cube 核每周期只能做 256 次 FMA，这一步要花 8,192 个周期——按本文换算，相当于一个块主计算（约 1024 周期）的 8 倍，完全不可接受。注意，这里的每周期 256 次 FMA 是关闭 HF32 后 float 矩阵乘的吞吐，和第二节主矩阵计算每周期 4096 次 FMA 的满载不是同一种负载，两者不能直接比较。</p>
+<p>最终选择了方案一：累加器放在 UB。</p>
+<p>回头看第一节，skip-scale 省掉的正是「FixPipe 搬出加向量累加」这条路。两项设计在这里汇合。算法上少触发一次重缩放，硬件上就少一次搬运和累加。而累加器固定放在 UB，又让那些必须发生的重缩放不再需要把结果放回 Cube 核。</p>
+<hr />
+<h3 id="article-section-5">四、为什么需要两个向量核：三处资源各自不够用</h3>
+<p>昇腾 950 的每个 AI Core 有一个 Cube 核和两个向量核。如果内核只用一个向量核（1C1V），另一个就可以去运行模型中的其他模块或做跨设备通信，整机 MFU 会更好看。报告否定了这个方案。三处资源各自不够用，每一处都单独构成理由：</p>
+<p><strong>其一，MTE2 的发射队列。</strong> 单个向量核同时在途的 MTE2 拷贝请求最多 16 条。即使用上第五节讲的 gather2 合并请求，也只有 32 个 token 在途。这个内核需要逐 token 稀疏读取，32 个远远不够。</p>
+<p><strong>其二，反量化。</strong> 解码阶段要把 FP8/FP4 的 KV 缓存解成 bfloat16，再交给 Cube 核。微基准测试显示，单个向量核的反量化速度跟不上 Cube 核的消耗速度。</p>
+<p><strong>其三，FixPipe。</strong> 只用一个向量核时，FixPipe 每核每周期只能搬 128 字节。64 头时，每块的矩阵乘周期为 <code>B_TOPK</code> × 16，FixPipe 搬运周期为 1024 + <code>B_TOPK</code> × 2。要让 FixPipe 不成为瓶颈，需要 <code>B_TOPK</code> &gt; 73.14。取 96 或 128 虽然满足条件，却会让本来就紧张的 UB 更拥挤，还会加重第一条的队列问题。</p>
+<p>三条理由指向同一个结论：采用 1C2V，由两个向量核分担 MTE2 发射、反量化、FixPipe 搬出和 softmax。这并不是「多配了一个核」，而是供给线上多处瓶颈共同决定的配比。</p>
+<hr />
+<h3 id="article-section-6">五、供给线：数据走哪条路进入 Cube 核</h3>
+<p>需要的部件前面都已出现，现在把它们连成完整的通路。</p>
+<p><strong>问题：布局不匹配。</strong> KV 在设备内存中按 ND 布局存放，Cube 核却要求 NZ（分形）布局。通常的做法是在数据从设备内存进入 L1 的路上顺便完成转换。但这个内核的 KV 按索引逐 token 稀疏搬运，没法在搬运途中做转换。</p>
+<p><strong>被否决的捷径。</strong> 报告试过一条捷径：把单个 token（512 个 bfloat16）拆成 32 个 32 字节的块，直接拷进 L1。但 AI Core 中负责发起访存的 BIU 单元，只有在源地址和目的地址都连续时才会合并访问。目的端按 <code>B_TOPK</code> × 32B 的跨距排布，地址不连续，L2 带宽利用率因此过低，瓶颈马上转到了 L2。</p>
+<p><strong>最终路径：经 UB 中转。</strong></p>
+<pre><code>设备内存（ND）─ MTE2 稀疏读取 → UB（向量核反量化，SIMD 向量核做 ND→NZ）
+            ─ MTE3 → L1 → Cube 核 → L0C ─ FixPipe → UB
+</code></pre>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-04-flashmla-supply-line/fig1-supply-line.png" alt="图 1 FlashMLA 的供给线：设备内存中的 ND 布局数据经 MTE2 稀疏读取，在 UB 中完成反量化和布局转换，经 L1 进入 Cube 核，再由 FixPipe 搬出结果；图中还标出了被否决的捷径和 1C1V/1C2V 的取舍" loading="lazy" decoding="async" width="2550" height="970" srcset="/media/articles/dsa-04-flashmla-supply-line/image.locsic-c8aae6f93fe9c969-640.webp 640w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-c8aae6f93fe9c969-960.webp 960w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-c8aae6f93fe9c969-1440.webp 1440w, /media/articles/dsa-04-flashmla-supply-line/fig1-supply-line.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1 FlashMLA 的供给线：设备内存中的 ND 布局数据经 MTE2 稀疏读取，在 UB 中完成反量化和布局转换，经 L1 进入 Cube 核，再由 FixPipe 搬出结果；图中还标出了被否决的捷径和 1C1V/1C2V 的取舍</figcaption></figure>
+<p>这条路上有几项专门针对「逐 token 稀疏」的优化：</p>
+<ul>
+<li><strong>gather2。</strong> 如果每个 token 单独发一条 MTE2 请求，很快就会超出 16 条的队列深度。因此把请求的 <code>burst_count</code> 设为 2，源跨距设为两个 token 起始地址之差，一条请求就能搬两个 token。拷贝参数由 SIMD 向量核实时计算，不会阻塞标量核。</li>
+<li><strong>解码阶段的 KV 布局。</strong> 旧版 FlashMLA 的 KV 块把所有 token 的数据放在前面，所有 scale 放在后面，每个 token 需要两次 MTE2。这个内核把每个 token 的数据和 scale 相邻存放，一次就能拷完。</li>
+<li><strong>ND→NZ 转换本身。</strong> 用 loadalign 读取、按跨距写入来完成转换；输出缓冲多留一行，避免 UB bank 冲突；用自增指针消除地址更新开销；一次处理相邻的 256 字节对，让所有 bank 同时工作。报告称，这一转换最终达到了 UB 读写吞吐的峰值。</li>
+</ul>
+<p>所以，注意力内核从来不只是两个矩阵乘。QKᵀ、softmax、SV 和输出累加在片上交替进行。Cube 核处理的每一块数据，背后都有一条由读取、缓冲、反量化和布局转换组成的供给线。</p>
+<hr />
+<h3 id="article-section-7">六、流水：把等待安排进时间表</h3>
+<p>到这里，设计方向已经确定：64 头、1C2V、累加器放在 UB、KV 经 UB 中转。最后一层是流水排程，目标只有一个：<strong>不让 Cube 核空闲。</strong> Cube 核一侧的基本排程是：</p>
+<pre><code>P[i] = Q·K[i]ᵀ → O += S[i−1]·V[i−1] → P[i+1] → O += S[i]·V[i] → …
+</code></pre>
+<p>前一块的 SV 被有意推后。P[i] 在第一步就已算出，却要到第四步才被使用，中间空出约 1024 个周期（按 <code>B_TOPK</code>=64 计，QKᵀ 与 SV 各约 512 周期；取 96 时空档相应更长）。这段时间正好够完成三件事：FixPipe 把 P[i] 从 L0C 搬到 UB，向量核算完 softmax，再把 S[i] 送回 L1。等待并没有消失，而是被安排进了时间表。</p>
+<p><strong>向量核一侧的排程更密。</strong> 同一时间，它要处理分属五个不同块的工作：</p>
+<ul>
+<li>读取第 i+5 块的索引；</li>
+<li>为第 i+3 块做布局转换和 UB→L1 拷贝；</li>
+<li>为第 i+1 块计算 softmax；</li>
+<li>为第 i 块缩放输出 O；</li>
+<li>同步 skip-scale 信号。</li>
+</ul>
+<p>复杂度主要来自两个硬件事实：</p>
+<ul>
+<li>skip-scale 的信号由 SIMD 向量核产生，但 SS 缓冲——一块只有标量核能读写的缓冲区，配合跨核标志传递信号——只有标量核能访问。处理不好，就会出现一次阻塞式同步。</li>
+<li>硬件流水线按顺序发射指令。前面一条向量指令如果因为条件未满足而卡住，整条 PIPE_V 都会跟着停下。</li>
+</ul>
+<p>因此，排程要仔细安排每条指令的发射顺序，才能让所有单元都保持忙碌。</p>
+<p><strong>还有两个减少空闲的细节：</strong></p>
+<ul>
+<li><strong>指令缓存很小</strong>（Cube 32K、向量核 16K、SIMD 8K，单位 KB）。代码要用硬件循环指令控制体积，并限制内联。</li>
+<li><strong>L1 分为两个 bank。</strong> 把张量对半放进两个 bank，就能让两边的带宽同时用满。</li>
+</ul>
+<hr />
+<h3 id="article-section-8">七、三种性质不同的改进，各有各的边界</h3>
+<p>除了成绩本身，还要把三种改进分开来看。</p>
+<p>先说明设定。稀疏选择按索引表，把每个查询要处理的位置从 131,072 个减到 2,048 个，即原来的 1/64（本文按此设定推算）。这只是选中位置数的比例，属于算法工作量的设定。410/360 TFLOPS 则是另一回事：它们是官方在各自声明的负载条件下测得的稀疏注意力吞吐（README 标注面向 DeepSeek-V4.1 模型）。工作量的比例不能换算成吞吐的比例，更不代表整体加速了多少。</p>
+<p>三种改进各自的作用和边界如下：</p>
+<ul>
+<li><strong>少算：位置选择。</strong> 它减少每个查询要计算的注意力项。实际能省多少时间，还要看索引计算和格式转换的额外开销随上下文长度如何增长。省下的计算减去这些开销，才是净收益，官方数字没有给出这个差值。</li>
+<li><strong>少搬：分块与片上累积。</strong> 第一节的在线 softmax 状态就保存在这一层。中间矩阵不必在设备内存和片上之间来回搬运，数据按块流过片上存储，不需要把整段序列一次装进来。能省下多少往返，取决于片上容量允许的分块大小、序列长度和数据复用情况。</li>
+<li><strong>排紧：执行流水。</strong> 也就是第二至第六节的全部安排。它依赖本文所述的单元配比、通路宽度和队列深度，换一种负载形状就要重新测量。</li>
+</ul>
+<p>换一种形状时，这三者不会同步变化。只报告一句「TFLOPS 提高了」，丢掉的正是这部分信息。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-04-flashmla-supply-line/fig2-three-gains.png" alt="图 2 三种性质不同的改进：少算（稀疏选择）、少搬（分块与片上累积）、排紧（供给线与流水），以及各自的适用边界" loading="lazy" decoding="async" width="2550" height="1023" srcset="/media/articles/dsa-04-flashmla-supply-line/image.locsic-c3e17798208355e3-640.webp 640w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-c3e17798208355e3-960.webp 960w, /media/articles/dsa-04-flashmla-supply-line/image.locsic-c3e17798208355e3-1440.webp 1440w, /media/articles/dsa-04-flashmla-supply-line/fig2-three-gains.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2 三种性质不同的改进：少算（稀疏选择）、少搬（分块与片上累积）、排紧（供给线与流水），以及各自的适用边界</figcaption></figure>
+<p>下一篇暂时不谈性能，讨论一个更隐蔽的问题：一切看起来都在正常运行时，怎样发现迁移其实已经出了错。</p>
+<hr />
+<p><strong>资料与计算说明</strong>：本文依据 FlashMLA 的公开仓库和昇腾技术报告撰写，资料核验截至 2026 年 10 月 7 日，并保存了固定版本的副本。410/360 TFLOPS（峰值的 95%／83%）和 V4.1 负载说明来自<a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener noreferrer">官方 README</a>，正文展开的全部设计决策来自<a href="https://github.com/deepseek-ai/FlashMLA/blob/main/docs/20260930-ascend-prefill-deep-dive.md" target="_blank" rel="noopener noreferrer">官方深度报告</a>，第二节周期表为报告原值（报告含每个头数在 topk=512/1024 两档的完整数据，正文表为节选并已注明）。DSA 分为索引和稀疏注意力两部分，这一划分来自 V3.2-Exp 的公开材料。1/64 是本文按 2,048/131,072 的设定推算的；「8,192 周期约等于一个块主计算的 8 倍」为本文按 <code>B_TOPK</code>=64 的换算。本文没有做硬件实测。本文是「DeepSeek 昇腾开源系列」的第四篇。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《FlashMLA 为什么快？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《FlashMLA 为什么快？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-04-flashmla-supply-line/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 分钟阅读</span></span>
+                <strong>MoE 为什么容易卡在通信上？</strong>
+                <em>衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-06-throughput-vs-cost/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>27 分钟阅读</span></span>
+                <strong>吞吐提高 20%，为什么成本反而可能上升？</strong>
+                <em>比较性能的单位，不是设备每秒处理多少 Token，而是相同业务约束下每单位成本完成的有效工作。内核吞吐不等于服务容量：同一配置下 token 数 64→256，MegaMoE 吞吐 266→659 TFLOPS。本文构造的算例中，资源成本低 20%、原始吞吐高 20% 的方案，按有效产出算单位成本反而高约 5.6%，打平线约在达标占比 63.3%；一次性投入与周期性维护进入回收期计算。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-02-api-layout-shapes/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>29 分钟阅读</span></span>
+                <strong>同样的 API，为什么还不能直接替换？</strong>
+                <em>API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。本文还构造了一个反例：内核耗时降低 30%，整段路径反而慢了 5%。评估应该比较能直接交给下游的结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/dsa-05-correctness-layers/"><span>上一篇</span><strong>为什么「能运行」仍可能是错误的？</strong></a><a href="/zh/thinking/dsa-03-moe-communication/"><span>下一篇</span><strong>MoE 为什么容易卡在通信上？</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>——逐项拆开 95% 背后的设计取舍</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、起点：算法本身要维护什么</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、每核多少个头：64 这个数字从哪里来</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、累加器放在哪里：L0C 不能原地乘标量</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、为什么需要两个向量核：三处资源各自不够用</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>五、供给线：数据走哪条路进入 Cube 核</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>六、流水：把等待安排进时间表</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>七、三种性质不同的改进，各有各的边界</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

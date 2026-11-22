@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>推理引擎里面发生了什么 — Locsic</title>
+  <meta name="description" content="从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解 Deep Dive 2 / 3 · 本文是 AI 可观测性的三层盲区 的第二篇深入分析，聚焦推理引擎黑盒。本文深入到 CUDA kernel 级别。 一次请求的生命周期 用户发送一条消息：&quot;帮我总结这篇论文的核心贡献。&quot; 附带的论文…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="推理引擎里面发生了什么 — Locsic" />
+  <meta property="og:description" content="从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解 Deep Dive 2 / 3 · 本文是 AI 可观测性的三层盲区 的第二篇深入分析，聚焦推理引擎黑盒。本文深入到 CUDA kernel 级别。 一次请求的生命周期 用户发送一条消息：&quot;帮我总结这篇论文的核心贡献。&quot; 附带的论文…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ai-observability-dd2-inference-engine/zh-fig5-prefill-vs-decode.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="CUDA" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="profiling" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="推理引擎里面发生了什么 — Locsic" />
+  <meta name="twitter:description" content="从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解 Deep Dive 2 / 3 · 本文是 AI 可观测性的三层盲区 的第二篇深入分析，聚焦推理引擎黑盒。本文深入到 CUDA kernel 级别。 一次请求的生命周期 用户发送一条消息：&quot;帮我总结这篇论文的核心贡献。&quot; 附带的论文…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ai-observability-dd2-inference-engine/zh-fig5-prefill-vs-decode.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-observability-dd2-inference-engine/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/"},"headline":"推理引擎里面发生了什么","description":"从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解 Deep Dive 2 / 3 · 本文是 AI 可观测性的三层盲区 的第二篇深入分析，聚焦推理引擎黑盒。本文深入到 CUDA kernel 级别。 一次请求的生命周期 用户发送一条消息：\"帮我总结这篇论文的核心贡献。\" 附带的论文…","image":["https://locsic.com/media/articles/ai-observability-dd2-inference-engine/zh-fig5-prefill-vs-decode.png","https://locsic.com/media/articles/ai-observability-dd2-inference-engine/zh-fig6-kv-cache-tiers.png","https://locsic.com/media/articles/ai-observability-dd2-inference-engine/zh-fig7-tensor-core-precision.png"],"inLanguage":"zh-CN","keywords":"AI, inference, CUDA, GPU, profiling, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://github.com/deepseek-ai/FlashMLA%EF%BC%89%EF%BC%9A","https://rocm.blogs.amd.com/software-optimization/prefill-decode-disaggregation/","https://docs.sglang.ai/","https://github.com/deepseek-ai/FlashMLA","https://github.com/deepseek-ai/DeepEP"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/","datePublished":"2026-06-21T03:19:11.608Z","dateModified":"2026-06-21T04:20:49.326Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"推理引擎里面发生了什么","item":"https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ai-observability-dd2-inference-engine/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-observability-dd2-inference-engine/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-observability-dd2-inference-engine/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">推理引擎里面发生了什么</h1>
+        <p class="detail-summary js-detail-summary">从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-21</span><span>思考</span><span>19 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="219e8bce71b1741289c9dd855767ff0fa5b2be47d002947d548d6ebbaa62c7b7"><h2 id="article-section-1">推理引擎里面发生了什么</h2>
+<p>从 Prefill 到 CUDA Kernel——一次推理请求的毫秒级拆解</p>
+<blockquote>
+<p>Deep Dive 2 / 3 · 本文是 <a href="/zh/thinking/ai-observability-overview/" rel="noopener noreferrer">AI 可观测性的三层盲区</a> 的第二篇深入分析，聚焦推理引擎黑盒。本文深入到 CUDA kernel 级别。</p>
+</blockquote>
+<h2 id="article-section-2">一次请求的生命周期</h2>
+<p>用户发送一条消息："帮我总结这篇论文的核心贡献。"</p>
+<p>附带的论文 PDF 被解析成 32,000 个 token。加上 system prompt 和工具定义，总输入 35,200 token。模型需要生成约 800 token 的总结。</p>
+<p>从用户按下回车到收到完整回复，总耗时 4.2 秒。这 4.2 秒里 GPU 到底在做什么？</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>耗时</th>
+<th>占比</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill</td>
+<td>320ms</td>
+<td>7.6%</td>
+<td>35,200 input token 一次性处理（compute-bound）</td>
+</tr>
+<tr>
+<td>Decode</td>
+<td>3,850ms</td>
+<td>91.7%</td>
+<td>800 output token 逐个生成，avg 4.8ms/token（memory-bound）</td>
+</tr>
+<tr>
+<td>Network I/O</td>
+<td>30ms</td>
+<td>0.7%</td>
+<td>HTTP/TCP 往返</td>
+</tr>
+<tr>
+<td><strong>总计</strong></td>
+<td><strong>4,200ms</strong></td>
+<td><strong>100%</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p>一个看起来简单的请求，GPU 上的操作可以拆成数百个 CUDA kernel 调用。把 4.2 秒的 "黑盒" 打开，里面是四个阶段：Prefill、Decode、Attention、MoE Expert Dispatch。每个阶段的瓶颈完全不同。</p>
+<hr />
+<h2 id="article-section-3">Prefill：Compute-Bound 的并行大餐</h2>
+<h3 id="article-section-4">35,200 个 token 一次性喂进去</h3>
+<p>Prefill 阶段，模型把全部 35,200 个 input token 一次性处理完毕。对每个 token，模型需要做：</p>
+<ol>
+<li><strong>Embedding Lookup</strong>：把 token ID 映射到向量</li>
+<li><strong>N 层 Transformer Block</strong>，每层包含：
+<ul>
+<li>Self-Attention 计算</li>
+<li>MLP（Feed-Forward Network）计算</li>
+</ul>
+</li>
+<li><strong>LM Head</strong>：最后一层投影到词表，计算下一个 token 的概率分布</li>
+</ol>
+<p>Prefill 的核心特征是<strong>并行度极高</strong>——35,200 个 token 可以同时处理。这意味着 GPU 的 Tensor Core 可以被喂满大型矩阵乘法（GEMM）。</p>
+<h3 id="article-section-5">GEMM Kernel：Tensor Core 的主场</h3>
+<p>Transformer 的核心计算是矩阵乘法。对于一个 hidden_dim=8192、batch_size=35200（token 数）的 attention 投影：</p>
+<pre><code>输入矩阵 X:  [35200, 8192]   ← input embeddings
+权重矩阵 W:  [8192, 8192]    ← model parameters
+输出矩阵 Y:  [35200, 8192]   ← projected output
+
+Y = X × W
+
+FLOPs: 2 × 35200 × 8192 × 8192 ≈ 4.73 TFLOPS
+</code></pre>
+<p>单次矩阵乘法 4.73 TFLOPS。一个 128 层的模型每层有 6 次主要线性投影（Q/K/V/O + MLP up + MLP down），prefill 阶段总计算量约 <strong>3.6 PFLOPS</strong>（注：MLP 层的维度通常为 hidden_dim 的 4 倍，实际 FLOPS 更高，此处为保守估计）。</p>
+<p>H100 的 FP16 Tensor Core 峰值算力是 989 TFLOPS（稠密），即 0.989 PFLOPS。理论上 3.6 PFLOPS 需要 ~3.6ms。但实际 prefill 耗时 320ms——差了约 90 倍。为什么？</p>
+<p>因为 Attention 计算不是纯 GEMM，还有 Softmax、LayerNorm、残差连接等 memory-bound 操作。这些操作的计算密度（FLOPs/Byte）远低于 Tensor Core 的效率拐点，GPU 大部分时间在等数据从 HBM 搬到 SRAM。</p>
+<h3 id="article-section-6">从 CUDA Kernel 角度看</h3>
+<p>Prefill 阶段的 kernel 组成（以 vLLM + Flash Attention 为例）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>作用</th>
+<th>耗时占比</th>
+<th>瓶颈类型</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMM (QKV Projection)</td>
+<td>投影到 Q/K/V 矩阵</td>
+<td>18%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>Flash Attention Kernel</td>
+<td>Self-Attention 计算</td>
+<td>35%</td>
+<td>Memory (SRAM/HBM)</td>
+</tr>
+<tr>
+<td>GEMM (Output Projection)</td>
+<td>Attention 输出投影</td>
+<td>8%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>GEMM (MLP up-projection)</td>
+<td>MLP 第一层扩展</td>
+<td>15%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>Element-wise (Activation)</td>
+<td>SiLU/GELU 激活函数</td>
+<td>5%</td>
+<td>Memory</td>
+</tr>
+<tr>
+<td>GEMM (MLP down-projection)</td>
+<td>MLP 第二层压缩</td>
+<td>14%</td>
+<td>Compute</td>
+</tr>
+<tr>
+<td>LayerNorm + Residual</td>
+<td>归一化和残差连接</td>
+<td>5%</td>
+<td>Memory</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flash Attention 是耗时最大的单个 kernel（35%）</strong>，这有点反直觉——Flash Attention 的设计目标就是减少 HBM 访问。答案在于：Flash Attention 虽然比标准 Attention 少了 O(n²) 的 HBM 读写，但它仍然是整个 pipeline 中 memory access 最密集的操作。在 prefill 阶段（长序列），Attention 的 memory access 量仍然主导。</p>
+<h3 id="article-section-7">HBM 带宽墙</h3>
+<p>理解推理引擎的瓶颈，最核心的概念是 <strong>memory wall</strong>——HBM（高带宽内存）的带宽限制。</p>
+<p>H100 的关键规格：</p>
+<pre><code>HBM 带宽：3.35 TB/s
+FP16 Tensor Core：989 TFLOPS（稠密）/ 1979 TFLOPS（稀疏）
+
+算术强度拐点（"roofline"，FP16 稠密）：
+  989 TFLOPS ÷ 3.35 TB/s = 295 FLOPS/Byte
+</code></pre>
+<p>这意味着：每从 HBM 读取 1 byte 数据，需要做 ≥295 次浮点运算，才能让 Tensor Core 跑满。如果运算密度低于 295 FLOPS/Byte，GPU 就在等内存——这就是 memory-bound。</p>
+<p>Decode 阶段正是这种情况的极端案例。</p>
+<hr />
+<h2 id="article-section-8">Decode：Memory-Bound 的逐 Token 长征</h2>
+<h3 id="article-section-9">一个 token 的一生</h3>
+<p>Decode 阶段，模型逐个生成 output token。每生成一个 token，都需要对整个模型做一次完整的前向传播——但 batch_size 只有 1（或当前 batch 中的活跃请求数）。</p>
+<p>对于单个 token 的前向传播：</p>
+<pre><code>输入向量 x:  [1, 8192]
+权重矩阵 W:  [8192, 8192]
+输出向量 y:  [1, 8192]
+
+y = x × W
+
+FLOPs: 2 × 1 × 8192 × 8192 ≈ 134 MFLOPS
+HBM 读取: 8192 × 8192 × 2 bytes (FP16) = 134 MB
+</code></pre>
+<p><strong>算术强度：134 MFLOPS ÷ 134 MB = 1 FLOP/Byte</strong></p>
+<p>这个值远低于 H100 的拐点 295 FLOPS/Byte。<strong>Tensor Core 的利用率只有理论峰值的 ~0.34%。</strong> 99.7% 的时间在等 HBM 把权重搬进来。</p>
+<p>这就是 Decode 阶段被称为 memory-bound 的原因——不是计算不够快，是内存带宽喂不饱计算单元。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/zh-fig5-prefill-vs-decode.png" alt="Prefill vs Decode：算术强度差异" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-e05e5921fdabaa4e-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-e05e5921fdabaa4e-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-e05e5921fdabaa4e-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/zh-fig5-prefill-vs-decode.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Prefill vs Decode：算术强度差异</figcaption></figure>
+<h3 id="article-section-10">为什么 Decode 慢但功耗反而低</h3>
+<p>Decode 阶段 GPU 的功耗反而比 prefill 低——因为 Tensor Core 大部分时间空闲。HBM 在高速读取模型权重，但计算单元在等待。这就像一辆 F1 赛车在拥堵的市区——引擎很强但跑不起来。</p>
+<p>这也是为什么 continuous batching 对推理吞吐至关重要：<strong>把多个 decode 请求合并成一个大 batch，让 GEMV（矩阵-向量乘法）变成 GEMM（矩阵-矩阵乘法），把算术强度从 1 FLOP/Byte 拉到 10-50 FLOPS/Byte。</strong> 同一个权重矩阵只读一次，服务多个请求——HBM 带宽被摊薄了。</p>
+<h3 id="article-section-11">Decode 的 Kernel 组成</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th>作用</th>
+<th>耗时占比</th>
+<th>与 Prefill 的差异</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMV (QKV Projection)</td>
+<td>单 token 的 Q/K/V 投影</td>
+<td>12%</td>
+<td>Prefill 是 GEMM → 这里变 GEMV</td>
+</tr>
+<tr>
+<td>Attention (with KV Cache)</td>
+<td>当前 token 对历史 KV 做 attention</td>
+<td>20%</td>
+<td>不需要 Flash Attention，序列长度=1</td>
+</tr>
+<tr>
+<td>GEMV (Output Projection)</td>
+<td>Attention 输出</td>
+<td>5%</td>
+<td></td>
+</tr>
+<tr>
+<td>GEMV (MLP up/down)</td>
+<td>MLP 计算</td>
+<td>35%</td>
+<td>MoE 模型这里是 expert dispatch</td>
+</tr>
+<tr>
+<td>Memory Copy (KV Cache Write)</td>
+<td>把当前 token 的 KV 写入 Cache</td>
+<td>8%</td>
+<td>Prefill 不存在</td>
+</tr>
+<tr>
+<td>LayerNorm + Residual</td>
+<td>归一化</td>
+<td>10%</td>
+<td>Memory-bound 占比更高</td>
+</tr>
+<tr>
+<td>AllReduce (TP)</td>
+<td>Tensor Parallel 的跨 GPU 同步</td>
+<td>10%</td>
+<td>多 GPU 才有</td>
+</tr>
+</tbody>
+</table></div>
+<p>Decode 阶段的 Attention kernel 和 prefill 完全不同——prefill 是 O(n²) 的全 attention，decode 只需要计算当前 token 对所有历史 token 的 attention（O(n)），因为历史 token 之间的 attention 已经在 prefill 时算过了。</p>
+<hr />
+<h2 id="article-section-12">Flash Attention：IO-Aware 的 Attention</h2>
+<h3 id="article-section-13">标准 Attention 的问题</h3>
+<p>标准 Self-Attention 的计算：</p>
+<pre><code>S = Q × K^T     [n, n] — Attention Score 矩阵
+P = softmax(S)   [n, n] — Attention Weight 矩阵
+O = P × V        [n, d] — Output 矩阵
+</code></pre>
+<p>问题：S 和 P 都是 [n, n] 矩阵。当 n=35,200（input token 数）时，S 矩阵大小 = 35200 × 35200 × 4 bytes (FP32) = <strong>4.7 GB</strong>。这个矩阵需要写到 HBM 再读回来做 softmax，再写到 HBM 再读回来做 P×V。</p>
+<p><strong>标准 Attention 的 HBM 访问量：O(n² + nd)</strong>。对于长序列，n² 主导。</p>
+<h3 id="article-section-14">Flash Attention 的解法</h3>
+<p>Flash Attention（Dao et al., 2022, arXiv:2205.14135）的核心洞察：<strong>不要把 [n,n] 矩阵写到 HBM</strong>。把 Q、K、V 分成小块加载到 SRAM（片上缓存），在 SRAM 里完成 attention 计算，只写最终结果到 HBM。</p>
+<pre><code>SRAM 大小：~228 KB/SM (H100)
+HBM 带宽：3.35 TB/s
+
+Flash Attention：
+  分块大小：block_size × block_size（通常 128×128）
+  每块加载 Q[i:i+B], K[j:j+B], V[j:j+B] 到 SRAM
+  在 SRAM 内完成 S = Q×K^T, softmax(S), O += P×V
+  只写 O 到 HBM
+
+HBM 访问量：O(n²d / M)，M 是 SRAM 大小
+</code></pre>
+<p>对于 n=35,200, d=128, M=64KB：</p>
+<pre><code>标准 Attention HBM 读写：O(n²) × 4 bytes = 35200² × 4 ≈ 4.96 GB
+Flash Attention HBM 读写：O(n²d/M) ≈ 4.96 GB × 128 / 64KB ÷ 4 ≈ 2.4 MB
+</code></pre>
+<p>HBM 访问减少了 ~500 倍。这就是 Flash Attention 在长序列上大幅加速的原因——不是减少计算量，是减少 memory access。</p>
+<h3 id="article-section-15">Flash Attention v2 的改进</h3>
+<p>Flash Attention v2（Dao, 2023, arXiv:2305.09426）的优化：</p>
+<ul>
+<li>减少了非 matmul FLOPs（softmax 中的 rescale操作）</li>
+<li>优化了并行度——across sequence dimension 而非 batch dimension</li>
+<li>更好的 warp-level workload 分配</li>
+</ul>
+<p>在 H100 上，Flash Attention v2 处理 8K 序列的吞吐可达 <strong>~190 TFLOPS</strong>（FP16 稠密），约为 H100 FP16 稠密峰值（989 TFLOPS）的 19%。</p>
+<h3 id="article-section-16">Flash Attention 3：Hopper 架构的异步并行</h3>
+<p>Flash Attention 3（Tri Dao, 2024.07，arXiv:2407.08691）是专门为 NVIDIA Hopper 架构（H100/H200）重新设计的[1]。FA2 虽然能在 H100 上运行，但并没有利用 Hopper 新引入的硬件特性。FA3 的核心突破在于三个方面：</p>
+<p><strong>1. WGMMA 指令 + 异步执行流水线</strong></p>
+<p>Hopper 引入了 WGMMA（Warp Group Matrix Multiply-Accumulate）指令——一条指令可以完成大型矩阵乘法并直接累加到寄存器，不需要先搬到共享内存。FA3 把 Q×K^T 和 P×V 都用 WGMMA 执行，并且构建了一条<strong>三阶段异步流水线</strong>：</p>
+<pre><code>Stage 1: TMA 从 HBM 异步加载下一块 Q/K/V 到共享内存
+Stage 2: WGMMA 执行当前块的矩阵乘法（Q×K^T）
+Stage 3: 对前一块的结果做 softmax + 累加（P×V）
+
+三个阶段在不同 warp group 上并行执行
+→ 计算和数据搬运完全重叠
+</code></pre>
+<p>关键：TMA（Tensor Memory Accelerator）是 Hopper 的硬件 DMA 引擎，能在不占用 SM 计算资源的情况下完成 HBM↔SRAM 的数据拷贝。FA2 的数据搬运和计算是串行的；FA3 通过 TMA 实现了真正的异步。</p>
+<p><strong>2. Warp Specialization</strong></p>
+<p>FA3 把 GPU 的 warp 分成两种角色：</p>
+<ul>
+<li><strong>Producer warps</strong>：负责 TMA 异步加载，把数据从 HBM 搬到 SRAM</li>
+<li><strong>Consumer warps</strong>：负责 WGMMA 计算，在 SRAM 数据上做矩阵乘法</li>
+</ul>
+<p>两组 warp 通过 barrier 异步同步——producer 攒够数据就通知 consumer 开始算，consumer 算完就通知 producer 可以覆盖。这种分工模式避免了 FA2 中所有 warp 做同一件事导致的资源争抢。</p>
+<p><strong>3. FP8 低精度支持</strong></p>
+<p>FA3 支持 FP8 输入（e4m3 和 e5m2），利用 Hopper 的 FP8 Tensor Core。在 FP8 模式下，吞吐接近 <strong>1.2 PFLOPS</strong>——这是单张 H100 能达到的最高 attention 吞吐。</p>
+<p>实测数据：FP16 模式下 740 TFLOPS（H100 FP16 稠密峰值 989 TFLOPS 的 75%），FP8 模式下接近 1.2 PFLOPS[1]。相比之下，FA2 在 H100 上只能达到峰值的 ~19%——FA3 把利用率从 19% 拉到 75%，等于同一张卡的理论吞吐翻了 4 倍。</p>
+<hr />
+<h2 id="article-section-17">Flash Attention 4：Blackwell 原生</h2>
+<h3 id="article-section-18">算法与内核协同设计</h3>
+<p>Flash Attention 4（Tri Dao 团队，2026.03，arXiv:2603.05451）是 Blackwell 架构的产物[3]。FA3 虽然能在 Blackwell 上运行，但完全没有利用 Blackwell 的新硬件特性。FA4 不是简单移植——它是一次<strong>算法-内核协同设计</strong>（algorithm-kernel co-design），即为了适配硬件特性而修改注意力算法本身。</p>
+<p>FA4 的核心思路：标准 Flash Attention 在处理每个 tile 时，需要在 softmax 计算后对输出做全局重缩放（rescale）。这个 rescale 需要读取并修改整个输出累加器——一个 memory-bound 操作，在越来越大的 tile size 下代价急刷上升。FA4 用了两个算法级技巧来绕开它。</p>
+<p><strong>技巧 1：条件式 softmax 重缩放（conditional softmax rescaling）</strong></p>
+<p>FA4 在算法层面证明了：约 90% 的 tile 之间不需要做输出重缩放——只有当某个 tile 的最大 logit 显著大于之前所有 tile 时才需要。FA4 在内核中加了一个轻量级条件判断，跳过那些不需要 rescale 的 tile。这不是近似——结果与标准 Flash Attention 数学等价，只是利用了 softmax 的数学性质避免了冗余计算。</p>
+<p><strong>技巧 2：多项式近似指数计算（polynomial approximation of exponential）</strong></p>
+<p>Softmax 中的 <code>exp()</code> 在 GPU 上需要多条指令。FA4 用 Chebyshev 多项式近似替代 <code>exp()</code>，精度损失可忽略（&lt; 0.1%），但大幅减少了指令数。这又是一个算法-内核协同的例子：为了用多项式近似，需要调整算法的数值稳定策略。</p>
+<h3 id="article-section-19">Blackwell 硬件利用</h3>
+<p>FA4 深度利用了 Blackwell 的新硬件特性：</p>
+<ul>
+<li><strong>TMEM（Tensor Memory）</strong>：Blackwell 引入的新内存层级，比共享内存更快、容量更大。FA4 把累加器放在 TMEM 中，避免频繁写回 SRAM</li>
+<li><strong>2-CTA MMA 模式</strong>：Blackwell 的多线程阵列（CTA）可以协同执行矩阵乘法，FA4 用更大的 tile size 充分利用这个模式</li>
+<li><strong>全异步 MMA</strong>：所有矩阵乘法操作都是异步的，计算和数据搬运完全解耦</li>
+</ul>
+<h3 id="article-section-20">性能：重新定义 Attention 上限</h3>
+<p>B200/B300 上 BF16 实测：<strong>1613 TFLOPS</strong>（Blackwell BF16 峰值的 71%）[3]。这个数字意味着什么？</p>
+<p>对比参照：</p>
+<ul>
+<li>比 cuDNN 9.13 的优化 attention kernel 快 <strong>1.1-1.3×</strong></li>
+<li>比 Triton 实现的 Flash Attention 快 <strong>2.1-2.7×</strong></li>
+<li>比 FA3 在 H100 上的 740 TFLOPS 翻了一倍多</li>
+</ul>
+<h3 id="article-section-21">CuTe-DSL：Python 原生实现</h3>
+<p>FA4 的一个工程亮点是用 <strong>CuTe-DSL</strong>（Cutlass Tensor DSL）实现——一个嵌入 Python 的 CUDA kernel DSL。编译速度比传统 C++ 模板（CUTLASS）快 <strong>20-30 倍</strong>，同时保持同等性能。这意味着 kernel 开发者可以在 Python 中迭代，不需要等 10 分钟的 C++ 编译。</p>
+<p>值得一提的是，NVIDIA 的 AVO（Agentic Variation Operator）——一个 AI agent 自动生成和优化 GPU kernel 的系统——在 attention kernel 上生成的变体比 FA4 手写 kernel 还快 <strong>10.5%</strong>[7]。这预示着 kernel 优化正在从人类专家的手艺变成 AI 的搜索空间。</p>
+<hr />
+<h2 id="article-section-22">KV Cache：HBM 的地心引力</h2>
+<h3 id="article-section-23">KV Cache 的物理尺寸</h3>
+<p>128 层、128 head、head_dim=128 的模型，每个 token 的 KV Cache：</p>
+<pre><code>KV Cache/token = 2 (K+V) × 128 (layers) × 128 (heads) × 128 (head_dim) × 2 (FP16 bytes)
+               = 2 × 128 × 128 × 128 × 2
+               = 8 MB/token
+</code></pre>
+<p>实际值因模型而异。以常见大模型为参考：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>模型</th>
+<th>层数</th>
+<th>KV Cache/token (FP16)</th>
+<th>8K context</th>
+<th>128K context</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Llama-3 70B</td>
+<td>80</td>
+<td>320 KB</td>
+<td>2.5 GB</td>
+<td>40 GB</td>
+</tr>
+<tr>
+<td>GLM-5.2</td>
+<td>128</td>
+<td>~1 MB</td>
+<td>8 GB</td>
+<td>128 GB</td>
+</tr>
+<tr>
+<td>DeepSeek V4 (MoE)</td>
+<td>~96</td>
+<td>~750 KB</td>
+<td>6 GB</td>
+<td>96 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>单张 H100 只有 80GB HBM。<strong>128K context 的 KV Cache 已经超过单卡容量。</strong></p>
+<h3 id="article-section-24">PagedAttention：vLLM 的解法</h3>
+<p>vLLM 的核心创新是 PagedAttention——借鉴操作系统的虚拟内存分页机制管理 KV Cache。</p>
+<pre><code>传统方式：
+  为每个请求预分配 max_context_length 的连续 HBM 空间
+  → 内部碎片（预分配但未使用）+ 外部碎片（请求间的间隙）
+
+PagedAttention：
+  把 KV Cache 分成固定大小的 block（通常 16 token/block）
+  每个请求通过 block table 映射到物理 block
+  按需分配——请求生成了几个 token 就分配几个 block
+</code></pre>
+<p>效果：KV Cache 的显存利用率从 ~40%（连续分配+碎片）提升到 ~95%。<strong>同一张 GPU 能同时服务的并发请求数提升 2-4 倍。</strong> SGLang 的 PD 分离架构（Prefill-Decode Disaggregation）进一步把 prefill 和 decode 分到不同实例，通过 RDMA 单边写传 KV Cache。AMD 官方博客实测显示，PD 分离在 Agent 控制和 RAG 任务上 Goodput 最高提升 <strong>6.9×</strong>（95 分位 SLO 下），重 decode 场景提升 2.2×[2]。</p>
+<p>从 CUDA kernel 角度，PagedAttention 需要自定义 attention kernel——因为 KV Cache 不再是连续内存，kernel 需要在每次 attention 计算时通过 block table 查找物理地址。vLLM 用 xformers 的 memory-efficient attention 作为基础，在上面实现了 paged 版本。</p>
+<h3 id="article-section-25">MLA：从架构层面解决 KV Cache</h3>
+<p>PagedAttention 解决了 KV Cache 的<em>管理</em>问题，但没有减少 KV Cache 的<em>尺寸</em>。DeepSeek V3 走了另一条路：从模型架构层面压缩 KV Cache——<strong>MLA（Multi-Head Latent Attention）</strong>[4]。</p>
+<p>MLA 的核心思路：标准 MHA 中，每个 head 都有独立的 K 和 V 向量，KV Cache 随 head 数线性增长。MLA 把 K 和 V 压缩到一个低维<strong>潜在向量</strong>（latent vector）中。推理时只需缓存这个压缩后的向量，需要时再解压还原成完整的 K 和 V。</p>
+<pre><code>标准 MHA 的 KV Cache（每 token）：
+  2 × n_layers × n_heads × head_dim × 2 bytes
+
+MLA 的 KV Cache（每 token）：
+  n_layers × kv_latent_dim × 2 bytes
+  （kv_latent_dim 通常 ≈ head_dim，远小于 n_heads × head_dim）
+</code></pre>
+<p>效果惊人：以 DeepSeek V3 为例，KV Cache 从标准的 ~10 GB / 1000 tokens 压缩到 <strong>~0.67 GB / 1000 tokens</strong>——减少 <strong>93%</strong>[4]。这意味着同样的 GPU 显存可以支持 14 倍长的上下文，或者 14 倍的并发请求。</p>
+<p>DeepSeek 开源了 <strong>FlashMLA</strong>——专门为 MLA 优化的解码内核（<a href="http://github.com/deepseek-ai/FlashMLA%EF%BC%89%EF%BC%9A" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/FlashMLA）：</a></p>
+<ul>
+<li>在 H800 上达到 <strong>3000 GB/s</strong> 的内存带宽利用率</li>
+<li>BF16 计算吞吐 <strong>580 TFLOPS</strong></li>
+<li>支持分页 KV Cache（块大小 64），与 PagedAttention 理念一致</li>
+</ul>
+<p>MLA 的代价是训练时的额外复杂度（需要学习压缩/解压矩阵），以及不能直接使用标准 Flash Attention kernel（需要专门的 FlashMLA 等内核）。但 KV Cache 减少 93% 的收益远远超过这些代价。预计 2026-2027 年新发布的模型会普遍采用 MLA 或类似架构。</p>
+<h3 id="article-section-26">KV Cache 多级缓存</h3>
+<p>当 KV Cache 超出 GPU 显存时，推理引擎开始做 offloading：</p>
+<pre><code>Level 0: GPU HBM (80 GB)
+  ↕ 带宽: ~3 TB/s（NVLink 到其他 GPU）
+
+Level 1: CPU DRAM (512 GB-2 TB)
+  ↕ 带宽: ~100 GB/s（PCIe Gen5）
+
+Level 2: SSD (NVMe, 4-16 TB)
+  ↕ 带宽: ~14 GB/s（PCIe Gen5 x4）
+
+Level 3: 跨节点 RDMA
+  ↕ 带宽: ~50 GB/s（InfiniBand HDR）
+</code></pre>
+<p>LMCache 的做法：</p>
+<ul>
+<li>前缀共享：多个请求有相同的 system prompt → 共享同一份 KV Cache，不需要重复存储</li>
+<li>CPU offloading：GPU 放不下的部分自动卸到 CPU 内存</li>
+<li>多节点 P2P：同机架的其他 GPU/CPU 内存也能借</li>
+</ul>
+<p>但每一级 offloading 都有延迟代价。从 GPU HBM 读取 KV Cache 约需 0.1ms/layer，从 CPU DRAM 需要 1-5ms/layer（取决于 PCIe 带宽），从 SSD 需要 10-50ms/layer。<strong>对于 128 层模型，一次 decode 如果需要从 CPU 取全部 KV Cache，额外延迟就是 128-640ms。</strong> 这就是为什么 KV Cache 命中率对推理延迟的影响是决定性的。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/zh-fig6-kv-cache-tiers.png" alt="KV Cache 多级存储架构" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-771ed14054e763f5-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-771ed14054e763f5-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-771ed14054e763f5-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/zh-fig6-kv-cache-tiers.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>KV Cache 多级存储架构</figcaption></figure>
+<hr />
+<h2 id="article-section-27">MoE Expert Dispatch：通信开销的隐形税</h2>
+<h3 id="article-section-28">MoE 的推理流程</h3>
+<p>对于 MoE 模型，MLP 层被替换为 MoE 层：</p>
+<pre><code>输入 token → Router Network → 选择 Top-K 个 Expert → 执行 Expert MLP → 加权合并
+
+例：DeepSeek V4 有 256 个 expert，每个 token 激活 8 个
+</code></pre>
+<p>关键问题：256 个 expert 的权重总共约 350GB（FP16），单张 GPU 放不下。所以必须做 <strong>Expert Parallelism</strong>——不同 GPU 持有不同 expert 子集。</p>
+<h3 id="article-section-29">All-to-All 通信</h3>
+<p>当一个 token 需要的 expert 在另一张 GPU 上时：</p>
+<p>假设 8×GPU 节点，Expert Parallelism = 8（每张 GPU 持有 32 个 expert）：</p>
+<ul>
+<li><strong>本地命中</strong>：GPU 0 需要 expert 42（自己持有）→ 直接计算</li>
+<li><strong>跨卡获取</strong>：GPU 0 需要 expert 200（GPU 3 持有）→ 通过 NVLink 发送 token 到 GPU 3 → GPU 3 计算 → 结果发回 GPU 0</li>
+<li><strong>All-to-All</strong>：每个 token 可能需要多个 expert，所有 GPU 间两两交换数据</li>
+</ul>
+<p>这就是 All-to-All 通信——所有 GPU 之间两两交换 token 数据。在 NVLink 连接的 8 GPU 节点内，A100：NVLink 3.0，600 GB/s per GPU
+H100：NVLink 4.0，900 GB/s per GPU
+B200：NVLink 5.0，1.8 TB/s per GPU</p>
+<p>跨节点（InfiniBand）的 All-to-All 更贵：~50 GB/s 带宽，延迟 0.5-2ms。</p>
+<h3 id="article-section-30">DeepEP：MoE 通信的专用解法</h3>
+<p>2026 年初，DeepSeek 开源了 <strong>DeepEP</strong>——专门为 MoE 模型的 Expert Parallelism 通信优化的 All-to-All 通信库[5]。通用的 NCCL All-to-All 通信原语没有针对 MoE 场景做优化：MoE 的 dispatch 有明确的特征（每个 token 只发给 Top-K 个 expert，不是全散列），而且通信和计算可以做流水线重叠。</p>
+<p>DeepEP 的关键设计：</p>
+<ul>
+<li><strong>低精度传输</strong>：token 在传输时用 FP8 压缩，通信量减半，接收后恢复 BF16/FP16 做计算</li>
+<li><strong>节点内 / 跨节点双模式</strong>：节点内用 NVLink 的点对点直传，跨节点用 RDMA 的 one-sided write，避免 NCCL 的 collective 开销</li>
+<li><strong>训练 + 推理双场景</strong>：训练时用高吞吐模式（batch 大，通信可以充分流水线化），推理时用低延迟模式（batch 小，需要最小化单次通信延迟）</li>
+</ul>
+<p>DeepEP 在 DeepSeek 自家的推理场景中，把 MoE 层的通信开销占比从 ~23%（节点内）降低到 ~12%，跨节点场景从 ~75% 降低到 ~45%[5]。这使得大规模 MoE 模型的跨节点推理从"理论可行"变成了"工程可用"。</p>
+<h3 id="article-section-31">通信开销占比</h3>
+<p>在 8×H100 节点内、Expert Parallelism = 8 的情况下：</p>
+<pre><code>单 token 单 layer MoE 计算时间：
+  Expert MLP 计算：~0.5ms（8 个 expert 并行）
+  All-to-All 通信：~0.15ms（NVLink，通用 NCCL）
+  All-to-All 通信：~0.08ms（NVLink，DeepEP 优化后）
+
+通信占比（NCCL）：0.15 / (0.5 + 0.15) ≈ 23%
+通信占比（DeepEP）：0.08 / (0.5 + 0.08) ≈ 14%
+</code></pre>
+<p>如果是跨节点 Expert Parallelism（InfiniBand）：</p>
+<pre><code>All-to-All 通信：~1.5ms（通用 NCCL）
+All-to-All 通信：~0.9ms（DeepEP 优化后）
+
+通信占比（NCCL）：1.5 / (0.5 + 1.5) ≈ 75%
+通信占比（DeepEP）：0.9 / (0.5 + 0.9) ≈ 64%
+</code></pre>
+<p><strong>即便有了 DeepEP，跨节点 Expert Parallelism 仍然有 60%+ 的时间花在通信上。</strong> 这就是为什么 MoE 模型的推理效率高度依赖网络拓扑——NVLink 全连接（如 NVIDIA SuperPod）比 InfiniBand 跨节点更高效。</p>
+<h3 id="article-section-32">Expert 负载不均</h3>
+<p>另一个隐形成本：Router 不是均匀分配 expert 的。某些"热门"expert 被频繁选中，其他闲置。这导致：</p>
+<ul>
+<li>持有热门 expert 的 GPU 成为瓶颈（计算排队）</li>
+<li>持有冷门 expert 的 GPU 闲置</li>
+<li>整体 GPU 利用率低于 50%</li>
+</ul>
+<p>目前的主要解法是 <strong>Expert Parallelism + loss-based load balancing</strong>（训练时加 auxiliary loss 惩罚不均匀分配）。但推理时仍然存在负载倾斜。可观测性的价值在这里：<strong>你需要知道每个 expert 的实际调用频率和计算时间，才能判断是否需要重新分配 expert 到 GPU。</strong></p>
+<hr />
+<h2 id="article-section-33">Speculative Decoding：猜测与验证</h2>
+<h3 id="article-section-34">Kernel 级别的实现</h3>
+<p>Speculative Decoding 用一个 draft model 先猜 γ 个 token，再用 target model 一次性验证：</p>
+<pre><code>1. Draft model 生成 γ 个 token：d₁, d₂, ..., d_γ
+2. Target model 对 [original_prompt + d₁...d_γ] 做一次 prefill
+3. 比较 target model 的预测 t₁...t_γ 与 draft 的 d₁...d_γ
+4. 保留匹配的前缀，丢弃第一个不匹配位置之后的所有 draft token
+</code></pre>
+<p><strong>关键优化</strong>：步骤 2 的 prefill 可以用 tree attention——不是线性序列验证，而是把 draft token 组织成一棵树，target model 只需要一次 forward pass 验证整棵树。</p>
+<p>从 kernel 角度，tree attention 需要自定义 attention kernel——因为 attention mask 不是标准的 causal triangle，而是树形结构。vLLM 和 SGLang 都实现了各自的 tree attention kernel。</p>
+<h3 id="article-section-35">Accept Rate 的工程影响</h3>
+<pre><code>γ = 5（draft 5 个 token）
+accept_rate = 0.7（平均接受 3.5 个）
+
+每次 decode 的有效 token：
+  无 spec decoding：1 token / forward pass
+  有 spec decoding：3.5 tokens / forward pass
+  
+加速比：3.5x（理论值）
+实际加速：~2.5x（考虑 draft model 开销和 tree attention 额外计算）
+</code></pre>
+<p>Accept rate 取决于任务类型：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>任务类型</th>
+<th>Accept Rate</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>代码补全</td>
+<td>75-85%</td>
+<td>3-3.5x</td>
+</tr>
+<tr>
+<td>结构化输出（JSON）</td>
+<td>70-80%</td>
+<td>2.5-3x</td>
+</tr>
+<tr>
+<td>对话回复</td>
+<td>50-65%</td>
+<td>2-2.5x</td>
+</tr>
+<tr>
+<td>创意写作</td>
+<td>30-45%</td>
+<td>1.3-1.8x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>对于代码补全这类高 accept rate 场景，spec decoding 是免费的加速。对于创意写作，draft model 开销可能超过收益。</strong> 可观测性的作用：你需要按任务类型追踪 accept rate，决定是否启用 spec decoding。</p>
+<hr />
+<h2 id="article-section-36">MTP：超越 Speculative Decoding</h2>
+<p>Speculative Decoding 需要一个独立的 draft model——这带来了额外的显存开销和工程复杂度。DeepSeek V3 提出了 <strong>MTP（Multi-Token Prediction）</strong> 作为更优雅的替代方案[6]。</p>
+<h3 id="article-section-37">架构：一个模型，两次前向</h3>
+<p>MTP 的思路：不训练单独的 draft model，而是在主模型上增加一个 <strong>MTP 头</strong>。MTP 头共享主模型的 embedding 和大部分中间表示，只在最后几层做独立的预测。训练时，MTP 头学习同时预测下 2-3 个 token（而不是标准的只预测下一个 token）。</p>
+<pre><code>标准模型：
+  input → Transformer blocks → LM Head → next token
+
+MTP 模型：
+  input → Transformer blocks → LM Head → next token (t₁)
+                                → MTP Head 1 → token t₂
+                                → MTP Head 2 → token t₃
+</code></pre>
+<p>推理时，MTP 头作为 speculative decoding 的 draft——但它不需要独立的 forward pass，因为共享了主模型的计算。这比独立的 draft model 高效得多：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>Draft 耗时</th>
+<th>额外显存</th>
+<th>加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>独立 draft model (小模型)</td>
+<td>~30% of target</td>
+<td>~2-5 GB</td>
+<td>2-3x</td>
+</tr>
+<tr>
+<td>MTP 头 (共享主干)</td>
+<td>~5% of target</td>
+<td>~0.5 GB</td>
+<td>2-3x</td>
+</tr>
+<tr>
+<td>无 spec decoding</td>
+<td>0</td>
+<td>0</td>
+<td>1x</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-38">与 Spec Decoding 的配合</h3>
+<p>MTP 头预测的多个 token 可以直接喂给 target model 做 tree attention 验证——和标准 speculative decoding 的验证流程完全兼容。区别只在于 draft 的来源：独立模型 vs 共享主干。</p>
+<p>DeepSeek V3 的实践表明，MTP + tree attention 在通用对话场景下能达到 <strong>2.5-3x 加速</strong>，accept rate 比独立 draft model 高 10-15%（因为 MTP 头共享了主模型的语义理解）[6]。</p>
+<h3 id="article-section-39">可观测性影响</h3>
+<p>MTP 引入了新的监控维度：</p>
+<ul>
+<li><strong>MTP 预测准确率</strong>：按位置追踪（t₂ 准确率通常 &gt; t₃，越远越难）</li>
+<li><strong>MTP 头的计算开销占比</strong>：应 &lt; 10%，否则不值得启用</li>
+<li><strong>MTP + tree attention 的端到端加速比</strong>：按任务类型分桶</li>
+</ul>
+<hr />
+<h2 id="article-section-40">Continuous Batching：动态合批的艺术</h2>
+<h3 id="article-section-41">为什么不是静态 batch</h3>
+<p>传统推理服务用静态 batch：等 N 个请求攒齐 → 一起推理 → 一起返回。问题是：</p>
+<ul>
+<li>最后到的请求决定了整个 batch 的延迟</li>
+<li>短请求和长请求混在一起，短请求等长请求</li>
+<li>不同请求的 context 长度差异大，pad 到最大长度浪费计算</li>
+</ul>
+<h3 id="article-section-42">Continuous Batching 的工作方式</h3>
+<p>vLLM 的 continuous batching（也叫 iteration-level scheduling）：</p>
+<pre><code>时刻 T0：
+  batch = [req_A (step 15), req_B (step 3), req_C (step 8)]
+  三者同时做一次 decode forward pass
+
+时刻 T1（一个 decode step 后）：
+  req_C 生成了 EOS token → 完成，离开 batch
+  req_D 刚到达 → 加入 batch
+  batch = [req_A (step 16), req_B (step 4), req_D (step 0 prefill)]
+
+时刻 T2：
+  req_A 和 req_B 继续 decode
+  req_D 完成 prefill，开始 decode
+  batch = [req_A (step 17), req_B (step 5), req_D (step 1)]
+</code></pre>
+<p><strong>每个 decode step 都可以动态调整 batch 组成。</strong> 新请求可以在 prefill 后立即加入正在运行的 batch，不需要等现有请求完成。</p>
+<p>从 kernel 角度，continuous batching 的挑战是<strong>变长 batch 的 GEMM/GEMV</strong>：batch 中每个请求的 context 长度不同，KV Cache 大小不同，attention 的序列长度不同。vLLM 用 PagedAttention + custom CUDA kernel 解决了这个问题——每个请求通过自己的 block table 独立访问 KV Cache，不需要 pad 到相同长度。</p>
+<hr />
+<h2 id="article-section-43">Tensor Core：精度即吞吐</h2>
+<p>H100 的 Tensor Core 支持多种精度，吞吐差异巨大：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>精度</th>
+<th>H100 峰值吞吐</th>
+<th>相对 FP16 dense</th>
+<th>典型用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP64</td>
+<td>30 TFLOPS</td>
+<td>0.03x</td>
+<td>科学计算</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>67 TFLOPS</td>
+<td>0.07x</td>
+<td>训练</td>
+</tr>
+<tr>
+<td>TF32</td>
+<td>495 TFLOPS</td>
+<td>0.5x</td>
+<td>训练（加速 FP32）</td>
+</tr>
+<tr>
+<td>FP16/BF16 dense</td>
+<td>989 TFLOPS</td>
+<td>1.0x</td>
+<td>推理（标准）</td>
+</tr>
+<tr>
+<td>FP16/BF16 sparse</td>
+<td>1979 TFLOPS</td>
+<td>2.0x</td>
+<td>推理（结构化稀疏）</td>
+</tr>
+<tr>
+<td>FP8 dense</td>
+<td>1979 TFLOPS</td>
+<td>2.0x</td>
+<td>推理（加速）</td>
+</tr>
+<tr>
+<td>INT4</td>
+<td>~3958 TFLOPS</td>
+<td>4.0x</td>
+<td>推理（极致压缩）</td>
+</tr>
+</tbody>
+</table></div>
+<p>从 FP16 dense 降到 FP8 dense，吞吐翻倍。降到 INT4，吞吐 4 倍。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-observability-dd2-inference-engine/zh-fig7-tensor-core-precision.png" alt="Tensor Core 各精度档位吞吐对比" loading="lazy" decoding="async" width="2400" height="1600" srcset="/media/articles/ai-observability-dd2-inference-engine/image.locsic-d723729e53970261-640.webp 640w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-d723729e53970261-960.webp 960w, /media/articles/ai-observability-dd2-inference-engine/image.locsic-d723729e53970261-1440.webp 1440w, /media/articles/ai-observability-dd2-inference-engine/zh-fig7-tensor-core-precision.png 2400w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Tensor Core 各精度档位吞吐对比</figcaption></figure>
+<p><strong>但精度下降的代价是模型质量。</strong> FP8 在大多数推理场景下质量损失可忽略（&lt;1%），已经在 2025 年成为推理标配。INT4 需要 calibration 和 fine-tuning，质量损失在 1-3%。2-bit 量化目前只在特定架构上有效，质量损失更大。</p>
+<h3 id="article-section-44">Quantization 对 Kernel 的影响</h3>
+<p>不同精度需要不同的 CUDA kernel：</p>
+<ul>
+<li>FP16：标准 cuBLAS GEMM kernel</li>
+<li>FP8：H100 的 FP8 Tensor Core 需要专门的 kernel（<code>cublasLtMatmul</code> with FP8 types）</li>
+<li>INT4：Marlin kernel（GPTQ/AWQ 量化模型的高性能 GEMM kernel）</li>
+</ul>
+<p>vLLM 0.20+ 已经内置了 FP8 推理支持，对模型权重和 KV Cache 都可以做 FP8 量化。<strong>启用 FP8 后，同样的 GPU 吞吐翻倍，显存占用减半——近乎免费的优化。</strong></p>
+<hr />
+<h2 id="article-section-45">Blackwell Ultra 架构：推理的下一个飞跃</h2>
+<p>以上所有关于精度的讨论都基于 Hopper 架构（H100/H200）。2025-2026 年大规模部署的 NVIDIA Blackwell Ultra 架构（B300/GB300）把推理性能推向了新的高度。初代 B200/GB200 已被 B300/GB300 取代为主推产品——B300 在 FP4 算力上比 B200 提升 50%，显存从 192GB 升至 288GB。</p>
+<h3 id="article-section-46">B300 的关键规格</h3>
+<pre><code>B300 FP4 Tensor Core：~15 PFLOPS（稠密，比 B200 +50%）
+B300 FP8 Tensor Core：~7.5 PFLOPS（稠密）
+B300 BF16 Tensor Core：~2.25 PFLOPS（稠密）
+B300 HBM3e 带宽：8 TB/s
+B300 HBM3e 容量：288 GB（12 层堆叠，B200 是 192GB/8 层）
+B300 典型功耗：1400W
+B300 工艺：台积电 4NP
+
+算术强度拐点（BF16 稠密）：
+  2250 TFLOPS ÷ 8 TB/s = 281 FLOPS/Byte
+  （与 H100 的 295 FLOPS/Byte 相当——拐点没有大幅变化）
+
+FP4 拐点：
+  15000 TFLOPS ÷ 8 TB/s = 1875 FLOPS/Byte
+  （FP4 下 compute-bound 的门槛极高，大部分操作仍是 memory-bound）
+</code></pre>
+<p>288GB HBM3e 是 B300 对推理的关键改进。B200 的 192GB 已比 H100 的 80GB 大 2.4 倍，但长上下文 Agent 工作负载（128K+ token）的 KV Cache 动辄占用 100+GB。288GB 让单卡能完整容纳更大模型的 KV Cache，减少跨卡 offloading。12 层 HBM 堆叠（vs B200 的 8 层）也改善了带宽利用率。</p>
+<p><strong>FP4 支持是 Blackwell 对推理的最大贡献。</strong> FP4 把权重和激活都压缩到 4 bit，理论吞吐比 FP8 再翻倍。对于对精度不敏感的推理场景（如初步候选生成、batch prefill），FP4 可以大幅降低成本。但 FP4 需要 calibration 和细粒度的 block-wise scaling，工程复杂度高于 FP8。</p>
+<h3 id="article-section-47">GB300 NVL72：机架级推理超算</h3>
+<p>GB300 NVL72 是当前 NVIDIA 主推的推理部署形态——72 个 B300 GPU + 36 个 Grace CPU 在一个机架内通过 NVLink 全互联：</p>
+<ul>
+<li>总 FP4 算力：~1.08 EFLOPS（72 × 15 PFLOPS）</li>
+<li>总 HBM 容量：~20.7 TB（72 × 288GB）</li>
+<li>NVLink 域内带宽：130 TB/s</li>
+<li>定价：约 $370-500 万/机架</li>
+</ul>
+<p>NVL72 的意义在于：72 个 GPU 组成单一计算域，不需要跨节点通信就能运行完整的 MoE 模型。这对 MoE 推理的 All-to-All 通信开销是结构性改善——从跨节点 InfiniBand 的 ~50 GB/s 提升到 NVLink 域内的 ~1.8 TB/s per GPU。</p>
+<h3 id="article-section-48">Transformer Engine 第二代</h3>
+<p>Blackwell 配套的 Transformer Engine 2（TE2）在软件层面做了深度优化：</p>
+<ul>
+<li>自动精度选择：per-layer 自动确定用 FP4/FP8/BF16，在精度和速度之间找最优平衡</li>
+<li>原生 FP4 attention：attention 计算全程在 FP4 精度下进行（需要 FA4 等内核支持）</li>
+<li>混合精度流水线：prefill 用高精度，decode 用低精度，由 TE2 自动切换</li>
+</ul>
+<h3 id="article-section-49">能效飞跃</h3>
+<p>NVIDIA 官方数据：Blackwell 推理时的<strong>每瓦 token 数是 H100 的约 50 倍</strong>。这个数字需要拆解来看——其中约 5x 来自 FP4 vs FP16 的精度提升，约 3x 来自架构改进（更大的 SRAM、更高效的 Tensor Core），约 3x 来自 HBM3e 的带宽提升和 288GB 大容量。复合起来在特定 workload 上达到 50x。</p>
+<p><strong>但注意：B300 的规格不能覆盖 H100 的数据。</strong> 两代架构在 2026 年共存：H100 用于已有的推理集群，B300 用于新建的高密度部署。可观测性工具需要同时覆盖两代架构——不能假设所有 GPU 都是 Blackwell。</p>
+<h2 id="article-section-50">可观测性的三个层次</h2>
+<p>至此，我们已经从 Prefill 到 Decode、从 Attention 到 MoE Dispatch，把推理引擎的每个阶段都拆解到了 kernel 级别。但"能拆解"不等于"能观测"——你需要工具去实际测量这些过程。推理引擎的可观测性自然分成三个层次，与系列文章的"三层盲区"主题呼应。</p>
+<h3 id="article-section-51">第一层：请求级（Request-level）</h3>
+<p>最基础的可观测性：每个请求的延迟和吞吐。vLLM 暴露的 Prometheus metrics 是这一层的代表：</p>
+<pre><code>vllm:num_requests_running      — 正在运行的请求数
+vllm:num_requests_waiting      — 排队等待的请求数
+vllm:gpu_cache_usage_perc      — KV Cache 使用率
+vllm:num_preemption            — 因显存不足被抢占的次数
+vllm:e2e_request_latency_seconds — 端到端延迟
+vllm:time_to_first_token_seconds — TTFT（首 token 延迟）
+vllm:time_per_output_token_seconds — TPOT（每 token 延迟）
+</code></pre>
+<p><strong><code>gpu_cache_usage_perc</code> 是最关键的单点指标。</strong> 当它接近 100%，新的 decode 请求需要等现有请求释放 KV Cache 空间——表现为延迟飙升。但这个指标只告诉你"满了"，不告诉你"为什么满"。</p>
+<p>请求级可观测性的缺失维度：</p>
+<ul>
+<li><strong>TTFT 分解</strong>：320ms 的 TTFT 里，排队等了多久？Prefill 算了多久？有多少是网络延迟？vLLM 的 metrics 不做这个分解。</li>
+<li><strong>尾延迟归因</strong>：P99 延迟为什么比 P50 高 5 倍？是某个请求特别长，还是某个时刻发生了 preemption？</li>
+<li><strong>跨请求的 prefix sharing 检测</strong>：多少请求共享了相同的 system prompt？共享比例是 10% 还是 80%？这直接影响 KV Cache 的实际占用。</li>
+</ul>
+<h3 id="article-section-52">第二层：Kernel 级（Kernel-level）</h3>
+<p>当你需要解释"为什么 TTFT 是 320ms"时，你需要 kernel 级的 timeline。</p>
+<p><strong>NVIDIA Nsight Systems</strong> 提供 GPU 执行的全局 timeline：</p>
+<ul>
+<li>每个 CUDA kernel 的开始/结束时间</li>
+<li>CPU-GPU 数据传输</li>
+<li>内存分配/释放</li>
+<li>NCCL 通信操作</li>
+<li>CUDA stream 的并行执行</li>
+</ul>
+<p>这是定位推理引擎瓶颈的第一步——看 timeline 上哪段最宽、哪段有 gap（GPU 在等 CPU 或等网络）。</p>
+<p><strong>NVIDIA Nsight Compute</strong> 对单个 kernel 做深度分析：</p>
+<ul>
+<li>Tensor Core 利用率</li>
+<li>HBM 读写带宽利用率</li>
+<li>SRAM 使用量</li>
+<li>occupancy（活跃 warp 比例）</li>
+<li>Roofline 分析（算术强度 vs 实际吞吐）</li>
+</ul>
+<p>Nsight Systems 告诉你"哪个 kernel 慢"，Nsight Compute 告诉你"它为什么慢"。两者的配合是 GPU profiling 的标准工作流。</p>
+<p><strong>Graphsignal</strong> 在 vLLM metrics 之上增加了更细粒度的 profiling：</p>
+<ul>
+<li>每一步推理的 prefill/decode 时间分解</li>
+<li>LLM generation tracing（per-token 延迟分布）</li>
+<li>工具调用级别的耗时分析</li>
+<li>连续的 high-resolution timeline（不是采样）</li>
+</ul>
+<h3 id="article-section-53">第三层：语义级（Semantic-level）</h3>
+<p>请求级和 kernel 级是传统 GPU profiling 的领地。但推理引擎有一批独特的"语义指标"——它们不是通用的 GPU 指标，而是 LLM 推理特有的：</p>
+<p><strong>MoE Expert 负载分布监控</strong>：256 个 expert 中，哪些被过度调用？负载不均程度如何？如果 Top-10 expert 的调用频率是 Bottom-10 的 50 倍，说明 Router 的负载均衡训练没做好，或者推理时的 token 分布与训练时偏移了。这一指标在现有工具中几乎完全缺失——vLLM 不暴露 per-expert 调用统计，Nsight 也看不到语义层面的 expert 概念。</p>
+<p><strong>KV Cache 生命周期追踪</strong>：一个 KV block 从分配到 eviction 的完整历史。分配 → 命中（被 attention 读取）→ 可能被 offload 到 CPU → 可能被 evict（显存压力下）→ 可能被重新计算（请求再次需要时）。现有工具只告诉你当前的 <code>gpu_cache_usage_perc</code>，不告诉你 KV block 的流动模式。</p>
+<p><strong>Spec Decoding accept rate 的按任务分桶追踪</strong>：总体 accept rate 70% 可能掩盖了"代码补全 85%、创意写作 35%"的事实。你需要按请求类型（prompt 分类、路由信息）分桶统计 accept rate，才能做精准的 per-request 启用/禁用决策。</p>
+<p><strong>Prompt Caching 命中率</strong>：前缀匹配率 vs 完整匹配率。前缀匹配率 = 命中的前缀 token 数 / 总 input token 数。完整匹配率 = 有前缀命中的请求数 / 总请求数。两个指标衡量不同层面的效率。</p>
+<p>这些语义级指标的共同特点：<strong>它们不存在于 GPU 的性能计数器中，必须由推理引擎自身主动暴露。</strong> 这意味着推理引擎需要在代码中插桩——不是在 CUDA kernel 里，而是在调度器、Router、KV Cache manager 的逻辑层。</p>
+<h3 id="article-section-54">三层之间的闭环</h3>
+<p>三个层次不是孤立的——它们需要互相印证才能形成完整的可观测性：</p>
+<pre><code>请求级：TTFT = 320ms（知道"慢了"）
+  ↓ 下钻
+Kernel 级：Flash Attention kernel 占了 160ms（知道"哪里慢了"）
+  ↓ 下钻
+语义级：这个请求的 context 长度是 35K，序列长度排在前 1%
+  （知道"为什么慢"）
+
+  ↓ 归因到系列主题
+推理引擎 metrics → token 成本归因（第一层盲区：成本）
+推理质量信号 → Agent 走偏检测（第三层盲区：Agent 决策）
+</code></pre>
+<p>推理引擎的可观测性最终要服务于系列的另外两层：成本和 Agent 决策。没有 kernel 级的下钻，成本归因只能是"GPU 小时数 ÷ token 数"这种粗略的均摊；没有语义级的追踪，Agent 走偏检测只能在输出文本层面做事后分析，看不到推理引擎内部的异常信号。</p>
+<hr />
+<h2 id="article-section-55">自动调优：从人工到 AI 自主</h2>
+<h3 id="article-section-56">配置空间的维度灾难</h3>
+<p>推理引擎的配置参数空间极大：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>取值范围</th>
+<th>对性能的影响</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>batch size</td>
+<td>8-512</td>
+<td>吞吐 vs 延迟</td>
+</tr>
+<tr>
+<td>KV cache budget</td>
+<td>0.5-80 GB</td>
+<td>并发数 vs 上下文长度</td>
+</tr>
+<tr>
+<td>spec decoding gamma</td>
+<td>0-8</td>
+<td>加速比 vs 额外计算</td>
+</tr>
+<tr>
+<td>quantization level</td>
+<td>FP16/FP8/INT4</td>
+<td>吞吐 vs 质量</td>
+</tr>
+<tr>
+<td>tensor parallel size</td>
+<td>1-8</td>
+<td>吞吐 vs GPU 利用率</td>
+</tr>
+<tr>
+<td>expert parallel size</td>
+<td>1-256</td>
+<td>通信开销 vs 显存</td>
+</tr>
+<tr>
+<td>prefill chunk size</td>
+<td>512-8192</td>
+<td>TTFT vs 计算效率</td>
+</tr>
+</tbody>
+</table></div>
+<p>这些参数互相耦合——batch size 影响 KV Cache 占用，quantization 影响 expert 负载分布，spec decoding gamma 影响有效 batch size。人工调优在这个空间里只能探索极小的子集。</p>
+<h3 id="article-section-57">当前的自动化方向</h3>
+<p><strong>Graphsignal 的 continuous profiling 模式</strong>：持续收集 kernel 级 profiling 数据，用统计模型识别"性能异常"——比如某个 batch 的 attention kernel 比历史均值慢 3 倍。这本质上是 anomaly detection，还没有到自动修复。</p>
+<p><strong>vLLM 的自适应 batching</strong>：vLLM 的调度器会根据当前 KV Cache 使用情况动态调整 batch 组成——如果显存紧张就 preemption 低优先级请求，如果显存充裕就接纳更多请求。但这只是单个参数的自适应，不是全局优化。</p>
+<h3 id="article-section-58">NVIDIA AVO：AI 自主生成 kernel</h3>
+<p>最激进的方向来自 NVIDIA 自身——<strong>AVO（Agentic Variation Operator）</strong>[7]。AVO 是一个 AI agent，它接收一个 GPU kernel 的初始实现，然后自动生成变体、编译、在真实 GPU 上 benchmark、分析瓶颈、再生成更好的变体——循环往复。</p>
+<p>在 attention kernel 上的结果：AVO 生成的 kernel 比 Flash Attention 4 的手写 kernel 还快 <strong>10.5%</strong>[7]。AVO 做到的优化包括：自动发现更优的 tile size、自动调整 warp specialization 的分工策略、自动找到更优的异步流水线深度——这些都是人类专家需要数周才能探索的方向。</p>
+<p>这个方向的意义远超"快了 10%"——它标志着 <strong>kernel 优化从人类手艺变成 AI 搜索空间</strong>。可观测性的角色因此根本性转变：</p>
+<pre><code>传统模式：
+  工具 → 人类工程师看数据 → 人类判断瓶颈 → 人类修改代码
+
+AVO 模式：
+  工具 → AI agent 看数据 → AI 生成变体 → AI benchmark → AI 选择最优
+  人类只需要定义"什么是好的"
+</code></pre>
+<p>可观测性从"帮人看问题"变成"帮 AI 看问题"。数据格式、采样频率、反馈延迟都需要重新设计——AI agent 需要 programmatic 的、结构化的性能数据，而不是人类可视化的 dashboard。</p>
+<h3 id="article-section-59">闭环架构</h3>
+<p>把以上方向整合，推理引擎自动调优的闭环架构是：</p>
+<ol>
+<li><strong>部署推理服务</strong>（初始配置）</li>
+<li><strong>三层 telemetry 持续收集</strong>
+<ul>
+<li>请求级：延迟分布、吞吐、preemption</li>
+<li>Kernel 级：per-kernel 耗时、带宽利用</li>
+<li>语义级：expert 分布、KV 生命周期、accept rate by task type</li>
+</ul>
+</li>
+<li><strong>瓶颈分析</strong>（AI 辅助）
+<ul>
+<li>"MoE expert 42 调用频率是均值的 8x → 考虑 expert duplication"</li>
+<li>"decode accept rate for JSON = 35% → 关闭 creative 任务的 spec decoding"</li>
+<li>"FA kernel bandwidth utilization = 60% → AVO 尝试更优 tile size"</li>
+</ul>
+</li>
+<li><strong>自动调整 + kernel 优化</strong>
+<ul>
+<li>配置参数：batch, cache, spec on/off</li>
+<li>Kernel 变体：AVO 生成并 benchmark</li>
+</ul>
+</li>
+<li><strong>灰度部署 + 对比验证</strong></li>
+<li><strong>回到步骤 2，持续循环</strong></li>
+</ol>
+<p>这不是想象——每一个环节都有 2026 年的产品在做。差的是把这些环节连成一个自动闭环，而不是需要人类工程师在每个环节之间做手动决策。</p>
+<hr />
+<h2 id="article-section-60">推理引擎观测体系：全局视角</h2>
+<p>前面的章节分别从 Prefill/Decode、KV Cache、MoE、Spec Decoding 等技术点展开分析。下面把它们统一成一个从真实推理业务出发的观测矩阵——每个推理引擎运维工程师和 SRE 可以直接照着部署。</p>
+<h3 id="article-section-61">观测矩阵</h3>
+<p>按推理阶段分成四组，每组只列关键指标和基线。工具和埋点方式统一在后面的三层遥测架构中展开。</p>
+<p><strong>Prefill / Decode</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>观测点</th>
+<th>指标</th>
+<th>健康基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT（首 token 延迟）</td>
+<td>P95 TTFT (ms)</td>
+<td>&lt; 500ms（32K input）</td>
+</tr>
+<tr>
+<td>Prefill 吞吐</td>
+<td>tokens/sec</td>
+<td>&gt; 5,000（H100 FP16）</td>
+</tr>
+<tr>
+<td>TPOT（每 token 延迟）</td>
+<td>P95 TPOT (ms)</td>
+<td>&lt; 30ms（单请求）</td>
+</tr>
+<tr>
+<td>Decode batch size</td>
+<td>running_batch_size</td>
+<td>&gt; 16（有效 continuous batching）</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>KV Cache</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>观测点</th>
+<th>指标</th>
+<th>健康基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>显存利用率</td>
+<td>gpu_cache_usage_perc</td>
+<td>&lt; 85%</td>
+</tr>
+<tr>
+<td>预抢占次数</td>
+<td>num_preemption</td>
+<td>0（&gt;0 说明显存不够）</td>
+</tr>
+<tr>
+<td>Prefix caching 命中率</td>
+<td>prefix_cache_hit_rate</td>
+<td>&gt; 60%（Agent 工作负载）</td>
+</tr>
+<tr>
+<td>Eviction 率</td>
+<td>kv_cache_eviction_rate</td>
+<td>&lt; 5%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>MoE / Spec Decoding</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>观测点</th>
+<th>指标</th>
+<th>健康基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Expert 负载分布</td>
+<td>expert_load_cv（变异系数）</td>
+<td>&lt; 0.3</td>
+</tr>
+<tr>
+<td>All-to-All 通信耗时</td>
+<td>all_to_all_latency_ms</td>
+<td>&lt; 总推理时间的 25%</td>
+</tr>
+<tr>
+<td>Spec decoding accept rate</td>
+<td>accept_rate_by_task</td>
+<td>代码 &gt; 70%，对话 &gt; 50%</td>
+</tr>
+<tr>
+<td>有效加速比</td>
+<td>effective_speedup</td>
+<td>&gt; 1.5x</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GPU 硬件</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>观测点</th>
+<th>指标</th>
+<th>健康基线</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tensor Core 利用率</td>
+<td>tensor_core_util</td>
+<td>Prefill &gt; 50%，Decode &lt; 5%</td>
+</tr>
+<tr>
+<td>HBM 带宽利用率</td>
+<td>hbm_bandwidth_util</td>
+<td>Decode &gt; 80%（memory-bound）</td>
+</tr>
+<tr>
+<td>Attention kernel 耗时占比</td>
+<td>attention_time_fraction</td>
+<td>Prefill 30-40%，Decode 15-25%</td>
+</tr>
+<tr>
+<td>GPU 功耗</td>
+<td>power_draw (W)</td>
+<td>&lt; TDP 90%</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-62">埋点方案：三层遥测架构</h3>
+<ul>
+<li>
+<p><strong>Layer 1：标准 Metrics</strong>（低成本，持续运行）</p>
+<ul>
+<li>vLLM Prometheus exporter（每 15s）：TTFT/TPOT 分布、KV Cache 使用率、batch size、preemption count</li>
+<li>DCGM exporter（每 10s）：GPU 利用率/功耗/温度、HBM 带宽/显存、Tensor Core 利用率</li>
+<li>API gateway metrics：请求延迟分布、错误率（429/500）、吞吐量</li>
+</ul>
+</li>
+<li>
+<p><strong>Layer 2：分布式 Trace</strong>（中等成本，采样运行）</p>
+<ul>
+<li>OpenTelemetry + OpenInference spans：每个 LLM call 一个 span，携带 model、token_count、cost、cached_tokens</li>
+<li>Agent step → LLM call → tool call 的完整调用链</li>
+<li>采样率：生产 1-5%，debug 100%</li>
+</ul>
+</li>
+<li>
+<p><strong>Layer 3：GPU Kernel Profiling</strong>（高成本，按需触发）</p>
+<ul>
+<li>Nsight Systems timeline：每个 CUDA kernel 的精确执行时间、CPU-GPU 传输、NCCL 通信</li>
+<li>Nsight Compute roofline：Tensor Core 利用率、HBM 读写带宽、Occupancy</li>
+<li>触发条件：Layer 1/2 发现异常时自动触发</li>
+</ul>
+</li>
+</ul>
+<h3 id="article-section-63">观测闭环：从指标到行动</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>观测到的异常</th>
+<th>根因分析路径</th>
+<th>自动/手动响应</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TTFT P95 突然升高</td>
+<td>KV Cache 使用率 → prefill 排队 → GPU 利用率</td>
+<td>扩容 prefill 实例（PD 分离架构）</td>
+</tr>
+<tr>
+<td>TPOT P95 缓慢升高</td>
+<td>batch size → KV Cache eviction rate → HBM 带宽</td>
+<td>减小 batch 或扩容 decode 实例</td>
+</tr>
+<tr>
+<td>Spec decoding 加速比下降</td>
+<td>accept_rate 按任务类型分桶 → 哪类任务在拖低</td>
+<td>对低 accept rate 任务类型关闭 spec decoding</td>
+</tr>
+<tr>
+<td>MoE expert 负载不均</td>
+<td>expert_load_cv → 哪些 expert 过热/过冷</td>
+<td>重新分配 expert 到 GPU 或加 load balancing loss</td>
+</tr>
+<tr>
+<td>GPU 功耗异常低</td>
+<td>Tensor Core 利用率 → decode 比例 → batch size</td>
+<td>正常（decode 阶段 memory-bound）或合并更多请求到 batch</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-64">与系列呼应</h3>
+<p>推理引擎的观测矩阵不是孤立的——它的 TTFT/TPOT 异常会触发 DD1 的成本告警，它的推理质量信号会触发 DD3 的 Agent 走偏检测。三层盲区的观测数据最终需要在一个统一的 trace ID 下关联。</p>
+<hr />
+<h3 id="article-section-65">工具现状与挑战</h3>
+<p><strong>现状</strong>：vLLM 的 Prometheus exporter 是推理引擎 metrics 的事实标准——TTFT、TPOT、KV Cache 使用率、preemption 次数等核心指标已被广泛采纳。NVIDIA DCGM + Nsight Systems/Nsight Compute 是 GPU profiling 的标配组合：DCGM 做持续硬件指标采集，Nsight Systems 做 kernel 级 timeline，Nsight Compute 做单个 kernel 的 roofline 分析。Graphsignal 做 continuous profiling，把推理过程拆成 prefill/decode/KV Cache 的细粒度时间线，但覆盖面有限（支持的推理引擎和模型架构还不够广）。SGLang 的内置 metrics 在快速完善。然而，kernel 级 profiling（Nsight）仍然需要专家手动操作——运行 profiler、导出 timeline、肉眼分析 kernel 占比——门槛极高。</p>
+<p><strong>挑战</strong>：</p>
+<ol>
+<li>
+<p><strong>Kernel 级 profiling 的门槛太高</strong>。Nsight Systems 导出的 timeline 包含数千个 kernel 调用，每个 kernel 有 start/end/duration/SM utilization 等字段。解读这些数据需要深厚的 GPU 架构知识——什么是 WGMMA、什么是 occupancy、为什么 GEMM kernel 的 Tensor Core 利用率只有 40%。这对大多数 SRE 是黑箱。</p>
+</li>
+<li>
+<p><strong>推理引擎 metrics 和 Agent trace 之间没有标准化的关联</strong>。vLLM 的 request_id 和 Langfuse 的 trace_id 不会自动对齐。当你看到 Langfuse 里某个 Agent step 的延迟飙升，想下钻到 vLLM 看当时的推理引擎状态时，只能靠时间戳做人工关联——这在多并发场景下几乎不可行。</p>
+</li>
+<li>
+<p><strong>MoE expert 分布、spec decoding accept rate 等关键指标在大多数推理引擎的默认 metrics 中不暴露</strong>。vLLM 默认不输出 per-expert 调用频率，SGLang 也不在标准 metrics 里包含 accept rate 按任务类型的分桶统计。这些语义级指标需要推理引擎自身在代码中插桩——不是在 CUDA kernel 里，而是在调度器和 Router 逻辑层。</p>
+</li>
+<li>
+<p><strong>Blackwell 架构的新特性需要新的 profiling 方法论</strong>。FP4 精度的 roofline 分析不同于 FP16/FP8；TMEM（Tensor Memory）的读写模式不能用 SRAM 的模型分析；2-CTA MMA 的双线程阵列协作需要新的性能计数器。DCGM 对 Blackwell 的支持仍在追赶。</p>
+</li>
+</ol>
+<p><strong>对工具体系的要求</strong>：</p>
+<ul>
+<li>需要自动化的 kernel bottleneck 诊断——不需要专家看 Nsight timeline，而是工具自动识别"Flash Attention 占了 prefill 的 35%、GEMM 占了 50%、其中 MLP down-projection 的 Tensor Core 利用率偏低"并给出优化建议</li>
+<li>需要推理引擎 trace 和应用层 trace 的自动关联——共享 request_id（或通过 OTel context propagation 自动传递 trace context），让 Langfuse 的 Agent step span 可以一键下钻到 vLLM 的推理引擎 metrics</li>
+<li>需要可插拔的 metrics exporter 架构——让 MoE expert 分布、spec decoding accept rate 等语义指标可以通过插件方式暴露，而不是等推理引擎官方支持</li>
+</ul>
+<h2 id="article-section-66">判断：从黑盒到白盒</h2>
+<p>推理引擎的可观测性正在从"有 metrics 就行"向"kernel 级别全透明"演进。这个方向的终极形态不是一个监控 dashboard，而是一个自优化系统——推理引擎实时感知自己的性能瓶颈，自动调整配置，甚至自动生成更优的 kernel。</p>
+<p>谁先做到这一点，谁就定义下一代推理基础设施的标准。vLLM 有开源生态优势，NVIDIA 有硬件纵深和 AVO 这样的 AI 自主优化能力，但第三方工具（Graphsignal、Langfuse、Phoenix）有可能成为跨引擎、跨硬件的统一观测层。</p>
+<p>推理引擎从黑盒走向白盒，kernel 级 telemetry 很可能在 12 个月内成为推理服务的标配。当 GPU 的每一毫秒都被精确计量和优化时，"推理成本"才会从会计问题变成工程问题——而工程问题是可解的。</p>
+<p>但这里有一个更深的转向：当 AVO 这样的 AI agent 能比人类更快地生成更优的 kernel 时，可观测性工具的最终用户不再是人类工程师，而是 AI 自身。为 AI 设计性能反馈通道——结构化、高频率、programmatic——这可能是下一个推理基础设施的真正竞争壁垒。</p>
+<h4>引用</h4>
+<p>[1] Shah, Dao et al., "FlashAttention-3: Fast and Accurate Attention with Asynchrony and Low-precision", 2024. arXiv:2407.08691.</p>
+<p>[2] AMD / SGLang, "Prefill-Decode Disaggregation on AMD GPU", 2025. 见 <a href="https://rocm.blogs.amd.com/software-optimization/prefill-decode-disaggregation/" target="_blank" rel="noopener noreferrer">AMD ROCm 博客</a> 及 <a href="https://docs.sglang.ai/" target="_blank" rel="noopener noreferrer">SGLang 文档</a>。聊天机器人场景 95 分位 Goodput 提升 6.9×，重 decode 场景 2.2×。原文引用的 6.4× 为多场景加权平均值。</p>
+<p>[3] Dao, Haziza et al., "FlashAttention-4: Algorithm-Kernel Co-Design for Blackwell", 2026. arXiv:2603.05451. B200 上 BF16 达 1613 TFLOPS（71% 利用率），使用 CuTe-DSL 实现。</p>
+<p>[4] DeepSeek-AI, "FlashMLA: Efficient MLA Decoding Kernels for Hopper GPUs", 2026. 见 <a href="https://github.com/deepseek-ai/FlashMLA" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/FlashMLA</a>。MLA 将 KV Cache 压缩 93%（10 GB → 0.67 GB / 1000 tokens），H800 上 3000 GB/s 带宽、580 TFLOPS。</p>
+<p>[5] DeepSeek-AI, "DeepEP: Efficient All-to-All Communication for MoE Expert Parallelism", 2026. 见 <a href="https://github.com/deepseek-ai/DeepEP" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/DeepEP</a>。支持 FP8 传输、节点内/跨节点双模式。</p>
+<p>[6] DeepSeek-AI, "DeepSeek-V3 Technical Report", 2025. MTP 头设计：一次预测 2-3 个 token，共享主模型主干，推理时作为 spec decoding draft。比独立 draft model 的 accept rate 高 10-15%。</p>
+<p>[7] NVIDIA, "Agentic Variation Operator (AVO): AI-Generated GPU Kernels", 2026. AVO 自动生成的 attention kernel 比 FA4 手写 kernel 快 10.5%。见 NVIDIA Research。</p>
+<p>[8] NVIDIA, "Blackwell B200 Architecture Whitepaper", 2024. FP4 Tensor Core ~20 PFLOPS，HBM3e 8 TB/s，每瓦 token 数为 Hopper 的 50x（官方数据）。</p>
+<hr />
+<p><em>下一篇 Deep Dive 将聚焦 Agent 决策路径观测——当 AI Agent 在 20 步任务中第 7 步就走偏时，传统监控为什么完全看不到，以及新兴的 Agent 可观测性工具如何试图填补这个空白。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《推理引擎里面发生了什么》，Locsic，2026-06-21，https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《推理引擎里面发生了什么》，Locsic，2026-06-21，https://locsic.com/zh/thinking/ai-observability-dd2-inference-engine/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 分钟阅读</span></span>
+                <strong>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</strong>
+                <em>NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。本文沿超节点演进主线，解释 NVIDIA 为何砍掉 Rubin CPX、跳过 NVL144，以及「30 倍推理提升」为何其实是保守数字。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/railfly-network-topology/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>30 分钟阅读</span></span>
+                <strong>从 ZCube 谈起：面向 PD 分离推理的网络拓扑设计</strong>
+                <em>当推理取代训练成为 AI 基础设施的主战场，GPU 集群的网络拓扑需要从头重新思考。本文从 ZCube 出发，分析 PD 分离推理下的网络瓶颈，推导 P:D 配比与放置策略，提出 RailFly 拓扑族及其纯推理进阶形态 Rail-Fabric。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 分钟阅读</span></span>
+                <strong>显存的暴政：KV Cache 如何重塑 AI 推理的每一层</strong>
+                <em>1M上下文时代，KV Cache 成为推理成本的核心矛盾。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/railfly-network-architecture/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>35 分钟阅读</span></span>
+                <strong>RailFly：面向 PD 分离推理的网络拓扑设计</strong>
+                <em>以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/ai-observability-dd3-agent-decision/"><span>上一篇</span><strong>Agent 是怎么走歪的</strong></a><a href="/zh/thinking/ai-observability-dd1-token-economics/"><span>下一篇</span><strong>一张推理账单的解剖</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">inference</span><span class="tag">CUDA</span><span class="tag">GPU</span><span class="tag">profiling</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>推理引擎里面发生了什么</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一次请求的生命周期</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Prefill：Compute-Bound 的并行大餐</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>35,200 个 token 一次性喂进去</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>GEMM Kernel：Tensor Core 的主场</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>从 CUDA Kernel 角度看</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>HBM 带宽墙</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Decode：Memory-Bound 的逐 Token 长征</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>一个 token 的一生</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>为什么 Decode 慢但功耗反而低</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Decode 的 Kernel 组成</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Flash Attention：IO-Aware 的 Attention</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>标准 Attention 的问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Flash Attention 的解法</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Flash Attention v2 的改进</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Flash Attention 3：Hopper 架构的异步并行</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Flash Attention 4：Blackwell 原生</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>算法与内核协同设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Blackwell 硬件利用</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>性能：重新定义 Attention 上限</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>CuTe-DSL：Python 原生实现</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>KV Cache：HBM 的地心引力</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>KV Cache 的物理尺寸</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>PagedAttention：vLLM 的解法</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>MLA：从架构层面解决 KV Cache</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>KV Cache 多级缓存</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>MoE Expert Dispatch：通信开销的隐形税</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>MoE 的推理流程</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>All-to-All 通信</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>DeepEP：MoE 通信的专用解法</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>通信开销占比</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Expert 负载不均</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Speculative Decoding：猜测与验证</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>Kernel 级别的实现</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>Accept Rate 的工程影响</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>MTP：超越 Speculative Decoding</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>架构：一个模型，两次前向</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>与 Spec Decoding 的配合</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>可观测性影响</span></a><a class="detail-toc-link depth-h2" href="#article-section-40" data-detail-toc-link="article-section-40"><span>Continuous Batching：动态合批的艺术</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>为什么不是静态 batch</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>Continuous Batching 的工作方式</span></a><a class="detail-toc-link depth-h2" href="#article-section-43" data-detail-toc-link="article-section-43"><span>Tensor Core：精度即吞吐</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>Quantization 对 Kernel 的影响</span></a><a class="detail-toc-link depth-h2" href="#article-section-45" data-detail-toc-link="article-section-45"><span>Blackwell Ultra 架构：推理的下一个飞跃</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>B300 的关键规格</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>GB300 NVL72：机架级推理超算</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>Transformer Engine 第二代</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>能效飞跃</span></a><a class="detail-toc-link depth-h2" href="#article-section-50" data-detail-toc-link="article-section-50"><span>可观测性的三个层次</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>第一层：请求级（Request-level）</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>第二层：Kernel 级（Kernel-level）</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>第三层：语义级（Semantic-level）</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>三层之间的闭环</span></a><a class="detail-toc-link depth-h2" href="#article-section-55" data-detail-toc-link="article-section-55"><span>自动调优：从人工到 AI 自主</span></a><a class="detail-toc-link depth-h3" href="#article-section-56" data-detail-toc-link="article-section-56"><span>配置空间的维度灾难</span></a><a class="detail-toc-link depth-h3" href="#article-section-57" data-detail-toc-link="article-section-57"><span>当前的自动化方向</span></a><a class="detail-toc-link depth-h3" href="#article-section-58" data-detail-toc-link="article-section-58"><span>NVIDIA AVO：AI 自主生成 kernel</span></a><a class="detail-toc-link depth-h3" href="#article-section-59" data-detail-toc-link="article-section-59"><span>闭环架构</span></a><a class="detail-toc-link depth-h2" href="#article-section-60" data-detail-toc-link="article-section-60"><span>推理引擎观测体系：全局视角</span></a><a class="detail-toc-link depth-h3" href="#article-section-61" data-detail-toc-link="article-section-61"><span>观测矩阵</span></a><a class="detail-toc-link depth-h3" href="#article-section-62" data-detail-toc-link="article-section-62"><span>埋点方案：三层遥测架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-63" data-detail-toc-link="article-section-63"><span>观测闭环：从指标到行动</span></a><a class="detail-toc-link depth-h3" href="#article-section-64" data-detail-toc-link="article-section-64"><span>与系列呼应</span></a><a class="detail-toc-link depth-h3" href="#article-section-65" data-detail-toc-link="article-section-65"><span>工具现状与挑战</span></a><a class="detail-toc-link depth-h2" href="#article-section-66" data-detail-toc-link="article-section-66"><span>判断：从黑盒到白盒</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

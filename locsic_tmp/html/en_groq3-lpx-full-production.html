@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months — Locsic</title>
+  <meta name="description" content="Eight months ago, folding an inference-chip company into its platform was NVIDIA&#039;s solo bet; eight months later it became six companies&#039; default architecture." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months — Locsic" />
+  <meta property="og:description" content="Eight months ago, folding an inference-chip company into its platform was NVIDIA&#039;s solo bet; eight months later it became six companies&#039; default architecture." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/groq3-lpx-full-production/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/groq3-lpx-full-production/en-fig1-timeline.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="chips" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months — Locsic" />
+  <meta name="twitter:description" content="Eight months ago, folding an inference-chip company into its platform was NVIDIA&#039;s solo bet; eight months later it became six companies&#039; default architecture." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/groq3-lpx-full-production/en-fig1-timeline.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/groq3-lpx-full-production/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/groq3-lpx-full-production/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/groq3-lpx-full-production/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/groq3-lpx-full-production/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/groq3-lpx-full-production/"},"headline":"From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference's Eight Months","description":"Eight months ago, folding an inference-chip company into its platform was NVIDIA's solo bet; eight months later it became six companies' default architecture.","image":["https://locsic.com/media/articles/groq3-lpx-full-production/en-fig1-timeline.png","https://locsic.com/media/articles/groq3-lpx-full-production/en-fig2-speed-reference-v2.png","https://locsic.com/media/articles/groq3-lpx-full-production/en-fig3-heterogeneous-rack-v2.png","https://locsic.com/media/articles/groq3-lpx-full-production/en-fig4-landscape-v2.png"],"inLanguage":"en","keywords":"AI, chips, inference, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Datacenter, Memory","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/groq3-lpx-full-production/","datePublished":"2026-08-25T07:11:14.046Z","dateModified":"2026-08-25T07:11:14.046Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference's Eight Months","item":"https://locsic.com/thinking/groq3-lpx-full-production/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/groq3-lpx-full-production/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/groq3-lpx-full-production/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/groq3-lpx-full-production/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months</h1>
+        <p class="detail-summary js-detail-summary">Eight months ago, folding an inference-chip company into its platform was NVIDIA&#039;s solo bet; eight months later it became six companies&#039; default architecture. This piece grades three production-day numbers, maps four dependencies between production and availability, settles a ledger against our May predictions, and examines the SRAM-vs-HBM bet.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-25</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="3f7ed556f3e44279c36fefe1de6192b84b776694846e42539d0a888fe5f89709"><blockquote>
+<p>2026-08-25 · CPX/LPU series, part two · Preceded by "The Death of CPX and the Birth of LPU"</p>
+</blockquote>
+<p>On December 24, 2025, NVIDIA announced it would pay roughly $20 billion in cash for access to Groq's technology licenses and core team. Jensen Huang clarified that same evening: "We are not acquiring Groq as a company." On August 24, 2026, at Stanford's Memorial Auditorium during Hot Chips 2026, NVIDIA announced that the Groq 3 LPX inference accelerator is in full production. From deal to production: exactly eight months.</p>
+<p>On the same day, NVIDIA released three numbers: 3,400 output tokens per second, 30× higher throughput per megawatt, and 35× lower cost per token. Also on the same day, according to US market-close reports, NVIDIA's stock closed down for a seventh consecutive session — its longest losing streak since September 2022.</p>
+<p>The good news of mass production and the market's doubt landed on the same calendar page. The coincidence doesn't need to be forced into a causal story. Low-latency inference happens to sit between the two: it is NVIDIA's bet on premium token economics, and it is also one of the test strips the market uses to measure returns on AI infrastructure.</p>
+<p>Eight months ago, folding an inference-chip company into its platform was NVIDIA's solo bet. Eight months later, that bet has become the industry's default architecture. This article answers four questions: how hard are the numbers, what lies between production and availability, how did our May predictions fare, and why did six competitors converge on the same answer within half a year.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/groq3-lpx-full-production/en-fig1-timeline.png" alt="从 CPX 之死到 LPX 量产的八个月时间线" loading="lazy" decoding="async" width="3000" height="1040" srcset="/media/articles/groq3-lpx-full-production/image.locsic-2cb6dfdb3679c009-640.webp 640w, /media/articles/groq3-lpx-full-production/image.locsic-2cb6dfdb3679c009-960.webp 960w, /media/articles/groq3-lpx-full-production/image.locsic-2cb6dfdb3679c009-1440.webp 1440w, /media/articles/groq3-lpx-full-production/en-fig1-timeline.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>从 CPX 之死到 LPX 量产的八个月时间线</figcaption></figure>
+<p>That journey, compressed: Rubin CPX unveiled in September 2025 as a long-context inference GPU; the $20B Groq transaction on December 24; CPX erased from the roadmap and LPX debuted at GTC in March 2026; Rubin pilot production and first deliveries in June and July; full production announced August 24.</p>
+<h2 id="article-section-1">One: The Quality of Three Numbers</h2>
+<p>The conclusion first: these three numbers are not on the same credibility level, and the gaps are wide.</p>
+<p><strong>3,400 tokens/second is a benchmark-environment record.</strong> The figure comes from Artificial Analysis benchmarking, running Gemma 4 31B (an open-source agentic model with 31 billion parameters) at a 100K-token context, and NVIDIA calls it the fastest performance ever recorded for that model. Worth noting: the benchmarked hardware came from an NVIDIA-supplied environment, with no independently procured third-party run yet. For reference: human reading speed is roughly 5–7 tokens per second; OpenAI's Ultrafast tier, in limited preview since August 13, delivers 750 output tokens per second on the full GPT-5.6 Sol model; and Cerebras's CS-4, announced August 18, hits 4,400 tokens per second on GPT-OSS-120B (120 billion parameters, about four times the size of Gemma 4 31B) — a number Artificial Analysis measured in a third-party environment. NVIDIA also claims LPX responds up to 4× faster than "the nearest alternative platform" for latency-sensitive workloads, without specifying the baseline. Put together, these numbers expose a problem before they settle anything: model sizes span roughly 15× from 8B to 120B, so directly comparing token speeds is comparing framings, not speeds.</p>
+<p><strong>30× and 35× are vendor-measured progress.</strong> Up to 30× higher throughput per megawatt and up to 35× lower cost per million tokens, versus the previous-generation GB300 NVL72, on SemiAnalysis's AgentX agentic-coding trajectories (with real context growth, tool calls, and sub-agent spawning preserved), running DeepSeek V4 Pro. Two footnotes sit in NVIDIA's own blog post: first, the tests were run by NVIDIA itself and are "currently pending SemiAnalysis review"; second, the results "don't yet reflect Vera CPU performance for tool calling." In other words: early self-measured data, review incomplete, part of the gain not yet counted in. There is also a quiet metric migration: at GTC in March, the 35× referred to projected throughput per megawatt; in August, the 35× refers to cost, while the throughput figure at the same metric is 30×. The same brand number changed its unit of measure. Replacing projections with measurements is progress, but the like-for-like figure shrank about 15% — a detour there is no need to take.</p>
+<p><strong>15× is the most solid number of the three.</strong> OpenRouter's data shows agentic tasks consume 15× more tokens than simple chat: in a research task, the agent queries databases, retrieves documents, invokes sub-agents, runs code and verifies results, accumulating context across hundreds of steps. This number speaks to demand-side volume growth; by itself it does not prove that low latency is a necessity. The latency argument is a separate chain: an agent's task completion time equals per-step latency multiplied by step count, and when steps number in the hundreds, per-step slowness is amplified linearly by the chain. That argument is qualitative — but so far no one has produced a quantitative rebuttal.</p>
+<p>Ranked by credibility: 15× (industry data) &gt; 30×/35× (vendor-measured, pending third-party review) &gt; 3,400 t/s (benchmark environment, pending production verification). The ranking doesn't change the directional judgment, but it sets how much respect the word "production" deserves.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/groq3-lpx-full-production/en-fig2-speed-reference-v2.png" alt="速度参照系：口径决定数字成色" loading="lazy" decoding="async" width="3000" height="1760" srcset="/media/articles/groq3-lpx-full-production/image.locsic-ecfe142f491ff781-640.webp 640w, /media/articles/groq3-lpx-full-production/image.locsic-ecfe142f491ff781-960.webp 960w, /media/articles/groq3-lpx-full-production/image.locsic-ecfe142f491ff781-1440.webp 1440w, /media/articles/groq3-lpx-full-production/en-fig2-speed-reference-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>速度参照系：口径决定数字成色</figcaption></figure>
+<p>The chart above makes the point mechanically: every bar carries its qualifiers, and the taller the bar, the heavier the footnote.</p>
+<h2 id="article-section-2">Two: Between Production and Availability, Four Dependencies</h2>
+<p>A production announcement covers capacity alone. From production line to user-invokable API, Groq 3 LPX has to clear four dependencies.</p>
+<p>The first is form. LPX is an extension of the Vera Rubin platform: one rack holds 32 compute trays, each with 8 LP30 chips — 256 chips working in concert over ultra-high-bandwidth interconnect, deployed alongside the NVL72 host rack. The NVL72 handles training, prefill (the input-understanding phase of inference), and context; LPX specializes in decode (the token-by-token generation phase). Public materials don't say whether this is a technical requirement of co-deployment or a commercial bundle — the two characterizations differ considerably, and that gap is real.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/groq3-lpx-full-production/en-fig3-heterogeneous-rack-v2.png" alt="异构分工：一次推理在两种机架间的旅程" loading="lazy" decoding="async" width="3000" height="1603" srcset="/media/articles/groq3-lpx-full-production/image.locsic-cc21ceb2074da736-640.webp 640w, /media/articles/groq3-lpx-full-production/image.locsic-cc21ceb2074da736-960.webp 960w, /media/articles/groq3-lpx-full-production/image.locsic-cc21ceb2074da736-1440.webp 1440w, /media/articles/groq3-lpx-full-production/en-fig3-heterogeneous-rack-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>异构分工：一次推理在两种机架间的旅程</figcaption></figure>
+<p>The second is supply chain. The LP30 is fabbed on Samsung 4nm — which is actually an advantage: NVIDIA's GPUs crowd TSMC's CoWoS advanced-packaging capacity, and the Samsung line sidesteps that jam. Foxconn exclusively builds the compute trays. The risk sits in the third link: every LPX rack needs 32 FPGAs for fabric expansion logic (link scheduling, load balancing, protocol conversion). We flagged this as the architecture's soft spot in May, and no public data on its actual overhead exists yet. The fourth link is on the GPU side: HBM4 supply for Rubin GPUs remains tight; if GPUs run short, the whole heterogeneous pipeline limps.</p>
+<p>The third is customer rollout. Only one launch customer is named: Nebius, deploying to its Token Factory production inference platform, online by end of 2026. Nebius CTO Danila Shtan's statement carries the key design: "through the same API developers are already using, with no migration to a new stack." Low latency sold as a premium API tier, no application rewrite required. The smartest arrangement in the business model. But supply-chain reports say 6,000 LPX racks ship in 2026; the named customer list has exactly one entry, deployment scale undisclosed, and the remaining racks' destinations (presumably hyperscalers bundling with NVL72) are not public. The gap between 6,000 racks and one named customer is the biggest open question on the demand side.</p>
+<p>The fourth is the most interesting: the echo of the deal structure. The footer of NVIDIA's press release reads: "Groq and LPU are used under license from Groq, Inc." The $20B transaction bought a perpetual, non-exclusive license to the patent portfolio plus the core team; Groq the company still operates independently — and the same press release says Groq plans to be among LPX's earliest adopters, right after Nebius. The licensee buying the licensor's mass-produced product. That detail describes the transaction's power structure more precisely than any strategic declaration. Incidentally, Senators Warren and Blumenthal have already sent a letter questioning whether the license-and-acquihire structure was designed to dodge merger review, with a response deadline of April 3, 2026 for Huang.</p>
+<p>At this pace, 2026 is only the opening act. The real watershed is LP40 in 2027: that generation natively supports NVLink, and GPU–LPU interconnect upgrades from "racks cooperating" to "architectural integration." Most LPX customers are voting for that generation.</p>
+<h2 id="article-section-3">Three: The Ledger — What Our May Article Got Right</h2>
+<p>On May 20 we published "The Death of CPX and the Birth of LPU," the first analysis of Groq 3 LPX. Time to settle the ledger. Ledger discipline: state the judging event first, then check the old text — so that vendor plans we merely relayed don't get booked as our predictions.</p>
+<p>"Genuine predictions, delivered." First, the timeline: we judged LPX would ship in Q3 (originally H2); the judging event is the production announcement, which landed August 24 — inside Q3, about five weeks ahead of quarter-end. Second, positioning: we argued the LPU would serve as decode's second, leaving the GPU in place; NVIDIA senior director Dion Harris verified it nearly word for word: "This is not about replacing the GPU, but about matching the right processor to each part of the workload." Third, and most valuable: the disaggregation had to happen. In May it was one company's roadmap; eight months later it is industry consensus.</p>
+<p>"Relayed plans, no credit." The 6,000 racks, Foxconn exclusivity, Samsung foundry — all were vendor plans relayed from supply-chain reports in May; the August 24 announcement added no new information on those three. Booking them as "prediction hits" would be self-deception.</p>
+<p>"Watch items, still open." The FPGA scheduling overhead, the failover logic of GPU–LPU heterogeneous systems, and the real pricing of low-latency tokens: three questions raised in May, still without public answers today. Pricing above all: Harris says clouds can offer premium tiers for latency-sensitive customers, but the tier price itself remains blank. Until that number appears, the commercial loop of the low-latency business cannot be validated.</p>
+<p>"What we didn't foresee." The speed of convergence among competitors: Cerebras, AMD, and OpenAI all moved to the same disaggregation pattern within half a year (next section). And SpaceXAI announced its first-generation Starmind agent satellite will be based on an "optimized" Vera Rubin NVL72 — the official wording goes only as far as "planned"; the prototype timeline (2027, per social-media reports) is unconfirmed officially. We record it as a plan, without embellishment.</p>
+<p>The biggest lesson of this ledger: architectural judgments outlast timetable judgments. Timetables slip (HBM4 qualification and liquid-cooling engineering both caused slips); structural judgments, once sound, are only a matter of time. When writing predictions, bet on structure, not on calendars.</p>
+<h2 id="article-section-4">Four: Six Players Converge — One Answer, Two Bets</h2>
+<p>Zoom out. The most important event in low-latency inference this half-year is that everyone arrived at the same answer: abandon single-chunk universal compute, split prefill from decode, give each the right hardware.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Player</th>
+<th>Route</th>
+<th>Headline number</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA Groq 3 LPX</td>
+<td>LPU chip array + on-chip SRAM (Samsung 4nm)</td>
+<td>3,400 t/s @31B (benchmark env)</td>
+<td>Full production; Nebius first, online late 2026</td>
+</tr>
+<tr>
+<td>Cerebras CS-4</td>
+<td>Wafer-scale 3×WSE-3T concentrated SRAM</td>
+<td>4,400 t/s @120B (AA third-party)</td>
+<td>Q3 2026 ramp; AWS/AMD prefill offload</td>
+</tr>
+<tr>
+<td>AMD × Taalas</td>
+<td>Weights hardwired into chip (mask ROM)</td>
+<td>16,960 t/s @8B (vendor-measured)</td>
+<td>Acquisition announced Aug 6; integrating with Instinct</td>
+</tr>
+<tr>
+<td>OpenAI Ultrafast</td>
+<td>Buys Cerebras capacity, resells</td>
+<td>750 t/s @GPT-5.6 Sol</td>
+<td>Limited preview since Aug 13; first customers incl. Jane Street, Rogo</td>
+</tr>
+<tr>
+<td>Huawei Ascend 950DT</td>
+<td>High-bandwidth HBM route (HiZQ 2.0, 4TB/s)</td>
+<td>Awaiting tests</td>
+<td>On Huawei Cloud in August</td>
+</tr>
+<tr>
+<td>Yuanchuanwei LPU+</td>
+<td>China's direct LPU counterpart</td>
+<td>—</td>
+<td>Tape-out H1 2027</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three on-chip storage routes differ in how they trade flexibility, capacity, and speed. Groq builds a distributed SRAM pool from 256 small chips — flexibility. Cerebras concentrates SRAM on a dinner-plate-sized wafer — capacity and razor-thin on-die latency. Taalas is the most radical: trained weights hardwired into mask ROM, one transistor storing one 4-bit weight and performing its multiply, a ~200W chip delivering nearly 17,000 tokens/second — at the cost of a chip that serves exactly one model and needs a respin whenever the model updates. AMD's logic in buying it is clear: Instinct GPUs for prefill, Taalas for decode — the same division of labor NVIDIA built.</p>
+<p>But the division of labor converged; the memory media did not. Huawei's Ascend 950DT does decode on in-house HBM (HiZQ 2.0, 4TB/s), skipping SRAM's speed extremes in exchange for ecosystem compatibility and continuity of the existing software stack. This is a serious alternative: the SRAM route bets that "decode's latency sensitivity is worth everything"; the HBM route bets that "decode's capacity needs will eventually outweigh its latency sensitivity." The longer the context and the larger the model, the more persuasive the latter becomes. Which bet is right gets settled in 2027.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/groq3-lpx-full-production/en-fig4-landscape-v2.png" alt="六家收敛格局：分工收敛，介质分两路" loading="lazy" decoding="async" width="3000" height="1685" srcset="/media/articles/groq3-lpx-full-production/image.locsic-92d1613a77770091-640.webp 640w, /media/articles/groq3-lpx-full-production/image.locsic-92d1613a77770091-960.webp 960w, /media/articles/groq3-lpx-full-production/image.locsic-92d1613a77770091-1440.webp 1440w, /media/articles/groq3-lpx-full-production/en-fig4-landscape-v2.png 3000w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>六家收敛格局：分工收敛，介质分两路</figcaption></figure>
+<p>OpenAI's position is unlike the others. It doesn't build chips; it joins the pattern with buying power: Cerebras's largest customer (a multi-year purchase agreement signed in April) and also its patron (~$1 billion in data-center development funding). Customer as patron, with an equity position that behaves like futures: Cerebras's S-1 discloses that OpenAI holds a near-zero-strike warrant over ~33.4 million Class N shares (total exercise cost of roughly $334), vesting in tranches as OpenAI buys capacity, up to ~10% of the company if fully earned, alongside a $1 billion loan at 6% interest. Nearly free to exercise, provided the purchases get made. One calendar coincidence: the master agreement and the warrant are both dated December 24, 2025 — the same day as the NVIDIA-Groq transaction. Both of low-latency inference's ecosystem routes took shape on the same Christmas Eve. The Ultrafast tier has been in limited preview in the OpenAI API since August 13, and early customers like Jane Street sketch the real buyer profile for low latency: in finance, fast and slow convert directly into money.</p>
+<p>The hardest public demand-side evidence comes from the only one of the six that is a public company whose main business is low-latency inference. Cerebras went public in May; its August 12 Q2 report showed total revenue of $180 million (+74% year over year, slightly below expectations) and remaining performance obligations (RPO) of $25.4 billion — the bulk of it OpenAI's multi-year contract, and, as the company said on the earnings call, that figure does not yet include potential backlog from AWS or other hyperscalers. Orders are a harder leading indicator than marketing; order concentration is itself the risk. The market's anxiety is concentrated on the returns side.</p>
+<p>Finally, NVIDIA's moat. On public benchmark numbers alone, LPX did not take the absolute speed record (3,400 vs 4,400 — different framings, for reference only). LPX's weight is elsewhere: it is one part of the Vera Rubin platform's co-design (NVIDIA's framing: seven chips, five purpose-built racks). What customers buy is a workshop of the AI factory. Cerebras and peers are selling faster engines; NVIDIA is selling the whole car. That difference sets the level of competition.</p>
+<h2 id="article-section-5">Five: 2027 Is the Verification Year</h2>
+<p>Lay the known milestones on a timeline: Nebius Token Factory online by end of 2026 — the first production-environment data point; Cerebras CS-4 widening supply in Q3 2026; LP40 in H1 2027 with native NVLink integration; and farther out, the 2028 Feynman architecture stacking LPU units into the GPU main die — the endgame we pointed to in May.</p>
+<p>Three watchpoints belong on the calendar. First, third-party measurements after Nebius goes live and the actual pricing of low-latency tokens — together they decide whether this is an engineering marvel or a business loop. Second, the customer list as CS-4 supply widens, and the pace at which $25.4 billion in RPO converts. Third, LP40's official specs, and how deep the NVLink integration goes.</p>
+<p>As for that losing streak: seven down days reflect macro sentiment on AI capex; JPMorgan's warning on off-balance-sheet credit and the 15% server price increases starting 2027 point at the same problem — enormous investment, unproven returns. Low-latency inference happens to be the first test on the returns side: if latency-sensitive customers will pay a premium for fast tokens, AI infrastructure gains a new layer of revenue quality; if not, the fastest chips are just more expensive inventory.</p>
+<p>Eight months ago, low-latency inference was one company's bet. Now it is six companies' roadmaps, a $25.4 billion order book, and a delivery curve still being drawn. Turning a bet into consensus took eight months; turning consensus into business will take longer.</p>
+<blockquote>
+<p>Further reading: <a href="/thinking/cpx-lpu-inference-paradigm-shift/" rel="noopener noreferrer">The Death of CPX and the Birth of LPU: AI Inference's Paradigm Shift</a> (part one of this series) · <a href="/thinking/nvidia-rubin-respin-amd-mi450/" rel="noopener noreferrer">NVIDIA Rubin Respin and AMD MI450</a> · The next piece, "Four Assaults on the Memory Wall," returns to the root cause of all this: bandwidth, capacity, and cost cannot all be optimal in one memory medium.</p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/groq3-lpx-full-production/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/groq3-lpx-full-production/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months&quot;, Locsic, 2026-08-25, https://locsic.com/thinking/groq3-lpx-full-production/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months&quot;, Locsic, 2026-08-25, https://locsic.com/thinking/groq3-lpx-full-production/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/amd-taalas-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-08-07">2026-08-07</time><span>46 min read</span></span>
+                <strong>The Model Is the Computer: Why AMD Bought Taalas</strong>
+                <em>Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed. AMD likely positions it as a decode accelerator in Helios racks alongside Cerebras—but MoE architecture and model iteration speed are key constraints.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 min read</span></span>
+                <strong>KV Cache as Infrastructure: When the Cache Layer Decouples from the Inference Engine</strong>
+                <em>Reasoning system design from workload physics. Six cluster challenges, post-CXL hardware reasoning, AFD bandwidth economics, KV Memory Node architecture.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 min read</span></span>
+                <strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong>
+                <em>The 5,000 copper cables of NVL72 were abandoned within two years: Rubin Ultra’s NVL576 replaces the copper spine with a 78-layer PCB orthogonal backplane, restructuring form factor, interconnect topology, chip architecture, thermal design, and software stack at once. This piece follows the supernode’s evolution to explain why NVIDIA killed Rubin CPX, skipped NVL144 — and why the “30× inference improvement” is actually conservative.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/agentx-1-cuda-moat/"><span>Newer</span><strong>Dissecting SemiAnalysis AgentX: The First Big Exam for Agentic-Era Inference</strong></a><a href="/thinking/sigcomm2026-terabit-host-stack/"><span>Older</span><strong>Protocol Stacks at 1.6T Ports: The Kernel Stack&#039;s Last Mile and Four Ways Out</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">chips</span><span class="tag">inference</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>One: The Quality of Three Numbers</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Two: Between Production and Availability, Four Dependencies</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Three: The Ledger — What Our May Article Got Right</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Four: Six Players Converge — One Answer, Two Bets</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Five: 2027 Is the Verification Year</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-25</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

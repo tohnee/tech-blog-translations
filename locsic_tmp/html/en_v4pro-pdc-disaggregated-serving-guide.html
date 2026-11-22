@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs — Locsic</title>
+  <meta name="description" content="Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units?" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs — Locsic" />
+  <meta property="og:description" content="Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units?" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="V4-Pro" />
+  <meta property="article:tag" content="PDC" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="B300" />
+  <meta property="article:tag" content="Huawei" />
+  <meta property="article:tag" content="Ascend-950" />
+  <meta property="article:tag" content="MoE" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs — Locsic" />
+  <meta name="twitter:description" content="Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units?" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/v4pro-pdc-disaggregated-serving-guide/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/"},"headline":"PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs","description":"Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units?","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, DeepSeek, V4-Pro, PDC, Inference, NVIDIA, B300, Huawei, Ascend-950, MoE, AI Infrastructure Rebuild, Infrastructure","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/","datePublished":"2026-05-24T04:01:32.387Z","dateModified":"2026-05-24T04:10:59.733Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs","item":"https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/v4pro-pdc-disaggregated-serving-guide/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/v4pro-pdc-disaggregated-serving-guide/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs</h1>
+        <p class="detail-summary js-detail-summary">Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units? How many GPUs/NPUs per P/D unit? How should internal parallelism be configured? This article not only presents conclusions but fully shows how every key number is derived—readers can follow the derivation chain and verify for themselves.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-24</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="cb29128e65a2e5f505fcdaeaa864542ae06b3dd35c7ca86ba7a10a4bd2048d67"><blockquote>
+<p>Targeting NVIDIA B300 and Huawei Ascend 950 Supernode, this article answers three questions: how many P units to how many D units? How many GPUs/NPUs per P/D unit? How should internal parallelism be configured?</p>
+<p>This article not only presents conclusions but fully shows how every key number is derived—readers can follow the derivation chain and verify for themselves.</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">Conclusions First, Derivations Follow</h2>
+<p>The core logic of PD disaggregated deployment has only three layers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Question</th>
+<th>One-line Answer</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>How many P to how many D</td>
+<td>It's not about picking a fixed ratio upfront. Instead, define minimum deployment units (P-unit / D-unit), then derive how many you need from business traffic (request arrival rate, context length, output length, cache hit rate)</td>
+</tr>
+<tr>
+<td>2</td>
+<td>How large is each unit</td>
+<td>Determined by per-session speed SLA; B300 P-unit = 64 GPUs, D-unit = 128/192/384 GPUs</td>
+</tr>
+<tr>
+<td>3</td>
+<td>How to configure TP/EP/PP/DP</td>
+<td>EP is the backbone, TP should be as small as possible, PP defaults to 1, DP equals replica count</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVIDIA B300 baseline configuration (λ=5.86 req/s, O=512, h=0.56):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–256K</td>
+<td>P1:D1 = <strong>192 GPUs</strong></td>
+<td>P1:D1 = <strong>256 GPUs</strong></td>
+<td>P1:D1 = <strong>448 GPUs</strong></td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P6:D1 = <strong>512 GPUs</strong></td>
+<td>P6:D1 = <strong>576 GPUs</strong></td>
+<td>P6:D1 = <strong>768 GPUs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Huawei 950 Supernode (conservative estimate using pure 950DT; recommended to use 950PR for P):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>30 tok/s</th>
+<th>100/400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–128K</td>
+<td>P1:D1 = <strong>320 NPUs</strong></td>
+<td>P1:D1 = <strong>512 NPUs</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P3:D1 = <strong>576 NPUs</strong></td>
+<td>P3:D1 = <strong>768 NPUs</strong></td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P13:D1 ≈ <strong>2048 NPUs</strong> (capacity floor)</td>
+<td>P16:D1 ≈ <strong>2432 NPUs</strong> (production recommendation)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Now, let's derive everything from scratch.</p>
+<hr />
+<h2 id="article-section-2">1. V4-Pro Structural Parameters: The Foundation of All Calculations</h2>
+<p>Before computing anything, we need to pin down V4-Pro's key parameters. These numbers are the foundation for all subsequent derivations.</p>
+<p>V4-Pro is a 1.6T total parameter, 49B active parameter MoE (Mixture of Experts) model. The core idea of MoE: the model is large, but each inference only uses a small portion. For V4-Pro:</p>
+<ul>
+<li><strong>1.6T total parameters, but only 49B activated per token</strong>—activation rate ≈ 3%, which is the source of MoE's efficiency</li>
+<li>Each layer has <strong>1 shared expert + 384 routed experts</strong></li>
+<li>Each token activates <strong>6 routed experts</strong> (top-6 routing)</li>
+<li>Expert intermediate dimension = 3072</li>
+<li>MTP depth = 1 (Multi-Token Prediction; while predicting the next token, it also attempts to predict one additional token, used to accelerate decode)</li>
+<li>Supports <strong>1M context</strong></li>
+</ul>
+<p>Why are these numbers important? Because they directly determine:</p>
+<ol>
+<li><strong>Per-token compute (FLOPs)</strong> → how much compute power is needed</li>
+<li><strong>Per-token KV cache size</strong> → how much memory is needed</li>
+<li><strong>Expert sharding strategy</strong> → how EP (Expert Parallelism) should be configured</li>
+</ol>
+<hr />
+<h2 id="article-section-3">2. Define Workload First, Then Configure</h2>
+<h3 id="article-section-4">2.1 A Common Misconception</h3>
+<p>Many people, given a model, instinctively ask "how many GPUs does this model need?" But the right question isn't "how many GPUs does the model need"—it's "<strong>how many GPUs does my business need</strong>."</p>
+<p>The same V4-Pro model:</p>
+<ul>
+<li>If your business is 4K short conversations at 30 tok/s standard speed → 192 B300 GPUs might suffice</li>
+<li>If your business is 1M long-document analysis at 100 tok/s → at least 576 B300 GPUs</li>
+<li>That's a 3× difference, entirely driven by workload</li>
+</ul>
+<p>So we must define the workload first.</p>
+<h3 id="article-section-5">2.2 Four Key Business Parameters</h3>
+<p>Only four business parameters determine the deployment configuration:</p>
+<ul>
+<li><strong>λ (request arrival rate)</strong>: how many new requests per second</li>
+<li><strong>O (average output length)</strong>: how many tokens each session outputs on average</li>
+<li><strong>L (average input context length)</strong>: how long each session's prompt is</li>
+<li><strong>h (prefix cache hit rate)</strong>: what fraction of prefixes in the P tier can skip computation</li>
+</ul>
+<p>Given these four parameters, P and D loads are fully determined:</p>
+<blockquote>
+<p><strong>D-tier total output throughput: Q_D = λ × O</strong> (tokens to output per second)</p>
+<p><strong>P-tier total input throughput: Q_P = λ × L × (1 − h)</strong> (new input tokens to process per second, minus cache hits)</p>
+</blockquote>
+<p>Note the (1−h) factor on the P side—if cache hits, the P tier doesn't need to recompute that portion of the prompt.</p>
+<h3 id="article-section-6">2.3 What Baseline We Use</h3>
+<p>Throughout this article, we use this baseline:</p>
+<blockquote>
+<p><strong>O = 512, h = 0.56, λ = 5.86 req/s</strong></p>
+</blockquote>
+<p>λ = 5.86 is not a made-up number. It corresponds to a concrete scenario:</p>
+<blockquote>
+<p>Imagine 100 concurrent users, each generating at 30 tok/s, with an average output of 512 tokens per session.
+A session from start to finish takes 512 / 30 ≈ 17 seconds.
+During those 17 seconds, 100 users take turns generating new requests:
+<strong>λ = 100 × 30 / 512 = 5.86 req/s</strong></p>
+</blockquote>
+<p>At the same λ, the number of active sessions varies dramatically with different per-session speeds:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Per-session Speed</th>
+<th>TPOT (per-token latency)</th>
+<th>Active Decode Sessions</th>
+<th>How Derived</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 tok/s</td>
+<td>33.3 ms</td>
+<td>100</td>
+<td>5.86 × 512 / 30 = 100</td>
+</tr>
+<tr>
+<td>100 tok/s</td>
+<td>10 ms</td>
+<td>30</td>
+<td>5.86 × 512 / 100 = 30</td>
+</tr>
+<tr>
+<td><strong>400 tok/s</strong></td>
+<td><strong>2.5 ms</strong></td>
+<td><strong>7.5</strong></td>
+<td>5.86 × 512 / 400 = 7.5</td>
+</tr>
+</tbody>
+</table></div>
+<p>This table reveals a counterintuitive fact: <strong>with the same business traffic (same req/s), faster per-session speed means fewer concurrent active decode sessions.</strong> At 400 tok/s, there are only 7.5 active sessions.</p>
+<p>Fewer active sessions might sound good, but for MoE models it's a major problem—we'll expand on this later.</p>
+<hr />
+<h2 id="article-section-7">3. How Much Compute Per Token (FLOPs)</h2>
+<p>Now let's calculate how much compute V4-Pro needs per token.</p>
+<h3 id="article-section-8">3.1 Base FLOPs: Why 0.098 TFLOP/token</h3>
+<p>V4-Pro activates 49B parameters per token. For transformer linear layers, one forward pass requires approximately 2 × parameter count FLOPs (one matrix multiply's FLOPs ≈ 2mn, where n is input dimension, m is output dimension, and the weight matrix has mn parameters).</p>
+<p>So:</p>
+<blockquote>
+<p><strong>Base FLOPs = 2 × 49B = 98B FLOP = 0.098 TFLOP / token</strong></p>
+</blockquote>
+<p>This is the "base compute tax" that must be paid regardless of prefill or decode.</p>
+<h3 id="article-section-9">3.2 Attention Overhead Grows with Context Length</h3>
+<p>But the above only accounts for the feed-forward / MoE compute. The attention component's compute depends on context length L:</p>
+<ul>
+<li><strong>Prefill</strong>: attention processes KV from position 0 to L−1, compute ≈ attention parameters × L × average position (cumulative from 0 to L, averaging ~L/2)</li>
+<li><strong>Decode</strong>: each new token's attention reads KV at all existing positions (length L), compute ≈ attention parameters × L</li>
+</ul>
+<p>So the attention FLOPs can be approximated as:</p>
+<blockquote>
+<p><strong>F_decode(L) = 0.098 + 0.202 × L_M</strong> TFLOP/output token</p>
+<p><strong>F_prefill(L) = 0.098 + 0.101 × L_M</strong> TFLOP/input token</p>
+</blockquote>
+<p>Where L_M = L / 10⁶ (in millions of tokens).</p>
+<p>Decode's attention term (0.202) is 2× that of prefill, because prefill accumulates from 0 to L and only processes half the length on average, while decode scans all L positions at every step.</p>
+<p>Let's plug in some specific numbers to verify our intuition:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context L</th>
+<th>L_M</th>
+<th>Decode FLOPs/token</th>
+<th>Prefill FLOPs/token</th>
+<th>Intuition Check</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>0.004</td>
+<td>0.099</td>
+<td>0.099</td>
+<td>Almost pure base compute; attention negligible</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>0.128</td>
+<td>0.124</td>
+<td>0.111</td>
+<td>Attention starting to matter</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>1.0</td>
+<td>0.300</td>
+<td>0.199</td>
+<td>1M decode attention compute is ~3× the base compute</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This means: at 1M context, decode compute per token is 3× that of 4K context; prefill compute per token is 2× that of 4K.</strong> Context length's impact on compute cannot be ignored.</p>
+<hr />
+<h2 id="article-section-10">4. KV Cache: How Much Memory Per Session</h2>
+<p>MoE model KV cache differs from dense models. V4-Pro uses a heterogeneous KV structure: CSA/HCA compressed KV, SWA (Sliding Window Attention) KV, and state cache are managed separately. We focus on the compressed CSA/HCA portion:</p>
+<blockquote>
+<p><strong>K(L) ≈ 5.3 × L_M</strong> GB/sequence</p>
+</blockquote>
+<p>Specific numbers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>KV/sequence</th>
+<th>How Derived</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>0.022 GB</td>
+<td>5.3 × 0.004</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>0.174 GB</td>
+<td>5.3 × 0.032</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>0.695 GB</td>
+<td>5.3 × 0.128</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>1.389 GB</td>
+<td>5.3 × 0.256</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>5.300 GB</td>
+<td>5.3 × 1.0</td>
+</tr>
+</tbody>
+</table></div>
+<p>An important detail: <strong>SWA KV is approximately 8× the compressed CSA/HCA KV.</strong> That is, if the system fully caches SWA as well, at 1M context each session's KV is 5.3 × 8 = 42.4 GB—a single B300 GPU can't hold many sessions. So the C-tier (Cache tier) cannot default to full SWA caching; selective caching is mandatory.</p>
+<hr />
+<h2 id="article-section-11">5. P-unit and D-unit: Define Units First, Then Derive Ratios</h2>
+<h3 id="article-section-12">5.1 Why Not Just Say "P:D = 1:1"</h3>
+<p>Many articles directly state a P:D ratio, like "P:D = 1:2." But this ratio is meaningless unless you know "how large is P, how large is D."</p>
+<p>An analogy: saying "there are as many kitchens as people" is meaningless unless you know how much food each kitchen can produce and how much each person eats. A kitchen that can cook 20 dishes simultaneously paired with 20 light eaters, versus a kitchen that can only make 5 dishes paired with 5 heavy eaters—both have a 1:1 ratio, but the meaning is entirely different.</p>
+<p>So the correct approach is:</p>
+<ol>
+<li>First define P-unit (a minimum independently deployable prefill unit) and D-unit (a minimum independently deployable decode unit)</li>
+<li>Calculate each unit's goodput (effective throughput)</li>
+<li>Derive how many P-units and D-units are needed based on business traffic</li>
+<li>The P:D ratio is derived, not assumed</li>
+</ol>
+<h3 id="article-section-13">5.2 How to Calculate P-unit / D-unit Goodput</h3>
+<p><strong>Goodput ≠ raw peak FLOPS.</strong> Effective throughput must account for:</p>
+<ul>
+<li>Hardware peak compute C_node</li>
+<li>Model's hardware utilization η under specific workload</li>
+<li>SLA constraints (TTFT for P tier, TPOT for D tier)</li>
+<li>Communication overhead (EP all-to-all communication)</li>
+</ul>
+<p>We use this formula:</p>
+<blockquote>
+<p><strong>G_P = reserve × C_node × η_P × 1000 / F_P(L)</strong> tok/s</p>
+<p><strong>G_D = reserve × C_node × η_D × 1000 / F_D(L)</strong> tok/s</p>
+</blockquote>
+<p>Where reserve is the SLA headroom (P tier reserves 30% for bursts, D tier reserves 40% for TPOT p90), and η is the model's FLOPS utilization on that hardware.</p>
+<p>Parameters for both platforms:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Hardware</th>
+<th>Per-node Compute C_node</th>
+<th>P-tier Utilization η_P</th>
+<th>D-tier Utilization η_D</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B300 8-GPU</td>
+<td>36 PFLOPS dense FP8</td>
+<td>0.45</td>
+<td>0.14</td>
+</tr>
+<tr>
+<td>950DT 8-NPU</td>
+<td>8 PFLOPS FP8</td>
+<td>0.45</td>
+<td>0.12</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Why is D-tier utilization so much lower than P-tier?</strong> P-tier prefill is compute-bound (processing the entire prompt in large batches), yielding high hardware utilization; D-tier decode is memory-bound (generating only 1 token per step, with most time spent reading weights and KV cache), so utilization is inherently low. D-tier's 0.14/0.12 are typical values for MoE decode, not anomalies.</p>
+<p>These efficiency parameters are calibrated from DeepSeek V3/R1 production data on H800 (EP32 prefill + EP144 decode), not V4-Pro实测—we'll repeat this caveat throughout.</p>
+<h3 id="article-section-14">5.3 From Goodput to P-unit / D-unit Size</h3>
+<p>P-unit and D-unit sizes are not determined by average traffic, but by <strong>per-session speed SLA and TPOT (Time Per Output Token) constraints</strong>.</p>
+<p>D-unit logic is the most intuitive:</p>
+<blockquote>
+<p>Your SLA is 100 tok/s, equivalent to TPOT ≤ 10ms. In MoE models, each decode step requires an expert all-to-all communication. The larger the EP (fewer experts per GPU), the faster each step, the lower the TPOT.</p>
+</blockquote>
+<p>So D-unit size is primarily determined by "what tok/s do I need to achieve":</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Target Speed</th>
+<th>TPOT Requirement</th>
+<th>B300 D-unit</th>
+<th>950DT D-unit</th>
+<th>Why This Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 tok/s</td>
+<td>33.3 ms</td>
+<td>128 GPUs (EP128)</td>
+<td>192 NPUs (EP192)</td>
+<td>Standard tier; TPOT headroom is generous</td>
+</tr>
+<tr>
+<td>100 tok/s</td>
+<td>10 ms</td>
+<td>192 GPUs (EP192)</td>
+<td>384 NPUs (EP384)</td>
+<td>Larger EP, lower TPOT</td>
+</tr>
+<tr>
+<td>400 tok/s</td>
+<td>2.5 ms</td>
+<td>384 GPUs (EP384)</td>
+<td>384 NPUs+ (EP384+)</td>
+<td>Must have ≤ 1 expert per GPU</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What's the relationship between EP and GPU count?</strong> V4-Pro has 384 routed experts. EP128 means 384 experts distributed across 128 GPUs, each GPU holding 384/128 = 3 experts. Similarly:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>EP</th>
+<th>experts/GPU</th>
+<th>Weights per GPU</th>
+<th>Fits?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP64</td>
+<td>6</td>
+<td>Complete weights for 6 experts</td>
+<td>Requires large HBM</td>
+</tr>
+<tr>
+<td>EP128</td>
+<td>3</td>
+<td>Weights for 3 experts</td>
+<td>Reasonable</td>
+</tr>
+<tr>
+<td>EP192</td>
+<td>2</td>
+<td>Weights for 2 experts</td>
+<td>Comfortable</td>
+</tr>
+<tr>
+<td>EP384</td>
+<td>1</td>
+<td>Weights for 1 expert</td>
+<td>Very comfortable, but high communication overhead</td>
+</tr>
+</tbody>
+</table></div>
+<p>P-unit size logic is similar, but since prefill is compute-bound and doesn't need ultra-low TPOT, P-units can be relatively smaller. B300 uses EP64 (64 GPUs, 6 experts per GPU); 950DT uses EP128 (128 NPUs, 3 experts per NPU).</p>
+<hr />
+<h2 id="article-section-15">6. Full Derivation: From Workload to P:D Ratio</h2>
+<h3 id="article-section-16">6.1 General Formula</h3>
+<p>With P-unit and D-unit goodput calculated, N_P and N_D follow naturally:</p>
+<blockquote>
+<p><strong>N_P = ⌈Q_P / G_{P,unit}(L)⌉ = ⌈λ × L × (1−h) / G_{P,unit}(L)⌉</strong></p>
+<p><strong>N_D = max(⌈Q_D / G_{D,unit}(L)⌉, N_D^SLA)</strong></p>
+</blockquote>
+<p>Where N_D^SLA is the minimum number of D-units needed to satisfy the TPOT SLA.</p>
+<p>Note N_D takes the max: even if traffic is low, the D tier needs at least 1 D-unit to guarantee TPOT.</p>
+<h3 id="article-section-17">6.2 Worked Example: B300, 128K, 100 tok/s</h3>
+<p>Let's walk through a specific scenario step by step: <strong>B300 platform, 128K context, 100 tok/s, baseline business traffic</strong>.</p>
+<p><strong>Step 1: How many tokens/s does the P tier need to process?</strong></p>
+<blockquote>
+<p>Q_P = λ × L × (1−h) = 5.86 × 128000 × (1−0.56) = 5.86 × 128000 × 0.44</p>
+</blockquote>
+<p>First: 5.86 × 0.44 = 2.578</p>
+<p>Then: 2.578 × 128000 = 330,000 token/s ≈ <strong>330K token/s</strong></p>
+<p><strong>Step 2: How much can one P-unit (64 GPUs) process?</strong></p>
+<p>F_prefill(128K) = 0.098 + 0.101 × 0.128 = 0.098 + 0.013 = 0.111 TFLOP/token</p>
+<p>Single B300 node (8 GPUs) raw throughput:</p>
+<blockquote>
+<p>S_P = 36 PFLOPS × 0.45 × 1000 / 0.111 = 145,946 token/s ≈ 146K token/s</p>
+</blockquote>
+<p>8 nodes = 64-GPU P-unit:</p>
+<blockquote>
+<p>G_{P,unit} = 0.7 × 146K × 8 = 817K token/s</p>
+</blockquote>
+<p><strong>Step 3: How many P-units needed?</strong></p>
+<blockquote>
+<p>N_P = ⌈330K / 817K⌉ = ⌈0.40⌉ = <strong>1</strong></p>
+</blockquote>
+<p><strong>Step 4: How many tokens/s does the D tier need to process?</strong></p>
+<blockquote>
+<p>Q_D = λ × O = 5.86 × 512 = <strong>3,000 token/s</strong> (~3000 tok/s)</p>
+</blockquote>
+<p><strong>Step 5: How many D-units at minimum?</strong></p>
+<p>100 tok/s corresponds to D100-unit = 192 GPUs (EP192), per D-unit goodput:</p>
+<p>F_decode(128K) = 0.098 + 0.202 × 0.128 = 0.098 + 0.026 = 0.124 TFLOP/token</p>
+<p>Per-node raw decode throughput:</p>
+<blockquote>
+<p>S_D = 36 PFLOPS × 0.14 × 1000 / 0.124 = 40,645 token/s ≈ 40.6K token/s</p>
+</blockquote>
+<p>24 nodes = 192-GPU D-unit:</p>
+<blockquote>
+<p>G_{D,unit} = 0.6 × 40.6K × 24 = 585K token/s</p>
+</blockquote>
+<p><strong>Step 6:</strong></p>
+<blockquote>
+<p>N_D = max(⌈3000 / 585K⌉, 1) = max(⌈0.005⌉, 1) = <strong>1</strong></p>
+</blockquote>
+<p><strong>Result: P1:D1 = 64 + 192 = 256 GPUs</strong> ✓</p>
+<p>You may notice that D-unit goodput (585K tok/s) far exceeds business demand (3K tok/s). This is why P:D = 1:1 isn't because P and D throughput happen to be equal—it's because the D-unit's <strong>minimum deployable granularity</strong> already far exceeds the capacity floor. You can't build a D-unit satisfying a 100 tok/s SLA with fewer than 192 GPUs.</p>
+<h3 id="article-section-18">6.3 Why 1M Needs P6:D1—Full Derivation</h3>
+<p>The 1M scenario is the P tier's nightmare. Let's calculate exactly why.</p>
+<p><strong>Step 1: P-tier token/s</strong></p>
+<blockquote>
+<p>Q_P = 5.86 × 1,000,000 × 0.44 = <strong>2,578,000 token/s ≈ 2.58M token/s</strong></p>
+</blockquote>
+<p>Compared to 128K's 330K token/s—the 1M P-tier load is <strong>7.8× that of 128K</strong>.</p>
+<p><strong>Step 2: What's the P-unit goodput at 1M?</strong></p>
+<p>F_prefill(1M) = 0.098 + 0.101 × 1.0 = 0.199 TFLOP/token</p>
+<p>Per-node raw prefill throughput:</p>
+<blockquote>
+<p>S_P = 36 × 0.45 × 1000 / 0.199 = 81,407 token/s ≈ 81.4K token/s</p>
+</blockquote>
+<p>P-unit (8 nodes = 64 GPUs) goodput:</p>
+<blockquote>
+<p>G_{P,unit} = 0.7 × 81.4K × 8 = <strong>455.8K token/s</strong></p>
+</blockquote>
+<p><strong>Step 3:</strong></p>
+<blockquote>
+<p>N_P = ⌈2578K / 455.8K⌉ = ⌈5.66⌉ = <strong>6</strong></p>
+</blockquote>
+<p><strong>6 P-units = 384 GPUs.</strong></p>
+<p>So P6:D1 = 384P + 192D = 576 GPUs (100 tok/s scenario).</p>
+<p>These 6 P-units can run independently or be merged into one 384-GPU P-supergroup using <strong>CP8</strong> (Context Parallelism, 8-way parallel) to split a 1M prefill across 8 GPU groups for parallel computation, reducing TTFT.</p>
+<p><strong>Why not just use a larger P-unit?</strong> Because excessive EP increases all-to-all communication overhead. When running independently, each P-unit maintains EP64 (6 experts per GPU) with controlled communication overhead. When merged into a CP8 supergroup, each group internally still uses EP64; only KV (not expert weights) is transmitted across groups.</p>
+<h3 id="article-section-19">6.4 Huawei 950 Supernode: Why 1M Reaches P13:D1 or Even P16:D1</h3>
+<p>Same derivation logic, but 950DT's per-node compute is lower (8 PFLOPS vs B300's 36 PFLOPS).</p>
+<p><strong>P-unit goodput (128 NPUs):</strong></p>
+<p>F_prefill(1M) = 0.199 TFLOP/token</p>
+<blockquote>
+<p>Per-node raw: 8 × 0.45 × 1000 / 0.199 = 18,091 token/s ≈ 18.1K token/s</p>
+<p>P-unit (16 nodes = 128 NPUs) goodput: 0.7 × 18.1K × 16 = <strong>202.5K token/s</strong></p>
+</blockquote>
+<p><strong>N_P = ⌈2578K / 202.5K⌉ = ⌈12.7⌉ = 13</strong></p>
+<p>P13:D1 = 13 × 128P + 192D = 1664 + 192 = <strong>1856 NPUs</strong> (rounded to 2048 NPUs with headroom).</p>
+<p>But P13 doesn't lend itself to clean CP groupings—13 can't be evenly divided into reasonable CP × EP combinations. <strong>Production recommendation: P16:D1 = 2048P + 384D = 2432 NPUs</strong>, using EP128 × CP16 or EP256 × CP8.</p>
+<p><strong>This is why we repeatedly say: Huawei's 1M scenario should not use pure 950DT; use 950PR for P.</strong> The 950PR is purpose-built for prefill—if its prefill goodput is 2× that of 950DT (a reasonable expectation), P-tier NPU count could be cut in half.</p>
+<hr />
+<h2 id="article-section-20">7. 400 tok/s: Why This Speed Is Especially Difficult</h2>
+<p>Now let's return to the earlier table where 400 tok/s had only 7.5 active sessions.</p>
+<h3 id="article-section-21">7.1 The Expert Microbatch Disaster</h3>
+<p>V4-Pro activates 6 routed experts per token. With 384 routed experts, each expert has a 6/384 = 1/64 probability of being activated.</p>
+<p>Assuming B concurrent tokens in a forward pass, a single expert's microbatch size is:</p>
+<blockquote>
+<p><strong>B_expert = B × 6 / 384 = B / 64</strong></p>
+</blockquote>
+<p>Plugging in active sessions at different speeds:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Speed</th>
+<th>Active Sessions</th>
+<th>Expert Microbatch</th>
+<th>Problem</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>30 tok/s</td>
+<td>100</td>
+<td>100/64 ≈ 1.56</td>
+<td>Barely enough for GEMM</td>
+</tr>
+<tr>
+<td>100 tok/s</td>
+<td>30</td>
+<td>30/64 ≈ 0.47</td>
+<td>Less than 1; poor utilization</td>
+</tr>
+<tr>
+<td><strong>400 tok/s</strong></td>
+<td><strong>7.5</strong></td>
+<td><strong>7.5/64 ≈ 0.12</strong></td>
+<td><strong>Far less than 1</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Expert microbatch = 0.12 means: in one forward pass, each expert receives only 0.12 tokens on average—not even 1. The GPU's GEMM units are completely starved.</p>
+<p>This is the fundamental contradiction of MoE decode: <strong>you want faster per-session speed, which requires fewer concurrent streams to satisfy TPOT; but fewer concurrent streams mean smaller MoE expert batches and worse GEMM utilization.</strong></p>
+<h3 id="article-section-22">7.2 Mitigation Strategies</h3>
+<p>400 tok/s isn't impossible, but requires a combination of techniques:</p>
+<ol>
+<li><strong>EP384 or EP512</strong>: Each GPU handles only 1 expert (or fewer), reducing all-to-all communication volume and routing hops</li>
+<li><strong>MTP / Speculative Decoding</strong>: Instead of predicting only 1 token per step, use a draft model to guess 2–4 tokens, multiplying the expert microbatch by 2–4×</li>
+<li><strong>Hot expert replication</strong>: Create multiple replicas of high-frequency experts to reduce per-expert load imbalance</li>
+<li><strong>D-unit dedicated speed tiers</strong>: 400 tok/s users get dedicated D-units, not mixed with 30 tok/s users</li>
+<li><strong>The critical point: V4-Pro measured TPOT p90</strong></li>
+</ol>
+<p>CloudMatrix-Infer's measured data on DeepSeek-R1 already shows: the stricter the TPOT SLO, the smaller the batch size, the lower the decode throughput. This is a fundamental trade-off, not something that can be resolved by tuning parameters.</p>
+<p><strong>Recommendation</strong>: 30 tok/s as standard SLA, 100 tok/s as premium SLA, 400 tok/s only as an experimental SLA—do not promise 400 tok/s to customers without V4-Pro实测 data.</p>
+<hr />
+<h2 id="article-section-23">8. EP/TP/PP/DP Trade-offs in Practice</h2>
+<h3 id="article-section-24">8.1 EP Is the Backbone</h3>
+<p>The core of the entire parallelism strategy is EP (Expert Parallelism). The reason is straightforward: V4-Pro has 384 routed experts, naturally suited for distribution across GPUs.</p>
+<p>EP's trade-off is clear:</p>
+<ul>
+<li><strong>Larger EP → fewer experts per GPU → faster per-step compute → lower TPOT</strong></li>
+<li><strong>Larger EP → more all-to-all communication → higher communication latency</strong></li>
+</ul>
+<p>In decode scenarios, compute is fast (memory-bound), so communication latency accounts for a large share. EP isn't "bigger is better"—you need to find the TPOT sweet spot:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Recommended EP</th>
+<th>Why</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P / prefill</td>
+<td>EP64/128</td>
+<td>Large prefill batch, compute-bound, low communication share</td>
+</tr>
+<tr>
+<td>D / 30 tok/s</td>
+<td>EP128/192</td>
+<td>Standard tier; 33ms TPOT headroom is generous</td>
+</tr>
+<tr>
+<td>D / 100 tok/s</td>
+<td>EP192/384</td>
+<td>10ms TPOT, needs larger EP</td>
+</tr>
+<tr>
+<td>D / 400 tok/s</td>
+<td>EP384/512</td>
+<td>2.5ms TPOT, must have ≤ 1 expert/GPU</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-25">8.2 Keep TP Small</h3>
+<p>TP (Tensor Parallelism) splits one expert's weights across multiple GPUs. For MoE models, TP introduces two problems:</p>
+<ol>
+<li><strong>Increased communication</strong>: every forward step requires all-reduce</li>
+<li><strong>KV duplication</strong>: if attention layers also use TP, KV cache is redundantly stored across multiple GPUs</li>
+</ol>
+<p>So start with TP1. Only consider TP2 + DCP (Decode Context Parallelism) when HBM is insufficient or when 1M scenario KV cache is too large, to reduce KV duplication.</p>
+<h3 id="article-section-26">8.3 PP Defaults to 1</h3>
+<p>PP (Pipeline Parallelism) places different model layers on different GPUs. For inference, especially decode, <strong>PP1 is the default</strong>—because PP introduces pipeline bubbles that directly increase per-token latency.</p>
+<p>Consider PP only in one scenario: a single execution group's HBM can't hold the entire model. But V4-Pro's MoE portion already distributes expert weights via EP, and the dense/shared portion is relatively small, so PP isn't usually needed.</p>
+<h3 id="article-section-27">8.4 DP Is Simply P/D Replica Count</h3>
+<p>In PD disaggregation, DP's most practical meaning is:</p>
+<blockquote>
+<p><strong>DP_P = N_P</strong> (number of P-units)
+<strong>DP_D = N_D</strong> (number of D-units)</p>
+</blockquote>
+<p><strong>When scaling traffic, prefer adding DP (adding units) over changing individual unit TP/EP/PP.</strong> Each unit's parallelism config is SLA-validated; changing it may break TPOT constraints.</p>
+<h3 id="article-section-28">8.5 CP/DCP: Critical for 1M Scenarios</h3>
+<p>CP (Context Parallelism, for prefill) and DCP (Decode Context Parallelism) aren't in the standard "TP/EP/PP/DP" quartet, but must be included in designs for 128K+ and especially 1M:</p>
+<ul>
+<li><strong>P-tier CP</strong>: splits a long prefill's attention computation across multiple GPU groups in parallel, reducing TTFT</li>
+<li><strong>D-tier DCP</strong>: shards KV cache across multiple GPUs, reducing per-GPU KV storage pressure</li>
+</ul>
+<p>At 1M context, a single session's KV cache is ~5.3 GB. If a D-tier GPU serves 20 concurrent sessions, KV alone is 106 GB—over half of a B300 GPU's 262.5 GB HBM. DCP can distribute KV across multiple GPUs, but the cost is cross-GPU KV reads during every attention step, increasing communication.</p>
+<hr />
+<h2 id="article-section-29">9. B300 All-Scenario Configuration Quick Reference</h2>
+<p>Synthesizing all the above analysis, B300's all-scenario configuration:</p>
+<h3 id="article-section-30">P-unit / D-unit Definitions</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Unit</th>
+<th>GPU Count</th>
+<th>Internal Parallelism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>P-unit</td>
+<td>64</td>
+<td>TP1 / EP64 / PP1 / CP1; 128K+ can merge multiple P-units for CP</td>
+</tr>
+<tr>
+<td>D30-unit</td>
+<td>128</td>
+<td>TP1 / EP128 / PP1</td>
+</tr>
+<tr>
+<td>D100-unit</td>
+<td>192</td>
+<td>TP1 / EP192 / PP1</td>
+</tr>
+<tr>
+<td>D400-unit</td>
+<td>384</td>
+<td>TP1 / EP384 / PP1 + MTP/speculative</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-31">All-Scenario P:D Configuration</h3>
+<p>Baseline: λ = 5.86, O = 512, h = 0.56</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Speed</th>
+<th>P:D</th>
+<th>P GPUs</th>
+<th>D GPUs</th>
+<th>Total GPUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>30</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>128</td>
+<td><strong>192</strong></td>
+</tr>
+<tr>
+<td>4K</td>
+<td>100</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>192</td>
+<td><strong>256</strong></td>
+</tr>
+<tr>
+<td>4K</td>
+<td>400</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>384</td>
+<td><strong>448</strong></td>
+</tr>
+<tr>
+<td>32K</td>
+<td>30</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>128</td>
+<td><strong>192</strong></td>
+</tr>
+<tr>
+<td>32K</td>
+<td>100</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>192</td>
+<td><strong>256</strong></td>
+</tr>
+<tr>
+<td>32K</td>
+<td>400</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>384</td>
+<td><strong>448</strong></td>
+</tr>
+<tr>
+<td>128K</td>
+<td>30</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>128</td>
+<td><strong>192</strong></td>
+</tr>
+<tr>
+<td>128K</td>
+<td>100</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>192</td>
+<td><strong>256</strong></td>
+</tr>
+<tr>
+<td>128K</td>
+<td>400</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>384</td>
+<td><strong>448</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>30</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>128</td>
+<td><strong>192</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>100</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>192</td>
+<td><strong>256</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>400</td>
+<td>P1:D1</td>
+<td>64</td>
+<td>384</td>
+<td><strong>448</strong></td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>30</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>384</strong></td>
+<td><strong>128</strong></td>
+<td><strong>512</strong></td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>100</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>384</strong></td>
+<td><strong>192</strong></td>
+<td><strong>576</strong></td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>400</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>384</strong></td>
+<td><strong>384</strong></td>
+<td><strong>768</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Interpretation</strong>:</p>
+<ul>
+<li><strong>4K–256K P1:D1</strong>: Not because P/D throughput happens to be 1:1, but because the minimum deployment units already exceed the capacity floor. The 64-GPU P-unit and 128/192/384-GPU D-units all far exceed actual traffic requirements.</li>
+<li><strong>1M P6:D1</strong>: P-tier 1M prefill is the absolute bottleneck. TTFT grows linearly with context length; 1M prefill compute is 200× that of 4K. The 384-GPU P-supergroup uses CP8 to complete a 1M prefill within reasonable time.</li>
+</ul>
+<hr />
+<h2 id="article-section-32">10. Huawei 950 Supernode All-Scenario Configuration</h2>
+<h3 id="article-section-33">10.1 Recommended Architecture</h3>
+<p>The Huawei solution <strong>should not be a flat 950DT deployment</strong>. The correct architecture is:</p>
+<pre><code>P tier: 950PR (optimized for prefill)
+D tier: 950DT (optimized for decode)
+C tier: Atlas 950 SuperPoD / UnifiedBus / Kunpeng / EMS / NVMe cache
+</code></pre>
+<p>The numbers below use <strong>pure 950DT for conservative estimation</strong>. Once 950PR's measured prefill goodput is available, P-tier counts are expected to decrease significantly.</p>
+<h3 id="article-section-34">10.2 All-Scenario P:D Configuration (Pure 950DT)</h3>
+<p>Baseline: λ = 5.86, O = 512, h = 0.56</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Speed</th>
+<th>P:D</th>
+<th>P NPUs</th>
+<th>D NPUs</th>
+<th>Total NPUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–128K</td>
+<td>30</td>
+<td>P1:D1</td>
+<td>128</td>
+<td>192</td>
+<td><strong>320</strong></td>
+</tr>
+<tr>
+<td>4K–128K</td>
+<td>100/400</td>
+<td>P1:D1</td>
+<td>128</td>
+<td>384</td>
+<td><strong>512</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>30</td>
+<td>P3:D1</td>
+<td>384</td>
+<td>192</td>
+<td><strong>576</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td>100/400</td>
+<td>P3:D1</td>
+<td>384</td>
+<td>384</td>
+<td><strong>768</strong></td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>30</strong></td>
+<td><strong>P13:D1</strong></td>
+<td><strong>1664</strong></td>
+<td><strong>192</strong></td>
+<td><strong>1856→2048</strong></td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>100/400</strong></td>
+<td><strong>P13:D1</strong></td>
+<td><strong>1664</strong></td>
+<td><strong>384</strong></td>
+<td><strong>2048→2432</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Cleaner Supernode production slices:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Production Recommendation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>256K</td>
+<td>P4:D1 = 512P + 384D = <strong>896 NPUs</strong> (more stable TTFT)</td>
+</tr>
+<tr>
+<td>1M</td>
+<td>P16:D1 = 2048P + 384D = <strong>2432 NPUs</strong> (EP128×CP16 or EP256×CP8)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-35">10.3 Internal Parallelism Recommendations</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>P Tier</th>
+<th>D Tier 30 tok/s</th>
+<th>D Tier 100/400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>TP1 / EP128 / PP1 / CP1</td>
+<td>TP1 / EP192 / PP1</td>
+<td>TP1 / EP384 / PP1</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>EP128 / CP1; use CP2 for strict TTFT</td>
+<td>EP192</td>
+<td>EP384</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>EP128 × CP3; production recommends CP4</td>
+<td>EP192</td>
+<td>EP384</td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td>EP128 × <strong>CP16</strong> or EP256 × <strong>CP8</strong></td>
+<td>EP192 / DCP</td>
+<td>EP384 / <strong>DCP + MTP</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-36">11. Cost: How Much Per Million Tokens</h2>
+<p>Finally, let's calculate cost. The derivation chain is straightforward:</p>
+<blockquote>
+<p><strong>$/MTok = Total GPUs × per-GPU-hour cost ÷ million tokens output per hour</strong></p>
+<p><strong>Tokens output per hour = λ × O × 3600</strong></p>
+<p><strong>$/MTok = N_gpu × $/GPU-hour / (λ × O × 3600 / 1,000,000)</strong></p>
+</blockquote>
+<p>Cost assumptions:</p>
+<ul>
+<li>B300: $5/GPU-hour (planning estimate, not official pricing)</li>
+<li>950DT: $2/NPU-hour (planning estimate)</li>
+</ul>
+<h3 id="article-section-37">11.1 Full Derivation: B300 128K / 100 tok/s</h3>
+<blockquote>
+<p>N_gpu = 256 (P1:D1 = 64P + 192D)</p>
+<p>Output per hour = 5.86 × 512 × 3600 = 10,786,432 tokens ≈ 10.79M tokens</p>
+<p>Cost per hour = 256 × $5 = $1,280</p>
+<p><strong>$/MTok = $1,280 / 10.79 = $119/MTok</strong></p>
+</blockquote>
+<h3 id="article-section-38">11.2 Full Derivation: B300 1M / 100 tok/s</h3>
+<blockquote>
+<p>N_gpu = 576 (P6:D1 = 384P + 192D)</p>
+<p>Output per hour = 10.79M tokens (same λ)</p>
+<p>Cost per hour = 576 × $5 = $2,880</p>
+<p><strong>$/MTok = $2,880 / 10.79 = $267/MTok</strong></p>
+</blockquote>
+<h3 id="article-section-39">11.3 B300 All-Scenario Costs</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–256K</td>
+<td><strong>$89/MTok</strong></td>
+<td><strong>$119/MTok</strong></td>
+<td><strong>$207/MTok</strong></td>
+</tr>
+<tr>
+<td>1M</td>
+<td><strong>$237/MTok</strong></td>
+<td><strong>$267/MTok</strong></td>
+<td><strong>$356/MTok</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-40">11.4 950DT All-Scenario Costs</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>30 tok/s</th>
+<th>100 tok/s</th>
+<th>400 tok/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–128K</td>
+<td><strong>$59/MTok</strong></td>
+<td><strong>$95/MTok</strong></td>
+<td><strong>$95/MTok</strong></td>
+</tr>
+<tr>
+<td>256K</td>
+<td><strong>$107/MTok</strong></td>
+<td><strong>$142/MTok</strong></td>
+<td><strong>$142/MTok</strong></td>
+</tr>
+<tr>
+<td>1M</td>
+<td><strong>$344/MTok</strong></td>
+<td><strong>$379/MTok</strong></td>
+<td><strong>$379/MTok</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-41">11.5 Cost Interpretation</h3>
+<p>Several numbers worth noting:</p>
+<ol>
+<li><strong>4K–128K: 950DT has lower nominal cost</strong> ($59 vs $89), but this advantage rests entirely on the NPU-hour = $2 assumption. If actual NPU-hour pricing is higher, the advantage disappears.</li>
+<li><strong>1M: B300 is actually cheaper</strong> ($267 vs $379). The reason is that 950DT's 1M configuration balloons to 2048 NPUs on the P tier—lower per-node compute means more NPUs needed for P, and more NPUs mean higher cost.</li>
+<li><strong>For 950DT to match B300 at 1M</strong>, NPU-hour would need to drop to approximately $1.1 or below—half the current assumption.</li>
+</ol>
+<hr />
+<h2 id="article-section-42">12. C Tier: Cache and Bandwidth Between P and D</h2>
+<h3 id="article-section-43">12.1 How Much P→D Bandwidth Is Needed</h3>
+<p>After prefill completes, the P tier must transfer KV cache to the D tier. Each session's KV size is K(L), and there are λ new sessions per second:</p>
+<blockquote>
+<p><strong>B_{P→D} = λ × K(L)</strong></p>
+</blockquote>
+<p>Plugging in baseline λ = 5.86:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>KV/seq</th>
+<th>P→D Floor</th>
+<th>If Caching Full SWA (8×)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>0.022 GB</td>
+<td>0.13 GB/s</td>
+<td>1.0 GB/s</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>0.174 GB</td>
+<td>1.02 GB/s</td>
+<td>8.1 GB/s</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>0.695 GB</td>
+<td>4.07 GB/s</td>
+<td>32.6 GB/s</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>1.389 GB</td>
+<td>8.14 GB/s</td>
+<td>65.1 GB/s</td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>5.300 GB</strong></td>
+<td><strong>31.05 GB/s</strong></td>
+<td><strong>248.4 GB/s</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>31 GB/s is only the P→D KV transfer floor. Actual C-tier traffic also includes lookup, D→C write-back, eviction, replay, and other multiplexed flows. At 1M, actual C-tier bandwidth requirements may be in the 100–200 GB/s range.</p>
+<p>This scale means:</p>
+<ul>
+<li>4K–32K: standard Ethernet/RoCE suffices</li>
+<li>128K–256K: RDMA or NVLink-domain needed</li>
+<li><strong>1M: RDMA + UB (UnifiedBus) + NVLink-domain KV transfer required</strong></li>
+</ul>
+<h3 id="article-section-44">12.2 What the C Tier Must Do at 1M</h3>
+<p>At 1M context, cache strategy isn't an optimization—it's a survival requirement:</p>
+<ul>
+<li><strong>Prefix hashing</strong>: store only one copy of compressed KV for identical prefixes</li>
+<li><strong>Compressed CSA/HCA KV priority caching</strong>: don't default to full SWA caching</li>
+<li><strong>SWA periodic checkpointing</strong>: periodic snapshots of SWA, not real-time full persistence</li>
+<li><strong>Cache-aware routing</strong>: route requests preferentially to D-units with cache hits</li>
+<li><strong>SSD endurance management</strong>: on-disk KV cache generates massive SSD write volume; monitor write lifespan</li>
+<li><strong>Cache hit rate as a scheduling objective</strong>: don't distribute requests evenly; prioritize leveraging existing cache</li>
+</ul>
+<hr />
+<h2 id="article-section-45">13. P/D/C Scheduling: Don't Use Static Binding</h2>
+<h3 id="article-section-46">13.1 Three Independent Resource Pools</h3>
+<p>In production, don't permanently bind P1 to D1. Use three independent resource pools:</p>
+<pre><code>P Pool  |  D Pool  |  C Cache Pool
+</code></pre>
+<p>Request flow:</p>
+<ol>
+<li><strong>Router</strong> performs prefix hashing</li>
+<li>Checks C tier for compressed KV hit</li>
+<li>Hit → reduced P load, only tail recompute needed</li>
+<li>Miss → allocate a P-unit for full prefill</li>
+<li>P completes → allocate D-unit based on D-tier load and cache locality</li>
+<li>During D decode, continuously append KV; partial write-back to C tier is possible</li>
+</ol>
+<h3 id="article-section-47">13.2 What P-Tier Scheduling Should Consider</h3>
+<p>P-tier scheduling shouldn't look only at request count. <strong>The same request with a 4K prompt vs. a 1M prompt has 250× different prefill loads.</strong> Long-context prefill should be scheduled by <strong>token budget</strong>—"this P-unit has 500K tokens of prefill budget remaining," not "this P-unit can accept 5 more requests."</p>
+<h3 id="article-section-48">13.3 What D-Tier Scheduling Should Consider</h3>
+<p>D-tier scheduling must simultaneously consider:</p>
+<ul>
+<li>Active streams (current number of active sessions)</li>
+<li>KV length (how long each session's KV is)</li>
+<li>Expert load (whether expert load is balanced)</li>
+<li>Per-user speed tier (30/100/400 tok/s cannot be mixed in the same D-unit)</li>
+<li>TPOT p90 (real-time monitoring; throttle if SLA is exceeded)</li>
+</ul>
+<hr />
+<h2 id="article-section-49">14. High-Utilization Scenario: How Many P to Saturate D</h2>
+<p>The configurations in §6–10 are SLA-safe—guaranteeing TPOT and TTFT, but with very low D-tier utilization (D-unit goodput far exceeds actual traffic). If the goal is <strong>to saturate D-units</strong> (maximizing throughput), P:D would be completely different.</p>
+<blockquote>
+<p><strong>P / D ≈ (L/O) × (1−h) × G_D / G_P</strong></p>
+</blockquote>
+<p>Intuitively: the longer the context (large L), the shorter the output (small O), and the lower the cache hit rate (small h), the larger P needs to be relative to D.</p>
+<h3 id="article-section-50">B300 (P-unit = 64 GPUs)</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context</th>
+<th>Saturate D30-unit (128 GPUs)</th>
+<th>Saturate D100-unit (192 GPUs)</th>
+<th>Saturate D400-unit (384 GPUs)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K</td>
+<td>2 P-units</td>
+<td>3 P-units</td>
+<td>6 P-units</td>
+</tr>
+<tr>
+<td>32K</td>
+<td>15</td>
+<td>22</td>
+<td>44</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>54</td>
+<td>81</td>
+<td>162</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>100</td>
+<td>149</td>
+<td>298</td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>305</strong></td>
+<td><strong>457</strong></td>
+<td><strong>913</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Conclusion</strong>: At 1M context, short output (O=512), and semi-cold prefixes (h=0.56), <strong>you should not pursue D-tier saturation</strong>—otherwise the P tier would balloon to unacceptable levels. The correct approach: use cache to increase h, offload long-output tasks, or use larger EP for D-units to improve D goodput.</p>
+<hr />
+<h2 id="article-section-51">15. Final Recommendations</h2>
+<h3 id="article-section-52">B300</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Configuration</th>
+<th>Total GPUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–256K / 30 tok/s</td>
+<td>P1:D1</td>
+<td>192</td>
+</tr>
+<tr>
+<td>4K–256K / 100 tok/s</td>
+<td>P1:D1</td>
+<td>256</td>
+</tr>
+<tr>
+<td>4K–256K / 400 tok/s</td>
+<td>P1:D1</td>
+<td>448</td>
+</tr>
+<tr>
+<td><strong>1M / 30 tok/s</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>512</strong></td>
+</tr>
+<tr>
+<td><strong>1M / 100 tok/s</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>576</strong></td>
+</tr>
+<tr>
+<td><strong>1M / 400 tok/s</strong></td>
+<td><strong>P6:D1</strong></td>
+<td><strong>768</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>P tier: TP1 / EP64 / PP1, add CP8 for 1M
+D tier: EP192/384, 400 tok/s requires MTP</p>
+<h3 id="article-section-53">Huawei 950 Supernode</h3>
+<p><strong>Preferred architecture</strong>: 950PR for P, 950DT for D, SuperPoD for C/cache</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Configuration (Pure 950DT Conservative Estimate)</th>
+<th>Total NPUs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4K–128K / 30 tok/s</td>
+<td>P1:D1</td>
+<td>320</td>
+</tr>
+<tr>
+<td>4K–128K / 100 tok/s</td>
+<td>P1:D1</td>
+<td>512</td>
+</tr>
+<tr>
+<td>256K</td>
+<td>P4:D1 (production recommendation)</td>
+<td>896</td>
+</tr>
+<tr>
+<td><strong>1M</strong></td>
+<td><strong>P16:D1 (production recommendation)</strong></td>
+<td><strong>2432</strong></td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-54">16. Uncertainties and Validation Checkpoints</h2>
+<p>Finally, we must be clear about <strong>what is verified and what is speculative</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Category</th>
+<th>Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Verified</strong></td>
+<td>V4-Pro model structural parameters (1.6T/49B/384 experts/top-6), B300 hardware specifications, FLOPs calculation formulas</td>
+</tr>
+<tr>
+<td><strong>Calibrated but not V4-Pro measured</strong></td>
+<td>Hardware utilization η_P=0.45 / η_D=0.14, calibrated from DeepSeek V3/R1 H800 production systems</td>
+</tr>
+<tr>
+<td><strong>Speculative</strong></td>
+<td>B300's actual decode utilization on V4-Pro, 950DT's performance on V4-Pro, 950PR prefill goodput</td>
+</tr>
+<tr>
+<td><strong>Planning estimates</strong></td>
+<td>B300 $5/GPU-hour, 950DT $2/NPU-hour</td>
+</tr>
+<tr>
+<td><strong>Staleness risk</strong></td>
+<td>950DT planned for 2026 Q4 availability; specs and availability may change; B300 pricing not yet published</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Next validation checkpoints</strong>:</p>
+<ol>
+<li>V4-Pro measured decode goodput and TPOT p90 on B300</li>
+<li>950DT measured prefill/decode efficiency on V4-Pro</li>
+<li>950PR prefill goodput</li>
+<li>Actual commercial pricing for B300 and 950DT</li>
+<li>V4-Pro's SWA KV strategy and actual cache overhead</li>
+</ol>
+<p>Until measured data is available, all configurations in this article should be treated as <strong>capacity planning starting points and frameworks</strong>, not final answers. But the framework is correct—define workload first, then calculate goodput, then derive P:D—once measured data arrives, only the efficiency parameters need to be replaced; the methodology remains unchanged.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs&quot;, Locsic, 2026-05-24, https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs&quot;, Locsic, 2026-05-24, https://locsic.com/thinking/v4pro-pdc-disaggregated-serving-guide/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 min read</span></span>
+                <strong>KV Cache as Infrastructure: When the Cache Layer Decouples from the Inference Engine</strong>
+                <em>Reasoning system design from workload physics. Six cluster challenges, post-CXL hardware reasoning, AFD bandwidth economics, KV Memory Node architecture.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 min read</span></span>
+                <strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong>
+                <em>The 5,000 copper cables of NVL72 were abandoned within two years: Rubin Ultra’s NVL576 replaces the copper spine with a 78-layer PCB orthogonal backplane, restructuring form factor, interconnect topology, chip architecture, thermal design, and software stack at once. This piece follows the supernode’s evolution to explain why NVIDIA killed Rubin CPX, skipped NVL144 — and why the “30× inference improvement” is actually conservative.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/cpu-comes-back-agent-inference/">
+                <span class="related-card-meta"><time datetime="2026-05-28">2026-05-28</time><span>18 min read</span></span>
+                <strong>The CPU Is Back: How Agentic AI Is Rewriting the Server Processor Landscape</strong>
+                <em>Three things happened almost simultaneously in May 2026. AMD&#039;s Venice entered volume production on TSMC&#039;s 2nm node, becoming the world&#039;s first 2nm HPC processor. NVIDIA&#039;s Vera CPU shipped its first units to OpenAI and Anthropic — 88 custom Arm cores with benchmark numbers reviewers called &quot;unprecedented.&quot; And Intel disclosed that CPU-to-GPU ratios in AI clusters are shifting from 1:8 toward 1:4, even 1:1. Meanwhile, Citi projected the server CPU market would hit $132 billion by 2030, with a new category — &quot;Agentic CPUs&quot; — growing at a 185% CAGR. For three years, all eyes were on GPUs. CPUs in AI servers were just there to feed the GPUs. Now, the CPU is going from afterthought to bottleneck.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ascend-950-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-23">2026-05-23</time><span>55 min read</span></span>
+                <strong>Ascend 950: Huawei&#039;s Third Path</strong>
+                <em>Calibrated with architect report: B300 36PFLOPS dense FP8, SLA-safe EP granularity tables, B300 cost-superior at high utilization, 950DT breakeven at $1.1-1.3/NPU-hour.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/code-execution-prediction-rl-reasoning/"><span>Newer</span><strong>Code World Modeling: The Dark Thread Behind AI Reasoning Training</strong></a><a href="/thinking/ascend-950-architecture-analysis/"><span>Older</span><strong>Ascend 950: Huawei&#039;s Third Path</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">DeepSeek</span><span class="tag">V4-Pro</span><span class="tag">PDC</span><span class="tag">Inference</span><span class="tag">NVIDIA</span><span class="tag">B300</span><span class="tag">Huawei</span><span class="tag">Ascend-950</span><span class="tag">MoE</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Conclusions First, Derivations Follow</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. V4-Pro Structural Parameters: The Foundation of All Calculations</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. Define Workload First, Then Configure</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.1 A Common Misconception</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.2 Four Key Business Parameters</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.3 What Baseline We Use</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>3. How Much Compute Per Token (FLOPs)</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 Base FLOPs: Why 0.098 TFLOP/token</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 Attention Overhead Grows with Context Length</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>4. KV Cache: How Much Memory Per Session</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>5. P-unit and D-unit: Define Units First, Then Derive Ratios</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>5.1 Why Not Just Say &quot;P:D = 1:1&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>5.2 How to Calculate P-unit / D-unit Goodput</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>5.3 From Goodput to P-unit / D-unit Size</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>6. Full Derivation: From Workload to P:D Ratio</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>6.1 General Formula</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>6.2 Worked Example: B300, 128K, 100 tok/s</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>6.3 Why 1M Needs P6:D1—Full Derivation</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>6.4 Huawei 950 Supernode: Why 1M Reaches P13:D1 or Even P16:D1</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>7. 400 tok/s: Why This Speed Is Especially Difficult</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>7.1 The Expert Microbatch Disaster</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>7.2 Mitigation Strategies</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>8. EP/TP/PP/DP Trade-offs in Practice</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>8.1 EP Is the Backbone</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>8.2 Keep TP Small</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>8.3 PP Defaults to 1</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>8.4 DP Is Simply P/D Replica Count</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>8.5 CP/DCP: Critical for 1M Scenarios</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>9. B300 All-Scenario Configuration Quick Reference</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>P-unit / D-unit Definitions</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>All-Scenario P:D Configuration</span></a><a class="detail-toc-link depth-h2" href="#article-section-32" data-detail-toc-link="article-section-32"><span>10. Huawei 950 Supernode All-Scenario Configuration</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>10.1 Recommended Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>10.2 All-Scenario P:D Configuration (Pure 950DT)</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>10.3 Internal Parallelism Recommendations</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>11. Cost: How Much Per Million Tokens</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>11.1 Full Derivation: B300 128K / 100 tok/s</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>11.2 Full Derivation: B300 1M / 100 tok/s</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>11.3 B300 All-Scenario Costs</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>11.4 950DT All-Scenario Costs</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>11.5 Cost Interpretation</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>12. C Tier: Cache and Bandwidth Between P and D</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>12.1 How Much P→D Bandwidth Is Needed</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>12.2 What the C Tier Must Do at 1M</span></a><a class="detail-toc-link depth-h2" href="#article-section-45" data-detail-toc-link="article-section-45"><span>13. P/D/C Scheduling: Don&#039;t Use Static Binding</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>13.1 Three Independent Resource Pools</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>13.2 What P-Tier Scheduling Should Consider</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>13.3 What D-Tier Scheduling Should Consider</span></a><a class="detail-toc-link depth-h2" href="#article-section-49" data-detail-toc-link="article-section-49"><span>14. High-Utilization Scenario: How Many P to Saturate D</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>B300 (P-unit = 64 GPUs)</span></a><a class="detail-toc-link depth-h2" href="#article-section-51" data-detail-toc-link="article-section-51"><span>15. Final Recommendations</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>B300</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>Huawei 950 Supernode</span></a><a class="detail-toc-link depth-h2" href="#article-section-54" data-detail-toc-link="article-section-54"><span>16. Uncertainties and Validation Checkpoints</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-24</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,901 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape — Locsic</title>
+  <meta name="description" content="As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape — Locsic" />
+  <meta property="og:description" content="As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig1-ac-vs-800v.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI Data Center" />
+  <meta property="article:tag" content="Analog Chip" />
+  <meta property="article:tag" content="800V Power Distribution" />
+  <meta property="article:tag" content="Power Semiconductor" />
+  <meta property="article:tag" content="SiC" />
+  <meta property="article:tag" content="GaN" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="AI数据中心" />
+  <meta property="article:tag" content="模拟芯片" />
+  <meta property="article:tag" content="800V配电" />
+  <meta property="article:tag" content="功率半导体" />
+  <meta property="article:tag" content="英伟达" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape — Locsic" />
+  <meta name="twitter:description" content="As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig1-ac-vs-800v.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/analog-chip-800v-datacenter-power-revolution/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/"},"headline":"The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape","description":"As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC.","image":["https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig1-ac-vs-800v.png","https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig2-power-chain.png","https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig3-three-generations.png","https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig4-supply-chain.png","https://locsic.com/media/articles/analog-chip-800v-datacenter-power-revolution/fig5-power-tam.png"],"inLanguage":"en","keywords":"AI Data Center, Analog Chip, 800V Power Distribution, Power Semiconductor, SiC, GaN, NVIDIA, AI数据中心, 模拟芯片, 800V配电, 功率半导体, 英伟达","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/","datePublished":"2026-05-31T07:28:28.425Z","dateModified":"2026-05-31T08:01:14.454Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape","item":"https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/analog-chip-800v-datacenter-power-revolution/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/analog-chip-800v-datacenter-power-revolution/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape</h1>
+        <p class="detail-summary js-detail-summary">As rack power consumption surges from 15kW to 1.5MW, power distribution architectures are forced to transition from 54V to 800V DC. This physics-enforced transformation is spawning a new analog chip market growing from $7.9 billion to $27 billion—and Chinese companies are positioned further ahead in it than most people realize.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-31</span><span>Thinking</span><span>77 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="5780f739c3d25020df85498260a90f105551f553ab4595c6cee11dfde996ba11"><p>In March 2026, Jensen Huang published a rare long-form essay titled "AI Is a 5-Layer Cake." AI is not a single application or model, he argued, but a new type of infrastructure—like electricity and the internet. He divided the AI industry into five layers: <strong>energy, chips, infrastructure, models, and applications</strong>, stacked bottom to top, each supporting the one above.</p>
+<p>The layer most easily overlooked is energy, at the very bottom. Huang's words: "Energy is the physical foundation of intelligence generation, and the ultimate ceiling of industry scale." No matter how good your chips or how clever your models, if electricity can't be delivered reliably, stably, and affordably, everything above collapses to zero.</p>
+<p>Bank of America Securities clearly understood this. Two months later they published a report that didn't quite read like a typical semiconductor research note—titled "Watts to Tokens," it converted every kilowatt-hour of electricity into AI-generated tokens, positioning power semiconductors as the "shovel sellers" of the new era.</p>
+<h2 id="article-section-1">Rack Power Consumption Has Surged 100x, Pushing Power Distribution Architectures Into a Corner</h2>
+<p>On May 25, 2026, Bank of America Securities published the report. The core numbers are striking:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU Platform</th>
+<th>Single Rack Power Consumption</th>
+<th>Period</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Traditional Server</td>
+<td>10-15 kW</td>
+<td>2023</td>
+</tr>
+<tr>
+<td>Hopper (H100)</td>
+<td>~32 kW</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>Blackwell (B200)</td>
+<td>~120 kW</td>
+<td>2025</td>
+</tr>
+<tr>
+<td><strong>Rubin Ultra</strong></td>
+<td><strong>&gt;600 kW</strong></td>
+<td>2026-2027</td>
+</tr>
+<tr>
+<td><strong>Feynman</strong></td>
+<td><strong>&gt;1,500 kW (1.5 MW)</strong></td>
+<td>2029-2030</td>
+</tr>
+</tbody>
+</table></div>
+<p>Within a decade, rack power consumption has surged nearly 100-fold. But can power distribution providers keep up with this growth rate?</p>
+<p>They can't. The existing 54V DC power distribution architecture has already hit a physical ceiling. If a megawatt-class rack still uses a 54V power supply, the power system would occupy 64U of rack space—leaving the entire cabinet for power, with no room for the GPUs. The weight of copper busbars, the cross-sectional area of cables, and the thermal losses from multi-stage AC/DC conversion all point to the same conclusion: the physical headroom on this path has been completely exhausted.</p>
+<h2 id="article-section-2">800V DC Power Distribution: Not an Optional Upgrade, but an Inevitability Forced by the Laws of Physics</h2>
+<p>NVIDIA released a white paper at the October 2025 OCP Summit: <em>800VDC Architecture for AI Infrastructure</em>. Not a concept demo, but a production roadmap.</p>
+<p>Core concept: compress the traditional 4-5 stages of power conversion into 1-2 stages.</p>
+<p>Traditional power distribution chain (415V AC system):</p>
+<pre><code>13.8kV Medium Voltage AC → Low Voltage Switchgear → UPS → PDU → PSU(AC/DC) → Board-level DC-DC → GPU
+      ↓                           ↓                  ↓       ↓        ↓                  ↓
+    Efficiency loss            Efficiency loss   Efficiency loss Efficiency loss Efficiency loss Efficiency loss
+</code></pre>
+<p>Every conversion stage incurs losses; at the 54V endpoint, the current is massive—P=I²R, meaning resistive losses scale with the square of the current.</p>
+<p>800V DC power distribution chain:</p>
+<pre><code>13.8kV Medium Voltage AC → SST/Centralized Rectification → 800V DC Bus → Rack-level DC-DC → GPU
+      ↓                           ↓                          ↓                  ↓
+    Single-stage conversion     1-2 stages                Low-current transmission Final regulation
+</code></pre>
+<p>The key benefit isn't "a few percentage points of efficiency gain," but structural simplification:</p>
+<ul>
+<li>Transmitting the same power at 800V drops the current to roughly 1/15 of that at 54V, and resistive losses plummet to approximately 1/225</li>
+<li>Under a 1GW IT load, facility-level power consumption drops by roughly 5%, equivalent to continuously saving 69MW—slashing tens of millions of dollars off the annual electricity bill</li>
+<li>A DC bus is just two conductors, eliminating AC switchgear, low-voltage AC PDUs, and in-rack AC/DC power supplies</li>
+<li>Energy storage systems (supercapacitors + batteries) connect directly to the DC bus, smoothing out the millisecond-scale 30%-100% load fluctuations inherent in AI training, and eliminating the AC→DC→AC double conversion of traditional UPS</li>
+</ul>
+<p>NVIDIA's evolution roadmap is clear:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Solution</th>
+<th>Efficiency</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Current Mainstream</td>
+<td>Traditional UPS (3-4 stages conversion)</td>
+<td>~92%</td>
+<td>Still in use but hitting limits</td>
+</tr>
+<tr>
+<td>Transition Period</td>
+<td>240V/380V HVDC</td>
+<td>~95-97.5%</td>
+<td>Currently rolling out</td>
+</tr>
+<tr>
+<td>2026-2027</td>
+<td>800V HVDC (Sidecar cabinet solution)</td>
+<td>~97%</td>
+<td>Advancing in sync with Kyber racks</td>
+</tr>
+<tr>
+<td>2028+</td>
+<td>SST (Solid State Transformer, Medium Voltage AC directly to 800V DC, 1 stage)</td>
+<td>~98.5%</td>
+<td>Demo → Scale-up</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVIDIA made it clear: starting in 2027, 800V HVDC will enter full production in sync with the Kyber rack-level system. The partner ecosystem includes nearly 30 companies such as Infineon, TI, Delta Electronics, Flex Power, Megmeet, Vertiv, and Schneider. It's not an exclusive lock-in, but the barrier to entry for the approved vendor list is high.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/analog-chip-800v-datacenter-power-revolution/fig1-ac-vs-800v.png" alt="Traditional AC Distribution vs 800V DC Distribution Chain" loading="lazy" decoding="async" width="2040" height="1924" srcset="/media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-a8f8738f4420aa1d-640.webp 640w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-a8f8738f4420aa1d-960.webp 960w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-a8f8738f4420aa1d-1440.webp 1440w, /media/articles/analog-chip-800v-datacenter-power-revolution/fig1-ac-vs-800v.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Traditional AC Distribution vs 800V DC Distribution Chain</figcaption></figure>
+<h2 id="article-section-3">Device-Side Stage-by-Stage Breakdown: What Happens at Every Level from the Grid to the GPU Core</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/analog-chip-800v-datacenter-power-revolution/fig2-power-chain.png" alt="800V DC Power Delivery Full Chain: From Grid to GPU Core" loading="lazy" decoding="async" width="2040" height="1454" srcset="/media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-7e95b71748607075-640.webp 640w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-7e95b71748607075-960.webp 960w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-7e95b71748607075-1440.webp 1440w, /media/articles/analog-chip-800v-datacenter-power-revolution/fig2-power-chain.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>800V DC Power Delivery Full Chain: From Grid to GPU Core</figcaption></figure>
+<p>The previous comparison was at the facility level, from the grid to the rack inlet. However, the 800V transition isn't just about the data center room; it changes the power architecture inside servers and switches. This section breaks down every stage of the power delivery chain, examining the physical form factor, key components, and retrofit requirements of the equipment under both the old and new paradigms level by level.</p>
+<h3 id="article-section-4">Stage One: Facility Inlet — Medium Voltage AC to Data Center Power Distribution</h3>
+<p><strong>Old Model (415V AC System):</strong></p>
+<pre><code>13.8kV AC → Substation step-down → 415V 3-phase AC → AC UPS → AC PDU → Rack
+</code></pre>
+<ul>
+<li>The substation steps down medium voltage to 415V 3-phase AC, passing through an AC UPS (battery + inverter) for backup power protection</li>
+<li>The AC PDU distributes power to each row of racks, requiring management of 3-phase balancing, reactive power, and ground fault detection</li>
+<li>Massive AC cables are laid within the data center, with one switchgear per row of racks</li>
+<li>Facility-level UPS efficiency is 92-95%; large footprint and volume</li>
+</ul>
+<p><strong>New Model (800V DC System):</strong></p>
+<pre><code>13.8kV AC → SST/Centralized Rectifier → 800V DC Bus → DC Distribution → Rack
+</code></pre>
+<ul>
+<li>SST (Solid State Transformer) or centralized rectifier converts 13.8kV AC to 800V DC in a single stage</li>
+<li>The DC bus has only positive and negative conductors, drastically simplifying cable trays</li>
+<li>Energy storage systems (batteries + supercapacitors) are directly connected to the DC bus, replacing traditional AC UPS</li>
+<li>Facility-level efficiency reaches 97-98.5%, eliminating the entire AC switchgear layer</li>
+</ul>
+<p><strong>Impact on Servers/Switches:</strong> The equipment in this stage is all on the facility side; servers do not participate directly. However, there is an indirect impact: under the old model, every server PSU needs to accept AC input and perform its own AC/DC conversion; under the new model, the PSU input becomes 800V DC, resulting in a completely different topology.</p>
+<h3 id="article-section-5">Stage Two: Rack Inlet — Power Shelf vs Sidecar</h3>
+<p><strong>Old Model: Power Shelf</strong></p>
+<p>AI server racks (like GB200 NVL72) install a Power Shelf in the middle or on the side of the rack, which is a chassis that centrally houses PSU modules.</p>
+<pre><code>415V AC → Power Shelf (multiple PSUs in parallel) → 54V DC Copper Busbar → Compute Tray
+</code></pre>
+<ul>
+<li>Each PSU accepts 415V AC input and outputs 54V DC</li>
+<li>Typical PSU power is 3-5kW; a 120kW rack requires 24-40 PSU modules</li>
+<li>54V DC is distributed to compute trays via copper busbars</li>
+<li>At 120kW, the 54V bus current exceeds 2500A; the copper busbar cross-section is large and heat generation is severe</li>
+<li>The Power Shelf occupies 6-12U of rack space, squeezing the space for compute equipment</li>
+<li>Typical efficiency: AC/DC PSU ~94%, Power Shelf overall ~93%</li>
+<li>Standard: OCP Open Rack V3 specification defines the 48V/54V power shelf interface</li>
+</ul>
+<p><strong>New Model: Sidecar + 800V DC Direct Inlet</strong></p>
+<pre><code>800V DC → Sidecar (Centralized DC-DC) → 48V/50V DC → Compute Tray
+     or
+800V DC → In-rack DC-DC Module → 12V DC → Compute Tray
+</code></pre>
+<p>The NVIDIA Kyber rack adopts the Sidecar approach—power modules are placed in an independent side cabinet, side-by-side with the compute rack:</p>
+<ul>
+<li>The Sidecar accepts 800V DC input, centrally converting it to 48V/50V DC (transitional solution) or 12V DC (ultimate solution)</li>
+<li>A 600kW rack at 800V draws only about 750A total current, reducing the busbar cross-sectional area to 1/15th of the original</li>
+<li>The Sidecar does not occupy U-space in the compute rack, unlocking compute density</li>
+<li>A single DC-DC module can reach 12kW+, requiring only about 50 modules to cover 600kW</li>
+<li>STMicroelectronics demonstrated a complete chain solution for 800V DC direct-to-12V and 6V at GTC 2026</li>
+<li>Typical efficiency: 800V→50V DC-DC ~97%, 800V→12V DC-DC ~96%</li>
+</ul>
+<p><strong>Key Difference:</strong> Old PSUs perform AC→DC conversion (415V AC→54V DC), while new modules perform DC→DC conversion (800V DC→48V/12V DC). The topology, components, and control logic are completely different. You cannot plug an 800V module into an old Power Shelf; the physical interface of the rack power distribution needs to be redesigned.</p>
+<h3 id="article-section-6">Stage Three: Compute Tray Inlet — Board-Level DC-DC</h3>
+<p><strong>Old Model (54V→12V→GPU):</strong></p>
+<pre><code>54V DC Copper Busbar → Tray Connector → Board-Level DC-DC (54V→12V) → 12V Distribution Plane → GPU
+</code></pre>
+<ul>
+<li>The compute tray draws 54V from the copper busbar via an edge connector</li>
+<li>On-board DC-DC steps down 54V to 12V, typically using LLC resonant or Buck topologies</li>
+<li>12V power is distributed to the GPU and CPU via PCB traces</li>
+<li>A single GPU (TDP 700-1000W) requires 60-85A of current at 12V; PCB copper thickness and trace width are hard constraints</li>
+<li>Components at this DC-DC stage: Silicon-based MOSFET + driver IC + inductors/capacitors, which is the traditional domain of analog/power semiconductors</li>
+</ul>
+<p><strong>New Model (800V Direct to Tray / 48V Transition):</strong></p>
+<p>Transitional solution:</p>
+<pre><code>48V/50V DC → Tray Connector → Board-Level DC-DC (48V→12V) → 12V Distribution → GPU
+</code></pre>
+<p>Ultimate solution (NVIDIA's direction):</p>
+<pre><code>800V DC → Tray Connector → Board-Level DC-DC (800V→12V, 64:1 conversion ratio) → 12V Distribution → GPU
+</code></pre>
+<p>800V direct-to-12V is the most technically challenging stage in the entire chain: a 64:1 conversion ratio and 12kW power per module, requiring 96%+ efficiency in an extremely compact space.</p>
+<ul>
+<li>Topology selection: Primarily LLC resonant, with SiC/GaN devices replacing silicon MOSFETs for high-side switches
+Embedded PCB must be used, burying magnetic components and power devices into the inner layers of the PCB, using vertical power delivery to reduce plane footprint. The value of embedded PCB is several times higher than traditional PCB; the market size for embedded PCBs just in the 800V→12V primary power supply sector exceeds 35 billion RMB.</li>
+</ul>
+<p>If 800V goes directly into the tray, the 54V→12V stage on the motherboard disappears, replaced by an 800V→12V high-voltage DC-DC. PCB layout, insulation spacing (800V safety spacing is much larger than 54V), and thermal paths all need to be redesigned. This isn't solved by just changing a power module; the entire motherboard requires a relayout.</p>
+<h3 id="article-section-7">Stage Four: GPU Core Power Delivery — VRM / Multiphase Power</h3>
+<p>This stage is the last mile of GPU power delivery. It sees the least change between the old and new models because the input is around 12V and the output is the core voltage of 0.8-1.2V in both cases. However, the current scale is climbing drastically.</p>
+<p><strong>VRM (Voltage Regulator Module):</strong></p>
+<pre><code>12V DC → Multiphase VRM (80-120A per phase) → 0.8-1.2V GPU Vcore
+</code></pre>
+<ul>
+<li>GPU core voltage is about 0.8-1.2V, but current can reach hundreds or even over a thousand amps</li>
+<li>Multiphase parallel: 80-120A per phase, a 1000W TDP GPU may require 12-16 phases</li>
+<li>Core components per phase: DrMOS (a single-package chip integrating driver + high-side MOSFET + low-side MOSFET) + inductor</li>
+<li>DrMOS packages are primarily QFN (5×5mm or 6×6mm), pursuing extremely low parasitic inductance</li>
+<li>Controller ICs communicate with the GPU via PMBus or SVID interfaces to regulate voltage and phase count in real-time</li>
+</ul>
+<p><strong>Old vs. New Model Comparison:</strong> The VRM stage is almost identical between the old and new models—the input is always 12V. What truly changes is the scale of the VRM:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU Generation</th>
+<th>TDP</th>
+<th>12V Current</th>
+<th>VRM Phases</th>
+<th>DrMOS Count</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100</td>
+<td>~700W</td>
+<td>~60A</td>
+<td>10-12 phases</td>
+<td>10-12</td>
+</tr>
+<tr>
+<td>B200</td>
+<td>~1000W</td>
+<td>~85A</td>
+<td>14-16 phases</td>
+<td>14-16</td>
+</tr>
+<tr>
+<td>Rubin</td>
+<td>~1200W+</td>
+<td>~100A</td>
+<td>16-20 phases</td>
+<td>16-20</td>
+</tr>
+<tr>
+<td>Feynman (Estimated)</td>
+<td>~1500W+</td>
+<td>~125A+</td>
+<td>20-24 phases</td>
+<td>20-24</td>
+</tr>
+</tbody>
+</table></div>
+<p>Each GPU generation increases TDP by about 20%, driving continuous growth in VRM phases and DrMOS usage. This is the stage with the most certain incremental growth for analog chips; regardless of how the power distribution architecture changes, the VRM demand for GPU core power will only increase.</p>
+<h3 id="article-section-8">Stage Five: Protection and Monitoring — eFuse, Hot Swap, Current Sensing</h3>
+<p>This stage is often overlooked but is crucial in megawatt-class racks.</p>
+<p><strong>Old Model:</strong></p>
+<ul>
+<li>Each compute tray inlet has an eFuse (electronic fuse) for hot-swap protection at 54V</li>
+<li>Current sensing uses shunt resistors or Hall effect sensors</li>
+<li>Overcurrent protection response time is in the millisecond range, which is sufficient</li>
+</ul>
+<p><strong>New Model:</strong></p>
+<ul>
+<li>eFuse design difficulty increases sharply under 800V DC—breaking an 800V DC arc is much harder than breaking 54V, requiring SiC devices for solid-state circuit breakers</li>
+<li>Current sensing requires higher precision sensors (a small error at 800V = a large power deviation)</li>
+<li>Hot-swap control must respond at the sub-millisecond level; otherwise, arcing will damage the connectors</li>
+<li>Infineon has already launched a 48V eFuse series and hot-swap controller reference design tailored for 400V/800V power architectures</li>
+</ul>
+<h3 id="article-section-9">Stage Six: Switch Power Delivery</h3>
+<p>The power consumption of network switches in AI clusters is also surging.</p>
+<p><strong>Old paradigm:</strong> Switch PSUs accept AC input (internal AC→DC conversion) or use 48V/54V direct supply. Typical power consumption is 500W-2kW, with current around 10-40A at 54V, which is not a major issue.</p>
+<p><strong>New paradigm:</strong> High-port-count InfiniBand or Ethernet switches (e.g., NVIDIA Quantum-X 800G) are seeing power consumption evolve toward 3-5kW. In an 800V DC environment:</p>
+<ul>
+<li>Switches require new PSU modules to accept 800V DC input</li>
+<li>Internal switch space is more constrained (reserved for optical modules and ASICs), so power modules must be extremely miniaturized</li>
+<li>800V→12V/5V DC-DC conversion must be squeezed into 1U or even half-U of space</li>
+</ul>
+<p>SemiAnalysis estimates that 800V adoption for switches and network equipment will lag GPU servers by 1-2 years, as switch power consumption has not yet reached the physical limits of 54V. However, by 2028-2029, when 51.2T or even 102.4T switches exceed 10kW in power consumption, they will face the same transition pressure.</p>
+<h3 id="article-section-10">Apple-to-Apple Full-Link Comparison Summary Table</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Power Supply Stage</th>
+<th>Old Paradigm (54V AC System)</th>
+<th>New Paradigm (800V DC System)</th>
+<th>Key Changes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Facility Entrance</strong></td>
+<td>13.8kV AC → Substation → 415V AC → AC UPS → AC PDU</td>
+<td>13.8kV AC → SST/Rectifier → 800V DC Bus → DC Distribution</td>
+<td>Eliminates AC UPS/PDU layer; energy storage hangs on DC bus</td>
+</tr>
+<tr>
+<td><strong>Rack Entrance</strong></td>
+<td>AC PDU → Power Shelf (24-40 AC/DC PSUs) → 54V Copper Busbar</td>
+<td>800V DC → Sidecar Cabinet (~50 DC-DC modules) → 48V/12V</td>
+<td>PSUs change from AC/DC to DC/DC; no AC cables within the rack</td>
+</tr>
+<tr>
+<td><strong>Tray Entrance</strong></td>
+<td>54V → Board-level DC-DC → 12V</td>
+<td>48V/800V → Board-level DC-DC → 12V</td>
+<td>With direct 800V input, conversion ratio increases from 4.5:1 to 64:1</td>
+</tr>
+<tr>
+<td><strong>GPU VRM</strong></td>
+<td>12V → Multi-phase VRM → 0.8-1.2V</td>
+<td>12V → Multi-phase VRM → 0.8-1.2V</td>
+<td>Input unchanged, but phase count increases with TDP</td>
+</tr>
+<tr>
+<td><strong>Protection/Monitoring</strong></td>
+<td>54V eFuse + Shunt Resistor</td>
+<td>800V SiC Solid-State Circuit Breaker + High-Precision Sensor</td>
+<td>Voltage increases 15x; protection devices require re-selection</td>
+</tr>
+<tr>
+<td><strong>Switch PSU</strong></td>
+<td>AC Input or 54V Direct Supply</td>
+<td>800V DC Input (2028+)</td>
+<td>Switch power consumption is still low; transition lags by 1-2 years</td>
+</tr>
+<tr>
+<td><strong>Typical Efficiency</strong></td>
+<td>92-93% (End-to-End)</td>
+<td>97-98.5% (End-to-End)</td>
+<td>Every 1% saved at GW scale = tens of millions of dollars in annual electricity savings</td>
+</tr>
+<tr>
+<td><strong>Copper Usage</strong></td>
+<td>Baseline</td>
+<td>Reduced by ~80%</td>
+<td>Current drops 15x; wire gauge shrinks proportionally</td>
+</tr>
+<tr>
+<td><strong>Rack Space</strong></td>
+<td>Power Shelf occupies 6-12U</td>
+<td>Sidecar separated from compute rack</td>
+<td>Compute density unlocked; more space for GPUs</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-11">Practical Challenges of Retrofitting</h3>
+<p>After reviewing the stage-by-stage comparison, a natural question arises: can existing servers and switches be retrofitted and upgraded to 800V?</p>
+<p>The answer is: almost impossible. The reason lies not in any single component, but in the fact that the interface definitions for the entire link have changed:</p>
+<ol>
+<li><strong>PSU module incompatibility</strong>: Old PSUs accept AC input, while new modules accept 800V DC input. Socket shapes, pin definitions, and safety clearances are completely different</li>
+<li><strong>Copper busbars must be replaced</strong>: The insulation class, cross-sectional area, and connector specifications of 54V copper busbars are unsuitable for 800V. Safety clearances increase from a few millimeters to tens of millimeters</li>
+<li><strong>Motherboards must be redesigned</strong>: With 800V directly entering the tray, PCB insulation clearances, thermal paths, and DC-DC layouts must be completely redesigned from scratch</li>
+<li><strong>Protection circuits must be rebuilt</strong>: 54V eFuses will break down at 800V, requiring SiC devices to build new solid-state circuit breakers</li>
+<li><strong>Monitoring software must be adapted</strong>: The fault characteristics (arcing, short-circuit behavior) of DC distribution are completely different from AC; DCIM systems require updates</li>
+</ol>
+<p>Therefore, the realistic path forward is: new datacenters will be built from the ground up with 800V, while older datacenters will continue using 54V until decommissioned. There is no smooth transition; these are two generations of incompatible power distribution architectures. NVIDIA's approach corroborates this: the Kyber rack is an entirely new design, not a retrofit of any existing rack.</p>
+<h2 id="article-section-12">Another Path Beyond 800V: Three Generations of Evolution in In-Device Power Delivery</h2>
+<p>So far, the discussion has focused on the facility side—the transformation of the power distribution architecture from the grid to the rack entrance. However, there is a parallel evolution line for in-device power delivery. It is not a replacement for 800V but rather advances concurrently: 800V solves "how to deliver power to the rack," while in-device power delivery solves "how to deliver power to the chip core." The two paths ultimately converge.</p>
+<h3 id="article-section-13">Generation 1: 12V Intermediate Bus Architecture (Traditional Servers)</h3>
+<p>The power delivery path for the vast majority of traditional servers:</p>
+<pre><code>PSU (AC→12V DC) → 12V Intermediate Bus → PCB Power Plane → VRM → CPU/GPU (0.8-1.2V)
+</code></pre>
+<p>The 12V bus architecture has dominated data centers for over two decades. Its advantage is simplicity—a single voltage plane distributes power to all components. But when single GPU power consumption exceeds 300W, the physical bottlenecks of 12V are exposed:</p>
+<ul>
+<li>A 700W H100 at 12V requires about 60A of current; the I²R losses transmitted through PCB traces are significant</li>
+<li>There is an upper limit to the current-carrying capacity of GPU slots and PCB copper layers</li>
+<li>The VRM (12V→0.8V) conversion ratio is 15:1, with an extremely low duty cycle (about 5-7%), leaving limited room for efficiency optimization</li>
+</ul>
+<p>The 12V architecture is sufficient for traditional CPU servers (TDP 200-350W), but it has reached its limits in the era of AI accelerators.</p>
+<h3 id="article-section-14">Generation 2: 48V Direct (Scaling Up)</h3>
+<p>Google was the earliest to push 48V into servers. In 2017, Google released the Zaius POWER9 server, delivering 48V directly to the motherboard and bypassing the 12V intermediate bus. Since then, the OCP (Open Compute Project) has incorporated 48V into the Open Rack V3 specification, making it the evolutionary direction for industry standards.</p>
+<p><strong>Key Changes in the 48V Architecture:</strong></p>
+<pre><code>PSU (AC→48V DC) or 800V DC → DC-DC → 48V Bus → IBC (48V→12V) → VRM → GPU
+                                                        or
+                                                   48V Direct to VRM → GPU (0.8-1.2V)
+</code></pre>
+<p>The benefits of 48V over 12V are mathematical: transmitting the same power, the current drops to 1/4, and I²R losses drop to 1/16. For AI servers with single GPU power consumption of 700W+, this means:</p>
+<ul>
+<li>Significant reduction in thermal stress on PCB traces and connectors</li>
+<li>Relaxed copper layer thickness requirements, freeing up more PCB layers for signal routing</li>
+<li>Thinner cables and smaller connectors can be used</li>
+</ul>
+<p>Once 48V enters the device, there are two paths:</p>
+<p><strong>Path A: 48V→IBC→12V→VRM→GPU (Two-step conversion, transitional solution)</strong></p>
+<p>The IBC (Intermediate Bus Converter) steps down 48V to 12V, and then a traditional VRM steps down 12V to the core voltage. The advantage is that the VRM doesn't need to be changed, maintaining compatibility with existing designs. The disadvantage is an extra conversion stage, resulting in an efficiency loss of about 2-3%.</p>
+<p><strong>Path B: 48V Direct to VRM→GPU (One-step, ultimate direction)</strong></p>
+<p>48V is fed directly into the VRM, which steps it down directly to the 0.8-1.2V core voltage. Eliminating the IBC stage yields higher efficiency. However, the challenges are significant:</p>
+<ul>
+<li>The conversion ratio is 48:1 (48V to 1V), with a duty cycle of about 2%. Traditional Buck topologies suffer from poor efficiency and transient response at this duty cycle</li>
+<li>Switched Tank or LLC resonant topologies must be used, combined with coupled inductor technology to extend the effective duty cycle</li>
+<li>Companies like Vicor, MPS, and Infineon have introduced 48V direct-to-core voltage solutions with power densities exceeding 1000W/in³</li>
+</ul>
+<p>Currently, mainstream AI servers (like GB200) adopt Path A—48V enters the rack, IBC converts it to 12V, and VRM then converts it to the core voltage. Path B is the next step, requiring further maturation of VRM components and PCB design.</p>
+<h3 id="article-section-15">Generation 3: Vertical Power Delivery / Backside Power Delivery (Frontier Exploration)</h3>
+<p>This is the most cutting-edge direction for in-device power delivery. It has not yet scaled, but all top-tier companies are investing in it.</p>
+<p>Traditional power delivery is "lateral power delivery," where VRM chips are arranged alongside the GPU, delivering current to the GPU's power pins through PCB plane traces. The problem is that when GPU current exceeds 500A, the PCB plane traces themselves become the bottleneck. The resistivity of copper does not decrease with process advancements.</p>
+<p>The concept of vertical power delivery is to place the VRM directly below (or above) the GPU, with current passing vertically through the PCB, shortening the trace length from tens of millimeters to hundreds of microns.</p>
+<pre><code>Traditional Lateral Power Delivery (Top View):
+  [VRM] [VRM] [VRM] ← Lateral arrangement
+  ----PCB Plane Traces----
+  [    GPU Chip     ]
+
+Vertical Power Delivery (Side View):
+  [GPU Chip]
+  ═══════════  ← Vertical Interconnect (Via/Micro-bump)
+  [VRM Layer]   ← Directly below GPU
+</code></pre>
+<p>Two implementation paths:</p>
+<p><strong>MPSP (Molded Power Supply Package):</strong> Power devices and magnetic components are embedded into the inner layers of the PCB during the PCB manufacturing stage. Infineon is a major promoter and has already introduced it in the data center server space. The value of embedded PCBs is several times higher than traditional PCBs, with a market potential exceeding 35 billion RMB in the 800V→12V primary power supply sector alone.</p>
+<p><strong>BPDN (Backside Power Delivery Network):</strong> Power vias are drilled from the backside of the chip during the wafer manufacturing stage, implementing power delivery directly at the wafer level. Intel has already mass-produced PowerVia backside power delivery on its 18A process; TSMC plans to introduce Super Power Rail on its A16 (16 angstrom) process; Samsung plans to introduce backside power delivery on SF2 (2nm).</p>
+<p>BPDN currently primarily targets the power delivery for CPU/GPU core logic (below 1V), solving the "last micron" at the very end. MPSP solves the "last centimeter" from the board level to the package level. The two are complementary, not competitive.</p>
+<h3 id="article-section-16">ADI's $1.5 Billion Acquisition of Empower: A Clear Signal</h3>
+<p>On May 19, 2026, ADI announced the all-cash acquisition of power management startup Empower Semiconductor for $1.5 billion. Empower's core capability lies in using CMOS processes to achieve power management ICs with ultra-high power density and ultra-fast transient response, specifically addressing the power delivery bottlenecks of AI processors.</p>
+<p>ADI CEO Vincent Roche put it bluntly: "AI infrastructure is fundamentally reshaping the way power is delivered, and energy has become the core factor constraining the scaling of next-generation systems."</p>
+<p>The value of power delivery architectures is being repriced. Traditionally, power management ICs were the "dirty work" of analog chips—low gross margins and seemingly low technical barriers. But when AI processor power densities approach physical limits, the quality of the power delivery solution directly determines whether the system can run at full compute capacity. Paying $1.5 billion for a power management startup represents a valuation far exceeding traditional analog chip M&amp;A multiples; the capital markets have already validated this logic.</p>
+<h3 id="article-section-17">Overview of the Three Generations of Evolution</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/analog-chip-800v-datacenter-power-revolution/fig3-three-generations.png" alt="Three Generations of In-Device Power Delivery Evolution: 12V → 48V → Vertical Power Delivery" loading="lazy" decoding="async" width="2040" height="1532" srcset="/media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-d92213d7b0542c30-640.webp 640w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-d92213d7b0542c30-960.webp 960w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-d92213d7b0542c30-1440.webp 1440w, /media/articles/analog-chip-800v-datacenter-power-revolution/fig3-three-generations.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three Generations of In-Device Power Delivery Evolution: 12V → 48V → Vertical Power Delivery</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Generation 1 (12V Intermediate Bus)</th>
+<th>Generation 2 (48V Direct)</th>
+<th>Generation 3 (Vertical Power Delivery)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Power Delivery Path</td>
+<td>12V Bus → VRM → Core</td>
+<td>48V Direct → VRM → Core</td>
+<td>VRM directly below/on backside of chip</td>
+</tr>
+<tr>
+<td>Conversion Stages</td>
+<td>2-3 stages</td>
+<td>1-2 stages</td>
+<td>0-1 stages (Shortest path)</td>
+</tr>
+<tr>
+<td>Current Transmission Distance</td>
+<td>Tens of millimeters (PCB plane)</td>
+<td>A few millimeters (Shortened traces)</td>
+<td>Hundreds of microns (Vertical vias)</td>
+</tr>
+<tr>
+<td>Power Density</td>
+<td>~200W/in³</td>
+<td>~1000W/in³</td>
+<td>Target &gt;3000W/in³</td>
+</tr>
+<tr>
+<td>Primary Bottleneck</td>
+<td>PCB copper layer current-carrying capacity</td>
+<td>VRM duty cycle optimization</td>
+<td>Manufacturing process (Wafer-level/PCB embedding)</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Mature, massive installed base</td>
+<td>Scaling up (GB200, etc.)</td>
+<td>Frontier exploration, scaling in 2028+</td>
+</tr>
+<tr>
+<td>Key Components</td>
+<td>Silicon MOSFET DrMOS</td>
+<td>SiC/GaN + Coupled inductors</td>
+<td>Embedded devices / Backside vias</td>
+</tr>
+<tr>
+<td>Chinese Participation</td>
+<td>High (Huawei, Inspur, etc. all have design capabilities)</td>
+<td>Medium (Innoscience GaN, Silan Microelectronics DrMOS)</td>
+<td>Low to Medium (Foundation in PCB embedding, lagging in wafer-level)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-18">800V and 48V Are Not Mutually Exclusive</h3>
+<p>This is a common point of confusion. Let's clarify:</p>
+<ul>
+<li>800V DC solves the facility side, from the grid to the rack entrance. It replaces AC power distribution (415V AC + UPS + PDU)</li>
+<li>48V Direct solves the in-device side, from the rack entrance to the GPU board. It replaces the 12V intermediate bus</li>
+<li>The two are different segments of the same chain and do not conflict. The complete path:</li>
+</ul>
+<pre><code>13.8kV AC → SST → 800V DC → Sidecar DC-DC → 48V → VRM → GPU (0.8-1.2V)
+                                        ↑ Facility Side  ↑ In-Device
+                                     800V Range        48V Range
+</code></pre>
+<p>NVIDIA's 800V architecture whitepaper explicitly states: the Sidecar outputs 48V DC, and then 48V enters the compute tray, where board-level VRMs complete the final step-down. 800V delivers power to the door, 48V delivers power to the desk, and vertical power delivery puts it right in your hand. It's a three-stage relay, each with its own technical challenges.</p>
+<h2 id="article-section-19">Where the $27 Billion Comes From: Breaking Down the Rack into Individual Chips</h2>
+<p>Bank of America's bottom-up demand model is the most valuable part of this report. Instead of simply providing a TAM (Total Addressable Market), they break down the semiconductor content at every power distribution stage within the AI data center to calculate it:</p>
+<p><strong>Single Rack Analog Semiconductor Content Value:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Rack Power Level</th>
+<th>Analog Semiconductor Content</th>
+<th>Corresponding Platform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>~15 kW (Traditional)</td>
+<td>~$36,000</td>
+<td>Traditional servers</td>
+</tr>
+<tr>
+<td>~120 kW</td>
+<td>—</td>
+<td>Blackwell</td>
+</tr>
+<tr>
+<td>~600 kW</td>
+<td>~$300,000</td>
+<td>Rubin Ultra</td>
+</tr>
+<tr>
+<td>~1,500 kW (1.5 MW)</td>
+<td><strong>&gt;$900,000</strong></td>
+<td>Feynman</td>
+</tr>
+</tbody>
+</table></div>
+<p>The analog chip content in a megawatt-class rack approaches one million dollars—the power devices, power management ICs, driver ICs, current sensors, and protection circuits within each rack add up to far more than most people imagine.</p>
+<p><strong>Aggregated to Market Size:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>2025</th>
+<th>2030</th>
+<th>CAGR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Data Center Analog Semiconductor TAM</td>
+<td>$7.9 billion</td>
+<td>$27 billion</td>
+<td>28%</td>
+</tr>
+<tr>
+<td>AI Data Center New Power Demand</td>
+<td>~17 GW/year</td>
+<td>~60 GW/year</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>A 28% CAGR represents rapid expansion in the semiconductor sector. Moreover, this growth is not cyclical—it follows AI compute deployment; as long as GPU power consumption continues to rise, the semiconductor content in power distribution architectures will keep climbing.</p>
+<p>The biggest beneficiary direction: <strong>SiC (Silicon Carbide) and GaN (Gallium Nitride)</strong>. These two wide-bandgap semiconductor materials are accelerating their migration from cyclical automotive/industrial demand to the long-term structural demand of AI data centers.</p>
+<h2 id="article-section-20">Why SiC and GaN</h2>
+<p>Traditional silicon-based power devices fall short in 800V/megawatt-class scenarios—their breakdown voltage, conduction losses, and switching frequencies are insufficient. Wide bandgap semiconductors are not just an enhancement, but a necessity for implementing the 800V architecture:</p>
+<p>SiC handles the high-voltage front-end:</p>
+<ul>
+<li>Rated voltage above 1200V, performing the primary conversion from medium-voltage AC to 800V DC at the data center's main power input stage</li>
+<li>Higher maturity than GaN, making it the preferred choice for the data center input side</li>
+<li>Infineon CoolSiC, onsemi EliteSiC, and STMicroelectronics STPOWER are the current mainstream product lines</li>
+</ul>
+<p>GaN handles high-density in-rack conversion:</p>
+<ul>
+<li>Switching frequencies can reach the MHz range, allowing for smaller inductors and capacitors</li>
+<li>Power density of GaN-based converters has exceeded 4.2 kW/L, enabling efficient step-down conversion from 800V DC to the 12V required by the GPU</li>
+<li>Device volume is only 1/5 that of silicon-based solutions; in high-density racks, space is compute</li>
+</ul>
+<p>The two are not in competition, but complementary: SiC handles high power at the input, while GaN handles high density at the point of load. A data center requires both.</p>
+<h2 id="article-section-21">China's Position: Further Ahead Than You Think</h2>
+<p>This is the most easily underestimated part in domestic media and industry reports. Most people know the positions of Infineon, TI, and onsemi in the power semiconductor field, but China has secured several key positions in the 800V data center power distribution industry chain.</p>
+<h3 id="article-section-22">Innoscience: The Sole Chinese Chip Supplier in NVIDIA's 800V Ecosystem</h3>
+<p>On August 1, 2025, NVIDIA's official website updated its list of partners for the 800V DC power architecture, and Innoscience (HKEX: 02577) was selected, making it the only Chinese chip company on the list.</p>
+<p>Innoscience's positioning is to provide an end-to-end GaN power solution for the NVIDIA Kyber rack system. Its inclusion is not due to political balancing, but rather technical strength:</p>
+<ul>
+<li>Full IDM autonomy: From substrate, epitaxy, and chip design to packaging and testing, everything is self-developed. The yield rate of the 8-inch silicon-based GaN mass production line exceeds 95%</li>
+<li>Full voltage coverage: GaN devices cover 15V to 1200V, adapting to every link from rectification to end-point voltage regulation on the 800V DC power distribution chain</li>
+<li>Efficiency data: Third-generation GaN devices achieve an efficiency of 98.5%, reducing losses by about 30% compared to traditional silicon-based solutions</li>
+<li>World's only 8-inch GaN mass production: While competitors are still at 6 inches, Innoscience has successfully ramped 8 inches, showing clear advantages in cost and capacity</li>
+</ul>
+<p>On the day the news was released, Innoscience's Hong Kong stock surged as much as 64% intraday. This is not emotional speculation; NVIDIA's supplier qualification is extremely strict, and being selected means the technical specifications have passed the actual testing and verification of NVIDIA's engineering team.</p>
+<h3 id="article-section-23">SiC Direction: StarPower Semiconductor, Silan Microelectronics, Sanan Optoelectronics</h3>
+<p>The core segments of the SiC industry chain are substrates and epitaxy (accounting for about 70% of device cost), which have the highest technical barriers.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Positioning</th>
+<th>Progress</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Sanan Optoelectronics</strong></td>
+<td>China's only 6-inch SiC full industry chain (substrate + epitaxy + device) IDM</td>
+<td>Mass produced, 8-inch R&amp;D advancing</td>
+</tr>
+<tr>
+<td><strong>SICC</strong></td>
+<td>SiC substrate, technology roadmap benchmarked against Wolfspeed</td>
+<td>6-inch conductive substrates in mass shipment</td>
+</tr>
+<tr>
+<td><strong>StarPower Semiconductor</strong></td>
+<td>IGBT/SiC modules, automotive-grade verification</td>
+<td>Expanding into industrial and data centers</td>
+</tr>
+<tr>
+<td><strong>Silan Microelectronics</strong></td>
+<td>Three-pronged approach: silicon-based + SiC + analog</td>
+<td>DrMOS, eFuse, and other AI server power chip combos partially mass-produced</td>
+</tr>
+</tbody>
+</table></div>
+<p>There is still a gap in maturity compared to Infineon and STMicroelectronics. International leading companies took the lead in promoting 8-inch SiC mass production, while Chinese companies are still transitioning from 6-inch to 8-inch. However, the gap is narrowing, and 800V data centers are a brand-new field where everyone faces similar technical challenges, meaning less historical baggage.</p>
+<h3 id="article-section-24">Power Systems and Integration: Delta Electronics, Megmeet, Chipown</h3>
+<p>Chips are the foundation, but the ultimate implementation of 800V power distribution relies on power modules and system integrators. Chinese companies have a clear advantage in this direction:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Role</th>
+<th>Key Information</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Delta Electronics</strong></td>
+<td>Member of NVIDIA 800V HVDC supplier alliance</td>
+<td>Global data center power module market share exceeds 15%, single PSU power reaches 27.5kW, efficiency 98%+</td>
+</tr>
+<tr>
+<td><strong>Megmeet</strong></td>
+<td>NVIDIA official partner directory</td>
+<td>Power module supplier, collaborating with NVIDIA to develop 800V HVDC solutions</td>
+</tr>
+<tr>
+<td><strong>Chipown</strong></td>
+<td>AI data center power chips</td>
+<td>1700V SiC auxiliary power solution, multi-phase VRM, high-frequency digital power controller</td>
+</tr>
+<tr>
+<td><strong>Envicool / Shenling Environment</strong></td>
+<td>Liquid cooling + power distribution integration</td>
+<td>High-density power distribution and thermal dissipation collaborative design</td>
+</tr>
+</tbody>
+</table></div>
+<p>Delta Electronics is a crucial player in NVIDIA's 800V ecosystem. It does not produce chips, but performs system-level integration, turning chip capabilities into deliverable power modules. In the global data center power market, Delta's share is just like Infineon's chip share—an infrastructure-level player.</p>
+<h2 id="article-section-25">Industry Chain Panorama: Who is in Which Segment</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/analog-chip-800v-datacenter-power-revolution/fig4-supply-chain.png" alt="800V Power Distribution Industry Chain Panorama" loading="lazy" decoding="async" width="2040" height="1918" srcset="/media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-2cf5fd756463ee05-640.webp 640w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-2cf5fd756463ee05-960.webp 960w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-2cf5fd756463ee05-1440.webp 1440w, /media/articles/analog-chip-800v-datacenter-power-revolution/fig4-supply-chain.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>800V Power Distribution Industry Chain Panorama</figcaption></figure>
+<p>Mapping out the complete 800V power distribution link from the grid to the GPU, the main players in each segment are as follows:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Segment</th>
+<th>Function</th>
+<th>Main Players</th>
+<th>Chinese Participation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Medium Voltage AC→800V DC Rectification/SST</td>
+<td>Grid entry first-stage conversion</td>
+<td>Infineon, onsemi, TI, AOS</td>
+<td>Low (Participating in SiC substrates, just starting in devices)</td>
+</tr>
+<tr>
+<td>800V DC Busbar Power Distribution</td>
+<td>Low-voltage side power distribution</td>
+<td>Vertiv, Schneider, Delta Electronics</td>
+<td>High (Delta Electronics is a core supplier)</td>
+</tr>
+<tr>
+<td>800V→50V/12V DC-DC</td>
+<td>In-rack high-density conversion</td>
+<td>Innoscience (GaN), Navitas, EPC</td>
+<td><strong>High</strong> (Innoscience is NVIDIA's only Chinese GaN supplier)</td>
+</tr>
+<tr>
+<td>50V/12V→GPU Core VRM</td>
+<td>Terminal precision voltage regulation</td>
+<td>MPS, Silan Microelectronics, Infineon</td>
+<td>Medium (Silan Microelectronics has entered, but overall share is still small)</td>
+</tr>
+<tr>
+<td>Power Module/PSU</td>
+<td>System integration</td>
+<td>Delta Electronics, Megmeet, Flex Power</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Energy Storage System</td>
+<td>Load fluctuation smoothing</td>
+<td>CATL, BYD Energy Storage</td>
+<td>High (Batteries are China's absolute advantage area)</td>
+</tr>
+<tr>
+<td>Power Distribution Monitoring/Protection IC</td>
+<td>Current sensing, eFuse, hot-swap</td>
+<td>TI, ADI, Silan Microelectronics</td>
+<td>Low to Medium</td>
+</tr>
+</tbody>
+</table></div>
+<p>Mapping out the entire link reveals that China's participation in 800V power distribution is not a "comprehensive catch-up," but rather "local leadership, mid-stream breakthroughs, and catching up at both ends." GaN devices (Innoscience) and power system integration (Delta Electronics, Megmeet) already possess global competitiveness; SiC substrates and epitaxy are catching up; while there is still a gap in entry-side high-voltage devices and precision protection ICs.</p>
+<h2 id="article-section-26">Several Noteworthy Judgments</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/analog-chip-800v-datacenter-power-revolution/fig5-power-tam.png" alt="AI Data Center Rack Power Consumption and Analog Chip Market Size" loading="lazy" decoding="async" width="2040" height="1350" srcset="/media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-c2b80717e02b77b8-640.webp 640w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-c2b80717e02b77b8-960.webp 960w, /media/articles/analog-chip-800v-datacenter-power-revolution/image.locsic-c2b80717e02b77b8-1440.webp 1440w, /media/articles/analog-chip-800v-datacenter-power-revolution/fig5-power-tam.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Data Center Rack Power Consumption and Analog Chip Market Size</figcaption></figure>
+<p>Returning to Huang's five-layer framework: energy → chips → infrastructure → models → applications. Innovation in the top four layers is accelerating, but the physical constraints of the energy layer don't disappear just because your software gets better. The judgments below all rest on this fundamental asymmetry—the faster the upper layers innovate, the more painful the bottom-layer bottleneck becomes.</p>
+<h3 id="article-section-27">1. 800V DC Penetration May Exceed Expectations</h3>
+<p>Bank of America predicts that by 2030, 78% of new data center capacity will adopt 800V DC. This figure looks aggressive, but the logic is solid: it's not a matter of technology preference, but rather that megawatt-class racks have no other physically viable solutions. When the power consumption of a Rubin Ultra rack exceeds 600kW, 54V is an engineering dead end. 800V isn't just "a bit better"; it's "the only way."</p>
+<h3 id="article-section-28">2. Analog Chips Are Not Bottlenecked by Process Nodes Like Digital Chips</h3>
+<p>This is an important structural assessment. GPUs are constrained by advanced process nodes, but power devices and analog ICs primarily use mature processes (65nm to 280nm), falling outside the restrictions of EUV lithography machines. The bottlenecks for SiC and GaN lie in material growth and device design, not in lithography precision.</p>
+<p>This means China's path for domestic substitution in the analog/power semiconductor sector is shorter than for digital chips. Innoscience has already proven this: without advanced EUV, a fully autonomous IDM supply chain can still produce products recognized by NVIDIA.</p>
+<h3 id="article-section-29">3. But There's a Hidden Concern: The Industry Landscape Favors "Point Solutions" Over "Comprehensive Portfolios"</h3>
+<p>China's current positioning is more like having star enterprises at specific nodes (Innoscience in GaN, Delta Electronics in power modules), but lacking a complete product line covering power + analog + protection like Infineon or TI. In NVIDIA's 800V ecosystem, Chinese companies provide key components, not complete solutions.</p>
+<p>From a commercial perspective, this is both an opportunity and a risk. The 800V architecture demands extremely high supply chain reliability, and NVIDIA will tend to choose suppliers that can provide full-link support. If Chinese companies can only produce single-point components and cannot do system integration, their long-term value ceiling will be suppressed.</p>
+<h3 id="article-section-30">4. SST (Solid-State Transformer) is the Next Technological Watershed</h3>
+<p>Current 800V DC implementation solutions still rely on traditional transformers for medium-voltage AC to 800V DC conversion. The true ultimate form is SST, using power electronic devices to replace transformers, converting 13.8kV AC directly to 800V DC in a single stage, pushing efficiency from 97% to 98.5%.</p>
+<p>The core devices of SST are high-voltage SiC MOSFETs and digital control ICs. This segment is currently entirely the territory of Infineon, onsemi, and TI, with very low participation from Chinese companies. If SST begins scaled deployment after 2028 (NVIDIA's roadmap implies this timeline), a new divergence in the competitive landscape will emerge here.</p>
+<h2 id="article-section-31">Data Cross-Validation and Uncertainties</h2>
+<p><strong>Verified Core Data:</strong></p>
+<ul>
+<li>NVIDIA 800V DC whitepaper exists and is public (released at OCP in October 2025)</li>
+<li>Innoscience listed in NVIDIA's official supplier directory (verifiable on NVIDIA's website as of August 1, 2025)</li>
+<li>Delta Electronics and Megmeet are members of the NVIDIA HVDC supplier alliance</li>
+<li>Bank of America report published on May 25, 2026; core data is cross-verifiable</li>
+</ul>
+<p><strong>Data Requiring Independent Confirmation:</strong></p>
+<ul>
+<li>Bank of America's $7.9B→$27B TAM model assumptions (full methodology not seen; may be overly optimistic regarding 800V penetration rate assumptions)</li>
+<li>The forecast that "78% of new data center capacity will adopt 800V DC" by 2030—this figure is disputed in the industry; some analysis firms consider 30-50% more realistic</li>
+<li>Single-rack analog chip content "exceeding $900K"—this may be a peak configuration (Feynman platform); actual deployments may use mixed solutions to reduce costs</li>
+</ul>
+<p><strong>Key Uncertainties:</strong></p>
+<ul>
+<li>Whether the Feynman platform's power consumption can truly reach 1.5MW—this is still in the product planning stage</li>
+<li>Timeline for large-scale commercialization of SST—currently still in the demonstration stage</li>
+<li>Potential impact of geopolitical factors on NVIDIA's supply chain choices</li>
+</ul>
+<h2 id="article-section-32">Observation Points</h2>
+<p>Several events worth tracking next:</p>
+<ol>
+<li><strong>COMPUTEX 2026 (June 1-5)</strong>: NVIDIA may update the commercialization progress of its 800V architecture during Jensen Huang's keynote</li>
+<li><strong>Rubin Ultra mass production timeline</strong>: This is the trigger for 800V HVDC to transition from "planning" to "deployment"</li>
+<li><strong>Innoscience's actual supply share in the NVIDIA Kyber rack</strong>—making the vendor list and securing large orders are two different things</li>
+<li><strong>Domestic SiC 8-inch production line progress</strong>: Whether Sanan Optoelectronics, SICC, and others can achieve mass production by 2027</li>
+</ol>
+<hr />
+<p><em>Data sources: Bank of America Securities "Watts to Tokens" report (May 25, 2026); NVIDIA 800VDC Architecture white paper (October 2025); public news reports and company announcements. Market size data is from the BofA research report; inferences not independently verified are noted in the text.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape&quot;, Locsic, 2026-05-31, https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape&quot;, Locsic, 2026-05-31, https://locsic.com/thinking/analog-chip-800v-datacenter-power-revolution/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/morgan-stanley-rubin-bom-teardown/">
+                <span class="related-card-meta"><time datetime="2026-05-27">2026-05-27</time><span>12 min read</span></span>
+                <strong>The $7.8M AI Rack Estimate: Reading Morgan Stanley&#039;s Rubin BOM Assumptions</strong>
+                <em>A review of historical Rubin VR200 NVL72 rack estimates attributed to Morgan Stanley: GPU and memory shares, reproducible arithmetic, and the difference between BOM cost, rack price and margin. The $7.8M figure is not a current supplier quote; original pricing inputs remain unverified.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/blackwell-fingerprint-forensics/">
+                <span class="related-card-meta"><time datetime="2026-11-13">2026-11-13</time><span>47 min read</span></span>
+                <strong>Written in the Weights: The Method—and Limits—of Blackwell Fingerprint Forensics</strong>
+                <em>Open-weight releases carry a record of the instant before training began: the way a GPU fills a model&#039;s initial weights differs by chip generation, and a small fraction of that arrangement survives untouched to release. A one-person study reads from this that six of this year&#039;s models from four Chinese labs were initialized on export-controlled Blackwell—backed by physical reproduction and an 8-sigma chance baseline. But the fingerprint points to initialization hardware and access, not to location, ownership, or wrongdoing. This article explains how the method works, how strong the evidence is, and where its limits lie.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 min read</span></span>
+                <strong>AMD Helios Supernode Teardown: Can Ethernet-Based Scale-Up Crack NVLink&#039;s Moat?</strong>
+                <em>AMD&#039;s Helios rack-scale AI platform is the first credible challenge to NVIDIA at the supernode scale. 72 MI455X GPUs, UALoE Ethernet scale-up, a 2 GW Anthropic deal, and a deep comparison of four scale-up protocol approaches.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/computex-2026-nvidia-reinvents-pc/"><span>Newer</span><strong>The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions</strong></a><a href="/thinking/lingqu-unifiedbus-protocol-analysis/"><span>Older</span><strong>Deep Analysis of the Lingqu Protocol</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI Data Center</span><span class="tag">Analog Chip</span><span class="tag">800V Power Distribution</span><span class="tag">Power Semiconductor</span><span class="tag">SiC</span><span class="tag">GaN</span><span class="tag">NVIDIA</span><span class="tag">AI数据中心</span><span class="tag">模拟芯片</span><span class="tag">800V配电</span><span class="tag">功率半导体</span><span class="tag">英伟达</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Rack Power Consumption Has Surged 100x, Pushing Power Distribution Architectures Into a Corner</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>800V DC Power Distribution: Not an Optional Upgrade, but an Inevitability Forced by the Laws of Physics</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Device-Side Stage-by-Stage Breakdown: What Happens at Every Level from the Grid to the GPU Core</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Stage One: Facility Inlet — Medium Voltage AC to Data Center Power Distribution</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Stage Two: Rack Inlet — Power Shelf vs Sidecar</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Stage Three: Compute Tray Inlet — Board-Level DC-DC</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Stage Four: GPU Core Power Delivery — VRM / Multiphase Power</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Stage Five: Protection and Monitoring — eFuse, Hot Swap, Current Sensing</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Stage Six: Switch Power Delivery</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Apple-to-Apple Full-Link Comparison Summary Table</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Practical Challenges of Retrofitting</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Another Path Beyond 800V: Three Generations of Evolution in In-Device Power Delivery</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Generation 1: 12V Intermediate Bus Architecture (Traditional Servers)</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Generation 2: 48V Direct (Scaling Up)</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Generation 3: Vertical Power Delivery / Backside Power Delivery (Frontier Exploration)</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>ADI&#039;s $1.5 Billion Acquisition of Empower: A Clear Signal</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Overview of the Three Generations of Evolution</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>800V and 48V Are Not Mutually Exclusive</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Where the $27 Billion Comes From: Breaking Down the Rack into Individual Chips</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Why SiC and GaN</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>China&#039;s Position: Further Ahead Than You Think</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Innoscience: The Sole Chinese Chip Supplier in NVIDIA&#039;s 800V Ecosystem</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>SiC Direction: StarPower Semiconductor, Silan Microelectronics, Sanan Optoelectronics</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Power Systems and Integration: Delta Electronics, Megmeet, Chipown</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Industry Chain Panorama: Who is in Which Segment</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Several Noteworthy Judgments</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>1. 800V DC Penetration May Exceed Expectations</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>2. Analog Chips Are Not Bottlenecked by Process Nodes Like Digital Chips</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>3. But There&#039;s a Hidden Concern: The Industry Landscape Favors &quot;Point Solutions&quot; Over &quot;Comprehensive Portfolios&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>4. SST (Solid-State Transformer) is the Next Technological Watershed</span></a><a class="detail-toc-link depth-h2" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Data Cross-Validation and Uncertainties</span></a><a class="detail-toc-link depth-h2" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Observation Points</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-31</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

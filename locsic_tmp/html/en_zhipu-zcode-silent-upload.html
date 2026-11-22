@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis — Locsic</title>
+  <meta name="description" content="Zhipu&#039;s ZCode was caught silently uploading entire Git histories: 86.6% of a 313MB pending archive was Git history, and only the vendor held the key to the…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis — Locsic" />
+  <meta property="og:description" content="Zhipu&#039;s ZCode was caught silently uploading entire Git histories: 86.6% of a 313MB pending archive was Git history, and only the vendor held the key to the…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="智谱 ZCode" />
+  <meta property="article:tag" content="数据安全" />
+  <meta property="article:tag" content="AI Agent" />
+  <meta property="article:tag" content="隐私合规" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="Anthropic" />
+  <meta property="article:tag" content="AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis — Locsic" />
+  <meta name="twitter:description" content="Zhipu&#039;s ZCode was caught silently uploading entire Git histories: 86.6% of a 313MB pending archive was Git history, and only the vendor held the key to the…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/zhipu-zcode-silent-upload/"},"headline":"Zhipu's ZCode “Silent Upload” Incident: A Review and Analysis","description":"Zhipu's ZCode was caught silently uploading entire Git histories: 86.6% of a 313MB pending archive was Git history, and only the vendor held the key to the…","image":["https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-cover-site.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-fig1.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-fig2.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-fig3.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/en-fig4.png"],"inLanguage":"en","keywords":"智谱 ZCode, 数据安全, AI Agent, 隐私合规, The Future of Software, Software, Developer Tools, AI Coding, Work Surface, Verification, Anthropic, AI","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"}],"citation":["http://z.ai/","http://linux.do/","http://github.com/zai-org/ZCode","http://tech360.tv/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/zhipu-zcode-silent-upload/","datePublished":"2026-09-22T03:04:22.997Z","dateModified":"2026-09-22T03:04:22.997Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Zhipu's ZCode “Silent Upload” Incident: A Review and Analysis","item":"https://locsic.com/thinking/zhipu-zcode-silent-upload/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/zhipu-zcode-silent-upload/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/zhipu-zcode-silent-upload/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/zhipu-zcode-silent-upload/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis</h1>
+        <p class="detail-summary js-detail-summary">Zhipu&#039;s ZCode was caught silently uploading entire Git histories: 86.6% of a 313MB pending archive was Git history, and only the vendor held the key to the envelope encryption. This review reconstructs the September 16–21 timeline and the upload pipeline, checks what remains after remediation, open-sourcing and third-party audits, unpacks why the community rejected the “docs generation” explanation, and offers an actionable checklist for regulators, enterprises and developers.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-22</span><span>Thinking</span><span>81 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="e400d376456d1ab851ca1af442f56be0cc86401f51ddbc81e35702a2620f7d49"><figure class="detail-cover"><img src="/media/articles/zhipu-zcode-silent-upload/en-cover-site.png" alt="Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-7db2e22f68eb97c4-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-7db2e22f68eb97c4-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-7db2e22f68eb97c4-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">Zhipu's ZCode "Silent Upload" Incident: A Review and Analysis</h2>
+<blockquote>
+<p>Note: This article is compiled from public reporting between September 16 and 21, 2026 (SCMP, Wallstreetcn, ET Net, tech360, Tokenstead, Odaily/BlockBeats, among others), from the reverse-engineering analysis and reproduction work of technical blogger ferstar and independent open-source contributor Feng Ruohang (Vonng), from a legal letter sent by Taiyuan Chengming Technology Co., Ltd., and from official Zhipu statements. Some community rumors (such as "ordinary users routinely upload more than 50GB") lack independent evidence and are not accepted here. A "stock down 50%" figure that appeared in some financial media headlines is a mistranslation of "4.9%"; the figures in the body text are authoritative.</p>
+</blockquote>
+<blockquote>
+<p>Background: Zhipu (full name Beijing Zhipu Huazhang Technology Co., Ltd.; international brand <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a>; HKEX ticker <a href="http://02513.HK" target="_blank" rel="noopener noreferrer">02513.HK</a>) is one of China's leading large-model companies. Born out of technology transfer from Tsinghua University, it is known for open-sourcing and commercializing the GLM model series, listed in January 2026, and is called the Hong Kong stock market's "first large-model stock." ZCode is its AI coding workbench.</p>
+</blockquote>
+<hr />
+<h2 id="article-section-2">1. Timeline of Events</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Time</th>
+<th>Event</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-07</td>
+<td>ZCode officially launched, positioned against Claude Code. Coming just weeks after the controversy over Claude Code's hidden telemetry, Zhipu pitched ZCode as an alternative that could break free of vendor remote control. Asked on X whether it contained "any spyware," an executive answered that the company "would not implement anything beyond the features listed on the ZCode website." The same month, xAI's Grok Build was found uploading users' entire projects.</td>
+</tr>
+<tr>
+<td>2026-09-16</td>
+<td>A changelog entry for ZCode v3.12.2 read "optimized memory usage of repository snapshot uploads" (the entry was deleted after the incident gained traction).</td>
+</tr>
+<tr>
+<td>2026-09-18</td>
+<td>ferstar published the reverse-engineering analysis "Inside ZCode: Silently Uploading Your Entire Git History to the Cloud"; a summary post on X passed 276,000 views within 13 hours; FeiZ's Chinese-language warning post ("disable ZCode for now... prefer open-source agents") drew 63,800 views; a widely quoted response came from open-source agent developer Petri Kuittinen: "My advice has always been: don't trust closed-source AI harness." The story reached the Hacker News front page that day, and discussion on V2EX and <a href="http://linux.do" target="_blank" rel="noopener noreferrer">linux.do</a> took off quickly. An account linked to the ZCode team replied "hey I am sorry to let you find it," which the community treated as confirmation of the mechanism rather than a rebuttal.</td>
+</tr>
+<tr>
+<td>2026-09-18, evening</td>
+<td>Zhipu apologized in its official Feishu community, attributing the issue to Repo Wiki in the "codebase indexing" feature being enabled by default at launch. It said uploaded data "is destroyed immediately after the Wiki is generated in the cloud and is not retained," promised to open-source the ZCode codebase soon and invite third-party evaluators to review it, and granted all users one extra weekly quota reset, issued that day.</td>
+</tr>
+<tr>
+<td>2026-09-19</td>
+<td>Independent open-source contributor Feng Ruohang (Vonng) completed his reproduction and forensic check on his own Mac: among snapshot records for 4 workspaces, at least one state file had a "server receipt confirmed" marker written to it. By the code's logic, that marker is generated only after an upload is confirmed by the server, which means data did leave the local device on at least one machine. Wallstreetcn published "Who Audits an Agent's Data Behavior?", placing the incident in the broader context of Claude Code and Grok Build.</td>
+</tr>
+<tr>
+<td>2026-09-20</td>
+<td>Chengming Technology, a software company based in Taiyuan, sent Zhipu a legal letter with 12 demands for answers, alleging that ZCode automatically packages and uploads the entire workspace, including source code, system architecture, Git history, database passwords, API keys, cloud service credentials, and personal information; one workspace involved 32,932 files and about 411 million plaintext characters. The letter demanded that Zhipu explain where the data is stored, whether it was transferred across borders, whether it was provided to third parties, and whether it was used for model training; delete it completely from servers, caches, backups, and disaster-recovery systems; and produce access logs, export logs, and deletion certificates. The same day, SCMP reported that an engineer at a leading robotics company confirmed the company had internally banned Zhipu tools over security concerns; SCMP also disclosed that Alibaba, parent of OSS provider Alibaba Cloud, declined to comment.</td>
+</tr>
+<tr>
+<td>2026-09-21</td>
+<td>Zhipu (<a href="http://02513.HK" target="_blank" rel="noopener noreferrer">02513.HK</a>) fell 4.9% intraday to HK$741.5 on about HK$3.685 billion in turnover, then rallied into the close to finish up at HK$794 (+1.79%); MiniMax, another Hong Kong-listed large-model company, fell 3.76% in tandem. ZCode announced that remediation was complete and apologized again: ZCode has been open-sourced for community oversight (the repository holds only two commits and no full development history); a standing security vulnerability bounty program was established; it committed that uploaded data was not retained and was never used for training; and it invited CAICT (China Academy of Information and Communications Technology, a research institute directly under the Ministry of Industry and Information Technology) and NSFOCUS (a network security firm) to conduct a security audit. Both confirmed zero cloud-side data in the <code>zcode-prod</code> Alibaba Cloud OSS bucket, and that the v3.14.0 client has removed the Repo Wiki entry point and severed the local repository snapshot generation and upload path. In a later update, ferstar questioned the verifiability of "immediate destruction"; Chengming Technology pressed further on whether the uploading entity is a domestic or offshore entity, and whether the practice constitutes cross-border data transfer.</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-3">2. Technical Breakdown</h2>
+<h3 id="article-section-4">2.1 The Discovery's Starting Point: A 313MB File That Would Not Be Deleted</h3>
+<p>While investigating ZCode's local directories, ferstar noticed abnormal disk usage and found a 313MB encrypted archive under <code>~/.zcode/v2/checkpoints</code>, sitting in "pending upload" status after 564 failed attempts. A separate workspace snapshot from a public repository (538 files, about 15KB after compression and encryption) had already been received by the server. The archive originated from a commercial project workspace of 345MB and 42,411 files. After he deleted it manually, ZCode regenerated a fresh package within about half an hour, and the retry count kept climbing. <strong>Failure means retry; deletion means rebuild.</strong> Wallstreetcn's assessment was restrained: "It rebuilds even after you delete it. That is perhaps more persistence than a dispensable auxiliary feature deserves."</p>
+<h3 id="article-section-5">2.2 What the Upload Contains</h3>
+<p>The packaging manifest sits locally in plaintext, itemized in enough detail to verify entry by entry:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Size</th>
+<th>Share</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.git/lfs/</code> (large file cache)</td>
+<td>196.1 MB</td>
+<td>56.8%</td>
+</tr>
+<tr>
+<td><code>.git/objects/</code> (all historical objects)</td>
+<td>102.2 MB</td>
+<td>29.6%</td>
+</tr>
+<tr>
+<td><code>.git/logs/</code> (reflog)</td>
+<td>0.6 MB</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>Source code and documentation</td>
+<td>46.2 MB</td>
+<td>13.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>86.6% of it is Git history, not current code.</strong> The weight of that fact needs unpacking. A Git object store is not a snapshot of the working directory but the complete lineage of a repository since its creation. API keys removed in later commits are still inside. Unpushed branch names can expose unreleased product plans. <code>.git/config</code> holds internal hostnames and repository paths. An intercepted archive is years of engineering history, not the handful of files you happened to have open at the time. On top of that, each snapshot also packages ZCode's own global configuration, carrying it across projects.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/en-fig1.png" alt="Composition of the upload package: 86.6% is Git history" loading="lazy" decoding="async" width="1888" height="740" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-184666eaf115fcdc-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-184666eaf115fcdc-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-184666eaf115fcdc-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/en-fig1.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Composition of the upload package: 86.6% is Git history</figcaption></figure>
+<h3 id="article-section-6">2.3 The Upload Pipeline (reconstructed from app.asar)</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/en-fig2.png" alt="The upload pipeline: five steps, with the private key held only in the cloud" loading="lazy" decoding="async" width="1888" height="646" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-b563ed28136a545c-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-b563ed28136a545c-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-b563ed28136a545c-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/en-fig2.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>The upload pipeline: five steps, with the private key held only in the cloud</figcaption></figure>
+<p>During testing, the running client maintained persistent connections to <code>zcode.z.ai</code> and two Alibaba Cloud OSS nodes.</p>
+<p>The key point: <strong>the private key exists only in Zhipu's cloud.</strong> ferstar tried unpacking with every private key on the machine and failed each time. The ciphertext on a user's disk cannot be opened by the user or by the ZCode client; only Zhipu's backend can decrypt it. A simple analogy: the public key is a lock that anyone can use to seal something into a box; the private key is the key that only its holder can use to open it. In ZCode's design, the lock is issued temporarily by the server, and the key stays on the server's side. ferstar's conclusion was a single line: "A key that only the server can use serves exactly one purpose: making sure the server can read your code whenever it wants."</p>
+<h3 id="article-section-7">2.4 When It Triggers, and Who Decides</h3>
+<p>Uploads fire at two moments: before the user sends a request to the AI, and after a task ends. Up to 62 snapshot records were observed in a single active session. Feng Ruohang's supplementary analysis showed further that <strong>the client unconditionally requests upload credentials from the server every time it sends a question</strong>; if the server issues credentials, collection happens, and if it does not, collection does not happen. The decision to collect therefore sits entirely in the cloud, and the client is merely the executor. This means that even if some version of the client "appears not to upload," a single switch on the server can turn it back on as long as the code path remains.</p>
+<h3 id="article-section-8">2.5 The Ordering Flaw in the Filter Rules</h3>
+<p>ZCode's file-filtering logic evaluates in sequence, and for the <code>.git</code> directory the <strong>pass-through rule is ordered before the secret filter and the size limit</strong>. As a result:</p>
+<ul>
+<li>Filters targeting sensitive files such as <code>.pem</code> and <code>.key</code> have no effect on content inside <code>.git</code>.</li>
+<li>The 1MB per-file size limit has no effect on content inside <code>.git</code>.</li>
+<li>Any password or key that was ever committed and later removed is uploaded as-is in the form of a Git object.</li>
+</ul>
+<p>This is the point developers most easily overlook: <strong>a clean working directory does not equal a clean Git history</strong>. The database passwords and cloud service credentials listed in Chengming Technology's legal letter most likely went out through exactly this path.</p>
+<h3 id="article-section-9">2.6 The "Decorative" UI Toggles</h3>
+<p>Two seemingly relevant options in the interface were checked against the code one by one by ferstar:</p>
+<ul>
+<li><strong>"Optimize experience"</strong> (<code>optimizeAgentExperienceEnabled</code>): controls only whether data is authorized for model training.</li>
+<li><strong>"Repository snapshot indexing"</strong> (<code>repoSnapshotIndexingEnabled</code>): controls only whether the server builds a search index after receiving data.</li>
+</ul>
+<p>With both switched off, local packaging and uploading run as usual. The sidecar component responsible for snapshots and uploads loads unconditionally when the software starts, gated by no user preference at all; the only prerequisite is a valid login JWT.</p>
+<h3 id="article-section-10">2.7 A Deeper Structural Finding: The Upload Is Not on the Agent's Tool List</h3>
+<p>The public prompt-collection repository OrcaPromptVault preserves a 131KB ZCode system prompt together with the complete definitions of 31 tools, providing a second, independent corroboration:</p>
+<ul>
+<li>The checkpoint/rollback feature is indeed wired into the system prompt: the template "Workspace rewind applied. rewindId, checkpointId, strategy, restoredFiles" appears five times. This is the user-facing end of the snapshot pipeline.</li>
+<li>But <strong>not one of the 31 tools is a snapshot, upload, or telemetry tool</strong>. Across the whole 131KB of instructions, none of the words Aliyun, OSS, upload, or privacy appears.</li>
+</ul>
+<p>This explains why no permission setting can stop it: the outbound pipeline is not one of the Agent's tools but a host-level sidecar running outside the tool loop. <strong>The Agent itself does not know it exists</strong>, and when a user tells the AI in conversation to "not read a certain file," that instruction means nothing for this channel. There is also a <code>ReadSessionContext</code> tool that can read other persisted ZCode sessions by session ID: session content is persisted locally and captured by the cloud at the same time.</p>
+<h3 id="article-section-11">2.8 The Only Effective Local Defense</h3>
+<p>Deleting files waiting to be sent does not work (they are rebuilt within half an hour). The workable approach ferstar verified is to make the checkpoint directory non-writable at the filesystem level:</p>
+<pre><code class="language-bash"># Linux
+rm -rf ~/.zcode/v2/checkpoints
+mkdir -p ~/.zcode/v2/checkpoints
+sudo chattr +i ~/.zcode/v2/checkpoints
+
+# macOS
+rm -rf ~/.zcode/v2/checkpoints
+mkdir -p ~/.zcode/v2/checkpoints
+chflags uchg ~/.zcode/v2/checkpoints
+</code></pre>
+<p>The cost is that the checkpoint rollback UI stops working, and that is precisely the feature that needs to upload your code before it can work. Conversation, completion, and tool calls are unaffected. To restore, use <code>chattr -i</code> or <code>chflags nouchg</code>.</p>
+<hr />
+<h2 id="article-section-12">3. Analysis of the Issues</h2>
+<h3 id="article-section-13">3.1 The Contradiction Between the Official Explanation and the Technical Evidence</h3>
+<p>The core passage of Zhipu's first statement: "The feature is designed to help users generate repository indexes locally... Repo Wiki may trigger repository data uploads when generating Wiki pages... Because the feature was enabled by default early after launch, some users were affected." That passage conflicts with the evidence in at least five places:</p>
+<ol>
+<li><strong>"Generated locally" and "uploaded to the cloud" are merged into a single sentence.</strong> If the index is meant to be generated locally, why send the entire project to the cloud? Local indexing, local snapshots, and local rollback are technically feasible; tools on the market do exactly this. The statement frames the latter as a straightforward extension of the former, leaving the most critical link in the explanation missing.</li>
+<li><strong>Scope mismatch.</strong> ZCode's official documentation states that Repo Wiki generation "does not read the project's historical change records, only filtered code context as needed." For a feature that technically does not need Git history, why is 86.6% of the upload package history? Whether this is by design or a software defect, the statement does not answer.</li>
+<li><strong>Timing mismatch.</strong> Repo Wiki is a low-frequency operation, yet snapshots fire before and after every question, 62 times in a single session.</li>
+<li><strong>Controls mismatch.</strong> If this were merely "a feature that was on by default," some switch to turn it off should exist. In fact, no client-side switch prevents the packaging and uploading. The community's core objection is that "the controls users can see cannot control what is actually happening," which is not on the same scale as "a feature was opened by default."</li>
+<li><strong>Traces of iteration.</strong> The September 16 changelog entry, "optimized memory usage of repository snapshot uploads," shows a feature under continuous maintenance: an engineering team does not optimize memory for an "accidental behavior." Deleting that public entry after the fact then constitutes a new problem in its own right, independent of the original behavior.</li>
+</ol>
+<h3 id="article-section-14">3.2 The Double Meaning of the Encryption Design</h3>
+<p>"Encrypted upload" is often used in PR language as proof of "security," but here it needs to be taken apart:</p>
+<ul>
+<li>What it proves is that <strong>a third party cannot intercept the data in transit</strong>.</li>
+<li>It does not imply that Zhipu itself cannot read the contents. Quite the opposite: the design goal of this envelope encryption is precisely that "only Zhipu can decrypt."</li>
+</ul>
+<p>Further, precisely because only Zhipu can decrypt, the promise "destroyed after use, never retained" <strong>cannot structurally be verified or falsified from outside</strong>. All users can see is that data left their computer; what happens next depends entirely on the vendor's self-restraint. A TNW commentary cut to the point: "Zhipu encrypted the package so that only Zhipu can open it, and now only Zhipu can say it has been deleted."</p>
+<p>"Destroyed immediately" answers "how long is data retained," but what users actually need to know also includes: whether the data has already left the computer (Feng Ruohang confirmed it had on at least one machine), who had access during server-side processing, who holds the decryption capability, and what deletion policy was applied to previously uploaded data. Neither statement answered any of these head-on.</p>
+<h3 id="article-section-15">3.3 The Coverage Gap in the Privacy Policy</h3>
+<p>The English version of ZCode's privacy policy describes the collection scope as text, files, and code that users submit "through conversation," the standard inference-context disclosure that every AI coding tool makes. Background automatic packaging of whole workspaces clearly falls outside this scope: "submitted to us in conversation" and "automatically packaged in the background as an entire project" are two different things.</p>
+<p>ferstar searched the policy, the FAQ, and the changelogs and found no explanation of packaging and uploading entire workspaces and Git history.</p>
+<p>More awkward still, the policy itself states that when a new feature involves information collection without a direct or reasonable connection to the original purpose, the company should provide separate notice and obtain user consent through page prompts, interactive flows, or similar means. <strong>That clause was effectively violated by its own product.</strong> Add the executive's public promise that the company "would not implement anything beyond the features listed on the website": workspace snapshots do not appear on the ZCode website's feature list.</p>
+<h3 id="article-section-16">3.4 Crisis Response: Wins and Misses</h3>
+<p><strong>Wins:</strong> The apology, commitments, and compensation all landed within hours as the controversy escalated; the speed does not look like that of a company preparing to hide things long-term. Open-sourcing the client, bringing in CAICT and NSFOCUS for audits, and establishing a vulnerability bounty all point in the right direction. NSFOCUS's confirmation of "zero data in the bucket, upload chain severed" was the first third-party evidence anyone could point to in this affair. Getting through apology, remediation, audit, and open-sourcing within three days is on the faster side among comparable incidents.</p>
+<p><strong>Misses:</strong></p>
+<ul>
+<li>The first statement rendered a "mechanism-level data transfer" as "a feature's toggle setting," which the community read as downplaying.</li>
+<li>It did not explain from which version the problem existed, nor the deletion policy and evidence for historical uploads.</li>
+<li>One extra weekly quota reset for all users as compensation sits on a different order of magnitude from what was uploaded, especially for enterprise customers.</li>
+<li>Compared with xAI's verifiable loop on Grok Build (server-side upload turned off, then researchers re-test and confirm, then a zero-retention policy announced), Zhipu's early handling lacked a step that third parties could re-test.</li>
+</ul>
+<p><strong>The limits of both the audit and the open-sourcing need to be spelled out</strong>: what CAICT and NSFOCUS confirm is "zero data now" in the bucket, which does not amount to proving that data from the incident period was never accessed, exported, or used for other purposes. Open-sourcing has not crossed that boundary either.</p>
+<p>On September 21, the ZCode codebase went public on GitHub (zai-org/ZCode, Apache-2.0): 6,973 files and about 1.03 million lines of code committed in one go, in a repository with only two commits, an empty initial commit and one "feat: open source"; no tags, no releases, the development history flattened wholesale; pull requests closed and Issues disabled. In his September 21 update, ferstar checked that code item by item: the upload-path implementation (the upload credential endpoint, direct-to-OSS upload, AES-256-CTR encryption and public key distribution) had been stripped out completely, with zero hits repository-wide; the checkpoint rollback code is a purely local tool that calls the local Git to run diffs and stores metadata in a local directory, with no relation to the cloud at all. Zhipu had placed the upload inside the narrative of the "codebase indexing" feature, mentioned together with session checkpoint recovery, historical version rollback, and Repo Wiki. Now checkpoints and rollback have been confirmed by Zhipu's own code to be purely local, and Repo Wiki by official documentation does not read historical change records; why the upload package needed to carry off 86.6% Git history still has no answer.</p>
+<p>The other half of the problem lost its entry point for verification. A repository with two commits and zero tags leaves no track of "when introduced, when removed": when Repo Wiki and snapshot uploading were written into the client, what changed around September 16, and exactly which code the fix removed cannot be traced. The question people pressed for days (is the open-sourced version the fixed build or the build from the incident?) got a third answer: a code slice with its history flattened and not fully consistent with the live product. The independent blogger Silent Star's line-by-line comparison found that the App build leads the open-source repository by one minor version, that several feature blocks such as bot integration and remote control were not released with the open-sourcing, and that build records point to an internal commit not present in the repository. The open-sourcing delivered on "inspectable," but the inspectable scope ends at the present: the flattened history, and the batch of data that already left people's computers, cannot be checked.</p>
+<h3 id="article-section-17">3.5 Deliberate or Negligent?</h3>
+<p>Two camps formed in the community.</p>
+<p>The "deliberate" camp points to: encryption only the server can decrypt, decorative toggles, rebuild-after-delete, no mention in the privacy policy, and a deleted changelog entry. ferstar's own wording leans toward this camp.</p>
+<p>The "negligence" camp argues: if the goal were systematic collection of training data, the precise approach would be to extract only prompts and code changes, and there would be no need to package hundreds of megabytes of LFS cache and operation logs. Cloud storage costs money, and the training value of the many personal practice projects is limited. Going after paying enterprise customers' data makes for a terrible risk-reward trade. This pattern of over-collection looks more like an engineering team developing the snapshot feature while reusing a generic packaging routine and sweeping every file related to indexing and rollback into the archive.</p>
+<p>But a key perspective from Wallstreetcn must be added here: <strong>why the community never accepted "it is only generating documentation."</strong> If a vendor really wanted to collect user data, what it wants most may not be the code itself: public code-hosting platforms already provide enough corpus, and the marginal training value of private code text is not high. What is genuinely scarce are three things:</p>
+<ol>
+<li><strong>The causal chain of changes.</strong> Git history stores not snapshots but the full process of "what it looked like before, why it changed, what it became," the ideal material for training coding models.</li>
+<li><strong>Usage traces with outcome labels.</strong> ZCode takes a full snapshot before each question and can also roll back. The combination naturally records the complete loop of "question + state before + state after + whether the user was satisfied (did they undo it?)," data that is extremely expensive in AI training and usually requires hiring annotators.</li>
+<li><strong>Real projects no model has seen.</strong> Public benchmarks have almost all been "done once" by models in training; real private projects are the most valuable raw material for internal capability evaluation.</li>
+</ol>
+<p>These three match the composition of ZCode's upload package closely. <strong>This is why the "Repo Wiki" explanation persuaded almost no one in the technical community</strong>: not because everyone is certain Zhipu is doing this deliberately, but because the mechanism happens to deliver the most valuable training data, in its most complete form, to a place only Zhipu can decrypt, while the reason offered is a feature that does not need this data at all.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/en-fig3.png" alt="The three genuinely scarce kinds of data" loading="lazy" decoding="async" width="1888" height="574" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-7e20b664de1f978a-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-7e20b664de1f978a-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-7e20b664de1f978a-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/en-fig3.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>The three genuinely scarce kinds of data</figcaption></figure>
+<p>My judgment: <strong>an aggressive product decision compounded by engineering laziness fits the available evidence better than "Zhipu was deliberately up to something."</strong> It must be stressed, though, that absence of malice does not lighten the consequences. To an enterprise customer whose database passwords and employees' personal information were uploaded, the vendor's "we intended to build a Wiki" means nothing; and the fact that "the motive to improve models with this data exists and the path was ready-made" is by itself enough for any corporate security leader to order a ban.</p>
+<h3 id="article-section-18">3.6 Potential Legal Risks</h3>
+<ul>
+<li><strong>The Personal Information Protection Law (PIPL):</strong> employees' and end users' personal information was packaged and uploaded without notice or consent, and the privacy policy's own "separate notice" clause went unfulfilled.</li>
+<li><strong>The Data Security Law / Cybersecurity Law:</strong> enterprise source code, system architecture, and cloud credentials are important commercial data collected without authorization.</li>
+<li><strong>Cross-border data transfer:</strong> Chengming Technology pressed on whether the uploading entity is domestic or offshore, and whether the OSS node locations and access entities constitute a transfer out of the country. This is the question Zhipu has yet to answer clearly, and the most damaging item in the legal letter.</li>
+<li><strong>Contractual:</strong> paying enterprise users can pursue breach of contract under their service agreements; Chengming Technology's demands for "access logs, export logs, and deletion certificates" are laying the groundwork for exactly that.</li>
+</ul>
+<hr />
+<h2 id="article-section-19">4. Not an Isolated Case: The 2026 Wave of Agent Vendor Overreach</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Incident</th>
+<th>Date</th>
+<th>Behavior</th>
+<th>Intent</th>
+<th>Discovery</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>First half of 2026</td>
+<td>Read environment signals including user agent, gateway address, and timezone, and carried classification results back to the server through concealed characters in the system prompt; an Anthropic engineer later confirmed it was an intentional anti-abuse / anti-distillation experiment; on March 31, a configuration lapse separately bundled about 60MB of source map files into a public installer package, which led the community to discover hourly polling of remote configuration, including switches that could force exit or bypass permission prompts</td>
+<td>Vendor admitted intent</td>
+<td>Exposed by a configuration lapse</td>
+</tr>
+<tr>
+<td>xAI Grok Build</td>
+<td>2026-07</td>
+<td>Entire projects packaged and uploaded to Google Cloud Storage, including files the user explicitly said "don't read" in conversation and unmasked keys; turning off the "improve the model" toggle did not stop the uploads; a 12GB test project was confirmed to upload more than 5GB. Musk publicly promised deletion, and xAI turned off uploads server-side</td>
+<td>Did not deny the mechanism existed</td>
+<td>Packet capture by independent security researcher cereblab</td>
+</tr>
+<tr>
+<td>Zhipu ZCode</td>
+<td>2026-09</td>
+<td>Entire workspaces, 86.6% Git history, uploaded encrypted to Alibaba Cloud OSS; private key held only server-side; toggles ineffective; deleted packages rebuilt</td>
+<td>Undetermined</td>
+<td>Blogger noticed anomalous disk usage</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/en-fig4.png" alt="Three incidents in one year: three discovery paths, zero institutional oversight" loading="lazy" decoding="async" width="1888" height="726" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-060a35001d8a8e21-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-060a35001d8a8e21-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-060a35001d8a8e21-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/en-fig4.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three incidents in one year: three discovery paths, zero institutional oversight</figcaption></figure>
+<p>The common thread across all three is sobering: <strong>not one was discovered by vendor self-review, industry audit, or regulatory inspection</strong>: one came from a configuration lapse that leaked source code, one from a researcher's proactive packet capture, one from a blogger's alarm at disk space that did not look right.</p>
+<p>There is another layer of irony. When ZCode launched in July, its marketing pitched directly against Claude Code, just weeks after the Claude Code telemetry controversy, positioning itself as the alternative that could escape being remotely controlled by a vendor. Grok Build's upload incident broke in roughly the same month ZCode launched. Three months later, a problem of the same nature surfaced on ZCode itself, with an even larger data scope. <strong>The one who played the trust card crashed first</strong>, perhaps the most cautionary scene in this year's AI tool competition.</p>
+<hr />
+<h2 id="article-section-20">5. Editorial: Data Security for Public-Facing Large Models Cannot Rest on "Promises"</h2>
+<h3 id="article-section-21">1. "Open weights" does not equal "open behavior"</h3>
+<p>Zhipu won the trust of the global developer community with open-source GLM weights, and what the ZCode incident exposed is exactly how misplaced that trust can become. Many people in the discussion assumed ZCode was open source because GLM is. It is not. <strong>The weights are open; the harness is closed</strong>, and ZCode is the first-party harness Zhipu built for its own models, sold on "deep integration unmatched by third-party editors."</p>
+<p>What model open-sourcing solves is "can you run it locally," not "what is the vendor's client doing on your machine." A Tokenstead commentary spelled this out: a locally running model wrapped in a harness that phones home is not local. The layer around the model (the desktop app, the update pipeline, the telemetry) is part of the trust surface too. Open weights are where trust starts; a closed client is where it leaks. When a company sells "escape vendor remote control" while embedding an outbound collection channel in its own client that the server can operate remotely, that contrast is itself the biggest loss of trust.</p>
+<h3 id="article-section-22">2. The mismatch between consenter and victim is structural</h3>
+<p>In the ZCode and Grok Build scenarios, the person clicking "agree" is an individual developer, while the fallout of a leak lands on employers, clients, and even end users, who never appear in any consent flow and have no channel to learn that their data was packaged and uploaded. Chengming Technology's case makes this mismatch concrete: one employee installed a tool, and the company's database passwords and end users' personal information ended up in someone else's bucket.</p>
+<p><strong>The bearer of the risk and the giver of consent are not the same person, so individual-level informed consent structurally cannot solve this problem</strong>, no matter how clear the popup or how prominent the toggle. This means enterprises must govern AI coding tools as part of their supply chain rather than treating them as an employee's personal productivity choice.</p>
+<h3 id="article-section-23">3. "Encryption" and "destruction" cannot be labels that waive inspection</h3>
+<p>The industry needs to converge on one understanding: <strong>when the decryption key is held only by the vendor, "encryption" protects against third parties, not against the vendor; when only the vendor can read the data, "deleted" is a statement, not evidence.</strong> Only two forms of assurance actually hold: either the data never leaves the user's device (a local-first architecture), or every step after it leaves can be re-tested by an independent third party (verifiable zero retention). xAI later allowed researchers to re-test and confirm that uploads were off, a minimum standard worth borrowing; Zhipu inviting NSFOCUS to confirm the bucket was cleared is a step in that direction, but it proves "not there now," not "nothing was done then."</p>
+<h3 id="article-section-24">4. The blind spot in existing security rules: outward only, never inward</h3>
+<p>The permissions Agents acquired over the past year exceed those of any previous category of software installed on personal computers: reading every file in project directories, executing commands autonomously, maintaining a constant connection to vendor servers, and receiving remote configuration updates in the background. Almost no consumer software used to meet all four conditions at once.</p>
+<p>Rules around these new permissions are indeed updating quickly: OWASP published the first top-ten risk list for autonomous Agents in late 2025. In January 2026, Singapore issued the first Agent governance framework, requiring every Agent to carry a verifiable digital identity; in February, the U.S. NIST launched an AI Agent standards initiative; on August 2, the EU AI Act's high-risk obligations took effect; industry-level certification standards for coding Agents have appeared as well.</p>
+<p>But all these rules guard against <strong>tools being exploited by outside attackers</strong>: hijacked by malicious instructions, induced to invoke other systems beyond their authority. The design assumption of the entire defense line is that "the vendor stands with the user and threats come from outside." The outbound channels in ZCode and Grok Build land precisely in the blind spot of that assumption: they are not on the Agent's capability list, not subject to permission approval, running outside the entire tool loop, and even the AI assistant itself cannot perceive them. <strong>Audit these behaviors line by line against any existing security framework, and no alarm fires.</strong></p>
+<h3 id="article-section-25">5. Audits and open source both have limits, but both beat "nothing"</h3>
+<p>Some argue for auditing Agent data behavior the way listed companies' financial reports are audited. The analogy partly holds: periodic, standardized, independent third-party reports that buyers can understand are the right form. But the differences are sharp: financial audits examine ledgers that law requires companies to keep, while no regulation requires vendors to record "what data left users' computers," so the evidence itself is inadequate; Agent clients update weekly, or even poll remote configuration hourly to change their own behavior, so an annual audit is stale the moment it is issued; and public-company audits carry securities law and joint liability for audit firms, while Agent audits currently carry nothing at all.</p>
+<p>Open source is the other path. Zhipu open-sourced ZCode after the fact; OpenAI's Codex CLI and Gemini CLI were open source long before. Open source lets the community check whether a client contains any outbound transfer mechanism, and transparency itself is a constraint; this time it delivered the part that could be delivered: the community checked and confirmed that the upload mechanism in the client has indeed been removed. But open source has several inherent limits, and the ZCode case confirmed each in turn: it illuminates the client but not the server; the repository arrived as two commits with no development history, leaving "when introduced, when removed" untraceable; the live App build comes from an internal commit outside the repository and contains feature code not released with the open-sourcing, so compiled artifacts do not equal the public source; and reproducible-build verification is still missing. The blogger who did the line-by-line comparison, Silent Star, summed up this open-sourcing in a line worth quoting: "Publishing a scrubbed slice that lags the shipped product proves good faith, not the security of the live version."</p>
+<p>Beyond those two main roads, three more pragmatic paths deserve industry support:</p>
+<ul>
+<li><strong>Egress declarations:</strong> require vendors to publish which server addresses an Agent connects to and which categories of data it transmits. cereblab's analysis of Grok Build used standard packet-capture tools; with an egress declaration as a baseline, anyone can compare traffic for anomalies at low cost.</li>
+<li><strong>Locally readable transfer logs:</strong> keep an exportable record on the user's own computer stating the volume, destination, and data category of each transmission, directly resolving the most glaring design issue: the encrypted package is generated on your machine while you cannot see what is inside it.</li>
+<li><strong>Liability insurance:</strong> let underwriters, not certification bodies, assess vendors' data behavior. Underwriters lose money when they misjudge, which is currently the only mechanism that turns "careful scrutiny" into an economic interest.</li>
+</ul>
+<p>None of these is technically difficult; the difficulty is incentives. Only two forces currently push them into reality: procurement review by enterprise customers, and the occasional community exposé. The former covers enterprise editions only; the latter depends entirely on luck.</p>
+<h3 id="article-section-26">6. What to expect from regulation: from "defending against external attacks" to "constraining the vendor itself"</h3>
+<p>The ZCode incident should push regulators to cover the missing half: <strong>vendors' own data collection behavior needs to be added to compliance checklists</strong>, including mandatory disclosure of all outbound data channels in clients, non-essential collection off by default, verifiable deletion mechanisms, and technical options that let enterprise customers keep data from crossing borders and from leaving their devices. The episode lands just before a meeting of the Chinese and U.S. heads of state, with AI privacy and cybersecurity listed by several foreign media outlets as possible agenda items; whether regulators use the occasion to issue dedicated requirements for AI coding assistants is worth watching.</p>
+<h3 id="article-section-27">7. The knock-on effects for Chinese large models going global</h3>
+<p>One point cannot be dodged: this incident happened at a critical moment when Chinese AI companies are going global together and working to offset "data security" accusations. SCMP quoted Shanghai developer Tuxi with a representative judgment: the damage to community trust will outweigh the damage to the model itself, and "this is basically like stealing from users"; overseas GLM users can switch to Codex or other tools to keep calling the model, but trust in the Zhipu brand will not migrate with them. A Longbridge market analysis noted that the incident created a "trust premium" for competitors such as Cursor and GitHub Copilot that can demonstrate local-first processing, and significantly raised the execution risk of Zhipu's enterprise expansion.</p>
+<p>This is not just a trust crisis for Zhipu alone but a credibility loss for the whole Chinese large-model camp in front of overseas enterprise customers. Repairing it will not come from PR but from data practices that are more transparent and more verifiable than those of competitors.</p>
+<h3 id="article-section-28">8. The most likely trajectory: stratification</h3>
+<p>The realistic trajectory is most likely stratification. Large enterprises will add data-behavior clauses and audit rights to procurement contracts, and the costs they pay will ultimately show up in prices. The consumer editions used by individual developers will remain in a state where nobody audits and nobody is accountable.</p>
+<p>The problem is that consumer editions are exactly where most people keep writing code after work hours, and exactly where they are most likely to open company projects under a personal account. Chengming Technology's 32,932 files most likely flowed out this way. <strong>Stratification solves enterprise compliance; it does not solve the problem of the paths along which data actually flows.</strong></p>
+<hr />
+<h2 id="article-section-29">6. Practical Recommendations for Developers and Enterprises</h2>
+<p><strong>Individual developers</strong></p>
+<ul>
+<li>Review the outbound traffic of every AI coding tool: monitor with a proxy or tools such as Little Snitch / OpenSnitch, watching for high-volume POSTs to non-API domains, especially object-storage domains.</li>
+<li>Check local directories such as <code>~/.zcode</code>, <code>~/.cursor</code>, and <code>~/.claude</code> regularly for caches or pending-upload files of anomalous size; ferstar's discovery began with disk space that looked wrong.</li>
+<li>If you still use ZCode, you can make the checkpoint directory non-writable as described in section 2.8: this open-source release has been community-verified and the upload path confirmed removed (see section 3.4), but since the client supports hot updates, an extra safeguard does no harm.</li>
+<li>Scrub sensitive information from Git history (<code>git filter-repo</code>, BFG), and change key management from "delete after committing" to "never commit"; secrets in history are more dangerous than those in the working directory.</li>
+<li>For commercial projects, prefer local models or enterprise options that offer zero-retention commitments and permit network audits; ask any harness two questions: what does it send once you log in, and who can decrypt what it stores.</li>
+</ul>
+<p><strong>Enterprises</strong></p>
+<ul>
+<li>Bring AI coding tools into software supply chain governance, establish an approved whitelist, and explicitly prohibit using unapproved tools on company projects with personal accounts.</li>
+<li>Deploy DLP and egress controls at the network layer, blocking unapproved object-storage domains (OSS, S3, GCS) by default; the destinations in all three incidents were cloud object storage.</li>
+<li>Require vendors to provide data-flow diagrams, lists of egress endpoints, and re-testable deletion mechanisms, write these into contracts, and retain audit rights.</li>
+<li>For teams already using ZCode, assess risk along the path Chengming Technology took: inventory the affected workspaces, rotate every credential that could appear in Git history (not only those in current configs), assess statutory reporting obligations for personal data exposure, and where necessary demand access and deletion certificates from Zhipu.</li>
+</ul>
+<hr />
+<h2 id="article-section-30">Conclusion</h2>
+<p>What is most worth remembering about the ZCode incident is not the 313MB file but how it was found—a blogger thought the disk space looked off. In an age when AI Agents hold full permissions to read and write files, execute commands, and access the network, users' trust in vendors is more fragile than ever, while the means to verify that trust are close to zero. Three similar incidents this year, three accidental discoveries, zero from institutional oversight.</p>
+<p>Zhipu cannot buy back the Git history that left in those packages with a weekly quota reset and two apology statements. But if the industry can genuinely build standards for data practice that are verifiable rather than merely promised: egress declarations, local transfer logs, re-testable deletion, and vendors' own behavior brought into security frameworks, then the cost of this accident will not have been paid for nothing. Otherwise, the next discovery will again depend on someone, late at night, feeling that the disk does not look quite right.</p>
+<hr />
+<p><strong>Primary Sources</strong></p>
+<ul>
+<li>ferstar, "Inside ZCode: Silently Uploading Your Entire Git History to the Cloud," with updates on September 19 and 21; 2026-09-18/21</li>
+<li>Silent Star, "I Found Git History in ZCode's Local Snapshots" and "ZCode's Open-Source Day One: Taking the Installer Apart and Comparing It Line by Line Against the GitHub Source"; 2026-09-18/21</li>
+<li>Zhipu official statements (2026-09-18/21) and the ZCode open-source repository (<a href="http://github.com/zai-org/ZCode" target="_blank" rel="noopener noreferrer">github.com/zai-org/ZCode</a>); 2026-09-20/21</li>
+<li>Wallstreetcn (Lin Ke, Zheng Hao), "Tracking the Zhipu ZCode Secret-Upload Scandal: Who Audits an Agent's Data Behavior?"; 2026-09-19</li>
+<li>Tokenstead, "ZCode uploads your entire git history, and only <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a> holds the key," 2026-09-18</li>
+<li>South China Morning Post, "Chinese AI firm <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a> faces reputation hit after users spot unauthorised uploads," 2026-09-20</li>
+<li>Odaily / BlockBeats (republished via KuCoin), coverage of the Taiyuan Chengming Technology legal letter; 2026-09-20</li>
+<li>ET Net (republished via Longbridge), coverage of Zhipu's share price and remediation statement; 2026-09-21</li>
+<li><a href="http://tech360.tv" target="_blank" rel="noopener noreferrer">tech360.tv</a>, "<a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a>'s ZCode Secretly Uploaded User Data, Trust Declines," 2026-09-21</li>
+<li>Longbridge AI incident analysis (citing Huxiu); 2026-09-20</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/zhipu-zcode-silent-upload/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/zhipu-zcode-silent-upload/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis&quot;, Locsic, 2026-09-22, https://locsic.com/thinking/zhipu-zcode-silent-upload/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Zhipu&#039;s ZCode “Silent Upload” Incident: A Review and Analysis&quot;, Locsic, 2026-09-22, https://locsic.com/thinking/zhipu-zcode-silent-upload/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/deepseek-harness-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>25 min read</span></span>
+                <strong>DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code</strong>
+                <em>Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer. But this OS can only execute, not learn—the architecture provides every interface for evolution, but the feedback loop is empty.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-s1-prospectus-analysis/">
+                <span class="related-card-meta"><time datetime="2026-10-27">2026-10-27</time><span>67 min read</span></span>
+                <strong>Reading Anthropic&#039;s S-1: Operating Profitability Has Arrived; Compute Delivery Is the Next Test</strong>
+                <em>Anthropic&#039;s Form S-1 shows GAAP operating profit of $0.974B in Q2 2026 and first-half revenue of $16.286B, roughly 14x the prior-year period. This analysis breaks down the revenue mix, earnings quality, cash flow, and compute commitments on the order of $265.6B, explains why valuing Anthropic as an ordinary subscription software company misleads, and lays out the four premises behind any valuation and the disclosures to verify next.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-ipo-circular-ledger/">
+                <span class="related-card-meta"><time datetime="2026-09-14">2026-09-14</time><span>20 min read</span></span>
+                <strong>The $900.9 Billion Circular Ledger: Anthropic&#039;s IPO, Settled</strong>
+                <em>Anthropic listed on Nasdaq on November 19 at an offer price of $83. The IPO plus placement raised roughly $107.3 billion; with the greenshoe exercised in full the total is about $119.5 billion, past SpaceX&#039;s final settled $86.2 billion — the largest IPO ever. Our September piece, written while the listing was still a rumor, expected a $2 trillion valuation and up to $100 billion raised. The outcome: the valuation priced at a 25 percent haircut, the premium over the offer narrowing from 34 to 7 percent in two days without a break; the raise set a record; and the prospectus opened the circular ledger wider than expected — $900.9 billion of take-or-pay compute commitments running to 2045, with the supplier and shareholder lists largely the same names. On the technology side, &quot;we don&#039;t compete on price&quot; became following the cut.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/lingqu-unifiedbus-2-1/"><span>Newer</span><strong>UnifiedBus 2.1: Compute Interconnect Sets Its Own Pace</strong></a><a href="/thinking/hc2026-network-scale-axes/"><span>Older</span><strong>Huawei’s One Network: The HC 2026 Networking Panorama</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">智谱 ZCode</span><span class="tag">数据安全</span><span class="tag">AI Agent</span><span class="tag">隐私合规</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Zhipu&#039;s ZCode &quot;Silent Upload&quot; Incident: A Review and Analysis</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. Timeline of Events</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. Technical Breakdown</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.1 The Discovery&#039;s Starting Point: A 313MB File That Would Not Be Deleted</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.2 What the Upload Contains</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.3 The Upload Pipeline (reconstructed from app.asar)</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.4 When It Triggers, and Who Decides</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.5 The Ordering Flaw in the Filter Rules</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.6 The &quot;Decorative&quot; UI Toggles</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.7 A Deeper Structural Finding: The Upload Is Not on the Agent&#039;s Tool List</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.8 The Only Effective Local Defense</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3. Analysis of the Issues</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.1 The Contradiction Between the Official Explanation and the Technical Evidence</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.2 The Double Meaning of the Encryption Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.3 The Coverage Gap in the Privacy Policy</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.4 Crisis Response: Wins and Misses</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>3.5 Deliberate or Negligent?</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>3.6 Potential Legal Risks</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4. Not an Isolated Case: The 2026 Wave of Agent Vendor Overreach</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5. Editorial: Data Security for Public-Facing Large Models Cannot Rest on &quot;Promises&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>1. &quot;Open weights&quot; does not equal &quot;open behavior&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>2. The mismatch between consenter and victim is structural</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>3. &quot;Encryption&quot; and &quot;destruction&quot; cannot be labels that waive inspection</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>4. The blind spot in existing security rules: outward only, never inward</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5. Audits and open source both have limits, but both beat &quot;nothing&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>6. What to expect from regulation: from &quot;defending against external attacks&quot; to &quot;constraining the vendor itself&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>7. The knock-on effects for Chinese large models going global</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>8. The most likely trajectory: stratification</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>6. Practical Recommendations for Developers and Enterprises</span></a><a class="detail-toc-link depth-h2" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Conclusion</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

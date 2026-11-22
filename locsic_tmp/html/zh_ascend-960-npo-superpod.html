@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>昇腾 960：制程不动，算力翻倍 — Locsic</title>
+  <meta name="description" content="制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="昇腾 960：制程不动，算力翻倍 — Locsic" />
+  <meta property="og:description" content="制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ascend-960-npo-superpod/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ascend-960-npo-superpod/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 芯片" />
+  <meta property="article:tag" content="华为昇腾" />
+  <meta property="article:tag" content="超节点" />
+  <meta property="article:tag" content="光互联" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="昇腾 960：制程不动，算力翻倍 — Locsic" />
+  <meta name="twitter:description" content="制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ascend-960-npo-superpod/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ascend-960-npo-superpod/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ascend-960-npo-superpod/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ascend-960-npo-superpod/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ascend-960-npo-superpod/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ascend-960-npo-superpod/"},"headline":"昇腾 960：制程不动，算力翻倍","description":"制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。","image":["https://locsic.com/media/articles/ascend-960-npo-superpod/cover-site.png","https://locsic.com/media/articles/ascend-960-npo-superpod/fig1-spec-evolution.png","https://locsic.com/media/articles/ascend-960-npo-superpod/fig2-single-card-compare.png","https://locsic.com/media/articles/ascend-960-npo-superpod/fig3-hione-replacement.png","https://locsic.com/media/articles/ascend-960-npo-superpod/fig4-granularity-mfu.png","https://locsic.com/media/articles/ascend-960-npo-superpod/fig5-16k-rebucket.png"],"inLanguage":"zh-CN","keywords":"AI 芯片, 华为昇腾, 超节点, 光互联, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://flopper.io/","https://baijiahao.baidu.com/s?id=1866887647149058135","https://www.nvidia.com/zh-tw/data-center/vera-rubin-nvl72/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ascend-960-npo-superpod/","datePublished":"2026-09-17T15:32:18.669Z","dateModified":"2026-09-18T04:20:26.550Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"昇腾 960：制程不动，算力翻倍","item":"https://locsic.com/zh/thinking/ascend-960-npo-superpod/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ascend-960-npo-superpod/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ascend-960-npo-superpod/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ascend-960-npo-superpod/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">昇腾 960：制程不动，算力翻倍</h1>
+        <p class="detail-summary js-detail-summary">制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-17</span><span>思考</span><span>31 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="861c784f9fc066f9725ef51f4e09a383d47e39a18fc9a9d01524835571338fc0"><figure class="detail-cover"><img src="/media/articles/ascend-960-npo-superpod/cover-site.png" alt="昇腾 960：制程不动，算力翻倍（主图）" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-e6ff6241bb0f70d1-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-e6ff6241bb0f70d1-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-e6ff6241bb0f70d1-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>9 月 17 日上午，上海，第十一届华为全联接大会开幕。轮值董事长汪涛在主题演讲里交出了三层数字：昇腾 960 芯片研发进度超出预期，960DT 将于 2027 年第一季度推出，比一年前公布的路线图提前三个季度；昇腾 960 超节点单套 4096 卡，是业界第一个把近封装光学（NPO）引入超节点的系统；每套系统用 5500 颗自研 Hi-ONE 光引擎，替代原本需要的 4.8 万颗 800G 可插拔光模块。</p>
+<p>制程没有变化。徐直军去年在同一个场合说过前提：基于中国可获得的芯片制造工艺。华为没有新的光刻机红利，一年一代、每代算力翻倍的承诺，靠的不是制程推进。芯片内部的折叠堆叠（韬定律）与系统侧的三层杠杆，构成同一个前提下的两条路线。这篇文章拆解的是翻倍的杠杆究竟放在哪里。答案分三层：单卡把封装和内存换成自研的，超节点把互联换成光引擎，集群把通信开销从时间表里挤出去。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-960-npo-superpod/fig1-spec-evolution.png" alt="昇腾单卡规格演进：910C 到 970 的 FP4 算力翻倍阶梯与内存互联配置" loading="lazy" decoding="async" width="2550" height="1555" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-3047ac08c73a077f-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-3047ac08c73a077f-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-3047ac08c73a077f-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/fig1-spec-evolution.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>昇腾单卡规格演进：910C 到 970 的 FP4 算力翻倍阶梯与内存互联配置</figcaption></figure>
+<h2 id="article-section-1">单卡 960：翻倍第一次来自封装，不是制程</h2>
+<p>先看官方路线图给出的数字。相对 950 系列，昇腾 960 在算力、内存容量、内存访问带宽、互联端口数上全面翻倍：FP8 算力 2 PFLOPS，FP4 算力 4 PFLOPS；内存 288GB，访问带宽 9.6TB/s；互联带宽 2.2TB/s，40 个互联端口。同时新增自研的 HiF4 四位精度格式，华为称之为业界最优的 4bit 推理精度实现（尚无第三方复现）。</p>
+<p>实现方式的变化最大：950 系列是两颗 die 通过高带宽总线直连、操作系统层面呈现为单一设备的双 die UMA（统一内存访问）架构。960 则走向 chiplet 化的多 die 封装，第三方规格库 <a href="http://Flopper.io" target="_blank" rel="noopener noreferrer">Flopper.io</a> 将其标注为达芬奇 v4（华为自研 NPU 架构的第四代）的首次 chiplet 设计，该标注非官方。芯片级算力翻倍不再依赖晶体管密度，而是依赖封装内 die 数量的增加。这与 NVIDIA 从 Hopper 单片转向 Blackwell 双 reticle die（两枚接近光罩尺寸上限的芯片）的路径同构，只是华为晚了一代，且受制于中国大陆可获得的工艺节点（产业链专家会议纪要称 950 与 960 停留在 N+2 节点，970 代才迁移 N+3，非官方信息）。</p>
+<p>内存是单卡层面更大的动作。从 950PR 的 HiBL 1.0（128GB、1.6TB/s）和 950DT 的 HiZQ 2.0（144GB、4TB/s）起步，华为自研 HBM 已经完成两代迭代；960 的 288GB、9.6TB/s，容量与带宽同时翻倍，自研内存栈承担了算力翻倍的内存侧压力。在美光预计存储供需失衡要延续到 2028 年之后、HBM 供应紧张的市场环境下，这条自研路线同时解决供给与成本两个问题。</p>
+<p>与同期 NVIDIA 产品对照，差距依然清晰。GB300 的 FP4 算力是 15 PFLOPS，960 是 4 PFLOPS，前者是后者的 3.75 倍；已经于 2026 年 6 月进入全面量产的 Rubin 单封装 50 PFLOPS FP4，差距扩大到 12.5 倍。但内存一项是另一幅图景：960 的 288GB 容量与 GB300、Rubin 持平，9.6TB/s 的带宽超过 GB300 的 8TB/s，落后 Rubin 的 19.2TB/s。华为单卡不追平算力，用容量与带宽把模型装进来、喂得动，把算力差距交给系统层去补。这是 950 一代已经验证过的取舍，960 延续并加倍。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-960-npo-superpod/fig2-single-card-compare.png" alt="960 与 GB300、Rubin 的单卡对位：算力点阵对比与内存容量持平" loading="lazy" decoding="async" width="2550" height="1665" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-7ab0f6861724a663-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-7ab0f6861724a663-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-7ab0f6861724a663-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/fig2-single-card-compare.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>960 与 GB300、Rubin 的单卡对位：算力点阵对比与内存容量持平</figcaption></figure>
+<h2 id="article-section-2">4096 卡一台计算机：光互联搬进机箱的三笔账</h2>
+<p>昇腾 960 超节点的商用单元是 4096 卡，最大提供 8 EFLOPS FP8 算力与 1PB HBM，往返时延最低 2 微秒，官方定位是支撑 10 万亿参数模型的训练与推理。作为对照，950 超节点的商用单元是 1024 卡。一年时间里，商用粒度涨到四倍。HC 2025 路线图上的 15,488 卡满配形态（30 EF FP8、4.46PB 内存）仍是设计上限；两组数字并存，讨论的层级不同。</p>
+<p>粒度涨到四倍后的第一约束是互联。铜互联在 950 的 1024 卡规模已接近工程极限，SerDes（串行器/解串器）速率继续提升时电传输距离缩短、线缆体积膨胀，4096 卡需要把光引擎推进到封装近旁；华为把这一代的互连取向概括为「近铜远光」。这就是 Hi-ONE 的位置：海思光电的高密光引擎平台，单通道 200G、单引擎传输容量 7.2T；华为称其为业界首个量产的 NPO 产品，也是唯一实现内置光源的方案。</p>
+<p>第一笔账是数量与功耗。5500 颗 7.2T 引擎承接的带宽，原本需要 4.8 万颗 800G 可插拔光模块，器件数量压缩到约九分之一，系统功耗降低超过 550 千瓦，无故障运行时间翻倍，系统可用度 99.8%。按单颗引擎算，Hi-ONE 一颗约顶九颗 800G 模块，激光器数量减少约 88%，占用面积与功耗也大幅下降（海思光电披露）。</p>
+<p>第二笔账是技术路线的取舍。业界主流光互联把大功率光源外置，用保偏光纤耦合进硅光引擎，理由是光源高温衰减与可靠性难控。海思把 InP（磷化铟）高功率光源直接做进引擎，选用铝量子阱材料改善高温载流子限制，实测 10000 小时功率变化控制在正负 10% 以内，优于行业正负 20% 的通行要求。配合 WDM（波分复用）架构，36 发 36 收压缩为 18 加 18 根光纤。去 DSP（数字信号处理）的线性驱动方案让传输时延从 110 纳秒降到 10 纳秒量级（海思光电披露）。集成 StarSensor 星云智检，把光链路故障定位做到分钟级检测、厘米级精度，针对的正是智算集群里光链路故障引发的业务闪断。</p>
+<p>第三笔账是 NPO 对 CPO（共封装光学）的替换逻辑。业界此前多把 NPO 视为通往 CPO 的过渡形态。CPO 把光学器件与交换芯片封在同一基板，集成度最高，但光引擎故障后无法单独更换。NPO 将光引擎独立封装部署在芯片附近，保留可插拔、可维护的特性。华为选 NPO，是在良率、功耗与运维成本之间取平衡。对一套 4096 卡、含 5500 颗光引擎的系统，可维护性直接决定规模能否成立。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-960-npo-superpod/fig3-hione-replacement.png" alt="Hi-ONE 光引擎替代 48,000 颗 800G 光模块：器件数量压到约九分之一" loading="lazy" decoding="async" width="2550" height="1190" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-852f290151428b22-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-852f290151428b22-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-852f290151428b22-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/fig3-hione-replacement.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Hi-ONE 光引擎替代 48,000 颗 800G 光模块：器件数量压到约九分之一</figcaption></figure>
+<h2 id="article-section-3">集群经济学：通信超四成训练时间，用拓扑圈进超节点</h2>
+<p>单卡与超节点之上，960 这一代把集群层面的账也算清楚了。华为马尔科夫实验室的仿真显示：由 4K 卡超节点组成的 10 万卡集群，相比 8 卡服务器组成的 10 万卡集群，模型浮点算力利用率（MFU）提升到 2.75 倍。传统服务器架构下，集群内通信消耗超过训练时间的 40%。2.75 倍来自拓扑：MoE 模型的专家并行通信全部被圈进超节点的 2 微秒时延域内。再往上，多个超节点还能通过灵衢或 RoCE 组网：华为给出的最大集群规模是 51.2 万卡，结合多轨道拓扑可扩展到 100 万卡。需求侧的锚同场给出：汪涛判断到 2030 年大模型参数规模或达 100 万亿以上——960 按支撑 10 万亿参数训练与推理设计，等于超前一个量级备货。</p>
+<p>这套经济学的配套件在同一场发布里就位。鲲鹏超节点升级到最大 4096 节点、256TB 统一内存池，与智算超节点构成免协议转换的平等互联；OceanStor M900 以灵衢（华为自研的互联协议）直连的方式提供 PB 级 KV 缓存层，用混合介质与优化 Retention 算法把 SSD 读写寿命提升到 16 倍，面向 Agent 长序列推理的多层 KV 缓存架构。权重在超节点内存里，KV 状态下沉到存储层，通信留在光域内，三种介质各司其职。</p>
+<p>落一个具体例子。彭博 9 月初报道，DeepSeek 计划在内蒙古建设的数据中心部署至少 16 万颗昇腾 950DT。按 1024 卡商用单元计算是 157 个超节点；若按 960 这代的 4096 卡粒度，同等规模对应约 39 个单元。部署粒度扩大到四倍，单元间交互从模型内通信退化为请求路由，每个单元都是一台完整承载模型的计算机。这对以副本自治为设计原则的推理集群是结构性利好。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-960-npo-superpod/fig4-granularity-mfu.png" alt="超节点部署粒度从 1024 卡扩到 4096 卡，MFU 提升到 2.75 倍" loading="lazy" decoding="async" width="2550" height="1285" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-4e8e9a49f5e5476d-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-4e8e9a49f5e5476d-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-4e8e9a49f5e5476d-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/fig4-granularity-mfu.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>超节点部署粒度从 1024 卡扩到 4096 卡，MFU 提升到 2.75 倍</figcaption></figure>
+<h2 id="article-section-4">软件栈不是从 960 开始的：950 交出的成绩单</h2>
+<p>判断 960 的生态起点，要看 950 这一年发生了什么。</p>
+<p>DeepSeek V4 是分水岭。发布当天实现 Day 0 完整推理支持的软件栈有两个：CUDA 和华为 CANN。SemiAnalysis 对 950DT 运行 DeepSeek V4-Flash 的 trace 级拆解（经媒体转述）显示，CANN 在 16 路专家并行部署中做到了三层执行重叠：计算与集合通信重叠、共享专家计算隐藏在路由专家之下、索引与压缩操作相互重叠。这是指令调度层面的工程能力，已经超出"能跑"层面的适配。V4 从架构设计阶段就与昇腾协同：注意力机制、MoE 量化方案、专家并行通信设计都考虑了昇腾硬件的执行路径。模型与芯片的联合定义，首次在国产体系中形成大规模实例。</p>
+<p>存量的底数同日更新：汪涛披露昇腾 910C 超节点已部署超 1000 套——上一代超节点跑出的装机存量，是 960 商用粒度再扩四倍的现实起点。市场给出的信号更直接：字节锁定约一半 950 系列产能，阿里、腾讯跟进数十万颗。中国移动启动超节点设备集采，规模 6208 卡（776 套计算节点）。9 月 10 日，彭博商业周刊援引知情人士报道称，受 HBM 成本推动，昇腾 950DT 的价格在过去三个月上涨约六成，至 25 万元人民币。涨价是供给瓶颈的证据，也是需求过热的证据。DeepSeek 官方在 V4-Pro 降价至四分之一时预告：昇腾 950 超节点下半年批量上市后，Pro 价格还将大幅下调。推理成本与国产芯片供给挂钩的链条，已经可以在公开报价里直接观察。供给的交付形态也给出了日期：华为云 CEO 周跃峰 9 月 18 日在大会现场宣布，灵衢昇腾 950 智算集群服务 9 月 30 日国内商用、11 月 30 日面向海外。</p>
+<p>960 继承的就是这个起点：CANN 月活开发者 5200 以上，昇腾原生训练模型超过 40 个，openEuler 装机量超过 2000 万套。华为官方称之为国内唯一支持预训练的技术路线。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ascend-960-npo-superpod/fig5-16k-rebucket.png" alt="DeepSeek 16 万卡按 1024 与 4096 卡粒度重算：157 个超节点对约 39 个单元" loading="lazy" decoding="async" width="2550" height="1745" srcset="/media/articles/ascend-960-npo-superpod/image.locsic-67ff8edc61f24b14-640.webp 640w, /media/articles/ascend-960-npo-superpod/image.locsic-67ff8edc61f24b14-960.webp 960w, /media/articles/ascend-960-npo-superpod/image.locsic-67ff8edc61f24b14-1440.webp 1440w, /media/articles/ascend-960-npo-superpod/fig5-16k-rebucket.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>DeepSeek 16 万卡按 1024 与 4096 卡粒度重算：157 个超节点对约 39 个单元</figcaption></figure>
+<h2 id="article-section-5">2027 年的对位：错开半代的竞争</h2>
+<p>时间线上，960DT 的 2027 年第一季度，对位的不是 Rubin。同一场主题演讲把芯片节奏补齐到后三年：960PR 计划 2027 年三季度上市，比原计划提前一个季度；此后一年一代，昇腾 970、980 分别排到 2028、2029 年。整机是另一条时间线：Atlas 860 风冷、Atlas 960 液冷超节点分别计划在 2027 年二季度和三季度推出。Rubin 已于 2026 年 6 月进入全面量产，下半年开始在主要云厂商上柜。960 真正同场竞技的对象是 2027 年下半年的 Rubin Ultra NVL576（单封装四 die、约 100 PFLOPS FP4、1TB HBM4e、Kyber 机柜 600kW）。</p>
+<p>竞争结构是错位的。单卡层面，960 的 4 PFLOPS 对 Rubin Ultra 的约 100 PFLOPS，差距约 25 倍；系统层面，960 超节点的 4096 卡 scale-up 域对 NVL576 的 576 die，规模反过来约为其七倍。华为用系统域的规模换单卡的密度，两个数字都真实，取决于把哪一层当作比较的基准。这本质上是两种资源组织方式的竞争：一种把算力密度推到封装极限，一种把协同规模推到光互联极限。</p>
+<p>地缘边界给这场错位竞争划出了市场。国内市场因出口管制天然属于昇腾体系。海外，华为正探索马来西亚、埃及等市场，韩国渠道计划 2026 年四季度引入 950DT、950PR 与 Atlas 950 超节点（ETNews 报道）。摩根士丹利研报（经媒体转述）测算，中国 AI 芯片市场 2030 年将达 6460 亿元人民币。960 的主战场是推理需求暴增而 NVIDIA 供给受限的市场。</p>
+<h2 id="article-section-6">风险清单：产能、良率与未证明的训练</h2>
+<p>第一是自研 HBM 产能。950DT 三个月涨价约六成，说明瓶颈已经在供给端。自研 HBM 的产能爬坡决定 960 是纸面翻倍还是交付翻倍，这是整个路线图最硬的约束。</p>
+<p>第二是 NPO 良率与规模化的工程验证。硅光高通道引擎的制造公差敏感，Hi-ONE 现阶段以 MZ 调制器（马赫-曾德尔调制器）方案为主，微环等更高密度方案在路线图后段。5500 颗引擎的系统里，良率、耦合、维护任何一个环节的缺陷都会被乘以 5500。首个量产 NPO 的标签目前来自厂商自述，大规模现场数据尚未公开。</p>
+<p>第三是训练能力仍未证明。950 一代验证的是推理与 Decode 场景。国内前沿模型的训练仍高度依赖 NVIDIA 高端芯片（彭博等媒体报道）。960DT 的名字里有 Training，2027 年它能否在一个前沿级训练集群里承担主要训练负载，是这代芯片真正的考试。</p>
+<p>第四是两组互不一致的数字。960 超节点对 950 的性能提升，HC 2026 公布的是 10 万亿参数模型训练 2.3 倍、推理 2.5 倍。HC 2025 公布的是训练 3 倍、推理 4 倍以上。两组数字参照系不同，推测与「商用单元、满配」两种对比基准的差异有关，本文均予保留，待华为澄清。</p>
+<h2 id="article-section-7">总结与判断</h2>
+<p>本文拆解了昇腾 960 的三层结构：单卡靠 chiplet 封装与自研 HBM 完成翻倍，超节点靠 NPO 光引擎把商用粒度推到 4096 卡，集群靠拓扑设计把通信开销挤出训练时间。三层都不依赖制程推进，这是制程受限环境下算力增长方式的一次完整换轨。</p>
+<p>三个判断：</p>
+<p><strong>第一，960 是系统定义芯片路线的第一次完整兑现</strong>。所谓系统定义芯片，指芯片的规格与取舍从整机和集群的需求反推：先有系统需求，后有芯片规格。950 验证了软件栈与模型联合定义，960 把互联也纳入自研产品线（Hi-ONE、灵衢、M900）；这一代围绕超节点共开发 11 颗关键芯片，覆盖计算、互联与存储。芯片设计从系统拓扑反推。这个模式的上限落在自研 HBM 的产能曲线上。</p>
+<p><strong>第二，NPO 正在从过渡方案变成主路径</strong>。华为用首个量产 NPO 超节点表明，光进机箱在功耗、密度、运维三笔账上可以同时成立。NVIDIA 押注集成度更高的 CPO。2027 到 2028 年，超节点互联会分化成可维护与极限密度两条路线，选择哪条本质是运维经济学之争，而运维是华为三十多年联接生意的主场。</p>
+<p><strong>第三，中国推理算力的成本曲线开始独立于 NVIDIA 定价体系</strong>。950 已给出苗头：V4-Pro 降价至四分之一；在 Vercel AI Gateway 统计中，DeepSeek 的 token 份额从不足 1% 升至 17%（5 月），超过 OpenAI。960 超节点定型后，国产推理成本将与自研 HBM、NPO 光互联和电力成本挂钩，与 GPU 市价脱钩。这条曲线的斜率，2027 年由 950 超节点批量上市后的 DeepSeek Pro 定价直接给出。</p>
+<p>后续关注点：一，960DT 是否如期在 2027 年第一季度推出，960PR 三季度接续，提前后存在执行风险。二，950 超节点下半年批量上市后 DeepSeek Pro 的实际降价幅度，官方已预告。三，Hi-ONE 的代际演进与 NPO 标准化的产业扩散（OPEN NPO 多源协议、OIF 标准立项）。四，韩国市场 2026 年四季度首个海外超节点落地情况。五，15,488 卡满配形态的正式亮相时点。</p>
+<hr />
+<h2 id="article-section-8">信源</h2>
+<ul>
+<li>华为全联接大会 2025 徐直军主题演讲全文（华为官网，2025-09）；华为发布昇腾 960 超节点（华为官网，2026-09-17）及汪涛主题演讲现场报道（科创板日报、每日经济新闻、观察者网、中国科技网、东方财富网，2026-09-17）</li>
+<li>昇腾路线图补全与部署量（960PR 2027 年三季度、970/980 于 2028/2029 年一年一代、910C 超节点超 1000 套）：汪涛主题演讲报道（新京报贝壳财经、解放日报，2026-09-17/18）；2030 年大模型参数或达 100 万亿以上：汪涛主题演讲（通信世界，经百家号，2026-09-17）；灵衢昇腾 950 智算集群服务 9 月 30 日国内商用、11 月 30 日海外（华为云 CEO 周跃峰，新浪科技，2026-09-18）</li>
+<li>Reuters：Huawei to launch two new AI chips in 2027（2026-09-17）；昇腾 950DT 涨价报道（2026-09-10）</li>
+<li>彭博商业周刊：华为上调最先进 AI 芯片价格（昇腾 950DT 三个月约涨六成、至 25 万元）（2026-09-10，经新浪财经、微博转载）</li>
+<li>SCMP：Huawei unveils latest tech to boost AI power（2026-09-17）</li>
+<li>彭博（经 Newtalk、观察者网转述）：昇腾 960 展示预告、马来西亚与埃及市场、DeepSeek 内蒙古 16 万卡（2026-09）</li>
+<li>SemiAnalysis 昇腾 950DT 推理架构 trace 拆解（经 InfoQ、网易科技全文转述，2026）</li>
+<li>海思光电 Hi-ONE：IFOC 2025 发布（C114、讯石光通信网）、CIOE 2026 芯光论坛解读（simpletechtrend）、NPO 行业深度（慧博、同花顺财经）</li>
+<li>韬定律 V2 论文（何庭波，ChinaXiv:202605.00224v2）及本站解读<a href="/zh/thinking/tau-scaling-v2-production-evidence/" target="_blank" rel="noopener noreferrer">《韬定律 V2：从理论框架到生产级验证》</a>、<a href="https://locsic.com/zh/thinking/tao-law-v3-vs-geekerwan/" target="_blank" rel="noopener noreferrer">《折叠之后，芯片反而更冷》</a></li>
+<li>NVIDIA：Vera Rubin 全面量产（GTC Taipei at COMPUTEX，2026-06-01，黄仁勋宣布；<a href="https://baijiahao.baidu.com/s?id=1866887647149058135" target="_blank" rel="noopener noreferrer">https://baijiahao.baidu.com/s?id=1866887647149058135</a> ）；官网标注「正全面投入生產」（<a href="https://www.nvidia.com/zh-tw/data-center/vera-rubin-nvl72/" target="_blank" rel="noopener noreferrer">https://www.nvidia.com/zh-tw/data-center/vera-rubin-nvl72/</a> ）</li>
+<li>NVIDIA Rubin 规格：NVIDIA 官网 Vera Rubin NVL72 规格页；CES 2026 公开信息（36氪、wccftech、vrlatech 等）；Rubin Ultra：雪球、百度百科（2026）</li>
+<li>Convequity、<a href="http://Flopper.io" target="_blank" rel="noopener noreferrer">Flopper.io</a>、ETNews、摩根士丹利研报（经媒体转述）</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ascend-960-npo-superpod/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ascend-960-npo-superpod/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《昇腾 960：制程不动，算力翻倍》，Locsic，2026-09-17，https://locsic.com/zh/thinking/ascend-960-npo-superpod/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《昇腾 960：制程不动，算力翻倍》，Locsic，2026-09-17，https://locsic.com/zh/thinking/ascend-960-npo-superpod/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-2-1/">
+                <span class="related-card-meta"><time datetime="2026-09-22">2026-09-22</time><span>52 分钟阅读</span></span>
+                <strong>灵衢 2.1：计算互联自己定速率</strong>
+                <em>华为全联接大会 2026 次日，《灵衢基础规范 2.1》以 586 页发布：三档新速率、可靠重路由、融合写事务、24 位 CNA，共 12 类修订；同场还落下兼容测试规范与首个第三方芯片时间表。本文拆解 2.1 对 2.0 的延续与边界，读两条信号：计算互联开始自己定速率节奏；灵衢生态第一次有了走出华为围墙的时间线。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 分钟阅读</span></span>
+                <strong>AMD Helios 超节点拆解：用以太网做 Scale-Up，能不能撼动 NVLink 的城墙？</strong>
+                <em>AMD 用 Helios 机架级 AI 平台第一次在超节点尺度上正面叫板 NVIDIA。72 颗 MI455X、UALoE 以太网 scale-up、Anthropic 2GW 大单。UALoE、EthLink、NVLink 三条 scale-up 协议路线的深度对比。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 分钟阅读</span></span>
+                <strong>让 Linux 理解超节点：灵衢内核层的技术解剖</strong>
+                <em>灵衢（UnifiedBus）超节点选择在 Linux 内核里植入系统性改动：独立总线类型、跨节点地址翻译、统一内存管理、URMA 通信原语。本文逐模块解剖内核层，对比 NVIDIA 的拼接路线，反推 32 条功能需求规格。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/tao-law-v3-vs-geekerwan/">
+                <span class="related-card-meta"><time datetime="2026-09-15">2026-09-15</time><span>39 分钟阅读</span></span>
+                <strong>折叠之后，芯片反而更冷：韬定律 V3 论文解读与麒麟 9050 Pro 实测对照</strong>
+                <em>逻辑折叠把晶体管密度提高 55%，直觉上芯片应该更热更耗电。华为韬定律第三篇论文以《华为的 τ 芯片本该熔化吗？》为题正面作答：大型 AI 集群八成以上的能耗花在数据搬运上，手机系统级芯片只是程度稍轻；折叠缩短导线、以翻倍规模换电压，等性能下 NPU（神经网络处理器）功耗反降 66%、功率密度降 73%。本文完整展开论文的论证思路——两笔功耗账、功耗随供电电压的平方下降而降低的机制、散热论证的指标转换，并以极客湾 Mate XT2 实测逐条对账：三组对上（单核提升几乎等于频率提升、多核能效曲线与联发科天玑 9400 处于同一梯队、NPU 实测 67.7 对论文 70 TOPS（每秒 70 万亿次运算））与一个缺口（发布会 142% 对论文 42%），三个判断给出最终检验的日程：全速档 9050 Pro Max 与 2027 年二代折叠。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/glm-inference-infrastructure/"><span>上一篇</span><strong>模型优化系统，系统运行模型：GLM 的十万卡推理基建是如何建成的</strong></a><a href="/zh/thinking/moe-in-a-box-hbf-memory-provisioning/"><span>下一篇</span><strong>一台机器放下万亿参数：HBF 与内存供给的三个旋钮</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 芯片</span><span class="tag">华为昇腾</span><span class="tag">超节点</span><span class="tag">光互联</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>单卡 960：翻倍第一次来自封装，不是制程</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>4096 卡一台计算机：光互联搬进机箱的三笔账</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>集群经济学：通信超四成训练时间，用拓扑圈进超节点</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>软件栈不是从 960 开始的：950 交出的成绩单</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2027 年的对位：错开半代的竞争</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>风险清单：产能、良率与未证明的训练</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>总结与判断</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>信源</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

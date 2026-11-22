@@ -1,0 +1,431 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy — Locsic</title>
+  <meta name="description" content="Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore. Opening: 500GB vs 80GB — Where Does the Gap Go? Three…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy — Locsic" />
+  <meta property="og:description" content="Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore. Opening: 500GB vs 80GB — Where Does the Gap Go? Three…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/kv-cache-storage-tier-revolution/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig1-memory-hierarchy.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="KV Cache" />
+  <meta property="article:tag" content="storage" />
+  <meta property="article:tag" content="HBM" />
+  <meta property="article:tag" content="SSD" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy — Locsic" />
+  <meta name="twitter:description" content="Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore. Opening: 500GB vs 80GB — Where Does the Gap Go? Three…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig1-memory-hierarchy.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/kv-cache-storage-tier-revolution/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kv-cache-storage-tier-revolution/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kv-cache-storage-tier-revolution/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kv-cache-storage-tier-revolution/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/kv-cache-storage-tier-revolution/"},"headline":"When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy","description":"Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore. Opening: 500GB vs 80GB — Where Does the Gap Go? Three…","image":["https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig1-memory-hierarchy.png","https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig2-cmx-architecture.png","https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig3-pipeline.png","https://locsic.com/media/articles/kv-cache-storage-tier-revolution/fig4-cost-comparison.png"],"inLanguage":"en","keywords":"AI, KV Cache, storage, HBM, SSD, inference, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/kv-cache-storage-tier-revolution/","datePublished":"2026-06-14T13:48:57.824Z","dateModified":"2026-06-14T13:48:57.824Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy","item":"https://locsic.com/thinking/kv-cache-storage-tier-revolution/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/kv-cache-storage-tier-revolution/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kv-cache-storage-tier-revolution/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kv-cache-storage-tier-revolution/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</h1>
+        <p class="detail-summary js-detail-summary">Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-14</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="3f941ccb4b9d3044356f1217d2f5f7ff621ef9f2ec3842c14c758577f9c75f0e"><h2 id="article-section-1">Opening: 500GB vs 80GB — Where Does the Gap Go?</h2>
+<p>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</p>
+<p>GLM-5.2, Claude Fable 5, DeepSeek V4 — the leading large language models now all support 1-million-token contexts. A single inference request with a full 1M-token context demands roughly 500GB of KV Cache (the intermediate data that stores "already-processed context" during LLM inference). An NVIDIA H100 has 80GB of HBM. Even an 8-GPU node, with 640GB of HBM total, leaves less than 300GB for KV Cache after model weights — not enough to serve a single request.</p>
+<p>Now imagine 100 users firing long-context requests simultaneously. That's 50TB — a rack's worth of memory in any data center.</p>
+<p>How do you fill a 50TB KV Cache gap?</p>
+<p>What follows examines four directions in turn: how far model architecture can compress KV Cache, how efficiently inference engines can use GPU memory, how large distributed systems can pool that cache, and — once all three paths are exhausted — where the remaining gap lands. Each step narrows the shortfall. But each narrowing reveals a structural problem underneath.</p>
+<hr />
+<h2 id="article-section-2">Chapter 1: How Much Can Compression Save? — The Model Architecture Layer</h2>
+<p>First, understand why KV Cache balloons.</p>
+<p>LLM inference runs in two phases. The prefill phase processes all input tokens and generates the initial KV Cache. The decode phase generates output tokens one at a time, and each step must read the KV Cache from all previous tokens. This data isn't a temporary variable — it's live state that must remain accessible throughout the entire generation.</p>
+<p>Take Llama-2-7B. The model weights are ~14GB (FP16), but each token processed grows the KV Cache by ~512KB. Fill the 8K context window and a single request's KV Cache hits 4GB — 28% of the model weights. Stretch the context to 1M tokens and KV Cache becomes a 500GB monster. Model weights are fixed; KV Cache grows linearly with context. That asymmetry is the crux of the problem.</p>
+<p>Before discussing how to store all this data, we need to see the current storage hierarchy clearly:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-storage-tier-revolution/fig1-memory-hierarchy.png" alt="Storage hierarchy pyramid: HBM → DRAM → G3.5 → NVMe → HDD" loading="lazy" decoding="async" width="2040" height="1182" srcset="/media/articles/kv-cache-storage-tier-revolution/image.locsic-d2b90dee62431828-640.webp 640w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-d2b90dee62431828-960.webp 960w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-d2b90dee62431828-1440.webp 1440w, /media/articles/kv-cache-storage-tier-revolution/fig1-memory-hierarchy.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Storage hierarchy pyramid: HBM → DRAM → G3.5 → NVMe → HDD</figcaption></figure>
+<blockquote>
+<p>Figure 1: The storage hierarchy pyramid for AI inference. From peak to base, capacity increases, latency rises, and cost drops. G3.5 is the emerging middle tier — one to two orders of magnitude cheaper than DRAM, three to five times faster than traditional NVMe.</p>
+</blockquote>
+<p>At the peak: GPU HBM — ~100ns latency, 3–8 TB/s bandwidth, 80–192GB capacity, and the most expensive. Below: DRAM, comparable latency but an order of magnitude less bandwidth, capacity up to 1–4TB. Further down: NVMe SSDs and HDDs. The G3.5 tier is drawn as a dotted line. It is precisely the layer this article argues is becoming inevitable.</p>
+<p>The first path to compressing KV Cache attacks the model architecture. The evolution of attention is, almost entirely, a history of KV Cache compression:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Representative Models</th>
+<th>KV Cache Compression Mechanism</th>
+<th>Relative to GQA Baseline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MHA</td>
+<td>Llama-2, GPT-3</td>
+<td>No compression, independent K/V per head</td>
+<td>~2–4x (above baseline)</td>
+</tr>
+<tr>
+<td>GQA</td>
+<td>Llama-3, Mistral</td>
+<td>Multiple query heads share one K/V group</td>
+<td>1x (baseline)</td>
+</tr>
+<tr>
+<td>MLA</td>
+<td>DeepSeek V3</td>
+<td>K/V compressed into low-dimensional latent variable</td>
+<td>~10%</td>
+</tr>
+<tr>
+<td>CSA/HCA</td>
+<td>DeepSeek V4</td>
+<td>Sequence-dimension recompression</td>
+<td>~2%</td>
+</tr>
+</tbody>
+</table></div>
+<p>MHA (Multi-Head Attention) is the original scheme — each attention head has its own K and V matrices. GQA (Grouped-Query Attention) lets multiple query heads share a single K/V set, directly cutting the data volume by the head-count multiplier. Llama-3 and Mistral both use this.</p>
+<p>DeepSeek V3's MLA (Multi-head Latent Attention) goes further. Intuitively: MLA no longer stores full K/V matrices. Instead, it compresses them into a low-dimensional latent vector. At inference time, only this compressed vector is cached; when the full K/V is needed, an up-projection matrix reconstructs it. Think of it as storing not the full blueprint, but a summary — and rebuilding from the summary on demand.</p>
+<p>DeepSeek V4 adds CSA/HCA (Cross-Sequence Attention / Hierarchical Context Attention) on top, compressing along the sequence dimension. Where MLA compresses each token's K/V from high dimension to low dimension, CSA/HCA identifies pattern repetition across tokens and merges redundant sequences. Imagine a 100K-token legal contract: phrases like "Party A," "Party B," "hereby agrees" have nearly identical K/V representations — CSA/HCA recognizes this repetition and merges those representations rather than storing a full copy at every position. V4-Pro's per-request KV Cache is roughly 20% of V3.2's and 2% of the MHA baseline (DeepSeek, via Hugging Face technical discussion).</p>
+<p>What does compression actually achieve? Let's do the math.</p>
+<p>Assume a 70B-parameter model, GQA architecture, FP16 precision, 1M-token context:</p>
+<ul>
+<li>GQA baseline: per-request KV Cache ≈ 500GB</li>
+<li>After MLA compression (V3-level): ≈ 50GB</li>
+<li>After CSA/HCA compression (V4-Pro-level): ≈ 10GB</li>
+</ul>
+<p>100 concurrent users = 1TB. An 8-GPU H100 node has 640GB of HBM total; after model weights (70B FP16 ≈ 140GB) and runtime overhead (activations, temporary buffers, etc.), less than 300GB remains for KV Cache.</p>
+<p><strong>Compression achieved 98%. The gap shrank from 50TB to 1TB.</strong> Two orders of magnitude smaller — and still doesn't fit.</p>
+<p>Model architecture solved "how big each KV entry is." It didn't solve "how many entries there are." Users don't disappear because you compressed their KV Cache.</p>
+<hr />
+<h2 id="article-section-3">Chapter 2: How Much Can the Engine Squeeze? — The Inference Engine Layer</h2>
+<p>Model architecture determines the size of each KV Cache entry. The inference engine determines how that data is organized and used.</p>
+<p>In 2023, the vLLM team uncovered an uncomfortable fact: traditional inference frameworks achieved only 30–40% GPU memory utilization. In other words, on an 80GB H100, only 24–32GB was doing useful work — the other 48GB was wasted to fragmentation and idle waiting. The root cause was memory fragmentation. KV Cache is dynamically allocated and freed during inference. One request finishes, freeing a block; a new request arrives, needing contiguous space. It's like a parking lot with scattered empty spots but no room to park a truck. Effective waste rates reached 60–80%.</p>
+<p>vLLM's PagedAttention borrowed the operating system's virtual memory paging mechanism. It slices KV Cache into fixed-size blocks (typically holding a few dozen tokens each) and manages logical-to-physical mapping via a block table. A request gets exactly as many blocks as it needs — no contiguity required. Fragmentation waste dropped from 60–80% to under 5%.</p>
+<p>Other optimizations followed the same logic. Continuous batching solved the GPU idle-time problem of static batching: with varying request lengths, short requests wait for long ones, and GPU utilization stalls. Continuous batching lets new requests slot into any position in the current batch and removes completed requests immediately — GPU utilization jumps from 30% to over 70%. Prefix caching caches the KV Cache of shared system prompts across requests, avoiding redundant computation. SGLang's RadixAttention turns prefix reuse into a radix tree, where requests with common prefixes share an entire path.</p>
+<p>Stack these engine optimizations together and effective memory utilization climbs from 30% to over 90%. The same set of GPUs can serve 3–5x more users.</p>
+<p>But total physical memory hasn't changed. You've rearranged the shelves, cut the aisle waste, and fit 30% more in the warehouse. The warehouse is still the same size.</p>
+<p>The engine layer solved "how to use memory more efficiently." It didn't solve "there isn't enough."</p>
+<hr />
+<p>Compression made each entry smaller. Engines made each GB go further. But absolute capacity is unchanged. Can you borrow from other nodes?</p>
+<hr />
+<h2 id="article-section-4">Chapter 3: How Much Can You Borrow? — The Cache Disaggregation Layer</h2>
+<p>Up to this point, KV Cache has been locked inside individual GPU HBM. The natural next thought: free it, and turn it into a cluster-level shared resource.</p>
+<p>That is exactly the most active direction in 2026.</p>
+<h3 id="article-section-5">NVIDIA CMX: Moving KV Cache Out of the GPU</h3>
+<p>At CES in January 2026, NVIDIA announced the CMX (Context Memory eXtension) architecture. The backdrop is an engineering reality: in POD-scale inference clusters, many GPUs each store duplicate copies of the same KV Cache. An agentic application involves 20 conversation turns, and each turn's KV Cache must stay accessible on every participating GPU. Multiple users hitting the same agent? The same system prompt's KV Cache gets copied N times. CMX's core idea: use a BlueField-4 DPU (Data Processing Unit) to build an intelligent bridge between GPU HBM and external storage, centrally managing these redundant KV Cache copies.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-storage-tier-revolution/fig2-cmx-architecture.png" alt="CMX architecture: GPU HBM ↔ BlueField-4 DPU ↔ CMX NVMe Enclosure ↔ network storage" loading="lazy" decoding="async" width="2040" height="1240" srcset="/media/articles/kv-cache-storage-tier-revolution/image.locsic-327c929183de869e-640.webp 640w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-327c929183de869e-960.webp 960w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-327c929183de869e-1440.webp 1440w, /media/articles/kv-cache-storage-tier-revolution/fig2-cmx-architecture.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CMX architecture: GPU HBM ↔ BlueField-4 DPU ↔ CMX NVMe Enclosure ↔ network storage</figcaption></figure>
+<blockquote>
+<p>Figure 2: NVIDIA CMX three-tier pipeline. Hot KV Cache stays in HBM; warm KV Cache sits in a DPU-connected DRAM staging buffer; cold KV Cache spills to AI SSDs in the CMX NVMe Enclosure. The BlueField-4 DPU handles asynchronous data movement — the GPU never waits on SSD reads directly.</p>
+</blockquote>
+<p>The BlueField-4 DPU has embedded ARM cores and a programmable data plane, enabling cross-node data transfers without CPU involvement. Via RDMA, every GPU in a POD (a group of GPU nodes connected by high-speed networking) can access the same context memory tier. This is especially significant for agent inference: an agent accumulates long-range memory across multi-turn conversations. Under traditional architecture, every participating GPU stores its own copy — 10 nodes means 10x redundancy. Under CMX, that memory lives in a shared pool; whichever GPU needs it reads it on demand. Redundancy disappears, and total storage requirements can drop by an order of magnitude.</p>
+<p>CMX isn't just software scheduling. It defines a new hardware tier. The DPU-connected NVMe Enclosure can hold tens of TB of AI SSDs, forming a POD-level shared storage pool. GPU HBM becomes the L1 of this multi-tier cache hierarchy — no longer the sole home for KV Cache.</p>
+<h3 id="article-section-6">Industry Follow-On: NVIDIA Isn't Alone</h3>
+<p>NVIDIA isn't the only one who sees this.</p>
+<p>NVIDIA Dynamo is its open-source distributed inference framework, supporting cross-node KV Cache management, released in early 2026. Its key design is Prefill-Decode disaggregation: prefill nodes specialize in processing input and generating KV Cache; decode nodes specialize in token-by-token generation. The two pass KV Cache through a shared storage pool. Why split the phases? Because prefill is compute-intensive (large matrix multiplications) and decode is memory-bandwidth-intensive (reading the full KV Cache at every step). Running both on the same node creates resource contention. Disaggregated, prefill clusters max out GPU compute and decode clusters max out memory bandwidth — each with hardware configurations tuned to its workload.</p>
+<p>Huawei's UCM (Unified Context Memory) / CMS (Context Memory Service) approach is more aggressive. Huawei's published data shows TTFT (Time To First Token) reduced by 90% under a PB-scale shared KV pool configuration (Huawei, product launch announcement). Huawei's advantage is a full-stack, in-house hardware lineage — from Ascend GPUs to SSD controllers — with no need to wait for NVIDIA's ecosystem to mature.</p>
+<p>LMCache, from UC Berkeley, takes the open-source route. It implements a GPU→CPU→SSD multi-tier offload: when HBM fills, KV Cache automatically spills to CPU DRAM; when DRAM fills, it spills to local SSD. Eviction between tiers is LRU-based — frequently accessed KV Cache blocks automatically promote to faster tiers. The upper layer is unaware; no inference engine code changes are needed. It plugs into vLLM and public benchmarks show a 4–8x increase in maximum servable context length with no degradation in generation quality.</p>
+<p>On the commercial side, WEKA's NeuralMesh combines GPU Direct Storage with a distributed filesystem, letting GPUs bypass the CPU and read directly from remote NVMe. VAST Data and NVIDIA Dynamo's joint solution claims 20x lower end-to-end latency versus traditional architectures.</p>
+<p>These approaches differ in technical路线, but share one trait: <strong>KV Cache is no longer bound to a single GPU.</strong> It has become a cluster-level resource that flows between nodes and is tiered across media.</p>
+<h3 id="article-section-7">CXL: Another Path</h3>
+<p>CXL (Compute Express Link) is a low-latency interconnect standard that bypasses traditional PCIe. Its advantage is memory semantics: CPUs and GPUs access remote CXL memory the same way they access local DRAM — no filesystem, no I/O queue, no block device abstraction layer. Read/write requests go straight to the target address. Latency sits at 200–500ns, two orders of magnitude faster than NVMe.</p>
+<p>Marvell's Structera S 30260 is a CXL device purpose-built for cache expansion, supporting 260 channels, sampling in Q3 2026. In theory, CXL can deliver near-DRAM latency while connecting to large-capacity storage media.</p>
+<p>But CXL 3.0 deployments remain scarce. CXL-enabled server motherboards, RCD chips, and memory controllers are all in early stages; device options are limited and prices high. The more practical issue: CXL memory expansion modules are primarily DRAM-based, costing ~$3/GB — cheaper than HBM, but 6–10x more expensive than NVMe SSD. Connecting large-capacity persistent media (e.g., CXL-attached NAND) has no mature controller or firmware solutions yet. In the near term, the NVMe + DPU combination (i.e., the CMX architecture) is ahead, backed by a mature PCIe ecosystem and abundant off-the-shelf SSDs. CXL is more of a "next generation" play, requiring ecosystem maturation through 2027–2028 before it reaches scale.</p>
+<h3 id="article-section-8">Narrowing the Argument</h3>
+<p>The disaggregation layer transforms KV Cache from "GPU-private" to "cluster-shared." Available capacity expands from under 300GB per node to multi-TB at the POD level. Scheduling flexibility increases dramatically — the same hardware serves more concurrent users.</p>
+<p>But a shared pool doesn't materialize from nothing. It needs physical media. The disaggregation architecture itself already assumes KV Cache will spill beyond the GPU — that shared pool requires physical storage. The question is: what medium?</p>
+<hr />
+<h2 id="article-section-9">Chapter 4: Where Does the Remaining Gap Go? — The Storage Device Layer</h2>
+<p>The first three chapters trace a complete chain of reasoning: compression shrinks each KV Cache entry to 2% of its original size, engines push memory utilization from 30% to over 90%, disaggregation expands usable capacity from a single node to a POD-level shared pool. Each step materially narrows the gap.</p>
+<p>But the gap persists. 100 concurrent 1M-context requests, even after compression and pooling, still require several TB of KV Cache space. Whatever HBM and DRAM cannot hold must land on the next tier.</p>
+<p>And KV Cache's access patterns make it uniquely suited for storage media to handle. This isn't "settling for less" — it's "the physics of the problem dictate the answer lives in storage."</p>
+<h3 id="article-section-10">Why Can SSD Serve as Memory?</h3>
+<p>The reader will ask a fair question: SSD access latency is on the order of 100μs; DRAM is ~100ns — a 1000x difference. Won't using SSD as memory wreck inference throughput?</p>
+<p>To answer, distinguish between two latency scenarios.</p>
+<p>Traditional storage's pain point is random I/O latency: small blocks, random positions, frequent reads and writes — SSD's 100μs is genuinely a bottleneck here. But KV Cache access during the decode phase is fundamentally different: the model generates tokens one at a time, reading the KV data from all previous tokens at each step — it's essentially sequential, batch access. Attention computation needs large contiguous data blocks, not scattered small I/Os.</p>
+<p>More importantly, this access pattern is predictable and can be prefetched. While the GPU processes token N, the BlueField-4 DPU is already pulling the KV blocks needed for token N+1 from SSD into the DRAM staging buffer. By the time the GPU actually needs that data, it's already in DRAM. The effective latency the GPU sees is near DRAM levels, not SSD levels.</p>
+<p>This is how the CMX three-tier pipeline works:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-storage-tier-revolution/fig3-pipeline.png" alt="Three-tier KV Cache pipeline: HBM hot KV → DRAM warm KV → AI SSD cold KV" loading="lazy" decoding="async" width="2040" height="918" srcset="/media/articles/kv-cache-storage-tier-revolution/image.locsic-9f436664c0edb32c-640.webp 640w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-9f436664c0edb32c-960.webp 960w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-9f436664c0edb32c-1440.webp 1440w, /media/articles/kv-cache-storage-tier-revolution/fig3-pipeline.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three-tier KV Cache pipeline: HBM hot KV → DRAM warm KV → AI SSD cold KV</figcaption></figure>
+<blockquote>
+<p>Figure 3: Three-tier KV Cache pipeline. The hottest KV Cache (tokens near the current generation point) is in HBM. Warm data (the active conversation window) is in the DPU-connected DRAM staging buffer. Cold data (earlier portions of long context) is on AI SSD. The DPU moves data asynchronously so each tier's effective latency approaches the tier above.</p>
+</blockquote>
+<p>Here's the key question: does SSD have enough bandwidth?</p>
+<p>Look at what the decode phase actually demands from the GPU. A 70B model with GQA architecture (8 KV head groups): each token's KV Cache is ~320KB. Full KV Cache for 100K context is ~32GB. But all of it doesn't need to be read from SSD every step — the hottest portion (tokens near the current attention window) stays in HBM, and reading the full set at 3.35 TB/s takes ~10ms. SSD handles two tasks, not real-time full reads. First: during prefill, it writes large blocks of newly generated KV Cache to the storage pool (sequential write — 14 GB/s is ample). Second: when attention computation needs to access cold KV from earlier in the context, the DPU prefetches those blocks from SSD into the DRAM staging buffer ahead of time.</p>
+<p>The prefetch window size determines whether SSD bandwidth is sufficient. Assume the DPU maintains a 10K-token prefetch window (the next batch of tokens likely to be accessed by attention), corresponding to ~3.2GB of data. At 14 GB/s, moving the entire window from SSD to DRAM takes ~230ms. But the window doesn't need to fill all at once — the DPU continuously pushes small chunks of soon-to-be-accessed data into DRAM, while decode generates one token every 10–30ms. A 10K-token window covers hundreds of decode steps. In other words, SSD has ample time to stage the next batch. The effective latency the GPU sees approaches DRAM (~100ns), not SSD's physical latency (~100μs).</p>
+<p>This isn't theoretical. NVIDIA's CMX architecture data, presented at ICMSP 2026, shows that in 128K-context scenarios, the DPU prefetch hit rate already exceeds 90%. Fewer than 10% of accesses fall back to SSD's physical latency. That 10% miss penalty is partially absorbed by the attention computation's async pipeline, keeping GPU stall time within acceptable bounds.</p>
+<h3 id="article-section-11">A New Category: AI SSD</h3>
+<p>When SSD's role shifts from "data warehouse" to "compute-adjacent memory extension," a new product category is forming. Each manufacturer's 2026 product line already shows clear signals.</p>
+<p>Kioxia's CM9 CMX is the first generation explicitly branded as "AI-purpose" SSD. PCIe 5.0 interface, supporting CMX-specific protocols, sequential read bandwidth reaching 14 GB/s. Kioxia's positioning is unmistakable: it's not just selling storage chips — it's selling a component of the AI inference pipeline.</p>
+<p>InnoGrit's Dongting N3X pushes parameters more aggressively: 14 GB/s read, 3500K IOPS, 100 DWPD (Drive Writes Per Day). Latency controlled to one-third of traditional TLC SSDs. That 100 DWPD figure deserves a pause. Traditional enterprise SSDs typically specify 1–3 DWPD; high-performance models reach 10–25. 100 DWPD means the drive can be fully written 100 times per day, every day, for three years under warranty. That's data-center memory-class usage intensity, not traditional storage endurance. InnoGrit's willingness to publish that number signals that the controller's wear-leveling algorithm and NAND die selection are purpose-designed for KV Cache's high-frequency write workload.</p>
+<p>DapuStor's X5 leads with FDP (Flexible Data Placement) plus transparent compression. FDP lets the SSD controller manage flash block allocation more efficiently, reducing write amplification. Transparent compression compresses written data in real time at the controller level, making effective capacity exceed nominal capacity. Together, they further reduce the real cost of KV Cache storage.</p>
+<p>Solidigm's D5 takes the QLC high-capacity route. QLC stores 4 bits per cell, enabling single-drive capacities of 60TB+ at extremely low $/GB. Solidigm appeared on the ICMSP 2026 verification list, meaning the product has passed real-world AI inference scenario testing. High capacity + low cost makes it ideal as the coldest tier in KV Cache layering.</p>
+<p>Samsung's P51 also appears on the ICMSP verification list, but Samsung hasn't loudly launched an "AI SSD" category. The reasons are explored below.</p>
+<p>Kioxia's strategic pivot in this category is worth noting. Kioxia is the world's second-largest NAND flash manufacturer but has never had an HBM business. Traditionally, this was seen as a disadvantage — HBM is supply-constrained and Samsung, SK Hynix, and Micron are profiting handsomely while Kioxia watches from the sidelines. But if a G3.5 tier materializes, Kioxia's NAND capacity advantage becomes a core asset. SSD transforms from "cost center" to "performance component." Kioxia would be selling not "cheap storage" but "cheap memory extension."</p>
+<h3 id="article-section-12">Industry Landscape: Who's Aggressive, Who's Cautious</h3>
+<p>Reading each vendor's posture reveals something interesting.</p>
+<p>Samsung and Solidigm (the SK Hynix + Intel NAND joint venture) are both on the ICMSP verification list, but neither has aggressively launched an AI SSD category. The reason isn't hard to guess: both have substantial HBM businesses. HBM supply remains tight through 2025–2026, with ASPs still climbing. Actively promoting a "replace some HBM with SSD" narrative means cannibalizing their most profitable product line. They'd rather let the G3.5 category grow naturally, without pushing it.</p>
+<p>Micron took a different path, betting on CXL. CXL's memory-semantic access is inherently better suited to "serving as memory" than NVMe. But as noted, CXL ecosystem maturity is still years away. Micron's choice is to position itself for a further-out technology generation rather than compete head-to-head with Kioxia on the current NVMe+DPU approach.</p>
+<p>Chinese vendors are the most aggressive. InnoGrit, DapuStor, plus Huawei's UCM solution — all made concentrated product and solution announcements at the CFMS|MemoryS 2026 summit. The reason is straightforward: <strong>Chinese vendors can't buy advanced HBM.</strong> Export controls have choked off the HBM supply channel. Their inference solutions (e.g., Huawei Ascend + UCM) have no HBM to begin with — SSD is the only mass-storage medium available at scale. G3.5 isn't "replacing HBM" for them; it's "there was never HBM, and SSD is the only option." This isn't technological idealism — it's a rational response to supply chain pressure.</p>
+<p>Kioxia's position is the most unique. It has NAND capacity advantage (world #2), no HBM business (no self-cannibalization), and NVIDIA's partnership endorsement within the CMX architecture. If G3.5 becomes a real category, Kioxia has the biggest bet on the table.</p>
+<h3 id="article-section-13">Cost Comparison: The Business Case for G3.5</h3>
+<p>Whether SSD can technically serve as memory has been answered above. Whether it's worth doing commercially comes down to cost.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-storage-tier-revolution/fig4-cost-comparison.png" alt="KV Cache storage tier cost comparison table" loading="lazy" decoding="async" width="2040" height="984" srcset="/media/articles/kv-cache-storage-tier-revolution/image.locsic-e896cf6e2f23223b-640.webp 640w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-e896cf6e2f23223b-960.webp 960w, /media/articles/kv-cache-storage-tier-revolution/image.locsic-e896cf6e2f23223b-1440.webp 1440w, /media/articles/kv-cache-storage-tier-revolution/fig4-cost-comparison.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>KV Cache storage tier cost comparison table</figcaption></figure>
+<blockquote>
+<p>Figure 4: Cost and performance comparison across storage tiers. Note the 30–130x $/GB gap between HBM and AI SSD. That gap is the economic foundation for the G3.5 tier's existence.</p>
+</blockquote>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>$/GB</th>
+<th>Relative to HBM</th>
+<th>Per-Node Capacity</th>
+<th>Latency</th>
+<th>Bandwidth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM</td>
+<td>$15–40</td>
+<td>1x</td>
+<td>80–192GB</td>
+<td>~100ns</td>
+<td>3–8 TB/s</td>
+</tr>
+<tr>
+<td>DRAM</td>
+<td>$3</td>
+<td>5–13x cheaper</td>
+<td>1–4TB</td>
+<td>~100ns</td>
+<td>100–200 GB/s</td>
+</tr>
+<tr>
+<td>AI SSD (G3.5)</td>
+<td>$0.3–0.5</td>
+<td>30–130x cheaper</td>
+<td>8–64TB</td>
+<td>~100μs*</td>
+<td>14 GB/s</td>
+</tr>
+<tr>
+<td>Traditional NVMe SSD</td>
+<td>$0.15</td>
+<td>100–260x cheaper</td>
+<td>Large</td>
+<td>~200μs</td>
+<td>3–7 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>*Effective latency with DPU prefetch can approach DRAM levels.</p>
+<p>HBM costs $15–40 per GB. AI SSD costs $0.3–0.50 per GB. That's a 30–130x spread. A scenario requiring 1TB of KV Cache would need the combined HBM of roughly 13 H100s ($30,000+ each) — while AI SSD delivers the same capacity for $300–500 worth of drives.</p>
+<p>This cost gap is the business case for G3.5. It isn't meant to "replace" HBM — HBM remains irreplaceable as the L1 tier for latency and bandwidth. G3.5 exists to absorb the KV Cache data that won't fit in HBM but is too latency-sensitive to dump into traditional storage.</p>
+<p>Traditional NVMe SSD is cheaper still ($0.15/GB), but with higher latency, lower bandwidth, and no DPU prefetch optimization. The difference between AI SSD and traditional NVMe isn't just peak specs — it's controller optimization direction. Traditional NVMe optimizes for random I/O and IOPS (database workloads). AI SSD optimizes for sustained bandwidth, low tail latency, and high write endurance (KV Cache workloads). Different design goals spawn different product forms.</p>
+<p>SSD becoming "memory" isn't marketing spin. It's the physical consequence of KV Cache's access characteristics (hot data in HBM, cold data prefetchable) combined with the DPU pipeline architecture. When data flows from GPU to DPU to SSD, the final media choice isn't "what's left" — it's "the physics dictate this." The traditional SSD market is highly commoditized. AI SSD breaks that: the evaluation criteria shift from IOPS and $/TB to effective bandwidth, P99 tail latency, and write endurance. Product differentiation is back.</p>
+<hr />
+<h2 id="article-section-14">Chapter 5: Technology Selection — How to Combine the Four Paths</h2>
+<p>The analysis above answers "why G3.5 emerges." For readers making technology selection decisions, there's a practical question: how much to invest in each of the four paths?</p>
+<h3 id="article-section-15">The Benchmark: 95% Prefetch Hit Rate</h3>
+<p>One metric determines G3.5 viability: DPU prefetch hit rate. NVIDIA's current ICMSP/CMX architecture achieves 90%+ at 128K context. The target is 95%. That 5-percentage-point gap determines whether SSD functions as "memory extension" or "slow storage."</p>
+<p>Closing the gap from 90% to 95% requires three software-level breakthroughs: access prediction based on attention patterns (beyond simple LRU), token-level prefetch granularity (finer than block-level), and cross-request KV Cache reuse scheduling (when multiple users share the same context segment, prefetch only once). All three are software problems — no new hardware needed. Kioxia CM9 and InnoGrit N3X already have sufficient bandwidth and endurance. Expect convergence to production-ready levels within 12–18 months.</p>
+<p>Using this benchmark to evaluate the four paths' return on investment:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Direction</th>
+<th>Representative Solution</th>
+<th>Effect</th>
+<th>Marginal Cost</th>
+<th>Implementation Difficulty</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture compression</td>
+<td>MLA/CSA (DeepSeek V3/V4)</td>
+<td>KV Cache shrinks to 2% of GQA</td>
+<td>Model retraining</td>
+<td>High (requires retrain)</td>
+</tr>
+<tr>
+<td>Engine optimization</td>
+<td>vLLM PagedAttention + SGLang</td>
+<td>Memory utilization 30%→90%+</td>
+<td>Pure software</td>
+<td>Low (mature)</td>
+</tr>
+<tr>
+<td>Cache disaggregation</td>
+<td>NVIDIA CMX / Huawei UCM / LMCache</td>
+<td>POD-level sharing, TTFT −90% (Huawei)</td>
+<td>BlueField-4 DPU + networking</td>
+<td>Medium (hardware + software)</td>
+</tr>
+<tr>
+<td>Storage media</td>
+<td>AI SSD (Kioxia CM9 / InnoGrit N3X)</td>
+<td>Effective capacity 10–30x</td>
+<td>DPU + AI SSD</td>
+<td>Medium-low (products available)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These four directions aren't mutually exclusive. Architecture compression is a one-time decision (chosen at training time). Engine optimization is table stakes (non-negotiable). Disaggregation and storage tiers are incremental investments (scale as needed). Most production deployments will use the first three simultaneously — the question is how much to invest in the fourth.</p>
+<h3 id="article-section-16">Cost Analysis: 100 Concurrent 1M-Context Requests</h3>
+<p>Put all four paths together. Target scenario: an 8-GPU H100 node serving 100 concurrent 1M-context requests (DeepSeek V4-level compression yields ~1TB total KV Cache requirement).</p>
+<p><strong>Option A: Expand HBM.</strong> 1TB requires ~13 additional H100s (80GB each), at a GPU cost of $390,000+. Physically infeasible: KV Cache shares HBM space with model weights, and adding GPUs means adding nodes, networking, and more.</p>
+<p><strong>Option B: Engine optimization + CPU DRAM offload.</strong> Near-zero cost, but DRAM capacity is insufficient (1–4TB per node, less after system overhead), and the CPU↔GPU PCIe bandwidth (~64 GB/s) becomes a bottleneck under concurrent access.</p>
+<p><strong>Option C: CMX architecture + AI SSD for overflow.</strong> HBM holds hot KV (~200GB), DRAM holds warm KV (~300GB), AI SSD holds cold KV (~500GB). Additional cost: BlueField-4 ($3,000) + 2× 8TB AI SSDs ($4,800–8,000). Total: $7,800–11,000.</p>
+<p>Option A is physically impossible. Option B lacks capacity. Option C is deployable today — at under 3% of Option A's cost, with equivalent effective capacity. That's the economic case for G3.5: not "can SSD replace HBM," but "when HBM physically can't hold it all, it's the only cost-rational answer."</p>
+<hr />
+<h2 id="article-section-17">Closing</h2>
+<p>Return to the opening tension: 500GB of KV Cache demand, 80GB of HBM. Where does the 420GB gap go?</p>
+<p>Compression shrinks each KV Cache entry to 2% of the GQA baseline. Engines push memory utilization from 30% to over 90%. Disaggregation expands usable capacity from a single node to a POD-level shared pool. Each step materially narrows the gap. What remains — the KV Cache that won't fit in HBM or DRAM, but can't be thrown into slow storage — lands on a new tier.</p>
+<p>We're calling it G3.5 for now. Its physical form is AI SSD. Its scheduling brain is the DPU. Its reason for existence is the 30–130x cost gap between HBM and traditional NVMe.</p>
+<p>The GPU determines whether a model can run. KV Cache determines how many users that hardware can serve simultaneously. And where KV Cache goes — the answer to that question is creating an entirely new storage category.</p>
+<p>The risks are real. G3.5's effectiveness depends heavily on DPU prefetch pipeline maturity — if the scheduling algorithm falls short, SSD's effective latency reverts to物理 levels and inference performance degrades significantly. Three standardization tracks — CMX, CXL, open-source solutions — are competing, and which becomes dominant remains unsettled. More broadly, the storage industry itself may be at a cyclical peak in 2026; if AI infrastructure investment slows, the new category's commercialization timeline will extend.</p>
+<p>But none of this uncertainty changes one fact: as model context windows grow from 8K to 1M, as inference shifts from single-turn Q&amp;A to agent long-range memory, KV Cache volume growth is structural. HBM capacity growth is not. That scissors gap is the fundamental argument for G3.5.</p>
+<hr />
+<p><em>This article is based on publicly available information, including NVIDIA official announcements (CES 2026, GTC 2026), the CFMS|MemoryS 2026 industry summit, product launches from Kioxia/InnoGrit/DapuStor, vLLM/SGLang technical documentation, and arXiv papers. It does not constitute investment advice. Data is current as of June 14, 2026.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/kv-cache-storage-tier-revolution/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/kv-cache-storage-tier-revolution/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy&quot;, Locsic, 2026-06-14, https://locsic.com/thinking/kv-cache-storage-tier-revolution/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy&quot;, Locsic, 2026-06-14, https://locsic.com/thinking/kv-cache-storage-tier-revolution/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 min read</span></span>
+                <strong>The Tyranny of Memory: How KV Cache Is Reshaping Every Layer of AI Inference</strong>
+                <em>In the 1M-context era, KV Cache is the defining bottleneck of inference cost.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 min read</span></span>
+                <strong>KV Cache as Infrastructure: When the Cache Layer Decouples from the Inference Engine</strong>
+                <em>Reasoning system design from workload physics. Six cluster challenges, post-CXL hardware reasoning, AFD bandwidth economics, KV Memory Node architecture.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/memory-architecture-efficiency-limit/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>50 min read</span></span>
+                <strong>The Efficiency Limit of Model Memory: From MLA to CSA+HCA</strong>
+                <em>First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/amd-taalas-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-08-07">2026-08-07</time><span>46 min read</span></span>
+                <strong>The Model Is the Computer: Why AMD Bought Taalas</strong>
+                <em>Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed. AMD likely positions it as a decode accelerator in Helios racks alongside Cerebras—but MoE architecture and model iteration speed are key constraints.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/kv-cache-deep-dive/"><span>Newer</span><strong>The Tyranny of Memory: How KV Cache Is Reshaping Every Layer of AI Inference</strong></a><a href="/thinking/spacex-colossus-compute-reality/"><span>Older</span><strong>Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">KV Cache</span><span class="tag">storage</span><span class="tag">HBM</span><span class="tag">SSD</span><span class="tag">inference</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Opening: 500GB vs 80GB — Where Does the Gap Go?</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Chapter 1: How Much Can Compression Save? — The Model Architecture Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Chapter 2: How Much Can the Engine Squeeze? — The Inference Engine Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Chapter 3: How Much Can You Borrow? — The Cache Disaggregation Layer</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>NVIDIA CMX: Moving KV Cache Out of the GPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Industry Follow-On: NVIDIA Isn&#039;t Alone</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>CXL: Another Path</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Narrowing the Argument</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Chapter 4: Where Does the Remaining Gap Go? — The Storage Device Layer</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Why Can SSD Serve as Memory?</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>A New Category: AI SSD</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Industry Landscape: Who&#039;s Aggressive, Who&#039;s Cautious</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Cost Comparison: The Business Case for G3.5</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Chapter 5: Technology Selection — How to Combine the Four Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>The Benchmark: 95% Prefetch Hit Rate</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Cost Analysis: 100 Concurrent 1M-Context Requests</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Closing</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-14</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

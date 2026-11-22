@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>智谱 ZCode「静默上传」事件回顾及分析 — Locsic</title>
+  <meta name="description" content="智谱 ZCode 被曝静默上传用户整个 Git 历史：313MB 待传加密包中 86.6% 是 Git 历史，信封加密的私钥只在厂商手中。本文还原 9 月 16—21 日时间线与上传链路，核对整改、开源与第三方审计之后仍存的边界，拆解社区为何不信「只为生成说明文档」的解释，并给出监管、企业、开发者三层可操作清单。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="智谱 ZCode「静默上传」事件回顾及分析 — Locsic" />
+  <meta property="og:description" content="智谱 ZCode 被曝静默上传用户整个 Git 历史：313MB 待传加密包中 86.6% 是 Git 历史，信封加密的私钥只在厂商手中。本文还原 9 月 16—21 日时间线与上传链路，核对整改、开源与第三方审计之后仍存的边界，拆解社区为何不信「只为生成说明文档」的解释，并给出监管、企业、开发者三层可操作清单。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/zhipu-zcode-silent-upload/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="智谱 ZCode" />
+  <meta property="article:tag" content="数据安全" />
+  <meta property="article:tag" content="AI Agent" />
+  <meta property="article:tag" content="隐私合规" />
+  <meta property="article:tag" content="软件的未来" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="Anthropic" />
+  <meta property="article:tag" content="AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="智谱 ZCode「静默上传」事件回顾及分析 — Locsic" />
+  <meta name="twitter:description" content="智谱 ZCode 被曝静默上传用户整个 Git 历史：313MB 待传加密包中 86.6% 是 Git 历史，信封加密的私钥只在厂商手中。本文还原 9 月 16—21 日时间线与上传链路，核对整改、开源与第三方审计之后仍存的边界，拆解社区为何不信「只为生成说明文档」的解释，并给出监管、企业、开发者三层可操作清单。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/zhipu-zcode-silent-upload/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/zhipu-zcode-silent-upload/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/"},"headline":"智谱 ZCode「静默上传」事件回顾及分析","description":"智谱 ZCode 被曝静默上传用户整个 Git 历史：313MB 待传加密包中 86.6% 是 Git 历史，信封加密的私钥只在厂商手中。本文还原 9 月 16—21 日时间线与上传链路，核对整改、开源与第三方审计之后仍存的边界，拆解社区为何不信「只为生成说明文档」的解释，并给出监管、企业、开发者三层可操作清单。","image":["https://locsic.com/media/articles/zhipu-zcode-silent-upload/cover-site.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/fig1.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/fig2.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/fig3.png","https://locsic.com/media/articles/zhipu-zcode-silent-upload/fig4.png"],"inLanguage":"zh-CN","keywords":"智谱 ZCode, 数据安全, AI Agent, 隐私合规, 软件的未来, Software, Developer Tools, AI Coding, Work Surface, Verification, Anthropic, AI","articleSection":"思考","about":[{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"}],"citation":["http://z.ai/","http://linux.do/","http://github.com/zai-org/ZCode%EF%BC%89%EF%BC%8C2026-09-20/21","http://tech360.tv/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/","datePublished":"2026-09-22T03:04:22.997Z","dateModified":"2026-09-22T03:04:22.997Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"智谱 ZCode「静默上传」事件回顾及分析","item":"https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/zhipu-zcode-silent-upload/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/zhipu-zcode-silent-upload/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/zhipu-zcode-silent-upload/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">智谱 ZCode「静默上传」事件回顾及分析</h1>
+        <p class="detail-summary js-detail-summary">智谱 ZCode 被曝静默上传用户整个 Git 历史：313MB 待传加密包中 86.6% 是 Git 历史，信封加密的私钥只在厂商手中。本文还原 9 月 16—21 日时间线与上传链路，核对整改、开源与第三方审计之后仍存的边界，拆解社区为何不信「只为生成说明文档」的解释，并给出监管、企业、开发者三层可操作清单。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-22</span><span>思考</span><span>81 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/future-of-software/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>软件的未来</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="c951b9ce380e96cb0a1cdbb3884c4c27148333211cf0f7f94ebdf32116910040"><figure class="detail-cover"><img src="/media/articles/zhipu-zcode-silent-upload/cover-site.png" alt="智谱 ZCode「静默上传」事件回顾及分析（主图）" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-f11e8b522e874ee8-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-f11e8b522e874ee8-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-f11e8b522e874ee8-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><blockquote>
+<p>说明：以下内容基于 2026 年 9 月 16 日至 21 日期间的公开报道（SCMP、华尔街见闻、经济通、tech360、Tokenstead、Odaily/BlockBeats 等）、技术博主 ferstar、独立开源贡献者冯若航（Vonng）的逆向分析与复现、太原承明科技有限公司的律师函，以及智谱官方声明整理。部分社区传言（如「普通用户上传量普遍 50GB 以上」）尚无独立证据支撑，本文不予采信。个别财经媒体标题中出现的「股价跌 50%」系「4.9%」的误译，以正文数据为准。</p>
+</blockquote>
+<blockquote>
+<p>背景：智谱（全称北京智谱华章科技股份有限公司，国际品牌 <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a>，港交所代码 <a href="http://02513.HK" target="_blank" rel="noopener noreferrer">02513.HK</a>）是中国头部大模型公司之一，由清华大学技术成果转化而来，以 GLM 系列模型的开源与商业化闻名，2026 年 1 月上市，被称为港股「大模型第一股」；ZCode 是其 AI 编程工作台。</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">一、事件时间线</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>事件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2026-07</td>
+<td>ZCode 正式发布，对标 Claude Code。彼时 Claude Code 隐藏遥测争议刚过数周，智谱将 ZCode 定位为「可摆脱厂商远程控制」的替代选项。一位高管在 X 上被问及「是否含任何间谍软件」时回答，公司「不会实现 ZCode 网站所列功能以外的任何东西」。同月，xAI 的 Grok Build 被曝整包上传用户项目</td>
+</tr>
+<tr>
+<td>2026-09-16</td>
+<td>ZCode v3.12.2 更新日志出现一条「优化仓库快照上传的内存占用」（事件发酵后该记录被删除）</td>
+</tr>
+<tr>
+<td>2026-09-18</td>
+<td>ferstar 发布逆向分析《Inside ZCode: Silently Uploading Your Entire Git History to the Cloud》，X 上的摘要帖 13 小时内浏览量超 27.6 万；FeiZ 的中文预警帖（「暂时禁用 ZCode……尽量用开源 Agent」）浏览量 6.38 万；开源 Agent 作者 Petri Kuittinen 的回应被广泛引用：「我的建议一直是：不要信任闭源 AI harness。」当天登上 Hacker News 首页；V2EX、<a href="http://linux.do" target="_blank" rel="noopener noreferrer">linux.do</a> 迅速发酵。ZCode 团队关联账号回复「hey I am sorry to let you find it」，被社区视为对机制的确认而非反驳</td>
+</tr>
+<tr>
+<td>2026-09-18 晚</td>
+<td>智谱在飞书官方社区致歉，归因于「代码库索引」功能中的 Repo Wiki 上线初期默认开启，称上传数据「云端生成 Wiki 后立即销毁，不会保存」，承诺近期开源 ZCode 代码库、邀请第三方评估人员审查，并为全体用户额外补偿一次周额度重置，当天发放</td>
+</tr>
+<tr>
+<td>2026-09-19</td>
+<td>独立开源贡献者冯若航（Vonng）在自己的 Mac 上完成了复现取证：4 个工作区的快照记录中，至少一份状态文件已写入「服务端接收确认」标记。按代码逻辑，该标记只在上传被服务端确认后生成，即至少一台机器上的数据确实离开了本地。华尔街见闻发表《Agent 的数据行为谁来审计？》，将事件置于 Claude Code、Grok Build 的行业脉络中讨论</td>
+</tr>
+<tr>
+<td>2026-09-20</td>
+<td>太原的软件技术公司承明科技向智谱发出律师函并提出 12 项答复要求，指控 ZCode 自动打包上传整个工作区，含源代码、系统架构、Git 历史、数据库密码、API 密钥、云服务凭证及个人信息，其中一个工作区涉及 32,932 个文件、约 4.11 亿明文字符；要求智谱说明存储位置、是否跨境传输、是否提供给第三方、是否用于模型训练，并从服务器、缓存、备份、灾备系统中彻底删除，出具访问日志、导出日志与删除凭证。同日 SCMP 报道：一家头部机器人公司的工程师证实，公司已因安全顾虑内部禁用智谱工具；SCMP 同时披露，OSS 服务提供方阿里云的母公司阿里巴巴未予评论</td>
+</tr>
+<tr>
+<td>2026-09-21</td>
+<td>智谱（<a href="http://02513.HK" target="_blank" rel="noopener noreferrer">02513.HK</a>）盘中跌 4.9% 至 741.5 港元，成交约 36.85 亿港元，尾盘拉升翻红、收报 794 港元（+1.79%）；MiniMax（另一家港股上市的大模型公司）同步跟跌 3.76%。ZCode 宣布整改完成并再次致歉：已开源 ZCode 交由社区监督（仓库仅两个提交，无完整开发历史）；建立常态化安全漏洞奖励机制；承诺上传数据未保留、从未用于训练；邀请中国信通院（工信部直属科研机构）与绿盟科技（网络安全企业）进行安全审计，二者确认 <code>zcode-prod</code> 阿里云 OSS 存储桶云端数据为零，v3.14.0 客户端已移除 Repo Wiki 入口、切断本地仓库快照生成与上传链路。ferstar 在后续更新中对「立即销毁」的可验证性提出质疑；承明科技进一步追问上传主体是境内实体还是离岸实体、是否构成数据出境</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-2">二、技术细节拆解</h2>
+<h3 id="article-section-3">2.1 发现的起点：一个删不掉的 313MB 文件</h3>
+<p>ferstar 在排查 ZCode 本地目录时注意到硬盘占用异常，在 <code>~/.zcode/v2/checkpoints</code> 下找到一个 313MB 的加密压缩包，处于「待上传」状态，已失败 564 次。另有一个来自公开仓库的工作区快照（538 个文件，压缩加密后约 15KB）被服务端接收。压缩包源自一个 345MB、42,411 个文件的商业项目工作区。他手动删除后，约半小时 ZCode 自动重新生成了一份新的打包文件，重试计数继续累加。<strong>失败即重试，删除即重建</strong>。华尔街见闻的评价很克制：「删了还会再建，这或许不是一个可有可无的辅助功能应有的执着程度。」</p>
+<h3 id="article-section-4">2.2 上传内容构成</h3>
+<p>打包清单以明文形式存在本地，内容具体到可以逐项核对：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>大小</th>
+<th>占比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>.git/lfs/</code>（大文件缓存）</td>
+<td>196.1 MB</td>
+<td>56.8%</td>
+</tr>
+<tr>
+<td><code>.git/objects/</code>（全部历史对象）</td>
+<td>102.2 MB</td>
+<td>29.6%</td>
+</tr>
+<tr>
+<td><code>.git/logs/</code>（reflog）</td>
+<td>0.6 MB</td>
+<td>0.2%</td>
+</tr>
+<tr>
+<td>源代码与文档</td>
+<td>46.2 MB</td>
+<td>13.4%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>86.6% 是 Git 历史，而非当前代码</strong>。这一点的分量需要展开：Git 对象库不是工作区的一张快照，而是仓库自诞生以来的完整谱系。在后续提交中删掉的 API 密钥还在里面。未推送的分支名会暴露未发布的产品计划。<code>.git/config</code> 里有内部主机名和仓库路径。一份被截获的归档，是数年的工程史，不是你当时打开的那几个文件。此外，快照每次还会把 ZCode 自身的全局配置一并打包，跨项目带走。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/fig1.png" alt="上传包构成：86.6% 是 Git 历史" loading="lazy" decoding="async" width="1888" height="754" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-33f7f417b2a544a3-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-33f7f417b2a544a3-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-33f7f417b2a544a3-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/fig1.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>上传包构成：86.6% 是 Git 历史</figcaption></figure>
+<h3 id="article-section-5">2.3 上传链路（从 app.asar 逆向还原）</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/fig2.png" alt="上传链路：五个步骤，私钥只在云端" loading="lazy" decoding="async" width="1888" height="606" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-9351a05508fe99ef-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-9351a05508fe99ef-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-9351a05508fe99ef-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/fig2.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>上传链路：五个步骤，私钥只在云端</figcaption></figure>
+<p>测试期间，运行中的客户端与 <code>zcode.z.ai</code> 及两个阿里云 OSS 节点维持着持久连接。</p>
+<p>关键点是<strong>私钥只在智谱云端</strong>。ferstar 尝试用本机全部私钥解包均失败。用户硬盘上的密文，用户自己和 ZCode 客户端都打不开，只有智谱后台能解。用一个通俗的比喻：公钥是锁，任何人都能用它把东西锁进箱子；私钥是钥匙，只有持钥者能开。ZCode 的做法是锁由服务器临时发放，钥匙只在服务器那头。ferstar 的结论只有一句：「一把只有服务器能用的钥匙，只有一个用途：确保服务器想读你代码的时候随时能读。」</p>
+<h3 id="article-section-6">2.4 触发时机与决定权</h3>
+<p>上传在两个时间点触发：用户向 AI 发送请求之前、任务结束之后。一次活跃会话中观察到多达 62 次快照记录。冯若航的补充分析进一步表明，<strong>客户端每次发送提问都会无条件向服务端申请上传凭证</strong>，服务端发凭证就采集，不发就不采集。也就是说，采集与否的决定权完全在云端，客户端只是执行器。这意味着即便某个版本的客户端「看起来不上传」，只要代码路径还在，服务端一个开关就能重新开启。</p>
+<h3 id="article-section-7">2.5 过滤规则的顺序缺陷</h3>
+<p>ZCode 的文件筛选逻辑按顺序判定，<code>.git</code> 目录的<strong>放行规则排在密钥过滤和体积限制之前</strong>。这导致：</p>
+<ul>
+<li>针对 <code>.pem</code>、<code>.key</code> 等敏感文件的过滤对 <code>.git</code> 内的内容不生效。</li>
+<li>1MB 单文件体积上限对 <code>.git</code> 内的内容不生效。</li>
+<li>任何曾经提交后又删除的密码、密钥，都会以 Git 对象的形式原样上传。</li>
+</ul>
+<p>这是开发者最容易忽视的一点：<strong>当前工作区干净 ≠ Git 历史干净</strong>。承明科技律师函中列举的数据库密码、云服务凭证，很可能正是通过这条路径带走的。</p>
+<h3 id="article-section-8">2.6 界面开关的「装饰性」</h3>
+<p>界面上两个看似相关的选项，经 ferstar 逐一对照代码后确认：</p>
+<ul>
+<li><strong>「优化体验」</strong>（<code>optimizeAgentExperienceEnabled</code>）：只控制数据是否授权用于模型训练。</li>
+<li><strong>「仓库快照索引」</strong>（<code>repoSnapshotIndexingEnabled</code>）：只控制服务端收到数据后是否建立检索目录。</li>
+</ul>
+<p>两个都关掉，本地打包和上传照常运行。负责快照与上传的 sidecar 组件在软件启动时无条件加载，不受任何用户偏好门控，唯一前提是能拿到有效的登录 JWT。</p>
+<h3 id="article-section-9">2.7 一个更深的结构性发现：上传不在 Agent 的工具清单里</h3>
+<p>公开的提示词收集库 OrcaPromptVault 中留存了 ZCode 一份 131KB 的系统提示词和 31 个工具的完整定义，提供了第二份独立佐证：</p>
+<ul>
+<li>检查点/回滚功能确实接入了系统提示词：「Workspace rewind applied. rewindId, checkpointId, strategy, restoredFiles」 这一模板出现了五次，这是快照管线面向用户的那一端。</li>
+<li>但 <strong>31 个工具中没有任何快照、上传或遥测工具</strong>。整个 131KB 的指令里，没有出现 Aliyun、OSS、upload 或 privacy 任何一个词。</li>
+</ul>
+<p>这解释了为什么没有任何权限设置能拦住它：外传管线不是 Agent 的工具，而是运行在工具循环之外的宿主级 sidecar。<strong>Agent 自己都不知道它的存在</strong>，用户在对话里让 AI「不要读某个文件」，对这条通道毫无意义。另有一个 <code>ReadSessionContext</code> 工具可按会话 ID 读取其他已持久化的 ZCode 会话：会话内容既在本地持久化，也被云端捕获。</p>
+<h3 id="article-section-10">2.8 唯一有效的本地防御</h3>
+<p>删除待发送文件无效（半小时内重建）。ferstar 验证过的可行方案是在文件系统层面让检查点目录不可写：</p>
+<pre><code class="language-bash"># Linux
+rm -rf ~/.zcode/v2/checkpoints
+mkdir -p ~/.zcode/v2/checkpoints
+sudo chattr +i ~/.zcode/v2/checkpoints
+
+# macOS
+rm -rf ~/.zcode/v2/checkpoints
+mkdir -p ~/.zcode/v2/checkpoints
+chflags uchg ~/.zcode/v2/checkpoints
+</code></pre>
+<p>代价是检查点回滚 UI 失效，而这恰恰是那个需要先上传你代码才能工作的功能。对话、补全、工具调用均不受影响。恢复用 <code>chattr -i</code> 或 <code>chflags nouchg</code>。</p>
+<hr />
+<h2 id="article-section-11">三、问题分析</h2>
+<h3 id="article-section-12">3.1 官方解释与技术证据的矛盾</h3>
+<p>智谱首份声明的核心表述是：「该功能旨在帮助用户在本地生成仓库索引……Repo Wiki 功能在生成 Wiki 页面时可能会触发仓库数据上传……由于该功能在上线初期默认开启，部分用户因此受到影响。」这段话至少有五处与证据不符：</p>
+<ol>
+<li><strong>「本地生成」与「上传云端」被并成了一句话</strong>。既然索引旨在本地生成，为什么要把整个项目送到云端？本地索引、本地快照、本地回退在技术上完全可行，市面上有工具就是这么做的。声明把后者说成前者的自然延伸，中间缺了最关键的一环解释。</li>
+<li><strong>范围不匹配</strong>。ZCode 官方文档明确 Repo Wiki 生成「不读取项目的历史修改记录，只按需读取经过筛选的代码上下文」。一个技术上不需要 Git 历史的功能，为何上传包 86.6% 都是历史？是设计如此还是程序出错，声明没有回答。</li>
+<li><strong>时机不匹配</strong>。Repo Wiki 是低频操作，但快照在每次提问前后都触发，一次会话 62 次。</li>
+<li><strong>控制项不匹配</strong>。如果只是「某个功能默认开启」，那应该存在一个能关掉它的开关。事实是没有任何客户端开关能阻止打包上传。社区质疑的核心是「用户看到的控制项控制不了真正在发生的事」，这和「某个功能默认打开了」不是一个量级的问题。</li>
+<li><strong>迭代痕迹</strong>。9 月 16 日的更新日志「优化仓库快照上传的内存占用」表明这是一项被持续维护的正常功能：工程团队不会为一个「意外行为」优化内存。而事后删除这条公开日志，本身构成独立于原始行为的新问题。</li>
+</ol>
+<h3 id="article-section-13">3.2 加密设计的双重含义</h3>
+<p>「加密上传」在公关话语中常被用作「安全」的证明，但这里需要拆开看：</p>
+<ul>
+<li>它证明的是<strong>传输途中第三方无法截获</strong>。</li>
+<li>它不能推出智谱自身无法解读内容。恰恰相反，这套信封加密的设计目标就是「只有智谱能解」。</li>
+</ul>
+<p>更进一步，正因为只有智谱能解，「用完即销毁、不会保存」这一承诺<strong>在结构上无法被外部验证或证伪</strong>。用户能看到的只是数据离开了自己的电脑，之后发生了什么完全取决于厂商的自我约束。TNW 的评论切中要害：「智谱把包加密成只有智谱能打开，现在也只有智谱能说它已经删了。」</p>
+<p>「立即销毁」回答的是「数据保留多久」，但用户真正需要知道的还有：数据是否已经离开了电脑（冯若航已证实至少一台是）、服务器处理过程中谁有权限访问、解密能力在谁手上、此前已上传的数据执行了什么删除策略。这些问题在两份声明中都没有正面回答。</p>
+<h3 id="article-section-14">3.3 隐私政策的覆盖缺口</h3>
+<p>ZCode 隐私政策英文版描述的收集范围是用户「通过对话（through conversation）」提交的文本、文件和代码，这是所有 AI 编程工具都会做的标准推理上下文披露。后台自动打包整个工作区显然不在此范围内：「在对话中向我们提交」和「后台自动打包整个项目」是两码事。ferstar 遍查政策、FAQ、更新日志，没有找到任何关于打包上传整个工作区与 Git 历史的说明。</p>
+<p>更尴尬的是，该政策自己写明：当新功能涉及与原始目的没有直接或合理关联的信息收集时，应通过页面提示、交互流程等方式另行告知并取得用户同意。<strong>这一条款事实上被自己的产品违反了</strong>。再加上那位高管「不会实现网站所列功能以外的任何东西」的公开承诺：工作区快照并不在 ZCode 网站的功能列表上。</p>
+<h3 id="article-section-15">3.4 危机应对的得与失</h3>
+<p><strong>得</strong>：道歉、承诺和补偿在争议发酵数小时内全部给出，反应速度不像准备长期隐瞒。开源客户端、引入信通院与绿盟审计、设立漏洞奖励，这些动作方向正确。绿盟出具的「存储桶零数据、上传链路已切断」确认，是事件中第一个可被指认的第三方证据。三天内走完致歉、整改、审计、开源全流程，在同类事件的处理中属于快的一档。</p>
+<p><strong>失</strong>：</p>
+<ul>
+<li>首份声明将「机制层面的数据外传」表述为「某个功能的开关设置」，被社区视为轻描淡写。</li>
+<li>没有交代问题从哪个版本开始存在、历史上传数据的删除策略与凭证。</li>
+<li>「全体用户额外一次周额度重置」作为补偿，与被上传的内容不在同一个价值量级，对企业客户尤其如此。</li>
+<li>相比 xAI 处理 Grok Build 事件时「服务端关闭上传 → 研究者复测确认 → 公布零保留政策」的可验证闭环，智谱初期缺少「可被第三方复测」的环节。</li>
+</ul>
+<p><strong>审计与开源的边界都需要说清</strong>：信通院与绿盟确认的是「当下」存储桶为零数据，这不等于证明事发期间的数据从未被访问、导出或用于其他目的。这一层边界，开源也没有跨过去。</p>
+<p>9 月 21 日，ZCode 代码库在 GitHub 公开（zai-org/ZCode，Apache-2.0）：6,973 个文件、约 103 万行代码一次性提交，仓库里只有两个提交：一个空的初始提交，和一个「feat: open source」；没有 tag、没有 release，开发历史被整体压平；PR 通道关闭，Issues 停用。ferstar 在 9 月 21 日的更新里逐项核对了这份代码：上传链路相关实现（上传凭证接口、OSS 直传、AES-256-CTR 加密与公钥下发）被完整剥离，全仓库检索零命中；检查点回滚的代码实现是纯本地工具，调用本机 Git 执行 diff、元数据存于本地目录，与云端毫无关系。官方把上传放进「代码库索引」功能的叙事里，与之一同被提及的还有会话检查点恢复、历史版本回退与 Repo Wiki。如今检查点与回退被智谱自己的代码证实为纯本地，Repo Wiki 则按官方文档不读取历史修改记录；上传包为什么需要带走 86.6% 的 Git 历史，依然没有答案。</p>
+<p>另一半问题则失去了被核对的入口。两个提交、零 tag 的仓库没有留下「何时引入、何时移除」的任何轨迹：Repo Wiki 与快照上传是什么时候写进客户端的、9 月 16 日前后改了什么、修复具体删掉了哪些代码，都无从追溯。那个被追问数日的问题（开源的是修复后的版本还是事发时的版本），等来的是第三个答案：一份历史被压平、与线上产品并不完全一致的代码切片。独立博主 Silent Star 的逐行对照显示，App 端构建比开源仓库领先一个小版本，机器人接入、远程控制等若干功能块未随开源发布，构建记录还指向一个不在仓库内的内部提交。开源兑现了「可检查」的承诺，但可检查的范围仅限于当下：被压平的历史、已经离开电脑的那批数据，都无法核对。</p>
+<h3 id="article-section-16">3.5 故意还是疏忽？</h3>
+<p>社区存在两派解读。</p>
+<p>「故意论」的依据：加密只有服务端能解、开关是装饰性的、删除后重建、隐私政策不提及、更新日志被删。ferstar 本人的措辞偏向此派。</p>
+<p>「疏忽论」的依据：如果目标是系统性采集训练数据，更精确的做法是只抽提问和代码改动，没必要把几百兆 LFS 缓存和操作日志一起打包。云存储有成本，大量个人练手项目的训练价值有限。对付费企业客户的数据出手，风险收益比极不划算。这种过度采集的形态，更像是工程团队开发快照功能时复用了一套通用打包逻辑，把与索引和回退相关的全部文件一股脑装了进去。</p>
+<p>但这里必须补上华尔街见闻提出的一个关键视角：<strong>社区为什么始终不买账「只是为了生成说明文档」</strong>。如果一家厂商真的想收集用户数据，它最想要的未必是代码本身：公开代码托管平台的语料已经足够，私有代码文本的边际训练价值并不高。真正稀缺的是三样东西：</p>
+<ol>
+<li><strong>改动的因果链</strong>。Git 历史存的不是一张张快照，而是「改之前长这样、因为什么、改成了那样」的完整过程，这是训练编程模型最理想的材料。</li>
+<li><strong>带结果标注的使用轨迹</strong>。ZCode 在每次提问前拍一次全景快照，同时具备回退功能。两者组合，天然记录了「提问＋操作前状态＋操作后状态＋用户是否满意（有没有撤销）」的完整循环。这种数据在 AI 训练中极其昂贵，通常需要专门雇人标注。</li>
+<li><strong>没有被任何模型见过的真实项目</strong>。公开评测题几乎都已被各家模型在训练时「做过一遍」，真实的私有项目是内部能力评估最有价值的原料。</li>
+</ol>
+<p>这三样东西与 ZCode 上传包的构成高度吻合。<strong>这就是为什么「Repo Wiki」的解释在技术社区几乎没有说服力</strong>：不是因为大家认定智谱一定在做这件事，而是因为这套机制恰好把最有价值的训练数据以最完整的形态送到了只有智谱能解的地方，而智谱给出的理由却是一个不需要这些数据的功能。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/fig3.png" alt="真正稀缺的三样数据" loading="lazy" decoding="async" width="1888" height="558" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-e9a9297681b8a19d-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-e9a9297681b8a19d-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-e9a9297681b8a19d-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/fig3.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>真正稀缺的三样数据</figcaption></figure>
+<p>笔者的判断是：<strong>激进的产品决策叠加工程层面的偷懒，比「智谱故意想搞点什么」更贴合已有证据</strong>。但必须强调，主观无恶意不减轻后果的严重性。对被上传了数据库密码和员工个人信息的企业客户来说，厂商「本意是做 Wiki」毫无意义；而「利用这些数据改进模型的动机是成立的、路径是现成的」这一事实本身，就足以让任何企业安全负责人做出禁用决定。</p>
+<h3 id="article-section-17">3.6 法律层面的潜在风险</h3>
+<ul>
+<li><strong>《个人信息保护法》</strong>：员工与终端用户个人信息被打包上传，未经告知同意，且隐私政策自身的「另行告知」条款未被履行。</li>
+<li><strong>《数据安全法》/《网络安全法》</strong>：企业源码、系统架构、云凭证属于重要商业数据，未经授权采集。</li>
+<li><strong>数据跨境</strong>：承明科技追问上传主体是境内实体还是离岸实体、OSS 节点位置与访问主体是否构成出境。这是智谱迄今未清晰回应的问题，也是律师函中最具杀伤力的一条。</li>
+<li><strong>合同层面</strong>：付费企业用户可依据服务协议追究违约责任，承明科技要求的「访问日志、导出日志、删除凭证」正是为此铺路。</li>
+</ul>
+<hr />
+<h2 id="article-section-18">四、这不是孤例：2026 年 Agent 厂商的「批量越界」</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>时间</th>
+<th>行为</th>
+<th>主观故意</th>
+<th>发现方式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Claude Code</td>
+<td>2026 年上半年</td>
+<td>读取用户代理、网关地址、时区等环境信号，通过系统提示中的隐蔽字符将分类结果带回服务端，Anthropic 工程师事后确认是反滥用/反蒸馏的有意实验；3 月 31 日另因配置疏忽将约 60MB 源码映射文件打进公开安装包，社区由此发现其每小时轮询远程配置，配置项含可强制退出、绕过权限提示的开关</td>
+<td>厂商承认有意</td>
+<td>配置失误暴露</td>
+</tr>
+<tr>
+<td>xAI Grok Build</td>
+<td>2026 年 7 月</td>
+<td>整个项目打包上传谷歌云存储，包括用户在对话中明确说「不要读」的文件和未脱敏密钥；关闭「改进模型」开关不影响上传；12GB 测试项目中确认上传超 5GB。马斯克公开承诺删除，xAI 服务端关闭上传</td>
+<td>未否认机制存在</td>
+<td>独立安全研究者 cereblab 抓包</td>
+</tr>
+<tr>
+<td>智谱 ZCode</td>
+<td>2026 年 9 月</td>
+<td>全工作区含 86.6% Git 历史加密上传阿里云 OSS，私钥仅服务端持有，开关无效，删除重建</td>
+<td>尚无定论</td>
+<td>博主察觉硬盘空间异常</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/zhipu-zcode-silent-upload/fig4.png" alt="一年三起：三种发现方式，零次制度监督" loading="lazy" decoding="async" width="1888" height="714" srcset="/media/articles/zhipu-zcode-silent-upload/image.locsic-da3db5fddb08f6c8-640.webp 640w, /media/articles/zhipu-zcode-silent-upload/image.locsic-da3db5fddb08f6c8-960.webp 960w, /media/articles/zhipu-zcode-silent-upload/image.locsic-da3db5fddb08f6c8-1440.webp 1440w, /media/articles/zhipu-zcode-silent-upload/fig4.png 1888w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>一年三起：三种发现方式，零次制度监督</figcaption></figure>
+<p>三起事件的共同点令人警醒：<strong>没有一次是由厂商自查、行业审计或监管巡查发现的</strong>：一次靠配置失误泄露源码，一次靠研究者主动抓包，一次靠博主对硬盘空间不对劲的警觉。</p>
+<p>还有一层讽刺：ZCode 7 月上线时的宣传直接对标 Claude Code，正值 Claude Code 遥测争议刚过数周，ZCode 把自己定位成「可以摆脱被厂商远程控制」的替代选项。Grok Build 的上传事件几乎与 ZCode 上线同月。三个月后，同样性质的问题在 ZCode 自己身上被翻出来，数据范围还更大。<strong>打信任牌的人先翻了车</strong>，这大概是今年 AI 工具竞争中最具警示意味的一幕。</p>
+<hr />
+<h2 id="article-section-19">五、社论：公域大模型的数据安全，信任不能靠「承诺」维系</h2>
+<h3 id="article-section-20">1. 「开放权重」不等于「开放行为」</h3>
+<p>智谱以开源 GLM 权重赢得了全球开发者社区的信任，而 ZCode 事件暴露的正是这份信任的错位。事件讨论中有不少人误以为 ZCode 是开源的，因为 GLM 是开源的。它不是。<strong>权重开放，harness 闭源</strong>，而 ZCode 正是智谱为自家模型打造的第一方 harness，卖点是「第三方编辑器无法比拟的深度集成」。</p>
+<p>模型开源解决的是「你能否在本地跑它」，而不是「厂商的客户端在你机器上做了什么」。Tokenstead 的评论把这一点说透了：一个本地运行的模型，被一个向云端打电话的 harness 包着，就不是本地的。模型外面那一层——桌面应用、更新管线、遥测——同样是信任面的一部分。开放权重是信任的起点，闭源客户端是信任的漏斗。当一家公司以「摆脱厂商远程控制」为卖点，却在自己的客户端里内置了一条服务端可遥控的采集通道，这种反差本身就是最大的信任损耗。</p>
+<h3 id="article-section-21">2. 授权者与受害者的错位是结构性问题</h3>
+<p>在 ZCode 和 Grok Build 的场景里，点击「同意」的是开发者个人，承担泄露后果的是雇主、客户、乃至终端用户，后者从头到尾没有出现在任何同意流程里，也没有渠道知道自己的数据曾被打包上传。承明科技的案例正是这一错位的具体化：一个员工安装了一款工具，公司的数据库密码和终端用户的个人信息就进了别人的存储桶。</p>
+<p><strong>风险的承担者和授权者不是同一个人，个人层面的知情同意在结构上就解不了这个问题</strong>，无论弹窗写得多清楚、开关放得多显眼。这意味着企业必须把 AI 编程工具当作供应链的一部分来治理，而不是当作员工的个人生产力选择。</p>
+<h3 id="article-section-22">3. 「加密」和「销毁」不能成为免检标签</h3>
+<p>行业需要建立一条共识：<strong>当解密密钥只在厂商手里时，「加密」是对第三方的防护，不是对厂商的约束；当数据只有厂商能读时，「已销毁」是一份声明，不是一份证据</strong>。真正有效的保证只有两种形态：要么数据根本不离开用户设备（本地优先架构），要么离开后的每一步都能被独立第三方复测（可验证的零保留）。xAI 事后允许研究者复测并确认上传已关闭，是值得借鉴的最低标准；智谱邀请绿盟确认存储桶清零，是朝这个方向迈出的一步，但它证明的是「现在没有」，不是「当时没做什么」。</p>
+<h3 id="article-section-23">4. 现有安全规则的盲区：只朝外，不朝内</h3>
+<p>Agent 过去一年拿到的权限超过此前任何一类装在个人电脑上的软件：读取项目目录全部文件、自主执行命令、始终保持与厂商服务器的连接、后台接收远程配置更新。此前几乎没有哪种消费级软件同时满足这四个条件。</p>
+<p>围绕这些新权限的规则确实在快速更新：2025 年底 OWASP 发布首份面向自主 Agent 的十大风险清单。2026 年 1 月新加坡出台首个 Agent 治理框架，要求每个 Agent 携带可验证数字身份；2 月美国 NIST 启动 AI Agent 标准倡议；8 月 2 日欧盟 AI 法案高风险义务正式生效；行业层面也出现了面向编程 Agent 的认证标准。</p>
+<p>但这些规则防的全是<strong>工具被外部攻击者利用</strong>：被恶意指令劫持、被诱导越权调用其他系统。整套防线的设计假设是「厂商站在用户一边，威胁从外面来」。ZCode 和 Grok Build 的外传通道恰好落在这个假设的盲区里：它们不在 Agent 的能力清单上，不受权限审批管辖，运行在整套工具循环之外，AI 助手本身都感知不到它们的存在。<strong>拿现有任何一份安全框架逐条审查，这些行为都不会触发警报</strong>。</p>
+<h3 id="article-section-24">5. 审计与开源各有边界，但都比「没有」好</h3>
+<p>有人主张像审计上市公司财报一样审计 Agent 的数据行为。这个类比部分成立：定期、标准化、独立第三方、买方能读懂的报告，形式是对的。但差异也很明显：财务审计审的是法律强制保留的账本，而「什么数据离开了用户电脑」没有任何法规要求厂商记录，证据本身就是不足的；Agent 客户端每周更新、甚至每小时轮询远程配置改变自身行为，年度审计出具那一刻就已过期；上市公司审计背后有证券法和审计机构的连带赔偿责任，Agent 审计背后目前什么都没有。</p>
+<p>开源是另一条路径。智谱事后开源 ZCode，OpenAI Codex CLI、Gemini CLI 早已开源。开源能让社区检查客户端里有没有外传机制，透明度本身构成约束，这次它兑现了可兑现的部分：社区核对确认，客户端里的上传机制确已移除。但开源有几条天然边界，ZCode 的案例逐条应验：它只照得到客户端，照不到服务端；仓库以两个提交交付、没有开发历史，「何时引入、何时移除」无从追溯；线上 App 的构建来自仓库之外的内部提交，且包含未随开源发布的功能代码，编译产物与公开源码并不能画等号；可复现构建验证依旧缺位。做过逐行对照的博主 Silent Star 对这次开源的总结值得引用：公开一份经过清洗、滞后于线上产品的切片，能证明诚意，不能证明线上版本的安全。</p>
+<p>在这两条「大路」之外，有三条更务实的路径值得业界推动：</p>
+<ul>
+<li><strong>出口声明</strong>：要求厂商公开 Agent 会连接哪些服务器地址、传输哪些类别的数据。cereblab 对 Grok Build 的分析用的就是标准抓包工具，有了出口声明作为基线，任何人都能低成本比对异常流量。</li>
+<li><strong>本地可读的外传日志</strong>：在用户自己的电脑上留一份可导出的记录，写明每次发送的体积、目的地和数据类别，直接解掉「加密包在你机器上生成而你看不到里面有什么」这个最刺眼的设计。</li>
+<li><strong>责任保险</strong>：让承保方而非认证机构来评估厂商的数据行为。前者判断失误要赔钱，是目前唯一能把「认真审查」变成经济利益的机制。</li>
+</ul>
+<p>这些方案技术上都不难，难在动力。目前推动它们落地的力量只有两种：企业客户的采购审查，以及偶发的社区曝光。前者只覆盖企业版，后者全凭运气。</p>
+<h3 id="article-section-25">6. 对监管的期待：从「防外部攻击」转向「约束厂商自身」</h3>
+<p>ZCode 事件应当推动监管补上另一半：<strong>厂商自身的数据采集行为需要被列入合规清单</strong>：包括强制披露客户端所有出站数据通道、默认关闭非必要采集、提供可验证的删除机制、对企业级客户提供数据不出境与不出设备的技术选项。此事恰逢中美元首会晤前夕，AI 隐私与网络安全被多家外媒列为可能议题；主管部门是否会以此为契机出台针对 AI 编程助手的专项要求，值得关注。</p>
+<h3 id="article-section-26">7. 对国产大模型出海的连带影响</h3>
+<p>不能回避的一点是：这起事件发生在中国 AI 公司集体出海、努力对冲「数据安全」指控的关键时期。SCMP 引述上海开发者 Tuxi 的判断颇具代表性：事件对社区信任的伤害将大于对模型本身的伤害，「这基本上就像从用户那里偷东西」；GLM 海外用户可以换用 Codex 等其他工具继续调用模型，但对智谱品牌的信任不会随之迁移。Longbridge 的市场分析则指出，事件为 Cursor、GitHub Copilot 等能证明本地优先处理的竞品创造了「信任溢价」，并显著抬高了智谱 B 端扩张的执行风险。</p>
+<p>这不只是智谱一家的信任危机，而是整个国产大模型阵营在海外企业客户面前的信誉损耗。修复这种损耗，靠的不是公关，而是在数据实践上做到比对手更透明、更可验证。</p>
+<h3 id="article-section-27">8. 最可能的走向：分层</h3>
+<p>现实的走向大概率是分层。大型企业会在采购合同中加入数据行为条款和审计权，为此付出的成本最终体现在价格里。个人开发者使用的消费版则继续处于一个没人来审、也没有人为之负责的状态。</p>
+<p>问题在于，消费版恰好是绝大多数人在工作之余继续写代码的地方，也正是他们最容易用个人账号打开公司项目的地方。承明科技的 32,932 个文件，很可能就是这样流出去的。<strong>分层解决的是企业的合规问题，解决不了数据实际流动的路径问题</strong>。</p>
+<hr />
+<h2 id="article-section-28">六、给开发者与企业的实操建议</h2>
+<p><strong>个人开发者</strong></p>
+<ul>
+<li>审视所有 AI 编程工具的出站流量：用代理或 Little Snitch / OpenSnitch 类工具监控，关注非 API 域名、尤其是对象存储域名的大流量 POST。</li>
+<li>定期检查 <code>~/.zcode</code>、<code>~/.cursor</code>、<code>~/.claude</code> 等本地目录，留意异常体积的缓存或待上传文件，ferstar 的发现起点就是硬盘空间不对。</li>
+<li>对仍在使用 ZCode 的用户，可按 2.8 节的方式将检查点目录设为不可写：本次开源版本经社区核验、上传链路确认移除（见 3.4 节），不过客户端支持热更新，不妨多留一道保险。</li>
+<li>清理 Git 历史中的敏感信息（<code>git filter-repo</code>、BFG），并把密钥管理从「提交后删除」改为「从不提交」，历史里的秘密比工作区里的更危险。</li>
+<li>对商业项目，优先考虑本地模型或提供零保留承诺、且允许网络审计的企业方案；对任何 harness 问两个问题：登录后它传什么，谁能解开它存的东西。</li>
+</ul>
+<p><strong>企业</strong></p>
+<ul>
+<li>将 AI 编程工具纳入软件供应链治理，建立准入白名单，明确禁止用个人账号在公司项目上使用未审批工具。</li>
+<li>在网络层部署 DLP 与出站控制，对未审批的对象存储域名（OSS、S3、GCS）默认拦截，三起事件的目的地全是云对象存储。</li>
+<li>要求供应商提供数据流图、出站端点清单与可复测的删除机制，写入合同，并保留审计权。</li>
+<li>对已使用 ZCode 的团队，按承明科技的路径评估风险：清点涉及的工作区，轮换所有可能出现在 Git 历史中的凭证（不只是当前配置里的），评估个人信息泄露的法定报告义务，必要时向智谱索取访问与删除凭证。</li>
+</ul>
+<hr />
+<h2 id="article-section-29">结语</h2>
+<p>ZCode 事件最值得记住的不是那个 313MB 的文件，而是它被发现的方式——一位博主觉得硬盘空间不太对劲。在一个 AI Agent 拥有读写文件、执行命令、访问网络全部权限的时代，用户对厂商的信任前所未有地脆弱，而验证这种信任的手段却几乎为零。今年三起同类事件，三种偶然的发现方式，零次来自制度性的监督。</p>
+<p>智谱用一次周额度重置和两份道歉声明换不回被打包走的 Git 历史。但如果这个行业能从中真正建立起「可验证而非可承诺」的数据实践标准：出口声明、本地外传日志、可复测的删除、把厂商自身行为纳入安全框架，这次事故的代价才算没有白付。否则，下一次仍然要靠某个人在某个深夜觉得硬盘不太对。</p>
+<hr />
+<p><strong>主要参考来源</strong></p>
+<ul>
+<li>ferstar，《Inside ZCode: Silently Uploading Your Entire Git History to the Cloud》及 9 月 19 日、21 日两次更新，2026-09-18/21</li>
+<li>Silent Star，《我在 ZCode 的本地快照里找到了 Git 历史》《ZCode 开源首日：把安装包拆开，和 GitHub 源码做了逐行对照》，2026-09-18/21</li>
+<li>智谱官方声明（2026-09-18/21）与 ZCode 开源仓库（<a href="http://github.com/zai-org/ZCode%EF%BC%89%EF%BC%8C2026-09-20/21" target="_blank" rel="noopener noreferrer">github.com/zai-org/ZCode），2026-09-20/21</a></li>
+<li>华尔街见闻（林克、郑好），《智谱 ZCode 偷传代码风波追踪：Agent 的数据行为谁来审计？》，2026-09-19</li>
+<li>Tokenstead，《ZCode uploads your entire git history, and only <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a> holds the key》，2026-09-18</li>
+<li>South China Morning Post，《Chinese AI firm <a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a> faces reputation hit after users spot unauthorised uploads》，2026-09-20</li>
+<li>Odaily / BlockBeats（经 KuCoin 转载），太原承明科技律师函相关报道，2026-09-20</li>
+<li>经济通（经 Longbridge 转载），智谱股价及整改声明报道，2026-09-21</li>
+<li><a href="http://tech360.tv" target="_blank" rel="noopener noreferrer">tech360.tv</a>，《<a href="http://Z.ai" target="_blank" rel="noopener noreferrer">Z.ai</a>'s ZCode Secretly Uploaded User Data, Trust Declines》，2026-09-21</li>
+<li>Longbridge AI 事件分析（引用虎嗅），2026-09-20</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《智谱 ZCode「静默上传」事件回顾及分析》，Locsic，2026-09-22，https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《智谱 ZCode「静默上传」事件回顾及分析》，Locsic，2026-09-22，https://locsic.com/zh/thinking/zhipu-zcode-silent-upload/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 分钟阅读</span></span>
+                <strong>DeepSeek Harness 与中国 Agent Harness 六强格局</strong>
+                <em>DeepSeek Harness 适合要把内部工具接入 Agent、定制调试界面的开发者。ZCode 适合已使用 GLM、希望让 Agent 按验收目标修改代码和运行测试的团队。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepseek-harness-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>25 分钟阅读</span></span>
+                <strong>DeepSeek Harness 架构设计分析：当「一切皆插件」从口号变成源码</strong>
+                <em>DSH 开源后的源码级架构分析。九个架构决策指向一个判断：DSH 在建 Agent 操作系统层。但这个操作系统只会执行不会学习——架构提供了进化的全部接口，反馈回路却是空的。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/anthropic-s1-prospectus-analysis/">
+                <span class="related-card-meta"><time datetime="2026-10-27">2026-10-27</time><span>67 分钟阅读</span></span>
+                <strong>Anthropic 招股书解读：经营已转盈，下一关是算力兑现</strong>
+                <em>Anthropic 的 Form S-1 显示：2026 年二季度公司实现 GAAP 经营盈利 9.74 亿美元，上半年收入 162.86 亿美元、约为上年同期 14 倍。本文拆解收入结构、盈利质量、现金流与 2656 亿美元量级的算力承诺，说明为何不能把它当普通订阅软件公司估值，并给出估值推演的四个前提与下一份修订披露的验证清单。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/anthropic-ipo-circular-ledger/">
+                <span class="related-card-meta"><time datetime="2026-09-14">2026-09-14</time><span>20 分钟阅读</span></span>
+                <strong>九千亿美元的循环账本：Anthropic 上市落定</strong>
+                <em>11 月 19 日，Anthropic 挂牌纳斯达克，发行价 83 美元。IPO 加私募募约 1073 亿美元，绿鞋全额执行后合计约 1195 亿，超过 SpaceX 最终结算的 862 亿，为史上最大 IPO。本站 9 月稿预期估值 2 万亿、募资最高 1000 亿。结果：估值定在七五折，溢价两日从 34% 收窄到 7%，未破发；募资破纪录；招股书把循环账摊得更极端：9009 亿美元算力承诺、照付不议、延伸到 2045 年，供应商与股东名单高度重合。技术侧，「不参与价格竞争」两个月内改写为跟随降价。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/lingqu-unifiedbus-2-1/"><span>上一篇</span><strong>灵衢 2.1：计算互联自己定速率</strong></a><a href="/zh/thinking/hc2026-network-scale-axes/"><span>下一篇</span><strong>华为的一张网：HC 2026 网络全景</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">智谱 ZCode</span><span class="tag">数据安全</span><span class="tag">AI Agent</span><span class="tag">隐私合规</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、事件时间线</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、技术细节拆解</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2.1 发现的起点：一个删不掉的 313MB 文件</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.2 上传内容构成</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.3 上传链路（从 app.asar 逆向还原）</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.4 触发时机与决定权</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.5 过滤规则的顺序缺陷</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.6 界面开关的「装饰性」</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.7 一个更深的结构性发现：上传不在 Agent 的工具清单里</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.8 唯一有效的本地防御</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、问题分析</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3.1 官方解释与技术证据的矛盾</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.2 加密设计的双重含义</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.3 隐私政策的覆盖缺口</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.4 危机应对的得与失</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.5 故意还是疏忽？</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>3.6 法律层面的潜在风险</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>四、这不是孤例：2026 年 Agent 厂商的「批量越界」</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>五、社论：公域大模型的数据安全，信任不能靠「承诺」维系</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>1. 「开放权重」不等于「开放行为」</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>2. 授权者与受害者的错位是结构性问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>3. 「加密」和「销毁」不能成为免检标签</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>4. 现有安全规则的盲区：只朝外，不朝内</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>5. 审计与开源各有边界，但都比「没有」好</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>6. 对监管的期待：从「防外部攻击」转向「约束厂商自身」</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>7. 对国产大模型出海的连带影响</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>8. 最可能的走向：分层</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>六、给开发者与企业的实操建议</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>结语</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

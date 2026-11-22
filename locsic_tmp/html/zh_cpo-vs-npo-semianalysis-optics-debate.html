@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>CPO 与 NPO 对比：量产、良率与光互联路线 — Locsic</title>
+  <meta name="description" content="解析 SemiAnalysis 对 CPO 延期的判断，核对 NVIDIA Spectrum-X、封装良率、维修模式与量产时间表，并对比 CPO、NPO 和可插拔光模块在 AI 数据中心 Scale-Up 与 Scale-Out 网络中的功耗、密度、可维护性和产业链影响。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="CPO 与 NPO 对比：量产、良率与光互联路线 — Locsic" />
+  <meta property="og:description" content="解析 SemiAnalysis 对 CPO 延期的判断，核对 NVIDIA Spectrum-X、封装良率、维修模式与量产时间表，并对比 CPO、NPO 和可插拔光模块在 AI 数据中心 Scale-Up 与 Scale-Out 网络中的功耗、密度、可维护性和产业链影响。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="NPO" />
+  <meta property="article:tag" content="光学互联" />
+  <meta property="article:tag" content="SemiAnalysis" />
+  <meta property="article:tag" content="数据中心" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="CPO 与 NPO 对比：量产、良率与光互联路线 — Locsic" />
+  <meta name="twitter:description" content="解析 SemiAnalysis 对 CPO 延期的判断，核对 NVIDIA Spectrum-X、封装良率、维修模式与量产时间表，并对比 CPO、NPO 和可插拔光模块在 AI 数据中心 Scale-Up 与 Scale-Out 网络中的功耗、密度、可维护性和产业链影响。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/cpo-vs-npo-semianalysis-optics-debate/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/"},"headline":"一份报告砸了光通信板块：CPO 真的被证伪了吗？","description":"解析 SemiAnalysis 对 CPO 延期的判断，核对 NVIDIA Spectrum-X、封装良率、维修模式与量产时间表，并对比 CPO、NPO 和可插拔光模块在 AI 数据中心 Scale-Up 与 Scale-Out 网络中的功耗、密度、可维护性和产业链影响。","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"CPO, NPO, 光学互联, SemiAnalysis, 数据中心, AI基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/","datePublished":"2026-06-12T14:29:46.130Z","dateModified":"2026-06-12T14:29:46.130Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"一份报告砸了光通信板块：CPO 真的被证伪了吗？","item":"https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">一份报告砸了光通信板块：CPO 真的被证伪了吗？</h1>
+        <p class="detail-summary js-detail-summary">2026 年 6 月 9 日，SemiAnalysis 发给机构客户一份报告，标题叫《Powered Down, Lights Off》。当天 AAOI 跌 14%，COHR 跌 11%，GLW 跌 9%，MRVL 跌 9%，LITE 跌 8%，CIEN 跌 7%。一天之内，整个光电子产业链被按在地上。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-12</span><span>思考</span><span>11 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="0e0da59c0b7aad2949fc1d2c028c7fe4107c862a00edc6d17d3177ac9bc41cbf"><p>2026 年 6 月 9 日，SemiAnalysis 发给机构客户一份报告，标题叫《Powered Down, Lights Off》。当天 AAOI 跌 14%，COHR 跌 11%，GLW 跌 9%，MRVL 跌 9%，LITE 跌 8%，CIEN 跌 7%。一天之内，整个光电子产业链被按在地上。</p>
+<p>但如果你细读报告，会发现它并没有说 CPO（共封装光学，Co-Packaged Optics）是错的方向。它说的是"量产比你们想的慢"。市场把"慢"听成了"不行"。</p>
+<p>这份报告到底说了什么？反驳它的声音有没有道理？以及一个更实际的问题：如果 CPO 真的慢了，NPO（近封装光学，Near-Packaged Optics）是不是更好的选择？</p>
+<h2 id="article-section-1">SemiAnalysis 报告说了什么</h2>
+<p>报告同时覆盖两条技术线：800VDC 高压直流配电和 CPO 共封装光学。两者被绑成一个"AI 基础设施延迟"叙事，触发了板块级抛售。</p>
+<h3 id="article-section-2">800VDC：NVIDIA 的单端方案推迟，云厂商的 ±400VDC 没事</h3>
+<p>800VDC 并不是一套方案，而是两套。</p>
+<p>NVIDIA 主推的单端 800VDC 原定 2027 年普及。报告把它推到 2028 年及以后。理由很直接：Rubin 基础版硬件不需要 800VDC，仍沿用 50V 供电。只有 Rubin Ultra 和 Feynman 这批更高功耗的芯片才真正需要 800VDC，而 Rubin Ultra 的设计方案要到 2026 下半年才定稿。更尴尬的是，从电网 350-450V 先升到 800V、再降压回 50V 的转换链条能效很低，云厂商对此普遍不满。</p>
+<p>另一条线是云厂商自主推动的 ±400VDC。这套架构由超大规模云厂商为自己的自研 ASIC 设计，进度完全没受影响。预计 2026 年末开始接单，2027 年一季度量产。而且它的配电模组未来也能兼容 NVIDIA 硬件。</p>
+<p>报告对 800VDC 的定性是"进度延后，方案未废"。当单个算力模组功耗突破 15kW，原生高压直流配电的效率优势仍然成立，这只是时间问题。</p>
+<h3 id="article-section-3">CPO：良率算术和维修困境</h3>
+<p>报告的 CPO 部分按 scale-out（交换机侧）和 scale-up（GPU 侧）分开判断。</p>
+<p>Scale-out 的核心障碍是良率。NVIDIA Spectrum 6 CPO 交换机在单颗芯片上集成 32 颗 COUPE 光引擎。报告假设单颗贴装良率 95%（已经比较乐观），32 颗串联后系统良率只有 0.95 的 32 次方，约 19%。要到 85% 的盈亏平衡线，单颗良率必须达到 99.5%。</p>
+<p>光有良率还不够。光引擎直接焊在基板上，和数万美元的 ASIC 共封装。激光器老化或光纤损坏之后，现场没法换，必须整块板拔下来返修。传统可插拔模块坏了，运维人员 30 秒换一个。CPO 坏了，可能要整机停机等周级维修。云厂商对这种运维模型有很深的顾虑。</p>
+<p>还有一个技术细节：报告披露 Spectrum 6 第二代光引擎的板载插入损耗超过 3.5dB，耗尽了全部光通道容差，性能反而不如第一代。NVIDIA 和 TSMC 还在定位原因，重新设计组装工艺。</p>
+<p>Scale-up 的判断更激进。市场预期 2027-2028 年大规模量产，报告推到 2029。理由是 AWS、AMD Feynman 等核心项目集中落在 2029，嵌入中介层的光引擎技术到那时才成熟。2027-2028 虽然有少量 NVL576 出货，但只做交换机互联，不配套 GPU，体量有限。</p>
+<h3 id="article-section-4">报告也点了 NPO</h3>
+<p>报告不全是看空。它明确提到部分 NPO 项目可能加速。NPO 是 CPO 和传统可插拔模块之间的中间形态：光引擎靠近 ASIC，但不共封装，保持独立可更换。实施门槛低得多。</p>
+<p>报告对 Amphenol、Vertiv、Legrand 维持正面看法，对中国光模块厂中际旭创和新易盛也认为是 CPO 延期的受益者。对 Lumentum、Himax、Navitas、Wolfspeed 取谨慎态度。</p>
+<h2 id="article-section-5">四路反驳</h2>
+<p>报告发出后 48 小时内，至少四组反驳出现。</p>
+<h3 id="article-section-6">反驳一：0.95 的 32 次方是魔术数学</h3>
+<p>GlobalSemiResearch 发了一篇 SubStack 长文，标题直接叫《Co-Packaged Optics Is Not Delayed. SemiAnalysis Is Just Wrong》。</p>
+<p>它的核心攻击点很集中：0.95 的 32 次方这个数字是静态计算，把良率冻结在一个快照上，假设没有筛查（screening）、没有分拣（binning）、没有冗余设计、没有良率学习曲线。真实先进封装产线都有 known-good-die 筛查流程：先把不良品剔掉，再上基板。32 颗全部从 95% 良率批次里随机抽取的场景，在真实产线不会发生。</p>
+<p>作者说这个数字"不是分析，是逆向工程出一个吓人数字来配看空标题"。</p>
+<p>这个反驳有道理，但也有弱点。学习曲线确实存在，但爬多快？如果从 95% 到 99.5% 需要 18 个月，SemiAnalysis 的 "2028-2029" 反而可能是对的。</p>
+<h3 id="article-section-7">反驳二：产能信号和报告结论矛盾</h3>
+<p>多位供应链分析师指出：如果 CPO 真的大规模延期，有些钱不应该花。</p>
+<p>NVIDIA 把激光器订单从 4000 万颗加到 1 亿颗。Lumentum 包下了一整条 FA（最终组装）产线。这些是已经发生的投入，不是 PPT 上的承诺。没有人会为"推迟到 2029"的技术把产能扩到这个规模。</p>
+<p>这个论点有力，但不能完全否定报告。加单备料和终检良率达标是两回事。NVIDIA 可能在为量产做准备（先建产能），但量产爬坡速度仍然受限于良率学习曲线。</p>
+<h3 id="article-section-8">反驳三：NVIDIA 官方直接否认</h3>
+<p>NVIDIA 网络部门高级副总裁 Gilad Shainer 在同一个 Computex 上接受采访时明确表示：CPO 出货没有任何延迟。Spectrum-X Ethernet Photonics 已经量产。CoreWeave、Lambda、Meta、微软、Oracle 是首批客户。</p>
+<p>一边是芯片公司说"已量产"，一边是研究机构说"全面延后"。但这里有个微妙区别：Shainer 说的是"出货"（shipping），不是"大规模出货"（volume shipping）。第一批产品交付给客户和良率达到规模化盈利标准，中间可能差一年以上。</p>
+<h3 id="article-section-9">反驳四：市场误读了报告，拥挤交易借机出清</h3>
+<p>PhotonCap 的 SubStack 提供了另一个角度：市场搞错了。</p>
+<p>SemiAnalysis 说的是"量产爬坡比预期慢"，不是"CPO 被证伪"。"量产"（production）和"广泛可用"（broad availability）之间有一个封装产能爬坡期，SA 指出的是这个爬坡速度。而且 AAOI、LITE、COHR 这些公司的业务横跨可插拔模块、NPO、CPO，把它们当 CPO 纯粹标的来砸是分类错误。AAOI 年内涨了 400% 以上，LITE 涨了 150% 以上，估值里装满了 CPO 快速放量的完美预期。SemiAnalysis 这份报告，精准戳中了拥挤交易最脆弱的位置。</p>
+<p>换句话说，跌不是因为基本面突然恶化，是因为涨太快、仓位太挤。</p>
+<h2 id="article-section-10">CPO vs NPO：不是替代关系，是时间窗口</h2>
+<p>如果 CPO 确实慢了，NPO 是不是更好？这需要拆开看。</p>
+<h3 id="article-section-11">物理差异</h3>
+<p>NPO（近封装光学）把光引擎放在 ASIC 旁边，在同一块高性能基板上，但不和 ASIC 封装在同一个封装体内。光引擎和 ASIC 之间的电气通道大约 1-5cm。</p>
+<p>CPO（共封装光学）把光引擎和 ASIC 放在同一个封装基板上，物理距离接近为零。根据 OIF 标准，光引擎和 ASIC 之间的距离在 50mm 以内，通道损耗限制在 10dB。</p>
+<p>距离差异决定了几个关键指标。CPO 的功耗效率最优：NVIDIA 的 CPO 方案每 800G 带宽约 4-5W，传统 800G 可插拔模块约 16-17W，降幅约 70%。NPO 介于两者之间，比可插拔好但比 CPO 差。CPO 的密度潜力也最高，因为光引擎在封装内部，不占板面积。</p>
+<p>但 NPO 有三个 CPO 给不了的东西。</p>
+<h3 id="article-section-12">可维修性</h3>
+<p>NPO 的光引擎是独立模块。虽然大多数 NPO 实现也是焊在板上的，但它的独立性意味着故障隔离更容易。光引擎坏了，换光引擎；ASIC 没坏，不用整板报废。</p>
+<p>CPO 没有这个选项。32 颗光引擎和 ASIC 共封装，任何一颗出问题都可能影响整个封装体。这就是 SemiAnalysis 报告里"坏了整板返修"的来源。</p>
+<p>在数据中心运维里，这不是小事。一个大规模集群有几万块交换机。如果每个交换机的 MTTR（平均修复时间）从 30 秒变成一周，可用性模型就要重写。</p>
+<h3 id="article-section-13">热隔离</h3>
+<p>NPO 的光引擎独立封装，不直接暴露在 ASIC 的高热环境里。激光器对温度敏感，温度漂移会导致波长偏移，直接影响信号质量。CPO 把光引擎和 ASIC 放在一起，ASIC 功耗 500-1000W，热环境非常恶劣，激光器的热稳定性是真实的工程挑战。</p>
+<h3 id="article-section-14">供应链价值分配</h3>
+<p>这一点很少被讨论，但对产业发展方向很关键。</p>
+<p>CPO 路线下，光引擎在 NVIDIA 和 TSMC 的主导下封装进交换机芯片。光模块厂（中际旭创、新易盛、Coherent、Lumentum 等）的角色从"系统集成商"降级为"零件供应商"。它们卖芯片和组件，但不卖系统。</p>
+<p>NPO 路线下，光引擎作为独立模块存在。光模块厂参与设计、组装、交付的全链条。据产业链技术负责人分析，同等数据速率下，NPO 模式下光模块厂能捕获的价值量约为 CPO 的两倍。</p>
+<p>这意味着整个光模块供应链有强烈的经济动机推 NPO。这不是技术偏好，是生存问题。</p>
+<h3 id="article-section-15">判断：NPO 是 2026-2028 的务实选择，CPO 是 2029+ 的终局</h3>
+<p>物理定律决定了 CPO 的架构优势不可逆。距离为零意味着最低功耗、最低延迟、最高密度。当单端口速率从 1.6T 推向 3.2T 甚至 6.4T，铜通道和近场电气信号会撞上物理墙，CPO 是唯一答案。</p>
+<p>但在 2026 到 2028 这个窗口，NPO 是更务实的路线。良率、维修性、热稳定性、供应链利益，四个维度都指向同一个结论。</p>
+<p>更可能的演进路径不是"CPO 取代 NPO"，而是两者在不同的场景里共存。Scale-out（交换机之间的网络互联）先迁到 NPO，再逐步过渡到 CPO。Scale-up（GPU 之间的互联）由于对延迟和带宽密度要求极高，从一开始就可能需要 CPO，但时间窗口更晚。</p>
+<h2 id="article-section-16">我怎么看</h2>
+<p>SemiAnalysis 的报告方向是对的。良率确实是瓶颈，可维修性确实是真实痛点，Spectrum 6 插入损耗倒退如果属实也很严重。但"推迟到 2029"的结论过于绝对。</p>
+<p>反驳方的产能信号有说服力。NVIDIA 加单激光器到 1 亿颗，Lumentum 包整条产线，这些真金白银的投入不会是为了一个"推迟到 2029"的技术做的。但公司说"出货"和实际量产爬坡速度之间有很大的灰色地带。</p>
+<p>真相大概率在中间。2027 年开始小批量出货加良率爬坡，2028 到 2029 完成规模化。不是市场原先预期的"2027 一夜爆发"，也不是 SemiAnalysis 说的"2029 才开始"。</p>
+<p>市场暴跌的真正原因不是 SemiAnalysis 多有说服力，而是光通信板块涨太快、仓位太挤。AAOI 年内涨 400% 以上，容错空间基本为零。当拥挤交易遇到"没那么快"的信号，恐慌情绪就会把时间问题放大成方向问题。方向还在，但节奏要重新定价。</p>
+<p>对 NPO 的判断更确定。OFC 2026 上 Google 等头部云厂商已经宣布 NPO 部署计划。光模块厂有经济动机推，云厂商有运维理由选，实施门槛又比 CPO 低一截。2026 到 2028 年，NPO 的确定性远高于 CPO。这不是赌 CPO 会失败，而是承认工程现实让中间态活得比预期久。就像 5G 的非独立组网（NSA），所有人都知道独立组网（SA）是终局，但 NSA 到今天仍然是主流。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 SemiAnalysis 2026 年 6 月 9 日报告《Powered Down, Lights Off》、GlobalSemiResearch 及 PhotonCap SubStack 反驳文章、深潮 TechFlow 和 Futubull 社区中文解读、以及 OFC 2026 / Computex 2026 公开信息进行交叉验证后撰写。不构成投资建议。文中数据截至 2026 年 6 月 12 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《一份报告砸了光通信板块：CPO 真的被证伪了吗？》，Locsic，2026-06-12，https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《一份报告砸了光通信板块：CPO 真的被证伪了吗？》，Locsic，2026-06-12，https://locsic.com/zh/thinking/cpo-vs-npo-semianalysis-optics-debate/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-usfp-cpo/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>42 分钟阅读</span></span>
+                <strong>OCP 2026 USFP 与 CPO 并行推进：光互连选型取决于链路瓶颈与维护边界</strong>
+                <em>2026年OCP大会上的光互连进展，正在形成三条面向不同瓶颈的路线。可插拔USFP希望在有限的交换机面板空间中继续增加连接能力；交换机CPO把光电转换移近交换芯片，缩短高速电路径；计算光学I/O则把光连接带到计算封装附近，服务加速器之间及计算系统内部的互连。对于建设Token工厂的企业，选择应从受限的链路开始，再看哪种产品边界适合自己的部署和维护体系。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/capex-derivation-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-07-15">2026-07-15</time><span>27 分钟阅读</span></span>
+                <strong>硅光产业链的三年重构：器件卡位、路线分叉与供需变量</strong>
+                <em>AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/spacex-colossus-compute-reality/"><span>上一篇</span><strong>算力不是战斗力：SpaceX Colossus 出租事件揭示的 AI 基础设施真相</strong></a><a href="/zh/thinking/storage-supercycle-ramageddon/"><span>下一篇</span><strong>RAMageddon：AI 数据中心的内存饥荒与存储超级周期</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">CPO</span><span class="tag">NPO</span><span class="tag">光学互联</span><span class="tag">SemiAnalysis</span><span class="tag">数据中心</span><span class="tag">AI基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>SemiAnalysis 报告说了什么</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>800VDC：NVIDIA 的单端方案推迟，云厂商的 ±400VDC 没事</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>CPO：良率算术和维修困境</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>报告也点了 NPO</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四路反驳</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>反驳一：0.95 的 32 次方是魔术数学</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>反驳二：产能信号和报告结论矛盾</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>反驳三：NVIDIA 官方直接否认</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>反驳四：市场误读了报告，拥挤交易借机出清</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>CPO vs NPO：不是替代关系，是时间窗口</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>物理差异</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>可维修性</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>热隔离</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>供应链价值分配</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>判断：NPO 是 2026-2028 的务实选择，CPO 是 2029+ 的终局</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>我怎么看</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-12</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

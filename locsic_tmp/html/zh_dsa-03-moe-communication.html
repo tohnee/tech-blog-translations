@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>MoE 为什么容易卡在通信上？ — Locsic</title>
+  <meta name="description" content="衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="MoE 为什么容易卡在通信上？ — Locsic" />
+  <meta property="og:description" content="衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/dsa-03-moe-communication/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-03-moe-communication/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MoE 为什么容易卡在通信上？ — Locsic" />
+  <meta name="twitter:description" content="衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-03-moe-communication/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/dsa-03-moe-communication/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-03-moe-communication/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-03-moe-communication/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-03-moe-communication/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/dsa-03-moe-communication/"},"headline":"MoE 为什么容易卡在通信上？","description":"衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一…","image":["https://locsic.com/media/articles/dsa-03-moe-communication/cover-site.png","https://locsic.com/media/articles/dsa-03-moe-communication/fig1-bandwidth.png","https://locsic.com/media/articles/dsa-03-moe-communication/fig2-four-questions.png"],"inLanguage":"zh-CN","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://github.com/deepseek-ai/DeepEP-Ascend"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/dsa-03-moe-communication/","datePublished":"2026-10-08T09:30:44.186Z","dateModified":"2026-10-08T15:25:57.547Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"MoE 为什么容易卡在通信上？","item":"https://locsic.com/zh/thinking/dsa-03-moe-communication/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/dsa-03-moe-communication/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-03-moe-communication/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-03-moe-communication/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">MoE 为什么容易卡在通信上？</h1>
+        <p class="detail-summary js-detail-summary">衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>思考</span><span>25 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="9a762fe5b26cc35fc814870854312f2f9ee32073b3eb9235527363dc8dbb62e8"><figure class="detail-cover"><img src="/media/articles/dsa-03-moe-communication/cover-site.png" alt="MoE 为什么容易卡在通信上？" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-03-moe-communication/image.locsic-0d7be86b2f583e2e-640.webp 640w, /media/articles/dsa-03-moe-communication/image.locsic-0d7be86b2f583e2e-960.webp 960w, /media/articles/dsa-03-moe-communication/image.locsic-0d7be86b2f583e2e-1440.webp 1440w, /media/articles/dsa-03-moe-communication/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">——把一次专家并行往返完整走一遍</h2>
+<blockquote>
+<p><strong>摘要</strong>：衡量 MoE 通信，只看 GB/s 不够，下面四件事要分开测：</p>
+<ul>
+<li><strong>带宽</strong>：官方五档带宽从 EP8 到 EP128 单调下降；</li>
+<li><strong>填充</strong>：在本文构造的算例中，对齐填充让处理的槽位达到有效数据的三倍；</li>
+<li><strong>负载</strong>：同步执行时，一个阶段的耗时取决于最晚完成的设备；</li>
+<li><strong>重叠</strong>：重叠的收益取决于依赖结构和资源争用，要测出这部分收益，需要把设备上的执行流、通信流和主机侧的发起、等待放到同一条时间线上。</li>
+</ul>
+<p>四件事各自测清楚，同样的带宽才可能对应一个解释得通的端到端结果。</p>
+</blockquote>
+<p>第二篇讲分组矩阵乘时留了一个问题：最忙专家的 m_i 和等待结构要单独分析。原因很简单：几个阶段需要同步汇合时，整段耗时由最晚完成的设备决定。干活最多的设备不一定最慢，但最慢的那台一定会拖住整段。</p>
+<p>本篇离开单颗芯片，沿着 DeepEP-Ascend 的公开接口，把一个 MoE 层里 token 的往返完整走一遍。要回答的问题是：缓冲区何时创建、何时复用、何时销毁，数据在哪一步就位，等待发生在哪里。路径走通以后，再看通信优化的四个观察维度，每个维度就都能对应到具体的步骤。</p>
+<hr />
+<h3 id="article-section-2">一、一次往返的完整时序：从路由到归并</h3>
+<p>一个 MoE 层的往返分三段：</p>
+<ul>
+<li><strong>dispatch</strong>：按路由结果把每个 token 的输入分组，发往专家所在的设备；</li>
+<li><strong>专家计算</strong>：专家侧执行分组矩阵乘；</li>
+<li><strong>combine</strong>：把加权后的结果归并回原来的请求。</li>
+</ul>
+<p><strong>缓冲区：长期存在，一次创建，反复复用。</strong> 这三段不是每次临时发起的，而是都围绕一个长期存在的 EPBuffer 组织（<a href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener noreferrer">DeepEP README</a>）：</p>
+<ul>
+<li>每个专家并行组创建一个缓冲区，跨层、跨 microbatch 复用；</li>
+<li>构造时要指定每个 rank 的最大 token 容量、隐层维度和 top-k，所有 rank 的容量必须一致；</li>
+<li>缓冲区池可以用 <code>get_buffer_size_hint</code> 规划。全部用完、等待结束后，要显式销毁。</li>
+</ul>
+<p>容量为什么必须一致？因为这是 all-to-all 通信，每个 rank 的接收缓冲区都要装得下所有对端按容量上限可能发来的数据。只要有一方低估了容量，另一方按上限发来的数据就会放不下。</p>
+<p><strong>dispatch：发起后立即返回。</strong> 训练、prefill 和 decode 使用同一组接口。调用 <code>buffer.dispatch</code> 时，传入本 rank 的输入 <code>x</code>、路由结果 <code>topk_idx</code>（固定为 int64）和路由权重，再加上几个决定执行方式的参数：</p>
+<ul>
+<li><code>expert_alignment</code>：要与分组矩阵乘的 token 对齐一致；</li>
+<li><code>do_expand</code>：把数据展开成专家侧的布局；</li>
+<li><code>do_zero_padding</code>：按对齐粒度补零；</li>
+<li><code>do_cpu_sync</code>：专家内核直接使用设备侧计数时可以关掉，省去一次 CPU 同步；</li>
+<li><code>async_with_compute_stream</code> 与 <code>defer_epilogue</code>：让通信相对当前计算流异步执行。</li>
+</ul>
+<p>调用会立即返回一个 pending 对象。</p>
+<p><strong>标准用法本身就是一种交错调度。</strong> README 给出的标准用法可以概括为：<strong>先发起通信，再运行与它无关的计算，等到需要结果时再 wait。</strong> 示例中夹在 dispatch 和 wait 之间的是共享专家。后续步骤如下：</p>
+<ol>
+<li>wait 返回收到的输入、路由信息和一个 handle。handle 记录了这次分发的分组与计数结构，训练时反向传播还要复用它。</li>
+<li>专家侧的分组矩阵乘处理收到的数据，第二篇讲的对齐约定在这一步生效。路由权重 <code>recv_weights</code> 也在这条计算路径上应用一次。</li>
+<li>结果交给 <code>buffer.combine</code>。归并的是已经加权的结果，共享专家的输出作为 bias 一起加入。</li>
+<li>再次 wait，得到最终输出。</li>
+</ol>
+<p>一次往返的时序因此是：</p>
+<pre><code>路由 → dispatch（异步）→〔共享专家等无关计算〕→ wait（取得输入与 handle）
+     → 分组 GEMM（乘路由权重）→ combine（异步，归并已加权结果，bias = 共享专家输出）
+     → wait → 输出
+</code></pre>
+<p>把这条时序和第一篇的组件图对照，就能看出接口设计的用意。dispatch 和 combine 都可以先发起、后等待，中间的空档由使用者安排没有依赖关系的计算。handle 保存这次分发的路由关系，供 combine 和反向传播使用。所以通信和计算不是简单的「先通信、后计算」，而是一组可以交错执行的操作，由 wait 的时机明确控制。</p>
+<hr />
+<h3 id="article-section-3">二、issue、drain、epilogue：计时和等待的边界</h3>
+<p>官方带宽表注明：计时包含 issue 和 drain，不包含最后的 epilogue（<a href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener noreferrer">DeepEP README</a>）。这三个词对应三段工作：</p>
+<ul>
+<li><strong>issue</strong>：提交通信内核；</li>
+<li><strong>drain</strong>：完成数据搬运；</li>
+<li><strong>epilogue</strong>：收尾工作。按官方实现，<code>defer_epilogue</code> 会把「主机等待接收计数」和「拷贝收尾」一起推迟到事件等待时执行，推迟的不只是一个计算内核。</li>
+</ul>
+<p><strong>设备侧的等待由 <code>wait()</code> 负责。</strong> 它让当前流等待已记录的事件，并把收尾工作排进当前流，这条流上的后续算子按顺序读取结果即可。这个依赖只对当前流有效。它能保证本流的后续算子按顺序读到结果，但不代表 CPU 已经等完了所有设备工作。另一条流如果要用这些数据，需要先做跨流同步。</p>
+<p><strong>主机侧的等待是另一回事。</strong> <code>do_cpu_sync</code> 只负责把接收计数同步回 CPU，和上面的流依赖不是同一种等待。这个开关什么时候值得关掉，见本节末尾。</p>
+<p>这条边界对测量和工程实现都有影响。</p>
+<p><strong>对测量的影响。</strong> 带宽数字不包含 epilogue。如果用通信数据量除以表中带宽来估算整层时延，就会漏掉收尾工作和等待时间。比较两个实现时，必须核对双方的计时各自覆盖哪些阶段，例如是否计入了收尾。这和第六篇讨论的指标定义是同一类问题。</p>
+<p><strong>对工程实现的影响。</strong> 先看缓冲区。只要还有未完成的操作，缓冲区就不能调整大小、复用或销毁。复用同一块缓冲区的前提，是它上一次承载的通信已经全部完成。如果不同层的通信同时在进行，应该给它们各自独立的存储并分别管理生命周期，而不是靠调整 wait 的先后顺序提前腾出同一块缓冲区。</p>
+<p>再看 handle 在不同阶段的复用。handle 记录了这次分发的路由与计数结构，combine 和反向传播都要用到它。一个训练步中 handle 会被复用多次，每次复用前，它对应的那次通信必须已经完成。哪个操作先 wait、哪个后 wait，要按这个要求安排。</p>
+<p><code>do_cpu_sync</code> 把同样的思路用在了计数上。默认情况下，各专家收到的 token 计数会同步回 CPU。如果专家内核直接使用设备侧计数，这一步就可以关掉，主机不必为了知道「每个专家收到多少行」专门做一次同步。开关虽小，但省掉了流水线上的一次停顿。</p>
+<hr />
+<h3 id="article-section-4">三、四个观察维度：路径走通之后再看</h3>
+<p>有了前面的路径，官方的五档带宽表才能读懂。测试条件如下（<a href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener noreferrer">DeepEP README</a>）：</p>
+<ul>
+<li><strong>硬件与软件</strong>：Ascend 950DT，CANN 9.2.0，手工配置的 PoC HDK；</li>
+<li><strong>网络</strong>：外部 Clos 网络（supernode 的 netlayer 1）；</li>
+<li><strong>负载</strong>：每个 rank 容量 16384 个 token，隐层维度 7168，256 个专家，top-6；</li>
+<li><strong>资源与配置</strong>：32 个 AI Core／64 个向量核（官方写法 32 AI cores / 64 AIVs），专家对齐 128，无 bias；</li>
+<li><strong>精度</strong>：dispatch 为 FP8，combine 为 BF16；</li>
+<li><strong>采样</strong>：每档预热 10 次，采样 50 次，并清空缓存。</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>专家并行规模</th>
+<th style="text-align:right">Dispatch</th>
+<th style="text-align:right">Combine</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EP8</td>
+<td style="text-align:right">373–375 GB/s</td>
+<td style="text-align:right">345–347 GB/s</td>
+</tr>
+<tr>
+<td>EP16</td>
+<td style="text-align:right">348–352 GB/s</td>
+<td style="text-align:right">338–341 GB/s</td>
+</tr>
+<tr>
+<td>EP32</td>
+<td style="text-align:right">335–340 GB/s</td>
+<td style="text-align:right">320–324 GB/s</td>
+</tr>
+<tr>
+<td>EP64</td>
+<td style="text-align:right">323–327 GB/s</td>
+<td style="text-align:right">294–298 GB/s</td>
+</tr>
+<tr>
+<td>EP128</td>
+<td style="text-align:right">313–320 GB/s</td>
+<td style="text-align:right">272–278 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>五档全部单调下降。按表推算，从 EP8 到 EP128，dispatch 下降约 15%，combine 下降约 20%。README 解释了部分原因：EP ≤ 32 时，dispatch 能达到物理载荷带宽的约 90–95%；combine 偏低，一是局部归并有额外开销，二是 URMA 通路上存在 HBM 争用。更大规模下的性能仍在优化。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-03-moe-communication/fig1-bandwidth.png" alt="图 1 EP8 至 EP128 五档带宽单调下降：dispatch 与 combine 对比，附官方已说明的原因与测试环境（官方数据）" loading="lazy" decoding="async" width="2550" height="1133" srcset="/media/articles/dsa-03-moe-communication/image.locsic-537fc07d822eebaf-640.webp 640w, /media/articles/dsa-03-moe-communication/image.locsic-537fc07d822eebaf-960.webp 960w, /media/articles/dsa-03-moe-communication/image.locsic-537fc07d822eebaf-1440.webp 1440w, /media/articles/dsa-03-moe-communication/fig1-bandwidth.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1 EP8 至 EP128 五档带宽单调下降：dispatch 与 combine 对比，附官方已说明的原因与测试环境（官方数据）</figcaption></figure>
+<p>带宽只是第一个维度。下面把另外三个维度放回这条路径上看。</p>
+<p><strong>填充。</strong> 第一节的 <code>do_zero_padding</code>，就是第二篇所说填充开销实际产生的地方。设对齐粒度为 128，三个专家分别收到 1、1、126 个 token，每个都向上补齐到 128，共占 384 个槽位。有效数据只有 128 行，占三分之一。用填充放大系数 A_pad（处理槽位 ÷ 有效行数）表示，这里 A_pad = 3。碎片越多，行数低于对齐粒度的组越多，放大就越严重；具体增加多少，要按实际行数和对齐粒度计算。同一个零碎的分布，往往既压低算术强度，又抬高填充比例。</p>
+<p><strong>负载。</strong> 同步执行时，如果四台设备分别需要 10、10、10、30 毫秒，这一阶段的耗时接近 30 毫秒，而不是平均值 15 毫秒。前三台再怎么提速，也缩短不了关键路径。诊断时，先把每台设备的 token 数和耗时对照起来看：</p>
+<ul>
+<li>最慢的设备 token 确实偏多，始终是同一台，且与专家放置有关：这时才调整放置；</li>
+<li>token 数相近，耗时却差很多：先检查设备状态和执行路径；</li>
+<li>最慢的设备随请求变化：同样先对照 token 数和耗时。只有负载也跟着变化，才说明是路由波动造成的；仅凭「最慢的设备在变」，不足以下结论。</li>
+</ul>
+<p><strong>重叠。</strong> 第一节的时序就是接口层面的重叠，但「支持异步」不等于已经拿到了收益。设通信需要 40 毫秒，可并行的计算需要 60 毫秒，理想情况下重叠后总时长接近 60 毫秒。如果两者同时执行引发资源争用，计算被拖到 80 毫秒，通信被拖到 70 毫秒，重叠部分的时长就由较慢的计算决定。总时长约为 80 + h，h 是排在计算之后、无法被重叠覆盖的收尾时间，是本文假设的参数。只有 h 小于 20 毫秒，重叠才仍然快于串行执行的 100 毫秒。</p>
+<p>能否拿到收益，取决于依赖结构和资源争用。要把设备上的执行流、通信流和主机侧的发起、等待放到同一条时间线上，测出实际的重叠程度和争用情况，只看线程时序是不够的。README 写明了「支持异步」，但这些数字要靠实测得到。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-03-moe-communication/fig2-four-questions.png" alt="图 2 MoE 通信的四个观察维度：带宽、填充、负载不均、重叠，以及各自的观测要点（含本文构造的算例）" loading="lazy" decoding="async" width="2550" height="1228" srcset="/media/articles/dsa-03-moe-communication/image.locsic-db1d34a7090d86f5-640.webp 640w, /media/articles/dsa-03-moe-communication/image.locsic-db1d34a7090d86f5-960.webp 960w, /media/articles/dsa-03-moe-communication/image.locsic-db1d34a7090d86f5-1440.webp 1440w, /media/articles/dsa-03-moe-communication/fig2-four-questions.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2 MoE 通信的四个观察维度：带宽、填充、负载不均、重叠，以及各自的观测要点（含本文构造的算例）</figcaption></figure>
+<p>四个维度合在一起看，问题就不再是「通信带宽高不高」，而是：在真实的路由分布和计算负载下，通信还有多少时间留在关键路径上。</p>
+<hr />
+<h3 id="article-section-5">四、公开条件和完整路径之间还差什么</h3>
+<p>把接口清单完整读一遍，才知道框架还要补哪些东西（<a href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener noreferrer">DeepEP README</a>）：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>可用</td>
+<td>EP dispatch/combine，有以下约束：<code>do_expand</code> 和 <code>allow_multiple_reduction</code> 必须为 True，<code>do_handle_copy</code> 必须为 False，路由索引为 int64。<code>num_sms</code> 参数在昇腾上用于选择 AI Core 数。缓存模式下的 dispatch/combine 复用 handle 中保存的计数</td>
+</tr>
+<tr>
+<td>开发中</td>
+<td>Bucket 集合通信：批量 all-gather 已可用，reduce-scatter 和 all-reduce 内核仍在开发。专家负载均衡：<code>lb_prefetch_weights</code>、<code>lb_reduce_grads</code> 已提供与原版一致的 API，但昇腾通信内核尚未实现</td>
+</tr>
+<tr>
+<td>实验性</td>
+<td>PP、Engram</td>
+</tr>
+<tr>
+<td>明确不支持</td>
+<td>混合通信、CPU 侧 Engram 存储、图捕获</td>
+</tr>
+</tbody>
+</table></div>
+<p>这份清单的读法和第一篇一样：接口对齐不等于能力对齐。</p>
+<ul>
+<li>推理框架如果想把整套执行放进类似 CUDA Graph 的图捕获，不支持图捕获就是一条无法绕过的限制；</li>
+<li>并行策略如果依赖 reduce-scatter，Bucket 集合通信的缺口决定了方案是等内核补齐，还是另找办法绕开。</li>
+</ul>
+<p>还有一个环境上的事实要记入比较条件：这些成绩来自一套手工配置的 PoC HDK，而不是公开发行版。第七篇会把「代码看得懂」和「成绩能复现」之间的距离纳入生态判断。</p>
+<p>下一篇回到芯片内部，看这批开源组件中性能数字最亮眼的一个：FlashMLA 的稀疏注意力，以及 95% 峰值利用率背后在数据供给上的取舍。</p>
+<hr />
+<p><strong>资料与计算说明</strong>：本文依据 DeepEP-Ascend 的公开仓库和官方测试代码撰写，资料核验截至 2026 年 10 月 7 日，并保存了固定版本的副本。以下内容均来自<a href="https://github.com/deepseek-ai/DeepEP-Ascend" target="_blank" rel="noopener noreferrer">官方 README</a>：EPBuffer 的生命周期，dispatch/combine 的接口与参数含义，「先发起通信、再做无关计算、最后 wait」的用法，五档带宽表及全部测试条件（含 32 AI cores / 64 AIVs 的官方写法），「计时计入 issue/drain、不计入 epilogue」的说明，以及能力分级和开发中清单。对齐的两种情形（1 与 128）来自官方测试代码。以下内容由本文构造或按表推算：填充算例（1/1/126 → 384 个槽位，A_pad=3），10/10/10/30 毫秒的负载模型，40/60 与 80/70 毫秒的重叠反例，以及 EP8 → EP128 的降幅（约 15%／20%）。「容量一致是为了让接收方装得下对端发来的数据」，是本文对这条一致性要求的解读。本文没有做硬件实测。本文是「DeepSeek 昇腾开源系列」的第三篇。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/dsa-03-moe-communication/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/dsa-03-moe-communication/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《MoE 为什么容易卡在通信上？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-03-moe-communication/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《MoE 为什么容易卡在通信上？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-03-moe-communication/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-06-throughput-vs-cost/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>27 分钟阅读</span></span>
+                <strong>吞吐提高 20%，为什么成本反而可能上升？</strong>
+                <em>比较性能的单位，不是设备每秒处理多少 Token，而是相同业务约束下每单位成本完成的有效工作。内核吞吐不等于服务容量：同一配置下 token 数 64→256，MegaMoE 吞吐 266→659 TFLOPS。本文构造的算例中，资源成本低 20%、原始吞吐高 20% 的方案，按有效产出算单位成本反而高约 5.6%，打平线约在达标占比 63.3%；一次性投入与周期性维护进入回收期计算。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-02-api-layout-shapes/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>29 分钟阅读</span></span>
+                <strong>同样的 API，为什么还不能直接替换？</strong>
+                <em>API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。本文还构造了一个反例：内核耗时降低 30%，整段路径反而慢了 5%。评估应该比较能直接交给下游的结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-04-flashmla-supply-line/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>31 分钟阅读</span></span>
+                <strong>FlashMLA 为什么快？</strong>
+                <em>FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。三类安排各有适用条件；换输入形状后，性能不能凭峰值利用率推断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/dsa-04-flashmla-supply-line/"><span>上一篇</span><strong>FlashMLA 为什么快？</strong></a><a href="/zh/thinking/dsa-02-api-layout-shapes/"><span>下一篇</span><strong>同样的 API，为什么还不能直接替换？</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>——把一次专家并行往返完整走一遍</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、一次往返的完整时序：从路由到归并</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、issue、drain、epilogue：计时和等待的边界</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、四个观察维度：路径走通之后再看</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、公开条件和完整路径之间还差什么</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

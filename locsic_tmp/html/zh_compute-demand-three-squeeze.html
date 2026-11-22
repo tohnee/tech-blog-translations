@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>2026.11 AI 算力需求趋势观察 — Locsic</title>
+  <meta name="description" content="2026 年 11 月第一周，GPU 租金仍在高位上涨（H200 年内约 +160%），纳斯达克却在中期选举后单日下跌 5.5%。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="2026.11 AI 算力需求趋势观察 — Locsic" />
+  <meta property="og:description" content="2026 年 11 月第一周，GPU 租金仍在高位上涨（H200 年内约 +160%），纳斯达克却在中期选举后单日下跌 5.5%。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/compute-demand-three-squeeze/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/compute-demand-three-squeeze/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="compute" />
+  <meta property="article:tag" content="policy" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="2026.11 AI 算力需求趋势观察 — Locsic" />
+  <meta name="twitter:description" content="2026 年 11 月第一周，GPU 租金仍在高位上涨（H200 年内约 +160%），纳斯达克却在中期选举后单日下跌 5.5%。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/compute-demand-three-squeeze/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/compute-demand-three-squeeze/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/compute-demand-three-squeeze/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/compute-demand-three-squeeze/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/compute-demand-three-squeeze/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/compute-demand-three-squeeze/"},"headline":"2026.11 AI 算力需求趋势观察","description":"2026 年 11 月第一周，GPU 租金仍在高位上涨（H200 年内约 +160%），纳斯达克却在中期选举后单日下跌 5.5%。","image":["https://locsic.com/media/articles/compute-demand-three-squeeze/cover-site.png","https://locsic.com/media/articles/compute-demand-three-squeeze/fig2-demand-evidence.png","https://locsic.com/media/articles/compute-demand-three-squeeze/fig1-bottleneck-shift.png","https://locsic.com/media/articles/compute-demand-three-squeeze/fig3-policy-toolkit.png"],"inLanguage":"zh-CN","keywords":"AI, compute, policy, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/compute-demand-three-squeeze/","datePublished":"2026-11-09T03:35:45.252Z","dateModified":"2026-11-09T03:52:38.937Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"2026.11 AI 算力需求趋势观察","item":"https://locsic.com/zh/thinking/compute-demand-three-squeeze/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/compute-demand-three-squeeze/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/compute-demand-three-squeeze/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/compute-demand-three-squeeze/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">2026.11 AI 算力需求趋势观察</h1>
+        <p class="detail-summary js-detail-summary">2026 年 11 月第一周，GPU 租金仍在高位上涨（H200 年内约 +160%），纳斯达克却在中期选举后单日下跌 5.5%。本文记录这对矛盾背后的三组趋势：token 消费今年以来增长约 25 倍，推理成为需求主引擎；供给瓶颈从芯片转向电力（2028 年前约 32 GW 缺口）和资本（AI 相关债务预计超 5000 亿美元）；选举之后，政策摩擦开始进入资本定价。文末附中国平行市场对照与观察点。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-11-09</span><span>思考</span><span>38 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="39534ad9ebfcc0b1ad5b4d67bbcea33b04db116d4a7fa87596d7d9bcd54deb92"><figure class="detail-cover"><img src="/media/articles/compute-demand-three-squeeze/cover-site.png" alt="《2026.11 AI 算力需求趋势观察》主站封面" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/compute-demand-three-squeeze/image.locsic-3a5d532809931e75-640.webp 640w, /media/articles/compute-demand-three-squeeze/image.locsic-3a5d532809931e75-960.webp 960w, /media/articles/compute-demand-three-squeeze/image.locsic-3a5d532809931e75-1440.webp 1440w, /media/articles/compute-demand-three-squeeze/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>2026 年 11 月的第一周，两件方向相反的事同时发生。</p>
+<p>一边，GPU 租金继续上涨。据风投机构 a16z 十月底整理的行情，H200 租金今年以来上涨约 160%，B200 上涨约 120%，连六年前发布的 A100 也比年初贵。亚马逊 CEO Jassy 表示，AWS 2026 年的容量已全部售罄，2027 年大部分已被订走，2028 年也有一部分被预订。</p>
+<p>另一边，美股重挫。民主党在中期选举中拿下国会两院，11 月 5 日纳斯达克收跌 5.5%，是 2025 年 4 月关税冲击以来最大的单日跌幅。AI 股单日蒸发市值超过两万亿美元，英伟达跌 9.3%，美光跌约 17%。</p>
+<p>一个供给紧张到租金翻倍的市场，和一个被政治风险触发单日大跌的市场，是同一个市场。本文观察这对矛盾：这两件事为什么能同时成立？合在一起，它们又把 AI 算力基建的下一步指向了哪里？</p>
+<p><strong>本文记录三组趋势</strong>：一是需求的证据形态变了，从「训练故事」换成可计量的消费数据；二是供给的约束正在从芯片转向电力和资本；三是刚结束的选举给这两道约束各加了一层政治摩擦。从现有信号外推，2027 年的算力市场更可能面对「电跟不上、钱变贵、许可变慢」，而不是「卡没人要」。这是趋势外推，不是定论——三条线的证据与反向信号都列在正文里。</p>
+<h2 id="article-section-1">一、需求换了证据形态</h2>
+<p>判断一个市场是真需求还是叙事，最硬的证据不是厂商报的订单，而是消费量和价格。2026 年，这两项都有了数据。</p>
+<p><strong>消费量的跃升来自推理，而不是训练。</strong> 聚合推理平台 OpenRouter 的十月数据是这组证据里最完整的：当月处理 790 万亿（790T）token，环比增长 37%，约为今年 1 月的 25 倍；其中 agent 流量占 76%，一年前这个比例只有 8%。Google 的数字更大：今年 5 月 I/O 大会披露，全平台月处理量已达约 3.2 千万亿（3.2 quadrillion，即 3200 万亿）token，一年增长约七倍。这是 5 月的数据，和上面的十月数据有时间差，但量级可见一斑。</p>
+<p>增速这么陡，是因为两个乘数叠加：推理模型单次查询消耗的 token 是普通问答的十到四十倍（思维链本身就在生成 token）；agent 又把一次用户操作放大成次数不定的模型调用。所以需求曲线的斜率是结构性的。</p>
+<p>企业侧的旁证指向同一个方向。AT&amp;T 部署内部多 agent 系统后，日处理量从约 80 亿 token 涨到 270 亿。高盛研究部预计，2026 至 2030 年全球 token 消费将增至当前的 24 倍。这些数字的统计口径各有误差，但方向一致：推理消费已经成为算力需求的主引擎，而且第一次有了平台级的持续计量。</p>
+<p><strong>价格是第二项证据。</strong> 如果需求是虚的，租金应该随新产能上线而回落，实际走势正好相反：a16z 的图表（基于 Ornn 成交数据）显示，H200 年内上涨约 160%，B200 约 120%，H100 约 35%。按成交口径看绝对价位，Silicon Data、Ornn 的 H100 读数约 2.8 美元/卡时，涨幅方向一致。</p>
+<p>更值得注意的是价格结构：越旧的卡越保值，连 A100 都在涨。这说明市场缺的是「任何能跑推理的算力」，而不是某一代旗舰。云厂商的容量预订也说明了同一件事。摩根士丹利 10 月中旬的报告还补充了一个角度：超大规模厂商已披露但尚未起租的数据中心租赁承诺超过 1.1 万亿美元。这些表外承诺不计入现金资本开支（capex），所以传统口径系统性地低估了实际投资规模。</p>
+<p><strong>收入端开始闭环。</strong> 三大云第三季度（截至 9 月）收入同比增速：Google Cloud +103%，Azure +48%，AWS +39%，其中 AWS 是近五年最快。这验证了「基建投入正在变成账单」这条链路的前半段。</p>
+<p>三项证据放在一起：消费量 25 倍、租金翻倍、云收入加速。2023–2024 年「AI 是不是泡沫」的争论中最缺的，正是这些可计量的消费数据。现在，这一半的证据补齐了。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/compute-demand-three-squeeze/fig2-demand-evidence.png" alt="图 1｜需求的三层证据：消费量、价格、收入在 2026 年同时给出可计量的读数。来源：本文整理，数据口径见正文与信源。" loading="lazy" decoding="async" width="2550" height="1563" srcset="/media/articles/compute-demand-three-squeeze/image.locsic-25f9e4694dfe0bda-640.webp 640w, /media/articles/compute-demand-three-squeeze/image.locsic-25f9e4694dfe0bda-960.webp 960w, /media/articles/compute-demand-three-squeeze/image.locsic-25f9e4694dfe0bda-1440.webp 1440w, /media/articles/compute-demand-three-squeeze/fig2-demand-evidence.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1｜需求的三层证据：消费量、价格、收入在 2026 年同时给出可计量的读数。来源：本文整理，数据口径见正文与信源。</figcaption></figure>
+<h2 id="article-section-2">二、瓶颈的三段位移：芯片、电力、资本</h2>
+<p>需求侧有数据支撑，不等于链条上每一环都健康。约束正在转移，而且三道瓶颈的时间窗口不同，这决定了 2027 年和 2028 年分别缺什么。</p>
+<p><strong>芯片是当下的瓶颈，但缓解路径明确。</strong> 台积电第三季度营收 467 亿美元，同比增长 41%，管理层多次表示 AI 需求「超过可供应产能」。ASML 警告，2027–2028 年的规划产能将低于客户的需求预测。内存更紧：DRAM 短缺把消费级显卡价格推高到官方定价的三倍，企业级 SSD 合约价屡创新高，高带宽内存（HBM）紧张预计持续到 2027 年底。但芯片瓶颈有一个其他瓶颈没有的特点：它靠工厂扩产解决，而扩产正在进行。</p>
+<p>微软的案例说明了另一面。它在 10 月 28 日的财报电话会上，把 2026 日历年的 capex 指引从 1750 亿美元下调到约 1700 亿美元。市场以为是需求放缓，实际原因是第三方 GPU 容量交付延迟，部分推迟到 2027 年上半年。供给瓶颈经常伪装成需求信号，读财报时要把两者分开看。</p>
+<p><strong>电力是 2027–2028 年的硬墙，比芯片难解得多。</strong> 美国并网队列已经堆到约 2600 GW（发电加储能，其中有大量重复和投机性申请）。仅得州电网运营商 ERCOT 的大负载队列，就从 2024 年底的 63 GW 涨到 2026 年年中的 474 GW，约九成是数据中心（这个数字同样含重复申请，也有分析给出明显更低的数字）。</p>
+<p>摩根士丹利同一份报告中的电力模型估计，2028 年前美国数据中心将有约 32 GW 的供电缺口，约为同期 97 GW 需求的三分之一。也就是说，三分之一的卡可能买得到，但没电可用。该行推演的情景正是「先买卡、后通电」导致的囤卡和搁浅库存。更保守的 Sightline Climate 估计，原定 2026 年完工的 140 个大型项目中，有三到五成会推迟到 2027 年以后。</p>
+<p>国际能源署（IEA）在《Powering AI》报告里算的是全球账：2025 至 2030 年，数据中心用电将从约 485 TWh 增至约 950 TWh。截至 2026 年 5 月，至少 180 GW 处于高级开发阶段的数据中心项目还在等待并网。电网可靠性也在报警：2026 年 7 月，北弗吉尼亚的一次输电故障让 3.8 GW 数据中心负荷同时切换到备用电源，是区域电网运营商 PJM 史上最大的负荷损失事件，直接促使电力行业重新评估大负载并网标准。</p>
+<p>行业的应对是绕开电网：表后自发电（behind-the-meter）正在从可选项变成默认选项。燃气轮机订单 2025 年增长 70%。有研究预计，2030 年前美国约 25.5 GW 新增工业负荷将使用自备电源，其中 88% 是数据中心。这是供需矛盾在物理层面的体现：与其排队等电网，不如自己建电厂，哪怕更贵、更脏。</p>
+<p><strong>资本是 2028 年的天花板，也是最先出现变化的一道约束。</strong> 按摩根士丹利计入租赁融资的口径，AI 算力投资 2026 年约 9800 亿美元（同比翻倍），2027 年约 1.58 万亿美元（+60%），2028 年约 1.81 万亿美元。增速从 60% 骤降到 14.6%，拐点已经写进卖方模型。</p>
+<p>钱从哪里来？AI 相关债务预计到 2026 年底累计将超过 5000 亿美元。摩根大通估计，2026–2030 年数据中心 capex 总需求约 5.5 万亿美元，需要五个债券市场共同分担。债市已经开始重新定价：</p>
+<ul>
+<li>10 月下旬，CoreWeave 五年期信用违约互换（CDS，可以理解为给债券违约买保险的价格）利差约 1150 个基点；同在 AI 链条上的甲骨文约 300 个基点，英伟达约 130 个基点。</li>
+<li>与甲骨文相关的 Vantage 380 亿美元贷款，花了几个月、动用二十多家银行才分销完。</li>
+<li>数据中心开发商 Applied Digital 11 月发债，票息 9.25%，比同评级高约 375 个基点。</li>
+</ul>
+<p>市场不是不买 AI 债，而是开始按风险收费。</p>
+<p><strong>链条上最薄弱的一环也开始显现：模型层。</strong> Anthropic 的上市文件提供了第一份公开的单位经济数据。最初申报的固定或最低算力承诺约 2656 亿美元，11 月初的修订版把采购与租赁承诺合计更新为约 8950 亿美元（两者统计口径不同）。第三季度营收 169.6 亿美元，环比增速从上季度的 144% 放缓到 47%；经营利润在上季转正后重回亏损，单季亏损 5.67 亿美元。</p>
+<p>文件中的单位经济曲线显示，每 1 美元算力与基建支出对应的收入，从 2025 年初的 0.40 美元升到 2026 年中的 2.08 美元。可见模型层不是单纯烧钱，效率也在提升；但盈利还没稳住，收入增速也跟不上算力承诺的增速。OpenAI 方面，融资目标在十月底从 300 亿美元降到约 200 亿美元；其 36 GW 的合同算力中，按 Epoch AI 四月的估计，实际在运的不到 0.3 GW。承诺规模和实际在运规模之间的差距，衡量的正是这条链上的金融脆弱性。</p>
+<p>把三段位移放到同一条时间线上：2026 年缺芯（正在缓解），2027 年缺电（正在逼近），2028 年缺钱（已经开始）。行业研究机构 SemiAnalysis 十月的报告预测，2027 年将是全球数据中心的交付大年：不含中国，新增约 51.2 GW，是 2026 年的两倍多（也有投资人认为实际只有 25 GW 左右，规划与实际交付之间的差距本身就是分歧所在）。交付高峰恰好撞上电力瓶颈和第一波政策摩擦，这个时间错配将贯穿未来两年的算力市场。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/compute-demand-three-squeeze/fig1-bottleneck-shift.png" alt="图 2｜供给瓶颈的三段位移：芯片（2026）→ 电力（2027–28）→ 资本（2028），各时间窗的关键证据与时间错配。来源：本文整理，数据口径见正文与信源。" loading="lazy" decoding="async" width="2550" height="1483" srcset="/media/articles/compute-demand-three-squeeze/image.locsic-451cb0c793f42b32-640.webp 640w, /media/articles/compute-demand-three-squeeze/image.locsic-451cb0c793f42b32-960.webp 960w, /media/articles/compute-demand-three-squeeze/image.locsic-451cb0c793f42b32-1440.webp 1440w, /media/articles/compute-demand-three-squeeze/fig1-bottleneck-shift.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2｜供给瓶颈的三段位移：芯片（2026）→ 电力（2027–28）→ 资本（2028），各时间窗的关键证据与时间错配。来源：本文整理，数据口径见正文与信源。</figcaption></figure>
+<h2 id="article-section-3">三、中国平行市场：最快的扩张，最深的错配</h2>
+<p>世界上还有第二个算力市场，运行逻辑完全不同。</p>
+<p><strong>扩张速度全球最快。</strong> 据工信部数据，截至 2026 年 9 月底，中国智能算力规模达 2592 EFLOPS（每秒百亿亿次浮点运算），同比增长 146%。芯片格局也在改变。据 IDC 统计，上半年中国 AI 加速器出货 200.8 万颗，其中非 GPU 加速器 101.6 万颗，同比增长 80%，首次超过 GPU（99.1 万颗，同比下降 26%）。华为份额 28%，出货 57.2 万颗，接近翻倍，与英伟达（34%）只差六个百分点。出口管制、推理需求和国产替代三股力量叠加，让中国走出了一条美国没有的「去 GPU 化」路径。</p>
+<p>这条路径的另一面是抢购。据路透社十月独家报道，字节、阿里、腾讯订购了 300 多万张出口合规版 RTX PRO 5500，总价超过 350 亿美元，主要用于推理，但英伟达可能只能交付其中约一成。</p>
+<p><strong>扩张的另一面是错配。</strong> 全国 500 多座智算中心的平均利用率只有 36.8%，六成算力闲置；企业级通用算力中心的利用率更是只有 10%–15%。美国那边，主要市场空置率仅 1.4%，在建容量八成以上已被预租。</p>
+<p>两组数字放在一起看，中国的问题不是「算力不够」，而是「对的算力不够」。大量按训练时代需求建设的机房，适应不了以推理为主、训练推理并行的负载。高端训练算力的供需缺口约 17%，低端推理产能却大量过剩。官方媒体十月的提法是从「拼规模」转向「拼效率」；同一时期，华为、寒武纪、沐曦等国产芯片厂商集体提价 20%–50%。供给紧张和产能闲置同时存在，是结构性错配的典型表现。</p>
+<p><strong>对全球格局的影响。</strong> 按荣鼎咨询的口径，中国上市公司的 AI 基建投资 2026 年翻倍到约 1390 亿美元，但仍不到美国（同口径约 8000 亿美元）的五分之一。按算力存量计，国家数据局《数字中国发展报告》显示，截至 2025 年底中国智能算力规模约 159 万 PFLOPS（约合 1590 EFLOPS，与工信部数字口径不同源，不宜直接对比），居全球第二。两个平行体系，一个贵而紧，一个便宜而闲，正在各自演化，出口管制和供应链决定了两者之间的墙有多高。美国选举之后，这堵墙大概率还会加高（见下节）。</p>
+<h2 id="article-section-4">四、政治开始收租：蓝潮之后的算力政策</h2>
+<p>现在回到开头的第二件事：一个供给紧张的市场，为什么会因为一场选举暴跌？</p>
+<p><strong>选举改变了什么。</strong> 11 月 3 日，民主党拿下国会两院：众议院至少 258 席（近二十年最大的多数），参议院翻转七席，包括得克萨斯、南卡罗来纳这样的深红州。</p>
+<p>更直接的冲击在州一级：得州、佐治亚、俄亥俄、艾奥瓦四州的州长易主。按投资口径，得州和佐治亚合计约占全美 AI 数据中心投资与项目总量的三分之一（与后文的产能口径来源不同）。</p>
+<p>选民的态度很明确：</p>
+<ul>
+<li>NBC 出口民调显示，56% 的选民把 AI 和数据中心列为影响投票的重要或关键因素（在所测五个议题中占比最低，但仍然过半）。</li>
+<li>76% 的选民反对在自己的社区新建数据中心。</li>
+<li>全国与数据中心相关的地方公投中，至少 43 项暂停令动议获得通过，几乎没有失败。</li>
+</ul>
+<p>数据中心第一次从科技议题变成了选举议题，而选民站在反对的一边。电费、用水、噪音、占地，每一项都是身边的事。</p>
+<p><strong>但新国会的结构特征是「大而受制」。</strong> 民主党的多数再大，也绕不过三道关：特朗普的否决权（258 席远低于推翻否决所需的 290 席）、参议院 60 票的阻挠议事门槛，以及各州在许可和电价问题上对州权的维护。11 月 5 日，特朗普就戴着印有「VETO」（否决）字样的帽子签署行政令表明态度。所以，联邦层面能很快落地的不是立法，而是三样东西：听证、传票和拨款条件。未来两年真正的政策压力，主要来自州政府和国会监督。</p>
+<p><strong>三层政策工具，按传导速度排列。</strong></p>
+<p>第一层是州级政策，已经开始产生影响。纽约州州长霍楚尔今年 7 月就签发了全美首个全州范围的超大规模数据中心暂停令，说明政治摩擦在选举前就已开始。得州现任州长雅培九月已临时暂停州环保部门审批新数据中心许可；当选州长伊诺霍萨的竞选承诺更激进：上任后暂停所有数据中心审批，直到州议会通过保护性立法。明年一月州议会开会，是第一次检验。此前，2026 年二季度已有 45 个项目、约 680 亿美元投资因地方反对而受阻。彭博评估，全美近一半的计划项目面临暂停、限制或社区反对。</p>
+<p>第二层是国会监督，2027 年一季度开始发力。众议院民主党人十月已要求 OpenAI、Anthropic、Meta、Google、SpaceX 披露安全措施，并在 48 小时内上报模型「超出设计范围的行为」。预计将执掌参议院商务委员会的坎特维尔提出了六点框架，包括强制执行 NIST 安全标准、发布前独立审计和强制事件报告。预计将执掌银行委员会的沃伦会拿到传票权，AI 债务、私募信贷敞口、CoreWeave 等公司的信用利差都在她的监督范围内。听证会本身不立法，但会让债券买家要求更高的回报。</p>
+<p>第三层才是联邦立法，进展慢、范围窄，但方向已经清楚：</p>
+<ul>
+<li>参议员怀登正在起草对大型数据中心总收入征收低个位数消费税的草案。</li>
+<li>众议院另有 28 名议员联署了取消数据中心加速折旧的法案。</li>
+<li>行业联盟进步商会提出「自付电费法案」：要求 100 兆瓦以上的数据中心承担全部新增电力成本，由联邦能源监管委员会（FERC）制定示范电价，并把联邦电网资金的发放与各州是否采纳挂钩。</li>
+</ul>
+<p>有两点值得注意。第一，连共和党议员也在提惩罚性税收法案，反数据中心已经成为两党民粹的共同立场。第二，在「谁付电费」这件事上，特朗普选前已经用行政令开了头（要求数据中心自己承担新增能源成本）。两党在电费问题上难得同向，这条线落地的可能性最大。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/compute-demand-three-squeeze/fig3-policy-toolkit.png" alt="图 3｜三层政策工具按传导速度排列：州级许可（已开始）、国会监督（2027 年一季度）、联邦立法（慢而窄）。来源：本文整理。" loading="lazy" decoding="async" width="2550" height="1760" srcset="/media/articles/compute-demand-three-squeeze/image.locsic-4718e84e24317a01-640.webp 640w, /media/articles/compute-demand-three-squeeze/image.locsic-4718e84e24317a01-960.webp 960w, /media/articles/compute-demand-three-squeeze/image.locsic-4718e84e24317a01-1440.webp 1440w, /media/articles/compute-demand-three-squeeze/fig3-policy-toolkit.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 3｜三层政策工具按传导速度排列：州级许可（已开始）、国会监督（2027 年一季度）、联邦立法（慢而窄）。来源：本文整理。</figcaption></figure>
+<p><strong>市场定价的不是立法，而是资本成本。</strong> 这解释了 11 月 5 日的暴跌。直接诱因是三件事叠加：民主党横扫、高通和 Arm 财报疲软，以及投资者对 AI 回报周期的持续疑虑。高盛的广义 AI 股票篮子十月已经下跌 15%，选前较峰值回落 24%，选举只是催化剂，不是病根。</p>
+<p>政治风险影响算力资产定价的路径很清楚：许可不确定 → 项目延迟 → 现金流后移 → 债务利差扩大 → 融资成本上升。Anthropic 的上市定价窗口因此受到影响；Meta 转向发债融资（拟发行最多 250 亿美元）。利率市场甚至已经开始交易「AI 放缓 → 美联储少加息」这一连锁反应：期货把 2027 年中之前的加息预期下调了约 15 个基点。</p>
+<p><strong>这份政策清单瞄准的不是需求，而是供给的形态。</strong> 沿这条线往下看，有六个值得跟踪的趋势方向：</p>
+<ol>
+<li><strong>需求暂未受压，供给承受摩擦。</strong> 目前提出的政策都没有针对 token 需求，压力全部落在供给侧：许可、电力、资本，每一环都多了一层摩擦。由此外推，租金更可能上行，而不是回落。</li>
+<li><strong>影响有滞后。</strong> 2026–2027 年的在建容量基本安全（八成以上已预租，有租约保护），被冻结的是新开工项目。2027 年停掉的项目，要到 2028–2029 年才会在交付数据中体现出来，这恰好与摩根士丹利模型中 2028 年投资增速骤降至 14.6% 的拐点重合。两个独立信号指向同一个时间窗口。</li>
+<li><strong>表后自发电反而加速</strong>（本文推演，前提是「自付电费」真的成为合规底线）。电费自担一旦从立法威胁变成合规要求，企业既然都要自己付电费，不如自己建电厂。这与民主党自己的减排议程相冲突，将是 2027 年最值得关注的政策内部冲突。</li>
+<li><strong>成本结构可能向巨头倾斜</strong>（本文推演，前提是合规成本确实随规模摊薄）。监管成本是固定成本，规模越大，分摊越薄。名义上针对巨头的政策，实际效果可能是加速淘汰高杠杆的中小玩家，巩固现金充裕的超大规模厂商。</li>
+<li><strong>基建加速外移。</strong> 谷歌刚宣布在马来西亚投资 150 亿美元（2027–2028 年，官方说法是扩充产能，没有提到监管因素），Brookfield 计划在英国投资 270 亿美元建设项目，阿联酋获得了出口管制的快速通道。行业咨询机构 ABI Research 判断，「相当一部分已订购的芯片将部署在美国以外」。</li>
+<li><strong>对华政策大概率更强硬。</strong> 特朗普可能借对外强硬转移败选压力，民主党主导的国会本来就比白宫更鹰派，出口管制又是两党共识。中美贸易休战将于 2027 年 1 月 10 日到期，正好在新国会开议一周后，这是第一个检验点。对中国的国产替代来说，这等于又多了一道政策壁垒：华盛顿收紧管制和北京推进替代，是同一个闭环的两半。</li>
+</ol>
+<h2 id="article-section-5">五、趋势观察点</h2>
+<p><strong>观察点一：需求侧尚未出现拐点信号。</strong> 支撑数据是消费量的量级和价格信号方向一致；趋势延续的条件是推理消费（尤其是 agent 流量）继续增长。反向信号：OpenRouter 月度 token 环比增速连续两个月为负，或 H100 类通用卡租金指数开始下跌。如果出现这种情况，说明 agent 的经济性比电力更早到顶，需求的故事需要重估。</p>
+<p><strong>观察点二：多项信号指向 2027 年供给偏紧。</strong> 这里的「偏紧」是相对行业预测的主流区间：SemiAnalysis 的 51.2 GW 在上端，谨慎估计（如 Altimeter 的 Gerstner）约 25 GW 在下端。电力延迟（三到五成项目推迟）和资本成本上升（CDS 利差扩大、9% 以上的票息）都在削减供给，而「交付大年」的前提是电力按时到位。反向信号：如果 2027 年中 H200 级租金开始回落，AWS 等云厂商的容量预订出现松动，说明供给已经追上需求，挤压逻辑不再成立。</p>
+<p><strong>观察点三：政治风险已经在通过资本成本定价，传导快于立法。</strong> 联邦 AI 法案两年内很难通过（否决权加 60 票门槛），但债券利差、IPO 定价和 neocloud 的融资条件，可能在 2027 年一季度就对沃伦的第一批传票做出反应。跟踪指标：Anthropic 上市（原定 11 月中旬定价）是如期进行、推迟还是缩减规模，这是检验整条 AI 资本链政治定价的试金石。反向信号：如果 2027 年一季度国会传票落地后，AI 债券利差和 IPO 定价都没有明显变化，这条传导链就需要重估。</p>
+<p><strong>值得关注的时间节点：</strong></p>
+<ul>
+<li><strong>2027 年 1 月 3 日，新国会开议</strong>：第一批听证先谈电费还是 AI 安全？沃伦会不会先从 AI 债务入手？</li>
+<li><strong>1 月 10 日，中美贸易休战到期。</strong></li>
+<li><strong>1 月，得州州议会开会</strong>：暂停令是真的推进还是有所软化？（按 CBS 的口径，得州约占全美 2030 年前预计上线数据中心产能的四分之一到三成。）</li>
+<li><strong>2027 年一季度财报季</strong>：各大厂发布 2026 年第四季度财报时，是否首次把「监管与许可风险」列为 capex 下调的理由？（目前 Meta、Alphabet、Amazon 的表态都是继续加大投入。）</li>
+</ul>
+<p>最后，有一组对比值得记录。美国市场供不应求、租金暴涨，政治开始设限；中国市场供给扩张全球最快，却有六成闲置，官方在推动「拼效率」。两个市场的问题相反，对策也相反，但根源是同一个：算力的瓶颈从来不只是芯片——它是电力、资本和公众容忍度的乘积。这三项在 2027 年是否同时收紧，是这篇观察会继续跟踪的主线。</p>
+<hr />
+<h2 id="article-section-6">信源</h2>
+<ul>
+<li>OpenRouter 平台数据页（2026 年 10 月）：token 量、agent 占比、价格降幅</li>
+<li>Google I/O 2026（2026-05）：全平台月处理 token 量</li>
+<li>AT&amp;T（公司披露，转述）：内部多 agent 系统日处理量；高盛研究部：2026–2030 年 token 消费 24 倍预测</li>
+<li>a16z Charts of the Week（2026-10-23，X 平台，基于 Ornn 数据）：GPU 租金年内涨幅与成交口径价位</li>
+<li>Silicon Data 指数（2026-10-07）：绝对价格与涨幅</li>
+<li>亚马逊 Jassy 访谈（2026 年 10 月，多方转述）：AWS 容量预订</li>
+<li>台积电、ASML 2026 年第三季度财报（转述）：产能与需求</li>
+<li>Google、微软、亚马逊 2026 年第三季度财报及电话会（2026-10 下旬）：云收入增速；微软 capex 指引（10-28）</li>
+<li>国际能源署《Powering AI》（2026 版）：用电预测、并网队列、PJM 事件</li>
+<li>CBRE《北美数据中心趋势》2026 H1、JLL：空置率与预租率</li>
+<li>Sightline Climate（2026-02）：项目延迟估计；ERCOT 队列（Delphi Digital）</li>
+<li>摩根士丹利研究（2026-10，转述）：含租赁口径的投资预测；2028 年前约 32 GW 供电缺口为该报告自带的电力模型</li>
+<li>摩根大通（2026-09）：数据中心融资结构；Forbes（2026-10-22）：AI 债务存量</li>
+<li>Epoch AI（2026-04）：OpenAI 合同算力实际在运估计</li>
+<li>S&amp;P GMI 数据（2026-10 下旬，多方转述）：CDS 利差；金融时报（2026-11）：Applied Digital 发债；彭博（转述）：Vantage 贷款分销</li>
+<li>Anthropic S-1（2026-10-26 公开）及 11-02 修订版：算力承诺、收入、单位经济</li>
+<li>国家数据局《数字中国发展报告》（2026-06）：智能算力存量、全球第二；工信部（2026-09）：智能算力规模；IDC（2026 H1）：中国加速器出货</li>
+<li>中国经营报（2026-10-27）：智算中心利用率；经济日报（2026-10-16）：国产芯片提价</li>
+<li>路透社（2026-10-20，独家）：字节、阿里、腾讯 RTX PRO 订单</li>
+<li>NBC、AP、CNN、BBC（2026-11-03/04）：中期选举结果与出口民调</li>
+<li>NPR、CNBC、Le Monde（2026-11-05/06）：选后行情</li>
+<li>Foley &amp; Lardner、BDO、Tax Foundation、Brookings、MultiState（2026-11）：民主党政策议程与州级立法</li>
+<li>纽约时报（2026-07）：纽约州暂停令；彭博（2026）：二季度受阻项目与全美项目评估</li>
+<li>CBS News（2026-11）：得州数据中心产能占比</li>
+<li>TokenPost、NDTV Profit、华盛顿太阳报（2026-11）：AI 立法计划</li>
+<li>SemiAnalysis《Datacenters 2027》（2026-10-19，Data Center Frontier 转述）：51.2 GW 预测；Altimeter（Brad Gerstner，转述）：2027 年约 25 GW 的谨慎估计</li>
+<li>ABI Research（2026-11）：蓝潮后的数据中心建设建议</li>
+<li>亚洲时报、南华早报、贝克·麦坚时（2026-11）：对华政策走向</li>
+<li>荣鼎咨询（转述）：中国 AI 基建投资；Google/Reuters：马来西亚投资计划</li>
+</ul>
+<h2 id="article-section-7">相关阅读</h2>
+<ul>
+<li><a href="/zh/thinking/ai-compute-chain-balance-sheet/" rel="noopener noreferrer">《AI 算力链的总账：从 neocloud 到实验室 IPO》</a>——链上玩家的资产负债表与资金链视角，与本篇的供需约束互为表里</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/compute-demand-three-squeeze/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/compute-demand-three-squeeze/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《2026.11 AI 算力需求趋势观察》，Locsic，2026-11-09，https://locsic.com/zh/thinking/compute-demand-three-squeeze/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《2026.11 AI 算力需求趋势观察》，Locsic，2026-11-09，https://locsic.com/zh/thinking/compute-demand-three-squeeze/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/export-controls-eroding-cxmt-glm5/">
+                <span class="related-card-meta"><time datetime="2026-06-28">2026-06-28</time><span>28 分钟阅读</span></span>
+                <strong>出口管制的两道裂缝：苹果求购长鑫、智谱对标 Mythos</strong>
+                <em>苹果正游说特朗普政府向被制裁的中国存储芯片企业长鑫采购内存；华尔街日报头版报道中国开源模型GLM-5.2在安全漏洞发现能力上已匹配美国被封禁的Mythos模型。两条热点指向同一趋势：对华AI出口管制正被市场力量和技术扩散从两端同时侵蚀。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 分钟阅读</span></span>
+                <strong>灵衢协议深度分析：中国算力突围的互联赌注</strong>
+                <em>灵衢（UnifiedBus）如何连接计算与内存，五层协议栈与 NVLink、UALink、以太网路线有什么差异？本文按原理、选型和产业判断提供阅读路径，区分协议能力、8192 卡产品规划与实测性能，并衔接灵衢 2.1 的后续变化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/looped-transformer-recurrent-depth/">
+                <span class="related-card-meta"><time datetime="2026-09-05">2026-09-05</time><span>40 分钟阅读</span></span>
+                <strong>Loop Transformer 走上前线：OpenAI、智谱和学界为什么同时盯上同一组层</strong>
+                <em>循环深度把模型深度从架构常量变成运行时变量。本文梳理这条路线七年的谱系与工艺边界：Huginn 完成立论，Nanbeige 完成量产验证，Astra 与智谱把它带进前沿叙事；收益的边界与可监控性的代价同样清楚。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/network-wall-petabit-switch/"><span>上一篇</span><strong>AI 集群的网络墙：仿真证据与大基数交换芯片新赛道</strong></a><a href="/zh/thinking/nic-unbundling/"><span>下一篇</span><strong>当一张网卡拆成三种器件：AI 集群网络的功能分工</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">compute</span><span class="tag">policy</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、需求换了证据形态</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、瓶颈的三段位移：芯片、电力、资本</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三、中国平行市场：最快的扩张，最深的错配</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四、政治开始收租：蓝潮之后的算力政策</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>五、趋势观察点</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>信源</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>相关阅读</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-11-09</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

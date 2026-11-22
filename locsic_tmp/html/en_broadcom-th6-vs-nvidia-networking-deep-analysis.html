@@ -1,0 +1,440 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: 102.4 Tb/s per ASIC — Locsic</title>
+  <meta name="description" content="Tomahawk 6 and Spectrum-6 each switch 102.4 Tb/s per ASIC. See how NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s and compare ports, optics and routing." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: 102.4 Tb/s per ASIC — Locsic" />
+  <meta property="og:description" content="Tomahawk 6 and Spectrum-6 each switch 102.4 Tb/s per ASIC. See how NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s and compare ports, optics and routing." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-1-arch-compare.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="Broadcom" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Ethernet" />
+  <meta property="article:tag" content="Tomahawk-6" />
+  <meta property="article:tag" content="Spectrum-X" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Scale-Up" />
+  <meta property="article:tag" content="AI-Infrastructure" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: 102.4 Tb/s per ASIC — Locsic" />
+  <meta name="twitter:description" content="Tomahawk 6 and Spectrum-6 each switch 102.4 Tb/s per ASIC. See how NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s and compare ports, optics and routing." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-1-arch-compare.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/"},"headline":"Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric","description":"Tomahawk 6 and Spectrum-6 each switch 102.4 Tb/s per ASIC. See how NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s and compare ports, optics and routing.","image":["https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-1-arch-compare.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-6-nic-compare.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-2-cpo-compare.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-3-scaleup.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-4-system.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-5-standards.png","https://locsic.com/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-7-market-forecast.png"],"inLanguage":"en","keywords":"AI, NVIDIA, Broadcom, Networking, Ethernet, Tomahawk-6, Spectrum-X, CPO, Scale-Up, AI-Infrastructure, AI Infrastructure Rebuild, Infrastructure","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["https://investors.broadcom.com/news-releases/news-release-details/broadcom-ships-tomahawk-6-worlds-first-1024-tbps-switch","https://docs.nvidia.com/nvidia-spectrum-6-sn6000-ethernet-switch-systems-hardware-user-manual.pdf","https://developer.nvidia.com/blog/scaling-power-efficient-ai-factories-with-nvidia-spectrum-x-ethernet-photonics","https://developer.nvidia.com/blog/how-industry-collaboration-fosters-nvidia-co-packaged-optics"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/","datePublished":"2026-05-21T13:28:50.095Z","dateModified":"2026-11-09T04:12:30.378Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric","item":"https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</h1>
+        <p class="detail-summary js-detail-summary">Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-21</span><span>Thinking</span><span>22 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="76f2c3e1c11b6b133eb5c8fc91d0479c2c4e3bf8fb55b6c2f54e2515be61da4a"><h2 id="article-section-1">How much bandwidth does one switch chip deliver?</h2>
+<p>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each provide <strong>102.4 Tb/s of Ethernet switching capacity per ASIC</strong>. The larger <strong>409.6 Tb/s</strong> figure for NVIDIA's SN6800 describes a four-ASIC switch with 512 ports at 800 Gb/s. At the chip level the two suppliers quote the same capacity. At the rack level the questions are how many endpoints the system can connect, what optics it needs and how the fabric handles congestion. <a href="https://investors.broadcom.com/news-releases/news-release-details/broadcom-ships-tomahawk-6-worlds-first-1024-tbps-switch" target="_blank" rel="noopener noreferrer">Broadcom shipping announcement</a> · <a href="https://docs.nvidia.com/nvidia-spectrum-6-sn6000-ethernet-switch-systems-hardware-user-manual.pdf" target="_blank" rel="noopener noreferrer">NVIDIA SN6000 hardware manual</a></p>
+<h2 id="article-section-2">1. Comparing switch silicon and systems</h2>
+<h3 id="article-section-3">1.1 Switching capacity and port density</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Product</th>
+<th>Fabric</th>
+<th>Unit being measured</th>
+<th>Published switching capacity</th>
+<th>Port configuration</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broadcom Tomahawk 6 (TH6)</td>
+<td>Ethernet</td>
+<td>One ASIC</td>
+<td>102.4 Tb/s</td>
+<td>512 × 200 Gb/s, or 128 × 800 Gb/s</td>
+</tr>
+<tr>
+<td>NVIDIA Spectrum-6</td>
+<td>Ethernet</td>
+<td>One ASIC</td>
+<td>102.4 Tb/s</td>
+<td>512 × 200 Gb/s</td>
+</tr>
+<tr>
+<td>NVIDIA Spectrum-X Photonics SN6800</td>
+<td>Ethernet</td>
+<td>Four-ASIC switch system</td>
+<td>409.6 Tb/s</td>
+<td>512 × 800 Gb/s</td>
+</tr>
+<tr>
+<td>NVIDIA Quantum-X Photonics Q3450</td>
+<td>InfiniBand</td>
+<td>Four-ASIC switch system</td>
+<td>115.2 Tb/s</td>
+<td>144 × 800 Gb/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Multiplying the SN6800's 512 ports by 0.8 Tb/s gives 409.6 Tb/s of aggregate port bandwidth. A fabric designer still needs the traffic pattern, uplink allocation and congestion behavior to estimate all-reduce or all-to-all throughput. The Q3450 runs InfiniBand and provides a system-level reference for readers comparing the two fabrics. <a href="https://developer.nvidia.com/blog/scaling-power-efficient-ai-factories-with-nvidia-spectrum-x-ethernet-photonics" target="_blank" rel="noopener noreferrer">NVIDIA Spectrum-X system design</a> · <a href="https://developer.nvidia.com/blog/how-industry-collaboration-fosters-nvidia-co-packaged-optics" target="_blank" rel="noopener noreferrer">NVIDIA Quantum-X ASIC and system specifications</a></p>
+<p>Broadcom announced TH6 shipments on June 3, 2025. The sections below examine the NICs, optical packaging and deployment choices covered in the original May 2026 comparison. The capacity table above was checked against vendor specifications on November 9, 2026.</p>
+<h3 id="article-section-4">1.2 Architecture Comparison</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-1-arch-compare.png" alt="Switch Chip Architecture Comparison" loading="lazy" decoding="async" width="1920" height="1692" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-0fb903889b9549d6-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-0fb903889b9549d6-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-0fb903889b9549d6-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-1-arch-compare.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Switch Chip Architecture Comparison</figcaption></figure>
+<h3 id="article-section-5">1.3 Cognitive Routing 2.0: TH6's Secret Weapon</h3>
+<p>TH6 isn't just about bandwidth. <strong>Cognitive Routing 2.0</strong> is Broadcom's major upgrade in software-defined routing:</p>
+<ul>
+<li><strong>Global load balancing</strong>: Per-packet path selection based on real-time network-wide congestion information</li>
+<li>Compared to traditional ECMP static hash-based routing, throughput improves by approximately <strong>50%</strong></li>
+<li>This means TH6 can move more effective data on the same physical network</li>
+</ul>
+<p>NVIDIA also integrates congestion control in Spectrum-X, but takes a different approach — relying more on end-to-end congestion signals and direct routing rather than switch-side global path selection.</p>
+<hr />
+<h2 id="article-section-6">2. NIC Comparison: The Starting Point of the Data Path</h2>
+<p>The NIC is the first hop from XPU to network, directly impacting actual AI training throughput.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-6-nic-compare.png" alt="NIC Comparison: Data Path Starting Point" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-eeed6570f587fdca-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-eeed6570f587fdca-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-eeed6570f587fdca-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-6-nic-compare.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NIC Comparison: Data Path Starting Point</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Broadcom Thor Ultra</th>
+<th>NVIDIA ConnectX-8 SuperNIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth</td>
+<td>800GbE</td>
+<td>800GbE</td>
+</tr>
+<tr>
+<td>PCIe</td>
+<td>Gen6 x16</td>
+<td>Gen6 (internal 48-lane Switch!)</td>
+</tr>
+<tr>
+<td>UEC Support</td>
+<td>Fully UEC-compliant</td>
+<td>N/A (Spectrum-X/Quantum-X)</td>
+</tr>
+<tr>
+<td>Key Features</td>
+<td>Packet-level multipathing, out-of-order delivery, hardware selective retransmission</td>
+<td>Built-in PCIe Switch, DPA (RISC-V), SHARP</td>
+</tr>
+<tr>
+<td>Compatibility</td>
+<td>Compatible with any UEC-standard switch</td>
+<td>Locked to Spectrum-X or Quantum-X</td>
+</tr>
+<tr>
+<td>Encryption</td>
+<td>Embedded crypto acceleration</td>
+<td>Integrated security engine</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>Announced</td>
+<td>Supply constrained; media unable to obtain test samples</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Finding: ConnectX-8 Is More Than a NIC.</strong></p>
+<p>The most underrated feature of ConnectX-8 is its built-in <strong>PCIe Gen6 Switch (48 lanes)</strong>. On the GB300 NVL72 platform, this switch simultaneously connects the Grace CPU (Gen5 x16), B300 GPU (Gen6 x16), and SSD (Gen5 x4). It's essentially a small SoC, not just a network interface.</p>
+<p>Dell's real-world testing shows ConnectX-8 achieves near-800G line-rate RDMA — approximately 390 Gb/s per interface and ~780 Gb/s aggregated. This is strong practical performance.</p>
+<p>But Thor Ultra's advantage lies in the <strong>UEC open standard</strong>. It supports packet-level multipathing, out-of-order delivery, and hardware selective retransmission — core UEC specification capabilities.</p>
+<p><strong>Judgment:</strong> ConnectX-8 is a stronger, smarter NIC, but Thor Ultra represents the open-standard path. The choice depends on whether you're willing to enter NVIDIA's vertically integrated world.</p>
+<hr />
+<h2 id="article-section-7">3. CPO Optical Solutions: Two Packaging Philosophies</h2>
+<p>Co-packaged optics (CPO) shortens the electrical connection between the switch ASIC and the optical engine. At 102.4 Tb/s, a buyer comparing CPO with pluggable modules needs to weigh port density and power against repair procedures for the switch and its optics.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-2-cpo-compare.png" alt="CPO Optical Packaging Comparison" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-332efcbe111945fa-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-332efcbe111945fa-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-332efcbe111945fa-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-2-cpo-compare.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CPO Optical Packaging Comparison</figcaption></figure>
+<h3 id="article-section-8">3.1 Broadcom Davisson: Simple, Compact, Non-Replaceable</h3>
+<ul>
+<li>Optical engines permanently bonded to the switch chip on an organic substrate</li>
+<li>16 Davisson DR optical engines, each at 6.4 Tbps</li>
+<li><strong>Significant power advantage</strong>: ~5.4W/800G vs ~15W pluggable — approximately 65% savings</li>
+<li><strong>Disadvantage</strong>: Optical engine failures cannot be field-replaced; port operates in degraded mode</li>
+</ul>
+<h3 id="article-section-9">3.2 NVIDIA Silicon Photonics: Modular, Maintainable, More Complex</h3>
+<ul>
+<li>Uses TSMC COUPE process with EIC+PIC 3D stacking</li>
+<li>Removable OSA (Optical Sub-Assembly) modules</li>
+<li>Claims 10x reliability improvement and 3.5x power efficiency improvement</li>
+<li><strong>Disadvantage</strong>: More complex packaging process, higher cost</li>
+</ul>
+<h3 id="article-section-10">3.3 The Third Path: LPO</h3>
+<p>Andy Bechtolsheim (Arista co-founder) continues to champion <strong>LPO (Linear Pluggable Optics)</strong> over CPO. If pluggable optical module power consumption can continue to be optimized, CPO's primary advantage disappears.</p>
+<p><strong>Judgment:</strong> Davisson's simplicity offers practical advantages in hyperscale deployment. NVIDIA's removable solution is better for operational friendliness. 2026 will be a coexistence validation period.</p>
+<hr />
+<h2 id="article-section-11">4. The Scale-Up Battle: AI Training's Decisive Contest</h2>
+<p>Scale-Up networking connects multiple XPUs within the same compute node and is the critical bottleneck for AI training performance.</p>
+<h3 id="article-section-12">4.1 Three Technical Paths</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>NVIDIA NVLink/NVL576</th>
+<th>Broadcom SUE (Tomahawk Ultra)</th>
+<th>UALink</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bandwidth</td>
+<td>1.8 TB/s/GPU (NVLink 5)</td>
+<td>51.2 Tbps switching capacity</td>
+<td>Not yet finalized</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Extremely low (direct connect)</td>
+<td>250ns (switched)</td>
+<td>TBD</td>
+</tr>
+<tr>
+<td>Scale</td>
+<td>NVL72 rack / 576 GPU logical unit</td>
+<td>1024 accelerators</td>
+<td>1024 accelerator target</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>NVIDIA proprietary</td>
+<td>Scale-Up Ethernet (optimized header 46B→10B)</td>
+<td>Open standard</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td>Large-scale deployed (GB200/GB300)</td>
+<td>Shipping (TH5 pin-compatible)</td>
+<td>Standard development in progress</td>
+</tr>
+<tr>
+<td>Standards Body</td>
+<td>None (NVIDIA proprietary)</td>
+<td>ESUN (OCP)</td>
+<td>UALink Consortium</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-3-scaleup.png" alt="Scale-Up Interconnect: Three Approaches" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-cc48221a57db282c-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-cc48221a57db282c-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-cc48221a57db282c-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-3-scaleup.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Scale-Up Interconnect: Three Approaches</figcaption></figure>
+<h3 id="article-section-13">4.2 Key Analysis</h3>
+<p><strong>NVLink's moat is latency and maturity.</strong> Direct-connect interconnect latency is inherently lower than switched approaches.</p>
+<p><strong>Tomahawk Ultra's killer feature is scale.</strong> 250ns latency is sufficient for a 1024-accelerator Scale-Up domain. Optimized Ethernet frames (header compressed from 46B to 10B) dramatically improve efficiency.</p>
+<p><strong>ESUN is the new variable.</strong> Broadcom pivoted to ESUN after leaving the UALink board — suggesting it prefers solving Scale-Up within the Ethernet framework.</p>
+<hr />
+<h2 id="article-section-14">5. System-Level Comparison: From Rack to Turnkey</h2>
+<h3 id="article-section-15">5.1 Broadcom Camp: Open Ecosystem</h3>
+<p>Broadcom sells chips, enabling Arista, Juniper, Wistron, Wiwynn, Delta to build switches. High flexibility, but integration work falls on the customer.</p>
+<h3 id="article-section-16">5.2 NVIDIA Camp: Vertical Integration</h3>
+<p>Spectrum-X is a <strong>turnkey solution</strong>: switches + NICs + software as one package. Revenue: <strong>$2 billion per quarter</strong>.</p>
+<h3 id="article-section-17">5.3 Comparison</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-4-system.png" alt="System-Level Comparison: Open Ecosystem vs. Vertical Integration" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-38dafd00e5c83ac9-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-38dafd00e5c83ac9-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-38dafd00e5c83ac9-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-4-system.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>System-Level Comparison: Open Ecosystem vs. Vertical Integration</figcaption></figure>
+<hr />
+<h2 id="article-section-18">6. Deployment Case Analysis</h2>
+<h3 id="article-section-19">6.1 Meta: From Self-Developed to Hybrid</h3>
+<ul>
+<li>Traditional: FBOSS + Minipack switches (Broadcom chips)</li>
+<li>New: Adopting Spectrum-X while maintaining FBOSS — a <strong>multi-vendor strategy</strong></li>
+<li>Also evaluating Davisson CPO solution</li>
+</ul>
+<h3 id="article-section-20">6.2 Oracle: NVIDIA's Showcase Customer</h3>
+<p>Building giga-scale AI factories with Spectrum-X on Vera Rubin architecture.</p>
+<h3 id="article-section-21">6.3 CoreWeave and xAI: Speed First</h3>
+<p>Core requirement is rapid deployment, maximizing GPU utilization — exactly where Spectrum-X excels.</p>
+<h3 id="article-section-22">6.4 Hyperscale TH6 Deployments</h3>
+<p>Multiple 100,000+ accelerator-scale TH6 deployments in planning through Arista, Juniper, and ODM partners.</p>
+<hr />
+<h2 id="article-section-23">7. Ecosystem and Strategy: Open vs. Closed</h2>
+<h3 id="article-section-24">7.1 Standards Body Dynamics</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-5-standards.png" alt="Standards Organization Landscape" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-95da7e0f72719503-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-95da7e0f72719503-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-95da7e0f72719503-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-5-standards.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Standards Organization Landscape</figcaption></figure>
+<ol>
+<li><strong>Broadcom left UALink → pivoted to ESUN</strong> — unify Scale-Up/Scale-Out within Ethernet</li>
+<li><strong>NVIDIA joined ESUN</strong> — doesn't want to be excluded from Ethernet Scale-Up discussions</li>
+<li><strong>UALink continues</strong> — AMD's MI300/MI400 needs a non-NVLink Scale-Up solution</li>
+</ol>
+<h3 id="article-section-25">7.2 Business Model Differences</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Broadcom</th>
+<th>NVIDIA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core Business</td>
+<td>Sell chips</td>
+<td>Sell systems + platforms</td>
+</tr>
+<tr>
+<td>Lock-in Level</td>
+<td>Low (UEC standard)</td>
+<td>High (Spectrum-X full stack)</td>
+</tr>
+<tr>
+<td>Customer Profile</td>
+<td>Hyperscale self-build</td>
+<td>Fast-deployment customers</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-26">8. Conclusions: 2026 AI Networking Market Landscape</h2>
+<h3 id="article-section-27">8.1 Six Core Judgments</h3>
+<p><strong>1. Ethernet won Scale-Out; InfiniBand retreats to HPC.</strong></p>
+<p><strong>2. TH6's 102.4T single chip is genuine technical leadership.</strong> True single-chip non-blocking 102.4T with Cognitive Routing 2.0.</p>
+<p><strong>3. Scale-Up is the most consequential battlefield in 2026.</strong> NVLink has maturity, but SUE's 1024-accelerator scale and Ethernet compatibility are real differentiation.</p>
+<p><strong>4. CPO will become standard for 100T+ switches, but the packaging route is unsettled.</strong> 2026 will be a coexistence validation period.</p>
+<p><strong>5. Open ecosystem and vertical integration will coexist long-term.</strong></p>
+<p><strong>6. Supply capacity is a hidden competitive dimension.</strong> ConnectX-8 supply constraints are a real concern.</p>
+<h3 id="article-section-28">8.2 2026 Market Landscape Forecast</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-7-market-forecast.png" alt="2026 AI Networking Market Landscape Forecast" loading="lazy" decoding="async" width="1920" height="1620" srcset="/media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-ff6308cb4b98d4aa-640.webp 640w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-ff6308cb4b98d4aa-960.webp 960w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/image.locsic-ff6308cb4b98d4aa-1440.webp 1440w, /media/articles/broadcom-th6-vs-nvidia-networking-deep-analysis/diagram-7-market-forecast.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>2026 AI Networking Market Landscape Forecast</figcaption></figure>
+<h3 id="article-section-29">8.3 Recommendations for Decision-Makers</h3>
+<ul>
+<li><strong>Hyperscale cloud providers</strong>: TH6 + Thor Ultra + UEC for maximum flexibility</li>
+<li><strong>AI cloud startups</strong>: Spectrum-X turnkey for fastest time-to-production</li>
+<li><strong>Networking equipment vendors</strong>: TH6 is the 2026 baseline platform</li>
+<li><strong>Investors</strong>: Watch ESUN standard progress and Broadcom's Scale-Up deployment velocity</li>
+</ul>
+<hr />
+<p><em>This article is based on publicly available technical documentation, OCP 2025 Global Summit information, vendor announcement data, and industry analysis reports. All data as of May 2025.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric&quot;, Locsic, 2026-05-21, https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric&quot;, Locsic, 2026-05-21, https://locsic.com/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 min read</span></span>
+                <strong>The Network Becomes the Backplane: Arista Takes Ethernet Into the Rack</strong>
+                <em>On October 7, Arista announced the SU-144 scale-up architecture: a single-hop domain of up to 144 accelerators, extendable to 1,024 across racks, using Ethernet as the backplane — alongside a liquid-cooled rack reference design. Two choices define the release. On protocol, ESUN reshapes Ethernet with a 4-byte header and link-level reliability, competing with memory-semantic UALink and proprietary NVLink. On silicon, Arista builds no switch chips of its own; the 7060XE7 line runs Broadcom Tomahawk 6. Whether scale-up revenue materializes still depends on real deployments by the open camp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-tahan-esun/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>34 min read</span></span>
+                <strong>OCP 2026: Tahan and ESUN — Ethernet Scale-up Ships First, Open Interop Still Unproven</strong>
+                <em>Ethernet scale-up ships first, open interop still unproven</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-usfp-cpo/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>42 min read</span></span>
+                <strong>OCP 2026: USFP and CPO Advance in Parallel — Optical Interconnect Choice Depends on Link Bottleneck and Service Boundary</strong>
+                <em>Optical interconnect choice depends on link bottleneck and service boundary</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-q1-fy2027-earnings-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>40 min read</span></span>
+                <strong>NVIDIA Q1 FY2027 Earnings Deep Analysis: Technical Signals and Strategic Games Behind $81.6B</strong>
+                <em>Agentic AI demand has gone parabolic, but NVIDIA faces a triple squeeze: customers becoming competitors, China revenue dropping to zero, and LPU repositioned as niche. Data Center $75.2B (Networking YoY +199%), Vera Rubin supply-constrained, Vera CPU opens $200B market, LPU downgraded to niche, Q2 guidance $91B excluding China.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/ascend-950-architecture-analysis/"><span>Newer</span><strong>Ascend 950: Huawei&#039;s Third Path</strong></a><a href="/thinking/nvidia-q1-fy2027-earnings-deep-analysis/"><span>Older</span><strong>NVIDIA Q1 FY2027 Earnings Deep Analysis: Technical Signals and Strategic Games Behind $81.6B</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">NVIDIA</span><span class="tag">Broadcom</span><span class="tag">Networking</span><span class="tag">Ethernet</span><span class="tag">Tomahawk-6</span><span class="tag">Spectrum-X</span><span class="tag">CPO</span><span class="tag">Scale-Up</span><span class="tag">AI-Infrastructure</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>How much bandwidth does one switch chip deliver?</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. Comparing switch silicon and systems</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 Switching capacity and port density</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Architecture Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.3 Cognitive Routing 2.0: TH6&#039;s Secret Weapon</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2. NIC Comparison: The Starting Point of the Data Path</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>3. CPO Optical Solutions: Two Packaging Philosophies</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 Broadcom Davisson: Simple, Compact, Non-Replaceable</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 NVIDIA Silicon Photonics: Modular, Maintainable, More Complex</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 The Third Path: LPO</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>4. The Scale-Up Battle: AI Training&#039;s Decisive Contest</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>4.1 Three Technical Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.2 Key Analysis</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>5. System-Level Comparison: From Rack to Turnkey</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>5.1 Broadcom Camp: Open Ecosystem</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>5.2 NVIDIA Camp: Vertical Integration</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>5.3 Comparison</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>6. Deployment Case Analysis</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>6.1 Meta: From Self-Developed to Hybrid</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>6.2 Oracle: NVIDIA&#039;s Showcase Customer</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>6.3 CoreWeave and xAI: Speed First</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.4 Hyperscale TH6 Deployments</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>7. Ecosystem and Strategy: Open vs. Closed</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>7.1 Standards Body Dynamics</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>7.2 Business Model Differences</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>8. Conclusions: 2026 AI Networking Market Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>8.1 Six Core Judgments</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>8.2 2026 Market Landscape Forecast</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>8.3 Recommendations for Decision-Makers</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-11-09</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

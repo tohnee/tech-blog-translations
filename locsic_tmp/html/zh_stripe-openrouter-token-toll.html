@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>收费站被收编：当智能开始走 Stripe 的管道 — Locsic</title>
+  <meta name="description" content="Stripe 以 75 亿美元收购 OpenRouter：82 天估值 5.8 倍。路由层用 5.5% take rate 证明了中间层价值可以捕获，随即被支付层整体收编。收费亭三部曲收束篇。 8 月 19 日晚，Stripe 官宣收购 OpenRouter。三个数字值得先摆出来。 第一个是 75 亿美元。这是…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="收费站被收编：当智能开始走 Stripe 的管道 — Locsic" />
+  <meta property="og:description" content="Stripe 以 75 亿美元收购 OpenRouter：82 天估值 5.8 倍。路由层用 5.5% take rate 证明了中间层价值可以捕获，随即被支付层整体收编。收费亭三部曲收束篇。 8 月 19 日晚，Stripe 官宣收购 OpenRouter。三个数字值得先摆出来。 第一个是 75 亿美元。这是…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/stripe-openrouter-token-toll/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/stripe-openrouter-token-toll/fig1-timeline-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="软件的未来" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="收费站被收编：当智能开始走 Stripe 的管道 — Locsic" />
+  <meta name="twitter:description" content="Stripe 以 75 亿美元收购 OpenRouter：82 天估值 5.8 倍。路由层用 5.5% take rate 证明了中间层价值可以捕获，随即被支付层整体收编。收费亭三部曲收束篇。 8 月 19 日晚，Stripe 官宣收购 OpenRouter。三个数字值得先摆出来。 第一个是 75 亿美元。这是…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/stripe-openrouter-token-toll/fig1-timeline-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/stripe-openrouter-token-toll/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/stripe-openrouter-token-toll/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/stripe-openrouter-token-toll/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/stripe-openrouter-token-toll/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/stripe-openrouter-token-toll/"},"headline":"收费站被收编：当智能开始走 Stripe 的管道","description":"Stripe 以 75 亿美元收购 OpenRouter：82 天估值 5.8 倍。路由层用 5.5% take rate 证明了中间层价值可以捕获，随即被支付层整体收编。收费亭三部曲收束篇。 8 月 19 日晚，Stripe 官宣收购 OpenRouter。三个数字值得先摆出来。 第一个是 75 亿美元。这是…","image":["https://locsic.com/media/articles/stripe-openrouter-token-toll/fig1-timeline-v2.png","https://locsic.com/media/articles/stripe-openrouter-token-toll/fig2-clearing-house.png","https://locsic.com/media/articles/stripe-openrouter-token-toll/fig3-trilogy.png"],"inLanguage":"zh-CN","keywords":"AI, infrastructure, 软件的未来, Software, Developer Tools, AI Coding, Work Surface, Verification, AI 基础设施重构, Supernode, Rubin, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"},{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/stripe-openrouter-token-toll/","datePublished":"2026-08-20T09:59:59.002Z","dateModified":"2026-08-20T12:07:01.319Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"收费站被收编：当智能开始走 Stripe 的管道","item":"https://locsic.com/zh/thinking/stripe-openrouter-token-toll/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/stripe-openrouter-token-toll/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/stripe-openrouter-token-toll/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/stripe-openrouter-token-toll/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">收费站被收编：当智能开始走 Stripe 的管道</h1>
+        <p class="detail-summary js-detail-summary">Stripe 以 75 亿美元收购 OpenRouter：82 天估值 5.8 倍。路由层用 5.5% take rate 证明了中间层价值可以捕获，随即被支付层整体收编。收费亭三部曲收束篇。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-20</span><span>思考</span><span>23 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/future-of-software/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>软件的未来</strong>
+    </a><a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="3fd4bd1d74470af6e4b8195e2c757620466cb6673bd616a4909c9b34cc5e6197"><p>8 月 19 日晚，Stripe 官宣收购 OpenRouter。三个数字值得先摆出来。</p>
+<p>第一个是 75 亿美元。这是 Stripe 自 2010 年成立以来最大的一笔收购，买的是一家经常被叫作「API 中介」的公司：自己不训练模型、不买 GPU，业务是替开发者在一个统一接口后面调度几百个模型。</p>
+<p>第二个是 82 天。5 月 26 日，OpenRouter 刚以 13 亿美元估值完成 CapitalG 领投的 B 轮；8 月 16 日，彭博社确认交易落定，价格 75 亿美元。不到一个季度，估值翻到 5.8 倍。</p>
+<p>第三个是 15 亿美元。《纽约时报》披露的分配方案里，创始团队分得 15 亿，投资人拿走 60 亿。光是创始团队这一部分，就超过了三个月前整家公司的估值。</p>
+<p>金额口径需要说明：Stripe 在同日投资人信里的说法是「超过 80 亿美元」，与 NYT 的 75 亿并存于各家报道。两边都没有解释差异，本文以 NYT 为主口径，另一个数并列在此，不替任何一方圆场。</p>
+<p>还有个容易被略过的细节。华尔街日报 7 月 23 日报道双方洽谈时价格约为 100 亿美元，The Information 8 月 10 日的报道也接近这个数，最终成交价回落到 75 亿。竞价者退场后价格回落符合并购常识，但也说明 Databricks 这样的竞购方认真掂量过后选择了放手。</p>
+<p>一家支付公司，为什么用史上最大的手笔买一家模型路由公司？</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/stripe-openrouter-token-toll/fig1-timeline-v2.png" alt="OpenRouter 估值跃迁与交易时间线：82 天 5.8 倍，及 token 处理量三个测量窗口" loading="lazy" decoding="async" width="3096" height="2199" srcset="/media/articles/stripe-openrouter-token-toll/image.locsic-5af99f755eb07add-640.webp 640w, /media/articles/stripe-openrouter-token-toll/image.locsic-5af99f755eb07add-960.webp 960w, /media/articles/stripe-openrouter-token-toll/image.locsic-5af99f755eb07add-1440.webp 1440w, /media/articles/stripe-openrouter-token-toll/fig1-timeline-v2.png 3096w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>OpenRouter 估值跃迁与交易时间线：82 天 5.8 倍，及 token 处理量三个测量窗口</figcaption></figure>
+<h2 id="article-section-1">一、OpenRouter 凭什么：从砍价团购到智能清算所</h2>
+<p>OpenRouter 2023 年初成立于纽约，起点是一个很小的生意：把开发者的用量聚合起来，去跟模型厂商谈 API 折扣。联合创始人 Alex Atallah 的上一个身份是 OpenSea 联合创始人兼 CTO，2022 年 7 月离开，转年就创办了 OpenRouter。</p>
+<p>团购折扣这门生意看着不起眼，但 a16z 的 Martin Casado 在交易同日发出的立场文里给了它一个不低的历史评价：正因为长尾开发者能以接近大厂的价格拿到 token，AI 应用生态才会以现在的形态长出来。这个判断带利益立场（a16z 是 OpenRouter 股东，立场文与官宣同日发布），但事实部分站得住。</p>
+<p>小生意不会平白值 75 亿美元，变化发生在规模上。官方博客的最新数字：日处理 token 超过 10 万亿，接入 400 多个模型，服务超过 1000 万开发者。增速有三个口径：官方说推理量「每年 10 倍」增长，这是历史均值，折合每周约 4.5%；今年 5 月的说法是周 token 量半年涨到 5 倍，折合每周约 6.4%；Stripe 投资人信里的最新数字是每周 9%。三个口径出自不同时间窗口，不能混在一条数列里互推，但方向一致：增长在加速。而且把 5 月的 25 万亿/周按每周 9% 复利推到 8 月，约等于日处理 11 万亿，与官方「日处理 10 万亿+」对得上，数据自洽。</p>
+<p>Casado 那篇文章里有个容易被中文转述漏掉的论点：聚合器做到一定规模之后，性质会变。OpenRouter 早期就是团购省钱的渠道，撞上市场爆发后，它变成了一台必须维持多个 9 可用性、做精细故障切换、跨几十家供应商对账的清算机器。用他的话说，这是一件「血汗泪」交加的工程活，做不好整个 AI 经济都跟着抖。换句话说，护城河不是转发请求，而是把这件事连续几年做稳。</p>
+<p>护城河具体长什么样，Hacker News 这次讨论帖里的实证比官方叙事清楚。一位管理公司模型支出的用户列了 OpenRouter 的 DevEx（开发者体验）：可以编程批量创建带时限、限模型、带预算的 API key，成本保证不高于官方直购价。对照组是他自己给的：OpenAI 的平台做不到按 key 设限额，支出页面和 key 管理分离；Gemini 的 key 管理被他形容成迷宫。一位 agent 开发者补充了更关键的一条：OpenRouter 是市面上唯一提供完整模型元数据 API（上下文长度、支持的模态、各家定价）、在响应里返回实际路由细节和精确成本、并提供余额查询端点的供应商。他的原话是「你以为这些是标配，其实没有一家原厂做」。</p>
+<p>这段讨论还有个插曲：OpenAI 负责 API 开发者体验的员工现身评论区征集改进意见，被网友回怼「万亿美元公司让公众免费做市场调研」。原厂的难处和中间层的机会，在这一个回合里都露出来了。</p>
+<p>把实证合起来看，我的判断是：OpenRouter 的价值不在「转发的请求」，而在把碎片化的模型市场翻译成一个接口。原厂没有动力做这件事，OpenAI 希望你只用 GPT，Anthropic 希望你只用 Claude，让切换成本保持在高位符合所有原厂的利益，中间层恰好站在这个空档里。商业模式轻得惊人：take rate（抽成率）约 5.5%，年化收入 7 月约 1.4 亿美元（The Information 报道），今年 3 月约 5000 万（中文媒体转述），团队约 48 人，人均年化收入约 290 万美元，推理成本透传给客户（毛利率因此接近纯软件公司水平）。轻到不像基础设施公司的基础设施公司，就长这样。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/stripe-openrouter-token-toll/fig2-clearing-house.png" alt="智能清算所结构图：开发者、OpenRouter、400+ 模型三方关系，Stripe 从支付侧接入合并；路由+计费+支付=AI 时代的卡组织" loading="lazy" decoding="async" width="3096" height="1785" srcset="/media/articles/stripe-openrouter-token-toll/image.locsic-c4a0eed9250d70c9-640.webp 640w, /media/articles/stripe-openrouter-token-toll/image.locsic-c4a0eed9250d70c9-960.webp 960w, /media/articles/stripe-openrouter-token-toll/image.locsic-c4a0eed9250d70c9-1440.webp 1440w, /media/articles/stripe-openrouter-token-toll/fig2-clearing-house.png 3096w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>智能清算所结构图：开发者、OpenRouter、400+ 模型三方关系，Stripe 从支付侧接入合并；路由+计费+支付=AI 时代的卡组织</figcaption></figure>
+<h2 id="article-section-2">二、Stripe 买的是什么：三层递进</h2>
+<p>官方口径最容易理解，也最不完整。Stripe 的新闻稿说：Stripe 一直在帮企业优化收入端，在支付方式、授权率、欺诈这些变量里提高成交；OpenRouter 帮企业优化成本端，在「哪个模型、什么速度、什么价格」的矩阵里实时取舍。合起来就是「管好 AI 时代盈利的两面」。客户名单确实重叠：OpenRouter 的客户里有 NVIDIA、Zoom、Lovable；Stripe 那边，Forbes AI 50 里 88% 在用它的产品，包括 OpenAI 和 Anthropic。</p>
+<p>有一个铺垫值得注意。Stripe 去年就上线了 Token Billing 产品线，做 token 用量的计量计费；今年 1 月起它又成为 OpenRouter 的支付服务商，双方宣布了集成方案，覆盖计量、定价和跨供应商结算（后者据中文媒体对谈判报道的转述，细节待一手源确认）。也就是说，官宣之前管道已经接通运行了半年多。这不是从零开始的战略，是把既成合作买断成独占。</p>
+<p>第二层是 a16z 给出的论点，标题就叫「Token 是新美元」。Casado 的论证：经济史上很少出现新的普遍价值交换媒介，而 token 成了智能的计价单位；OpenRouter 做的是这个媒介的路由与清算，位置相当于上一代互联网里的支付网络。Stripe 总裁 Will Gaybrick 的原话引在文中：要让 token 和美元之间的兑换像美元兑欧元一样顺畅安全，这会是 Stripe 未来很大的一部分。两家公司确实同构：Stripe 把「收钱」这件麻烦事变成几行代码，OpenRouter 把「用几百个模型」这件麻烦事变成一个 API，都是把复杂管道抽象干净、再规模化运营的生意。a16z 甚至说，按这个逻辑 OpenRouter 已经是「世界上最重要的公司之一」。</p>
+<p>第三层是我的判断。它回答的不是「为什么般配」，而是「为什么是现在、为什么非买不可」：agentic commerce（智能体商务）的卡位战已经开打。当调用发起者从人变成 agent，API 调用就成了机器速度的高频微交易：路由决定买哪个智能，计费决定怎么计量，支付决定钱怎么走。三件事合起来，就是 AI 时代的卡组织。Stripe 三件里已有两件，唯独「决定买哪家智能」的数据和接口握在 OpenRouter 手里。Collison 兄弟在投资人信里写「为开发者优化，在很大程度上就是为 coding harness 和 agent 优化」，这句话泄露的是时间上的紧迫感：agent 的默认习惯一旦形成就很难改写，等别人把智能管道铺完再入场，价格就不是 75 亿美元了。</p>
+<p>顺带说奇点。同一封投资人信里，Stripe 宣布「我们认定 1 月 1 日是奇点的开始」，给出的解释是新公司创立速度等长期趋势出现大幅拐点，并以此为由继续搁置 IPO。Patrick Collison 今年 4 月就公开用过这个词，也自己承认是半开玩笑（「有点玩笑，但不全是」）。信里的硬数字倒是实的：上半年收入同比增 41%，自由现金流增 43%；D 轮以来其内部股价年化上涨 31%，跑赢同期的标普和纳指（私有公司自报口径）。一家以严谨著称的公司把奇点写进投资人信，修辞意图大于认识论意图，这个判断放到下一节展开。</p>
+<h2 id="article-section-3">三、反方：这笔账的另外几种算法</h2>
+<p>HN 质疑帖里流传最广的一条是：「一家信用卡处理商买下了做 ODBC 驱动的公司，你会说这很战略吗？」言下之意：模型接口日益趋同，大多兼容 OpenAI 的格式，中间层可能经不起原厂收敛。第二条质疑跟着来：既然 OpenRouter 抽 5.5%，用量大的客户理性选择是直连省掉这笔钱，剩下的都是 hobby 项目，75 亿美元买了个 hobby 经济学？反对的声音也具体：锁定的不是价格，是一行代码就能切到最新最便宜模型的灵活性，以及新供应商上线即可用的零成本接入；有人说 15% 抽成的说法本身就是误传，实际 5.5%，企业客户更低。第三条来自一位前 Stripe 员工的回忆：公司的 v2 API 从 2022 年做到 2025 年 5 月才上线，「他们还能再创造一次奇迹吗？我不确定。」也有开发者算另一笔账：对价主要是股权而非现金，风险调整后其实没有 75 亿那么贵。</p>
+<p>TechCrunch 的标题直接给了另一种解读：Stripe 不是因为奇点买的。The Decoder 补刀：奇点宣言正在成为时尚，Hassabis 说我们站在奇点的山脚下，Altman 去年就写过「温和的奇点」；而对 Stripe 来说，保持私有意味着不披露财报、少受监管、创始人全控，挣钱能力又不缺投资人（内部股价年化 31%），奇点是不 IPO 的修辞学。</p>
+<p>这些反方加起来不足以推翻交易的结构性逻辑，但足以标定风险边界：中间层的价值以原厂作壁上观为前提。只要 OpenAI 和 Anthropic 觉得多模型路由是别人的事，OpenRouter 的位置就是安全的；哪天原厂决定自己把跨模型管理做进平台，护城河就要重新丈量。</p>
+<p>还有一条我认为最值得盯住、HN 上却没有充分展开的：中立性。OpenRouter 在收购公告里承诺「路由决策只由一个因素驱动：什么对你的用户最优」，还加了一句「AI 太重要了，不能由第一个被嵌入的模型决定未来」。话都很硬，但它的母公司同时是几乎所有 AI 公司的收款方。Stripe 的客户名单和 OpenRouter 的路由对象高度重叠，当支付数据和路由数据在同一家公司汇合，「路由只对用户负责」就从技术承诺变成了公司治理问题：给模型们分配流量的公司，和给这些模型背后的公司收款的，是同一家。这不是阴谋论，是需要持续审计的结构性风险。</p>
+<h2 id="article-section-4">四、收费站的三部曲</h2>
+<p>把这笔交易放回我们六月写过的两篇文章里，位置会看得更清楚。</p>
+<p>《咽喉上的收费亭》写的是编译层：AI 编译创造了巨大价值，却几乎捕获不到，价值顺着技术栈漏走了。那是问题篇，讲中间层的价值漏斗。《当 AI 开始花钱》写的是 agent 支付协议：各家都在抢「AI 怎么付钱」的标准，协议位置就是未来收租的位置。那是战争篇。</p>
+<p>这一篇是收束。OpenRouter 用 5.5% 的 take rate 和约 54 倍的市销率（75 亿 ÷ 约 1.4 亿年化收入）证明了中间层的价值可以捕获。然后它立刻被支付层收编了。答案不是收费亭自己长成了城堡，是城堡买下了收费亭。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/stripe-openrouter-token-toll/fig3-trilogy.png" alt="收费站三部曲：问题篇、战争篇、收束篇三篇互为上下文，及本文判断与风险边界" loading="lazy" decoding="async" width="3096" height="1794" srcset="/media/articles/stripe-openrouter-token-toll/image.locsic-ab8c62cda2d87ceb-640.webp 640w, /media/articles/stripe-openrouter-token-toll/image.locsic-ab8c62cda2d87ceb-960.webp 960w, /media/articles/stripe-openrouter-token-toll/image.locsic-ab8c62cda2d87ceb-1440.webp 1440w, /media/articles/stripe-openrouter-token-toll/fig3-trilogy.png 3096w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>收费站三部曲：问题篇、战争篇、收束篇三篇互为上下文，及本文判断与风险边界</figcaption></figure>
+<p>我的判断：AI 中间层进入了整合期。The Information 报道过，8 月 10 日收购谈判消息一出，Snowflake、Cloudflare、Vercel、Baseten 就开始接触路由领域的创业公司；Databricks 竞购 OpenRouter 未成，6 月已经转向自研内部路由产品。基础设施公司不会容忍「智能流量的收单网关」握在别人手里，接下来六个月内大概率还会有一笔中间层并购落地。这个预测敞开接受证伪，到时候回来对账。</p>
+<p>尾声回到标题。智能本身不认识管道，智能只认价格和延迟。管道不生产智能，但管道决定智能的市价、走哪条路、以什么速度到达。Stripe 花 75 亿美元买下的，就是这三样东西的交汇点。收费站被收编了，收费这件事不会。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 Stripe 官方新闻稿、OpenRouter 官方博客与 a16z 立场文（Martin Casado，2026 年 8 月 19 日），《纽约时报》、TechCrunch、The Decoder、Axios 获取的 Stripe 投资人信，Hacker News 讨论（2026 年 8 月 19 日），以及华尔街日报、彭博社、The Information 的交易报道交叉验证撰写；OpenRouter 财务数据（ARR、员工数）来自 The Information 及 PitchBook 的二手转述，take rate 据腾讯云开发者社区分析与 HN 讨论交叉；Databricks 竞购据 LinkedIn News 与 TechCrunch 报道，中间层接触动态来自 The Information（经中文媒体转述）。不构成投资建议。文中数据截至 2026 年 8 月 20 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/stripe-openrouter-token-toll/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/stripe-openrouter-token-toll/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《收费站被收编：当智能开始走 Stripe 的管道》，Locsic，2026-08-20，https://locsic.com/zh/thinking/stripe-openrouter-token-toll/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《收费站被收编：当智能开始走 Stripe 的管道》，Locsic，2026-08-20，https://locsic.com/zh/thinking/stripe-openrouter-token-toll/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 分钟阅读</span></span>
+                <strong>当 Agent 需要一个“工位”：OpenAI 收购 Ona 背后的执行环境战争</strong>
+                <em>OpenAI 收购 Ona 不是买工具，而是买判断力。本文拆解 Agent 执行环境的技术层级、大厂策略差异和独立平台格局。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-compiler-layer-toll-booth/">
+                <span class="related-card-meta"><time datetime="2026-06-23">2026-06-23</time><span>24 分钟阅读</span></span>
+                <strong>咽喉上的收费亭：AI 编译层为什么创造巨大价值，却几乎捕获不到</strong>
+                <em>从高通 40 亿美元收购 Modular 切入，分析 AI 编译层的技术卡点、价值捕获困局与终局判断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 分钟阅读</span></span>
+                <strong>DeepSeek Harness 与中国 Agent Harness 六强格局</strong>
+                <em>DeepSeek Harness 适合要把内部工具接入 Agent、定制调试界面的开发者。ZCode 适合已使用 GLM、希望让 Agent 按验收目标修改代码和运行测试的团队。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-payment-protocol-war/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>28 分钟阅读</span></span>
+                <strong>Agent 支付协议战争：当 AI 开始花钱</strong>
+                <em>过去 18 个月，Agent 支付从零到六大协议并立。Visa 和 Mastercard 分别押注消费者端和机器端，AI 公司、支付网络和加密基础设施在标准、责任、监管三条战线上争夺。文章拆解六大协议的技术定位、Visa × OpenAI 的六步购买流程、分层结算的必然性，以及五个未解决的核心问题。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/subq-three-month-audit/"><span>上一篇</span><strong>SubQ 三个月对账：技术是真的，话术是超前的</strong></a><a href="/zh/thinking/deepseek-harness-learning-loop/"><span>下一篇</span><strong>第八类消费者：给 Agent Harness 装一条会受审的学习回路</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、OpenRouter 凭什么：从砍价团购到智能清算所</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、Stripe 买的是什么：三层递进</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三、反方：这笔账的另外几种算法</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四、收费站的三部曲</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-20</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

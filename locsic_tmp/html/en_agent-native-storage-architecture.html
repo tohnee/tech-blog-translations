@@ -1,0 +1,940 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot; — Locsic</title>
+  <meta name="description" content="Agent workloads are rewriting the foundational assumptions of storage architecture." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot; — Locsic" />
+  <meta property="og:description" content="Agent workloads are rewriting the foundational assumptions of storage architecture." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/agent-native-storage-architecture/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI infrastructure" />
+  <meta property="article:tag" content="storage" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="SSD" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot; — Locsic" />
+  <meta name="twitter:description" content="Agent workloads are rewriting the foundational assumptions of storage architecture." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/agent-native-storage-architecture/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/agent-native-storage-architecture/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/agent-native-storage-architecture/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/agent-native-storage-architecture/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/agent-native-storage-architecture/"},"headline":"When AI Agents Reinvent the File System: From \"Everything Is a File\" to \"Everything Is Context\"","description":"Agent workloads are rewriting the foundational assumptions of storage architecture.","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI infrastructure, storage, Agent, SSD, NVIDIA, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://nvidia.cn/data-center/ai-storage/cmx/","http://github.com/agiresearch/AIOS","https://www.terrapinn.com/conference/future-memory-storage/agenda.stm","https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/event/asset/Kioxia-Investor-Day-2026-en.pdf","https://docs.nvidia.com/dynamo/dev/knowledge-base/modular-components/kvbm/overview","https://github.com/agiresearch/AIOS"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/agent-native-storage-architecture/","datePublished":"2026-07-21T03:11:08.746Z","dateModified":"2026-07-21T03:11:08.746Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When AI Agents Reinvent the File System: From \"Everything Is a File\" to \"Everything Is Context\"","item":"https://locsic.com/thinking/agent-native-storage-architecture/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/agent-native-storage-architecture/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/agent-native-storage-architecture/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/agent-native-storage-architecture/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;</h1>
+        <p class="detail-summary js-detail-summary">Agent workloads are rewriting the foundational assumptions of storage architecture. From POSIX file systems to cognitive file systems, from KV Cache to Agent state management layers—four technical routes, SSD controller transformation, and NVIDIA&#039;s storage ambitions.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-21</span><span>Thinking</span><span>52 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="cbe246bad49951677900029739497b0317aa7b39123dac8d5d4cc98ff3d0c828"><h2 id="article-section-1">Prologue: Who Manages the Agent's RAM?</h2>
+<p>In 2023, Andrej Karpathy proposed an elegant analogy: the LLM is the CPU, the context window is RAM, and the prompt is the program. This analogy quickly became industry consensus, but few pursued the next question: <strong>Who manages this RAM? Who decides what goes in and out? When the program finishes execution, where is the state saved?</strong></p>
+<p>In a real computer, the answer is the operating system. The OS manages process scheduling, memory allocation, file systems, and device drivers. The CPU and RAM are merely execution layers; the OS is the foundation that makes everything run in an orderly fashion.</p>
+<p>So where is the Agent's "operating system"?</p>
+<p>Starting in the second half of 2025, several signals indicated the industry was taking this question seriously.</p>
+<p>Jerry Liu, founder of LlamaIndex, publicly stated that Agent architecture is shifting "from hundreds of tools toward a file system plus 5–10 tools." LlamaIndex's slogan was even more direct: <strong>"Files Are All You Need."</strong> Around the same time, LangChain was making a similar pivot: using the file system for context engineering instead of piling more and more abstractions onto the framework layer.</p>
+<p>This is not the product strategy of two framework companies. It points to a deeper judgment: <strong>Agent working patterns are fundamentally rewriting the underlying assumptions of storage architecture.</strong> When Agents need to manage cross-session state, frequently read and write intermediate artifacts, and coordinate context across multi-step tasks, the design assumptions of traditional file systems (humans are the primary users, tree-structured directories are the natural organization method, 4KB blocks are the appropriate granularity) fail one by one.</p>
+<p>The replacement is not a new file system; it is a new information management paradigm. From "everything is a file" to "everything is context."</p>
+<p>This is not a prediction. In the official FMS 2026 (Future of Memory and Storage, August 4–7, Santa Clara) agenda, IBM is presenting Cognitive File System, NVIDIA is presenting Storage-Next architecture, and Anthropic's Managed Agents is already running a novel state persistence model in production. What these approaches share: redefining the interface between Agents and data.</p>
+<hr />
+<h2 id="article-section-2">I. Why POSIX File Systems Fall Short</h2>
+<h3 id="article-section-3">1.1 Context Window ≠ Memory</h3>
+<p>Karpathy's CPU/RAM analogy hides a trap: RAM is volatile. Power off, and everything is lost.</p>
+<p>An Agent's context window is the same. During a single session, an Agent processes 50 tool calls, reads 20 documents, writes 3 code segments—all within the context window. Session ends, window clears, everything disappears.</p>
+<p>Agents therefore face a classic computer science problem: <strong>there is a chasm between working memory (context window) and persistent storage.</strong> Working memory is fast but small and volatile; persistent storage is slow but large and reliable. An intermediate management layer is needed to decide what goes where, when to move things, and when to discard them.</p>
+<p>In traditional computing, this management layer is handled by the OS kernel—virtual memory, page scheduling, mmap, swap. In Agent computing, this management layer <strong>scarcely exists.</strong> Most Agent frameworks either stuff everything into the context window (until it overflows) or write a JSON file to disk (to read back on next launch). There is no middle layer.</p>
+<h3 id="article-section-4">1.2 Agents vs. Traditional File System Design Assumptions</h3>
+<p>The Unix "everything is a file" philosophy was born in 1969, designed for human users and batch-processing workloads. Core assumptions:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Design Assumption</th>
+<th>Problem It Addressed</th>
+<th>Conflict with Agent Scenarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tree-structured directory paths</td>
+<td>Humans need to understand file locations</td>
+<td>Agents don't need paths; they need content addressing</td>
+</tr>
+<tr>
+<td>4KB block granularity</td>
+<td>Matching OS page size and HDD sector size</td>
+<td>Agent state fragments are typically 512B–1KB</td>
+</tr>
+<tr>
+<td>POSIX semantics (open/read/write/close)</td>
+<td>Programming interface standardization</td>
+<td>Agents need append, snapshot, replay</td>
+</tr>
+<tr>
+<td>Strong consistency</td>
+<td>Multi-process coordination</td>
+<td>Agents need causal consistency</td>
+</tr>
+<tr>
+<td>Filename as required addressing</td>
+<td>Human memory and retrieval</td>
+<td>Agents are better suited to pattern recognition and content hashing</td>
+</tr>
+</tbody>
+</table></div>
+<p>An Agent is not a human. Give an Agent a path like <code>/home/user/documents/report.pdf</code> and it doesn't "understand" the path. What it needs is the vector representation of file content, structured extraction of key information, and relational connections to other files.</p>
+<h3 id="article-section-5">1.3 IO Granularity Inversion: 4KB → 512B</h3>
+<p>Traditional AI inference has a monolithic IO pattern: load model weights at startup (large-block sequential read), occasionally read input during inference. The storage industry's optimization direction has consistently been bandwidth (GB/s).</p>
+<p>Agents break this pattern. A single Agent loop (observe environment → reason and decide → call tool → get result → update state) generates different IO at every step:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Agent Operation</th>
+<th>IO Characteristic</th>
+<th>Data Size</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RAG vector retrieval</td>
+<td>Random read</td>
+<td>KB–MB</td>
+</tr>
+<tr>
+<td>Tool call result write</td>
+<td>Small-file write</td>
+<td>KB–MB</td>
+</tr>
+<tr>
+<td>State fragment read/write</td>
+<td>Random read/write</td>
+<td>bytes–KB</td>
+</tr>
+<tr>
+<td>Execution snapshot</td>
+<td>Sequential write</td>
+<td>MB</td>
+</tr>
+<tr>
+<td>Multi-Agent messaging</td>
+<td>Concurrent small-message read/write</td>
+<td>KB</td>
+</tr>
+<tr>
+<td>KV Cache read/write</td>
+<td>Mixed random and sequential</td>
+<td>MB–GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>When multiple Agents execute concurrently, these operations compound into massive volumes of fine-grained random IO.</p>
+<p>At FMS 2026, Microchip Technology Fellow Peter Graumann provided a precise quantification:</p>
+<blockquote>
+<p>Current SSDs operate on 4KB block boundaries, but AI workloads operate at <strong>512B or 1KB</strong> granularity.</p>
+</blockquote>
+<p>An SSD's FEC (Forward Error Correction) uses 4KB as the minimum unit—the physical page size of NAND flash and the baseline for error correction algorithm design. When an Agent writes a 512-byte state fragment, the SSD must actually read out the entire 4KB block, modify 512 bytes within it, re-encode the error correction code, and write it back. <strong>Write amplification deteriorates dramatically under Agent workloads.</strong></p>
+<p>Bridging this 8× granularity gap requires redesigning the SSD block structure.</p>
+<hr />
+<h2 id="article-section-6">II. Four Technical Paths</h2>
+<h3 id="article-section-7">Path 1: POSIX File System Directly for Agents</h3>
+<p><strong>Design philosophy</strong>: Don't reinvent the wheel. An Agent is a program; programs use file systems as a matter of course.</p>
+<p><strong>Representative implementations</strong>: Claude Code, Cursor, OpenClaw, most Agent development frameworks.</p>
+<p>Currently the most mainstream approach. Agents run in standard OS environments and manipulate files through <code>read</code>/<code>write</code>/<code>exec</code> system calls. Agent frameworks layer their own abstractions on top of the file system, but the foundation relies entirely on POSIX.</p>
+<p><strong>Advantages</strong>: Zero infrastructure cost; ecosystem compatibility (git, grep, make all work); developer familiarity.</p>
+<p><strong>Disadvantages</strong>: State management depends entirely on the application layer, with every framework doing it differently and no standard; high-frequency small-file writes are unfriendly to SSD WAF (Write Amplification Factor); no isolation or consistency guarantees for multi-Agent collaboration.</p>
+<p><strong>Assessment</strong>: A pragmatic short-term solution, but pushes all complexity to the application layer. As Agents move from single-node to distributed and from short-lived to long-running, the POSIX ceiling arrives quickly.</p>
+<h3 id="article-section-8">Path 2: "Everything Is Context" File System</h3>
+<p><strong>Design philosophy</strong>: The file system is not replaced; it is abstracted away. What the Agent sees is not files, but context.</p>
+<p><strong>Representative implementations</strong>: arXiv paper "Everything is Context"; LlamaIndex's practice direction.</p>
+<p>The way Agents consume information is not "open file, read content" but "receive a piece of context, incorporate into reasoning." The Agent doesn't care whether information comes from a file, a database, or an API—it cares about the relevance of that information to the current task.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Traditional File System</th>
+<th>Context Storage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>File (an ordered collection of bytes)</td>
+<td>Context fragment (an information block with metadata)</td>
+</tr>
+<tr>
+<td>Path addressing</td>
+<td>Relevance addressing (dynamically matched to current task)</td>
+</tr>
+<tr>
+<td>Manual open/close</td>
+<td>Automatic injection</td>
+</tr>
+<tr>
+<td>Static storage</td>
+<td>Dynamic assembly (assembled at runtime on demand)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Technical key points</strong>: Content-addressed storage (data blocks identified by hash); automatic versioning (every Agent step is a commit); Context Assembler—retrieves relevant fragments from the storage pool based on inference needs and dynamically assembles them into context window content.</p>
+<p><strong>Advantages</strong>: Most closely aligned with Agent information consumption patterns.</p>
+<p><strong>Disadvantages</strong>: Purely an academic concept, lacking production-grade implementation; context assembly latency may be unacceptable; abandoning POSIX compatibility means existing toolchains become unusable.</p>
+<p><strong>Assessment</strong>: The most radical path. Correctly identifies that Agents need not "files" but "context." More likely outcome: core ideas get absorbed by other paths.</p>
+<h3 id="article-section-9">Path 3: Cognitive File System</h3>
+<p><strong>Design philosophy</strong>: Transform the file system itself, giving it "cognitive" capabilities.</p>
+<p><strong>Representative implementation</strong>: IBM Cognitive File System (formally proposed at FMS 2026). Author Viacheslav Dubeyko, IBM employee and Linux kernel developer.</p>
+<p>Dubeyko published the precursor work "File System in Data-Centric Computing" on arXiv in 2019. The FMS 2026 proposal is the extension of this thinking into the Agent era.</p>
+<p>Key statements from IBM's FMS 2026 agenda:</p>
+<blockquote>
+<p>"AI agents become a new customer of digital data."</p>
+<p>"completely new technological foundation for computation offload in storage space, adopting ML models for data analysis/processing, and provide a flexible interface for more efficient interaction among AI agents and data."</p>
+</blockquote>
+<p>Additional design points: Users can store raw data streams without needing to name files. The cognitive subsystem automatically detects duplicate patterns in data streams, builds relationship dictionaries, and correlates different data streams like a relational database. These capabilities are placed in the Computational Storage Track, indicating IBM sees cognitive file systems and computational storage as an integrated whole.</p>
+<p>Core technical propositions:</p>
+<ol>
+<li>
+<p><strong>Eliminate filename as a required addressing method</strong>. Agents can store data streams without assigning names. The system organizes and retrieves data through pattern recognition. This directly challenges fifty years of Unix file system fundamental assumption.</p>
+</li>
+<li>
+<p><strong>Cognitive subsystem automatically discovers repeating patterns</strong>. The system continuously analyzes incoming data, detects repeating patterns, and builds "relationship dictionaries." Patterns become keywords connecting different data streams. The file system performs its own feature engineering and correlation analysis.</p>
+</li>
+<li>
+<p><strong>Computational offload within the storage space</strong>. Not just storing data, but executing computation where the data resides—using ML models to analyze, extract features, and return results.</p>
+</li>
+<li>
+<p><strong>A new interface between AI Agents and data</strong>. Not POSIX's open/read/write, but an AI-native data access interface.</p>
+</li>
+</ol>
+<p><strong>Advantages</strong>: Kernel-level solution, transparent to Agents; the file system performs its own data analysis, reducing data movement.</p>
+<p><strong>Disadvantages</strong>: Modifying the file system kernel is the slowest path—from proposal to production may take 3–5 years; whether the computational overhead of the cognitive subsystem itself is acceptable remains unclear; currently at the proof-of-concept stage.</p>
+<p><strong>Assessment</strong>: A long-term path. Its value lies in pointing in the right direction—file systems should understand the data they store. In the short term, it is more likely to inspire architectural design in other solutions.</p>
+<h3 id="article-section-10">Path 4: Bypassing the File System — Logs, Sandboxes, microVMs</h3>
+<p><strong>Design philosophy</strong>: Don't modify the file system—bypass it. Agent state management needs event logs, snapshots, and isolation.</p>
+<p><strong>Representative implementation</strong>: Anthropic Managed Agents (running in production).</p>
+<p>Consists of three layers:</p>
+<p><strong>Session as Append-Only Durable Log</strong>: Every Agent operation—every tool call, every reasoning result, every state change—is appended to a persistent event log. Not an in-memory JSON, but an append-only log on persistent storage.</p>
+<p>The fundamental difference from traditional file systems: traditional FS supports random read/write; append-only log only supports tail appending. This sounds like a limitation, but is actually an advantage:</p>
+<ul>
+<li><strong>Immutability</strong>: Written events cannot be modified, naturally supporting replay. On error, execution can resume from any position in the log.</li>
+<li><strong>Causal ordering</strong>: Log order equals event occurrence order, naturally satisfying causal consistency.</li>
+<li><strong>Simplified crash recovery</strong>: No need for fsync, journal, or fsck. After a crash, replay the log from the last checkpoint.</li>
+</ul>
+<p><strong>Harness — Stateless Executor</strong>: Completely stateless. Each execution: receive <code>sessionId</code> → replay log to most recent checkpoint → load into context window → execute → append result to log. Any Harness instance can execute any Agent session—no state affinity. Scheduling flexibility equals that of stateless microservices.</p>
+<p><strong>Sandbox — A Fresh microVM per Tool Call</strong>: Used and discarded. No state leakage, no cross-call file system contamination, no permission residue. The sandbox has only a read-only disk; tool call results are serialized and written back to the Session log.</p>
+<p><strong>Results</strong>: According to Anthropic's April 2026 Claude Managed Agents launch blog, compared to self-built Agent infrastructure (bare invocation mode without Session log or sandbox isolation), p50 first-token latency dropped 60%, p95 dropped 90%. The improvement primarily came from the runtime layer removing state management and tool call overhead, not from the model itself getting faster.</p>
+<p><strong>Assessment</strong>: The solution currently closest to a production-grade Agent storage architecture. The core insight is that Agent state is fundamentally an event stream, not a file—this may become the design baseline for future Agent Runtimes.</p>
+<h3 id="article-section-11">Comparison of the Four Paths</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align:center">POSIX FS</th>
+<th style="text-align:center">Context FS</th>
+<th style="text-align:center">Cognitive FS</th>
+<th style="text-align:center">Log+Sandbox</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design origin</td>
+<td style="text-align:center">Reuse existing systems</td>
+<td style="text-align:center">Theoretical framework</td>
+<td style="text-align:center">Kernel modification</td>
+<td style="text-align:center">New architecture</td>
+</tr>
+<tr>
+<td>Maturity</td>
+<td style="text-align:center">Production-grade</td>
+<td style="text-align:center">Paper stage</td>
+<td style="text-align:center">Proof of concept</td>
+<td style="text-align:center">Production-grade</td>
+</tr>
+<tr>
+<td>POSIX compatibility</td>
+<td style="text-align:center">✅</td>
+<td style="text-align:center">❌</td>
+<td style="text-align:center">Partial</td>
+<td style="text-align:center">❌</td>
+</tr>
+<tr>
+<td>State management</td>
+<td style="text-align:center">Application-layer responsibility</td>
+<td style="text-align:center">System-automated</td>
+<td style="text-align:center">FS-managed</td>
+<td style="text-align:center">Session log</td>
+</tr>
+<tr>
+<td>Isolation</td>
+<td style="text-align:center">Weak</td>
+<td style="text-align:center">Medium</td>
+<td style="text-align:center">Medium</td>
+<td style="text-align:center">Very strong</td>
+</tr>
+<tr>
+<td>Representative</td>
+<td style="text-align:center">Claude Code/Cursor</td>
+<td style="text-align:center">arXiv</td>
+<td style="text-align:center">IBM</td>
+<td style="text-align:center">Anthropic</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-12">III. NVIDIA's Storage Ambition: Storage-Next and ICMS</h2>
+<p>The four paths above are explorations within the technical community. NVIDIA's moves indicate that GPU vendors are no longer just building GPUs—they are defining storage architecture.</p>
+<h3 id="article-section-13">3.1 Storage-Next: New Storage Layer Specification</h3>
+<p>In the FMS 2026 agenda, Phison's presentation title "Enabling Ultra-High-IOPS Storage-Next SSDs with AI-Enhanced LDPC" reveals a key signal: <strong>NVIDIA has officially defined the "Storage-Next" storage architecture specification.</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Traditional NVMe SSD</th>
+<th>NVIDIA Storage-Next</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IO granularity</td>
+<td>4KB</td>
+<td><strong>512 byte</strong></td>
+</tr>
+<tr>
+<td>Target IOPS</td>
+<td>~1–3M/drive</td>
+<td><strong>~200M/GPU</strong></td>
+</tr>
+<tr>
+<td>I/O initiator</td>
+<td>CPU</td>
+<td><strong>GPU-initiated I/O</strong></td>
+</tr>
+<tr>
+<td>Software stack</td>
+<td>Standard NVMe driver</td>
+<td><strong>NVIDIA SCADA™</strong></td>
+</tr>
+<tr>
+<td>Core objective</td>
+<td>General-purpose storage</td>
+<td>Break through HBM capacity and cost bottlenecks</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>GPU-initiated I/O</strong>: In traditional architectures, when a GPU needs data, the CPU initiates a read request, and data travels from SSD through PCIe to CPU memory and then to GPU memory—two hops. Storage-Next lets the GPU initiate I/O directly, with data flowing from SSD straight to GPU memory, bypassing the CPU.</p>
+<p><strong>SCADA™ software stack</strong>: NVIDIA has defined its own storage software stack for Storage-Next. A GPU vendor defining the storage software stack means NVIDIA is attempting to control the complete vertical stack from GPU to storage media.</p>
+<h3 id="article-section-14">3.2 CMX / ICMS: A Dedicated Storage Platform for KV Cache</h3>
+<blockquote>
+<p>Source: NVIDIA official page (<a href="http://nvidia.cn/data-center/ai-storage/cmx/" target="_blank" rel="noopener noreferrer">nvidia.cn/data-center/ai-storage/cmx/</a>) + NVIDIA press release 2026-03-16</p>
+</blockquote>
+<p>ICMS (Inference Context Memory Storage Platform) was officially upgraded to the <strong>NVIDIA CMX™ Context Memory Storage</strong> brand at GTC 2026, an AI-native context layer for long-context, multi-turn, and agentic AI inference.</p>
+<p>The core architecture consists of three components:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Role</th>
+<th>Key Specs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>BlueField-4 DPU</strong></td>
+<td>Storage processor</td>
+<td>Dual-die package: 64-core Grace CPU + integrated ConnectX-9 network chip. Manages NVMe SSD, offloads KV Cache data integrity and encryption</td>
+</tr>
+<tr>
+<td><strong>DOCA Memos SDK</strong></td>
+<td>KV Cache management software</td>
+<td>Provides simple key-value API, turning Ethernet-connected flash into a Pod-level cache layer. Hardware-accelerated integrity verification and encryption</td>
+</tr>
+<tr>
+<td><strong>Spectrum-X Ethernet</strong></td>
+<td>RDMA network</td>
+<td>Advanced congestion control, dynamic routing, lossless RoCE, tail latency variance &lt;5μs</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>STX reference architecture</strong> (the productization of Storage-Next) performance targets: Token throughput up to <strong>5×</strong>, energy efficiency up to <strong>4×</strong>, data ingestion <strong>2×</strong>. Early adopters: CoreWeave, Crusoe, Lambda, Mistral AI, Oracle Cloud, Vultr. Storage partners have expanded to <strong>17+ companies</strong>.</p>
+<p>Micron explicitly stated at FMS 2026: "sessions become multi-turn or <strong>agentic</strong>, KV cache size expands rapidly." KV Cache is now a persistent object with its own lifecycle—it may be retained after session ends for prefix reuse, multiple Agents may share the same KV Cache segment, and the read/write pattern is a mix of random and sequential.</p>
+<p>The storage vendor coalition NVIDIA has assembled for ICMS:</p>
+<blockquote>
+<p>AIC, Cloudian, DDN, <strong>Dell</strong>, <strong>HPE</strong>, Hitachi Vantara, <strong>IBM</strong>, Nutanix, <strong>Pure Storage</strong>, Supermicro, <strong>VAST Data</strong>, WEKA</p>
+</blockquote>
+<p>More than 12 companies—virtually all tier-one enterprise storage companies.</p>
+<h3 id="article-section-15">3.3 Kioxia's Three Product Lines</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Product Line</th>
+<th>Positioning</th>
+<th>Key Technology</th>
+<th>Timeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GP Series</td>
+<td>Storage-Next</td>
+<td>XL-FLASH Gen2, PCIe 6.0, 10M IOPS @ &lt;25W</td>
+<td>2026 evaluation samples</td>
+</tr>
+<tr>
+<td>GP Series Evolution</td>
+<td>Next-gen Storage-Next</td>
+<td>XL-FLASH Gen3, PCIe 7.0, ~100M IOPS</td>
+<td>2027</td>
+</tr>
+<tr>
+<td>CM Series</td>
+<td>ICMS / KV Cache-Reuse</td>
+<td>KV Cache low-latency SSD</td>
+<td>2026–2027</td>
+</tr>
+<tr>
+<td>LC Series</td>
+<td>RAG vector retrieval</td>
+<td>Vector database workload optimization</td>
+<td>2026–2027</td>
+</tr>
+</tbody>
+</table></div>
+<p>What is XL-FLASH? Kioxia's Storage Class Memory (SCM) based on BiCS FLASH 3D technology, filling the performance gap between DRAM and traditional NAND. Key specs: <strong>16-plane architecture</strong> (traditional NAND typically 4–8 planes), <strong>read latency &lt;5μs</strong>, SLC/MLC mode, second generation already in mass production. Productized as the FL6 series SSD: <strong>1.5M random read IOPS, read 29μs, write 8μs, 60 DWPD</strong>, 800GB–3.2TB (source: Kioxia official FL6 product specification page).</p>
+<p>XL-FLASH Gen2's 10M IOPS @ &lt;25W: an order-of-magnitude IOPS improvement per drive without significantly increasing power consumption. Emulator progress: Phase 1 (August 2025) generated 140M IOPS on GH200; Phase 3 runs on SCADA (requires GH/GB systems; x86 cannot reach 100M IOPS). Gen3's 100M IOPS directly targets the Storage-Next 200M IOPS/GPU goal (referring to aggregated IOPS of the storage subsystem connected per GPU, not a single-drive number—requires multiple NVMe SSDs in aggregate).</p>
+<h3 id="article-section-16">3.4 Assessment: GPU Vendors Are Defining the Storage Layer</h3>
+<p><strong>For storage vendors</strong>: Not following NVIDIA's specification risks being excluded from AI inference infrastructure procurement lists.</p>
+<p><strong>For SSD controller vendors</strong>: The 512B granularity and 200M IOPS requirements demand controller redesign at the architectural level.</p>
+<p><strong>For users</strong>: Agent infrastructure procurement decisions may further align with the NVIDIA ecosystem.</p>
+<p><strong>At a deeper level</strong>: GPU vendors defining storage specifications means storage industry influence is shifting. Historically, SNIA defined standards and vendors followed. Now NVIDIA is using its GPU ecosystem leverage to bypass traditional standards organizations, bringing its own storage vendor coalition along. Traditional storage giants that don't join risk being marginalized.</p>
+<hr />
+<h2 id="article-section-17">IV. The SSD Controller's Agent Moment</h2>
+<p>The IO granularity shift from 4KB to 512B represents a fundamental change at the NAND physical architecture and error correction algorithm level for SSD controller vendors.</p>
+<h3 id="article-section-18">4.1 FEC Architecture Challenge</h3>
+<p>An SSD's FEC (Forward Error Correction) corrects bit errors during NAND read/write through redundant encoding (typically LDPC codes). Traditional FEC's minimum processing unit is 4KB, matching the NAND physical page size.</p>
+<p>At FMS 2026, Microchip pointed out a fundamental contradiction between the 512B–1KB granularity of AI workloads and the 4KB FEC block. Microchip's proposed solution: novel block structure + multi-layer decoding:</p>
+<ol>
+<li><strong>Fast small block reads</strong>: High-SNR pages use lightweight hard-decision decoding, checking only parity bits—extremely low latency.</li>
+<li><strong>Hard-decision fallback</strong>: When hard-decision decoding fails, escalate to soft-decision decoding—multiple reads and iterations.</li>
+<li><strong>Multi-read soft decoding</strong>: In extreme cases, perform multiple reads + soft information fusion + LDPC iterative decoding.</li>
+</ol>
+<p>Core idea: Not every 512B block needs full 4KB-level error correction. Layered decoding lets most small-block reads take the fast path, with only a small fraction triggering heavy-weight error correction.</p>
+<h3 id="article-section-19">4.2 Phison NN-LDPC: Neural Network-Assisted Error Correction</h3>
+<p>In its FMS 2026 presentation, Phison showcased a more aggressive solution: <strong>using neural networks to assist LDPC error correction</strong>.</p>
+<p>Traditional LDPC decoding uses fixed iterative algorithms and fixed belief propagation rules. But these rules are optimized for "general error patterns," not for the specific error characteristics of a given NAND flash chip. Phison's approach: use a DNN to learn the specific error distribution of a particular NAND chip, dynamically adjust decoding strategy, and achieve ultra-low-latency error correction in 512-byte small-block scenarios.</p>
+<p>This is an NVIDIA Storage-Next-ready controller solution. Phison explicitly positions it as a product targeting the Storage-Next architecture.</p>
+<h3 id="article-section-20">4.3 Kioxia DNN-based Read Flow</h3>
+<p>In another FMS 2026 presentation (Ballroom F, Flash Technology Track), Kioxia demonstrated DNN-based Read Flow: using deep neural networks to dynamically adjust NAND Flash read thresholds on a row-by-row basis.</p>
+<p>Traditional approach: globally uniform read threshold voltage (reference voltage). But the optimal threshold varies across different regions, different wear levels, and different temperatures. Kioxia uses a DNN to learn optimal thresholds row by row, replacing globally uniform parameters.</p>
+<p>Signal: AI is not just a "consumer" of storage—AI is transforming the firmware design of storage controllers themselves. The competitive differentiation dimension for SSD controllers is shifting from "who has the most capacity, who has the highest bandwidth" to "who delivers more stable IOPS, stronger error correction, and lower p99 in 512B small-block scenarios."</p>
+<h3 id="article-section-21">4.4 New SSD Constraints Under Agent Workloads</h3>
+<p>Agent scenarios impose several new optimization constraints on SSD controllers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>SSD Component</th>
+<th>Traditional Optimization Direction</th>
+<th>New Requirements for Agent Scenarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FTL (Flash Translation Layer)</td>
+<td>Sequential-write optimization</td>
+<td>WAF (Write Amplification Factor) control in random-write scenarios</td>
+</tr>
+<tr>
+<td>DRAM Buffer</td>
+<td>Large-block prefetch</td>
+<td>Small-file caching and hot-spot identification</td>
+</tr>
+<tr>
+<td>GC (Garbage Collection)</td>
+<td>Background batch GC</td>
+<td>Low-latency foreground GC (Agents cannot tolerate GC-induced latency spikes)</td>
+</tr>
+<tr>
+<td>OP (Over-Provisioning)</td>
+<td>Fixed ratio</td>
+<td>Agent scenarios may require larger OP to control WAF</td>
+</tr>
+<tr>
+<td>FEC</td>
+<td>4KB block uniform error correction</td>
+<td>512B layered error correction + NN-assisted</td>
+</tr>
+</tbody>
+</table></div>
+<p>These cannot be solved by parameter tuning—they require controller architecture redesign.</p>
+<p><strong>Current maturity assessment</strong>: The three technologies above (Microchip 512B FEC, Phison NN-LDPC, Kioxia DNN Read Flow) are all in the engineering verification stage. Phison's NN-LDPC has silicon demonstrations (inferred from FMS presentation content); Microchip's layered FEC architecture has simulation data; Kioxia's DNN Read Flow is still in the experimental stage. Mass production may be 12–18 months away, but the direction is clear: SSD controllers are evolving from "general-purpose signal processors" to "AI-assisted specialized signal processors."</p>
+<hr />
+<h2 id="article-section-22">V. KV Cache: From Data Structure to Storage Object</h2>
+<p>The evolution of KV Cache is the best entry point for understanding Agent storage architecture变革. Its changing role mirrors the industry's fundamental shift in understanding "inference state management."</p>
+<h3 id="article-section-23">5.1 Three Stages</h3>
+<p><strong>Stage 1: KV Cache = Inference Engine Internal Data Structure (2023–2024)</strong></p>
+<p>vLLM's PagedAttention managed KV Cache as "virtual memory within GPU memory"—eliminating fragmentation and improving concurrency. At this point, KV Cache was 100% in HBM; the storage industry couldn't have cared less. FMS 2024: zero mentions.</p>
+<p><strong>Stage 2: KV Cache Spillover Pressure (2024H2–2025H1)</strong></p>
+<p>Context windows expanded from 32K to 128K and even 1M tokens. Single-request KV Cache could reach tens of GB (1M context, 70B model ≈ 50GB+). GPU HBM capacity was no longer sufficient.</p>
+<p>First response: quantization compression (FP8 KV Cache). Second response: CPU offload. Third response: push to SSD. These were still "engine-internal" solutions.</p>
+<p><strong>Stage 3: KV Cache Becomes a System-Level Storage Object (2025H2–2026), the Turning Point</strong></p>
+<p>When Prefix Cache appeared and systems discovered that multiple requests shared identical prefixes (system prompts, long documents), KV Cache became a reusable asset. This immediately raised three storage-system-level questions:</p>
+<ol>
+<li><strong>Naming</strong>: How to identify a prefix KV Cache block?</li>
+<li><strong>Addressing</strong>: Is it on HBM, DRAM, or SSD? How to move it before it's needed?</li>
+<li><strong>Lifecycle</strong>: When to evict? How to share across nodes?</li>
+</ol>
+<p>At this moment, KV Cache transformed from a data structure into a storage object. FMS 2026 dedicating 7 keynotes to KV Cache is not empty talk.</p>
+<h3 id="article-section-24">5.2 SanDisk: The True Complexity of KV Cache Reuse</h3>
+<p>At FMS 2026, SanDisk's presentation revealed that KV Cache reuse is far more complex than "prefix matching." Existing systems support only longest prefix match, but real workloads contain extensive:</p>
+<ul>
+<li><strong>Partial overlap</strong>: Two KV Cache segments share some content in the middle</li>
+<li><strong>Shifted overlap</strong>: Identical content appears at different offset positions</li>
+<li><strong>Suffix overlap</strong>: Ending portions are identical</li>
+<li><strong>Mid-span overlap</strong>: A middle segment is identical, with different beginnings and endings</li>
+</ul>
+<p>These scenarios are extremely common in conversational AI, RAG, and templated prompts.</p>
+<p>SanDisk proposed a three-layer architecture: segment tree + composable rolling hashes + prefix/suffix tries + coarse block hash, enabling detection and verification of arbitrarily reusable token ranges. Results: <strong>30% reduction in prefill latency, 2× KV reuse</strong>.</p>
+<p>KV Cache's "storage system"属性 is stronger than imagined. It is not merely a cache—it is a persistent object requiring fine-grained indexing, efficient retrieval, and lifecycle management.</p>
+<h3 id="article-section-25">5.3 Micron: Measured Data</h3>
+<p>Micron shared measured KV Cache offload data at FMS 2026 (measured evidence, not PPT):</p>
+<ul>
+<li>KV Cache defined as "attention memory LLMs build during prefill"</li>
+<li>Explicitly mentioned "agentic sessions" causing KV Cache expansion</li>
+<li>KV Cache IO pattern is "mixed random and sequential"</li>
+<li>Tiered memory system + low-cost fast persistent storage layer can substantively improve performance and CapEx returns</li>
+</ul>
+<p>This was one of the few presentations with measured data. Micron's wording is noteworthy—drive-level optimization targeting KV Cache's mixed access pattern indicates SSD vendors have already begun adapting firmware-level designs for Agent workloads.</p>
+<h3 id="article-section-26">5.4 SanDisk KV Cache Reuse Architecture</h3>
+<p>SanDisk's three-layer architecture deserves detailed expansion:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Technology</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Layer 1</td>
+<td>Segment tree</td>
+<td>Fast localization of candidate reuse ranges</td>
+</tr>
+<tr>
+<td>Layer 2</td>
+<td>Rolling hashes + Prefix/Suffix tries</td>
+<td>Precise matching of partial/shifted/suffix/mid-span overlaps</td>
+</tr>
+<tr>
+<td>Layer 3</td>
+<td>Coarse block hash</td>
+<td>Verification of candidate range integrity</td>
+</tr>
+</tbody>
+</table></div>
+<p>The three-layer filtering design ensures fast retrieval in large-scale KV Cache pools—coarse screening first, then precise matching—avoiding full comparison of every KV Cache segment.</p>
+<hr />
+<h2 id="article-section-27">VI. Five Architecture Patterns for Long-Running Agents</h2>
+<p>As Agents move from "single Q&amp;A" to "long-running," state persistence becomes a core challenge. The following five patterns represent the current solution space.</p>
+<h3 id="article-section-28">Pattern 1: Checkpoint-and-Resume</h3>
+<p><strong>Core idea</strong>: Periodically write Agent state to persistent storage; recover from the most recent checkpoint after a crash.</p>
+<p><strong>Practice</strong>: For example, persist state every 30 documents processed. When an Agent executes a 1000-step task, at most 30 steps of progress are lost.</p>
+<p><strong>State persistence strategy</strong>: Periodic full snapshots. Each checkpoint is a serialization of the Agent's complete state (context + plan + intermediate results).</p>
+<p><strong>Pros and cons</strong>: Simple and direct; but the checkpoint interval is a performance-vs-safety trade-off—too frequent hurts throughput, too sparse loses too much progress. Full snapshots generate heavy write volume in high-frequency scenarios.</p>
+<h3 id="article-section-29">Pattern 2: Delegated Approval (Human-in-the-Loop)</h3>
+<p><strong>Core idea</strong>: The Agent pauses at critical decision points, waits for human approval, then continues.</p>
+<p><strong>State persistence strategy</strong>: Freeze state at the pause point, persist to external storage. Unfreeze after human approval.</p>
+<p><strong>Pros and cons</strong>: High security, suitable for high-risk scenarios (financial trading, code deployment); but human approval is a synchronous block that significantly extends Agent task execution time. Requires that state does not expire during the frozen period.</p>
+<h3 id="article-section-30">Pattern 3: Session-as-Event-Log</h3>
+<p><strong>Core idea</strong>: See Path 4 (Anthropic pattern). Agent state is not a "current snapshot" but a "historical event sequence." Current state = the result of replaying all events from the starting point.</p>
+<p><strong>State persistence strategy</strong>: Append-only event log + periodic checkpoints (for fast recovery, not the sole source of truth).</p>
+<p><strong>Pros and cons</strong>: Simple crash recovery (replay the log); natural audit trail (the log is the record); but long sessions cause log volume to grow linearly, and replay time grows accordingly.</p>
+<h3 id="article-section-31">Pattern 4: Sandbox Isolation</h3>
+<p><strong>Core idea</strong>: Each Agent tool call executes in an independent sandbox.</p>
+<p><strong>Representative implementations</strong>: E2B (open-source Agent sandbox platform), Tencent Agent Runtime (60ms cold-start sandbox), Anthropic Managed Agents (fresh microVM per tool call).</p>
+<p><strong>State persistence strategy</strong>: The sandbox itself has no persistence. Execution results are serialized and written back to external storage (typically an event log or checkpoint). The sandbox handles compute isolation only, not state retention.</p>
+<p><strong>Pros and cons</strong>: Extremely high security (sandbox is used and destroyed); good elasticity (stateless instances can be scheduled freely); but sandbox startup overhead is the key constraint. Tencent achieves 60ms cold start, E2B is also in the sub-100ms range, and Anthropic's microVM solution latency data is not publicly disclosed, but p50/p95 first-token latency improvements are significant.</p>
+<h3 id="article-section-32">Pattern 5: Google Agent Runtime (7-Day State Retention)</h3>
+<p><strong>Core idea</strong>: Agent Runtime keeps Agent processes running server-side for up to 7 days, with state held in memory—no need to recover from scratch each time.</p>
+<p><strong>State persistence strategy</strong>: Runtime memory retention + background periodic persistence. Sits between pure-memory and pure-log approaches.</p>
+<p><strong>Pros and cons</strong>: Lowest latency (no checkpoint recovery needed). But 7 days of memory occupancy is a real cost. Google must have scheduling strategies for idle Agents (presumably background auto-persistence followed by memory release)—they would not let resources truly idle for 7 days. Suitable for high-value long-running Agents; not suitable for massive-scale, low-cost scenarios.</p>
+<h3 id="article-section-33">Comparison of Five Patterns</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Pattern</th>
+<th>State Storage</th>
+<th>Crash Recovery Speed</th>
+<th>Isolation</th>
+<th>Suitable Scenarios</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checkpoint-Resume</td>
+<td>Periodic full snapshot</td>
+<td>Medium (from most recent checkpoint)</td>
+<td>Weak</td>
+<td>Batch-processing Agents</td>
+</tr>
+<tr>
+<td>Delegated Approval</td>
+<td>Frozen-point persistence</td>
+<td>Fast (unfreeze to resume)</td>
+<td>Medium</td>
+<td>High-risk decision Agents</td>
+</tr>
+<tr>
+<td>Session-as-Event-Log</td>
+<td>Append-only log</td>
+<td>Medium (replay log)</td>
+<td>Medium</td>
+<td>General-purpose Agents</td>
+</tr>
+<tr>
+<td>Sandbox Isolation</td>
+<td>External storage</td>
+<td>Fast (stateless recovery)</td>
+<td>Very strong</td>
+<td>Code-execution Agents</td>
+</tr>
+<tr>
+<td>Google Agent Runtime</td>
+<td>Memory + background persistence</td>
+<td>Very fast (memory still alive)</td>
+<td>Medium</td>
+<td>High-value long-running Agents</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-34">VII. AIOS: Academic Exploration of an Agent Operating System</h2>
+<p>If Agents need an operating system, what would that OS look like? The AIOS (Agent IO System) paper offers a conceptual architecture.</p>
+<h3 id="article-section-35">7.1 Core Architecture</h3>
+<p>AIOS's design directly analogizes traditional operating systems, but every component is redesigned for Agent working patterns:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Traditional OS Component</th>
+<th>AIOS Counterpart</th>
+<th>Core Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process scheduler</td>
+<td>Agent Scheduler</td>
+<td>Schedules not threads, but Agent reasoning steps</td>
+</tr>
+<tr>
+<td>Memory manager</td>
+<td>Context Manager + Memory Manager</td>
+<td>Manages not just RAM, but also context window and external memory</td>
+</tr>
+<tr>
+<td>File system</td>
+<td>Storage Manager</td>
+<td>Manages not just files, but Agent state and data</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>LLMCore</td>
+<td>The inference engine is the new "processor"</td>
+</tr>
+<tr>
+<td>Device driver</td>
+<td>Tool Manager</td>
+<td>Tools are the Agent's "peripherals"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Core components:</p>
+<ol>
+<li><strong>LLMCore</strong>: Manages scheduling and resource allocation for the underlying LLM inference engine. Similar to a traditional OS's CPU management—context switching, time-slicing, priority scheduling.</li>
+<li><strong>Agent Scheduler</strong>: Determines which Agent gets inference resources and when. During multi-Agent concurrency, the scheduler must balance latency, fairness, and throughput.</li>
+<li><strong>Context Manager</strong>: Manages the Agent's context window—what content is in-window, what is out-of-window, and when content enters or leaves. This is essentially virtual memory management.</li>
+<li><strong>Memory Manager</strong>: Manages the Agent's long-term memory—how historical information beyond the context window is stored, indexed, and retrieved.</li>
+<li><strong>Storage Manager</strong>: Manages the Agent's persistent state—checkpoints, event logs, tool call results.</li>
+<li><strong>Tool Manager</strong>: Manages the Agent's available tools—registration, discovery, permission control, call execution.</li>
+</ol>
+<h3 id="article-section-36">7.2 Fundamental Differences from Traditional OS</h3>
+<p>The AIOS analogy is inspiring, but there are several fundamental differences to note:</p>
+<p><strong>Different scheduling granularity</strong>: Traditional OS scheduling deals with instruction streams (microsecond-level time slices); AIOS scheduling deals with reasoning steps (seconds to minutes). Scheduling overhead itself may not be negligible: spending 100 milliseconds deciding who reasons first is a high overhead ratio if the reasoning itself only takes 500 milliseconds.</p>
+<p><strong>Different "memory" semantics</strong>: Traditional OS memory management is based on fixed-size pages (4KB); AIOS context management deals with variable-length semantic fragments. Page scheduling algorithms cannot be applied directly.</p>
+<p><strong>Different "file" lifecycles</strong>: Traditional files persist once created until deliberately deleted. Much of an Agent's state consists of intermediate artifacts—useful within their lifespan, garbage after expiration. AIOS needs built-in state lifecycle management; it cannot rely on users for manual cleanup.</p>
+<h3 id="article-section-37">7.3 Limitations</h3>
+<p>AIOS is currently at the proof-of-concept stage, open-sourced at <a href="http://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">github.com/agiresearch/AIOS</a>. Its value lies not in product-grade implementation, but in providing a systematic framework for thinking about "what an Agent OS should look like." This framework serves as a reference for subsequent technical development, even if the eventual industrial implementation may differ entirely from the paper.</p>
+<hr />
+<h2 id="article-section-38">VIII. Industry Landscape: Who Is Doing What</h2>
+<p>The transformation of Agent storage architecture is reshaping the storage industry value chain. Different categories of players are entering from different angles, each with different motivations and capability boundaries.</p>
+<h3 id="article-section-39">8.1 Storage System Giants</h3>
+<p><strong>Representatives</strong>: Dell, Pure Storage, NetApp, VAST Data, IBM</p>
+<p><strong>Core motivation</strong>: Upgrade from "training-era boxes" to "Agent workflow platforms."</p>
+<p><strong>Actions</strong>: Dell and Pure Storage have joined the NVIDIA ICMS coalition. VAST Data is building integrated data governance solutions—not just storing data, but managing its lifecycle, lineage, and permissions. IBM, in addition to joining ICMS, is pushing Cognitive File System.</p>
+<p><strong>Actual progress</strong>: Data governance integrated solutions have been delivered, but Agent scenario components are still early-stage. These giants' strengths are channel and customer relationships; their weakness is software iteration speed.</p>
+<h3 id="article-section-40">8.2 SSD / Controller Vendors</h3>
+<p><strong>Representatives</strong>: Samsung, Kioxia, Phison, Micron, SanDisk, Microchip</p>
+<p><strong>Core motivation</strong>: Agent random IO = new IOPS selling point. Shift from bandwidth competition to latency and IOPS competition.</p>
+<p><strong>Action overview</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Key Action at FMS 2026</th>
+<th>Direction</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Phison</td>
+<td>NN-LDPC + Storage-Next controller</td>
+<td>Neural network-assisted error correction</td>
+</tr>
+<tr>
+<td>Kioxia</td>
+<td>Three product lines + DNN Read Flow</td>
+<td>Dual-track: media + controller</td>
+</tr>
+<tr>
+<td>Micron</td>
+<td>KV Cache offload measured data</td>
+<td>System-level KV Cache optimization</td>
+</tr>
+<tr>
+<td>SanDisk</td>
+<td>General KV Cache reuse indexing</td>
+<td>Fine-grained reuse algorithms</td>
+</tr>
+<tr>
+<td>Microchip</td>
+<td>512B-level FEC architecture</td>
+<td>Bottom-level block structure redesign</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Assessment</strong>: The competitive differentiation dimension for SSD controller vendors is shifting. The old comparison of capacity and bandwidth is giving way to who delivers more stable IOPS, stronger error correction, and lower p99 in 512B small-block scenarios. This creates overtaking opportunities for controller specialists like Phison.</p>
+<h3 id="article-section-41">8.3 GPU Vendors</h3>
+<p><strong>Representative</strong>: NVIDIA</p>
+<p><strong>Core motivation</strong>: Storage ecosystem dominance. Pull storage into their inference full-stack.</p>
+<p><strong>Actions</strong>: Storage-Next + ICMS + SCADA software stack. What NVIDIA is doing goes beyond defining storage specifications—they are defining "the data center architecture of the AI inference era." GPU, DPU, network, storage—the full stack.</p>
+<h3 id="article-section-42">8.4 Agent Platforms</h3>
+<p><strong>Representatives</strong>: Anthropic, Google</p>
+<p><strong>Core motivation</strong>: Runtime-level state management. Agent state management should not be the application layer's responsibility—it should be a built-in capability of the Runtime.</p>
+<p><strong>Actions</strong>: Anthropic's Managed Agents (Session-as-Event-Log + microVM Sandbox) is running in production. Google's Agent Runtime supports 7-day state retention.</p>
+<p><strong>Assessment</strong>: Agent platform companies are doing what storage system companies should be doing: state management. Traditional storage companies neither have the capability nor should they be building Agent-level state management. The eventual form will likely be: Agent platforms build state management abstractions, with underlying infrastructure provided by storage system vendors.</p>
+<h3 id="article-section-43">8.5 China</h3>
+<p><strong>Representative</strong>: Tencent Agent Runtime</p>
+<p><strong>Actions</strong>: 60ms cold-start sandbox. This number is noteworthy—if every Agent tool call requires a sandbox launch, 60ms cold start means the per-call sandbox overhead is acceptable (compared to Anthropic's microVM solution, latency improvement data indirectly confirms a similar order of magnitude).</p>
+<p><strong>Position of Chinese storage vendors</strong>: No Chinese storage vendors appear in the FMS 2026 ICMS coalition. This does not mean Chinese vendors lack opportunities in Agent storage—China has the world's largest inference workloads (based on deployment volumes of open-source model inference), and market demand is real. But at the standards-definition and ecosystem-dominance level, Chinese vendors are currently followers.</p>
+<hr />
+<h2 id="article-section-44">IX. Assessment and Risks</h2>
+<h3 id="article-section-45">9.1 Already Happening</h3>
+<p><strong>KV Cache has transformed from an engine-internal data structure to a cross-tier storage object</strong>. The emergence of Prefix Cache is the watershed. NVIDIA's ICMS, Micron's measured data, SanDisk's reuse indexing—these have all passed product-level validation. FMS 2026 dedicating 7 keynotes to KV Cache is not empty talk.</p>
+<p><strong>SSD IO granularity is changing</strong>. Microchip's 512B FEC proposal, Phison's NN-LDPC, Kioxia's DNN Read Flow—these are not PPT slides; they are chip- and firmware-level engineering implementations.</p>
+<p><strong>Agent Runtime state management patterns are converging</strong>. Anthropic's Session-as-Event-Log + Sandbox model is running in production. Google's 7-day state retention is also running. Tencent achieved 60ms cold-start sandbox. Patterns are converging, not diverging.</p>
+<h3 id="article-section-46">9.2 Being Narrated but Not Yet Fully Happening</h3>
+<p><strong>Cognitive File System</strong>. IBM's proposal points in the right direction, but the distance from FMS agenda to production deployment is significant. Currently placed in the Computational Storage Track, indicating industry attention is still limited.</p>
+<p><strong>Full NVIDIA Storage-Next deployment</strong>. Specification defined, partners in place, but Kioxia's GP Series won't have evaluation samples until 2026. From specification to large-scale deployment typically takes 2–3 years.</p>
+<p><strong>Large-scale CXL deployment in Agent scenarios</strong>. Technical logic holds. CXL 2.0 protocol-level transaction latency is approximately <strong>20–40ns</strong> (compared to PCIe 5.0 at ~100ns), end-to-end latency including root complex overhead approximately <strong>170–250ns</strong>. Byte-addressable, load/store semantics. NVIDIA Vera CPU natively supports <strong>PCIe Gen6 / CXL 3.1</strong> (88-core Olympus, 1.5TB LPDDR5X, NVLink-C2C 1.8TB/s)—the CPU-side maturity prerequisite is being met. However, CXL-aware data placement policies for Agent frameworks remain absent, requiring 1–2 more years of validation.</p>
+<h3 id="article-section-47">9.3 Risks</h3>
+<p><strong>CapEx correction risk</strong>. Analyst Jim Handy's warning at FMS 2025 about unsustainable hyperscale data center capital expenditure remains valid. If AI infrastructure investment enters a correction period in the second half of 2026, the Agent storage narrative may experience an awkward window of "PPT first, deployment lagging."</p>
+<p><strong>Actual Agent deployment pace</strong>. Agent deployment scale in production is currently far smaller than inference (inference), with most Agents still in POC stage. The storage industry's Agent narrative heat may lead actual deployment demand by 1–2 years.</p>
+<p><strong>Standards fragmentation</strong>. NVIDIA is defining its own standards with Storage-Next + ICMS + SCADA. IBM is pushing Cognitive File System. SNIA is pushing Computational Storage standards. Without unified standards, storage vendors may face a "which camp to choose" dilemma, increasing market fragmentation.</p>
+<p><strong>NVIDIA ecosystem lock-in</strong>. If NVIDIA successfully defines the complete stack from GPU to storage media, users' options will be compressed. Choosing the NVIDIA storage ecosystem today may carry extremely high exit costs tomorrow.</p>
+<hr />
+<h2 id="article-section-48">X. Epilogue: From "Everything Is a File" to "Everything Is Context"</h2>
+<p>In 1969, Unix proposed "everything is a file." This design philosophy was extraordinarily successful—it provided a unified interface for accessing files, devices, networks, and process information. For half a century, nearly every operating system has adopted some form of "everything is a file."</p>
+<p>But Agents are not Unix users.</p>
+<p>Agents don't need paths; they need content. They don't need filenames; they need patterns. They don't need directories; they need relevance. Agent working patterns—continuous observation, multi-step reasoning, tool invocation, state tracking—are fundamentally different from how humans consume information.</p>
+<p>From "everything is a file" to "everything is context"—this is not a name change; it is a migration of information management paradigms.</p>
+<p>This migration is advancing simultaneously across multiple paths: Anthropic bypasses the file system with event logs and microVMs; IBM attempts to transform the file system from within the kernel; NVIDIA uses GPU ecosystem influence to define a new storage layer; academic researchers propose the theoretical framework of "everything is context."</p>
+<p>These efforts share one direction: make storage systems understand the data they store; let Agents efficiently consume the information they need.</p>
+<p>When Karpathy said the LLM is the CPU and the context window is RAM, he left something out: every CPU needs an operating system to manage its RAM. The Agent's operating system is being invented. It may not be called an "operating system," it may not look like Linux, and it may not be any existing company's product today. But it will appear.</p>
+<p>Because the problem is right there. Who manages the Agent's RAM? Who decides what goes in and out? When the Agent stops running, where are its memories saved?</p>
+<p>It will appear, and likely faster than expected—because GPU vendors, storage vendors, and Agent platforms are already building its different components independently.</p>
+<hr />
+<h2 id="article-section-49">Sources</h2>
+<h3 id="article-section-50">Primary verification links</h3>
+<ul>
+<li><a href="/research/agent-storage-architecture-paths.csv" rel="noopener noreferrer">Download the agent storage architecture comparison (CSV)</a>.</li>
+<li><a href="https://www.terrapinn.com/conference/future-memory-storage/agenda.stm" target="_blank" rel="noopener noreferrer">FMS 2026 official agenda</a>: the conference record for KV cache offload, SSD controller, cognitive file system, and AI storage sessions cited below.</li>
+<li><a href="https://www.kioxia-holdings.com/content/dam/kioxia-hd/en-jp/ir/library/event/asset/Kioxia-Investor-Day-2026-en.pdf" target="_blank" rel="noopener noreferrer">Kioxia Investor Day 2026</a>: Kioxia's public Storage Next roadmap and product framing.</li>
+<li><a href="https://docs.nvidia.com/dynamo/dev/knowledge-base/modular-components/kvbm/overview" target="_blank" rel="noopener noreferrer">NVIDIA Dynamo KVBM overview</a>: the current production architecture for treating KV blocks as data shared across memory and storage tiers.</li>
+<li><a href="https://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">AIOS reference implementation</a>: the open-source agent operating system and its memory, storage, scheduling, and tool-management modules.</li>
+</ul>
+<p><strong>Primary sources (FMS 2026 official agenda)</strong>:</p>
+<ul>
+<li>Session: "Hierarchical Span Indexing for Generalized KV Cache Reuse" — SanDisk (Vishwas Saxena, Mukesh Kumar)</li>
+<li>Session: "Optimizing KV Cache Offload for Scalable, Cost-Efficient AI Inference" — Micron (Rohan Mehta)</li>
+<li>Session: "SSD Error Correction Optimization for AI Workloads" — Microchip (Peter Graumann)</li>
+<li>Session: "Enabling Ultra-High-IOPS Storage-Next SSDs with AI-Enhanced LDPC" — Phison (Sean Lin)</li>
+<li>Session: "Cognitive File System" — IBM (Viacheslav Dubeyko)</li>
+<li>Session: "DNN-based Read Flow for NAND Flash Controllers" — KIOXIA (Eyal Nitzan)</li>
+<li>Session: "Fixed Function Compute Standardization" — KIOXIA (Devesh Rai)</li>
+<li>Session: "Enhancing Enterprise Drive Reliability by Joint LDPC &amp; XOR Decoding" — SanDisk (Alex Bazarsky)</li>
+<li>Session: "High-Density SSD Design in Supply-Constrained Deployments" — Solidigm (Tahmid Rahman)</li>
+<li>FMS 2026 official agenda: <a href="https://www.terrapinn.com/conference/future-memory-storage/agenda.stm" target="_blank" rel="noopener noreferrer">https://www.terrapinn.com/conference/future-memory-storage/agenda.stm</a></li>
+</ul>
+<p><strong>Company public information</strong>:</p>
+<ul>
+<li>NVIDIA Storage-Next / ICMS / SCADA: Kioxia FMS presentation materials</li>
+<li>Anthropic Managed Agents: Anthropic official technical documentation</li>
+<li>Kioxia GP Series / CM Series / LC Series: Kioxia product roadmap</li>
+<li>IBM Cognitive File System: Viacheslav Dubeyko, "File System in Data-Centric Computing," arXiv 2019; FMS 2026 proposal</li>
+</ul>
+<p><strong>Industry signals</strong>:</p>
+<ul>
+<li>LlamaIndex: "Files Are All You Need" (Jerry Liu public talk)</li>
+<li>LangChain Agent architecture pivot</li>
+<li>arXiv: "Everything is Context"</li>
+<li>AIOS: <a href="http://github.com/agiresearch/AIOS" target="_blank" rel="noopener noreferrer">github.com/agiresearch/AIOS</a></li>
+</ul>
+<p><strong>Analytical references</strong>:</p>
+<ul>
+<li>Jim Handy (Objective Analysis), "11 Key Changes Coming," FMS 2025</li>
+<li>Kioxia, "Optimizing AI Infrastructure Investments with Flash Memory," FMS 2025</li>
+<li>deephub: "Long-Running Agent Architecture Patterns"</li>
+</ul>
+<hr />
+<p><em>For the trend overview, see the companion piece: "When Storage Becomes Agent Working Memory: FMS Three-Year Shift."</em></p>
+<p><em>Not investment advice. Data as of July 17, 2026. FMS 2026 has not yet convened (August 4–7); agenda analysis is based on official preview information. NVIDIA CMX/STX data from NVIDIA official pages and 2026-03-16 press release. Kioxia XL-FLASH/FL6 data from Kioxia official product specification pages. CXL latency data from CXL Consortium specifications and public technical analyses. Vera CPU data from NVIDIA developer blog (2026-01-05).</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/agent-native-storage-architecture/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/agent-native-storage-architecture/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;&quot;, Locsic, 2026-07-21, https://locsic.com/thinking/agent-native-storage-architecture/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;&quot;, Locsic, 2026-07-21, https://locsic.com/thinking/agent-native-storage-architecture/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 min read</span></span>
+                <strong>AMD Helios Supernode Teardown: Can Ethernet-Based Scale-Up Crack NVLink&#039;s Moat?</strong>
+                <em>AMD&#039;s Helios rack-scale AI platform is the first credible challenge to NVIDIA at the supernode scale. 72 MI455X GPUs, UALoE Ethernet scale-up, a 2 GW Anthropic deal, and a deep comparison of four scale-up protocol approaches.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 min read</span></span>
+                <strong>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</strong>
+                <em>Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and URMA communication primitives. This article dissects the kernel layer module by module, compares it with NVIDIA&#039;s stitching approach, and reverse-engineers 32 functional requirements.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/waic-supernode-enterprise-decision/"><span>Newer</span><strong>WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design</strong></a><a href="/thinking/waic-2026-observation/"><span>Older</span><strong>WAIC 2026 Field Notes: Year One of Supernodes, Training on Domestic Silicon, and the Third Path</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI infrastructure</span><span class="tag">storage</span><span class="tag">Agent</span><span class="tag">SSD</span><span class="tag">NVIDIA</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Prologue: Who Manages the Agent&#039;s RAM?</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. Why POSIX File Systems Fall Short</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 Context Window ≠ Memory</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Agents vs. Traditional File System Design Assumptions</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.3 IO Granularity Inversion: 4KB → 512B</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>II. Four Technical Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Path 1: POSIX File System Directly for Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Path 2: &quot;Everything Is Context&quot; File System</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Path 3: Cognitive File System</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Path 4: Bypassing the File System — Logs, Sandboxes, microVMs</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Comparison of the Four Paths</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>III. NVIDIA&#039;s Storage Ambition: Storage-Next and ICMS</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.1 Storage-Next: New Storage Layer Specification</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.2 CMX / ICMS: A Dedicated Storage Platform for KV Cache</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.3 Kioxia&#039;s Three Product Lines</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.4 Assessment: GPU Vendors Are Defining the Storage Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>IV. The SSD Controller&#039;s Agent Moment</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.1 FEC Architecture Challenge</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.2 Phison NN-LDPC: Neural Network-Assisted Error Correction</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.3 Kioxia DNN-based Read Flow</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>4.4 New SSD Constraints Under Agent Workloads</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>V. KV Cache: From Data Structure to Storage Object</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>5.1 Three Stages</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>5.2 SanDisk: The True Complexity of KV Cache Reuse</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.3 Micron: Measured Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>5.4 SanDisk KV Cache Reuse Architecture</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>VI. Five Architecture Patterns for Long-Running Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Pattern 1: Checkpoint-and-Resume</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Pattern 2: Delegated Approval (Human-in-the-Loop)</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Pattern 3: Session-as-Event-Log</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Pattern 4: Sandbox Isolation</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Pattern 5: Google Agent Runtime (7-Day State Retention)</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Comparison of Five Patterns</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>VII. AIOS: Academic Exploration of an Agent Operating System</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>7.1 Core Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>7.2 Fundamental Differences from Traditional OS</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>7.3 Limitations</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>VIII. Industry Landscape: Who Is Doing What</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>8.1 Storage System Giants</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>8.2 SSD / Controller Vendors</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>8.3 GPU Vendors</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>8.4 Agent Platforms</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>8.5 China</span></a><a class="detail-toc-link depth-h2" href="#article-section-44" data-detail-toc-link="article-section-44"><span>IX. Assessment and Risks</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>9.1 Already Happening</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>9.2 Being Narrated but Not Yet Fully Happening</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>9.3 Risks</span></a><a class="detail-toc-link depth-h2" href="#article-section-48" data-detail-toc-link="article-section-48"><span>X. Epilogue: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-49" data-detail-toc-link="article-section-49"><span>Sources</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>Primary verification links</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-17</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

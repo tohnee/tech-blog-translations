@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>RailFly：面向 PD 分离推理的网络拓扑设计 — Locsic</title>
+  <meta name="description" content="以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="RailFly：面向 PD 分离推理的网络拓扑设计 — Locsic" />
+  <meta property="og:description" content="以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/railfly-network-architecture/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="ZCube" />
+  <meta property="article:tag" content="RailFly" />
+  <meta property="article:tag" content="Topology" />
+  <meta property="article:tag" content="DataCenter" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RailFly：面向 PD 分离推理的网络拓扑设计 — Locsic" />
+  <meta name="twitter:description" content="以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/railfly-network-architecture/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/railfly-network-architecture/"},"headline":"RailFly：面向 PD 分离推理的网络拓扑设计","description":"以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。","image":["https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig2-zcube-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig3-rail-only-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig4-railfly-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig5-comparison-v3.png"],"inLanguage":"zh-CN","keywords":"AI, Networking, GPU, Inference, ZCube, RailFly, Topology, DataCenter, AI 基础设施重构, Infrastructure, Supernode, Rubin","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["http://z.ai/blog/zcube"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/railfly-network-architecture/","datePublished":"2026-05-25T11:27:10.938Z","dateModified":"2026-05-25T22:51:53.106Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"RailFly：面向 PD 分离推理的网络拓扑设计","item":"https://locsic.com/zh/thinking/railfly-network-architecture/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/railfly-network-architecture/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/railfly-network-architecture/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/railfly-network-architecture/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">RailFly：面向 PD 分离推理的网络拓扑设计</h1>
+        <p class="detail-summary js-detail-summary">以 ZCube 为基准，分析 PD 分离推理下网络拓扑的核心价值与局限，推导 P:D 配比与放置策略，提出 RailFly——覆盖训练+推理混合负载的务实拓扑族，及其纯推理进阶形态 PDX-Fabric。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>思考</span><span>35 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="babb384197bd4d0b7605b24f3b69a84fe2eec3c31f7140c267cecd7a7f1db43a"><blockquote>
+<p>当推理取代训练成为 AI 基础设施的主战场，GPU 集群的网络拓扑需要从头重新思考。</p>
+</blockquote>
+<h2 id="article-section-1">一、为什么网络拓扑突然变得重要</h2>
+<p>大模型集群从千卡向万卡演进，GPU 算力不再是唯一瓶颈。将算力相连的网络链路，开始直接决定集群的实际吞吐效率。</p>
+<p>两个标志性事件几乎同时发生：</p>
+<ul>
+<li><strong>2026 年 5 月 5 日</strong>，OpenAI 联合 NVIDIA、AMD、Intel、Microsoft、Broadcom 发布 MRC（Multipath Reliable Connection）协议——从传输协议层解决超大规模 GPU 集群的网络通信瓶颈。</li>
+<li><strong>2026 年 5 月 21 日</strong>，智谱 AI 联合清华大学、驭驯网络宣布 ZCube 组网架构在 GLM-5.1 生产集群落地——从拓扑架构层解决同样的问题。</li>
+</ul>
+<p>两者代表两条互补的技术路径：<strong>协议层优化（MRC）与架构层重构（ZCube）</strong>。</p>
+<p>本文以 ZCube 为基准，分析其核心价值与局限，推导 PD 分离推理下的 P:D 配比与放置策略，然后提出 <strong>RailFly</strong>——一个覆盖训练+推理混合负载的务实拓扑族，以及其纯推理进阶形态 <strong>PDX-Fabric</strong>。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" alt="ROFT/Clos 传统拓扑" loading="lazy" decoding="async" width="2134" height="1242" srcset="/media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-1440.webp 1440w, /media/articles/railfly-network-architecture/fig1-roft-clos-v3.png 2134w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ROFT/Clos 传统拓扑</figcaption></figure>
+<h3 id="article-section-2">ROFT 的设计前提正在失效</h3>
+<p>当前主流的 GPU 集群组网基于 ROFT（Rail-Optimized Fat-Tree）：将 GPU 按 rank 分组到 rail，同 rank GPU 连同一台交换机，训练中的 DP/PP 通信在 rail 内 1 跳完成。这个设计的前提是"同 rank GPU 之间通信最多"，流量天然按 rail 对齐。</p>
+<p>PD 分离推理打破了这个前提。KV Cache 从 Prefill 节点跨节点传输到 Decode 节点，流量呈现三个特征：</p>
+<ol>
+<li><strong>源-目的强不对称：</strong> 不同 GPU 承担的 KV Cache 传输负载差异可达几个数量级。</li>
+<li><strong>动态变化：</strong> 哪些 P 节点与哪些 D 节点配对由调度器实时决定，不可预知。</li>
+<li><strong>突发性：</strong> 长上下文请求产生大块 KV Cache 传输，瞬时带宽需求高。</li>
+</ol>
+<p>ROFT 的 rail 映射在这种流量模式下失效——流量被集中推向少数交换机和链路，引发 PFC 反压，出现"总带宽充裕、局部频繁拥塞"的结构性问题。</p>
+<h2 id="article-section-3">二、ZCube 的核心价值与局限</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig2-zcube-v3.png" alt="ZCube 二部图拓扑" loading="lazy" decoding="async" width="2040" height="1600" srcset="/media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-1440.webp 1440w, /media/articles/railfly-network-architecture/fig2-zcube-v3.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ZCube 二部图拓扑</figcaption></figure>
+<h3 id="article-section-4">架构设计</h3>
+<p>ZCube 彻底打破 Clos 的层次化思维，以<strong>完全扁平化二部图互联</strong>为核心重构网络：</p>
+<ol>
+<li>取消 Spine 层，所有交换机按序号分为奇数组和偶数组。</li>
+<li>每个 GPU 的 Port 1 连一台奇数交换机，Port 2 连一台偶数交换机。</li>
+<li>奇偶两组之间做完全二部图互联。</li>
+</ol>
+<p>全网 GPU 之间 2 跳可达。路由目标是让 GPU pair 走唯一/确定的较优路径，减少 ECMP 或静态 rail 映射导致的局部热点和 PFC 反压。</p>
+<h3 id="article-section-5">生产验证数据</h3>
+<p>GLM-5.1 coding 推理的千卡级生产集群，从 ROFT 改成 ZCube，GPU、软件栈、应用不变：</p>
+<ul>
+<li>交换机和光模块 CapEx <strong>降低约 33%</strong></li>
+<li>GPU 平均推理吞吐 <strong>+15%</strong></li>
+<li>TTFT P99 <strong>降低 40.6%</strong></li>
+</ul>
+<p>原文还做了一个 32 卡带宽消融：网卡可用带宽从 100Gbps 提到 200Gbps，吞吐约提升 19%，TTFT 约下降 22%。这说明瓶颈不是单纯 GPU 算力，而是 PD 分离下 KV Cache 传输和网络热点在影响有效吞吐。</p>
+<p><strong>网络层性价比粗算：</strong> 网络硬件花费变为 0.67 倍，吞吐变为 1.15 倍，网络硬件/吞吐成本约 0.67/1.15 ≈ 0.58，即网络层性价比约提升 70%。</p>
+<h3 id="article-section-6">三个核心优势</h3>
+<p><strong>第一，打散 PD 流量的源端/目的端/规模不对称。</strong> 二部图 + 两端口分别按单轨/多轨接入，比 Clos/ROFT 更能均匀分布动态的 P→D KV Cache 流量。</p>
+<p><strong>第二，确定性路由消除结构性拥塞。</strong> 拓扑本身不假设特定流量模式，从根源消除拓扑诱导的拥塞热点。</p>
+<p><strong>第三，收益不靠加 GPU，靠降低结构性拥塞。</strong> "每单位网络 CapEx 的有效吞吐"提升明显。</p>
+<h3 id="article-section-7">四个实际局限</h3>
+<p><strong>1. 物理拓扑重构，不是软件小改。</strong> 原文明确说 Clos 下的布线、IP 编址、路由策略、交换机配置都不能直接复用，需要重新设计和自动化校验。</p>
+<p><strong>2. 解决的是"可避免拥塞"，不是最后一跳 incast。</strong> 多个 Prefill 同时给同一个 Decode 组灌 KV 时，仍需调度、拥塞控制、流量整形。</p>
+<p><strong>3. 完全二部图对布线和端口数要求高。</strong> 规模越大越依赖高 radix 交换机、breakout、自动连线校验和拓扑感知调度。</p>
+<p><strong>4. 训练场景 rank 局部性丧失。</strong> 同 rank GPU 不再连同一台交换机，训练中 DP/PP 通信从 1 跳变 2 跳。</p>
+<h2 id="article-section-8">三、GLM-5.1 的推理服务单元与 KV Cache 瓶颈</h2>
+<p>在讨论拓扑选择前，需要先搞清楚瓶颈到底在哪。</p>
+<p>GLM-5.1 官方规格：744B-A40B，提供 BF16 与 FP8 版本；官方 vLLM/SGLang 示例使用 <code>--tensor-parallel-size 8</code>，工程上以 8 GPU 节点/TP 组作为最小完整推理单元。</p>
+<p>官方参数：最大上下文 200K，最大输出 128K；input $1.4/MTok，output $4.4/MTok，output/input 价格比约 3.14。价格不等于真实成本，但它是一个可用的 proxy：每个生成 token 的服务成本/资源压力大约是输入 token 的 3 倍量级。</p>
+<h3 id="article-section-9">KV Cache 单 token 估算</h3>
+<p>按公开 config 粗估，GLM-5.1 的 MLA/DSA 类 KV latent cache 若用 BF16 存储，单 token KV 约为：</p>
+<pre><code>78 × (512 + 64) × 2 ≈ 89,856 Bytes/token
+</code></pre>
+<p>78 是层数，512 是 kv_lora_rank，64 是 qk_rope_head_dim，2 是 BF16 字节数。如果实际 KV Cache 做 FP8 量化，大约减半。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Prompt 长度</th>
+<th>P→D KV 总量/请求</th>
+<th>TP=8 时每卡分摊</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32K</td>
+<td>~2.94 GB</td>
+<td>~370 MB</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>~11.5 GB</td>
+<td>~1.4 GB</td>
+</tr>
+<tr>
+<td>200K</td>
+<td>~18.2 GB</td>
+<td>~2.3 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>这就是拓扑优化能影响 TTFT P99 的根本原因：</strong> 每次推理请求产生数百 MB 到数 GB 级跨节点传输，网络拓扑决定了这些传输是均匀散开还是集中在少数热点链路上。</p>
+<h2 id="article-section-10">四、PD 分离的 P:D 比例推算</h2>
+<p>没有真实的 token 分布数据之前，比例只能是工程推算，不是唯一答案。但可以用一阶公式起步：</p>
+<pre><code>P/D ≈ (Ī_eff) / (3.14 × Ō) × h
+</code></pre>
+<p>其中 Ī_eff 是未命中缓存的平均输入 token，Ō 是平均生成 token（含 reasoning、tool-call JSON、最终回答），3.14 来自官方 output/input 价格比，h 是 TTFT/SLO 余量（ZCube 下建议 1.1～1.2，ROFT 下要留更高）。</p>
+<p>如果有上下文缓存：</p>
+<pre><code>Ī_eff = Ī × [(1-H) + H × 0.26/1.4]
+</code></pre>
+<p>H 是 cache hit ratio，0.26/1.4 来自官方 cached input/input 价格比。coding agent 大量复用上下文时，P 池明显变轻，比例从 Prefill-heavy 变成更接近 1:1 甚至 Decode-heavy。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>负载形态</th>
+<th>假设平均 token</th>
+<th>公式推算 P:D</th>
+<th>建议起配</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>深度思考/长输出型</td>
+<td>16K in / 8K out</td>
+<td>0.64:1</td>
+<td>1:1，或 2:3</td>
+</tr>
+<tr>
+<td>常见 coding agent</td>
+<td>24K in / 6K out</td>
+<td>1.27:1</td>
+<td>3:2</td>
+</tr>
+<tr>
+<td>repo-heavy 长上下文</td>
+<td>32K in / 4K out</td>
+<td>2.55:1</td>
+<td>2:1～5:2</td>
+</tr>
+<tr>
+<td>40% cache hit 的 32K/6K</td>
+<td>effective input ≈21.6K</td>
+<td>1.15:1</td>
+<td>4:3～3:2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>默认建议：先按 P:D ≈ 3:2 建池。</strong> 线上观察到 output/reasoning token 很长时降到 1:1；repo ingest、大量长上下文、短输出时升到 2:1。</p>
+<p>ZCube 的 15% 吞吐提升不直接改变 P:D 计算公式，但让你少留网络拥塞冗余，能更接近理论配比运行。</p>
+<h3 id="article-section-11">D 池不只看算力，还要看 KV Memory</h3>
+<p>P/D 比例不要只看 prefill/decode FLOPs。Decode 节点的另一个关键职责：长期持有活跃会话的 KV cache。</p>
+<p>D 池大小应取三者最大值：</p>
+<pre><code>N_D = max(N_D_decode_compute, N_D_KV_memory, N_D_KV_ingress)
+</code></pre>
+<p>如果业务里有大量 64K、100K、200K 上下文会话，即使 token 算力模型显示 P 应该更多，D 池也不能太小。否则 D 端被 KV cache memory 卡住——P 节点空闲、D 节点显存满、请求无法 admit、TTFT 抖动。</p>
+<p>工程建议：</p>
+<ul>
+<li>短输出、长 prompt：可以 5:3，甚至接近 2:1</li>
+<li>通用 coding：3:2 左右</li>
+<li>长 reasoning / 多轮 agent：1:1 到 4:3</li>
+<li>超长上下文高并发：优先保 D memory，宁可少一点 P</li>
+</ul>
+<h2 id="article-section-12">五、ZCube Cell 规模设计</h2>
+<p>ZCube 原文公式：总 GPU 数 n，每台交换机连接 k 个 GPU，交换机总数 2n/k，两组之间完全二部图互联；每台交换机逻辑端口约 k + n/k。端口利用最优时 k ≈ n/k ≈ √n。</p>
+<p>按 8 GPU 节点、P:D ≈ 3:2 起配：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ZCube Cell 规模</th>
+<th>8-GPU 节点数</th>
+<th>平衡参数 k</th>
+<th>每交换机逻辑端口</th>
+<th>交换机数</th>
+<th>建议 P/D 节点起配</th>
+<th>等效 ROFT GPU 吞吐</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024 GPU</td>
+<td>128</td>
+<td>32</td>
+<td>64</td>
+<td>64</td>
+<td>80P / 48D</td>
+<td>~1178</td>
+</tr>
+<tr>
+<td>4096 GPU</td>
+<td>512</td>
+<td>64</td>
+<td>128</td>
+<td>128</td>
+<td>320P / 192D</td>
+<td>~4710</td>
+</tr>
+<tr>
+<td>16,384 GPU</td>
+<td>2048</td>
+<td>128</td>
+<td>256</td>
+<td>256</td>
+<td>1280P / 768D</td>
+<td>~18,842</td>
+</tr>
+</tbody>
+</table></div>
+<p>"等效 ROFT GPU 吞吐"按 +15% 算。反过来，达到同等 ROFT 集群吞吐，ZCube 所需 GPU 约为 N_roft/1.15。</p>
+<h3 id="article-section-13">16,384 的端口问题</h3>
+<p>原文说 51.2T、128×400G 交换机可到 16,384 张 400Gbps NIC。按端口公式，16,384 对应 256 个逻辑端口/交换机。工程上更合理的理解是 400G NIC 拆成 2×200G 逻辑端口，交换机按 256×200G breakout 计算。如果坚持每个逻辑端口都是完整 400G 且交换机只有 128 个逻辑端口，单平面更干净的规模是 <strong>4096 GPU</strong>，16K 需要多平面或更高 radix 交换机。</p>
+<h2 id="article-section-14">六、Cell 内 P/D 放置：均匀撒点，不要物理分区</h2>
+<p>ZCube 的意义在于把 PD 分离下动态、不对称的 KV cache 传输打散。cell 内策略的核心是：<strong>不要再人为制造一个 P 区到 D 区的大流量切面。</strong></p>
+<p><strong>错误做法：</strong></p>
+<pre><code>Rack/Zone A: 全部 Prefill
+Rack/Zone B: 全部 Decode
+</code></pre>
+<p>这样会把所有 KV cache transfer 压到 A→B 的若干链路上，直接违背 ZCube 的设计初衷。</p>
+<p><strong>正确做法：</strong> 每个拓扑小片区里同时有 P 和 D，每个奇数/偶数交换机维度上 P/D 密度都接近全局比例。</p>
+<h3 id="article-section-15">Affinity Tile 分片</h3>
+<p>以 1024 GPU / 128 节点为例，通用 3:2 方案：</p>
+<ul>
+<li>25 个 tile，每个 tile = 3P + 2D</li>
+<li>3 个 flex 节点跨拓扑均匀放置</li>
+<li>合计 75P + 50D + 3 flex</li>
+</ul>
+<p>tile 不是物理连续的一排机器，而是跨 ZCube 的两个交换机维度做均匀散列。目标是让每个 switch 看到的 P/D 端口数都接近全局比例。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>Tile 组成</th>
+<th>Tile 数</th>
+<th>Flex</th>
+<th>适用场景</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>通用 3:2</td>
+<td>3P + 2D</td>
+<td>25</td>
+<td>3</td>
+<td>通用 coding agent</td>
+</tr>
+<tr>
+<td>偏 P-heavy 5:3</td>
+<td>5P + 3D</td>
+<td>16</td>
+<td>0</td>
+<td>长输入、短输出</td>
+</tr>
+<tr>
+<td>均衡 1:1</td>
+<td>4P + 4D</td>
+<td>16</td>
+<td>0</td>
+<td>长 reasoning、多轮 agent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-16">Flex Pool 弹性机制</h3>
+<p>3 个 flex 节点的默认角色按实时负载动态切换：</p>
+<ul>
+<li>长 prompt 高峰：转 P</li>
+<li>长 output / D cache 高峰：转 D</li>
+<li>故障时：补损坏节点角色</li>
+</ul>
+<p>如果确认业务偏长输入，可以把 flex 默认放 P，变成 78P/50D 或 80P/48D。</p>
+<h3 id="article-section-17">什么时候改 P/D 比例，什么时候只改配对策略</h3>
+<p><strong>应该增加 P 的信号：</strong> Prefill queue P95/P99 高、P GPU 利用率高 D 低、KV transfer 不拥塞、D memory 充足、TTFT 主要卡在 prefill wait。</p>
+<p><strong>应该增加 D 的信号：</strong> Decode queue 高、D KV memory 接近上限、活跃 session admit 失败、output token backlog 高、P 节点经常等 D lease。</p>
+<p><strong>不应该改比例，应该改配对/路由的信号：</strong> P 和 D GPU 都没满，但 KV transfer P99 很高、某些 inter-switch edge 热、某些 D ingress 爆、TTFT 偶发长尾。这说明问题不在数量，在配对和路由——先调度，不要先加机器。</p>
+<h2 id="article-section-18">七、P/D 配对：亲和组 + 动态选择，不要固定绑定</h2>
+<h3 id="article-section-19">不要固定 P-D pair</h3>
+<p>固定绑定（P1 永远配 D1）简单但有三个问题：某个 D 慢了会拖累绑定的 P；长 prompt 和短 prompt 无法动态错峰；D 端 KV memory 容易碎片化，局部满、全局空。</p>
+<p>更好的方式是 <strong>affinity tile + 动态选择</strong>：</p>
+<pre><code>Tile-17:
+  P: P17-0, P17-1, P17-2
+  D: D17-0, D17-1
+
+P 候选 D 优先级:
+  primary:   same tile D
+  secondary: adjacent topology tile D
+  tertiary:  any D in same cell
+  last:      cross-cell overflow
+</code></pre>
+<h3 id="article-section-20">新会话 vs 老会话：配对方向不同</h3>
+<p><strong>新会话：P/D 联合选择。</strong> 没有历史 KV，先估算 prompt tokens / output tokens / KV bytes，联合选择 (p,d) pair：</p>
+<pre><code>score(p,d) = α·Qp + β·Qd + γ·Tkv(p,d) + δ·Hpath(p,d) + ε·Md − ζ·Acache
+</code></pre>
+<p>选分数最低的 (p,d)。</p>
+<p><strong>老会话：D 粘滞，P 反向选择。</strong> 多轮 agent 或 coding session 已在某个 D 上有 KV cache，不要随便换 D，否则要搬历史 KV，成本很高。老会话优先继续使用 D_home，选择离 D_home 拓扑上更合适的 P 做增量 prefill，只传新增 KV。</p>
+<p>这对 coding agent 很关键——它经常是多轮长上下文，不是一次性 prompt。</p>
+<h3 id="article-section-21">KV Transfer Credit：先 Lease，再传 KV</h3>
+<p>PD 分离最危险的场景：多个 Prefill 同时完成，调度器发现某个 D 空闲，多个 P 同时把 GB 级 KV 打给同一个 D，D ingress、最后一跳、D NIC、D KV allocator 同时爆，TTFT P99 抖动。</p>
+<p>解决方案：<strong>D 端维护 KV ingress credit。</strong> 只有当 D 和路径都有 credit，P 才能开始发 KV。建议每个 D 同时接收大 KV stream 控制在 2～4 条，长 prompt 必须提前 reserve path credit，短 prompt 可走 best-effort。</p>
+<h3 id="article-section-22">利用 ZCube 的双路径做负载感知选路</h3>
+<p>ZCube cell 内，每个节点有两个拓扑坐标：P = (A_p, B_p)，D = (A_d, B_d)。P 到 D 通常有两条两跳路径：</p>
+<pre><code>path 1: P → A_p → B_d → D
+path 2: P → B_p → A_d → D
+</code></pre>
+<p>调度器不只看 D 有没有空，还要看哪条路径更空。不建议细粒度 per-packet ECMP（KV transfer 通常很大，乱序影响 RDMA/TCP 效率），建议按 TP rank 分流或按请求级别选路。例如 8-GPU TP 组：rank 0,2,4,6 走 path1，rank 1,3,5,7 走 path2。</p>
+<h3 id="article-section-23">TP Rank 一致性</h3>
+<p>GLM-5.1 这种大模型推理，P 和 D 都是 TP=8 时，建议强制 Prefill TP rank i → Decode TP rank i。不要 P rank i → D rank j，除非明确要做 KV reshape，否则多出一次 all-to-all 或 KV 重排，直接抵消 ZCube 的网络收益。</p>
+<h2 id="article-section-24">八、RailFly：训练+推理混合负载的务实选择</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig3-rail-only-v3.png" alt="Rail-Only 拓扑" loading="lazy" decoding="async" width="2501" height="1062" srcset="/media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-1440.webp 1440w, /media/articles/railfly-network-architecture/fig3-rail-only-v3.png 2501w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Rail-Only 拓扑</figcaption></figure>
+<h3 id="article-section-25">设计出发点</h3>
+<p>Rail-Only（MIT CSAIL + Meta, 2023）的核心洞察：LLM 训练中 99%+ 跨节点通信发生在同 rank GPU 之间，Spine 大部分时间空转，可以去掉。训练最优（同 rank 1 跳），成本极低（比 Clos 省 38–77%）。但 PD 分离推理基本不可用：跨 rail GPU 软件转发延迟不稳定，P99 恶化严重。</p>
+<p>问题在于：<strong>P→D 的 KV Cache 流不是稳定同 rail 通信，而是动态、非对称、源目的变化大。</strong> 纯 Rail-only 更依赖 NVLink/HB domain 转发，容易把 TTFT 尾延迟转移到别处。</p>
+<p>RailFly 的思路：<strong>在 Rail-Only 基础上，以最小改动获得跨 rail 硬件转发能力。</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig4-railfly-v3.png" alt="RailFly 拓扑" loading="lazy" decoding="async" width="2040" height="1600" srcset="/media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-1440.webp 1440w, /media/articles/railfly-network-architecture/fig4-railfly-v3.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RailFly 拓扑</figcaption></figure>
+<h3 id="article-section-26">架构定义</h3>
+<ol>
+<li>K 条 rail，每条由一台交换机承担，同 rank GPU 连同一 rail 交换机（Rail-Only 规则不变）。</li>
+<li>K 台交换机之间全互连（K=8 时 28 条链路）。</li>
+<li>GPU 端口分配不变，零改造。</li>
+</ol>
+<p><strong>核心特性：组间链路恒定 28 条，不随集群规模增长。</strong></p>
+<h3 id="article-section-27">规模与收敛比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>每 rail 端口</th>
+<th>总 GPU 数</th>
+<th>组间链路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8× 盒式 51.2T</td>
+<td>121</td>
+<td>968</td>
+<td>28 条</td>
+</tr>
+<tr>
+<td>8× 框式 Arista 7800R3</td>
+<td>569</td>
+<td>4,552</td>
+<td>28 条</td>
+</tr>
+<tr>
+<td>8× 框式 H3C S12500R</td>
+<td>761</td>
+<td>6,088</td>
+<td>28 条</td>
+</tr>
+</tbody>
+</table></div>
+<p>对比 ZCube 的扩展复杂度：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU 数</th>
+<th>RailFly 组间链路</th>
+<th>ZCube 二部图链路</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>28</td>
+<td>15,876</td>
+</tr>
+<tr>
+<td>4,000</td>
+<td>28</td>
+<td>250,000</td>
+</tr>
+<tr>
+<td>8,000</td>
+<td>28</td>
+<td>1,000,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>收敛比 = 下行 GPU 带宽 / 上行组间带宽。高收敛比不意味着拥塞——如果 rail-aware 调度器做到 90% PD 配对在 rail 内，跨 rail 仅 10%，10:1 收敛比足够。<strong>收敛比不是纯网络参数，而是网络与调度器的联合优化问题。</strong></p>
+<p>同等 128 台交换机下，RailFly 每 GPU 占 1 端口、互联占比 5.5%，可连接约 15,488 GPU；ZCube 每 GPU 占 2 端口、互联占比 50%，上限 4,096 GPU。<strong>同等硬件预算下，RailFly 可连接约 3.8 倍 GPU。</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig5-comparison-v3.png" alt="拓扑对比" loading="lazy" decoding="async" width="2682" height="979" srcset="/media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-1440.webp 1440w, /media/articles/railfly-network-architecture/fig5-comparison-v3.png 2682w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>拓扑对比</figcaption></figure>
+<h2 id="article-section-28">九、从 Rail-Only 到 Hybrid ZRail / Sparse-ZCube</h2>
+<p>Rail-only 加交换机直连，会逐步变成 ZCube 或 Sparse-ZCube，而不是传统 Rail-only。更优的改法是做 PD-aware Hybrid ZRail：</p>
+<p><strong>1. Cell 内 ZCube/full-bipartite：</strong> 1024～4096 GPU cell 内，完整二部图保证任意 P→D 两跳、路径确定、负载打散。</p>
+<p><strong>2. Cell 间 sparse expander/dragonfly-like 直连：</strong> 超过 4K 不必全局 full-bipartite，调度尽量把 P 和 D 放在同 cell，跨 cell 只做 overflow。</p>
+<p><strong>3. 双轨 QoS 隔离：</strong> 一条 rail 走传统 rail/local collective，一条走 ZCube/expander，QoS 隔离 KV transfer、control、collective。</p>
+<p><strong>4. 拓扑感知调度：</strong> Decode 选择不只看 GPU 空闲，还要看 P switch 到 D switch 的边负载、D 池队列和最后一跳 incast。</p>
+<p><strong>5. Sparse 直连度数 d 按流量定：</strong> 端口预算 R = k + d，full ZCube 是 d = S；PD 流量有局部性时，用 d &lt;&lt; S 的 expander 可能更省成本。</p>
+<p><strong>判断标准：</strong> 最强鲁棒性、随机 P→D、多租户混跑用 ZCube/full-bipartite；能控制 P/D placement、缓存局部性高、业务 trace 稳定用 Sparse-ZCube / Hybrid ZRail。纯 Rail-only 不建议直接用于 PD 分离推理主网。</p>
+<h2 id="article-section-29">十、RailFly 的纯推理进阶：PDX-Fabric</h2>
+<p>ZCube 是一个很好的静态拓扑。但 PD 推理并不完全是任意流量——它有四个可以被更强架构利用的特征：</p>
+<ol>
+<li>P→D KV 流很大，且在 prefill 开始时就能估算大小；</li>
+<li>D 是状态驻留点，多轮 session 通常应该粘在同一个 D 或 D group；</li>
+<li>warm prefix / repo cache 有明显局部性；</li>
+<li>D 端容易出现 ingress incast，而不是普通均匀 all-to-all。</li>
+</ol>
+<p>所以，更强架构不应该只问"任意两点几跳到达"，而应该问：</p>
+<ul>
+<li>大 KV 流是否可以预约无拥塞路径？</li>
+<li>D 端 ingress 是否被过度共享？</li>
+<li>cache 命中请求是否避免跨 cell 搬 KV？</li>
+<li>调度器是否能在 prefill 之前确定 D，并提前布好路径？</li>
+</ul>
+<p>PDX-Fabric 是 RailFly 在纯推理场景的进阶形态：保留标准以太网交换机的基础，通过稀疏 expander 底座 + KV Fast Lane + Cache/Home 逻辑平面，在不引入 OCS 或专用硬件的前提下，获得比 ZCube 更强的 P99 TTFT 和 D 端 incast 控制。</p>
+<h3 id="article-section-30">三层能力</h3>
+<pre><code> ┌─────────────────────────────┐
+ │   Global PD Scheduler       │
+ │   P/D load + KV size + cache│
+ └──────────────┬──────────────┘
+                │
+ ┌──────────────┼──────────────────────┐
+ │              │                      │
+┌───────▼────────┐ ┌────────▼────────┐ ┌────────▼────────┐
+│ Base Fabric    │ │ KV Fast Lane    │ │ Cache/Home Plane│
+ │ sparse expander│ │ priority queues │ │ logical policy  │
+ │ control/small  │ │ scheduled KV    │ │ session locality│
+ └───────┬────────┘ └────────┬────────┘ └────────┬────────┘
+        │                   │                   │
+     P tiles / D tiles   P leaf ↔ D leaf    D island / cache
+</code></pre>
+<p><strong>基础平面（Sparse-ZCube / Expander）：</strong> 负责控制流、小 KV、故障兜底、普通 RDMA。不追求完整二部图，每个 switch 用 k 个 GPU downlink + d 条电分组 expander link + q 条 KV fast lane 专用链路。</p>
+<p><strong>KV Fast Lane（纯以太网 QoS + 专用链路）：</strong> 负责 GB 级 P→D KV cache 迁移。不引入 OCS，而是通过专用以太网链路 + 优先级队列 + 调度器预约实现大 KV 流的无拥塞传输。每个 switch 预留 8～12 条高优先级链路专门服务 KV burst，与基础平面的 expander link 做物理隔离或严格 QoS 隔离。调度器在 prefill 开始前按 KV size 预约 D ingress credit 和链路带宽配额。</p>
+<p><strong>Cache/Home 逻辑平面：</strong> 让长会话、warm prefix、共享 repo cache 尽量留在同一个 D island。warm session 优先回到原 D island，cold long prompt 才走全局 KV fast lane。</p>
+<h3 id="article-section-31">为什么 PDX-Fabric 比 ZCube 更强</h3>
+<p><strong>P99 TTFT 更强。</strong> ZCube 降低的是拓扑性拥塞概率；PDX-Fabric 进一步减少大 KV 流的排队和冲突。调度器在 prefill 开始前就知道大致 KV size，提前预约 D buffer、D ingress 和链路带宽配额。</p>
+<p><strong>D 端 incast 更强。</strong> PDX-Fabric 可以把 D 侧设计成非对称——D-bearing switch 有更多 inter-switch link、更高 ingress credit、更多专用 KV fast lane 链路。这更符合 PD 分离的真实流量特征。</p>
+<p><strong>16K 以上扩展性更强。</strong> ZCube 完全二部图在 16K 时需要 256 逻辑端口/交换机。PDX-Fabric 的 expander degree d ≈ 8～16，KV fast lane q ≈ 8～24，规模增加时近似常数或缓慢增长。代价是必须依赖调度器和流量局部性。</p>
+<p><strong>Cache-heavy coding agent 更强。</strong> ZCube 优化"传得更顺"，PDX-Fabric 还优化"少传、近传、只传 delta"。对多轮 coding session，同一 session 留在同一 D group、同一 repo cache 留在同一 cache island、Prefill 反向选择离 D/cache 近的 P。</p>
+<h3 id="article-section-32">1024 GPU Cell 落地</h3>
+<p>沿用 128 个 8-GPU 节点、75P/50D/3 flex、25 个 3P+2D affinity tile 的基础配置：</p>
+<pre><code>64 台以太 switch
+每台 switch:
+  32 个 GPU/NIC downlink
+  8 条 expander inter-switch link（基础平面）
+  8～12 条 KV fast lane 专用链路（QoS 隔离）
+
+ZCube 对比:  32 downlink + 32 inter-switch = 64
+PDX-Fabric:  32 downlink + 8 expander + 8～12 KV fast lane = 48～52
+</code></pre>
+<p>请求调度流程：</p>
+<ol>
+<li><strong>Warm session：</strong> D-first，优先 D_home，选离 D_home 近且空闲的 P，只传 delta KV</li>
+<li><strong>Cold long prompt：</strong> P/D joint select，预约 D ingress credit，预约 KV fast lane 带宽配额，P write-mode 推 KV 到 D</li>
+<li><strong>Short prompt：</strong> 走基础 expander 平面，不占 KV fast lane</li>
+</ol>
+<p>核心：<strong>大 KV 走预约的 KV fast lane，小 KV 走基础 expander，warm KV 尽量不跨远距离，D ingress 必须有 credit。</strong></p>
+<h3 id="article-section-33">简化版：D-centric Asymmetric Expander</h3>
+<p>如果不想做 KV fast lane + QoS 隔离的复杂度，可以做更简化的纯以太方案：</p>
+<ol>
+<li>取消 spine，switch 之间不是完整二部图而是高质量 expander</li>
+<li>D-bearing switch 的 inter-switch 度数高于 P-bearing switch</li>
+<li>D 节点有更多上联/更高 credit</li>
+<li>P/D placement 严格 cache-aware 和 tile-aware</li>
+</ol>
+<pre><code>普通 P switch:  32 downlink + 8 expander links
+D-heavy switch: 24～28 downlink + 12～16 expander links
+</code></pre>
+<p>比 ZCube 少一些静态 inter-switch link，比 Rail-only 更支持跨 rail P→D，比普通 expander 更照顾 Decode ingress。但如果 P→D 完全随机且 cache locality 低，稳定性弱于 ZCube。适合成本敏感、但调度器可控的场景。</p>
+<h2 id="article-section-34">十一、三种纯以太架构的定位</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>架构</th>
+<th>适合场景</th>
+<th>相比 ZCube 的优势</th>
+<th>主要风险</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZCube</td>
+<td>通用、随机 P→D</td>
+<td>简单、稳、静态拓扑强</td>
+<td>不利用 cache locality；大 KV 和小流量共享链路</td>
+</tr>
+<tr>
+<td>RailFly</td>
+<td>训练+推理混合、万卡扩展</td>
+<td>组间复杂度不增长；同等硬件 3.8× GPU 容量</td>
+<td>跨 rail 带宽依赖调度器配对质量</td>
+</tr>
+<tr>
+<td>PDX-Fabric（RailFly 纯推理进阶）</td>
+<td>长上下文、GB 级 KV、多轮 agent</td>
+<td>P99 TTFT、D incast、16K 扩展性更强</td>
+<td>控制面复杂；QoS 隔离需要交换机支持</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-35">十二、场景推荐与部署建议</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>推荐</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>纯 PD 分离推理（千卡级）</td>
+<td>ZCube cell</td>
+<td>负载均衡最优，+15% 吞吐</td>
+</tr>
+<tr>
+<td>纯训练</td>
+<td>Rail-Only</td>
+<td>rail 局部性是关键</td>
+</tr>
+<tr>
+<td>训练+推理混合</td>
+<td>RailFly</td>
+<td>两者兼顾，扩展简单</td>
+</tr>
+<tr>
+<td>万卡以上混合负载</td>
+<td>RailFly + Hybrid ZRail</td>
+<td>组间复杂度不随规模增长</td>
+</tr>
+<tr>
+<td>长 KV + 多轮 agent + 可控调度</td>
+<td>PDX-Fabric</td>
+<td>大 KV 走 KV fast lane，cache-aware 少搬 KV</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-36">三档部署建议</h3>
+<p><strong>第一档，千卡生产验证：</strong> 1024 GPU，128 个 8 卡节点，ZCube cell，75P/50D/3 flex，25 个 affinity tile。最稳的起手方案。</p>
+<p><strong>第二档，规模化生产：</strong> 4096 GPU，512 个 8 卡节点，单 cell 或 4 个 1024-GPU cell，默认 320P/192D。16K GPU 建议拆成 4×4096 cell。</p>
+<p><strong>第三档，下一代专用推理集群：</strong> PDX-Fabric = Sparse expander + 以太网 KV fast lane + cache-aware D island + D-centric endpoint oversubscription。全部基于标准以太网交换机，适合长上下文 coding agent 的 GB 级 KV 场景。</p>
+<h3 id="article-section-37">一句话总结</h3>
+<p><strong>ZCube 是"更好的静态以太网"；比 ZCube 更强的纯以太 PD 推理网络应该是"稀疏 expander 底座 + KV fast lane 专用链路 + cache-aware 调度"——全部基于标准以太交换机，不依赖 OCS 或 scale-up 专用硬件。而 RailFly 在这个谱系中找到了训练+推理混合负载的务实落点：组间链路恒定 28 条，跨 rail 硬件转发，同等硬件 3.8 倍 GPU 容量。</strong></p>
+<hr />
+<h2 id="article-section-38">参考文献</h2>
+<ol>
+<li>Yan, Z., et al. <em>From ATOP to ZCube.</em> ACM SIGCOMM 2025.</li>
+<li>Ghobadi, M., et al. <em>Rail-only: A Low-Cost High-Performance Network for Training LLMs with Trillion Parameters.</em> arXiv:2307.12169, 2023.</li>
+<li>Araujo, J., et al. <em>Resilient AI Supercomputer Networking using MRC and SRv6.</em> OpenAI, 2026.</li>
+<li>智谱 AI 技术博客. <em>下一代大模型推理网络架构：ZCube 如何有效破解网络瓶颈？</em> <a href="http://z.ai/blog/zcube" target="_blank" rel="noopener noreferrer">z.ai/blog/zcube</a></li>
+<li>Wang, Z., et al. <em>Opus: An Elastic, Reconfigurable Optical Interconnect for Compute Pods.</em> NSDI 2026.</li>
+<li>Together AI. <em>Chunked Prefill-Decode Disaggregation for Long-Context Serving.</em> 2026.</li>
+<li>FlowKV: Global KV Cache Management for Disaggregated LLM Serving. 2026.</li>
+</ol>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/railfly-network-architecture/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/railfly-network-architecture/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《RailFly：面向 PD 分离推理的网络拓扑设计》，Locsic，2026-05-25，https://locsic.com/zh/thinking/railfly-network-architecture/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《RailFly：面向 PD 分离推理的网络拓扑设计》，Locsic，2026-05-25，https://locsic.com/zh/thinking/railfly-network-architecture/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/railfly-network-topology/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>30 分钟阅读</span></span>
+                <strong>从 ZCube 谈起：面向 PD 分离推理的网络拓扑设计</strong>
+                <em>当推理取代训练成为 AI 基础设施的主战场，GPU 集群的网络拓扑需要从头重新思考。本文从 ZCube 出发，分析 PD 分离推理下的网络瓶颈，推导 P:D 配比与放置策略，提出 RailFly 拓扑族及其纯推理进阶形态 Rail-Fabric。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/from-clos-to-zcube-topology-evolution/">
+                <span class="related-card-meta"><time datetime="2026-06-02">2026-06-02</time><span>52 分钟阅读</span></span>
+                <strong>从 CLOS 到 ZCube：智算集群网络拓扑演进</strong>
+                <em>从 Charles Clos 1953 年的无阻塞电话交换网络，到字节跳动 2025 年 SIGCOMM 最佳论文的 ZCube——拓扑设计从专家直觉走向自动搜索。ZCube 用非对称结构在 16K GPU 规模上省掉 60% 交换机、训练速度提升 5%，而智谱 AI 的生产验证证明它不只适用于训练。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-datacenter-network-evolution/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>31 分钟阅读</span></span>
+                <strong>两场革命，一张网络：AI 训练集群的拓扑与协议协同重构</strong>
+                <em>10 万 GPU 规模的 AI 训练网络，正在物理层（拓扑）和逻辑层（协议）同时经历范式重构。ZCube 用非对称拓扑省掉 60% 交换机，MRC 把智能从交换机推到网卡——但真正的故事是：这两场革命互为前提，必须协同设计。本文建立双轴框架，覆盖 RoCEv2→MRC→UET 协议演进、Clos→Rail→ZCube→OCS 拓扑创新、芯片/设备/云厂商格局，最终给出按规模和场景的决策框架。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 分钟阅读</span></span>
+                <strong>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</strong>
+                <em>NVL72 的 5000 根铜缆，两年后被 Rubin Ultra NVL576 全部抛弃：78 层 PCB 正交背板取代铜缆脊柱，物理形态、互联拓扑、芯片架构、散热与软件栈同步重构。本文沿超节点演进主线，解释 NVIDIA 为何砍掉 Rubin CPX、跳过 NVL144，以及「30 倍推理提升」为何其实是保守数字。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/kadc2026-ascend-supernode-architecture/"><span>上一篇</span><strong>昇腾超节点的架构跃迁：从训练优先到 Agent 优先</strong></a><a href="/zh/thinking/code-execution-prediction-rl-reasoning/"><span>下一篇</span><strong>代码世界建模：AI 推理训练的一条暗线</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Networking</span><span class="tag">GPU</span><span class="tag">Inference</span><span class="tag">ZCube</span><span class="tag">RailFly</span><span class="tag">Topology</span><span class="tag">DataCenter</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、为什么网络拓扑突然变得重要</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>ROFT 的设计前提正在失效</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、ZCube 的核心价值与局限</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>架构设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>生产验证数据</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>三个核心优势</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>四个实际局限</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>三、GLM-5.1 的推理服务单元与 KV Cache 瓶颈</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>KV Cache 单 token 估算</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>四、PD 分离的 P:D 比例推算</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>D 池不只看算力，还要看 KV Memory</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>五、ZCube Cell 规模设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>16,384 的端口问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>六、Cell 内 P/D 放置：均匀撒点，不要物理分区</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Affinity Tile 分片</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Flex Pool 弹性机制</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>什么时候改 P/D 比例，什么时候只改配对策略</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>七、P/D 配对：亲和组 + 动态选择，不要固定绑定</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>不要固定 P-D pair</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>新会话 vs 老会话：配对方向不同</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>KV Transfer Credit：先 Lease，再传 KV</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>利用 ZCube 的双路径做负载感知选路</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>TP Rank 一致性</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>八、RailFly：训练+推理混合负载的务实选择</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>设计出发点</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>架构定义</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>规模与收敛比</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>九、从 Rail-Only 到 Hybrid ZRail / Sparse-ZCube</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>十、RailFly 的纯推理进阶：PDX-Fabric</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>三层能力</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>为什么 PDX-Fabric 比 ZCube 更强</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>1024 GPU Cell 落地</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>简化版：D-centric Asymmetric Expander</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>十一、三种纯以太架构的定位</span></a><a class="detail-toc-link depth-h2" href="#article-section-35" data-detail-toc-link="article-section-35"><span>十二、场景推荐与部署建议</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>三档部署建议</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>一句话总结</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>参考文献</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-05-25</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

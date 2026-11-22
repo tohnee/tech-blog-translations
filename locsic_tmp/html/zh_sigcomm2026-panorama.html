@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读 — Locsic</title>
+  <meta name="description" content="ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行，17 日为研讨会与教程，18–21 日为主会。了解会议日程、最佳论文，以及 110 篇录用论文中值得关注的五条网络研究主线。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读 — Locsic" />
+  <meta property="og:description" content="ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行，17 日为研讨会与教程，18–21 日为主会。了解会议日程、最佳论文，以及 110 篇录用论文中值得关注的五条网络研究主线。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/sigcomm2026-panorama/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/sigcomm2026-panorama/zh-p0-fig1-session-map-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="SIGCOMM" />
+  <meta property="article:tag" content="AI infrastructure" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读 — Locsic" />
+  <meta name="twitter:description" content="ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行，17 日为研讨会与教程，18–21 日为主会。了解会议日程、最佳论文，以及 110 篇录用论文中值得关注的五条网络研究主线。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/sigcomm2026-panorama/zh-p0-fig1-session-map-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/sigcomm2026-panorama/"},"headline":"SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读","description":"ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行，17 日为研讨会与教程，18–21 日为主会。了解会议日程、最佳论文，以及 110 篇录用论文中值得关注的五条网络研究主线。","image":["https://locsic.com/media/articles/sigcomm2026-panorama/zh-p0-fig1-session-map-v2.png","https://locsic.com/media/articles/sigcomm2026-panorama/zh-p0-fig2-series-map-v2.png"],"inLanguage":"zh-CN","keywords":"SIGCOMM, AI infrastructure, networking, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/sigcomm2026-panorama/","datePublished":"2026-08-22T15:53:56.137Z","dateModified":"2026-11-19T00:56:56.839Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读","item":"https://locsic.com/zh/thinking/sigcomm2026-panorama/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/sigcomm2026-panorama/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/sigcomm2026-panorama/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/sigcomm2026-panorama/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读</h1>
+        <p class="detail-summary js-detail-summary">ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行。17 日是研讨会与教程，18–21 日是主会。本文从 110 篇录用论文中选取代表作，梳理最佳论文，并沿 KV 缓存、集合通信、机架内互联、光网络和太比特协议栈五条主线解读本届研究。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-22</span><span>思考</span><span>19 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="f7c2f31aa1440eb3499d273bbbae21a29bb1c91522ddea9130286e826deffb58"><h2 id="article-section-1">1. 大会轮廓</h2>
+<p>第 40 届 ACM SIGCOMM（官网首页原文 "40th edition of the conference series"，已存档 source-homepage-raw.txt），2026 年 8 月 17-21 日，美国丹佛科罗拉多会议中心。</p>
+<p>先把结构性的数字摆出来。本届官网 accepted list 共 110 篇主会论文（公众号报道的 109 篇与官网计数差 1，以官网为准）。按详细议程的 24 个 session（18 个 research + 6 个 experience）归类：</p>
+<ul>
+<li><strong>AI 负载相关</strong>（LLM Inference &amp; Serving、Collective Communication、In-Network Aggregation for ML、AI Datacenter Networks、Scheduling for ML Training、Scale-Up Fabrics、Optical &amp; Photonic Fabrics 等session，含 Artic；虽排在 Learning-Based session 但主问题属 AI 负载流量）30 篇，占 27%（逐 session 清点，见文末口径说明）</li>
+<li><strong>AI4Net 相关</strong>（Learning-Based &amp; Data-Driven、Diagnosis &amp; Root-Cause、部分 WAN Configuration）<strong>10 篇</strong></li>
+<li><strong>经典方向</strong>（验证、测量、无线/蜂窝/卫星、安全、拥塞控制等）70 篇（30+10+70=110 ✓）——但其中相当一部分的问题定义已被 AI 负载重新提问</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-panorama/zh-p0-fig1-session-map-v2.png" alt="SIGCOMM 2026 110 篇论文的议题地图：24 个 session 按三分类着色，AI 负载相关 30 篇占主会四分之一以上且分布不均衡" loading="lazy" decoding="async" width="2120" height="1483" srcset="/media/articles/sigcomm2026-panorama/image.locsic-d7a7fdd0f6ce9673-640.webp 640w, /media/articles/sigcomm2026-panorama/image.locsic-d7a7fdd0f6ce9673-960.webp 960w, /media/articles/sigcomm2026-panorama/image.locsic-d7a7fdd0f6ce9673-1440.webp 1440w, /media/articles/sigcomm2026-panorama/zh-p0-fig1-session-map-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>SIGCOMM 2026 110 篇论文的议题地图：24 个 session 按三分类着色，AI 负载相关 30 篇占主会四分之一以上且分布不均衡</figcaption></figure>
+<p>会议数据（引自"高性能算力网络"公众号对官网及 business meeting 材料的整理，方向可信、精确数字保留态度）：投稿 513 篇（同比 +11.3%）、录用 109-110 篇（录用率若按 109/513 计为 21.2%）、注册 577 人；中国作者占投稿作者 55.7%（1682 人），录用端公众号计数中国大陆机构贡献 59 篇（对官网总数 110 为 53.6%；两个分母口径不同，不直接相除），清华 17、阿里 12、北大 11 为投稿量前三（公众号口径）。</p>
+<p>workshop 结构是比主会更强的信号：9 个 workshop 里 <strong>3 个直接关于 AI 互联</strong>：MemNetAI（内存语义网络）、MOSAIC（内存-系统-互连协同设计）、NAIC（AI 计算网络），加上 HotOptics（光技术）。"内存语义网络"作为一个 workshop 主题存在，说明这个方向已经从不成型的想法走到了建制化阶段——这是五年维度的信号。</p>
+<p>奖项（口径分级：前两项经官网 program/overview 页核对存档；终身成就奖得主与主旨报告经官网 keynote/overview 页核对；时间检验奖与网络系统奖两类得主暂无官网页面，属公众号报道口径）：</p>
+<ul>
+<li><strong>Best Paper</strong>: λλ: A Programming Language for Silicon Photonics（Cornell）</li>
+<li><strong>Best Student Paper</strong>: Presto: A Match-Action TCP Stack for the Terabit Era（UW + MPI-SWS）</li>
+<li>终身成就奖 + 主旨报告：Walter Willinger（互联网流量测量建模开创者，Northwestern University 与 University of Oregon），题目 "All Models Are Wrong — Some Are Useful, Some Are Harmful"</li>
+<li>时间检验奖：SIGCOMM 2014《A Buffer-Based Approach to Rate Adaptation》与 2015《A Control-Theoretic Approach for Dynamic Adaptive Video Streaming over HTTP》两篇自适应流媒体论文</li>
+<li>网络系统奖：Google Jupiter 数据中心网络</li>
+</ul>
+<p>两个最佳论文一个"光"一个"电"、一个造语言一个重构协议栈。合起来的潜台词是：<strong>下一轮网络性能跃迁卡在抽象层，不在带宽</strong>。本系列第四篇会专门展开这个判断。</p>
+<h2 id="article-section-2">2. 五条主线：本届的坐标系</h2>
+<p>从 110 篇里，我们读出五条主线。每条主线对应本系列的一篇深读：</p>
+<p><strong>主线一：KV cache 成为网络公民。</strong> PD 分离架构普及后，KV cache 从 GPU 内部状态变成跨网络的显式负载。带宽越紧、上下文越长，KV 传输越是主导——长上下文负载实测中通信可占总时延的 82%-90%。三个 session 的六篇论文覆盖策略/编码/架构/网络计算/流量语义五层，从压缩策略运行时化一路讲到把注意力聚合搬进交换机。这是"状态搬运"成为网络流量新纲目的开端。（篇1，同日发布）</p>
+<p><strong>主线二：集合通信从库变成运行时。</strong> 静态算法时代的三个推力：MoE（混合专家模型）的专家并行（EP）使通信模式爆炸、超节点+DCN 双平面异构、多租户公平性。约 15 篇论文（OptCCL 最优综合、Theseus 热插拔调度、UBEP 华为超节点 EP 库重造、EPIC 以太网网内聚合原语、MonkeyTree/LEVELLER 公平性……）共同指向：collectives 正在从"编译期选算法"演进为"运行时系统"。（篇2）</p>
+<p><strong>主线三：Scale-Up 域成为主战场。</strong> 机架内互联（NVL72 级）、超节点、chiplet、晶上网络正在复刻 scale-out 网络 2015-2020 的研究史：测量先行（FabricPerf 用 GPU kernel profiling 反推无 NIC 网络行为、PingPoint 测 chiplet 间网络）→ 拓扑设计（华为 Balanced Sparse Tree）→ 数据面（Elastic QP）→ 调度（TurboBus PCIe 池化、Harvest 光交换调度）。测量类论文同时密集出现说明领域年轻：工具都还没定型。现在是 scale-up 的"2016 年"。（篇3）</p>
+<p><strong>主线四：光子进入软件栈。</strong> 光交换的器件故事（CPO 共封装光学/OCS 光电路交换的商用化）讲完，软件栈故事刚开始：λλ 用线性类型系统编码光子物理约束（光不可复制→每个值用且仅用一次），把不可实现的电路在编译期拒绝，相当于给光子域造 P4；Opus 做 rail 优化的光子 ML fabric；Harvest 做自适应光交换调度。三层（语言/拓扑/调度）同时有论文，说明光抽象层的"P4 时刻"在酝酿。（篇4）</p>
+<p><strong>主线五：Terabit 端侧协议栈。</strong> 单端口迈向 1.6Tbps，内核逐包处理在每秒亿包量级成为瓶颈。Presto 把 match-action 范式从交换机数据面下放到传输层（第一个证明 RMT（可重构 match-action 交换芯片架构）能跑完整 TCP 状态机）；Flow.ZIP 头压缩、PacketExpress 大 MTU（最大传输单元）、Capybara 微秒级 TCP 迁移、SMC-R 阿里生产教训。四条路线：可编程化/绕过内核/压缩/换语义。（篇5）</p>
+<p>五条主线不是并列的"热点"，而是一个结构：主线一和二在解决 <strong>AI 负载的搬运问题</strong>（状态与算子），主线三和四在解决 <strong>搬运的物理载体</strong>（域内互联与光），主线五在解决<strong>端点消化能力</strong>（协议栈）。合起来是一张"AI 时代网络堆栈"的完整切片。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-panorama/zh-p0-fig2-series-map-v2.png" alt="五条主线与六篇系列文章的导航图，附各方向研究阶段时间轴（已成熟/进行中/将要来）" loading="lazy" decoding="async" width="2120" height="1817" srcset="/media/articles/sigcomm2026-panorama/image.locsic-5be404d5d2a93953-640.webp 640w, /media/articles/sigcomm2026-panorama/image.locsic-5be404d5d2a93953-960.webp 960w, /media/articles/sigcomm2026-panorama/image.locsic-5be404d5d2a93953-1440.webp 1440w, /media/articles/sigcomm2026-panorama/zh-p0-fig2-series-map-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>五条主线与六篇系列文章的导航图，附各方向研究阶段时间轴（已成熟/进行中/将要来）</figcaption></figure>
+<h2 id="article-section-3">3. 结构性判断</h2>
+<p><strong>判断一：中国力量是结构性的，且以"生产系统经验"为主体形态。</strong></p>
+<p>数字之上更值得注意的是形态。中国企业的论文里，阿里一系（公众号计 12 篇）近半是生产系统经验论文：Nimitz→NetPila 容器网络十年演进、SMC-R 透明 TCP 替换的云上教训、AliYANG 配置管理、Anytest 硬件传输异常根因定位、Verifying Non-Deterministic Convergence 全球生产 WAN。清华×腾讯的 Pegasus（裸金属 AI 云网络）、DistDPU（分解式 DPU）、字节 Gryphon（超 Petabit 多租户网关）同样如此。算力规模本身成了研究问题的来源。这不是追赶叙事，是"大规模部署产生大规模问题"的正常科学循环。</p>
+<p>但注意 first author 几乎全挂高校：阿里系论文一作来自南大/吉大/中山大学，腾讯系来自清华/复旦/中科院。产学联合培养管道（南大-阿里、清华-腾讯、北大-字节）已经完全成熟。这对判断"中国企业研究能力"的口径很重要：企业出系统与数据、高校出方法与人力，分工稳定。</p>
+<p><strong>判断二：NVIDIA 与 AMD 零论文，网络研究的话语权在向超大规模用户迁移。</strong></p>
+<p>110 篇里没有一篇以 NVIDIA 或 AMD 为挂靠机构的论文（对官网 accepted 清单作者列表逐一检索验证）。芯片厂在网络顶会长期低调（NVIDIA 历来少投学术会议），但本届零挂靠仍是一个信号：当 Meta 讲 100K+ GPU 互联栈、Google 讲下一代骨干网 GGN 和拥塞信号 CSIG（Cardwell/Vahdat 团队）、微软把 Azure 的 SDN 策略评估卸载到 SmartNIC（Rules Offload Engine），<strong>"用网络的"正在取代"卖网络的"成为网络研究的提问者</strong>。这与我们在 Tomahawk 6 分析中的判断一致：网络话语权向超大规模用户集中。英伟达的 NVLink/NVSwitch 通过 Meta 的论文出现（Connecting 100K+ GPUs 作为部署环境），而不是自己的论文。生态主导者不需要发论文，但这恰恰说明学术议程的提问权已经易主。</p>
+<p><strong>判断三：AI4Net 的落地形态收敛为四种主要形态（另有 EMA 等学习型系统适配工作），全部在运维域。</strong></p>
+<p>学习类论文没有出现在数据面/控制面的核心路径上，而是集中在：根因分析（AIDA：LLM 推理做多厂商设备故障的 RCA）、配置管理（AliYANG：模型驱动+LLM 辅助）、仿真（Nüwa：生成式 AI 网络仿真控制面）、可复现性（RepLLM：自动复现网络研究）。这与 Willinger 主旨报告的警告形成微妙呼应：他点名一个 F1≈1.0 的 VPN 流量分类 CNN 实际是在学数据集伪影（shortcut learning），"理解训练数据的生成过程比堆模型复杂度更重要"。本届 learning-based 专设 session（RS18）不过五篇，AI4Net 全部相关论文约 10 篇。AI4Net 的现实落点比宣传语保守得多：<strong>先在离线分析和运维域证明自己，再谈进数据面</strong>。</p>
+<p><strong>判断四：经典方向全部存活，但问题定义被 AI 负载重写。</strong></p>
+<p>网络验证 session（RS2，5 篇，议程自数）里，验证对象从 BGP 转向 in-network computing 程序和防火墙弹性规格；拥塞控制 session 里，CSIG（Google）重新设计数据中心传输的拥塞信号机制、Odin 处理 all-to-all 流量下的 CC；RDMA session 里 PSN-PATH 研究多路径 RDMA 遇上有损网络。经典工具箱还在，但每一件工具的新主人都是 AI 负载。这不是"AI 挤占经典"，而是经典方向的自然演化，就像 2015 年前后 SDN 重写了转发的提问方式。</p>
+<p><strong>判断五：内存语义网络正在建制化，这是未来五年最可能长成独立领域的信号。</strong></p>
+<p>MemNetAI + MOSAIC 两个 workshop 的存在、主会 Scale-Up session 的四篇、KVServe/DualPath 对存储-计算网边界的重新划分，指向同一个方向：<strong>当内存（KV cache、参数、激活）成为网络的第一公民，网络栈的每一层都要为内存语义重新设计</strong>：传输协议要懂页粒度、调度要懂亲和性、硬件要懂 load/store 语义而非 packet 语义。CXL 之外的另一条内存解耦路线（网络原生）正在学术界建制化。工业界的对应物是 UALink/UB/UE 生态之争——篇3 会展开这个对照。</p>
+<h2 id="article-section-4">4. 对 2026-2028 网络研究议程的推演</h2>
+<p>把五条主线放到时间轴上：</p>
+<ul>
+<li><strong>已成熟（本届集中出成果）</strong>：PD 分离的 KV 传输优化、集合通信算法选择。这些方向论文密集但边际创新递减，2027 年投稿量会见顶。</li>
+<li><strong>进行中（2026-2027 是窗口期）</strong>：scale-up 域的测量与数据面、KV 压缩的运行时化、通信库的弹性化（Connex/UCCL 谱系）、MLLM 流量的 RTC 适配。</li>
+<li><strong>将要来（2027-2028 议题）</strong>：光子软件栈的语言层（λλ 是开场）、晶上网络的传输层、内存语义网络的协议族、agentic 负载的规模化（百轮以上 agent 的网络画像）。</li>
+</ul>
+<p>一个反向预测：<strong>纯"用 AI 优化网络"（AI4Net）的论文比例会在下两届下降</strong>，因为容易入手的方向（运维 RCA、配置）已被覆盖，而数据面的可解释性/正确性问题没有解决，Willinger 的警告会被反复引用。相反，<strong>Net4AI 会从"给 AI 做网络"扩展为"给内存语义做网络"</strong>——这是更大的池子。</p>
+<p>对中国团队的含义：生产系统经验论文的窗口仍然开着（阿里 12 篇证明这条路可走通），但下一个五年的议程竞争在 scale-up 域和光子软件栈。华为（Balanced Sparse Tree、UBEP，清华×腾讯的 Pegasus、复旦+中国电信的 Scale-up PIFO 同域）已有布局。</p>
+<hr />
+<p><strong>声明：</strong> 本文方向三分类（30/10/70）基于官网详细议程逐 session 清点（自数卡工作档案）；Best Paper/Best Student Paper、终身成就奖与主旨报告经官网页面核对并存档；时间检验奖与网络系统奖两类暂无官网页面，为公众号报道口径（已分级标注）；投稿数、接收率、作者占比等大会统计来自公众号对官方材料的整理，方向可信、精确值存疑。不构成投资建议。文中数据截至 2026 年 8 月 22 日。</p>
+<p><em>本篇为 SIGCOMM 2026 深读系列第一篇（与第二篇《KV Cache 成为网络公民》同日发布）。系列预告：篇2 集合通信运行时化、篇3 Scale-Up 主战场、篇4 光子软件栈、篇5 Terabit 协议栈。</em></p>
+<hr />
+<p><strong>口径说明（议题自数）</strong>：本文方向三分类（30/10/70）基于官网详细议程逐 session 清点（含一审后补入的 RS7 Wireless, Backscatter &amp; Sensing 4 篇），边界论文按主问题归类（如 TurboBus 虽排在 Session 1 但计入 scale-up 线）；Special Session 计 2 篇论文 + 1 场 Rising Star 报告。明细见本系列工作档案的议程自数卡。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/sigcomm2026-panorama/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/sigcomm2026-panorama/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读》，Locsic，2026-08-22，https://locsic.com/zh/thinking/sigcomm2026-panorama/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读》，Locsic，2026-08-22，https://locsic.com/zh/thinking/sigcomm2026-panorama/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/odcc-2026-summer-overview/">
+                <span class="related-card-meta"><time datetime="2026-07-04">2026-07-04</time><span>19 分钟阅读</span></span>
+                <strong>从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁</strong>
+                <em>功率密度八年翻了 15-25 倍，AI 数据中心基础设施正在经历代际跃迁。六个方向——供电与液冷、UEC、超节点、在网计算、Token 经济学、NPO——彼此耦合、同时演进。中国在供电和液冷标准上已进入前排，但在网络核心标准上仍有差距。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 分钟阅读</span></span>
+                <strong>OCP 2026 全景分析：AI 基础设施的系统边界与产业机会</strong>
+                <em>OCP Global Summit 2026 全景分析：系统边界从芯片扩大到设施与电网，开放程度在机架、网络、供电、液冷、内存与安全各层分化。10 章拆解公开信号的成熟度边界，附录汇总重点对象与使用边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-open-networks/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>35 分钟阅读</span></span>
+                <strong>OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理</strong>
+                <em>开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/sigcomm2026-kv-cache-network-citizen/"><span>上一篇</span><strong>KV Cache 成为网络公民：SIGCOMM 2026 把推理的存储问题翻译成网络问题</strong></a><a href="/zh/thinking/subq-three-month-audit/"><span>下一篇</span><strong>SubQ 三个月对账：技术是真的，话术是超前的</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">SIGCOMM</span><span class="tag">AI infrastructure</span><span class="tag">networking</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. 大会轮廓</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. 五条主线：本届的坐标系</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. 结构性判断</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. 对 2026-2028 网络研究议程的推演</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-11-19</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

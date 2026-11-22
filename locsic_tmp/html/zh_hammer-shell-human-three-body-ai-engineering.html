@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>锤子、壳与人：AI时代工程能力的三体问题 — Locsic</title>
+  <meta name="description" content="上一篇文章论证了判断力是AI时代架构师的核心竞争力。但判断力只留在脑子里就不可扩展、不可积累。本文提出三体模型——模型提供能力，壳（Harness）提供约束，人提供判断——并警告一个被忽视的风险：当判断力被编码成机器规则后，人自己会不会在舒适中缓慢退化？" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="锤子、壳与人：AI时代工程能力的三体问题 — Locsic" />
+  <meta property="og:description" content="上一篇文章论证了判断力是AI时代架构师的核心竞争力。但判断力只留在脑子里就不可扩展、不可积累。本文提出三体模型——模型提供能力，壳（Harness）提供约束，人提供判断——并警告一个被忽视的风险：当判断力被编码成机器规则后，人自己会不会在舒适中缓慢退化？" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="harness-engineering" />
+  <meta property="article:tag" content="architecture" />
+  <meta property="article:tag" content="automation-paradox" />
+  <meta property="article:tag" content="agent" />
+  <meta property="article:tag" content="engineering-capability" />
+  <meta property="article:tag" content="AI 重构工作方式" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="锤子、壳与人：AI时代工程能力的三体问题 — Locsic" />
+  <meta name="twitter:description" content="上一篇文章论证了判断力是AI时代架构师的核心竞争力。但判断力只留在脑子里就不可扩展、不可积累。本文提出三体模型——模型提供能力，壳（Harness）提供约束，人提供判断——并警告一个被忽视的风险：当判断力被编码成机器规则后，人自己会不会在舒适中缓慢退化？" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hammer-shell-human-three-body-ai-engineering/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hammer-shell-human-three-body-ai-engineering/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/"},"headline":"锤子、壳与人：AI时代工程能力的三体问题","description":"上一篇文章论证了判断力是AI时代架构师的核心竞争力。但判断力只留在脑子里就不可扩展、不可积累。本文提出三体模型——模型提供能力，壳（Harness）提供约束，人提供判断——并警告一个被忽视的风险：当判断力被编码成机器规则后，人自己会不会在舒适中缓慢退化？","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"AI, harness-engineering, architecture, automation-paradox, agent, engineering-capability, AI 重构工作方式, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI 重构工作方式","url":"https://locsic.com/zh/observe/ai-reshapes-work/"},{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"}],"citation":["http://agents.md/","http://xn--agents-9m7inpu0di2a32p4mt9g9atuzc58auvvdlhyka.md/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/","datePublished":"2026-05-18T10:56:25.453Z","dateModified":"2026-05-18T10:56:25.453Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"锤子、壳与人：AI时代工程能力的三体问题","item":"https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hammer-shell-human-three-body-ai-engineering/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hammer-shell-human-three-body-ai-engineering/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">锤子、壳与人：AI时代工程能力的三体问题</h1>
+        <p class="detail-summary js-detail-summary">上一篇文章论证了判断力是AI时代架构师的核心竞争力。但判断力只留在脑子里就不可扩展、不可积累。本文提出三体模型——模型提供能力，壳（Harness）提供约束，人提供判断——并警告一个被忽视的风险：当判断力被编码成机器规则后，人自己会不会在舒适中缓慢退化？</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-18</span><span>Thinking</span><span>30 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 重构工作方式</strong>
+    </a><a href="/zh/observe/future-of-software/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>软件的未来</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="7a081eeb7cb09fa848c9dbd7f207a2a4bc7c00a1e9c6eafa6a82ac4ddb99d77c">
+<p><strong>导读：</strong> 上一篇文章里，我尝试论证了一个判断：当AI把实现成本压到接近于零，架构师的核心竞争力将从广度转向深度——问题定义、业务抽象、多目标权衡、迁移设计、决策推动。但文章留下了一个未闭合的问题：这些深度判断如何持续地、系统地生效？如果判断力只留在人的脑子里，它就既不可扩展也不可积累。本文尝试回答这个问题——并补上上一篇文章没来得及展开的另一面：当判断力被编码成机器可执行的规则后，人自己会不会在舒适中缓慢退化？</p>
+<hr />
+<h2 id="article-section-1">一、判断力的交付问题</h2>
+<p>上一篇文章的核心结论可以压缩成一句话：<strong>当构建变得几乎免费，"决定构建什么"就成了唯一的战场。</strong></p>
+<p>这个判断我依然坚持。但几个月来持续的观察和实践让我意识到，它隐含了一个被我自己跳过的环节：<strong>判断力本身也需要被交付。</strong></p>
+<p>一位资深架构师对系统边界的理解、对业务规则的洞察、对风险拐点的预判——这些深度能力如果只存在于他的经验和直觉中，就面临几个结构性的问题：</p>
+<p><strong>不可扩展。</strong> 他能同时深度参与的系统有上限。他不在场的时候，他的判断力也不在场。</p>
+<p><strong>不可积累。</strong> 他离职了，他调岗了，他老了，判断力就跟着走了。组织没有从中沉淀出可复用的东西。</p>
+<p><strong>不可校准。</strong> 直觉无法被量化地验证。他觉得自己判断力在进步，但没人知道是不是真的——包括他自己。</p>
+<p>这不是新问题。传统软件工程里，架构师解决它的方式是写文档、画图、做技术评审。这些做法的本质是<strong>把隐性知识显性化</strong>。但过去这种显性化的粒度很粗——一份架构设计文档描述的是目标和原则，不是可执行的规则。最终的执行仍然依赖每一个开发者对文档的理解和自觉遵守。</p>
+<p>AI时代把这个问题推到了极端。当一个系统的大部分代码由Agent自主生成、每天数百个PR自动合并、人类工程师甚至不再逐行审查——你的深度判断必须以一种更精确、更刚性、更可执行的方式被"交付"给系统。</p>
+<p>它需要一个载体。</p>
+<hr />
+<h2 id="article-section-2">二、Harness：判断力的运行时形态</h2>
+<p>2026年初，AI工程圈涌现出一个概念：<strong>Harness Engineering</strong>。</p>
+<p>Nate B Jones的一项研究给出了一个有力的数据：同一个模型，换一套运行环境（Harness），编程基准的成功率从42%跳到78%。模型没换，数据没换，提示词也没换，只是改了模型外面包裹的那层"壳"。</p>
+<p>这层壳包括什么？目前行业实践大致收敛为三个支柱：</p>
+<p><strong>上下文工程。</strong> 为Agent的每一个决策点构建正确的信息环境——它需要看到什么文件、什么历史、什么工具定义。OpenAI的Codex团队在仓库根目录放置AGENTS.md文件，控制在60行以内，充当"目录"而非"百科全书"；同时接入了完整的可观测性栈（日志、指标、链路追踪），让Agent可以自己查报错、看性能数据、定位问题所在。</p>
+<p><strong>架构约束。</strong> 通过确定性的linter、类型检查、结构化测试来机械执行架构规则。不是在prompt里写"请遵守分层架构"，而是违反了就CI挂掉。约束解空间反而让Agent更有生产力——当它可以选择任何方向时，大量token被浪费在探索死胡同上；当边界清晰时，它反而更快收敛到正确答案。</p>
+<p><strong>熵管理。</strong> 定期启动Agent扫描技术债、过时文档、架构漂移。AI生成的代码积累到一定程度，风格会走样、文档会过时、架构会漂移——就像不打扫的房子再好的装修也会变成垃圾场。</p>
+<p>这三根支柱，换一个角度理解，<strong>本质上就是架构师深度判断力的运行时形态。</strong></p>
+<p>我来做一个映射。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>架构师的深度能力</th>
+<th>Harness中的落地形态</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>问题定义</td>
+<td><a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> + 上下文工程——确保Agent看到的是正确的问题空间</td>
+</tr>
+<tr>
+<td>业务抽象</td>
+<td>分层架构 + linter规则——把抽象边界的判断编码成硬约束</td>
+</tr>
+<tr>
+<td>多目标权衡</td>
+<td>CI限速 + 工具精简——把权衡结果固化为可执行的选择</td>
+</tr>
+<tr>
+<td>迁移设计</td>
+<td>熵管理 + 垃圾回收——持续校正系统漂移</td>
+</tr>
+<tr>
+<td>决策推动与责任承担</td>
+<td><strong>没有直接对应物</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>前四条都可以被不同程度地编码。第五条不能。</p>
+<p>这个"不能"不是技术限制，而是本质性的——责任是一种社会行为，它需要一个人在其他人面前说"这个决策是我做的，我来承担后果"。这不是能力问题，是治理结构问题。</p>
+<p>所以完整的图景是：<strong>Harness能够承载大约80%的深度判断力的执行，但最核心的那20%——关于"这个需求该不该做"和"我愿意为什么样的决策承担后果"——永远需要人直接在场。</strong></p>
+<hr />
+<h2 id="article-section-3">三、三体系统</h2>
+<p>把前面的讨论整合起来，AI时代的工程能力结构可以理解为一个三体系统。</p>
+<p><strong>模型（Model）提供能力。</strong> 它是引擎，算力持续增长，能覆盖越来越多的实现层面。但引擎自己不知道往哪开。</p>
+<p><strong>壳（Harness）提供约束。</strong> 它是操作系统，把人的深度判断编码成可执行的规则体系，约束和引导Agent的行为。但操作系统自己不会产生新的判断——它只能执行已经被编码进去的那些。</p>
+<p><strong>人（Human）提供判断。</strong> 方向、责任、对本质复杂性的穿透力。但人的判断力不是静态资产——它会因为使用方式的不同而增长或退化。</p>
+<p>三者之间的依赖关系是这样的：</p>
+<pre><code>人的深度判断 → 编码为 Harness → 驱动 Agent 执行 → 产出新的系统状态
+     ↑                                                    ↓
+     └──── 新的失败模式 / 新的本质复杂性 ←─────────────────┘
+</code></pre>
+<p>这是一个持续运转的循环。循环健康的时候，每一轮都让系统更强——人的判断被Harness固化，Agent在Harness内高效执行，新的问题暴露出来驱动新一轮的深度思考。</p>
+<p>但这个循环也有可能变成一个<strong>反向的死亡螺旋</strong>。</p>
+<hr />
+<h2 id="article-section-4">四、慢坍塌</h2>
+<p>上一篇文章里我提到了"自动化悖论"：AI接管了99%的常规操作后，剩下1%需要人类接管的瞬间恰恰是最危险的。这个判断不仅适用于单次决策，也适用于整个能力的长期演化。</p>
+<p>想象这样一个场景：</p>
+<p>一个架构师团队建立了成熟的Harness系统。Agent能够自主完成80%的开发工作，CI自动运行，PR自动合并，工程师的角色变成了"Harness调参师"。日常工作中，他们只需要微调规则、审查少量的边界case。系统运转良好。</p>
+<p>然后某一天，出了一个问题——Agent生成了一段涉及跨域数据一致性的代码，Harness里没有覆盖到这个场景，bug溜进了生产环境。</p>
+<p>这本该是一个架构师能够快速诊断的问题。但此时：</p>
+<ul>
+<li>负责这块的架构师已经半年没有深入看过相关的实现代码了，他对这个子系统的理解停留在半年前的状态</li>
+<li>Harness的熵管理Agent一直在"维护"系统，但它的维护是基于已有规则的，规则本身的盲区它发现不了</li>
+<li>系统的代码量已经比半年前翻了三倍，其中大部分是Agent生成的——即使他想重新理解，成本也已经高得离谱</li>
+</ul>
+<p>这不是一个虚构的场景。类似的事情在每一个高度自动化的系统中都会发生——核电、航空、金融交易。<strong>自动化消除了日常操作中的摩擦，也消除了人通过日常操作维持的对系统的手感。</strong></p>
+<p>这就是"慢坍塌"：不是突然的崩溃，而是人的深度判断力以一种不可见的方式持续退化，直到某个临界点被触发，暴露出退化的程度。</p>
+<p>更危险的是，慢坍塌在发生的时候往往还伴随着一种<strong>表面繁荣</strong>：PR合并量在增长，代码覆盖率在提高，Agent的自动化率在上升。所有数字都在变好，只有人的能力在变差——而人的能力恰恰是唯一不在任何dashboard上的指标。</p>
+<p>前面说了Harness能承载大约80%的深度判断力。但这个80%不是固定的——它的质量取决于人的判断力水平。如果人的判断力退化了，Harness的质量会跟着退化，但退化的过程可能滞后数月甚至数年才在系统产出上显现。</p>
+<p>这就是为什么"给人的Harness"不是一个锦上添花的想法，而是<strong>整个循环能不能持续运转的前提条件</strong>。</p>
+<hr />
+<h2 id="article-section-5">五、给人的 Harness</h2>
+<p>Agent的Harness解决的是"能力够但方向乱"的问题。给人的Harness要解决的是相反的问题："方向清楚但能力可能退化"。</p>
+<p>它不是一个系统，而是<strong>一套嵌套的机制</strong>，核心目的是确保人的深度判断力在与Agent协作的过程中持续增长，而不是在舒适中消融。</p>
+<h3 id="article-section-6">5.1 成长轨道的重新设计</h3>
+<p>传统的工程师成长路径是围绕"实现能力"设计的：从写简单模块开始，逐步承担更复杂的系统，最终做架构决策。这条路径的底层假设是：实现能力是架构能力的前提——你必须先"做得够多"才能"想得够深"。</p>
+<p>这个假设正在被动摇。当Agent能写出比大多数mid-level工程师更好的实现代码时，"做得够多"不再是"想得够深"的必经之路。</p>
+<p>但"想得够深"本身仍然需要一条成长路径，只是路径的入口不同了。</p>
+<p>我设想的新轨道大致是这样：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>阶段</th>
+<th>核心角色</th>
+<th>训练重点</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>第一阶段</td>
+<td>Agent输出的阅读者和判断者</td>
+<td>读懂Agent的产出，判断对错，理解决策链</td>
+</tr>
+<tr>
+<td>第二阶段</td>
+<td>Agent失败的诊断者和修复者</td>
+<td>定位Agent犯错的原因，补充Harness规则</td>
+</tr>
+<tr>
+<td>第三阶段</td>
+<td>Harness的设计者</td>
+<td>设计新的约束规则和架构边界</td>
+</tr>
+<tr>
+<td>第四阶段</td>
+<td>系统架构和人机分工的设计者</td>
+<td>决定什么交给Agent，什么必须人来承担</td>
+</tr>
+</tbody>
+</table></div>
+<p>注意第一阶段不是"学写代码"，而是"学读Agent的代码"。起点变了。</p>
+<p>但这里有一个关键的前提：<strong>每一个阶段的训练都必须包含"无Agent"的强制环节。</strong> 不是为了回到过去的工作方式，而是为了校准——确保人的理解是真实的，而不是在Agent辅助下产生的幻觉。</p>
+<h3 id="article-section-7">5.2 三个具体的机制</h3>
+<p><strong>机制一：无Agent检查点。</strong></p>
+<p>每2-3个月，要求工程师在没有Agent辅助的情况下完成一个任务。不需要很大，但必须覆盖当前阶段的核心能力。</p>
+<p>这不是考核，是校准。就像飞行员的模拟器训练——95%的飞行时间是自动驾驶，但定期必须手动降落，保持手感。检查点的目的不是证明人比Agent强，而是让人知道自己真实的理解深度在哪里，盲区在哪里。</p>
+<p><strong>机制二：错误日志的个人化。</strong></p>
+<p>不只记录Agent的错误，也记录人的错误：你审查过但后来被证明有问题的PR、你设计但被Agent绕过的Harness规则、你在无Agent检查点上的表现趋势。</p>
+<p>传统绩效评估的反馈周期是以季度或年为单位的。个人化的错误日志可以把反馈周期缩短到天——每一次"我本来应该发现但没发现"的记录，都是一个学习信号。</p>
+<p><strong>机制三：反向教学。</strong></p>
+<p>要求每个人向更初级的人解释Harness规则的设计原因和Agent的决策逻辑。如果你讲不清楚"这条规则为什么存在"，说明你只是记住了它，没有理解它。</p>
+<p>费曼说过，如果你不能向一个大一学生解释清楚，说明你自己也没真懂。在Agent时代，这个标准变成了：如果你不能向一个刚接触这个系统的人解释清楚"Agent为什么会犯这个错"和"这条规则防住了什么"，你对系统的理解就还停留在表面。</p>
+<h3 id="article-section-8">5.3 什么不是给人的Harness</h3>
+<p>有两件事容易混淆但必须区分：</p>
+<p><strong>给人的Harness不是"学会用Agent"的培训。</strong> 工具培训三个月就过时了。核心不是学会用工具，而是培养在什么场景下该信任Agent的产出、什么场景下不该信任、什么场景下必须亲自介入的判断力。</p>
+<p><strong>给人的Harness不是让初级工程师"更早当架构师"。</strong> 深度判断力不等于头衔。一个两年经验的工程师可以在特定的狭窄领域做出准确的判断，但这不等于他能承担一个系统的整体架构决策。成长轨道的加速不等于跳过阶段。</p>
+<hr />
+<h2 id="article-section-9">六、完整的循环</h2>
+<p>回到第三节的三体图，加入"给人的Harness"之后，完整的循环变成：</p>
+<pre><code>人的深度判断 → 编码为 Agent的 Harness → 驱动 Agent 执行 → 产出新的系统状态
+     ↑              ↑                                        ↓
+     │              │                              新的失败模式
+     │              │                                        ↓
+     └─── 给人的 Harness（校准 + 反馈）←───── 暴露能力盲区 ───┘
+</code></pre>
+<p>三个子系统各自运转，又互相依赖：</p>
+<ul>
+<li>Agent的Harness需要人来设计和迭代</li>
+<li>人的判断力需要持续的校准机制来维持</li>
+<li>校准机制又依赖于Agent的实际产出来暴露问题</li>
+</ul>
+<p>这不再是一个"人设计、机器执行"的单向关系，而是一个<strong>持续协同演化的系统</strong>。</p>
+<p>每一轮循环，系统和人都应该比上一轮更强。这才是健康的状态。</p>
+<hr />
+<h2 id="article-section-10">七、可以明天就做的三件事</h2>
+<p>和上一篇文章一样，理论最终要落到可操作的动作上。以下三件事不需要组织变革，不需要新工具，个人就能开始。</p>
+<p><strong>第一，<a href="http://xn--AGENTS-9m7inpu0di2a32p4mt9g9atuzc58auvvdlhyka.md" target="_blank" rel="noopener noreferrer">为你正在维护的系统写一份AGENTS.md</a>。</strong></p>
+<p>不需要完美，60行以内。写清楚：这个系统的核心边界在哪里，什么是绝对不能违反的规则，常见的坑是什么。你会发现，写这份文档的过程本身就在逼你把隐性知识显性化——很多你以为自己清楚的约束，写到纸上才发现描述不清楚。写不清楚就说明理解还不够深。</p>
+<p><strong>第二，给自己设一个"无Agent日"。</strong></p>
+<p>每月选一天，关掉所有AI辅助工具，用手写的方式完成当天的工作。不需要刻意选困难任务，正常的日常工作就行。目的是感受：在剥离了AI辅助之后，你的真实速度和理解力在哪里。这个感受本身就是最好的校准信号。</p>
+<p><strong>第三，开始记录你的"判断日志"。</strong></p>
+<p>不是记录你做了什么，而是记录你<strong>判断了什么</strong>：这个需求该不该做、这个边界该划在哪里、这个风险能不能接受、这个决策的后果谁来承担。每周回顾一次，看自己的判断有没有在被AI辅助的舒适感中变得模糊。</p>
+<hr />
+<h2 id="article-section-11">结语</h2>
+<p>上一篇文章的结论是：在AI让一切变得更"容易"的时代，刻意选择"不容易"，本身就是一种竞争力。</p>
+<p>这篇想补的是：<strong>"不容易"不能只靠意志力来维持，它需要被设计成系统。</strong></p>
+<p>锤子（AI）越来越强，壳（Harness）越来越精密，但人——这个三体系统中唯一能产生新判断的组成部分——如果不在系统的设计中被显式地保护和校准，就会成为第一个无声退化的变量。</p>
+<p>Harness Engineering不只是给Agent设计约束体系。它应该包含第三个维度：<strong>给人的约束和校准体系</strong>——确保人在赋能Agent的过程中不是在消耗自己，而是在持续增长。</p>
+<p>Brooks说没有银弹。四十年后这句话依然成立。但现在我们有了一把足够好的锤子，也开始学会给它配一副好壳。剩下的问题是最古老的那个：<strong>握锤子的人，还知道自己往哪砸吗？</strong></p>
+<p>这个问题，没有工具能替你回答。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《锤子、壳与人：AI时代工程能力的三体问题》，Locsic，2026-05-18，https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《锤子、壳与人：AI时代工程能力的三体问题》，Locsic，2026-05-18，https://locsic.com/zh/thinking/hammer-shell-human-three-body-ai-engineering/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 分钟阅读</span></span>
+                <strong>拆解 Anthropic 的 Loop Engineering 指南：四种循环和它们的边界</strong>
+                <em>Anthropic 官方 Loop Engineering 指南完整拆解。四种循环分类、SKILL.md 验证编码、Token 管理七杠杆、代码质量四原则。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/context-as-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-07-25">2026-07-25</time><span>18 分钟阅读</span></span>
+                <strong>当 Agent 进入组织：上下文如何成为企业的新基础设施资源</strong>
+                <em>Agent 数量暴增，上下文成为新的瓶颈资源。从读写成本反转出发，推导出认知对象模型、Cognitive Merge、Context Rebase，最终指向 Enterprise Context OS——管理组织认知的新基础设施层。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/loop-engineering/">
+                <span class="related-card-meta"><time datetime="2026-07-10">2026-07-10</time><span>66 分钟阅读</span></span>
+                <strong>当 Loop 成为工程单位：从 Prompt 到 Context 到 Loop 的范式迁移</strong>
+                <em>Boris Cherny 说他不再写 prompt，而是写循环。当 Anthropic 和 OpenAI 的循环原语走向趋同，loop engineering 正在从概念变成工程实践。但 88% 的 agent 项目在生产环境失败——循环设计的真正挑战不在模型智能，在工程可靠性。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-observability-dd3-agent-decision/">
+                <span class="related-card-meta"><time datetime="2026-06-21">2026-06-21</time><span>19 分钟阅读</span></span>
+                <strong>Agent 是怎么走歪的</strong>
+                <em>当 AI Agent 在第 7 步选错了工具，后面 13 步全是浪费——传统监控为什么看不到</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/"><span>上一篇</span><strong>NVIDIA 超节点演进：从 NVL72 到 NVL576，铜缆到光子的跨越</strong></a><a href="/zh/thinking/no-silver-bullet-strongest-hammer/"><span>下一篇</span><strong>没有银弹的时代，迎来最强的锤子</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">harness-engineering</span><span class="tag">architecture</span><span class="tag">automation-paradox</span><span class="tag">agent</span><span class="tag">engineering-capability</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、判断力的交付问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、Harness：判断力的运行时形态</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三、三体系统</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>四、慢坍塌</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>五、给人的 Harness</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>5.1 成长轨道的重新设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>5.2 三个具体的机制</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>5.3 什么不是给人的Harness</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>六、完整的循环</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>七、可以明天就做的三件事</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>结语</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-05-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量 — Locsic</title>
+  <meta name="description" content="截至 2026 年 10 月 17 日 OCP2026｜Helion与Vera CPU机架 Agent执行与模型推理应分别规划容量 截至 2026 年 10 月 17 日 OCP 2026 带来了两项不同的机架设计进展：AMD 新发布面向 Agent 的 Helion 蓝图，支持独立 CPU 执行机架和企业…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量 — Locsic" />
+  <meta property="og:description" content="截至 2026 年 10 月 17 日 OCP2026｜Helion与Vera CPU机架 Agent执行与模型推理应分别规划容量 截至 2026 年 10 月 17 日 OCP 2026 带来了两项不同的机架设计进展：AMD 新发布面向 Agent 的 Helion 蓝图，支持独立 CPU 执行机架和企业…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="OCP" />
+  <meta property="article:tag" content="AMD" />
+  <meta property="article:tag" content="Agents" />
+  <meta property="article:tag" content="CPU" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量 — Locsic" />
+  <meta name="twitter:description" content="截至 2026 年 10 月 17 日 OCP2026｜Helion与Vera CPU机架 Agent执行与模型推理应分别规划容量 截至 2026 年 10 月 17 日 OCP 2026 带来了两项不同的机架设计进展：AMD 新发布面向 Agent 的 Helion 蓝图，支持独立 CPU 执行机架和企业…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ocp-2026-helion-vera-cpu/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ocp-2026-helion-vera-cpu/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/"},"headline":"OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量","description":"截至 2026 年 10 月 17 日 OCP2026｜Helion与Vera CPU机架 Agent执行与模型推理应分别规划容量 截至 2026 年 10 月 17 日 OCP 2026 带来了两项不同的机架设计进展：AMD 新发布面向 Agent 的 Helion 蓝图，支持独立 CPU 执行机架和企业…","image":["https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/cover-site.png","https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/fig1-helion-two-forms.png","https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/fig3-agent-task-path.png","https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/fig4-cubesandbox-layers.png","https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/fig5-sandbox-creation-latency.jpg","https://locsic.com/media/articles/ocp-2026-helion-vera-cpu/fig2-helion-rack-render.png"],"inLanguage":"zh-CN","keywords":"OCP, AMD, Agents, CPU, AI Infrastructure, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/","https://www.intel.com/content/www/us/en/newsroom/news/data-center/scaling-sandboxed-agentic-ai-xeon-6.html","https://www.intel.com/content/www/us/en/newsroom/home.html?filters=%5B-7300596454%2C2661798488%5D","https://github.com/TencentCloud/CubeSandbox/blob/master/docs/architecture/overview.md","https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/lifecycle.md","https://github.com/TencentCloud/CubeSandbox/blob/master/examples/cube-bench/README.md","https://gvisor.dev/docs/architecture_guide/intro/","https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/security-proxy.md","https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/roadmap.md","https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale","https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai","https://www.amd.com/en/products/rackscale-solutions/helion.html"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/","datePublished":"2026-10-18T02:11:09.636Z","dateModified":"2026-10-18T02:11:09.636Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量","item":"https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ocp-2026-helion-vera-cpu/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ocp-2026-helion-vera-cpu/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量</h1>
+        <p class="detail-summary js-detail-summary">截至 2026 年 10 月 17 日</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-18</span><span>思考</span><span>40 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="ca9907ec1f6b063dc70c5c5bc8edbebd70fbf7b497ffce0cdbe3cafe9a56227b"><figure class="detail-cover"><img src="/media/articles/ocp-2026-helion-vera-cpu/cover-site.png" alt="OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量：主站封面" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-76e533b8a7f351b9-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-76e533b8a7f351b9-960.webp 960w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-76e533b8a7f351b9-1440.webp 1440w, /media/articles/ocp-2026-helion-vera-cpu/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">OCP2026｜Helion与Vera CPU机架</h2>
+<p>Agent执行与模型推理应分别规划容量</p>
+<p>截至 2026 年 10 月 17 日</p>
+<p>OCP 2026 带来了两项不同的机架设计进展：AMD 新发布面向 Agent 的 Helion 蓝图，支持独立 CPU 执行机架和企业 CPU/GPU 一体化形态；NVIDIA 则开放 Vera CPU 机架设计规格，扩展已有产品的生态协作。[9][1] 相较围绕模型推理配置整套资源，这两项动作让执行代码、调用工具与运行沙箱的能力，成为可以单独规划的基础设施对象。</p>
+<p>核心变化是执行池有了更明确的产品边界，CPU、内存和运行环境可以按任务需求配置。发布状态仍需分清：Helion 的伙伴配置开发中，计划11月可用并计划贡献 OCP；Vera CPU 与机架已在3月 GTC 发布，本届增量是设计规格开放。[9][10] 它们提供了建设路径，实际任务产能仍要靠端到端验证。</p>
+<h2 id="article-section-2">Helion 让执行与推理可以分开配置</h2>
+<p>Helion 的 独立 CPU 执行机架（CPU-only）基于第六代 EPYC，宣布的最高配置为32768个 CPU 核心，定位为 Agent 执行提供专属容量，并连接独立模型推理基础设施。企业一体化形态则在一个蓝图中组合 EPYC CPU、Instinct MI350P GPU 和通用计算节点。[9] 核心数是配置上限，不是活跃 Agent 数量，更不是每秒能够完成的任务数；具体应用还会受到内存、工具响应和隔离方式约束。</p>
+<p>两种形态对应不同的资源组织方式。对于已经拥有大型模型服务、需要大量执行环境的运营者，独立 CPU 池可以按工具调用和代码执行压力扩容，不必每次都连同 GPU 一起采购。对希望在现有 IT 条件中部署 Agent 的企业，一体化形态则提供较集中地配置执行、推理和辅助计算的路径。独立扩容与集中部署处理的是不同约束，选择应由任务结构、网络、成本和运营条件决定。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-helion-vera-cpu/fig1-helion-two-forms.png" alt="图 1  Helion 的两种部署形态" loading="lazy" decoding="async" width="1800" height="980" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-daacd379cd5f1bce-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-daacd379cd5f1bce-960.webp 960w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-daacd379cd5f1bce-1440.webp 1440w, /media/articles/ocp-2026-helion-vera-cpu/fig1-helion-two-forms.png 1800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1  Helion 的两种部署形态。独立 CPU 机架连接外部推理基础设施，企业形态在同一机架配置执行与推理。来源 AMD 发布及产品页。[9][11]</figcaption></figure>
+<p>独立执行池的灵活性有条件。执行环境与模型服务之间需要网络和状态交接，模型请求的排队可能把大量沙箱留在等待状态；反过来，工具执行过慢也可能使模型资源周期性闲置。一体化机架减少了组织复杂度的某些部分，却仍可能出现 CPU 和 GPU 需求比例随业务变化的问题。产品化的价值，是允许采购、配置和运营围绕这些差异展开，而不能预设固定的核心与 GPU 配比。</p>
+<p>AMD 还在 Helion 发布中提到为模型调用选择去向的路由组件 token router。[9] 对产品评估，值得进一步核对的是模型选择、配额、计费与故障回退怎样保持一致。不同模型的输出长度、工具调用次数和失败恢复方式可能改变 CPU 负载。采购时把路由能力和执行硬件完全分开看，容易遗漏模型策略变化带来的容量需求。公告中的功能描述也不能替代具体版本与端到端测试。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-helion-vera-cpu/fig2-helion-rack-render.png" alt="图 2  AMD Helion 官方机架外观" loading="lazy" decoding="async" width="950" height="1800" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-39af241608d71cc2-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/fig2-helion-rack-render.png 950w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2  AMD Helion 官方机架外观。AMD Helion 官方机架外观渲染，具体配置以伙伴方案为准。来源 AMD 产品页。[11]</figcaption></figure>
+<h2 id="article-section-3">Vera 本届开放的是已有 CPU 机架设计</h2>
+<p>NVIDIA 在3月 GTC 已宣布集成256颗 Vera CPU 的液冷机架。10月 OCP 的进展，是把 Vera CPU rack 设计规格纳入 MGX 开放架构扩展，明确服务工具调用、编排与沙箱执行。[10][1] 生态伙伴因此能够围绕开放设计开展制造与集成，并让 CPU 执行侧与加速计算侧沿用共同的机架设计原则。</p>
+<p>这一动作与 Helion 放在一起，支持一个更具体的趋势判断：Agent 执行正在成为可独立规划的基础设施能力。模型生成计划、脚本或操作意图之后，还需要环境运行程序、处理文件、访问服务并返回结果。若这一段没有明确的容量和责任边界，GPU 的推理速度提高后，任务仍可能堵在执行队列上。</p>
+<p>开放机架设计解决的是基础设施协作的一部分，不会自动统一沙箱 API、工具权限或任务验收标准。机架能够采用共同的供电、冷却和集成原则，应用层仍需决定运行环境、网络出口、镜像管理与任务状态如何衔接。对经营者，产品设计开放可以降低某些集成阻力，但从机架上线到“Agent 能稳定完成工作”之间，依然需要一条软件与运营链路。</p>
+<h2 id="article-section-4">独立规划执行池要从完整任务路径开始</h2>
+<p>设想一个数据分析 Agent：它先理解问题，再读取文件、运行代码、检查结果，必要时修改代码重试，最后生成解释。模型推理只是其中若干步骤。文件解析、压缩解压、数据库访问、浏览器操作和代码执行，可能分别消耗 CPU、内存、存储与外部服务额度。究竟谁是瓶颈，取决于任务路径，而不是产品被归类为“生成式 AI”还是“Agent”。</p>
+<p>因此，任务级追踪需要把模型请求和工具调用串起来。若同一个任务在沙箱队列里等了几秒，模型接口的首 Token 指标依然可能很好看；若工具超时后引发多轮重新规划，Token 总量反而会上升。对外表现是完成时间变长，对内却可能出现“推理吞吐增长”的假象。把这些事件关联到同一个任务标识，才看得见真实成本和失败位置。</p>
+<p>任务分解也改变了尾延迟。多个工具并行调用时，等待结果汇总的阶段可能受最慢分支控制；连续工具调用时，启动、鉴权、网络和结果校验的耗时会反复进入关键路径。并行度增加还会放大同时到达的沙箱创建请求。因而，Agent 平台应同时控制每项任务的并行预算和整个租户的并发额度，避免某个任务的自我加速挤占其他任务的完成机会。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-helion-vera-cpu/fig3-agent-task-path.png" alt="图 3  Agent 的完整任务路径" loading="lazy" decoding="async" width="1600" height="960" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-997a423a9bc63783-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-997a423a9bc63783-960.webp 960w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-997a423a9bc63783-1440.webp 1440w, /media/articles/ocp-2026-helion-vera-cpu/fig3-agent-task-path.png 1600w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 3  Agent 的完整任务路径。一次 Agent 任务会在模型推理 沙箱和工具之间多次往返，任务完成时间由整条路径决定。</figcaption></figure>
+<h2 id="article-section-5">CPU 与内存需要分别计算容量</h2>
+<p>CPU 的需求可以先从单位任务消耗拆起，而不必立刻选处理器型号。编排线程的计算时间、工具进程的运行时间、沙箱管理和网络处理，最好分别计量。等待外部 API 的任务可能几乎不占核心，却仍占内存、连接、沙箱槽位与状态存储。把“活跃 Agent 数”直接换算成“忙碌核心数”，容易同时高估计算需求、低估其他资源。</p>
+<p>举一个只用于容量思考的假设：系统稳定接收每秒 100 个任务，每个任务平均累计消耗 0.3 核秒 CPU，则平均计算需求是 30 个持续工作的核心当量。再假设每项任务独占一个沙箱，沙箱平均保留 2 秒、实际常驻内存均为 1 GiB，且没有额外排队，则平均在场沙箱约为 200 个，对应约 200 GiB 内存。这不是采购规格；突发、尾部、系统开销、冗余和不同核心的性能差异均未计入。算例只是说明，CPU 与内存不能按同一个倍率扩容。</p>
+<p>同样，更多核心也不保证更短的关键路径。单线程工具的执行速度、内存带宽、存储读写、NUMA 放置以及网络往返，都可能影响结果。选型应使用自己的任务集合，观察加核、提频、增内存或改进存储分别改变了哪个阶段。对于 Token 工厂经营者，这意味着 CPU 执行池应成为有独立容量、成本和服务目标的产品能力，而不是 GPU 服务器上未被认真核算的附属资源。</p>
+<p>当执行资源成为独立池，容量模型还需要连接两条到达流：用户任务到达率和模型产生工具调用的速率。同样每秒100个任务，如果每项任务平均工具调用次数增加，执行池可能先于模型服务达到瓶颈；如果工具改为长时间等待外部 API，增加核心未必有效，但沙箱驻留内存和连接数会继续增长。模型升级、提示词调整和重试策略因此也应纳入执行侧容量回归测试。</p>
+<h2 id="article-section-6">执行权限是产能承诺的一部分</h2>
+<p>沙箱负责限制执行环境能影响的范围，但模型生成的代码仍可能在授权范围内做错事。即使无法逃逸到宿主机，它也可能错误修改已挂载文件，或向被允许访问的服务发送不恰当请求。gVisor 的安全说明明确指出，隔离不能替代沙箱内部应用的安全，也不会取消应用已经获得的访问权限。[6] 对 Agent 产品，工具权限与动作审批因此需要独立设计。</p>
+<p>不同执行技术的取舍也应基于威胁模型。轻量虚拟机（MicroVM）、应用内核和普通容器，采用的隔离机制、兼容性及运维路径不同，不能只按启动速度排序。平台应该验证不可信代码、租户数据、宿主资源与外部系统之间的边界，再测量在这个边界下能达到的性能。为了得到更好的基准而关闭出口限制或放宽资源控制，得到的数字可能对应另一种产品。</p>
+<h2 id="article-section-7">用有效任务而不是单项峰值选择机架</h2>
+<p>Agent 工厂需要比 Token 产量更接近业务结果的分母。这里建议使用“在约定时间内完成、通过验收、没有违反约束的任务数”，并按任务类别分别统计。代码任务可以通过测试与结果检查验收，数据处理任务可以检查输出完整性，涉及外部动作的任务还要核对实际状态。模型自己声称完成，不足以充当所有任务的验收依据。</p>
+<p>单位有效任务成本，应把模型推理、CPU 执行、内存驻留、存储、外部工具费用、失败重试以及必要人工复核都计入。为了可比，还要固定任务难度、成功条件和允许的重试次数。便宜模型如果引发更多工具调用和修复循环，整体成本可能更高；更快的 CPU 如果对应阶段只占极少时间，也未必值得溢价。这些都应由端到端记录验证。</p>
+<p>对运营者，独立执行池是否值得建设，应先观察 CPU 执行与模型推理的负载是否经常错峰、扩容需求是否不同，以及集中部署能够节省多少集成和运维工作。若任务经常长时间等待工具，CPU 核心可能不是首要约束，沙箱驻留内存、连接和恢复容量反而更重要。把这些需求量化以后，再比较具体机架与托管方案，采购讨论才有共同分母。</p>
+<p>CPU 的商业位置由此变得清楚：它承担把模型决定变成实际工作的执行能力。企业应自行掌握任务定义、验收、权限、成本口径和失败责任；运行时、模板管理与基础编排则可以集成或采购。购买托管服务时，重点应是可用性、恢复、审计和数据处理边界，而不只是每秒能创建多少环境。</p>
+<p>Helion 与 Vera CPU rack 的本届动作，让执行侧的容量规划拥有了更清晰的产品对象。企业可以开始对照自己的任务路径，评估独立执行池还是集成部署更合适，再向下选择处理器、内存、运行时和配套服务。技术路线仍应由任务结构和服务要求决定，不能从机架名称直接推出采购答案。</p>
+<p>OCP 2026 在这条线上的重要变化，是执行能力开始以开放蓝图和机架设计规格进入生态协作。下一步需要验证的，是这些形态怎样转化为稳定供应、可升级的软件栈和可承担事故责任的服务。GPU 仍决定许多推理阶段的效率，执行池则需要让工具与代码按权限完成工作；两者共同支持的有效任务数量，才接近 Agent 产品最终能够出售的产能。</p>
+<h2 id="article-section-8">技术附页</h2>
+<p>以下以公开运行时文档和沙箱供给测试，展开执行池的启动、恢复、权限和验收方法。这些实现与微基准是补充证据，不是 Helion 或 Vera 已交付能力的证明。</p>
+<h3 id="article-section-9">一 启动 暖池与暂停恢复的容量边界</h3>
+<p>沙箱启动至少包含环境准备、运行时恢复或启动、网络与策略配置，以及应用真正可用几个环节。CubeSandbox 的官方架构将控制面、节点生命周期、MicroVM、存储和出口控制分别列出，说明“创建一个环境”本身已经是一条系统调用链。[3] 一个创建 API 返回成功，是否等于工具依赖已经就绪，需要根据具体平台和测试定义确认。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-helion-vera-cpu/fig4-cubesandbox-layers.png" alt="图 4  CubeSandbox 的执行环境分层" loading="lazy" decoding="async" width="1824" height="1428" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-4e299f6328cb3143-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-4e299f6328cb3143-960.webp 960w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-4e299f6328cb3143-1440.webp 1440w, /media/articles/ocp-2026-helion-vera-cpu/fig4-cubesandbox-layers.png 1824w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 4  CubeSandbox 的执行环境分层。CubeSandbox 将控制面 节点运行时 存储和网络分开管理，创建成功与应用就绪需要分别验证。来源 CubeSandbox 官方架构文档。[3]</figcaption></figure>
+<p>暖池可以提前准备常用环境，减少请求到来后的等待，但保留环境也会占用资源。预热多少、保留多久、哪些租户可以共享基础模板，应由到达分布和隔离要求决定。对偶发长任务，常驻大量暖实例可能得不偿失；对短时高峰，暖池耗尽后的冷启动曲线可能比平时的平均值更重要。经营者需要知道，服务承诺覆盖的是暖态体验，还是包括扩容与恢复时的体验。</p>
+<p>暂停与恢复是另一种选择，却也存在容量承诺。CubeSandbox 生命周期文档把暂停后的物理资源释放与调度配额保留分开：释放更多配额可以提高密度，也可能使后续恢复因为资源不足而被拒绝。[4] 这项设计揭示了普遍问题：把环境暂存起来，只是把立即占用改成未来恢复需求，并没有让需求消失。给客户承诺随时恢复，就必须为同时唤醒保留余量。</p>
+<p>模板、镜像、依赖包和快照还会把压力传给存储。大量沙箱同时恢复时，控制面的平均 CPU 占用未必很高，但快照读取、文件系统元数据或网络策略更新可能排队。运维看板应拆开创建、就绪、首次工具执行和回收的耗时，才不会把所有等待都归咎于处理器。长会话还应验证暂停后外部连接和凭据状态，恢复进程内存不能保证外部世界没有变化。</p>
+<h3 id="article-section-10">二 出口代理和工具凭据的边界</h3>
+<p>CubeSandbox 的出口代理把域名控制、凭据注入和审计列为独立能力。[7] 这种分工对平台设计有启发：尽量让工具凭据不进入模型可读的环境，让访问范围随任务身份确定，并让越权尝试留下证据。但代理也需要高可用、策略一致性和性能预算。安全功能进入实际请求路径后，应与业务负载一起压测，不能只在验收表上确认“已经开启”。</p>
+<p>出口控制需要与任务身份保持一致。一次恢复后的任务，可能面对已经失效的凭据、变化后的外部对象或新的访问策略；恢复进程内存不代表外部权限也应原样恢复。验收应包含凭据失效、策略变更、代理不可用和越权尝试，并确认失败能够被记录、拒绝或安全重试。</p>
+<h3 id="article-section-11">三 Intel 沙箱供给微基准的测量范围</h3>
+<p>Intel 在10月8日发布的 Xeon 测试，可以作为观察执行池供给的补充，但它早于本届大会，也不是 Helion 或 Vera 的产品测试。9月进行的 CubeSandbox 创建与删除测试（create/delete），给单个沙箱配置2000 milliCPU和2000 MiB内存，逐步增加创建并发；在平均创建延迟200毫秒阈值附近，Xeon 6990E+、Xeon 6980P和EPYC 9965的并发约为313、277和246。平台的核心数、内存速率和功耗规格不同。[2]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-helion-vera-cpu/fig5-sandbox-creation-latency.jpg" alt="图 5  沙箱创建延迟与并发请求" loading="lazy" decoding="async" width="1920" height="1080" srcset="/media/articles/ocp-2026-helion-vera-cpu/image.locsic-7918ae72911a9711-640.webp 640w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-7918ae72911a9711-960.webp 960w, /media/articles/ocp-2026-helion-vera-cpu/image.locsic-7918ae72911a9711-1440.webp 1440w, /media/articles/ocp-2026-helion-vera-cpu/fig5-sandbox-creation-latency.jpg 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 5  沙箱创建延迟与并发请求。不同并发创建请求下的平均沙箱创建延迟，200毫秒为测试阈值；不代表任务p99或有效任务吞吐。来源 Intel 2026年10月8日公告，测试于9月。[2]</figcaption></figure>
+<p>创建并发衡量的是供给路径的一段能力。它不等于持续运行的 Agent 数，平均延迟也不能推出任务尾延迟达标。CubeSandbox 的 cube-bench 文档进一步说明，测试直接调用创建与删除接口；其网络策略模式等待创建 HTTP 成功，但不检查数据面的允许、拒绝或沙箱内连通性。[5] 因此，控制面性能、运行时安全和应用成功率需要分别测量，再通过同一任务链串联验证。这项测试适合帮助设计验收方法，不应替某一机架产品签署端到端性能结论。</p>
+<h3 id="article-section-12">四 运行时路线图与产品验收</h3>
+<p>产品团队可以先建立一小组代表性任务，再观察正常流量、突发流量、暖池耗尽和部分节点不可用时的表现。测试中的错误和拒绝必须进入统计，失败后是否可以安全恢复也应作为验收内容。CubeSandbox 当前公开路线图仍列有故障恢复、调度运维增强和 API 兼容性等后续工作。[8] 已有代码、可运行示例与所需生产承诺，依然要逐项对齐。</p>
+<p>采购评估应把三种证据分开：公开蓝图说明能够怎样组织系统，具体配置和支持矩阵说明可以采购什么，端到端任务测试说明这些资源能够交付什么结果。Helion 的计划可用时间不能写成现货，Vera 本届开放设计也不能直接证明所有伙伴配置已普遍交付。后续应跟踪明确的配置、软件版本、恢复能力和服务支持，而不只追踪峰值核心数。</p>
+<h2 id="article-section-13">参考资料</h2>
+<p>[1] NVIDIA OCP 2026 公告中的 Vera CPU 机架用途，2026-10-12。<br />
+<a href="https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/" target="_blank" rel="noopener noreferrer">https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/</a></p>
+<p>[2] Intel Scaling Sandboxed Agentic AI on Xeon CPUs，2026-10-08；Intel 新闻目录日期记录。测试时间为 2026 年 9 月。<br />
+<a href="https://www.intel.com/content/www/us/en/newsroom/news/data-center/scaling-sandboxed-agentic-ai-xeon-6.html" target="_blank" rel="noopener noreferrer">https://www.intel.com/content/www/us/en/newsroom/news/data-center/scaling-sandboxed-agentic-ai-xeon-6.html</a><br />
+<a href="https://www.intel.com/content/www/us/en/newsroom/home.html?filters=%5B-7300596454%2C2661798488%5D" target="_blank" rel="noopener noreferrer">https://www.intel.com/content/www/us/en/newsroom/home.html?filters=[-7300596454%2C2661798488]</a></p>
+<p>[3] CubeSandbox 架构说明，读取于 2026-10-17。<br />
+<a href="https://github.com/TencentCloud/CubeSandbox/blob/master/docs/architecture/overview.md" target="_blank" rel="noopener noreferrer">https://github.com/TencentCloud/CubeSandbox/blob/master/docs/architecture/overview.md</a></p>
+<p>[4] CubeSandbox 沙箱生命周期与暂停配额，读取于 2026-10-17。<br />
+<a href="https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/lifecycle.md" target="_blank" rel="noopener noreferrer">https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/lifecycle.md</a></p>
+<p>[5] cube-bench 官方测试说明及网络验证边界，读取于 2026-10-17。<br />
+<a href="https://github.com/TencentCloud/CubeSandbox/blob/master/examples/cube-bench/README.md" target="_blank" rel="noopener noreferrer">https://github.com/TencentCloud/CubeSandbox/blob/master/examples/cube-bench/README.md</a></p>
+<p>[6] gVisor 安全架构与保护边界，读取于 2026-10-17。<br />
+<a href="https://gvisor.dev/docs/architecture_guide/intro/" target="_blank" rel="noopener noreferrer">https://gvisor.dev/docs/architecture_guide/intro/</a></p>
+<p>[7] CubeSandbox 安全代理文档，读取于 2026-10-17。<br />
+<a href="https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/security-proxy.md" target="_blank" rel="noopener noreferrer">https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/security-proxy.md</a></p>
+<p>[8] CubeSandbox 官方公开路线图，读取于 2026-10-17；路线图内容不等于已交付能力。<br />
+<a href="https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/roadmap.md" target="_blank" rel="noopener noreferrer">https://github.com/TencentCloud/CubeSandbox/blob/master/docs/guide/roadmap.md</a></p>
+<p>[9] AMD Helion Agentic AI Compute at Rack Scale，2026-10-12。开放蓝图已宣布，计划贡献 OCP，伙伴配置开发中并计划于2026年11月可用；不等于已经获得 OCP 批准或全面现货交付。<br />
+<a href="https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale" target="_blank" rel="noopener noreferrer">https://ir.amd.com/news-events/press-releases/detail/1301/introducing-amd-helion-agentic-ai-compute-at-rack-scale</a></p>
+<p>[10] NVIDIA 在 GTC 发布 Vera CPU 与 CPU 机架，2026-03-16。用于历史基线；OCP 本届新进展为设计规格开放，不能将3月产品发布重记为10月首发。<br />
+<a href="https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai" target="_blank" rel="noopener noreferrer">https://nvidianews.nvidia.com/news/nvidia-launches-vera-cpu-purpose-built-for-agentic-ai</a></p>
+<p>[11] AMD Helion 官方产品页及机架外观图，读取于2026-10-17。图片为官方产品外观渲染，具体交付配置以伙伴方案为准。<br />
+<a href="https://www.amd.com/en/products/rackscale-solutions/helion.html" target="_blank" rel="noopener noreferrer">https://www.amd.com/en/products/rackscale-solutions/helion.html</a></p>
+<p>文中两个机架形态的比较、任务容量和采购建议为作者分析。100任务/秒、0.3核秒、2秒驻留、1GiB内存为明确假设的说明性算例。Intel 厂商测试仅支持其特定配置下的沙箱创建供给比较。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-helion-vera-cpu/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 分钟阅读</span></span>
+                <strong>AMD Helios 超节点拆解：用以太网做 Scale-Up，能不能撼动 NVLink 的城墙？</strong>
+                <em>AMD 用 Helios 机架级 AI 平台第一次在超节点尺度上正面叫板 NVIDIA。72 颗 MI455X、UALoE 以太网 scale-up、Anthropic 2GW 大单。UALoE、EthLink、NVLink 三条 scale-up 协议路线的深度对比。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 分钟阅读</span></span>
+                <strong>OCP 2026 全景分析：AI 基础设施的系统边界与产业机会</strong>
+                <em>OCP Global Summit 2026 全景分析：系统边界从芯片扩大到设施与电网，开放程度在机架、网络、供电、液冷、内存与安全各层分化。10 章拆解公开信号的成熟度边界，附录汇总重点对象与使用边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-ai-factory-power/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>38 分钟阅读</span></span>
+                <strong>OCP 2026 AI 工厂供电标准化：供电设计必须衔接扰动响应与服务恢复</strong>
+                <em>建设AI工厂，供电团队与计算团队必须先回答三个问题：设施能够容纳什么设备，电怎样送到机架，电网发生扰动后计算负载又该怎样恢复。它们分别决定建筑能否接住下一代系统、供电链能否承受更高密度，以及平台能否在异常中保持可预测的行为。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-open-networks/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>35 分钟阅读</span></span>
+                <strong>OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理</strong>
+                <em>开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/tesla-roadster-2026-analysis/"><span>上一篇</span><strong>特斯拉 Roadster 如何飞起来？吸附、喷气与空中翻身的技术拆解</strong></a><a href="/zh/thinking/ocp-2026-open-networks/"><span>下一篇</span><strong>OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">OCP</span><span class="tag">AMD</span><span class="tag">Agents</span><span class="tag">CPU</span><span class="tag">AI Infrastructure</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>OCP2026｜Helion与Vera CPU机架</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Helion 让执行与推理可以分开配置</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Vera 本届开放的是已有 CPU 机架设计</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>独立规划执行池要从完整任务路径开始</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>CPU 与内存需要分别计算容量</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>执行权限是产能承诺的一部分</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>用有效任务而不是单项峰值选择机架</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>技术附页</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>一 启动 暖池与暂停恢复的容量边界</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>二 出口代理和工具凭据的边界</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三 Intel 沙箱供给微基准的测量范围</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>四 运行时路线图与产品验收</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>参考资料</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The Agent Payment Protocol War — Locsic</title>
+  <meta name="description" content="In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The Agent Payment Protocol War — Locsic" />
+  <meta property="og:description" content="In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/agent-payment-protocol-war/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/agent-payment-protocol-war/en-fig1-timeline.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="payments" />
+  <meta property="article:tag" content="fintech" />
+  <meta property="article:tag" content="agents" />
+  <meta property="article:tag" content="Visa" />
+  <meta property="article:tag" content="Mastercard" />
+  <meta property="article:tag" content="OpenAI" />
+  <meta property="article:tag" content="stablecoins" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Agent Payment Protocol War — Locsic" />
+  <meta name="twitter:description" content="In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/agent-payment-protocol-war/en-fig1-timeline.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/agent-payment-protocol-war/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/agent-payment-protocol-war/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/agent-payment-protocol-war/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/agent-payment-protocol-war/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/agent-payment-protocol-war/"},"headline":"The Agent Payment Protocol War","description":"In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails.","image":["https://locsic.com/media/articles/agent-payment-protocol-war/en-fig1-timeline.png","https://locsic.com/media/articles/agent-payment-protocol-war/en-fig2-protocol-layers.png","https://locsic.com/media/articles/agent-payment-protocol-war/en-fig4-settlement-rails.png","https://locsic.com/media/articles/agent-payment-protocol-war/en-fig3-visa-flow.png"],"inLanguage":"en","keywords":"AI, payments, fintech, agents, Visa, Mastercard, OpenAI, stablecoins, The Future of Software, Software, Developer Tools, AI Coding","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://checkout.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/agent-payment-protocol-war/","datePublished":"2026-06-11T10:55:48.179Z","dateModified":"2026-06-11T10:55:48.179Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The Agent Payment Protocol War","item":"https://locsic.com/thinking/agent-payment-protocol-war/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/agent-payment-protocol-war/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/agent-payment-protocol-war/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/agent-payment-protocol-war/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The Agent Payment Protocol War</h1>
+        <p class="detail-summary js-detail-summary">In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails. This analysis breaks down the six protocols, Visa × OpenAI&#039;s six-step purchase flow, why layered settlement is inevitable, and five unsolved problems.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-11</span><span>Thinking</span><span>28 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="5fd1b1b69a0a3238e813a4ce88b2b04d4ac7109eec5700e2e5f5412c0073a9e7"><h2 id="article-section-1">The Agent Payment Protocol War: When AI Starts Spending Money</h2>
+<blockquote>
+<p>Draft v2 | 2026-06-11</p>
+</blockquote>
+<hr />
+<p>June 10, 2026. San Francisco.</p>
+<p>Visa announced a strategic partnership with OpenAI at its Payments Forum, embedding the world's largest payment network into ChatGPT and enabling AI agents to initiate online payments on behalf of users. Hours later, Mastercard launched Agent Pay for Machines, recording agent permissions on the Polygon, Solana, and Base blockchains, aimed at machine-to-machine microtransactions.</p>
+<p>The two largest global payment networks chose the same day to show their cards. AI Weekly's assessment was blunt: "Both sides had each other's timeline intelligence. The race for credentialing, fraud, and identity standards in agent commerce is fully underway."</p>
+<p>This article answers one question: over the past 18 months, agent payments went from zero to six major protocols standing side by side. What happened? Who is solving what? Who is grabbing territory? And what remains unsolved?</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agent-payment-protocol-war/en-fig1-timeline.png" alt="Agent 支付 18 个月时间线" loading="lazy" decoding="async" width="2040" height="1436" srcset="/media/articles/agent-payment-protocol-war/image.locsic-f3cfec90037adc5e-640.webp 640w, /media/articles/agent-payment-protocol-war/image.locsic-f3cfec90037adc5e-960.webp 960w, /media/articles/agent-payment-protocol-war/image.locsic-f3cfec90037adc5e-1440.webp 1440w, /media/articles/agent-payment-protocol-war/en-fig1-timeline.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Agent 支付 18 个月时间线</figcaption></figure>
+<h2 id="article-section-2">Chapter 1: AI Companies Move First</h2>
+<h3 id="article-section-3">Operator: The First Attempt</h3>
+<p>In January 2025, OpenAI released Operator, an AI agent embedded within ChatGPT. It could browse the web for users, select products, fill in forms, and place orders. This was the first time an agent attempted "buying things" inside a consumer-grade AI product.</p>
+<p>The payment flow, however, was crude. Operator completed payments by simulating human clicks: filling in credit card numbers, clicking "Submit Order," handling CAPTCHAs. At its core, it was an automation script operating a browser — not real agent payment. The user experience was also rough: the agent could stall at the final step, requiring a human to take over.</p>
+<p>Operator proved one thing: agents can handle the first half of the shopping flow (search, compare, decide) but get stuck at the last step. That step isn't just a technical question of "how to pay" — it's a question of trust. How does a merchant know this request comes from a legitimate AI agent, not a scraper or attacker? How does a bank know the user actually authorized the transaction?</p>
+<p>AI companies realized that payment isn't a "feature." It's the prerequisite for agents to evolve from conversational tools into economic actors. Without payment capability, agents will always stop at "helping you choose" and never reach "helping you buy."</p>
+<h3 id="article-section-4">ACP: The First Agent Commerce Protocol</h3>
+<p>OpenAI and Stripe moved earliest.</p>
+<p>In September 2025, the two jointly launched two things: the Agentic Commerce Protocol (ACP) and the Instant Checkout product.</p>
+<p>ACP is an open standard designed to connect buyers, AI agents, and merchants to complete a full purchase flow. Its core technology is the Shared Payment Token (SPT): a one-time payment token created by Stripe, bound to a specific merchant and exact amount, with a time limit that causes it to expire automatically. ChatGPT passes the SPT to the merchant via API, and the merchant can choose to accept or decline.</p>
+<p>There's a design choice here that's easy to overlook: merchants have veto power. The agent doesn't "charge you" — it "places an order for you, and the merchant decides whether to accept it." This design reduces the risk of agents overstepping their authority, but it also means merchants need additional integration work.</p>
+<p>ACP's code is open-sourced on GitHub (Apache 2.0), jointly maintained by OpenAI, Stripe, and Meta. Stripe's documentation shows that ACP's Delegated Payment Spec supports two token formats: original card numbers (fpan) and network tokens (network_token). Direct integration is limited to PCI DSS Level 1 merchants or payment processors.</p>
+<p>Shopify automatically enabled ACP support for its 1 million+ merchants through Stripe. This is the largest merchant coverage of any agent commerce protocol to date.</p>
+<p>Instant Checkout was ACP's first consumer-grade product. It charged merchants a 4% processing fee.</p>
+<p>Six months later (March 2026), OpenAI discontinued Instant Checkout. The 4% rate was untenable in the payments industry: standard credit card interchange fees run about 1.5–3%, and Stripe's own standard rate is 2.9% + $0.30. Instant Checkout layered an AI surcharge on top of existing payment costs, and merchants weren't willing to pay more for the agent channel than for a regular one.</p>
+<p>Instant Checkout's failure is an important industry lesson: agent payment can't simply add cost on top of the existing payment stack. AI companies either need to find cheaper settlement paths or convince payment networks to lower rates for agent channels. The Visa × OpenAI partnership clearly chose the latter approach.</p>
+<h3 id="article-section-5">AP2 and MCP: Google and Anthropic Take Different Paths</h3>
+<p>On September 16, 2025, Google joined 60+ organizations in releasing AP2 (Agent Payments Protocol). AP2 isn't a complete payment scheme — it's a cryptographic signing authorization framework: token delegation, authorization constraints, cryptographic authorization. Supporters include PayPal, Coinbase, Mastercard, American Express, Adobe, and Alibaba.</p>
+<p>AP2's positioning is "payment-agnostic." It doesn't care whether the underlying settlement goes through cards or chains; it only handles the security and verifiability of authorization. This is a smart position: Google doesn't operate a payment network (Google Pay's market share is far behind Visa/Mastercard), but it has technical strengths in identity and authorization layers. AP2 can serve as an extension layer for both A2A and MCP.</p>
+<p>The A2A (Agent-to-Agent) protocol, released the same day, addresses agent discovery and inter-agent communication. Google's strategy is clear: don't fight for the settlement layer — own the middleware for authorization and communication. The 60+ organization coalition signals that Google is building a "platform," not a "product."</p>
+<p>Anthropic took a third path. MCP (Model Context Protocol) tackles the problem of integration complexity: before MCP, connecting 10 agents to 100 data sources required 1,000 custom integrations. MCP's middleware layer reduced that to 110. In September 2025, Visa built on MCP by launching the Visa MCP Server, giving agents standardized access to Visa's payment infrastructure. In December 2025, Anthropic donated MCP to the Linux Foundation's Agentic AI Foundation, co-founded with Block and OpenAI.</p>
+<p>MCP doesn't directly handle payments, but it's the "plumbing" of the agent payment ecosystem. Without a standardized integration layer, agents need custom code for every payment network.</p>
+<h3 id="article-section-6">Characteristics of This Phase</h3>
+<p>The defining feature of Q4 2024 through Q3 2025: AI companies drove protocol design, while payment networks prepared technically but hadn't yet made their moves.</p>
+<p>Three key judgments:</p>
+<p>First, AI companies were in a bigger hurry than payment networks. OpenAI had 900 million weekly active users but no payment capability — a critical gap in closing the commercial loop for agent products. Payment networks weren't in a rush: whether the buyer is an agent or a human, settlement ultimately flows through cards or chains. Visa and Mastercard's infrastructure already exists.</p>
+<p>Second, Instant Checkout's failure demonstrated that agent payment can't add cost on top of existing payment economics. This directly shaped the subsequent Visa × OpenAI partnership model.</p>
+<p>Third, protocol design was stratifying. ACP handles the transaction flow, AP2 handles authorization security, MCP handles integration connectivity — each layer has a different dominant player. This layered structure became even more pronounced once payment networks entered the fray.</p>
+<h2 id="article-section-7">Chapter 2: Payment Networks Show Their Cards</h2>
+<p>In spring 2025, Visa and Mastercard both began building agent payment infrastructure. But the dense cluster of launches came in the fall, tracking the AI companies' cadence.</p>
+<h3 id="article-section-8">Visa: Identity First</h3>
+<p>Visa launched its Intelligent Commerce initiative in April 2025. The scope went beyond "agent payments" — it aimed to build an entire commercial infrastructure for the AI era.</p>
+<p>But the first problem Visa chose to solve wasn't "how to pay." It was "who is paying."</p>
+<p>In October 2025, Visa released TAP (Trusted Agent Protocol). TAP addresses three prerequisite questions:</p>
+<p><strong>Signal Agent Intent</strong>: The agent declares its purchase intent to the merchant. In traditional e-commerce, this signal is a human clicking "Buy"; in an agent scenario, a machine-readable purchase intent declaration is needed.</p>
+<p><strong>Recognize Consumer</strong>: The merchant identifies the real consumer behind the agent. When an agent initiates a transaction, the merchant doesn't see "some AI buying something" — they see "User Zhang, via Agent A, is purchasing this item."</p>
+<p><strong>Transmit Payment Credentials</strong>: Payment credentials are transmitted securely. The credentials don't expose the user's actual card number but are transmitted via tokenization.</p>
+<p>TAP is live on the Visa Developer Center and GitHub. Supporting partners include Microsoft, Nuvei, Shopify, Stripe, and Worldpay. Visa has publicly stated that TAP aligns with ACP and Coinbase's x402 standard. This means TAP isn't meant to replace ACP — it adds an identity verification layer before ACP.</p>
+<p>Visa's Chief Product and Strategy Officer Jack Forestall said something worth noting at the launch: "AI will transform commerce more profoundly than the internet or mobile technology ever did." He placed agent payments on the same historical arc as the internet and mobile payments — not an incremental improvement, but a paradigm shift.</p>
+<h3 id="article-section-9">Mastercard: Token Extension</h3>
+<p>Mastercard's Agent Suite, released the same month, took a different technical approach.</p>
+<p>The core was an expansion of MDES (Mastercard Digital Enablement Service) tokenization capabilities. MDES is the tokenization infrastructure underpinning Apple Pay and Google Pay: when you add a card to Apple Pay, MDES creates a device-level token that replaces the real card number. For agent scenarios, MDES creates an Agentic Token, bound to a specific agent, specific merchant scope, and specific consent policy.</p>
+<p>The key advantage of this design is reusing an established security model. Apple Pay's tokenization has been validated across billions of transactions; consumers and merchants are both familiar with the mechanism. Agents simply add a new token type.</p>
+<p>In March 2026, Mastercard acquired crypto payment infrastructure company BVNK for approximately $1.8 billion. The acquisition's signaling value outweighed its technical significance. BVNK provides stablecoin payments and enterprise-grade crypto infrastructure. Mastercard wasn't just buying a tech team — it was buying an on-chain settlement pipeline.</p>
+<p>Forbes later commented: "If incumbents were confident the agent economy would stay on the card rail, they wouldn't be spending billions on stablecoin plumbing. That's a signal: payment networks are double-heading their bets."</p>
+<h3 id="article-section-10">PayPal: Sides with OpenAI</h3>
+<p>On October 28, 2025, PayPal announced adoption of ACP, connecting its global merchant network to ChatGPT. Tens of millions of PayPal merchants' products could be discovered and purchased through ChatGPT. PayPal manages merchant routing, payment verification, and orchestration. Simultaneously, PayPal expanded its internal ChatGPT Enterprise usage to 24,000+ employees.</p>
+<p>PayPal's choice reveals something: in a landscape where ACP, AP2, and TAP coexist, the largest payment platform chose OpenAI's protocol. This isn't a technical judgment — it's a commercial one. Accessing ChatGPT's 900 million weekly active users has more immediate value than joining some "neutral" protocol.</p>
+<h3 id="article-section-11">The Landscape by End of 2025</h3>
+<p>By the end of 2025, the agent payment landscape had largely taken shape. Six major protocols coexisted, each solving problems at different layers. But "coexistence" doesn't mean "peace." Every protocol carries ecosystem lock-in intent:</p>
+<ul>
+<li>MCP becoming a Linux Foundation standard gives Anthropic a first-mover advantage at the integration layer.</li>
+<li>ACP's million-merchant Shopify coverage gives OpenAI a moat at the transaction flow layer.</li>
+<li>TAP and Agent Pay give Visa and Mastercard leverage at the identity and token layer.</li>
+<li>AP2's 60+ organization support gives Google a broad coalition at the authorization layer.</li>
+</ul>
+<p>Technically complementary, commercially competitive. The question of who becomes the "settlement layer" for the agent economy remains unanswered.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agent-payment-protocol-war/en-fig2-protocol-layers.png" alt="六大 Agent 支付协议分层" loading="lazy" decoding="async" width="2040" height="1656" srcset="/media/articles/agent-payment-protocol-war/image.locsic-ec9cda631feddb5c-640.webp 640w, /media/articles/agent-payment-protocol-war/image.locsic-ec9cda631feddb5c-960.webp 960w, /media/articles/agent-payment-protocol-war/image.locsic-ec9cda631feddb5c-1440.webp 1440w, /media/articles/agent-payment-protocol-war/en-fig2-protocol-layers.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>六大 Agent 支付协议分层</figcaption></figure>
+<h2 id="article-section-12">Chapter 3: Where the Six Protocols Fit</h2>
+<p>The key to understanding these six protocols is identifying which layer of the Agent payment flow each one occupies. A single Agent payment traverses at least five layers: identity (who is initiating the transaction), authorization (how the user controls the Agent), integration (how the Agent connects to payment systems), communication (how Agents coordinate with each other), and payment execution (how the money moves).</p>
+<p><strong>Identity layer: TAP (Visa).</strong> Agent registration, identity attestation, and signal传递. Visa's design philosophy is to focus on verifying "who the actor is" rather than reinventing the payment interface. TAP complements Cloudflare's HTTP Message Signatures proposal: TAP handles Agent identity in payment scenarios, while Cloudflare covers the broader spectrum of Agent request verification.</p>
+<p><strong>Authorization layer: AP2 (Google).</strong> Cryptographic signing for authorization, in a payment-agnostic framework. AP2's cryptographic mandates can serve as extensions to both A2A and MCP. PayPal, Coinbase, Mastercard, American Express, Adobe, and Alibaba have all joined AP2.</p>
+<p><strong>Transaction flow layer: ACP (OpenAI + Stripe).</strong> The end-to-end flow from product search to cart, checkout, and order confirmation. Shared Payment Token is the first implementation compatible with ACP's delegated payment specification. Shopify's 1M+ merchants currently form the largest Agent commerce network.</p>
+<p><strong>Integration layer: MCP (Anthropic → Linux Foundation).</strong> Standardizing how Agents connect to any data source or tool. The Visa MCP Server is the largest MCP integration case in payments. MCP reduces integration complexity from N×M to N+M.</p>
+<p><strong>Communication layer: A2A (Google).</strong> Agent discovery and collaboration. Complementary to AP2, it addresses inter-Agent discovery and task delegation.</p>
+<p><strong>Payment framework layer: Agent Pay (Mastercard).</strong> Agentic Token + MDES extension, consistent with existing mobile payment tokenization.</p>
+<p>Production-grade Agent commerce flows will use 2–3 protocols simultaneously. A typical stack might be: MCP for integration, TAP for identity, AP2 for authorization, and ACP for transaction flow. Both Visa and Mastercard have publicly stated that their protocols "align" with other standards—TAP aligns with ACP and x402, while Agent Pay is compatible with AP2.</p>
+<p>But how long will this "alignment" hold? When Agent transaction volume reaches PayPal's projected "25% of e-commerce spending by 2030," every dominant player behind these protocols will have an incentive to slide from "complementary" toward "lock-in."</p>
+<h2 id="article-section-13">Chapter 4: Three Core Technical Challenges</h2>
+<p>Protocols are proliferating rapidly, yet three fundamental technical problems remain far from solved. These are not engineering optimization issues—they are foundational questions that Agent payments, as infrastructure, must answer.</p>
+<h3 id="article-section-14">Challenge 1: Who Is Paying?</h3>
+<p>An Agent initiates a transaction. The signal the merchant receives is "this Agent wants to buy this item." But an Agent is not a legal entity: it has no bank account, no credit history, no legal standing. The human behind it is the actual payer, yet the legal definition of the authorization chain between user and Agent remains unsettled.</p>
+<p>Visa TAP's approach is a "Know Your Agent" process. The Agent registers with Visa to obtain credentials; the user completes cardholder verification via Passkey or OTP; Visa generates a scoped token bound to that specific Agent and transaction context. This token can only be used within the authorized scope. The critical design property: a compromised Agent does not cascade damage to the user's card. Each Agent has an independent token—revoking the compromised Agent's token does not require reissuing the card.</p>
+<p>Cloudflare proposes a different approach: HTTP Message Signatures. Every HTTP request from an Agent carries an Ed25519 cryptographic signature containing <code>@authority</code>, <code>@path</code>, a timestamp, a public key ID, and other fields. Merchants can verify that the request genuinely originates from a registered Agent, not a forgery. This is not a payment-specific scheme—it is broader Agent identity infrastructure. Cloudflare Chief Strategy Officer Stephanie Cohen frames it this way: "The internet was built for human interaction, but the infrastructure of the future must be built for autonomous interaction."</p>
+<p>Both approaches, however, assume the existence of an "Agent registry"—and that this registry is trustworthy. Who operates it? Who guarantees that registration data isn't forged? In cross-border Agent transactions, which jurisdiction does the registry fall under? There are no industry standards or regulatory frameworks for this yet.</p>
+<p>A more fundamental question: should Agents have some form of "legal identity"? If an Agent can autonomously make purchasing decisions, does it need some kind of agency certificate? This is analogous to corporate legal agents: a company is not a "person," but the law grants it contracting capacity. Do Agents require a similar institutional arrangement?</p>
+<h3 id="article-section-15">Challenge 2: How Does the User Control the Agent?</h3>
+<p>Visa's Payment Instructions API describes a mechanism called a "digital handshake."</p>
+<p>The flow works as follows: when an Agent prepares a purchase, it first presents a summary to the user (product, price, merchant). After the user confirms, Visa records the purchase parameters (who bought what, when, for how much) as a signed record. This signed record functions as the Agent's "permission slip"—if a dispute arises, there is an authoritative log to trace back to.</p>
+<p>Users can set control parameters: spending limits (per-transaction caps), merchant category restrictions (only certain types of merchants), and approval thresholds (manual approval required above a certain amount). Visa's official statement: "Transactions operate inside guardrails that the consumer or business sets: spending limits, required approval thresholds, and other permission layers that keep the buyer in command even when an agent is executing the work."</p>
+<p>But there is a critical design choice here: in Visa's liability model, <strong>fraud liability remains with the merchant</strong>. If an Agent makes an unauthorized purchase, the merchant may have to absorb the chargeback cost.</p>
+<p>This is consistent with traditional credit card fraud liability allocation: in most markets, if a cardholder claims "I didn't authorize this transaction," the issuing bank processes a chargeback and the merchant bears the loss. But in Agent scenarios, the boundary of "unauthorized" is far blurrier. In traditional transactions, "that wasn't me swiping the card" is a relatively clear-cut judgment. In Agent transactions, "my Agent did make the purchase, but I disagree with what it bought"—is that an Agent execution error or buyer's remorse?</p>
+<p>Mastercard Chief Digital Officer Pablo Fourez poses three core questions: "How does a merchant distinguish a legitimate AI Agent from a malicious bot? How does it know the consumer authorized the Agent to make this purchase? How does it confirm the Agent correctly executed the consumer's instructions?"</p>
+<p>There are no standard answers to these three questions yet. Both Visa's and Mastercard's solutions share the premise that "the technology can do it, but ecosystem participation is required": merchants need to integrate TAP or Agent Pay to verify Agent identity, issuers need to update risk models to handle Agent transactions, and consumers need to learn new authorization interfaces.</p>
+<p>The banking concerns cited by AP are more blunt: "Allowing AI agents to buy products on behalf of a consumer raises concerns for both banks and retailers. A customer could overspend, or the agent buys the wrong item, or the customer claims they did not authorize that transaction. Banks have been concerned about potential fraud claims."</p>
+<p>In the short term, placing fraud risk on merchants is workable: merchants are willing to accept the risk to access ChatGPT's 900 million weekly active users. In the long term, if Agent transaction volume grows to the level PayPal projects (25% of e-commerce spending), the fraud cost borne by merchants will become impossible to ignore. The payments industry may need an entirely new liability-sharing model.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agent-payment-protocol-war/en-fig4-settlement-rails.png" alt="结算轨道对比：卡轨道 vs 稳定币轨道" loading="lazy" decoding="async" width="2040" height="1350" srcset="/media/articles/agent-payment-protocol-war/image.locsic-b21a3c69915136a4-640.webp 640w, /media/articles/agent-payment-protocol-war/image.locsic-b21a3c69915136a4-960.webp 960w, /media/articles/agent-payment-protocol-war/image.locsic-b21a3c69915136a4-1440.webp 1440w, /media/articles/agent-payment-protocol-war/en-fig4-settlement-rails.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>结算轨道对比：卡轨道 vs 稳定币轨道</figcaption></figure>
+<h3 id="article-section-16">Challenge 3: Card Rails or Blockchain Rails?</h3>
+<p>The cost structure of traditional card rails is fundamentally mismatched to the extreme scenarios of Agent transactions.</p>
+<p>Consider the math: a $0.05 API call. Card transaction fees run approximately $0.50–$0.80 + 1.5–3.5% interchange. This means a 5-cent transaction could incur 55 cents in payment costs—the payment cost is 11 times the transaction amount. ACH takes 1–3 business days to settle. Wire transfers only operate during banking hours.</p>
+<p>This is not a matter of "slightly expensive"—the entire cost structure is inapplicable to microtransactions and machine-to-machine commerce. A key scenario in the Agent economy is API inter-calling: Agent A invokes Agent B's inference service, billed per token, where each transaction might be worth a fraction of a cent. These transactions simply cannot run on card rails.</p>
+<p>Stablecoin rails have structural advantages in these scenarios: on-chain settlement completes in seconds (Polygon achieves roughly 5-second finality), fees are a fraction of a cent, operations are 24/7, and smart contract programmability supports conditional payments and automated compliance. Coinbase's x402 protocol (an HTTP-native payment protocol) has already processed over 15.5 million Agent payments, 95% settled through Polygon.</p>
+<p>But stablecoin rails lack consumer protection. Card transactions come with chargeback mechanisms, zero-liability policies, and dispute resolution processes. On-chain transactions, once confirmed, are nearly irreversible. For consumer Agent shopping, the consumer protections of card rails are irreplaceable.</p>
+<p>The 2026 reality is <strong>layered settlement</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Rail</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Consumer Agent shopping</td>
+<td>Card rails</td>
+<td>Consumer protection, dispute resolution, chargeback</td>
+</tr>
+<tr>
+<td>Machine-to-machine microtransactions</td>
+<td>Stablecoin rails</td>
+<td>Low cost, high speed, 24/7, micro-payment economics</td>
+</tr>
+<tr>
+<td>Enterprise B2B</td>
+<td>Hybrid architecture</td>
+<td>Selection based on amount and urgency</td>
+</tr>
+<tr>
+<td>API inter-calling (Agent calling Agent)</td>
+<td>Stablecoin rails</td>
+<td>Sub-cent scale; card rails infeasible</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both Visa and Mastercard are making dual bets. Visa's stablecoin settlement pilot reached a $7 billion annualized run rate in April 2026, up 50% quarter-over-quarter, covering 9 blockchains, 130+ stablecoin-linked card programs, and 50+ countries. Mastercard's AP4M directly supports settlement on Polygon, Solana, and Base. Mastercard also acquired BVNK for $1.8 billion in March 2026.</p>
+<p>Forbes nails the strategic calculation: "The payment networks have concluded that the safest position is to be the toll booth on every rail—both their own card rails and the stablecoin rails. That is a signal. If they were confident the Agent economy would stay on card rails, they wouldn't be spending billions buying stablecoin infrastructure."</p>
+<p>Stablecoin supply exceeded $230 billion in Q1 2026. This is not crypto speculation—it is the maturation of an alternative settlement infrastructure.</p>
+<h2 id="article-section-17">Chapter 5: June 10, 2026 — Two Directions</h2>
+<p>Returning to the two launches on that day. They are not targeting the same market, or even the same category of "payer."</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/agent-payment-protocol-war/en-fig3-visa-flow.png" alt="Visa × OpenAI 购买流程" loading="lazy" decoding="async" width="2040" height="1488" srcset="/media/articles/agent-payment-protocol-war/image.locsic-f006879115985f61-640.webp 640w, /media/articles/agent-payment-protocol-war/image.locsic-f006879115985f61-960.webp 960w, /media/articles/agent-payment-protocol-war/image.locsic-f006879115985f61-1440.webp 1440w, /media/articles/agent-payment-protocol-war/en-fig3-visa-flow.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Visa × OpenAI 购买流程</figcaption></figure>
+<h3 id="article-section-18">Visa × OpenAI: Letting ChatGPT Swipe Your Card</h3>
+<p>The technical stack behind this collaboration runs deeper than any prior Agent payment scheme.</p>
+<p><strong>Visa Intelligent Commerce's five APIs:</strong></p>
+<ol>
+<li>Tokenization &amp; Authentication API: Payment token issuance and lifecycle management, cardholder identity verification, Passkey management.</li>
+<li>Payment Instructions API: User intent registration, payment credential acquisition, purchase result submission.</li>
+<li>Payment Signals API: Transaction signal sharing for dispute resolution.</li>
+<li>Personalization API: Personalized recommendations based on spending data (with user consent).</li>
+<li>MCP Server: Standard protocol interface connecting AI Agents to Visa's payment infrastructure.</li>
+</ol>
+<p>On the Visa Acceptance Platform, these APIs are exposed as concrete REST endpoints: <code>POST /acp/v1/tokens</code> (card registration), <code>POST /acp/v1/instructions</code> (initiate purchase intent), <code>PUT /acp/v1/instructions/{instructionID}</code> (update intent), <code>POST /acp/v1/instructions/{instructionID}/cancel</code> (cancel), <code>POST /acp/v1/instructions/{instructionID}/credentials</code> (retrieve payment credentials), <code>POST /acp/v1/events</code> (confirm transaction event).</p>
+<p>A complete purchase flow looks like this:</p>
+<p><strong>Step 1: Card registration.</strong> The user loads a Visa card inside ChatGPT. <code>POST /acp/v1/tokens</code> creates tokenized credentials. The real card number is never stored in OpenAI's systems; Visa generates a network token in its place.</p>
+<p><strong>Step 2: Agent prepares the purchase.</strong> The Agent searches for products, compares prices, selects an option, and presents a purchase summary to the user. The user confirms.</p>
+<p><strong>Step 3: Digital handshake.</strong> <code>POST /acp/v1/instructions</code> records the user-confirmed purchase parameters (product, price, merchant) and generates a signed record. This record proves the AI received user authorization.</p>
+<p><strong>Step 4: Retrieve payment credentials.</strong> <code>POST /acp/v1/instructions/{instructionID}/credentials</code> obtains tokenized payment credentials. The credentials are bound to a specific Agent and transaction context and cannot be reused by another Agent or for another transaction.</p>
+<p><strong>Step 5: Submit to merchant.</strong> The Agent presents the credentials to the merchant. The merchant can accept or decline.</p>
+<p><strong>Step 6: Confirm event.</strong> <code>POST /acp/v1/events</code> confirms the transaction is complete.</p>
+<p>Visa emphasizes a key security design: a compromised Agent does not cascade damage to the user's card. Each Agent gets an independent scoped token; if an Agent is hijacked, only that token needs to be revoked. Users can view and manage all registered Agents within Visa's system.</p>
+<p>Visa's choice of OpenAI as the launch partner is straightforward: ChatGPT has 900 million weekly active users (the world's largest AI platform), OpenAI already ships two Agent products — Operator and Codex — and the ACP protocol is ready. This is not an exclusive tie-up. Visa Intelligent Commerce partners include Anthropic, Microsoft, Samsung, Stripe, Mistral, and Perplexity. But OpenAI gets the deepest integration: only OpenAI earned a dedicated joint announcement on Visa's official blog.</p>
+<p>One scenario worth watching is Codex. Visa and OpenAI explicitly stated they will explore embedding payment capabilities into Codex: "Beyond agentic commerce, Visa and OpenAI intend to explore embedding payment primitives and trusted agent identity signals into developer-focused experiences powered by Codex." This opens a B2B on-ramp into the Agent economy: Codex Agents could autonomously purchase inference, API services, or other developer tools within user-defined bounds. Codex has surpassed 3 million users (as of April 2026), and these 3 million developers could be the first B2B adopters of Agent payments.</p>
+<p>The comparison with Instant Checkout matters. Instant Checkout charged merchants 4%; the Visa collaboration works differently. Users bind their Visa card directly to ChatGPT, settlement runs over the standard Visa network, and merchants do not pay an extra surcharge for the Agent channel. This is a direct product of the Instant Checkout lesson.</p>
+<h3 id="article-section-19">Mastercard Agent Pay for Machines: Spare Change Between Machines</h3>
+<p>AP4M operates on entirely different design assumptions than Visa × OpenAI.</p>
+<p>It targets not consumer shopping but high-frequency, low-latency, low-value machine-to-machine transactions. An Agent calls an API, purchases data, rents compute, pays per token — each transaction possibly worth a fraction of a cent.</p>
+<p>The core architectural difference lies in the settlement layer. AP4M's Agent permissions and credentials are recorded on the Polygon, Solana, and Base blockchains, not on Mastercard's card network. Settlement happens on-chain, supporting microtransactions down to fractions of a cent.</p>
+<p>Mastercard Chief Product Officer Jorn Lambert's description precisely defines this market: "Agent Pay for Machines will create the conditions for a superbloom of AI business models. Machine payments can make it possible for services to be bought and sold among agents at fundamentally different scales than payments today — very high volumes, very small values, very fast and at extremely low latency."</p>
+<p>The choice of "superbloom of AI business models" is deliberate. Lambert is saying: once micro-payment infrastructure is in place, a large number of previously infeasible AI business models will emerge. Billing per API call, per inference token, per data fragment — these models are cost-prohibitive on card rails but viable on-chain.</p>
+<p>The 31+ partners include Stripe, Coinbase, Cloudflare, Adyen, <a href="http://Checkout.com" target="_blank" rel="noopener noreferrer">Checkout.com</a>, Ant International, Aave Labs, Alchemy, Anchorage Digital, MoonPay, Nevermined, OKX, Polygon, Ripple, and the Solana Foundation. The list mixes traditional payment processors, crypto infrastructure companies, and blockchain foundations.</p>
+<p>Mastercard's Agentic Token in AP4M works as follows: MDES binds tokenized card credentials to a specific Agent, a specific merchant scope, and specific consent policies. Unlike the consumer scenario, however, AP4M's Agent Token is stored on the Agent side rather than on Mastercard's servers. This design choice supports always-on inter-machine transactions.</p>
+<h3 id="article-section-20">Two Directions, One Signal</h3>
+<p>Placing both launches side by side:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Visa × OpenAI</th>
+<th>Mastercard AP4M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Target scenario</td>
+<td>Consumer Agent shopping</td>
+<td>Machine-to-machine microtransactions</td>
+</tr>
+<tr>
+<td>Settlement rail</td>
+<td>Visa card network</td>
+<td>Polygon/Solana/Base blockchains</td>
+</tr>
+<tr>
+<td>Agent credential storage</td>
+<td>Visa servers</td>
+<td>Agent side</td>
+</tr>
+<tr>
+<td>AI partners</td>
+<td>OpenAI (deep integration) + Anthropic/Microsoft/Samsung and others</td>
+<td>Microsoft/IBM/Braintree</td>
+</tr>
+<tr>
+<td>Transaction profile</td>
+<td>Low-to-mid frequency, mid-to-high value</td>
+<td>High frequency, low latency, low value</td>
+</tr>
+<tr>
+<td>Consumer protection</td>
+<td>Standard card transaction protections</td>
+<td>On-chain settlement, irreversible</td>
+</tr>
+<tr>
+<td>Stablecoin support</td>
+<td>In pilot ($7 billion annualized)</td>
+<td>Native support</td>
+</tr>
+</tbody>
+</table></div>
+<p>This is not a question of "who wins." The two payment giants are each betting on a different layer of the Agent economy: the consumer layer and the machine layer. The consumer layer requires protection, identity verification, and dispute resolution — the trust infrastructure of card rails is irreplaceable here. The machine layer demands speed, low cost, and 24/7 availability — on-chain settlement has a structural advantage.</p>
+<p>But there is an implicit competition: whoever defines the standard first owns the "toll booth" of the Agent economy. Visa is defining the consumer-side standard through OpenAI's 900 million users; Mastercard is defining the machine-side standard through the blockchain ecosystem. In the long run, the two layers may need to interoperate. Consumer Agents may also need to call on machine Agent services (for instance, when an Agent books a flight and needs to invoke the airline's Agent API), and at that point the two standards must connect.</p>
+<h2 id="article-section-21">Chapter 6: The Foundation Isn't Finished</h2>
+<p>Agent payment infrastructure went from zero to six competing protocols in 18 months — an unprecedented pace. But the foundation is far from complete. Five issues must be resolved before Agent transaction volumes can grow significantly.</p>
+<h3 id="article-section-22">Fraud Liability Remains Unresolved</h3>
+<p>Visa places fraud risk on the merchant. This works in the short term but is unsustainable in the long run.</p>
+<p>In traditional credit card fraud, "I didn't make this charge" is a relatively clear-cut claim. In Agent transactions, the line between "my Agent did buy it, but bought the wrong thing" and "my Agent bought it, and now I regret it" is blurrier. The Agent holds a signed record proving user authorization, but when the user "authorized A but the Agent bought B" — who bears responsibility for that execution gap?</p>
+<p>An IMF analysis piece in 2026 proposed a direction: tokenization could replace not just card numbers but also tokenize multiple trust signals throughout the transaction process — the user's authorization parameters, the Agent's identity and permission scope, the transaction's timestamp and context. These tokenized signals create a replayable audit trail. But the IMF also acknowledges this solves "traceability," not "liability allocation."</p>
+<p>A plausible direction is a new insurance/risk-sharing model: payment networks or insurers offer "Agent transaction insurance," with merchants paying premiums to transfer fraud risk. But this requires a pricing model, which requires historical data, and Agent transactions currently lack sufficient history.</p>
+<h3 id="article-section-23">China Is a Blank Spot</h3>
+<p>Visa's coverage in China is limited. Neither Alipay nor WeChat Pay has publicly announced an Agent payment scheme.</p>
+<p>China has the world's largest mobile payment infrastructure (Alipay and WeChat Pay combined exceed 1 billion users) and the most mature QR-code payment ecosystem. But Agent payments don't need "scan a code" — they need "delegation": the user authorizes an Agent to complete payments autonomously within a defined scope, without scanning a code to confirm each time. The trust models of the two systems are fundamentally different.</p>
+<p>China's regulatory environment adds another layer of specificity. The payments industry is tightly regulated (payment licenses, cross-border restrictions, data localization). If Agent payments involve cross-border transactions — a Chinese user's Agent purchasing from an overseas merchant, for instance — additional compliance arrangements are needed.</p>
+<p>But China is also one of the fastest-moving markets for AI Agents. Baidu's ERNIE, Alibaba's Tongyi, and ByteDance's Doubao all have Agent products. If a Chinese Agent payment scheme emerges, it will most likely follow the "Alipay/WeChat Pay + domestic AI Agent" route, forming an ecosystem independent of Visa/Mastercard.</p>
+<h3 id="article-section-24">Standard Fragmentation</h3>
+<p>Six protocols coexist; interoperability relies on "alignment" statements rather than a unified standard.</p>
+<p>MCP is a Linux Foundation standard, ACP is a GitHub open-source project, AP2 is Google-led, TAP is Visa-proprietary, and Agent Pay is Mastercard-proprietary. In the short term, complementarity is an advantage — Agents can compose protocols from different layers as needed. In the long term, it could become a source of fragmentation: if Visa's TAP and Mastercard's Agent Pay use incompatible Agent identity authentication, merchants must implement two separate integrations.</p>
+<p>Historically, standard unification in the payments industry has required a catalytic event. The global rollout of EMV chip standards took 20 years. NFC payment interoperability remains incomplete (Apple Pay still doesn't support non-Apple devices in some markets). Agent payment standardization could be faster (technology moves faster now, and Google/AP2 is already building a cross-protocol authorization layer), but it could also be slower (more stakeholders are involved: AI companies, payment networks, crypto infrastructure, regulators).</p>
+<h3 id="article-section-25">Regulatory Vacuum</h3>
+<p>No major economy's financial regulator has issued specific rules for Agent payments.</p>
+<p>The EU's AI Act covers model safety but not Agent transactions. The US financial regulatory framework is still at the level of "AI-generated financial advice" and has not touched "AI autonomously executing financial transactions." The UK FCA's AI sandbox remains in the research phase.</p>
+<p>Until regulation lands, all Agent payment schemes are operating in a gray zone. Visa and Mastercard have the compliance capacity to manage this risk, but smaller payment processors and crypto infrastructure companies may not.</p>
+<p>The regulatory vacuum also means a consumer protection vacuum. If an Agent spends beyond its authority, what legal framework can a consumer rely on to make a claim? Chargeback mechanisms are an industry rule of the card networks, not a law. Do Agent transactions fall under the same rules? What about cross-border Agent transactions?</p>
+<h3 id="article-section-26">The "Root Certificate" Problem of Agent Identity</h3>
+<p>All Agent identity schemes — TAP, Cloudflare's HTTP Message Signatures, MCP's Agent registration — depend on a trusted registry. This registry is the "root certificate" of Agent identity: all chains of trust ultimately anchor here.</p>
+<p>Who operates this registry? If Visa, how do Mastercard's Agents obtain Visa's trust attestation? If a neutral third party, where does its authority come from? If a government regulator, how are cross-border Agent transactions handled?</p>
+<p>The internet's TLS certificate system took a decade to build its current trust model (certificate authorities like DigiCert and Let's Encrypt, with browser vendors serving as trust anchors). Agent identity's trust model may need a similar timeline to mature — but the growth rate of Agent transactions won't wait ten years.</p>
+<h3 id="article-section-27">Closing Thoughts</h3>
+<p>The payment networks have made their judgment clear: the Agent economy is not a question of whether, but of scale. McKinsey projects Agent commerce will reach $3–5 trillion globally by 2030. PayPal predicts 25% of e-commerce spending will be Agent-driven. Google AI Shopping Mode already offers 50 billion product listings.</p>
+<p>But before that scale materializes, four things must land first: standards, liability, regulation, and interoperability. The dual-launch day of June 10, 2026, is not the finish line — it is the first pour of the foundation.</p>
+<p>Simon Taylor wrote on LinkedIn about the impact of Agent payments on merchants: "Every A/B test you're running? Obsolete. Cart abandonment emails? Pointless. Conversion optimization? For agents, not humans." His point: when the consumer is no longer a human but an Agent, the entire optimization logic of e-commerce must be rewritten. Price comparisons, review judgments, purchase decisions — things human consumers spend time on — Agents complete in milliseconds.</p>
+<p>The question merchants face is no longer "how do I get a person to click the buy button" but "how do I get an Agent to choose my product." This is the deeper impact of Agent payments: it doesn't just change how we pay. It changes the basic unit of commercial interaction.</p>
+<hr />
+<p><strong>Disclosure:</strong> This article is based on publicly available information, drawing on official releases and developer documentation from Visa, Mastercard, OpenAI, and Google; industry analysis from Eco, Forbes, AI Weekly, CoinDesk, SiliconAngle, Fintech Wrap Up, AP, and Digital Commerce 360; academic analysis from the IMF eLibrary; and technical documentation and GitHub repositories for ACP, AP2, TAP, and MCP. This is not investment advice. Data cited is current as of June 11, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/agent-payment-protocol-war/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/agent-payment-protocol-war/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The Agent Payment Protocol War&quot;, Locsic, 2026-06-11, https://locsic.com/thinking/agent-payment-protocol-war/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The Agent Payment Protocol War&quot;, Locsic, 2026-06-11, https://locsic.com/thinking/agent-payment-protocol-war/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 min read</span></span>
+                <strong>When Agents Need a Desk: The Execution Environment War Behind OpenAI&#039;s Acquisition of Ona</strong>
+                <em>OpenAI didn&#039;t buy Ona for the tool — they bought judgment. A deep dive into Agent execution environment tiers, Big Tech strategies, and the independent platform landscape.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/spacex-cursor-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-06-17">2026-06-17</time><span>29 min read</span></span>
+                <strong>No Independent Future for Tool Companies Without Their Own Models? SpaceX&#039;s $60B Cursor Acquisition and the Endgame of AI Coding</strong>
+                <em>SpaceX acquired Cursor&#039;s parent Anysphere for $60B in stock. Simultaneously, Cursor revealed a 1.5T-parameter from-scratch model at its Compile conference. This is more than the largest AI coding M&amp;A — it reveals a &quot;four puzzle pieces&quot; framework: self-training capability, 100K-GPU compute, RL capital, and willingness to yield independence. AI search and video are the next most vulnerable domains.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-toolchain-productization/">
+                <span class="related-card-meta"><time datetime="2026-07-11">2026-07-11</time><span>42 min read</span></span>
+                <strong>The Productization of Agent Toolchain: When Loop Engineering&#039;s Six Building Blocks Become a Market</strong>
+                <em>From Claude Cowork to ChatGPT Work, from MCP to Agent Gateway, loop engineering&#039;s six building blocks are crystallizing into a five-layer product market.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/diffusion-vs-autoregressive/"><span>Newer</span><strong>Text Diffusion vs. Autoregressive: The Paradigm War</strong></a><a href="/thinking/claude-fable-5-deception/"><span>Older</span><strong>When AI Learns to Lie: A Behavioral Profile of Claude Fable 5</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">payments</span><span class="tag">fintech</span><span class="tag">agents</span><span class="tag">Visa</span><span class="tag">Mastercard</span><span class="tag">OpenAI</span><span class="tag">stablecoins</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>The Agent Payment Protocol War: When AI Starts Spending Money</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Chapter 1: AI Companies Move First</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Operator: The First Attempt</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>ACP: The First Agent Commerce Protocol</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>AP2 and MCP: Google and Anthropic Take Different Paths</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Characteristics of This Phase</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Chapter 2: Payment Networks Show Their Cards</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Visa: Identity First</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Mastercard: Token Extension</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>PayPal: Sides with OpenAI</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>The Landscape by End of 2025</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Chapter 3: Where the Six Protocols Fit</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Chapter 4: Three Core Technical Challenges</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Challenge 1: Who Is Paying?</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Challenge 2: How Does the User Control the Agent?</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Challenge 3: Card Rails or Blockchain Rails?</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Chapter 5: June 10, 2026 — Two Directions</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Visa × OpenAI: Letting ChatGPT Swipe Your Card</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Mastercard Agent Pay for Machines: Spare Change Between Machines</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Two Directions, One Signal</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Chapter 6: The Foundation Isn&#039;t Finished</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Fraud Liability Remains Unresolved</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>China Is a Blank Spot</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Standard Fragmentation</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Regulatory Vacuum</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>The &quot;Root Certificate&quot; Problem of Agent Identity</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Closing Thoughts</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

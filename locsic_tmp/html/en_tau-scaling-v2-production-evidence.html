@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>τ Scaling V2: From Theoretical Framework to Production Evidence — Locsic</title>
+  <meta name="description" content="Deep read of He Tingbo&#039;s τ scaling paper V2. 381 mass-produced chips, Kirin 2026 LogicFolding measured data, three-layer τ reduction AI architecture (UB +…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="τ Scaling V2: From Theoretical Framework to Production Evidence — Locsic" />
+  <meta property="og:description" content="Deep read of He Tingbo&#039;s τ scaling paper V2. 381 mass-produced chips, Kirin 2026 LogicFolding measured data, three-layer τ reduction AI architecture (UB +…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/tau-scaling-v2-production-evidence/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig1-kirin-comparison.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="semiconductor" />
+  <meta property="article:tag" content="huawei" />
+  <meta property="article:tag" content="3d-stacking" />
+  <meta property="article:tag" content="logicfolding" />
+  <meta property="article:tag" content="tau-scaling" />
+  <meta property="article:tag" content="ai-infrastructure" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="τ Scaling V2: From Theoretical Framework to Production Evidence — Locsic" />
+  <meta name="twitter:description" content="Deep read of He Tingbo&#039;s τ scaling paper V2. 381 mass-produced chips, Kirin 2026 LogicFolding measured data, three-layer τ reduction AI architecture (UB +…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig1-kirin-comparison.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/tau-scaling-v2-production-evidence/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/tau-scaling-v2-production-evidence/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/tau-scaling-v2-production-evidence/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/tau-scaling-v2-production-evidence/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/tau-scaling-v2-production-evidence/"},"headline":"τ Scaling V2: From Theoretical Framework to Production Evidence","description":"Deep read of He Tingbo's τ scaling paper V2. 381 mass-produced chips, Kirin 2026 LogicFolding measured data, three-layer τ reduction AI architecture (UB +…","image":["https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig1-kirin-comparison.png","https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig2-three-layer-architecture.png","https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig3-bonding-comparison.png","https://locsic.com/media/articles/tau-scaling-v2-production-evidence/en-tau-fig4-ceiling-roadmap.png"],"inLanguage":"en","keywords":"semiconductor, huawei, 3d-stacking, logicfolding, tau-scaling, ai-infrastructure, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/tau-scaling-v2-production-evidence/","datePublished":"2026-07-03T15:19:42.524Z","dateModified":"2026-07-03T15:19:42.524Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"τ Scaling V2: From Theoretical Framework to Production Evidence","item":"https://locsic.com/thinking/tau-scaling-v2-production-evidence/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/tau-scaling-v2-production-evidence/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/tau-scaling-v2-production-evidence/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/tau-scaling-v2-production-evidence/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">τ Scaling V2: From Theoretical Framework to Production Evidence</h1>
+        <p class="detail-summary js-detail-summary">Deep read of He Tingbo&#039;s τ scaling paper V2. 381 mass-produced chips, Kirin 2026 LogicFolding measured data, three-layer τ reduction AI architecture (UB + Hi-ONE + 3D Folding) revealed for the first time. With frontier industry comparison.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-03</span><span>Thinking</span><span>73 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="bec71395080db8d1747ce1fedae4cc92d0a139f4e8ba128e4f2e54e3fd85cbe7"><blockquote>
+<p>On May 25, 2026, He Tingbo presented the τ (Tao) scaling conceptual framework at ISCAS 2026. Thirty-nine days later, the V2 paper appeared on ChinaXiv — accepted by <em>Science China</em>, 23 pages, 32 references, two production-scale validation cases. If V1 was a theoretical manifesto for "looking at semiconductor evolution from a different dimension," V2 answers the harder question: does this path actually work in engineering? How far can it go?</p>
+</blockquote>
+<h2 id="article-section-1">1. What V2 Adds</h2>
+<p>V1's central claim — replacing "geometric scaling" with "temporal scaling" — is not complicated. The hard part is proving it is more than a change in narrative. V2's additions are almost entirely at the "evidence" level:</p>
+<p><strong>Mobile validation</strong>: Kirin 2026's LogicFolding measured data expands from a handful of numbers in the ISCAS talk to a complete chip-level comparison table covering power, area, frequency, SRAM, clock tree metrics, and a CPU frequency roadmap from 2023 to 2029.</p>
+<p><strong>AI systems validation</strong>: This was entirely absent from V1. V2 publicly reveals, for the first time, Huawei's "three-layer τ reduction architecture" for AI systems — Unified Bus (Lingqu), Hi-ONE near-packaged optical engine, and 3D Folding — placed within a single theoretical framework and connected by an N²-vs-N geometric argument.</p>
+<p><strong>Methodological upgrade</strong>: Section 8 states — "τ scaling is the first scaling principle since Dennard to give the entire stack a shared optimization target." This sentence does not appear in the V1 talk. Its significance is not academic positioning but a signal to the industry chain: for four decades, process engineers and system architects optimized their own metrics (frequency, bandwidth, latency, area) independently. τ scaling gives them a common yardstick. In 1974, Dennard scaling established the principle that "proportional voltage and dimension scaling maintains constant electric field," giving device physicists and circuit designers a shared language. For fifty years since, no one has offered a unified ruler spanning device to system. τ scaling attempts to fill that gap.</p>
+<h2 id="article-section-2">2. Kirin 2026: LogicFolding's Complete Scorecard</h2>
+<h3 id="article-section-3">Core Comparison</h3>
+<p>V1 offered a few headline numbers. V2 lays out the full table:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Kirin 9030 Pro (planar)</th>
+<th>Kirin 2026 (LogicFolding)</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transistor density</td>
+<td>155 MTr/mm²</td>
+<td>238 MTr/mm²</td>
+<td><strong>+53.5%</strong> (paper states 55%)</td>
+</tr>
+<tr>
+<td>Iso-performance power¹</td>
+<td>1.0</td>
+<td>0.59</td>
+<td><strong>-41%</strong></td>
+</tr>
+<tr>
+<td>Die area</td>
+<td>1.0</td>
+<td>0.625</td>
+<td>-37.5%</td>
+</tr>
+<tr>
+<td>SoC P-core frequency</td>
+<td>2.75 GHz</td>
+<td>3.1 GHz</td>
+<td>+13%</td>
+</tr>
+<tr>
+<td>SRAM frequency</td>
+<td>baseline</td>
+<td>+40% or more</td>
+<td>—</td>
+</tr>
+<tr>
+<td>High-speed global NoC datapath area</td>
+<td>baseline</td>
+<td><strong>-55%</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clock buffer count</td>
+<td>baseline</td>
+<td>-50%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Clock skew</td>
+<td>baseline</td>
+<td>-25%</td>
+<td>—</td>
+</tr>
+<tr>
+<td>Wire length (representative core)</td>
+<td>baseline</td>
+<td>-30%</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>¹ Iso-performance condition: Kirin 9030 Pro runs at 1.1V / 2.75 GHz; Kirin 2026 at 0.9V / 2.5 GHz delivers equivalent performance with measured power at 0.59×. 3.1 GHz is Kirin 2026's maximum frequency, not under this iso-performance condition.</p>
+<p>These numbers collectively indicate: at the same process node, purely through three-dimensional reorganization of circuit topology, the density leap that would previously have required roughly three years of geometric scaling has been achieved.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/tau-scaling-v2-production-evidence/en-tau-fig1-kirin-comparison.png" alt="Kirin 2026 LogicFolding Key Metrics Comparison" loading="lazy" decoding="async" width="2088" height="1352" srcset="/media/articles/tau-scaling-v2-production-evidence/image.locsic-c7a49be4ac64800e-640.webp 640w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-c7a49be4ac64800e-960.webp 960w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-c7a49be4ac64800e-1440.webp 1440w, /media/articles/tau-scaling-v2-production-evidence/en-tau-fig1-kirin-comparison.png 2088w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Kirin 2026 LogicFolding Key Metrics Comparison</figcaption></figure>
+<p>The paper also discloses two easily overlooked but engineering-significant measured results: the high-speed global Network-on-Chip datapath, constructed using both upper and lower active layers, achieved a <strong>55% area reduction</strong> while simultaneously improving power delivery stability; and a post-silicon clock skew adjustment scheme <strong>independently contributed &gt;5% SoC performance</strong>. The former shows LogicFolding is not just "folding logic" — it provides new design freedom for on-chip interconnect topology. The latter suggests the traditional "sign-off is final" boundary is being blurred at the physical implementation level.</p>
+<h3 id="article-section-4">Key Process Parameters</h3>
+<p>The paper discloses LogicFolding's core process metrics:</p>
+<ul>
+<li>Hybrid bonding pitch: <strong>1.5 μm</strong> (2026 production version)</li>
+<li>Target gear ratio (pitch ratio): ≈1</li>
+<li>Overlay accuracy: &lt;0.5 μm</li>
+<li>TSV CD/KOZ: sub-1.5 μm, pitch sub-6 μm</li>
+<li>TSV defect rate: &lt;100 ppm, repair rate 99.9%</li>
+<li>Full-chip yield: ~100% (with intelligent redundancy)</li>
+</ul>
+<h3 id="article-section-5">Gear Ratio: From Discrete to Continuous Design Paradigm</h3>
+<p>One of the most theoretically profound yet easily overlooked concepts in the paper is <strong>gear ratio</strong>.</p>
+<p>Gear ratio is defined as the ratio of hybrid bonding pitch to top-level metal routing pitch. When bonding pitch is much larger than metal pitch (gear ratio &gt;&gt; 1), designers can only perform coarse-grained allocation at the functional block level — assigning entire modules to upper or lower layers, because inter-layer interconnects are too sparse to support finer granularity. This is a <strong>discrete optimization problem</strong> — computationally tractable but far from globally optimal.</p>
+<p>When bonding pitch shrinks to approach metal pitch (gear ratio → 1), the two active layers become, from the circuit designer's perspective, "a continuous fabric" — logic cells can be distributed across wafer boundaries as if on the same metal layer. The design space shifts from discrete to <strong>continuous</strong>, opening the door to global co-optimization.</p>
+<p>Kirin 2026's gear ratio is approximately 2 (1.5 μm bonding / ~720 nm top metal), sufficient to support critical-path-level folding. The paper notes that future TSV penetration from top-level metal to M6 will release over 30% of upper-layer routing resources, pushing gear ratio closer to 1. This is not merely a process improvement — it changes the mathematical nature of chip design.</p>
+<p>The paper also notes that Sequential 3D integration (S3D) — building transistor layers sequentially on the same wafer — could theoretically provide device-level or standard-cell-level granularity, but currently faces severe manufacturing bottlenecks, particularly performance degradation of lower-layer devices under thermal budget constraints. LogicFolding chooses wafer-to-wafer hybrid bonding as a commercially viable middle ground, balancing granularity and manufacturability.</p>
+<p>The 1.5 μm bonding pitch is already in production (TSMC SoIC currently produces at approximately 6 μm, targeting 4.5 μm by 2029). This disclosure corroborates a previously external inference: domestic hybrid bonding equipment may be more advanced than publicly perceived.</p>
+<h3 id="article-section-6">Kirin CPU P-Core Frequency Roadmap</h3>
+<p>Paper Table 2 provides a complete roadmap from 2023 to 2029:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Year</th>
+<th>Chip</th>
+<th>Architecture</th>
+<th>P-core frequency</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2023</td>
+<td>Kirin 9000s</td>
+<td>Planar</td>
+<td>2.6 GHz</td>
+<td>Mass production</td>
+</tr>
+<tr>
+<td>2024</td>
+<td>Kirin 9020</td>
+<td>Planar</td>
+<td>2.65 GHz</td>
+<td>Mass production</td>
+</tr>
+<tr>
+<td>2025</td>
+<td>Kirin 9030 Pro</td>
+<td>Planar</td>
+<td>2.75 GHz</td>
+<td>Mass production</td>
+</tr>
+<tr>
+<td><strong>2026</strong></td>
+<td><strong>Kirin 2026</strong></td>
+<td><strong>LogicFolding</strong></td>
+<td><strong>3.1 GHz</strong></td>
+<td><strong>Silicon (taped out)</strong></td>
+</tr>
+<tr>
+<td>2027</td>
+<td>Kirin 2027</td>
+<td>LogicFolding</td>
+<td>3.39 GHz</td>
+<td>Silicon</td>
+</tr>
+<tr>
+<td>2028</td>
+<td>Kirin 2028</td>
+<td>LogicFolding</td>
+<td>3.71 GHz</td>
+<td>Pre-silicon</td>
+</tr>
+<tr>
+<td>2029</td>
+<td>Kirin 2029</td>
+<td>LogicFolding</td>
+<td><strong>4 GHz</strong></td>
+<td>Pre-silicon</td>
+</tr>
+</tbody>
+</table></div>
+<p>From 2023 to 2025, three years of planar architecture yielded only 0.15 GHz improvement. After switching to LogicFolding, 2026 alone gained 0.35 GHz, with a sustained ~0.3 GHz annual improvement slope thereafter. The paper projects transistor density reaching 400+ MTr/mm² by 2035.</p>
+<p>The paper emphasizes that the 2026 production version is a "conservative implementation" — LogicFolding is selectively applied to critical paths, with 1.5 μm bonding pitch and TSVs penetrating only one layer below top metal. Future evolution toward three and four active layers, combined with lower-temperature bonding and TSV penetration to M6, leaves substantial design space to be unlocked.</p>
+<h2 id="article-section-7">3. AI Data Centers: Three-Layer τ Reduction Architecture</h2>
+<p>Section 5 is V2's most significant addition. The paper extends τ scaling from mobile chips to AI data centers — not as a simple scenario extension, but by reinterpreting Huawei's existing Lingqu bus, Hi-ONE optical interconnect, and 3D stacking technologies within the unified τ scaling framework.</p>
+<p>The paper provides two supporting facts: in AI systems, <strong>over 80% of energy consumption goes to data movement</strong> and <strong>over 70% of system cost is allocated to data storage</strong>. These figures mean that reducing the time data spends in transit is at least as important as reducing computation time.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/tau-scaling-v2-production-evidence/en-tau-fig2-three-layer-architecture.png" alt="AI System Three-Layer τ Reduction Architecture" loading="lazy" decoding="async" width="2088" height="1412" srcset="/media/articles/tau-scaling-v2-production-evidence/image.locsic-1ebbe45d9ecd179a-640.webp 640w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-1ebbe45d9ecd179a-960.webp 960w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-1ebbe45d9ecd179a-1440.webp 1440w, /media/articles/tau-scaling-v2-production-evidence/en-tau-fig2-three-layer-architecture.png 2088w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI System Three-Layer τ Reduction Architecture</figcaption></figure>
+<h3 id="article-section-8">Layer 1: Unified Bus — τ-First System Interconnect</h3>
+<p>The traditional data path in multi-node AI architectures is a stack of protocol conversions: PCIe to host → NVLink/proprietary interconnect within rack → Ethernet/InfiniBand between racks → software stack for remote memory access. Each conversion adds latency, reduces reliability, and increases cost.</p>
+<p>Unified Bus uses a <strong>single protocol</strong> covering both intra-rack and cross-rack communication — peer-to-peer, native memory semantics, hardware-managed coherence. Data movement is simplified to direct, conversion-free transfer at the memory semantic layer.</p>
+<p><strong>Measured result</strong>: end-to-end remote access latency drops from tens of microseconds (TCP/IP stack) to approximately <strong>100 ns</strong> — a τ reduction of roughly <strong>500×</strong>. This makes a multi-rack AI cluster behave asymptotally as "a single fabric-coherent machine" (Huawei internally calls this System-as-One-Chip).</p>
+<p>Compared to InfiniBand's SHARP: SHARP performs reduction operations at the switch hardware level, reducing collective communication latency by 50-80%. UB takes a different approach — it does not optimize the efficiency of any single protocol layer, but <strong>eliminates protocol stack layers themselves</strong>. From a system architecture perspective, this shifts from "making each layer more efficient" to "needing fewer layers."</p>
+<h3 id="article-section-9">Layer 2: Hi-ONE — Near-Packaged Optical Engine</h3>
+<p>When communication latency is compressed to the 100 ns level by UB, the next bottleneck shifts to physical transport — copper is viable at SerDes rates up to 400 Gb/s, but at multi-Tb/s rates, copper becomes physically infeasible: SerDes hits shrink limits, cable volume becomes unacceptable, panel mounting fails, and thermal and power headroom is exhausted.</p>
+<p><strong>Hi-ONE (High-density Optical-interconnect-Node Engine)</strong> is a near-packaged optical engine technology platform from Hisilicon Optoelectronics. The V2 paper's presentation makes it appear new, but Hi-ONE has a longer public history:</p>
+<p><strong>Hi-ONE Product Family and Evolution Timeline</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Event</th>
+<th>Key disclosure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2025.09</td>
+<td>IFOC 2025</td>
+<td>Hisilicon Optoelectronics CMO Xiong Qianjin unveils Hi-ONE platform, announces 7.2T SiPh NPO optical engine</td>
+</tr>
+<tr>
+<td>2026.01</td>
+<td>SPC Super Pod Conference</td>
+<td>7.2T engine completes channel-level performance verification and phased reliability testing, supports 224G NPO</td>
+</tr>
+<tr>
+<td>2026.05.28</td>
+<td>"xPO" Forum</td>
+<td>Detailed breakdown: VCSEL 3.2T (32×112G) + SiPh 7.2T (36×224G) dual variants</td>
+</tr>
+<tr>
+<td>2026.05.29</td>
+<td>Optical Communications Forum</td>
+<td>Xiong confirms Nebula optical interconnect in large-scale deployment across AI super-node networks</td>
+</tr>
+<tr>
+<td>2026.07.03</td>
+<td>τ scaling paper V2</td>
+<td>Module bandwidth upgraded from 7.2T to 8T, placed in τ scaling full-stack framework</td>
+</tr>
+</tbody>
+</table></div>
+<p>Hi-ONE covers two NPO optical engine variants on the same platform:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Variant</th>
+<th>Bandwidth</th>
+<th>Channel config</th>
+<th>Technology</th>
+<th>Use case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>VCSEL NPO</td>
+<td>3.2T</td>
+<td>32×112G</td>
+<td>VCSEL array + ORFIC IC</td>
+<td>Short reach (sub-100m)</td>
+</tr>
+<tr>
+<td>SiPh NPO</td>
+<td>7.2T→8T</td>
+<td>36×224G</td>
+<td>SiN-SOI + III-V high-power CW laser</td>
+<td>Medium/long reach (100m+)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key technical features</strong> (from C114 reports and paper V2):</p>
+<ul>
+<li><strong>Integrated shared light source</strong>: In-house III-V high-temperature CW laser, supporting full-temperature high-power output without external laser source</li>
+<li><strong>SiN-SOI silicon photonics platform</strong>: Monolithic high-density integration of active and passive devices</li>
+<li><strong>Linear drive scheme</strong>: No heavy DSP — uses analog equalization-enhanced driver + TIA, with UB protocol tolerating higher BER. The 800G SR8 LPO version reduces transport latency by over 90%</li>
+<li><strong>StarSensor diagnostics</strong>: Minute-level link contamination/loose connection detection, centimeter-level fault localization — production network data shows most large model training failures originate from optical links, making this a direct pain point solution</li>
+<li><strong>Multi-scenario compatibility</strong>: Pluggable / on-board / co-packaged all supported, multi-protocol (SR/DR/FR)</li>
+</ul>
+<p><strong>Hi-ONE's positioning from the V2 paper's perspective</strong></p>
+<p>This cross-layer trade-off is significant. Traditional optical module design pursues the lowest physical-layer BER, using DSP for heavy signal compensation. Hi-ONE deliberately relaxes BER requirements at the protocol layer, trading off physical-layer power and complexity — a concrete manifestation of τ scaling methodology in "protocol × physical" cross-layer optimization. Hi-ONE is not a standalone optical device but an organic component of the UB system.</p>
+<p>Industry information reveals another dimension: Hi-ONE was announced as an independent NPO optical engine product in September 2025, and by May 2026 was confirmed to be "in large-scale deployment across AI super-node networks." This means the 8T figure in paper V2 may not be a theoretical projection but the latest iteration of a product specification already in deployment. The paper repositions an existing product within the τ scaling framework — upgrading it from "Hisilicon Optoelectronics' NPO product" to "the optical layer of the τ scaling architecture."</p>
+<p>Compared to HGTECH's 3.2T NPO optical engine and Luxshare's NPO product matrix, Hi-ONE's differentiation lies in being the only optical engine explicitly co-designed with a system interconnect protocol (UB), rather than an independent module adapting to existing protocols. At the ODCC 2026 Summer Conference, Huawei simultaneously dissected the engineering challenges of 1024-lane NPO — Hi-ONE and those discussions are two sides of the same coin.</p>
+<h3 id="article-section-10">Layer 3: 3D Folding — Solving the N²-vs-N Dilemma</h3>
+<p>V2 presents a clean geometric argument for why 2.5D packaging inevitably hits a ceiling. This argument depends on no process parameter — it is purely a topological constraint, making it more compelling than empirical claims like "lithography is too expensive" or "we're hitting physical limits."</p>
+<p><strong>The N²-vs-N dilemma.</strong> In a 2.5D AI chip with side length N:</p>
+<ul>
+<li><strong>Compute capacity ∝ N²</strong> (area)</li>
+<li><strong>Bandwidth / interconnect / power ∝ N</strong> (perimeter — HBM stacks and SerDes line the edges)</li>
+</ul>
+<p>Area grows faster than perimeter. The larger the chip, the wider the bandwidth gap that starves compute units. This cannot be closed by transistor-level improvements — it is a topological constraint.</p>
+<p>The argument's power lies in its universality: no matter how fast transistors become or how dense HBM gets, as long as bandwidth resources are arranged along chip edges (2.5D fan-out), there is no escaping the N²-vs-N scissors gap.</p>
+<p><strong>3D Folding's solution</strong>: migrate edge resources to surfaces. Power enters from the bottom via backside power delivery (BSPDN), HBM stacks above logic layers through hybrid bonding, and optical I/O sits on the package surface through near-packaged Hi-ONE. Once these resources migrate from "edges" to "surfaces," their scaling law shifts from ∝ N to ∝ N² — growing in lockstep with compute capacity. The package is no longer "a logic chip surrounded by memory and SerDes" but "a vertically integrated stack where memory, interconnect, power, and logic all scale as N²."</p>
+<h3 id="article-section-11">Ascend Roadmap</h3>
+<p>The paper places AI accelerator evolution on the τ scaling timeline (chip codenames and dates from V2 paper; Lingqu versions and compute specs from Huawei Connect 2025):</p>
+<ul>
+<li><strong>Ascend 910C</strong> (2025): Atlas 900 super-node, 384 cards, Lingqu 1.0</li>
+<li><strong>Ascend 950</strong> (2026 Q4): Atlas 950 super-node, 8192 cards, Lingqu 2.0, FP8 8 EFLOPS</li>
+<li><strong>Ascend 990</strong> (~2030): <strong>First introduction of LogicFolding in AI accelerators</strong>, 3D Folding becomes mainstream</li>
+<li>2030→2035: Hardware integration density growth <strong>&gt;100×</strong></li>
+</ul>
+<p>Key signal: LogicFolding lands in mobile first (2026), entering AI accelerators only around 2030. AI chips have more thermal headroom than phones, but much larger die areas make thermal density management more complex. This timing gap reflects Huawei's cautious expansion strategy for LogicFolding — validate in power-constrained scenarios first, then scale to larger compute chips.</p>
+<h2 id="article-section-12">4. The Re-fusion of Logic and Memory</h2>
+<p>Section 6 makes an easily overlooked but far-reaching judgment: <strong>logic and memory are moving from "deliberate decoupling" back to "re-fusion."</strong></p>
+<p>In the 8086 era, the industry deliberately decoupled processors from memory through standardized memory buses — two industries scaling independently, forming a massive memory market. Processors iterated rapidly under Moore's Law; memory evolved at its own pace (DDR generations → HBM), loosely coupled through standardized interfaces.</p>
+<p>The AI era is reversing this trend. HBM, hybrid bonding, 3D stacked SRAM are all symptoms of the same trend: the cost of data movement has caught up with and even exceeded the cost of computation. The paper's data — <strong>&gt;80% of energy consumed in data movement, &gt;70% of system cost allocated to data storage</strong> in large AI clusters — quantifies this structural shift.</p>
+<p>The paper judges that supply chain pricing power is shifting from logic vendors to memory and packaging vendors. This judgment is not about any single company but about industrial structure evolution — when "where data sits" matters more than "where computing happens" for system efficiency, the strategic weight of links controlling data movement paths (memory, interconnect, packaging) naturally rises.</p>
+<p>This has direct implications for supply chain investment logic. If the physical fusion of logic and memory is an irreversible structural trend, then the strategic weight of HBM, advanced packaging, and hybrid bonding equipment will continue to rise — this is not cyclical fluctuation but structural reordering of the semiconductor value chain.</p>
+<h2 id="article-section-13">5. Honest Open Challenges</h2>
+<p>Section 7 lists five open challenges. The value of this section lies not in listing problems — any roadmap has "risk factors" — but in the directness of the language. The paper does not shy away from τ scaling's structural limitations.</p>
+<h3 id="article-section-14">EDA Tool Chain Gap</h3>
+<p>Existing EDA is designed for 2D — area, timing, and power optimized along three independent axes, with system τ emerging as a byproduct. Full-scale LogicFolding requires tool chains that treat multiple stacked active layers as a single continuous design entity, performing cross-layer placement and timing closure at cell-level granularity. Vertical interconnect parasitics on cross-layer paths, TSV keep-out zones (KOZ), and inter-wafer process variation interactions are not covered by traditional 2D-trained tools.</p>
+<p>The paper acknowledges "preliminary internal tools have produced usable results," with methodology details to be published in coming months. The more critical signal is the paper's call: "a τ-native toolchain — open, multi-physics, and 3D-native — is the single most important enabling investment for the next decade." This is not product marketing but a signal to the entire EDA industry.</p>
+<h3 id="article-section-15">Inter-Wafer Process Variation</h3>
+<p>LogicFolding bonds wafers that may come from different batches or even different nodes. Inter-wafer variation in Vth (threshold voltage), drive current, and interconnect RC is significantly larger than intra-wafer variation, with the greatest impact on clock distribution and hold-time margin. Intelligent redundancy, adaptive compensation, and τ-aware sign-off flows are necessary countermeasures — but these are ongoing engineering investments, not one-time theoretical solutions.</p>
+<h3 id="article-section-16">Vertical Interconnect Overhead</h3>
+<p>Every hybrid bonding pad and TSV has finite resistance and capacitance cost. LogicFolding must prove a simple inequality layer by layer: post-bonding τ (shortened wire delay) &gt; bonding overhead τ (RC introduced by vertical interconnect). The paper notes that mobile critical paths and memory have passed this threshold, but thresholds differ by workload and shift as bonding pitch shrinks.</p>
+<h3 id="article-section-17">Energy: The Limit of a Time Law</h3>
+<p>This may be the most fundamental constraint. The paper states directly: "τ is a time law, not a joule law." A super-node that is 10× faster but consumes 10× more energy violates no scaling principle but exceeds grid capacity.</p>
+<p>τ scaling therefore requires an energy companion: memory-semantic interconnects eliminating protocol stack overhead, near-packaged/co-packaged optics reducing pJ/bit, backside power reducing IR drop loss, in-memory/near-memory computation shortening data transport distances, and data-center-scale DVFS (converting τ headroom into power savings — the same principle as smartphones using DVFS to extend battery life, scaled to gigawatt-class). The paper notes: τ headroom itself, when allocated to energy-saving directions, provides energy margin. This is a positive feedback — τ optimization creates headroom that can feed back into energy constraints.</p>
+<h3 id="article-section-18">Benchmarking</h3>
+<p>Existing benchmarks (Linpack, MLPerf, SPEC) are designed for the "single scalar" era. The τ scaling industry needs τ-profile benchmarks — vectorized metrics exposing each layer's dominant τ and remaining headroom. The paper's judgment is brief but precise: the layer where the dominant τ resides is, by definition, the next investment priority.</p>
+<h2 id="article-section-19">6. Application Acceleration Factors</h2>
+<p>The paper provides, for the first time, a classification of τ reduction rates across application domains:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Application</th>
+<th>Annual scaling factor α</th>
+<th>Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mobile devices</td>
+<td>~1.3</td>
+<td>Power and thermal constraints</td>
+</tr>
+<tr>
+<td>Autonomous driving</td>
+<td>~1.5</td>
+<td>Safety-critical real-time requirements</td>
+</tr>
+<tr>
+<td><strong>AI Token generation</strong></td>
+<td><strong>up to ~10</strong></td>
+<td>Throughput directly equals economic value</td>
+</tr>
+</tbody>
+</table></div>
+<p>The generational rule is τ_{n+1} = τ_n / α. Larger α means more τ reduction per generation. Mobile's α ≈ 1.3 means ~23% annual τ reduction; AI's α up to 10 means certain dimensions can see 90% reduction in a single year.</p>
+<p>This classification explains why Huawei prioritizes AI system-level τ reduction investment — Lingqu, Hi-ONE, super-nodes — rather than spreading across other scenarios. AI Token throughput's annual scaling rate is nearly 8× that of mobile, and every layer of τ reduction yields far higher marginal returns than other applications. These numbers also answer a question external observers frequently ask: "Why doesn't Huawei apply LogicFolding to AI chips first?" The answer lies in the α differential — AI system τ reduction headroom is much larger and does not depend on LogicFolding alone; Lingqu UB and Hi-ONE system-level gains are already substantial. LogicFolding enters AI accelerators around 2030, when UB and Hi-ONE marginal τ gains begin to diminish and a new round of device-level folding is needed to carry the baton.</p>
+<h2 id="article-section-20">7. Six Years of Accumulation, Ten-Year Outlook</h2>
+<p>Section 8 provides a periodic summary. From May 2020 to May 2026, Huawei Semiconductor designed and mass-produced 381 chips across mobile, AI, automotive, industrial, and infrastructure markets. The paper supports τ scaling's validity with measured results at three levels:</p>
+<ul>
+<li><strong>Device and circuit level</strong>: transistor density advancing from 155 toward 400+ MTr/mm²</li>
+<li><strong>Chip level</strong>: LogicFolding validated sustained improvements in critical-path frequency, energy efficiency, and density at a fixed process node</li>
+<li><strong>System level</strong>: UB and Hi-ONE demonstrated that hundreds-of-microseconds communication τ can be compressed to hundreds of nanoseconds, enabling multi-rack AI clusters to behave as a single coherent machine</li>
+</ul>
+<p>The 381-chip figure is itself a form of argument. τ scaling is not a theoretical model in a paper — it is a methodology validated across 381 mass-produced chips over six years. From a statistical perspective, if τ scaling only worked on a few products, it could be dismissed as anecdotal; 381 chips spanning multiple industries demonstrate industrial-grade reproducibility.</p>
+<h2 id="article-section-21">8. Assessment</h2>
+<h3 id="article-section-22">Significance for Semiconductor Evolution Framework</h3>
+<p>Moore's Law established a "single-variable scaling" framework — smaller transistors → everything improves. This framework's simplicity is why it dominated the industry for sixty years. But it came with a cost: device, circuit, chip, and system layers each optimized independently, with system-level τ emerging as nobody's responsibility — a "residual."</p>
+<p>Dennard scaling once bridged device and circuit — "proportional scaling maintains constant electric field" gave device physicists and circuit designers a common language. When Dennard failed around 2005, that bridge broke. τ scaling attempts to build a larger bridge — not connecting adjacent layers but spanning device to system. Whether it succeeds depends on how many industry participants actually adopt τ as a cross-layer collaboration metric in the next five to ten years.</p>
+<h3 id="article-section-23">Practical Impact on the Competitive Landscape</h3>
+<p><strong>For Huawei</strong>: The paper extends the Ascend roadmap to 2035 — Ascend 990 introduces LogicFolding, 100× hardware integration density growth. Lingqu UB's ~100 ns latency and Hi-ONE's 8 Tb/s module bandwidth provide hard data for evaluating Huawei super-node performance.</p>
+<p><strong>For semiconductor equipment</strong>: The 1.5 μm hybrid bonding pitch is in mass production. Domestic bonding equipment (NAURA Qomola HPD30, Piotech W2W production models) warrants continued tracking — the paper's disclosure indirectly confirms this production line's maturity.</p>
+<p><strong>For memory</strong>: If the logic-memory re-fusion judgment holds, HBM and advanced packaging strategic weight will continue to rise. Memory and packaging are no longer "supporting actors for logic chips" but are becoming system performance determinants.</p>
+<p><strong>For export controls</strong>: The paper explicitly states "competitive performance no longer requires perpetual residence on the leading edge of lithography." If this judgment is validated by industry practice within 5-10 years — i.e., system performance can continue improving without the most advanced lithography — then the effectiveness of export control strategies built around restricting advanced process access will be systematically eroded.</p>
+<h2 id="article-section-24">9. Frontier Comparison: Catching Up, Innovating, and Route Divergence</h2>
+<p>τ scaling was not born in a vacuum. The global semiconductor industry is shifting toward 3D and system-level optimization, but each player's path choices differ fundamentally. This section places Huawei's progress in global coordinates for item-by-item comparison.</p>
+<h3 id="article-section-25">Hybrid Bonding Pitch: Huawei Leads, but Differently</h3>
+<p>Hybrid bonding pitch is the hardest metric in 3D integration. Current global status:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Technology</th>
+<th>Bonding mode</th>
+<th>Current production pitch</th>
+<th>Roadmap target</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Huawei</strong></td>
+<td>LogicFolding</td>
+<td><strong>W2W</strong></td>
+<td><strong>1.5 μm</strong></td>
+<td>Toward sub-1 μm / gear ratio ≈1</td>
+</tr>
+<tr>
+<td>TSMC</td>
+<td>SoIC-X</td>
+<td>D2W</td>
+<td>~6 μm</td>
+<td>4.5 μm (2029)</td>
+</tr>
+<tr>
+<td>Intel</td>
+<td>Foveros Direct</td>
+<td>D2W</td>
+<td>sub-10 μm</td>
+<td>No clear sub-5 μm roadmap</td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>I-Cube4 / X-Cube</td>
+<td>D2W</td>
+<td>~10 μm class</td>
+<td>Following strategy</td>
+</tr>
+</tbody>
+</table></div>
+<p>This table requires a critical caveat: <strong>W2W and D2W are different process routes, and pitch numbers cannot be directly compared across categories.</strong> According to Yole Group analysts at ECTC 2026, current industry production benchmarks are: W2W 1-2 μm, D2W 6-9 μm. W2W naturally achieves finer pitches — full-wafer alignment precision far exceeds die-by-die placement. Huawei's 1.5 μm sits at the finer end of W2W production range, but this is not a breakthrough number in itself.</p>
+<p>TSMC chose D2W not because it cannot do finer W2W, but because customer products require heterogeneous integration — flexible combination of different-sized, different-node dies. D2W supports this flexibility while W2W requires both wafers to be exactly the same size.</p>
+<p><strong>Huawei's real innovation is not the pitch number but using W2W for logic-on-logic stacking within a single SoC.</strong> W2W hybrid bonding was previously used primarily for memory stacking (HBM) and image sensors — scenarios with far lower thermal density than logic layers. Huawei uses W2W between active logic layers within the same SoC, simultaneously solving thermal management, clock distribution, and cell-level critical-path folding design methodology. This is the truly unprecedented work in paper V2.</p>
+<p>At the laboratory level, imec demonstrated 200 nm W2W pitch at ECTC 2026 (not production), and CEA-Leti showed 1 μm D2W pitch (yield only 22%, not production). The gap between production and laboratory remains significant.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/tau-scaling-v2-production-evidence/en-tau-fig3-bonding-comparison.png" alt="Hybrid Bonding Pitch: Global Vendor Comparison" loading="lazy" decoding="async" width="2088" height="1340" srcset="/media/articles/tau-scaling-v2-production-evidence/image.locsic-85cdb2efcf81da6e-640.webp 640w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-85cdb2efcf81da6e-960.webp 960w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-85cdb2efcf81da6e-1440.webp 1440w, /media/articles/tau-scaling-v2-production-evidence/en-tau-fig3-bonding-comparison.png 2088w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Hybrid Bonding Pitch: Global Vendor Comparison</figcaption></figure>
+<h3 id="article-section-26">Backside Power Delivery: Huawei Not Yet, Industry Already Shipping</h3>
+<p>Backside power delivery network (BSPDN) moves power lines from the wafer frontside to the backside, freeing frontside space entirely for signal routing. This is essential for 2nm and below nodes.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Technology</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel</td>
+<td>PowerVia</td>
+<td><strong>18A in production</strong> (2025)</td>
+</tr>
+<tr>
+<td>TSMC</td>
+<td>Super Power Rail (A16)</td>
+<td>Production late 2026, more complex than Intel</td>
+</tr>
+<tr>
+<td>Samsung</td>
+<td>BSPDN (SF2Z)</td>
+<td>2027 production</td>
+</tr>
+<tr>
+<td><strong>Huawei</strong></td>
+<td>—</td>
+<td><strong>Paper does not mention</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The paper mentions backside power when describing 3D Folding, but as a future architectural direction, not an existing achievement. In Kirin 2026's LogicFolding implementation, the paper does not mention backside power delivery.</p>
+<p>This means Huawei's device-layer τ reduction toolbox is missing an important weapon. Intel 18A + PowerVia measured 25% frequency improvement at equivalent voltage, or 36% power reduction. If Huawei can eventually overlay BSPDN on LogicFolding, there is theoretically an additional layer of frequency/power improvement — but when this capability arrives depends on domestic advanced process backside power maturity.</p>
+<h3 id="article-section-27">System-Level Interconnect: Two Philosophies</h3>
+<p>In AI data center system-level interconnect, Huawei and NVIDIA represent fundamentally different philosophies.</p>
+<p><strong>NVIDIA's path</strong>: continuously expanding the NVLink domain (NVL72 → NVL144 → NVL576 → NVL1152), gradually introducing CPO for scale-up (Rubin Ultra NVL576 already uses CPO for cross-rack optical interconnect, Feynman NVL1152 will be all-CPO), with a clear layered protocol stack: NVLink (scale-up) + InfiniBand/Ethernet (scale-out).</p>
+<p><strong>Huawei's path</strong>: Unified Bus uses a single protocol covering chip-to-rack-to-cluster scale, eliminating protocol conversion overhead. UB's ~100 ns remote access latency is on the order of NVLink intra-rack latency, but must cover far greater physical distances.</p>
+<p><strong>The divergence</strong>: NVIDIA's layered stack allows each layer to be independently optimized (NVLink for ultra-low latency, Ethernet for high bandwidth and standardization economics), at the cost of cross-layer conversion overhead. Huawei's UB eliminates conversion overhead through unified semantics, at the cost of requiring the protocol to simultaneously satisfy scale-up's ultra-low latency and scale-out's massive scalability. Which path ultimately wins depends on whether UB can maintain ~100 ns latency at thousand-card scale — this is currently paper data requiring real deployment verification.</p>
+<h3 id="article-section-28">Optical Interconnect: CPO vs NPO Route Race</h3>
+<p>Huawei's Hi-ONE and NVIDIA's Spectrum-X Photonics represent two engineering paths for optical interconnect:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>NVIDIA Spectrum-X Photonics</th>
+<th>Huawei Hi-ONE</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Position</td>
+<td>Scale-out CPO Ethernet switch</td>
+<td>Scale-up near-packaged optical engine</td>
+</tr>
+<tr>
+<td>Interconnect target</td>
+<td>Switch-to-switch (spine-leaf)</td>
+<td>Chip-to-chip (within UB fabric)</td>
+</tr>
+<tr>
+<td>Bandwidth</td>
+<td>400 Tb/s switch capacity</td>
+<td>8 Tb/s per module</td>
+</tr>
+<tr>
+<td>Signal processing</td>
+<td>Traditional DSP (programmable)</td>
+<td>Linear drive (analog equalization)</td>
+</tr>
+<tr>
+<td>Protocol layer</td>
+<td>Ethernet + RoCEv2</td>
+<td>UB native memory semantics</td>
+</tr>
+<tr>
+<td>Production status</td>
+<td>Announced "in production" (5/31)</td>
+<td>Paper does not give production date</td>
+</tr>
+</tbody>
+</table></div>
+<p>NVIDIA's CPO serves the scale-out network — letting Ethernet switches break through electrical signal panel density limits. Huawei's Hi-ONE serves the scale-up fabric — migrating UB protocol's physical transport from copper to light. These are not direct competitors but solve optical interconnect problems at different system hierarchy levels.</p>
+<p>The deeper difference is signal processing philosophy. NVIDIA chose traditional programmable DSP — mature but power-hungry. Huawei chose linear drive — lower power but signal fidelity depends on UB protocol's fault-tolerant design. This is a concrete manifestation of τ scaling methodology — relaxing BER requirements at the physical layer to reduce power, optimizing for total system τ. But it also means Hi-ONE cannot be used independently — it must be co-designed with the UB protocol stack.</p>
+<h3 id="article-section-29">Sequential 3D: Where Is the Real Ceiling?</h3>
+<p>LogicFolding uses W2W hybrid bonding to achieve two active logic layer stacking at 1.5 μm pitch. But the paper itself acknowledges that Sequential 3D (S3D) — building transistor layers sequentially on the same wafer — is theoretically superior.</p>
+<p>S3D advantages: inter-layer interconnect density 3-4 orders of magnitude higher than W2W bonding (lithographic precision vs bonding precision); no need for two wafers; theoretically unconstrained by bonding pitch.</p>
+<p>S3D bottlenecks: performance degradation of lower-layer devices under thermal budget constraints — upper-layer transistor processing temperature must stay below ~600°C; imec/Leti's CoolCube has validated logic-on-logic stacking in the lab but remains far from production; globally, S3D production timeline is post-2030.</p>
+<p>The paper's judgment: LogicFolding's W2W bonding is a commercially viable intermediate route. Once S3D matures, the design methodology (critical-path folding, gear ratio optimization) can transition smoothly.</p>
+<p>LogicFolding's theoretical ceiling depends not on bonding pitch but on thermal management. Two active logic layers have far higher power density than memory stacks — imec simulations show 4-layer HBM-on-GPU reaching 142°C without extreme optimization. Stacking 3-4 logic layers will make thermal density issues worse. The paper's response is thermal-aware partitioning, but no specific solution is offered.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/tau-scaling-v2-production-evidence/en-tau-fig4-ceiling-roadmap.png" alt="LogicFolding Ceiling Roadmap" loading="lazy" decoding="async" width="2088" height="1612" srcset="/media/articles/tau-scaling-v2-production-evidence/image.locsic-81276f9f2bcdef4d-640.webp 640w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-81276f9f2bcdef4d-960.webp 960w, /media/articles/tau-scaling-v2-production-evidence/image.locsic-81276f9f2bcdef4d-1440.webp 1440w, /media/articles/tau-scaling-v2-production-evidence/en-tau-fig4-ceiling-roadmap.png 2088w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LogicFolding Ceiling Roadmap</figcaption></figure>
+<p><strong>Ceiling summary</strong>:</p>
+<ul>
+<li><strong>Near-term (2026-2028)</strong>: Two active layers, selective critical-path folding. Density +55%, power -41%</li>
+<li><strong>Mid-term (2029-2031)</strong>: Three+ active layers, TSV penetration to M6, gear ratio →1. Density 400+ MTr/mm²</li>
+<li><strong>Long-term (2032-2035+)</strong>: If S3D breaks through thermal budget, layer count unconstrained by bonding; if not, limited to 3-4 layer W2W</li>
+</ul>
+<h3 id="article-section-30">Route Divergence: Three Unanswered Questions</h3>
+<p><strong>Question 1: Can system-level optimization permanently substitute for advanced lithography?</strong></p>
+<p>The paper's core claim is that competitive performance no longer requires leading-edge lithography. But this claim has a precondition: system-level τ reduction's marginal returns do not diminish. If UB latency hits diminishing returns after compression to 100 ns, or Hi-ONE bandwidth density hits physical limits, system-level optimization will need a new round of device-level breakthroughs. The paper places Ascend 990's (~2030) introduction of LogicFolding at precisely when UB/Hi-ONE marginal returns begin to diminish — this is not coincidental.</p>
+<p><strong>Question 2: Who gets EDA right first?</strong></p>
+<p>LogicFolding requires 3D-native, multi-physics, cell-level granularity EDA tool chains. The paper admits Huawei has only "preliminary internal tools." Globally, Synopsys/Cadence dominate 2D EDA with 3D IC tools still early; TSMC's 3DFabric Alliance is building its own 3D design ecosystem; Peking University has published a "true 3D" EDA prototype. Whoever first achieves a mature τ-native 3D EDA tool chain will accelerate design closure for LogicFolding-class technologies. This is the largest uncertainty on Huawei's path.</p>
+<p><strong>Question 3: Is thermal management the ultimate physical ceiling?</strong></p>
+<p>Two active logic layers' thermal density already approaches mobile thermal limits. AI accelerators have more thermal headroom (liquid cooling, larger die area), but when LogicFolding enters AI chips and stacks to 3-4 layers, power density may exceed 100 W/cm². The paper's proposed solution — thermal-aware partitioning and avoiding folding high-power circuits — means LogicFolding is not applied universally but selectively under thermal constraints. Whether this constraint becomes an insurmountable physical wall at 4-8 layers remains unanswered.</p>
+<h3 id="article-section-31">Verification Points to Track</h3>
+<ol>
+<li><strong>Kirin 2026 production measurements</strong>: Paper labels status as "Silicon" (taped out); actual thermal performance, yield, and daily-use power after fall 2026 launch will be the first external validation</li>
+<li><strong>Ascend 950 super-node real deployment</strong>: Training performance, inference throughput, and stability after Q4 2026 launch — especially whether UB remote access latency reaches the paper's claimed ~100 ns under real workloads</li>
+<li><strong>Hi-ONE production timeline</strong>: Paper provides no specific production date — a gap requiring tracking</li>
+<li><strong>EDA tool chain openness progress</strong>: Paper calls for open collaboration, but specific partnership models and scope remain undefined</li>
+</ol>
+<hr />
+<p><strong>Source note</strong>: This article is based on He Tingbo's paper "A Time Scaling Theory for Multi-Layer Electronic Systems" V2 (ChinaXiv:202605.00224v2, 2026-07-03, accepted by <em>Science China</em>). Kirin 2026 measured data, gear ratio theory, Hi-ONE specifications, N²-vs-N geometric argument, and Ascend roadmap are first disclosed in paper V2. Ascend compute specs and Lingqu versions are from Huawei Connect 2025. Hi-ONE product details are from Hisilicon Optoelectronics presentations at IFOC 2025 (September 2025), SPC Super Pod Conference (January 2026), and the "xPO" Forum (May 2026), reported by C114. Industry comparison data is from TSMC 2026 North America Technology Forum, Intel Foveros Direct technical brief, IEEE Spectrum / ECTC 2026, TrendForce, and Tom's Hardware. Not investment advice. Data as of July 3, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/tau-scaling-v2-production-evidence/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/tau-scaling-v2-production-evidence/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;τ Scaling V2: From Theoretical Framework to Production Evidence&quot;, Locsic, 2026-07-03, https://locsic.com/thinking/tau-scaling-v2-production-evidence/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;τ Scaling V2: From Theoretical Framework to Production Evidence&quot;, Locsic, 2026-07-03, https://locsic.com/thinking/tau-scaling-v2-production-evidence/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 min read</span></span>
+                <strong>Physical Constraints in the AI Supply Chain: Four Bottlenecks and the Reshaping Landscape</strong>
+                <em>AI investment commitments are not the same as delivered capacity. This analysis separates qualified CoWoS packages, HBM bit supply, energized power and domestic substitution, explaining which measurements reveal a real bottleneck and which comparisons overstate one.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 min read</span></span>
+                <strong>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</strong>
+                <em>Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and URMA communication primitives. This article dissects the kernel layer module by module, compares it with NVIDIA&#039;s stitching approach, and reverse-engineers 32 functional requirements.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/3d-stacking-chip-evolution/">
+                <span class="related-card-meta"><time datetime="2026-05-27">2026-05-27</time><span>18 min read</span></span>
+                <strong>From CoWoS to Tau Scaling: 3D Stacked Chips, Technology Evolution, and the Route Fork</strong>
+                <em>On May 25, 2026, Huawei&#039;s He Tingbo unveiled &quot;Tau Scaling&quot; at ISCAS 2026, claiming to replace &quot;geometric scaling&quot; with &quot;temporal scaling&quot;—boosting performance through architectural innovation rather than smaller process nodes. Three days earlier, a Peking University team announced a &quot;true 3D&quot; EDA tool prototype. A month before that, SkyWater in the U.S., working with MIT and Stanford, fabricated the world&#039;s first carbon nanotube monolithic 3D chip prototype. Meanwhile, TSMC is pushing SoIC interconnect pitch from 6μm toward 4.5μm, and Intel&#039;s PowerVia backside power delivery has entered mass production on the 18A process. The semiconductor industry is simultaneously pursuing 3D stacking. But they are not all doing the same thing.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-service-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>11 min read</span></span>
+                <strong>Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together</strong>
+                <em>The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU Direct storage bypass, and super-VM virtualization. This article dissects each component, compares with NVIDIA&#039;s service layer, assesses open-source alternatives, and deduces 15 service-layer functional spec gaps.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/odcc-2026-summer-overview/"><span>Newer</span><strong>The Infrastructure Generation Gap: AI Data Centers at ODCC 2026</strong></a><a href="/thinking/cognite-acquisition/"><span>Older</span><strong>$3.1 Billion for Data Infrastructure, Not AI: Schneider’s Acquisition of Cognite and the Value Thesis for Vertical AI</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">semiconductor</span><span class="tag">huawei</span><span class="tag">3d-stacking</span><span class="tag">logicfolding</span><span class="tag">tau-scaling</span><span class="tag">ai-infrastructure</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. What V2 Adds</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Kirin 2026: LogicFolding&#039;s Complete Scorecard</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Core Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Key Process Parameters</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Gear Ratio: From Discrete to Continuous Design Paradigm</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Kirin CPU P-Core Frequency Roadmap</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>3. AI Data Centers: Three-Layer τ Reduction Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Layer 1: Unified Bus — τ-First System Interconnect</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Layer 2: Hi-ONE — Near-Packaged Optical Engine</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Layer 3: 3D Folding — Solving the N²-vs-N Dilemma</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Ascend Roadmap</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>4. The Re-fusion of Logic and Memory</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>5. Honest Open Challenges</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>EDA Tool Chain Gap</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Inter-Wafer Process Variation</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Vertical Interconnect Overhead</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Energy: The Limit of a Time Law</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Benchmarking</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>6. Application Acceleration Factors</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>7. Six Years of Accumulation, Ten-Year Outlook</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>8. Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Significance for Semiconductor Evolution Framework</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Practical Impact on the Competitive Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>9. Frontier Comparison: Catching Up, Innovating, and Route Divergence</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Hybrid Bonding Pitch: Huawei Leads, but Differently</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Backside Power Delivery: Huawei Not Yet, Industry Already Shipping</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>System-Level Interconnect: Two Philosophies</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Optical Interconnect: CPO vs NPO Route Race</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Sequential 3D: Where Is the Real Ceiling?</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Route Divergence: Three Unanswered Questions</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Verification Points to Track</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-03</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

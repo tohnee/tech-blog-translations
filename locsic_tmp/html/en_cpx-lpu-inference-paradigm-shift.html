@@ -1,0 +1,1184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture — Locsic</title>
+  <meta name="description" content="The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture I. Opening: The Death of CPX and the Birth of LPU A Quiet Funeral March…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture — Locsic" />
+  <meta property="og:description" content="The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture I. Opening: The Death of CPX and the Birth of LPU A Quiet Funeral March…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="LPU" />
+  <meta property="article:tag" content="推理" />
+  <meta property="article:tag" content="Groq" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="Feynman" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture — Locsic" />
+  <meta name="twitter:description" content="The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture I. Opening: The Death of CPX and the Birth of LPU A Quiet Funeral March…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/"},"headline":"The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture","description":"The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture I. Opening: The Death of CPX and the Birth of LPU A Quiet Funeral March…","image":["https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png","https://locsic.com/media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png"],"inLanguage":"en","keywords":"AI, NVIDIA, GPU, LPU, 推理, Groq, Rubin, Feynman, AI Infrastructure Rebuild, Infrastructure, Supernode, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/","datePublished":"2026-05-20","dateModified":"2026-05-20T09:24:39.048Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture","item":"https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/cpx-lpu-inference-paradigm-shift/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/cpx-lpu-inference-paradigm-shift/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/cpx-lpu-inference-paradigm-shift/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture</h1>
+        <p class="detail-summary js-detail-summary">The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-20</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="783ba01f63ed2a624a9af01996ba0678d7be6c4a7282c3e57f1c8e77267a6bae"><hr />
+<h2 id="article-section-1">I. Opening: The Death of CPX and the Birth of LPU</h2>
+<h3 id="article-section-2">A Quiet Funeral</h3>
+<p>March 17, 2026, San Jose, GTC 2026 main stage. Jensen Huang, in his trademark leather jacket, walked onto the stage before twelve thousand developers and analysts, and began his two-hour keynote. He talked about Vera Rubin NVL72, about DGX Cloud, about the future vision of agentic AI. But there was one name — a name that, just six months earlier, NVIDIA had positioned as the strategic core of its "inference-optimized GPU" initiative — <strong>Rubin CPX</strong> — that was not mentioned once during the entire presentation.</p>
+<p>In the post-event slides, Rubin CPX had disappeared from the product roadmap. In its place was an entirely new chip: <strong>Groq 3 LPU</strong>.</p>
+<p>This was not a simple product delay or iterative upgrade. This was a three-trillion-dollar company that, in less than six months, killed its own inference GPU design and replaced it with an architecture built from scratch — on-chip SRAM, no HBM, deterministic dataflow execution. And to do so, NVIDIA paid $200 billion in a licensing-and-acquihire deal.</p>
+<h3 id="article-section-3">Timeline: From Launch to Disappearance</h3>
+<ul>
+<li><strong>September 2025</strong>: NVIDIA unveiled Rubin CPX at the AI Infra Summit — a single-die inference GPU based on the Rubin architecture, equipped with 128 GB of GDDR7 memory, 30 PFLOPS of NVFP4 compute, positioned as a dedicated chip for million-token long-context inference.</li>
+<li><strong>October 2025</strong>: At GTC DC (GTC Fall), Rubin CPX appeared in the Vera Rubin platform roadmap. NVIDIA painted a disaggregated serving vision: Rubin GPU handling training and prefill, CPX handling pure decode.</li>
+<li><strong>December 24, 2025</strong>: NVIDIA announced the acquisition of Groq's core assets for approximately $200 billion (structured as a licensing + acquihire rather than a legal entity acquisition). Groq CEO Jonathan Ross and the core team joined NVIDIA. This was NVIDIA's largest acquisition to date, a 2.9× premium over Groq's $6.9 billion valuation from September 2025.</li>
+<li><strong>March 2026</strong>: At GTC 2026, Rubin CPX vanished from the roadmap. Groq 3 LPU and the LPX Rack replaced CPX as the inference acceleration solution for the Vera Rubin platform.</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png" alt="CPX → LPU key milestones: 2025-09 CPX launch → 2025-12 Groq acquisition → 2026-03 CPX cancelled → 2028 Feynman" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0a95594ddeb1773f-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/timeline-cpx-to-lpu.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CPX → LPU key milestones: 2025-09 CPX launch → 2025-12 Groq acquisition → 2026-03 CPX cancelled → 2028 Feynman</figcaption></figure>
+<p>From product launch to cancellation, CPX's public lifespan was less than six months. What happened during those six months is worth examining in depth.</p>
+<h3 id="article-section-4">Four Core Questions</h3>
+<p>This report attempts to answer four questions:</p>
+<ol>
+<li><strong>Why are GPUs inefficient at inference?</strong> Is the era of shared hardware for training and inference coming to an end?</li>
+<li><strong>What was CPX's design philosophy, and where did it fall short?</strong> Why was NVIDIA's in-house inference GPU solution not good enough?</li>
+<li><strong>What is the architectural essence of the LPU?</strong> Why can on-chip SRAM + deterministic execution crush GPUs at inference?</li>
+<li><strong>What does this mean for AI infrastructure?</strong> From data center design to the economics of compute, how large is the practical impact of this inference architecture paradigm shift?</li>
+</ol>
+<p>This is not just a strategic choice by one company. This is the hardware reflection of the entire AI industry's shift from "training is king" to "inference is king."</p>
+<hr />
+<h2 id="article-section-5">II. The Nature of the Inference Bottleneck: Why GPUs Fall Short</h2>
+<h3 id="article-section-6">Training vs. Inference: Where 90% of the Money Goes</h3>
+<p>A frequently cited yet still underestimated fact: <strong>over the lifecycle of a large language model, 80-90% of compute costs occur during inference, not training.</strong></p>
+<p>Consider a GPT-4-class model: training once may cost tens of millions to hundreds of millions of dollars in compute. But once deployed, the model faces hundreds of millions of requests and trillions of tokens generated daily. The cumulative cost of inference quickly surpasses training. The AI inference market is estimated to grow from approximately $106 billion in 2025 to $255 billion by 2030.</p>
+<p>Yet until 2025, the AI hardware arms race was almost entirely centered on training. H100, B200, Rubin R100 — every generation of flagship GPU was benchmarked primarily on training performance: higher FP8/FP4 FLOPS, larger HBM capacity, faster NVLink interconnect. Inference was merely an "incidental task" for training hardware.</p>
+<p>This became a problem because training and inference have fundamentally different compute patterns:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Training</th>
+<th>Inference (Decode Phase)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute pattern</td>
+<td>Large-batch matrix multiplication, dense parallelism</td>
+<td>Sequential autoregressive generation, serial dependency</td>
+</tr>
+<tr>
+<td>Bottleneck</td>
+<td>Compute (FLOPS)</td>
+<td>Memory bandwidth (bytes/s)</td>
+</tr>
+<tr>
+<td>Batching</td>
+<td>Can be very large (thousands of samples processed simultaneously)</td>
+<td>Constrained by latency; batch sizes typically small</td>
+</tr>
+<tr>
+<td>KV Cache</td>
+<td>Not needed (all tokens known during training)</td>
+<td>Must be maintained; grows linearly with context length</td>
+</tr>
+<tr>
+<td>Hardware utilization</td>
+<td>Compute utilization can reach 60-80%</td>
+<td>Bandwidth utilization low; compute utilization often under 10%</td>
+</tr>
+</tbody>
+</table></div>
+<p>The core contradiction: <strong>training is compute-bound; inference (decode) is memory-bandwidth-bound.</strong> During training, you can crank up the batch size and keep every CUDA core at full tilt doing matrix operations. During inference, every generated token requires reading the entire model weights and full KV Cache from memory — and each card's bandwidth is fixed.</p>
+<h3 id="article-section-7">The Curse of Autoregression</h3>
+<p>LLM inference (decode phase) has an inherently non-parallelizable characteristic: <strong>autoregressive generation.</strong></p>
+<p>For every token generated, the model must:</p>
+<ol>
+<li>Use the previous step's output as the new input</li>
+<li>Use the attention mechanism to look up all previous tokens (KV Cache)</li>
+<li>Run a complete forward pass to compute the probability distribution</li>
+<li>Sample to obtain the next token</li>
+</ol>
+<p>This process is strictly serial — you cannot begin computing token N+1 before knowing token N.</p>
+<p>This means that regardless of how many TFLOPS your chip has, the decode speed ceiling is determined by two things:</p>
+<ul>
+<li><strong>Memory bandwidth</strong>: how many bytes per second you can move from storage to compute units</li>
+<li><strong>KV Cache access time</strong>: as context grows longer, the data volume to read grows linearly</li>
+</ul>
+<h3 id="article-section-8">HBM Bandwidth Bottleneck: A Quantitative Analysis</h3>
+<p>Let's quantify this problem with real numbers.</p>
+<p><strong>Scenario</strong>: A 70B parameter model, FP8 precision, inference serving.</p>
+<ul>
+<li>Model weights: approximately 70 GB (FP8)</li>
+<li>KV Cache: depends on context length. For 128K-token context at FP8, approximately 20 GB</li>
+<li>Data to read per decode step: approximately 90 GB (weights + KV Cache)</li>
+</ul>
+<p>Decode time estimates on mainstream GPUs (memory read time only):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU</th>
+<th>HBM Bandwidth</th>
+<th>Time to Read 90 GB</th>
+<th>Theoretical Max tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H100 SXM</td>
+<td>3.35 TB/s</td>
+<td>~27 ms</td>
+<td>~37</td>
+</tr>
+<tr>
+<td>B200 SXM</td>
+<td>8 TB/s</td>
+<td>~11 ms</td>
+<td>~90</td>
+</tr>
+<tr>
+<td>Rubin R100 (288GB HBM4)</td>
+<td>22 TB/s</td>
+<td>~4 ms</td>
+<td>~250</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (SRAM)</td>
+<td>150 TB/s</td>
+<td>~0.6 ms</td>
+<td>~1,600+</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png" alt="Memory bandwidth comparison: CPX 2 TB/s, H100 3.35 TB/s, B200 8 TB/s, R100 22 TB/s, LPU SRAM 150 TB/s" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-6a19d197fd8f521c-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/memory-bandwidth-comparison.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Memory bandwidth comparison: CPX 2 TB/s, H100 3.35 TB/s, B200 8 TB/s, R100 22 TB/s, LPU SRAM 150 TB/s</figcaption></figure>
+<p>Note that these numbers represent ideal scenarios — actual inference also involves attention computation overhead, software stack scheduling latency, batch management, and so on. But the core conclusion is already clear: <strong>at 150 TB/s SRAM bandwidth, even Rubin R100's 22 TB/s HBM4 is nearly 7× slower.</strong></p>
+<p>And this is only at 128K context. When context extends to 1M tokens, KV Cache grows to approximately 160 GB at FP8. This means:</p>
+<ul>
+<li>H100: reading 230 GB (weights + KV) takes ~69 ms → theoretical ~14 tokens/s</li>
+<li>B200: reading 230 GB takes ~29 ms → theoretical ~35 tokens/s</li>
+<li>Rubin R100: reading 230 GB takes ~10.5 ms → theoretical ~95 tokens/s</li>
+<li>Groq 3 LPU: reading 230 GB takes ~1.5 ms → theoretical ~650+ tokens/s</li>
+</ul>
+<p><strong>The longer the context, the worse the bandwidth bottleneck, and the more pronounced SRAM's advantage.</strong></p>
+<h3 id="article-section-9">KV Cache: Exponential Pressure</h3>
+<p>KV Cache is a memory pressure source unique to inference, and also the most easily underestimated cost factor.</p>
+<p>For each token in context, the attention mechanism must store key and value tensors for every layer and every KV head. For a Llama 3 70B-class model (80 layers, 8 KV heads, 128 head dim), the KV Cache size per token is:</p>
+<blockquote>
+<p>2 × 80 layers × 8 heads × 128 dim × 2 bytes (BF16) ≈ 320 KB/token</p>
+</blockquote>
+<p>This means:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Context Length</th>
+<th>BF16 KV Cache</th>
+<th>FP8 KV Cache</th>
+<th>FP4 KV Cache</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32K tokens</td>
+<td>~10 GB</td>
+<td>~5 GB</td>
+<td>~2.5 GB</td>
+</tr>
+<tr>
+<td>128K tokens</td>
+<td>~41 GB</td>
+<td>~20 GB</td>
+<td>~10 GB</td>
+</tr>
+<tr>
+<td>256K tokens</td>
+<td>~82 GB</td>
+<td>~41 GB</td>
+<td>~20 GB</td>
+</tr>
+<tr>
+<td>1M tokens</td>
+<td>~320 GB</td>
+<td>~160 GB</td>
+<td>~80 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p>At 1M token context, the BF16 KV Cache is 320 GB — no single GPU can hold it. Even the 80 GB of FP4 requires nearly all of a B200's HBM capacity, leaving almost no room for model weights or batching.</p>
+<p>This isn't even the worst part. Every decode step, the attention computation must read the <strong>entire KV Cache</strong>. This means KV Cache size directly determines per-step latency — and the relationship is linear.</p>
+<h3 id="article-section-10">Agentic AI: The Amplifier</h3>
+<p>If long-context inference makes GPU bandwidth bottlenecks visible, then Agentic AI amplifies that bottleneck to the system level.</p>
+<p>A single AI Agent task typically involves multiple rounds of PRA cycles (Plan → Reflect → Act):</p>
+<ul>
+<li>Understanding user intent, formulating a plan</li>
+<li>Calling tools, retrieving external information</li>
+<li>Reflecting on execution results, adjusting strategy</li>
+<li>Retrying after potential failures</li>
+<li>Finally generating a complete response</li>
+</ul>
+<p>This means a seemingly simple user query may trigger 10-50 LLM calls inside the agent. Each call has its own prompt and context, and the cumulative token consumption is <strong>10-50×</strong> that of a single ordinary chat interaction.</p>
+<p>Industry estimates suggest Agentic AI token consumption is approximately <strong>15×</strong> that of traditional chat. And as agent systems become more complex (multi-agent collaboration, long-chain reasoning, complex tool orchestration), this multiplier continues to rise.</p>
+<p>The composition of inference costs is undergoing a structural shift:</p>
+<ul>
+<li><strong>2024</strong>: Inference = mostly short-context chat, larger batch sizes, GPU utilization acceptable</li>
+<li><strong>2025</strong>: RAG + long-document processing gaining adoption; context lengths growing from 32K to 128K+</li>
+<li><strong>2026</strong>: Agentic AI explosion; multi-turn calls + long context becoming the norm; inference compute demand growing exponentially</li>
+</ul>
+<p>This is the market reality NVIDIA faces: the training market is shifting from ultra-large foundation models toward more efficient training methods (mixture-of-experts, distillation, synthetic data), and the growth curve is starting to plateau. But the inference market — especially Agentic inference — is accelerating along a much steeper curve. <strong>Hardware needs to adapt to this shift, not the other way around.</strong></p>
+<hr />
+<h2 id="article-section-11">III. Collision of Two Paths: CPX vs LPU</h2>
+<h3 id="article-section-12">CPX: Applying GPU Thinking to Inference</h3>
+<p>Rubin CPX's design philosophy can be summarized in one sentence: <strong>within the GPU architecture, trade cheaper memory for greater capacity.</strong></p>
+<p>CPX's core design choices:</p>
+<ol>
+<li><strong>GDDR7 replacing HBM</strong>: 128 GB of GDDR7 memory, far cheaper than HBM with greater capacity. This is reasonable for storing large model weights and KV Cache — 128 GB is enough to fit a 70B FP8 model (~70 GB) on a single card with substantial room for KV Cache.</li>
+<li><strong>Single-die design</strong>: Unlike Rubin R100's multi-die design, CPX uses a single die, reducing die-to-die communication latency, which is friendlier to the serial computation of the decode phase.</li>
+<li><strong>Integrated video encode/decode</strong>: Targeted at multimodal inference, supporting long-video understanding and similar scenarios.</li>
+<li><strong>30 PFLOPS NVFP4 compute</strong>: Inheriting the Rubin architecture's computational capability.</li>
+</ol>
+<p>From NVIDIA's perspective, this design had its rationale. When announced in September 2025, CPX was a pragmatic choice: use mature GDDR7 technology to solve inference's capacity problem while maintaining GPU programming model compatibility — the CUDA ecosystem, TensorRT, and existing inference frameworks would need no major modifications.</p>
+<p><strong>But CPX had one fundamental architectural limitation: bandwidth.</strong></p>
+<p>Although GDDR7 is much faster than GDDR6, its bandwidth ceiling is approximately 1.5-2 TB/s (at 128 GB configuration). For comparison:</p>
+<ul>
+<li>H100 SXM (HBM3): 3.35 TB/s</li>
+<li>B200 SXM (HBM3e): 8 TB/s</li>
+<li>Rubin R100 (HBM4): 22 TB/s</li>
+</ul>
+<p>In other words, <strong>CPX's memory bandwidth was roughly 1/11 that of Rubin R100.</strong> For compute-bound training, this could be tolerable — you fill compute units with large batches. But for memory-bandwidth-bound decode, this is a fatal flaw.</p>
+<p>NVIDIA's own data is telling. In the 128K-token context, 70B FP8 model decode scenario:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Memory Bandwidth</th>
+<th>KV Cache Read Time (128K FP8, ~20 GB)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPX (GDDR7, ~2 TB/s)</td>
+<td>~2 TB/s</td>
+<td>~10 ms</td>
+</tr>
+<tr>
+<td>Rubin R100 (HBM4)</td>
+<td>22 TB/s</td>
+<td>~0.9 ms</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (SRAM)</td>
+<td>150 TB/s</td>
+<td>~0.13 ms</td>
+</tr>
+</tbody>
+</table></div>
+<p>CPX's KV Cache read time is <strong>77×</strong> that of LPU. This is not a gap that can be closed through software optimization or larger batch sizes — it is a physical, architectural gap.</p>
+<p>Now consider 1M-token context (FP8, KV Cache ~160 GB):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Total Weight+KV Read</th>
+<th>Read Time</th>
+<th>Theoretical Max tokens/s</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPX (~2 TB/s)</td>
+<td>~230 GB</td>
+<td>~115 ms</td>
+<td>~9</td>
+</tr>
+<tr>
+<td>Rubin R100 (22 TB/s)</td>
+<td>~230 GB</td>
+<td>~10.5 ms</td>
+<td>~95</td>
+</tr>
+<tr>
+<td>Groq 3 LPU (150 TB/s)</td>
+<td>~230 GB</td>
+<td>~1.5 ms</td>
+<td>~650+</td>
+</tr>
+</tbody>
+</table></div>
+<p>At million-token context, CPX can only manage about 9 tokens/s — essentially unusable for real-time interactive or Agentic scenarios.</p>
+<h3 id="article-section-13">LPU: Starting from Scratch</h3>
+<p>The Groq 3 LPU represents a fundamentally different approach: <strong>rather than trying to make GPUs better at inference, design a chip that can only do inference but does it extremely well.</strong></p>
+<p>Core architectural decisions:</p>
+<p><strong>1. On-chip SRAM replacing all external memory</strong></p>
+<p>This is the most fundamental decision. The LPU has no HBM, no GDDR, no external DRAM of any kind. All weights and activations are stored in 500 MB of on-chip SRAM.</p>
+<p>500 MB sounds small — after all, H100 has 80 GB HBM, and Rubin R100 has 288 GB HBM4. But the key is <strong>system-level aggregation</strong>. The Groq 3 LPX Rack contains 256 LPU chips with a total SRAM capacity of 128 GB — enough to hold a 70B FP8 model with substantial KV Cache.</p>
+<p>And the bandwidth is crushing:</p>
+<ul>
+<li>Per LPU: 150 TB/s SRAM bandwidth</li>
+<li>Entire LPX Rack: aggregated bandwidth reaching PB/s levels</li>
+</ul>
+<p>For comparison, a single Rubin R100's HBM4 bandwidth is 22 TB/s. <strong>LPU's on-chip bandwidth is 6.8× that of R100, and 75× that of CPX.</strong></p>
+<p><strong>2. Deterministic dataflow execution</strong></p>
+<p>GPU execution is inherently non-deterministic: thread scheduling is managed dynamically by hardware, memory access has cache miss uncertainty, and DRAM controllers have queue latency variance. These uncertainties are irrelevant during training (which can tolerate millisecond-level latency jitter), but during inference — especially when stable low latency is required — they significantly impact performance predictability and quality of service.</p>
+<p>The LPU takes a completely different approach: the compiler schedules every instruction, every data movement, and every clock cycle at compile time. The chip executes a fixed dataflow graph, performing the exact same operations every clock cycle. There is no cache hierarchy, no speculative execution, no prefetching.</p>
+<p>This means:</p>
+<ul>
+<li><strong>Latency is deterministic</strong>: the generation time for every token is fully predictable</li>
+<li><strong>No cache misses</strong>: all data is on-chip; no cache is needed</li>
+<li><strong>No DRAM scheduling overhead</strong>: no DRAM controller, no bank conflicts</li>
+<li><strong>Latency is independent of batch size</strong> (up to chip capacity)</li>
+</ul>
+<p>This determinism is an underrated advantage in production deployment. For an inference service that must guarantee P99 latency, GPUs need significant performance headroom to absorb latency spikes, whereas LPUs can operate much closer to theoretical peak.</p>
+<p><strong>3. Static scheduling and compiler-dominant design</strong></p>
+<p>Another core feature of the LPU: performance optimization is almost entirely done by the compiler, not at runtime. This contrasts sharply with GPUs, where inference performance depends heavily on runtime scheduling (CUDA streams, kernel fusion, memory allocators, etc.).</p>
+<p>In the LPU world, the model deployment workflow is:</p>
+<ol>
+<li>Compile the model into an LPU dataflow graph</li>
+<li>The compiler determines time slices and resource allocation for every operation</li>
+<li>The chip executes according to the compiled plan</li>
+</ol>
+<p>This means compilation takes longer (potentially tens of minutes to hours), but once complete, runtime overhead is virtually zero. For production inference services that run continuously for weeks or months, this is an ideal tradeoff.</p>
+<h3 id="article-section-14">Key Parameter Comparison</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Rubin CPX (Original Design)</th>
+<th>Groq 3 LPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture type</strong></td>
+<td>GPU (inference-optimized variant)</td>
+<td>LPU (dedicated inference processor)</td>
+</tr>
+<tr>
+<td><strong>Manufacturing process</strong></td>
+<td>3nm (N3P)</td>
+<td>Samsung 4nm</td>
+</tr>
+<tr>
+<td><strong>Transistor count</strong></td>
+<td>Unannounced (estimated 200B+)</td>
+<td>98B</td>
+</tr>
+<tr>
+<td><strong>Memory type</strong></td>
+<td>GDDR7 (off-chip DRAM)</td>
+<td>On-chip SRAM (no external memory)</td>
+</tr>
+<tr>
+<td><strong>Memory capacity (single chip)</strong></td>
+<td>128 GB</td>
+<td>500 MB</td>
+</tr>
+<tr>
+<td><strong>Memory bandwidth (single chip)</strong></td>
+<td>~1.5-2 TB/s</td>
+<td>150 TB/s</td>
+</tr>
+<tr>
+<td><strong>Compute (NVFP4)</strong></td>
+<td>30 PFLOPS</td>
+<td>~1.2 PFLOPS (FP8)</td>
+</tr>
+<tr>
+<td><strong>Interconnect</strong></td>
+<td>NVLink (within Rubin platform)</td>
+<td>96 × 112 Gbps C2C links</td>
+</tr>
+<tr>
+<td><strong>First-token latency</strong></td>
+<td>Unannounced</td>
+<td>&lt; 0.1 s</td>
+</tr>
+<tr>
+<td><strong>Design target</strong></td>
+<td>Long-context decode + multimodal</td>
+<td>Pure autoregressive decode</td>
+</tr>
+<tr>
+<td><strong>Flexibility</strong></td>
+<td>High (CUDA ecosystem compatible)</td>
+<td>Low (dedicated compiler)</td>
+</tr>
+<tr>
+<td><strong>Cooling</strong></td>
+<td>Liquid-cooled (presumed)</td>
+<td>Full liquid cooling (MGX compatible)</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>Cancelled</td>
+<td>Volume production Q3 2026</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-15">Why NVIDIA Abandoned CPX</h3>
+<p>Synthesizing the analysis above, NVIDIA's reasons for abandoning CPX can be distilled into four points:</p>
+<p><strong>1. The bandwidth gap is physical, not something engineering can overcome</strong></p>
+<p>The bandwidth ceiling of GDDR7 (~2 TB/s) versus SRAM (150 TB/s) is a 75× gap. This is not solvable through better caching strategies, smarter batch scheduling, or larger batch sizes. During decode, you must read the complete weights and KV Cache for every token — there are no shortcuts.</p>
+<p><strong>2. CPX is unusable for million-token context scenarios</strong></p>
+<p>NVIDIA's own positioning was "million-token inference" — code generation, long-video understanding, full-document RAG. But at 1M token context, CPX's decode speed is only about 9 tokens/s. For real-time interactive Agentic AI, this speed is far from sufficient.</p>
+<p><strong>3. LPU's performance-per-watt crushes GPU</strong></p>
+<p>NVIDIA's published data shows Groq 3 LPU achieves <strong>35×</strong> the inference performance per watt compared to HBM GPUs. A 700W H100 running a 70B model achieves approximately 3000 tokens/s (~4.3 tokens/watt), while LPU can reach approximately 150 tokens/watt. For data center operators, this means the same inference throughput at 97% lower power consumption. In 2026, with power resources increasingly constrained, this is not a number that can be ignored.</p>
+<p><strong>4. CPX's GDDR7 advantages (capacity, cost) are negated at the system level</strong></p>
+<p>CPX's core selling point was 128 GB of GDDR7 — enough for a 70B model on a single chip. But LPU achieves the same system-level capacity through 256-chip aggregation (128 GB total SRAM). While the tradeoff is more chips, each LPU's manufacturing cost is far lower than a large-die GPU (Samsung 4nm vs TSMC N3P, SRAM-only vs complex GPU logic), so total cost is not necessarily higher.</p>
+<p>Moreover, the LPX rack's cost structure benefits from using LPU chips on a mature process — the SRAM-only design doesn't require expensive HBM, significantly reducing per-chip cost.</p>
+<h3 id="article-section-16">A Deeper Strategic Signal</h3>
+<p>NVIDIA spending $200 billion to acquire Groq is not merely buying a chip design. This is the first time NVIDIA has admitted: <strong>GPU is not the best answer for all AI workloads.</strong></p>
+<p>Since AlexNet in 2012, GPU has been synonymous with deep learning. Training uses GPUs, inference uses GPUs, everything runs on GPUs. The CUDA ecosystem built an enormous moat. But inference's memory-bandwidth-bound nature means that as inference becomes the primary consumer of AI compute, GPU generality becomes a liability rather than a strength.</p>
+<p>NVIDIA chose to introduce an entirely new architecture for inference rather than continuing to optimize GPUs — the significance of this signal far exceeds the technical comparison of CPX versus LPU itself.</p>
+<hr />
+<h2 id="article-section-17">IV. Groq 3 LPX Rack: Systems Engineering with 256 LPUs</h2>
+<h3 id="article-section-18">4.1 From Chip to Rack: Architecture Overview</h3>
+<p>When NVIDIA showcased the Groq 3 LPX Rack at GTC 2026, what stood center stage was not a chip, but an entire system. This is no accident — a single LPU (Language Processing Unit) has only 500 MB of on-chip SRAM, insufficient to hold any production-grade large model. The LPU's combat power only manifests at the rack level.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png" alt="LPX rack architecture (42U): 32 compute trays, each with 8×LPU + FPGA scheduler + DDR5, C2C Spine interconnect" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-d5eb663f9c7f2adc-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/lpx-rack-architecture.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LPX rack architecture (42U): 32 compute trays, each with 8×LPU + FPGA scheduler + DDR5, C2C Spine interconnect</figcaption></figure>
+<p>The LPX rack's core parameters are a set of memorable numbers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LPU chip count</td>
+<td>256 (32 trays × 8 chips/tray)</td>
+</tr>
+<tr>
+<td>Aggregated SRAM capacity</td>
+<td>128 GB</td>
+</tr>
+<tr>
+<td>On-chip SRAM bandwidth</td>
+<td>40 PB/s</td>
+</tr>
+<tr>
+<td>AI inference compute (FP8)</td>
+<td>315 PFLOPS</td>
+</tr>
+<tr>
+<td>Scale-up bandwidth</td>
+<td>640 TB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Breaking it down: 32 1U liquid-cooled compute trays, each integrating 8 LP30 chips, one host processor, and fabric extension logic. Each tray provides 4 GB SRAM, 1.2 PB/s bandwidth, 9.6 PFLOPS FP8 compute, and 20 TB/s scale-up bandwidth. These 32 trays are interconnected via LPU C2C (Chip-to-Chip) spine, forming a complete inference acceleration rack.</p>
+<p>This architectural choice is itself a declaration: the LPU is not a GPU replacement, but a GPU complement. One LPX rack can hold all weights of a 70B FP8 model (approximately 70 GB) with room left for KV Cache. But for larger models — trillion-parameter class — it needs to work in concert with the Vera Rubin NVL72.</p>
+<h3 id="article-section-19">4.2 SRAM: The Essence of the 1800× Bandwidth Advantage</h3>
+<p>The LPX rack's most striking number is the 40 PB/s aggregated SRAM bandwidth. This figure needs unpacking.</p>
+<p>A single LP30 chip provides 150 TB/s of on-chip SRAM bandwidth. For comparison, H100 SXM's HBM3 bandwidth is 3.35 TB/s, and B200 SXM's HBM3e bandwidth is 8 TB/s. On a per-chip basis, LPU's memory bandwidth is approximately 45× that of H100. But the more appropriate comparison is next-generation HBM4 — Samsung and SK Hynix are planning HBM4 bandwidth around 22 TB/s. Even using the most aggressive HBM4 projections, SRAM is still approximately 7× faster (single-chip dimension).</p>
+<p>The 1800× figure comes from a different calculation: comparing the entire LPX rack's 40 PB/s aggregated bandwidth against a single GPU's HBM4 bandwidth (22 TB/s), 40,000 / 22 ≈ 1,818. This comparison is technically unfair — it pits 256 chips' aggregated bandwidth against one chip — but it precisely conveys one message: when you distribute inference across 256 SRAM-first chips, memory bandwidth ceases to be a bottleneck.</p>
+<p>This is especially critical for the decode phase. In autoregressive inference, every generated token requires reading all model weights from memory. Take a 70B FP8 model (~70 GB weights) for example:</p>
+<ul>
+<li>H100 (3.35 TB/s): weight load time ≈ 21 ms</li>
+<li>B200 (8 TB/s): weight load time ≈ 8.75 ms</li>
+<li>Single LPU (150 TB/s): weight load time ≈ 0.47 ms</li>
+</ul>
+<p>When model generation speed approaches 1000 tokens/s, the per-token budget is only 1 ms. Only SRAM can compress memory access time to below this threshold.</p>
+<h3 id="article-section-20">4.3 FPGA Scheduling Hub: The Cost and Payoff of Hardware Programmability</h3>
+<p>Each LPX compute tray includes an FPGA as a scheduling hub. Based on industry pricing estimates, a mid-to-high-end FPGA costs approximately $12,000; 32 FPGAs amounts to $384,000 — already approaching 10-15% of the LPX rack's component cost.</p>
+<p>Why FPGA instead of ASIC? Three reasons form a logical loop:</p>
+<p><strong>First, scheduling strategies are evolving rapidly.</strong> Prefill/Decode disaggregation (PD disaggregation) was pioneered by UCSD Hao AI Lab, and AFD (Attention-FFN Disaggregation) extends this concept to a finer granularity. Expert routing strategies in MoE models, load balancing ratios between prefill and decode, priority scheduling in multi-tenant scenarios — all of these iterate on a quarterly cadence. If built as fixed-function ASICs, every strategy change would require a new tapeout, a 12-18 month cycle costing millions of dollars. FPGAs can be reprogrammed in weeks.</p>
+<p><strong>Second, load balancing requires hardware-speed response.</strong> In a 256-LPU distributed inference pipeline, token flow between chips requires precise timing synchronization. The LPU's deterministic execution model demands a programmable link scheduler to manage C2C connection timing and data routing — and FPGAs provide this flexibility.</p>
+<p><strong>Third, fault isolation and system resilience.</strong> In a 256-chip system, the probability of a single chip failure is non-negligible. FPGAs can remap data flows at the hardware level, routing around failed nodes without requiring software-level degradation.</p>
+<p>But FPGA weaknesses are equally apparent: <strong>the programming barrier is extremely high.</strong> FPGA development requires specialized hardware description language (Verilog/VHDL) expertise; globally, engineers who can proficiently develop high-performance FPGA scheduling logic may number only in the thousands. This places enormous demands on NVIDIA's software ecosystem integration — how to make FPGA programmability transparent to upper-layer frameworks (Dynamo, TensorRT-LLM) will determine whether LPX can be adopted at scale.</p>
+<h3 id="article-section-21">4.4 DDR5 Backing Memory: SRAM's Reservoir</h3>
+<p>Each compute tray can access up to 256 GB DRAM through fabric extension logic, plus 128 GB on the host CPU side, for a maximum DRAM capacity of approximately 384 GB per tray. The entire rack's DDR5 total is approximately 12 TB.</p>
+<p>The storage hierarchy design intent is clear: <strong>SRAM is the highway for hot data; DDR5 is the reservoir for warm data.</strong> During decode, active weights and current KV Cache reside in SRAM, consumed by compute units at 40 PB/s. But not all data needs this speed — cold MoE expert weights, early KV Cache from long contexts, model layers awaiting invocation — these can temporarily live in DDR5 and be DMA'd to SRAM as needed.</p>
+<p>DDR5 also provides buffer space for model switching. When an LPX rack needs to switch from serving model A to model B, model B's weights can be loaded from DDR5 to SRAM rather than reading from network storage, dramatically reducing switchover latency.</p>
+<h3 id="article-section-22">4.5 Full Liquid Cooling and MGX Compatibility: Deployment's Practical Constraints</h3>
+<p>The LPX rack employs full liquid cooling, compatible with NVIDIA's MGX (Modular GPU Accelerator) rack architecture. This is not merely a thermal decision — it's deployment economics. Traditional air-cooled racks have a power density ceiling of approximately 30-40 kW, whereas an LPX + Vera Rubin NVL72 combined rack may exceed 100 kW. Liquid cooling pushes the power density ceiling above 150 kW, enabling data centers to deploy LPX without major facility retrofits.</p>
+<p>MGX compatibility means LPX can share the same rack infrastructure, power distribution units (PDUs), and management network with Vera Rubin NVL72. For hyperscale data centers, this means no need to build separate facilities for LPX — it's just another cabinet next to the Vera Rubin racks.</p>
+<h3 id="article-section-23">4.6 Supply Chain: Foxconn Sole Manufacturing — Risk and Scale</h3>
+<p>Compute trays are manufactured exclusively by Foxconn, with shipments planned to begin in Q3 2026. Annual production target is 6,000 LPX racks, corresponding to 1.536 million LP30 chips. Sole-source manufacturing means single-supplier risk — any capacity fluctuation at Foxconn (whether from competing demand or geopolitical factors) directly impacts LPX delivery cadence.</p>
+<p>LP30 chips are fabricated on Samsung's 4nm process (Groq 3 LPU public specs list Samsung 4nm, 98 billion transistors). Compared to Rubin GPU's TSMC N3P, the LPU's choice of Samsung 4nm has clear logic: an SRAM-first architecture doesn't depend on advanced process density advantages, and Samsung 4nm provides a better balance between SRAM density and cost.</p>
+<hr />
+<h2 id="article-section-24">V. GPU + LPU Heterogeneous Collaboration: Dynamo and AFD</h2>
+<h3 id="article-section-25">5.1 AFD: Why Separate Attention and FFN</h3>
+<p>Attention-FFN Disaggregation (AFD) is the theoretical foundation of this heterogeneous architecture. It stems from a precise observation about Transformer inference: <strong>Attention and FFN have fundamentally different hardware requirements during inference.</strong></p>
+<p><strong>Attention</strong> during decode is memory-capacity-intensive. KV Cache grows linearly with context length — a million-token context window may consume tens of GB of KV Cache. This data requires persistent storage, and the access pattern is irregular (attention score computation needs to access all historical tokens' KV).</p>
+<p><strong>FFN (Feed-Forward Network) / MoE Expert</strong> during decode is both compute-intensive and memory-bandwidth-intensive. It doesn't need to maintain cross-token state — each token passes through FFN projections independently — but it needs high-speed weight matrix reads. This is precisely SRAM's strength: fixed weights, regular access patterns, requiring extreme bandwidth.</p>
+<p>AFD (Attention-FFN Disaggregation) extends the Prefill/Decode disaggregation concept to a finer granularity — not separation by stage, but by network layer type. The key insight: in MoE (Mixture of Experts) models, expert parallelism already requires all-to-all communication. AFD cleverly hitchhikes on this existing pattern — embedding activation transfer between Attention and FFN into the existing expert routing communication, avoiding the extra communication overhead that a pure dense Transformer would incur.</p>
+<h3 id="article-section-26">5.2 GPU Handles Prefill, LPU Handles Decode: The Logic of Division of Labor</h3>
+<p>In the Vera Rubin NVL72 + LPX heterogeneous architecture, an inference request's lifecycle is split into a relay race:</p>
+<p><strong>First leg: GPU processes Prefill.</strong> The user's prompt is batch-processed as one-shot matrix multiplication, highly compute-bound. Rubin GPU's Tensor Cores deliver peak FLOPS utilization in this phase — large-batch matmul is exactly GPU's home turf. After prefill completes, the generated KV Cache is passed to the next leg.</p>
+<p><strong>Second leg: LPU processes Decode.</strong> Entering autoregressive token generation, each token requires only small-batch matrix operations. On GPU, this phase achieves only 1-3% FLOPS utilization — compute units spend most of their time waiting for memory to return data. LPU's SRAM compresses this wait time by 45× (single-chip dimension), bringing FLOPS utilization close to peak.</p>
+<p><strong>Data transfer: KV Cache from GPU HBM to LPU SRAM.</strong> This is the most critical — and most fragile — link in the entire architecture. KV Cache is transferred from GPU's HBM to LPU's SRAM via PCIe/CXL or custom interconnect. Transfer latency and bandwidth directly determine the system's TTFT (Time-to-First-Token) and request switchover overhead.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png" alt="GPU Prefill + LPU Decode heterogeneous inference flow: user request → GPU attention/KV Cache → LPU autoregressive decode → streaming output" loading="lazy" decoding="async" width="1964" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-960e791b139a7b17-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/prefill-decode-flow.png 1964w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>GPU Prefill + LPU Decode heterogeneous inference flow: user request → GPU attention/KV Cache → LPU autoregressive decode → streaming output</figcaption></figure>
+<p>NVIDIA's own analogy is apt: Vera Rubin NVL72 is the "versatile general-purpose workhorse," responsible for training and high-throughput inference across the full pipeline; LPX is the "low-latency inference-dedicated engine," specifically accelerating latency-sensitive FFN/MoE execution within the decode loop. Together, they form a "heterogeneous inference architecture" — delivering interactive-grade low latency while maintaining AI-factory-level total throughput.</p>
+<h3 id="article-section-27">5.3 NVFusion: LPU's Technical Path into the CUDA Ecosystem</h3>
+<p>For LPU to be widely adopted, it must solve a fundamental problem: developers should not need to rewrite code for new hardware. NVFusion is NVIDIA's answer — a technical path that makes LPU transparent to developers.</p>
+<p>Based on available information, NVFusion works similarly to how CUDA abstracts different GPU architectures: upper-layer frameworks (PyTorch, JAX, TensorRT-LLM) emit standard tensor operations, and the NVFusion runtime routes these operations to the appropriate execution device — compute-bound operations go to GPU, memory-bandwidth-bound operations go to LPU. Developers still see a unified CUDA device pool.</p>
+<p>The key challenge for this abstraction is <strong>weight scheduling</strong>: model weights need to be dynamically allocated between GPU and LPU. In AFD mode, FFN/MoE weights reside in LPU SRAM, while Attention weights and KV Cache reside in GPU HBM. The mechanism for fast weight scheduling from GPU to LPU — how to accomplish weight loading and updating without interrupting inference service — is the core engineering challenge for the NVFusion runtime.</p>
+<h3 id="article-section-28">5.4 Software Stack: Dynamo Orchestrates the Full Pipeline</h3>
+<p>NVIDIA Dynamo is the orchestration layer for the entire heterogeneous inference architecture, managing the complete lifecycle from request receipt to token generation.</p>
+<p><strong>Dynamo's core capabilities include:</strong></p>
+<ol>
+<li>
+<p><strong>Prefill/Decode disaggregated scheduling.</strong> Dynamo splits inference requests into prefill and decode phases, routing them to GPU and LPU clusters respectively. It manages KV Cache transfer between the two and dynamically adjusts GPU-LPU allocation ratios based on real-time load.</p>
+</li>
+<li>
+<p><strong>Streaming Tokens.</strong> Tokens are returned to clients in streaming fashion rather than waiting for the entire sequence to be generated. In Agentic scenarios, streaming is not just a UX optimization — it's a functional requirement. Reasoning, tool calls, and code generation all need real-time token-level feedback, not a completed response.</p>
+</li>
+<li>
+<p><strong>Multi-Turn Agentic Harness.</strong> This is a major investment area for Dynamo in 2026. Real Agentic inference involves multi-turn structured interactions: the assistant's responses interleave thinking and tool calls, while the user (or harness) returns tool execution results in subsequent messages. Dynamo needs to precisely manage the context state of each turn — which reasoning to preserve for the next round, which to discard — a model-specific, scenario-specific strategy that cannot be generalized.</p>
+</li>
+</ol>
+<p>Dynamo faces concrete, real-world challenges in practice. Take the Anthropic-compatible API as an example: clients like Claude Code attach session-specific billing headers at the beginning of each request, preventing KV Cache reuse across sessions. Dynamo addresses this through the <code>--strip-anthropic-preamble</code> option, which strips this volatile header before tokenization. In a B200 test with a 52K-token prompt, this optimization reduced TTFT from 912ms to 168ms — approximately a 5× improvement.</p>
+<h3 id="article-section-29">5.5 NVIDIA OpenShell: A Secure Runtime for Autonomous Agents</h3>
+<p>If Agentic AI is the destination, OpenShell is the moat. It is NVIDIA's open-source secure runtime for autonomous AI agents, providing sandboxed execution environments to protect data and system security.</p>
+<p>The core problem OpenShell solves: when an AI agent can autonomously execute shell commands, access file systems, and initiate network requests, how do you constrain risk while preserving capability? This is not purely a software problem — it involves the agent's permission model, resource isolation, audit logging, and safe degradation on failure.</p>
+<p>OpenShell's relationship with Dynamo is complementary: Dynamo handles inference-layer orchestration (how tokens flow, how KV Cache is managed), while OpenShell handles execution-layer security (how agent tool calls are executed, where the boundaries are). When an agent issues a tool call through Dynamo's <code>tool_call_dispatch</code> event, actual execution occurs in OpenShell's sandbox.</p>
+<h3 id="article-section-30">5.6 Potential Issues: The Engineering Cost of Heterogeneous Execution</h3>
+<p>The GPU + LPU heterogeneous architecture's theoretical benefits are clear, but engineering practice faces a triple challenge:</p>
+<p><strong>Consistency across two execution models.</strong> GPUs are dynamically scheduled — warp schedulers determine instruction execution order at runtime, with variable latency. LPUs are deterministic — the compiler precisely schedules every clock cycle at compile time. The two models should produce mathematically equivalent numerical results, but minor differences may exist in floating-point precision and edge cases. Whether these differences accumulate into observable quality degradation when GPU and LPU cooperatively process different layers of the same model requires continuous verification in production environments.</p>
+<p><strong>Debugging complexity.</strong> When a single inference request simultaneously involves GPU (prefill + attention), LPU (FFN/MoE decode), and FPGA (scheduling) — three types of hardware — the complexity of performance tuning and fault diagnosis rises sharply. A latency spike could originate from GPU HBM access contention, LPU C2C communication congestion, or an FPGA scheduling decision. Whether current profiling tools can provide end-to-end observability in such heterogeneous environments remains an open question.</p>
+<p><strong>Fault isolation.</strong> In a pure-GPU system, a GPU failure means requests on that GPU need to be rerouted to other GPUs. In a GPU+LPU heterogeneous system, a component failure can cascade — if the LPU chip responsible for a certain FFN layer fails, in-progress decode requests cannot continue, while the GPU side has already generated KV Cache. The system must decide whether to drop the request or degrade to a pure-GPU path for completion. The complexity of this failover logic does not exist in pure-GPU systems.</p>
+<hr />
+<h2 id="article-section-31">VI. Performance Projection and Cost Analysis</h2>
+<h3 id="article-section-32">6.1 "35× Inference Throughput per Megawatt" — How Is This Derived?</h3>
+<p>NVIDIA claimed at GTC 2026 that Vera Rubin + LPX achieves a "35× improvement in inference throughput per megawatt" compared to the Hopper (H100) platform. This is a layered number that needs unpacking layer by layer.</p>
+<p><strong>Layer 1: Blackwell vs. Hopper.</strong> According to SemiAnalysis InferenceX data, GB300 NVL72 achieved approximately 50× throughput-per-megawatt improvement and 35× per-token cost reduction in Agentic AI scenarios compared to the Hopper platform. This comes from NVFP4 low-precision inference, TensorRT-LLM optimizations, NVLink 5 bandwidth improvements, and the NVL72 rack-level full-mesh interconnect architecture.</p>
+<p><strong>Layer 2: Rubin vs. Blackwell.</strong> NVIDIA officially claims Vera Rubin NVL72 achieved "cost per million tokens reduced to 1/10" and "complete AI training with 1/4 the GPUs" compared to Blackwell. This implies Rubin itself delivers approximately 10× inference efficiency improvement over Blackwell.</p>
+<p><strong>Layer 3: Rubin + LPX vs. Rubin alone.</strong> LPX's addition further accelerates the decode phase. In AFD mode, LPU takes on all FFN/MoE decode workload, freeing GPU for prefill and attention. The combined effect depends on the workload's prefill/decode ratio — for long-output, multi-turn Agentic scenarios (decode ratio &gt; 80%), LPX's marginal contribution is greatest.</p>
+<p>The 35× figure comes from the approximately 10× improvement from Hopper → Rubin, compounded by an additional 3-4× from LPX in decode-heavy scenarios. <strong>Prerequisites are:</strong> MoE model architecture (AFD only works with MoE), long-context + long-output Agentic workload, and a complete GPU+LPU heterogeneous deployment software stack (Dynamo + NVFusion) ready.</p>
+<h3 id="article-section-33">6.2 Data Inconsistencies: 307 vs 315 PFLOPS, 38.4 vs 40 PB/s</h3>
+<p>In LPX's public materials, there are two sets of inconsistent data:</p>
+<p><strong>PFLOPS:</strong> NVIDIA's official technical blog gives the LPX rack compute as 315 PFLOPS (32 trays × 9.6 PFLOPS/tray = 307.2 PFLOPS). The difference between 315 and 307.2 (approximately 2.5%) may come from: rounding of per-tray compute, inclusion of auxiliary compute from scheduling FPGAs, or different NVIDIA naming conventions across scenarios (peak vs. sustained). This falls within normal engineering tolerance and does not affect system-level assessment.</p>
+<p><strong>Bandwidth:</strong> The difference between 40 PB/s and 38.4 PB/s (256 × 150 TB/s = 38,400 TB/s = 38.4 PB/s) is similar. 40 PB/s may be NVIDIA's rounded-up nominal value, while 38.4 PB/s is the strict multiplication result. The approximately 4% difference is understandable in the context of aggregated bandwidth.</p>
+<p>These inconsistencies are not fatal, but they serve as a reminder: there is a systematic gap between NVIDIA's marketing launch data and technical specifications — the former tends toward rounding up and idealization, while the latter is closer to engineering reality. In cost analysis, the lower numbers should be used to maintain conservatism.</p>
+<h3 id="article-section-34">6.3 Token Cost Curve: Blackwell → Rubin → Rubin + LPX</h3>
+<p>Based on public data, the token cost projection is as follows:</p>
+<p><strong>Blackwell Generation (2025-2026):</strong> H100's cost per million tokens is approximately $0.26 (70B FP8, on-demand). B200 through FP8 quantization and large-batch optimization drops to approximately $0.30 (seemingly higher, but dramatically increased throughput means actual per-token cost can drop to approximately $0.16 in optimized configurations). GB300 NVL72's arrival brings scale effects — NVIDIA claims a 35× cost advantage over Hopper.</p>
+<p><strong>Rubin Generation (2026-2027):</strong> NVIDIA officially claims Vera Rubin NVL72 achieved a 10× cost reduction over Blackwell. If GB300 NVL72's token cost is 1/35 of Hopper's, then Vera Rubin's token cost is approximately 1/350 of Hopper's. <strong>However</strong>, this figure needs validation in real workloads — MoE model expert routing overhead, long-context KV Cache management, and resource contention in multi-tenant scenarios can all erode theoretical advantages.</p>
+<p><strong>Rubin + LPX:</strong> LPX's addition primarily reduces cost further in the decode phase. For decode-heavy Agentic workloads, LPU's SRAM bandwidth advantage means higher token output per watt. Rough estimate: compared to a pure Rubin solution, LPX can reduce per-token cost in the decode phase by an additional 2-3× (depending on decode ratio).</p>
+<p>NVIDIA's recommended GPU-to-LPU deployment ratio is 3:1, meaning approximately 25% of inference compute budget goes to LPU. This ratio corresponds to workloads primarily featuring dense LLM inference (7B-70B). For large MoE models (trillion-parameter class), LPU's share may need to be higher — because more FFN/MoE expert layers need LPU bandwidth for acceleration.</p>
+<h3 id="article-section-35">6.4 Rubin Shipment Share Revised Down: The Signal from 29% → 22%</h3>
+<p>SemiAnalysis reports that Rubin's shipment share was revised down from the previously expected 29% to 22%. The implications of this adjustment are multi-layered:</p>
+<p><strong>Optimistic reading:</strong> Blackwell (B200/B300/GB300) demand exceeded expectations, with customers purchasing large quantities of Blackwell systems before Rubin matures. This means AI inference market demand is accelerating, and existing hardware digestion capacity is stronger than expected.</p>
+<p><strong>Cautious reading:</strong> Rubin's volume ramp encountered unexpected difficulties — perhaps HBM4 supply chain bottlenecks, insufficient liquid cooling infrastructure, or software stack immaturity. LPX, as part of the Rubin platform, has its delivery cadence directly affected by Rubin's overall progress. If Rubin is delayed, LPX is also delayed.</p>
+<h3 id="article-section-36">6.5 Practical Deployment Constraints</h3>
+<p>LPX's theoretical performance is impressive, but practical deployment faces three constraints:</p>
+<p><strong>HBM4 supply chain.</strong> Vera Rubin GPU needs HBM4, and HBM4 production ramp is slower than expected. Samsung and SK Hynix's HBM4 production lines remain in early stages in 2026. If GPU's HBM4 supply is insufficient, even if LPX racks are ready, the entire heterogeneous system cannot run at full capacity — because GPUs handle prefill and attention, and without GPUs there is no complete inference pipeline.</p>
+<p><strong>Liquid cooling engineering.</strong> The LPX rack's full liquid cooling design requires data centers to have corresponding liquid cooling infrastructure. The proportion of data centers globally that can support 100 kW+ cabinet density remains low (estimated &lt; 15%). Liquid cooling's capex investment and operational complexity create deployment barriers.</p>
+<p><strong>FPGA programming complexity.</strong> As discussed earlier, FPGA scheduling logic development and maintenance requires scarce specialized talent. If NVIDIA cannot sufficiently abstract FPGA programmability (through toolchains and automation), LPX's software adaptation cost will become an obstacle to large-scale deployment.</p>
+<h3 id="article-section-37">6.6 ROI Comparison with Pure-GPU Solutions</h3>
+<p>The ultimate question: <strong>keep stacking GPUs (B300/GB300), or invest in the GPU+LPU heterogeneous solution?</strong></p>
+<p>The pure-GPU approach has the advantage of simplicity and flexibility. The same GPU cluster can run training, inference, fine-tuning, multimodal — no workload is excluded. Blackwell Ultra (B300) and GB300 NVL72 have already achieved significant efficiency improvements in Agentic AI scenarios.</p>
+<p>The GPU+LPU approach has the advantage of extreme efficiency in the decode phase. For decode-heavy workloads (&gt; 80% decode), LPU's SRAM bandwidth can improve per-watt token output by an order of magnitude. But the tradeoff is architectural complexity (two types of hardware, heterogeneous scheduling, FPGA programming) and workload restrictions (LPX can only run LLM decode, not training or prefill).</p>
+<p><strong>The ROI tipping point depends on:</strong> whether your inference workload is sufficiently decode-heavy, whether it primarily uses MoE models, and whether you need 1000+ tokens/s interactive speed. If the answer to all three is "yes," the GPU+LPU investment payback period may turn positive within 12-18 months. If workloads are diverse, model sizes vary widely, or batch-oriented inference dominates, the pure-GPU approach may still be superior in total cost of ownership.</p>
+<p>A pragmatic deployment strategy is NVIDIA's recommended 3:1 mix ratio — 75% GPU, 25% LPU. This provides dedicated acceleration for the most latency-sensitive decode workloads without sacrificing flexibility. As LPX's software ecosystem matures and pricing becomes public, this ratio can be dynamically adjusted based on actual ROI data.</p>
+<hr />
+<h2 id="article-section-38">VII. Supply Chain and Market Landscape</h2>
+<h3 id="article-section-39">HBM4: The First Bottleneck Choking Rubin</h3>
+<p>In the second half of 2025, NVIDIA aggressively raised HBM4's per-pin data rate target from 8 Gbps to 11.7 Gbps — a number approaching physical limits. All three suppliers were forced to re-qualify, and volume production timelines were disrupted.</p>
+<p>As of May 2026, the situation shows a clear tier separation:</p>
+<ul>
+<li><strong>SK Hynix</strong> has progressed fastest, supplying NVIDIA in Q1 2026 with smooth qualification, essentially locking in the position of primary HBM4 supplier for the first batch.</li>
+<li><strong>Micron</strong> has entered high-volume production but lags behind in qualification pace.</li>
+<li><strong>Samsung</strong> is the biggest variable: internal qualification has passed and customer samples have been provided, but DRAM yield remains <strong>below 60%</strong> — a significant gap from the 70% threshold for volume production. If Samsung cannot pull yield above the qualifying line by end of Q2, NVIDIA's total HBM4 supply will be compressed by approximately one-third.</li>
+</ul>
+<p>This shortfall is forcing NVIDIA into an unwelcome compromise: <strong>considering accepting sub-max-speed HBM4 variants.</strong> This means some Rubin GPUs may ship with memory bandwidth below design spec, with corresponding performance penalties. For a platform whose core selling point is "token cost reduced to one-tenth of Blackwell," any reduction in memory bandwidth directly undermines the economic model.</p>
+<p>All three suppliers are expected to complete full qualification by end of Q2 2026. If timelines slip again, Rubin's Q3 volume shipment plan faces material risk.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png" alt="HBM4 supply chain status (2026-05): SK Hynix shipping, Micron qualifying, Samsung yield below 60%" loading="lazy" decoding="async" width="1920" height="1600" srcset="/media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-640.webp 640w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-960.webp 960w, /media/articles/cpx-lpu-inference-paradigm-shift/image.locsic-0f1b649f76bd0346-1440.webp 1440w, /media/articles/cpx-lpu-inference-paradigm-shift/hbm4-supply-chain.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>HBM4 supply chain status (2026-05): SK Hynix shipping, Micron qualifying, Samsung yield below 60%</figcaption></figure>
+<h3 id="article-section-40">Rubin Shipment Share Revised Down: From 29% to 22%</h3>
+<p>The shipment share revision from 29% to 22% may look like a 7-percentage-point tweak on the surface, but the actual impact is far greater:</p>
+<ul>
+<li><strong>Absolute numbers</strong>: Based on NVIDIA FY2027 data center revenue benchmarks, 7 percentage points corresponds to approximately $5-7 billion in deferred revenue recognition.</li>
+<li><strong>Customer confidence</strong>: Microsoft, Google, Amazon, Meta, and Oracle — the five first-wave customers — have signed delivery windows. The revision means some customers will have to extend their Blackwell run cycles or pivot to ASIC solutions to fill the gap.</li>
+<li><strong>Opportunity cost</strong>: The delayed Rubin shipment window is exactly when Google TPU v6e and Amazon Trainium3 are accelerating their penetration. Every week of delay pushes potential customers toward in-house ASICs.</li>
+</ul>
+<p>The root cause of the revision is not just HBM4 qualification. <strong>Liquid cooling engineering complexity</strong> is another underappreciated constraint — the Vera Rubin NVL72 rack consumes over 120 kW, placing unprecedented demands on data center liquid cooling infrastructure. Some customers' data center retrofit progress cannot keep pace with chip delivery, creating the awkward situation of "chips arrived but the facility isn't ready."</p>
+<h3 id="article-section-41">SOCAMM2: A Memory Revolution on the CPU Side</h3>
+<p>While GPU-side HBM4 grabs all the attention, NVIDIA is quietly advancing a new standard that could reshape AI server memory architecture: <strong>SOCAMM2</strong>.</p>
+<p>SOCAMM2 (Small Outline Compute Accelerated Memory Module 2) is led by NVIDIA and co-developed with Samsung, SK Hynix, and Micron. Core specs:</p>
+<ul>
+<li>Based on LPDDR5X, 128-bit bus width, 8533 MT/s</li>
+<li>128 GB capacity per module</li>
+<li><strong>Cost approximately 1/4 of HBM</strong></li>
+<li><strong>Replaceable and expandable</strong> — something unimaginable in the HBM world</li>
+</ul>
+<p>SOCAMM2's positioning is not to replace HBM, but to provide large-scale data caching on the CPU side. The Vera CPU is equipped with 256 GB of SOCAMM2, providing ample low-cost memory space for data preprocessing, model loading, and KV Cache management.</p>
+<p>This is a clever tiered strategy: use HBM to serve the GPU compute cores' bandwidth hunger, use SOCAMM2 to fill the CPU-side capacity gap, with NVLink-C2C interconnect between the two. The cost structure is thereby optimized — implementing 256 GB entirely in HBM would cost close to $8,000 for CPU-side memory alone; switching to SOCAMM2 brings cost below $2,000.</p>
+<h3 id="article-section-42">Foxconn Capacity Expansion: From 1000 to 2000</h3>
+<p>Foxconn is executing an aggressive capacity expansion plan: increasing AI server rack weekly production from 1,000 to 2,000 units. This is not merely linear production line expansion — it requires:</p>
+<ul>
+<li><strong>Liquid cooling assembly lines</strong> scaling proportionally; each Vera Rubin NVL72 rack requires custom cold plates and tubing installation</li>
+<li><strong>Testing capacity</strong> increasing in parallel; the 72-GPU + 36-CPU interconnect test takes over 48 hours per unit</li>
+<li><strong>Supply chain coordination</strong>: TSMC N3P production line Rubin chip output, Samsung 4nm LPU chip output, and HBM4 supply — all three lines must be aligned to weekly delivery cadence</li>
+</ul>
+<p>Foxconn also holds the <strong>exclusive manufacturing</strong> contract for Groq 3 LPX compute trays and is responsible for the majority share of rack assembly. 2026 projected delivery is 6,000 LPX racks, with an additional 10,000 planned for 2027. This means Foxconn's role in AI server manufacturing is evolving from "assembly plant" to "system-level integrator."</p>
+<h3 id="article-section-43">Domestic Challenger: Yuanchuan Micro's LPU+</h3>
+<p>Beyond NVIDIA + Groq, China's LPU track is seeing its first significant entrant: <strong>Yuanchuan Micro</strong>.</p>
+<p>In April 2026, Yuanchuan Micro closed a nine-figure RMB angel round. Investors included Oriental Jiafu, Yuanhe Origin (which invested in Cambricon a decade ago), and Fengrui Capital. Founder Yang Bin has 22 years of Huawei wireless baseband experience — a background worth noting: baseband processors are essentially high-throughput, deterministic signal processing chips, and their design philosophy naturally aligns with the LPU's deterministic execution model.</p>
+<p>Yuanchuan Micro's LPU+ chip claims native support for large language models, MoE architectures, and multimodal inference. Unlike Groq's inference-acceleration-first approach, LPU+ attempts to provide hardware-level support for MoE's sparse expert routing at the architecture level, potentially yielding higher efficiency advantages on domestic MoE models like DeepSeek and Qwen.</p>
+<p>But practical challenges are equally apparent: Groq has NVIDIA's software ecosystem (NVFusion, Dynamo) and world-class customer validation; Yuanchuan Micro must build its software stack from scratch and find profit margins in China's intensely price-competitive compute market. TSMC CoWoS capacity allocated to domestic customers remains limited, and advanced packaging may become another bottleneck.</p>
+<h3 id="article-section-44">Inference Market Landscape: From GPU Monopoly to Dual-Track</h3>
+<p>The death of CPX and the rise of LPU are changing AI infrastructure procurement logic.</p>
+<p>Previously, inference and training shared the same GPU infrastructure, differing only in batch size and precision settings. NVIDIA's monopoly was unchallenged. But LPU's emergence means <strong>inference for the first time has economic justification for dedicated hardware.</strong></p>
+<p>For hyperscale cloud providers, a new procurement decision tree is taking shape:</p>
+<ol>
+<li><strong>Training</strong>: Continue using GPUs (Rubin NVL72); HBM's high bandwidth is irreplaceable</li>
+<li><strong>Prefill (first-token generation)</strong>: GPU's compute advantage remains strong, especially for large-batch scenarios</li>
+<li><strong>Decode (token-by-token decoding)</strong>: LPU's SRAM architecture and deterministic execution provide 10×+ throughput advantage</li>
+</ol>
+<p>NVIDIA is transitioning from a "GPU monopolist" to a "GPU+LPU dual-track supplier." This transition presents entirely new challenges for NVIDIA's own organization, pricing strategy, and customer relationships. Jon Peddie's assessment is spot-on: "LPU doesn't compete with GPU; it completes it."</p>
+<p>And for latecomers to the inference market — Cerebras ($95B market cap IPO), SambaNova, and Yuanchuan Micro — NVIDIA's self-disruption is more favorable than stubborn defense: it validates the market existence of dedicated inference hardware, educates customers, and opens procurement budget category windows.</p>
+<hr />
+<h2 id="article-section-45">VIII. Looking Ahead: The Ultimate Convergence of Feynman and CPO (2028+)</h2>
+<h3 id="article-section-46">One Chip, Two Souls</h3>
+<p>If Vera Rubin is NVIDIA's first step in learning how to make GPU and LPU coexist, then the <strong>Feynman</strong> architecture is the ultimate answer: not two chips collaborating in the same rack, but both baked into the same chip.</p>
+<p>Feynman is based on TSMC's A16 process — 1.6nm, the world's first sub-1nm AI chip. GAA (Gate-All-Around) transistors provide more precise current control than FinFET, and SPR (Super Power Rail) backside power delivery moves the power network from the transistor front to the back, freeing up valuable routing resources.</p>
+<p>These may sound like standard process node advances. But A16's true significance for Feynman lies in: <strong>the front-side space freed by backside power delivery provides the physical conditions for 3D stacking.</strong></p>
+<h3 id="article-section-47">SoIC Hybrid Bonding: LPU Stacked on Top of GPU</h3>
+<p>Feynman's core architectural innovation is <strong>SoIC (System on Integrated Chips) hybrid bonding</strong> — stacking Groq LPU compute units directly on top of the GPU main die.</p>
+<p>This is not simple chip packaging; it is the vertical integration of two fundamentally different computing architectures at the silicon level:</p>
+<ul>
+<li><strong>Bottom layer (GPU die)</strong>: responsible for training and Prefill; high-bandwidth compute; accesses model weights through HBM</li>
+<li><strong>Top layer (LPU die)</strong>: responsible for Decode; abundant SRAM provides deterministic high-speed inference; no HBM dependency</li>
+<li><strong>Inter-layer interconnect</strong>: SoIC hybrid bonding achieves μm-level interconnect density; inter-layer bandwidth far exceeds any board-level interconnect</li>
+</ul>
+<p>Vertical stacking solves the latency and bandwidth bottlenecks of connecting GPU and LPU through FPGA and NVLink in the Vera Rubin architecture. Physical distance shrinks from "cross-board within a rack" to "μm-level cross-layer within the same chip," dropping latency by several orders of magnitude.</p>
+<p>Theoretical inference performance reaches <strong>50 PFLOPS</strong> — a 5× improvement over Blackwell. Note what this number means: it is not performance gain from process scaling alone, but the result of <strong>an architectural paradigm shift</strong>.</p>
+<h3 id="article-section-48">CPO Silicon Photonics: The Terminator of Copper Cables</h3>
+<p>The other pillar of the Feynman architecture is <strong>CPO (Co-Packaged Optics)</strong>.</p>
+<p>When single-chip power breaks through 2000W and single-rack power exceeds 150 kW, copper cable interconnect's physical limits become an unavoidable bottleneck. Signal attenuation, power consumption, volume, heat dissipation — copper is approaching physical boundaries on every dimension.</p>
+<p>CPO replaces copper cables with silicon photonics technology:</p>
+<ul>
+<li><strong>60% reduction in transmission loss</strong>: optical signal attenuation in silicon waveguides is far lower than electrical signal attenuation in copper wires</li>
+<li><strong>70%+ reduction in energy consumption</strong>: no signal amplification and equalization circuits needed</li>
+<li><strong>Increased bandwidth density</strong>: a single optical fiber can carry multiple wavelengths, with equivalent bandwidth far exceeding copper cable</li>
+<li><strong>Physical volume reduction</strong>: optical fibers replacing copper cables dramatically frees up in-rack wiring space</li>
+</ul>
+<p>CPO's role in Feynman is not just inter-GPU connectivity, but the <strong>external expansion interconnect</strong> between GPU+LPU vertically stacked chips. When a single Feynman chip contains complete inference capability for both GPU and LPU, cooperative communication between multiple Feynman chips requires CPO-level bandwidth and energy efficiency.</p>
+<h3 id="article-section-49">Diamond Cooling: The Practical Challenge of 2000W</h3>
+<p>What does single-chip power breaking through 2000W mean?</p>
+<p>Current state-of-the-art direct-to-chip liquid cooling (DLC) solutions are approaching their practical comfort zone at around 1000W. 2000W pushes thermal management into uncharted territory. Feynman introduces a <strong>diamond cooling</strong> solution — leveraging synthetic diamond's extremely high thermal conductivity (~2000 W/m·K, 5× that of copper) as the thermal interface material between chip and cold plate.</p>
+<p>Diamond cooling has been validated as feasible in laboratory settings, but cost and reliability in mass production remain question marks. Synthetic diamond costs are declining rapidly but remain an order of magnitude higher than traditional thermal interface materials (TIMs). NVIDIA needs to find the balance between cooling performance and mass production cost.</p>
+<h3 id="article-section-50">Intel's Involvement: EMIB Packaging</h3>
+<p>An easily overlooked detail: NVIDIA's $5 billion strategic investment in Intel is bearing fruit. <strong>Intel's EMIB (Embedded Multi-die Interconnect Bridge) packaging technology will participate in approximately 25% of Feynman's packaging tasks.</strong></p>
+<p>EMIB is a high-density silicon bridging technology that embeds small silicon chips within an organic package substrate, providing high-density interconnect between dies. Compared to TSMC's CoWoS, EMIB has cost advantages in medium interconnect density scenarios and doesn't require a silicon interposer for the entire package.</p>
+<p>NVIDIA having Intel handle approximately one-quarter of packaging tasks serves both as capacity diversification (reducing single-source dependency on TSMC CoWoS capacity) and geopolitical risk management. But it also means Feynman's packaging yield will be simultaneously affected by both TSMC's and Intel's process capabilities — quality control complexity rises significantly.</p>
+<h3 id="article-section-51">Engineering Challenge Checklist</h3>
+<p>Feynman's 2028 deployment faces three engineering challenges:</p>
+<p><strong>1. Thermal density.</strong> 3D stacking places two heat sources on top of each other; local heat flux density may exceed 100 W/cm². Even with diamond cooling, how to conduct heat from the LPU layer through the GPU layer to the cold plate is a problem not yet fully solved.</p>
+<p><strong>2. CUDA compatibility.</strong> LPU uses a deterministic execution model, fundamentally different from traditional GPU's SIMT architecture. The NVFusion software layer needs to ensure existing CUDA programs can transparently leverage LPU resources without requiring developers to rewrite code. The completeness of this "transparency" will directly determine Feynman's ecosystem moat.</p>
+<p><strong>3. Yield.</strong> 3D stacking means two dies' yields multiply. If GPU die yield is 80% and LPU die yield is 90%, stacked overall yield is only 72%. In the early stages of A16 process, individual die yields may be far below 80%, making stacked effective output potentially alarmingly low.</p>
+<hr />
+<h2 id="article-section-52">IX. Summary and Judgment</h2>
+<h3 id="article-section-53">The Deeper Meaning of CPX's Death</h3>
+<p>In September 2025, NVIDIA launched Rubin CPX — a GPU using GDDR7 memory, specifically designed for large-scale context inference. Five months later, CPX disappeared from the roadmap, replaced by Groq 3 LPU.</p>
+<p>On the surface, this is a product line adjustment. At a deeper level, this is NVIDIA <strong>formally acknowledging for the first time: inference requires dedicated architecture, not a "down-specced training GPU."</strong></p>
+<p>CPX's design philosophy was traditional: use cheaper memory (GDDR7 replacing HBM) to reduce inference costs. But it was still a GPU, still constrained by the SIMT architecture's parallel scheduling model, still facing memory bandwidth bottlenecks in the decode phase.</p>
+<p>LPU solves the problem in a fundamentally different way: abandon HBM, use abundant on-chip SRAM for deterministic memory access; abandon parallel scheduling, use deterministic execution to eliminate scheduling overhead. This is not "a better GPU" — it is "something else entirely."</p>
+<p>NVIDIA spent $200 billion acquiring Groq to gain this cognitive transformation — a steep price. But compared to continuing to invest engineering resources in the wrong direction with the CPX product line, this tuition was worth paying.</p>
+<h3 id="article-section-54">LPU Is a Complement, Not a Replacement</h3>
+<p>An emerging market consensus is: <strong>LPU will not replace GPU, but will form functional complementarity with it.</strong></p>
+<ul>
+<li><strong>GPU excels at</strong>: training, Prefill, high-throughput compute, flexible model adaptation</li>
+<li><strong>LPU excels at</strong>: Decode, low-latency inference, deterministic throughput, long-context processing</li>
+</ul>
+<p>This complementary relationship changes AI infrastructure procurement logic. Previously, CTO/VP-level compute purchasing decisions were "how many GPUs to buy." Now, the decision has become "how many GPUs for the training cluster, and what GPU+LPU combination ratio for the inference cluster."</p>
+<p>NVIDIA's Dynamo software stack is automating this combination: GPU handles Prefill (attention computation), LPU focuses on Decode (token-by-token generation), with the AFD (Attention-FFN Disaggregation) mechanism dynamically scheduling workloads between the two. From the user's perspective, it's a unified inference service; from the hardware perspective, it's two fundamentally different chips collaborating.</p>
+<h3 id="article-section-55">Short-Term Risks (Next 6 Months)</h3>
+<p><strong>HBM4 supply chain</strong> is the biggest short-term risk. If Samsung yield cannot break through the 70% threshold by end of Q2, NVIDIA will be forced to accept sub-max-speed HBM4, and Rubin's actual performance and cost competitiveness will be discounted.</p>
+<p><strong>FPGA cost</strong> is an underestimated hidden cost. Each Groq 3 LPX rack comes standard with 32 FPGAs at $12,000 each, resulting in $384,000 in FPGA hardware cost per rack. In a rack priced in the millions of dollars, this proportion may not seem large, but it means a portion of LPX's cost structure cannot be amortized through chip volume production — FPGAs are programmable devices with relatively fixed per-unit costs.</p>
+<p><strong>Software maturity</strong> is the third short-term risk. NVFusion and Dynamo are both new software stacks that need time to mature in production environments. Groq was acquired only four months before productization was completed, described as "the fastest productization in semiconductor history" — speed is good, but speed also means insufficient real-world validation.</p>
+<h3 id="article-section-56">Medium-Term Watchpoints (2026 Q3-Q4)</h3>
+<p><strong>Actual performance data from the first LPX deployments in Q3 2026</strong> will be the key observation window. 6,000 LPX racks will generate the first batch of real-world benchmark data:</p>
+<ul>
+<li>Gap between actual token throughput and theoretical values</li>
+<li>Latency performance of LPU-GPU collaboration (AFD)</li>
+<li>Long-term stability of liquid cooling systems</li>
+<li>Efficiency differences across model architectures (dense vs. MoE)</li>
+</ul>
+<p>This data will determine whether LPX proceeds to "expanded deployment" or "needs significant adjustments." For CTOs evaluating inference infrastructure, Q3 data will be more persuasive than any product presentation.</p>
+<h3 id="article-section-57">Long-Term Bets (2028+)</h3>
+<p><strong>Can Feynman's 3D stacking truly solve the GPU+LPU physical distance problem?</strong></p>
+<p>This is NVIDIA's ultimate bet in AI inference. If SoIC hybrid bonding and CPO silicon photonics can land on schedule in 2028, NVIDIA will possess a complete solution covering both training and inference within a single chip, completely eliminating interconnect latency between GPU and LPU.</p>
+<p>But this bet carries equally extreme risks:</p>
+<ul>
+<li>A16 process volume production yield is unknown</li>
+<li>3D stacking escalates thermal challenges from "planar" to "volumetric"</li>
+<li>Diamond cooling mass production cost remains unknown</li>
+<li>Mixed packaging quality control between Intel EMIB and TSMC SoIC</li>
+</ul>
+<p>If Feynman succeeds, NVIDIA will establish a generation's worth of technological leadership in inference. If it fails — or is delayed to 2029-2030 — competitors (Google TPU, Cerebras, and even domestic players like Yuanchuan Micro) will gain a 2-3 year window to build their own inference ecosystems.</p>
+<h3 id="article-section-58">Final Judgment</h3>
+<p>NVIDIA is doing something difficult but right: <strong>using acquisition and self-disruption to avoid being disrupted.</strong> The $200 billion Groq acquisition is not a defensive move, but an offensive architectural restructuring — elevating inference from a "GPU downgrade task" to a core business requiring dedicated hardware.</p>
+<p>CPX's death is not failure; it's learning. LPU's rise is not expediency; it's direction. Feynman is not a vision; it's a bet.</p>
+<p>For observers, Q3 2026 will be the first real data point to validate all of this. Until then, all the 50 PFLOPS and 2000W figures remain numbers on paper.</p>
+<hr />
+<h2 id="article-section-59">Appendices</h2>
+<h3 id="article-section-60">Appendix A: Vera Rubin NVL72 Full Specification Table</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>GPU</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Chip name</td>
+<td>Rubin GPU</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>TSMC 3nm (N3P)</td>
+</tr>
+<tr>
+<td>Transistor count</td>
+<td>336 billion</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>288GB HBM4</td>
+</tr>
+<tr>
+<td>Memory bandwidth</td>
+<td>22 TB/s</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>NVLink 6, 3.6 TB/s bidirectional per GPU</td>
+</tr>
+<tr>
+<td>Inference performance (FP4)</td>
+<td>50 PFLOPS</td>
+</tr>
+<tr>
+<td>Training performance</td>
+<td>35 PFLOPS</td>
+</tr>
+<tr>
+<td><strong>CPU</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Chip name</td>
+<td>Vera CPU</td>
+</tr>
+<tr>
+<td>Architecture</td>
+<td>88-core Olympus (Armv9.2)</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>NVLink-C2C</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>256GB SOCAMM2 LPDDR5X</td>
+</tr>
+<tr>
+<td><strong>System</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>GPU count</td>
+<td>72 Rubin GPUs</td>
+</tr>
+<tr>
+<td>CPU count</td>
+<td>36 Vera CPUs</td>
+</tr>
+<tr>
+<td>System interconnect</td>
+<td>72 GPU non-blocking NVLink communication</td>
+</tr>
+<tr>
+<td>Token cost</td>
+<td>1/10 of Blackwell</td>
+</tr>
+<tr>
+<td>2026 projected shipments</td>
+<td>~12,000 NVL72 units</td>
+</tr>
+<tr>
+<td>Single rack price</td>
+<td>Approximately $180 million</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-61">Appendix B: Groq 3 LPU / LPX Rack Specification Table</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LPU Chip</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>Chip name</td>
+<td>Groq 3 LPU</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Samsung 4nm</td>
+</tr>
+<tr>
+<td>Transistor count</td>
+<td>98 billion</td>
+</tr>
+<tr>
+<td>On-chip SRAM</td>
+<td>500MB</td>
+</tr>
+<tr>
+<td>External memory</td>
+<td>No HBM</td>
+</tr>
+<tr>
+<td>Chip bandwidth</td>
+<td>150 TB/s (7× HBM4)</td>
+</tr>
+<tr>
+<td>FP8 compute</td>
+<td>1.2 PFLOPS</td>
+</tr>
+<tr>
+<td>First-token latency</td>
+<td>&lt; 0.1s</td>
+</tr>
+<tr>
+<td>C2C links</td>
+<td>96 × 112 Gbps</td>
+</tr>
+<tr>
+<td><strong>LPX Rack</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>FPGA count</td>
+<td>32 per rack (1 per compute tray)</td>
+</tr>
+<tr>
+<td>Single FPGA value</td>
+<td>~$12,000</td>
+</tr>
+<tr>
+<td>Single rack FPGA total cost</td>
+<td>~$384,000</td>
+</tr>
+<tr>
+<td>Manufacturing</td>
+<td>Foxconn exclusive (compute trays)</td>
+</tr>
+<tr>
+<td><strong>Delivery Plan</strong></td>
+<td></td>
+</tr>
+<tr>
+<td>2026 shipments</td>
+<td>6,000 LPX racks</td>
+</tr>
+<tr>
+<td>2027 shipments</td>
+<td>10,000 LPX racks</td>
+</tr>
+<tr>
+<td>2026 chip shipments</td>
+<td>1.5 million (LP30+LP35)</td>
+</tr>
+<tr>
+<td>2027 chip shipments</td>
+<td>2.5 million</td>
+</tr>
+<tr>
+<td>2027 next-gen</td>
+<td>LP40 (NVLink support)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-62">Appendix C: NVLink Bandwidth Evolution Table</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Generation</th>
+<th>NVLink Version</th>
+<th>Bidirectional Bandwidth per GPU</th>
+<th>Corresponding Platform</th>
+<th>Timeline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVLink 4</td>
+<td>4.0</td>
+<td>900 GB/s</td>
+<td>Hopper H100</td>
+<td>2024</td>
+</tr>
+<tr>
+<td>NVLink 5</td>
+<td>5.0</td>
+<td>1.8 TB/s</td>
+<td>Blackwell B200</td>
+<td>2025</td>
+</tr>
+<tr>
+<td>NVLink 6</td>
+<td>6.0</td>
+<td>3.6 TB/s</td>
+<td>Vera Rubin NVL72</td>
+<td>2026 H2</td>
+</tr>
+<tr>
+<td>NVLink 7 (expected)</td>
+<td>7.0</td>
+<td>~7.2 TB/s (estimated)</td>
+<td>Feynman</td>
+<td>2028+</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>Note: NVLink bandwidth roughly doubles each generation. NVLink 7 is not yet officially confirmed; estimated based on the doubling trend from NVLink 6.</p>
+</blockquote>
+<h3 id="article-section-63">Appendix D: Key Terminology Glossary</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Full Name</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>LPU</strong></td>
+<td>Language Processing Unit</td>
+<td>Dedicated language inference chip using SRAM instead of HBM; deterministic execution model; optimized for decode scenarios</td>
+</tr>
+<tr>
+<td><strong>AFD</strong></td>
+<td>Attention-FFN Disaggregation</td>
+<td>Attention-feed-forward disaggregation; GPU handles Prefill (attention computation), LPU handles Decode (FFN computation)</td>
+</tr>
+<tr>
+<td><strong>CPO</strong></td>
+<td>Co-Packaged Optics</td>
+<td>Co-packaged optics; integrates silicon photonic devices with compute chips, replacing copper cable interconnects</td>
+</tr>
+<tr>
+<td><strong>SOCAMM2</strong></td>
+<td>Small Outline Compute Accelerated Memory Module 2</td>
+<td>LPDDR5X-based modular memory standard; cost approximately 1/4 of HBM; designed for large-scale CPU-side caching</td>
+</tr>
+<tr>
+<td><strong>NVFusion</strong></td>
+<td>NVIDIA Fusion</td>
+<td>NVIDIA software middleware enabling LPU to seamlessly integrate into the CUDA ecosystem; transparent to developers</td>
+</tr>
+<tr>
+<td><strong>SPR</strong></td>
+<td>Super Power Rail</td>
+<td>TSMC A16 process backside power delivery technology; moves power network from transistor front to back</td>
+</tr>
+<tr>
+<td><strong>SoIC</strong></td>
+<td>System on Integrated Chips</td>
+<td>TSMC 3D stacking technology; achieves μm-level high-density inter-chip interconnect through hybrid bonding</td>
+</tr>
+<tr>
+<td><strong>EMIB</strong></td>
+<td>Embedded Multi-die Interconnect Bridge</td>
+<td>Intel packaging technology; embeds silicon bridges in organic substrates for high-density inter-die interconnect</td>
+</tr>
+<tr>
+<td><strong>GAA</strong></td>
+<td>Gate-All-Around</td>
+<td>Gate-All-Around transistor architecture; adopted in A16 process; provides more precise current control than FinFET</td>
+</tr>
+<tr>
+<td><strong>Dynamo</strong></td>
+<td>NVIDIA Dynamo</td>
+<td>NVIDIA inference orchestration framework; supports multi-turn Agentic reasoning, Streaming Tokens + Tools</td>
+</tr>
+<tr>
+<td><strong>NVL</strong></td>
+<td>NVLink</td>
+<td>NVIDIA GPU interconnect architecture; NVL72 indicates 72 GPUs fully interconnected via NVLink</td>
+</tr>
+<tr>
+<td><strong>CPX</strong></td>
+<td>Context Processing eXtension</td>
+<td>Cancelled Rubin inference GPU design; used GDDR7 memory; replaced by LPU in 2026-03</td>
+</tr>
+<tr>
+<td><strong>DLC</strong></td>
+<td>Direct Liquid Cooling</td>
+<td>Direct-to-chip liquid cooling; routes coolant directly to the chip surface for heat dissipation</td>
+</tr>
+<tr>
+<td><strong>CoWoS</strong></td>
+<td>Chip on Wafer on Substrate</td>
+<td>TSMC advanced packaging technology; 2.5D silicon interposer enables high-density multi-chip integration</td>
+</tr>
+<tr>
+<td><strong>PD Disaggregation</strong></td>
+<td>Prefill-Decode Disaggregation</td>
+<td>Separates inference Prefill and Decode phases across different hardware; pioneered by UCSD Hao AI Lab</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture&quot;, Locsic, 2026-05-20, https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture&quot;, Locsic, 2026-05-20, https://locsic.com/thinking/cpx-lpu-inference-paradigm-shift/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 min read</span></span>
+                <strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong>
+                <em>The 5,000 copper cables of NVL72 were abandoned within two years: Rubin Ultra’s NVL576 replaces the copper spine with a 78-layer PCB orthogonal backplane, restructuring form factor, interconnect topology, chip architecture, thermal design, and software stack at once. This piece follows the supernode’s evolution to explain why NVIDIA killed Rubin CPX, skipped NVL144 — and why the “30× inference improvement” is actually conservative.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-rubin-respin-amd-mi450/">
+                <span class="related-card-meta"><time datetime="2026-06-04">2026-06-04</time><span>41 min read</span></span>
+                <strong>NVIDIA Rubin Respins: Is AMD GPU Competitiveness for Real?</strong>
+                <em>Fubon Research reveals Rubin was respun due to MI450 pressure. Full analysis of AMD AI infra stack — hardware architecture, software ecosystem, customer deployments, ROCm status.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/co-design-100x-ai-efficiency/">
+                <span class="related-card-meta"><time datetime="2026-07-05">2026-07-05</time><span>59 min read</span></span>
+                <strong>Where the 100x Comes From: Decomposing the Three-Layer Multiplication of AI Hardware-Software Co-Design</strong>
+                <em>SemiAnalysis founder Dylan Patel&#039;s 100x framework: AI efficiency gains come from the multiplicative effect of co-designing model architecture, kernel optimization, and chip design.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/gpu-commoditization/">
+                <span class="related-card-meta"><time datetime="2026-07-11">2026-07-11</time><span>34 min read</span></span>
+                <strong>GPU Is Becoming Oil: When Compute Turns from Scarce Resource to Tradable Commodity</strong>
+                <em>Ornn launched a GPU spot market, Nvidia lost $1T in market cap in two months, and Micron tripled. Compute is turning from scarce resource to tradable commodity.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/google-io-2026-agentic-gemini-deep-analysis/"><span>Newer</span><strong>Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era</strong></a><a href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/"><span>Older</span><strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">NVIDIA</span><span class="tag">GPU</span><span class="tag">LPU</span><span class="tag">推理</span><span class="tag">Groq</span><span class="tag">Rubin</span><span class="tag">Feynman</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>I. Opening: The Death of CPX and the Birth of LPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>A Quiet Funeral</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Timeline: From Launch to Disappearance</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Four Core Questions</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>II. The Nature of the Inference Bottleneck: Why GPUs Fall Short</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Training vs. Inference: Where 90% of the Money Goes</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>The Curse of Autoregression</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>HBM Bandwidth Bottleneck: A Quantitative Analysis</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>KV Cache: Exponential Pressure</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Agentic AI: The Amplifier</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>III. Collision of Two Paths: CPX vs LPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>CPX: Applying GPU Thinking to Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>LPU: Starting from Scratch</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Key Parameter Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Why NVIDIA Abandoned CPX</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>A Deeper Strategic Signal</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>IV. Groq 3 LPX Rack: Systems Engineering with 256 LPUs</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.1 From Chip to Rack: Architecture Overview</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.2 SRAM: The Essence of the 1800× Bandwidth Advantage</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.3 FPGA Scheduling Hub: The Cost and Payoff of Hardware Programmability</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>4.4 DDR5 Backing Memory: SRAM&#039;s Reservoir</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>4.5 Full Liquid Cooling and MGX Compatibility: Deployment&#039;s Practical Constraints</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>4.6 Supply Chain: Foxconn Sole Manufacturing — Risk and Scale</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>V. GPU + LPU Heterogeneous Collaboration: Dynamo and AFD</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.1 AFD: Why Separate Attention and FFN</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>5.2 GPU Handles Prefill, LPU Handles Decode: The Logic of Division of Labor</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>5.3 NVFusion: LPU&#039;s Technical Path into the CUDA Ecosystem</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>5.4 Software Stack: Dynamo Orchestrates the Full Pipeline</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>5.5 NVIDIA OpenShell: A Secure Runtime for Autonomous Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>5.6 Potential Issues: The Engineering Cost of Heterogeneous Execution</span></a><a class="detail-toc-link depth-h2" href="#article-section-31" data-detail-toc-link="article-section-31"><span>VI. Performance Projection and Cost Analysis</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>6.1 &quot;35× Inference Throughput per Megawatt&quot; — How Is This Derived?</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>6.2 Data Inconsistencies: 307 vs 315 PFLOPS, 38.4 vs 40 PB/s</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>6.3 Token Cost Curve: Blackwell → Rubin → Rubin + LPX</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>6.4 Rubin Shipment Share Revised Down: The Signal from 29% → 22%</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>6.5 Practical Deployment Constraints</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>6.6 ROI Comparison with Pure-GPU Solutions</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>VII. Supply Chain and Market Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>HBM4: The First Bottleneck Choking Rubin</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>Rubin Shipment Share Revised Down: From 29% to 22%</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>SOCAMM2: A Memory Revolution on the CPU Side</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>Foxconn Capacity Expansion: From 1000 to 2000</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>Domestic Challenger: Yuanchuan Micro&#039;s LPU+</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>Inference Market Landscape: From GPU Monopoly to Dual-Track</span></a><a class="detail-toc-link depth-h2" href="#article-section-45" data-detail-toc-link="article-section-45"><span>VIII. Looking Ahead: The Ultimate Convergence of Feynman and CPO (2028+)</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>One Chip, Two Souls</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>SoIC Hybrid Bonding: LPU Stacked on Top of GPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>CPO Silicon Photonics: The Terminator of Copper Cables</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>Diamond Cooling: The Practical Challenge of 2000W</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>Intel&#039;s Involvement: EMIB Packaging</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>Engineering Challenge Checklist</span></a><a class="detail-toc-link depth-h2" href="#article-section-52" data-detail-toc-link="article-section-52"><span>IX. Summary and Judgment</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>The Deeper Meaning of CPX&#039;s Death</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>LPU Is a Complement, Not a Replacement</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>Short-Term Risks (Next 6 Months)</span></a><a class="detail-toc-link depth-h3" href="#article-section-56" data-detail-toc-link="article-section-56"><span>Medium-Term Watchpoints (2026 Q3-Q4)</span></a><a class="detail-toc-link depth-h3" href="#article-section-57" data-detail-toc-link="article-section-57"><span>Long-Term Bets (2028+)</span></a><a class="detail-toc-link depth-h3" href="#article-section-58" data-detail-toc-link="article-section-58"><span>Final Judgment</span></a><a class="detail-toc-link depth-h2" href="#article-section-59" data-detail-toc-link="article-section-59"><span>Appendices</span></a><a class="detail-toc-link depth-h3" href="#article-section-60" data-detail-toc-link="article-section-60"><span>Appendix A: Vera Rubin NVL72 Full Specification Table</span></a><a class="detail-toc-link depth-h3" href="#article-section-61" data-detail-toc-link="article-section-61"><span>Appendix B: Groq 3 LPU / LPX Rack Specification Table</span></a><a class="detail-toc-link depth-h3" href="#article-section-62" data-detail-toc-link="article-section-62"><span>Appendix C: NVLink Bandwidth Evolution Table</span></a><a class="detail-toc-link depth-h3" href="#article-section-63" data-detail-toc-link="article-section-63"><span>Appendix D: Key Terminology Glossary</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-20</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

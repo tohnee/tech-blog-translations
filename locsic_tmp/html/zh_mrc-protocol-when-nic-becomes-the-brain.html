@@ -1,0 +1,777 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>从 RoCE 到 MRC:AI 集群传输协议与芯片重构 — Locsic</title>
+  <meta name="description" content="OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="从 RoCE 到 MRC:AI 集群传输协议与芯片重构 — Locsic" />
+  <meta property="og:description" content="OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="MRC" />
+  <meta property="article:tag" content="RoCE" />
+  <meta property="article:tag" content="NIC" />
+  <meta property="article:tag" content="SRv6" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="从 RoCE 到 MRC:AI 集群传输协议与芯片重构 — Locsic" />
+  <meta name="twitter:description" content="OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/mrc-protocol-when-nic-becomes-the-brain/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/mrc-protocol-when-nic-becomes-the-brain/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/"},"headline":"从 RoCE 到 MRC:AI 集群传输协议与芯片重构","description":"OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。","image":["https://locsic.com/og-default.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig1-five-consensus-overturned.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig2-ev-state-machine.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig3-srv6-usid-forwarding.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig4-nic-per-qp-budget.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig5-nic-sram-vs-qp.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig6-three-nic-comparison.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig7-switch-resource-delta.png","https://locsic.com/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig8-cluster-topology.png"],"inLanguage":"zh-CN","keywords":"AI, Networking, MRC, RoCE, NIC, SRv6, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/","datePublished":"2026-06-02T08:41:31.311Z","dateModified":"2026-06-02T09:45:50.297Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"从 RoCE 到 MRC:AI 集群传输协议与芯片重构","item":"https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/mrc-protocol-when-nic-becomes-the-brain/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">从 RoCE 到 MRC:AI 集群传输协议与芯片重构</h1>
+        <p class="detail-summary js-detail-summary">OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-02</span><span>思考</span><span>52 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="d12a773b7dbfbeb072a7ad588d87d86491801fd6e535d30c8afcbdf90b8ac050"><h2 id="article-section-1">从 RoCE 到 MRC:AI 集群传输协议与芯片重构</h2>
+<p>OpenAI 联合 NVIDIA、AMD、Broadcom、Arista、Cisco 五家巨头,用 MRC 协议同时推翻了数据中心网络三十年的五个共识。把智能从交换机推到网卡,让交换机回归无状态转发--这个设计哲学转变的背后,是一整套芯片层面的架构重构。</p>
+<blockquote>
+<p>本文是「AI 训练网络技术全景」的姊妹篇之二,聚焦传输协议与芯片实现。姊妹篇之一<a href="/zh/thinking/from-clos-to-zcube-topology-evolution/" rel="noopener noreferrer">「从 CLOS 到 ZCube:智算集群网络拓扑演进」</a>深入分析拓扑设计的物理层创新。全景综述篇见<a href="/zh/thinking/ai-datacenter-network-evolution/" rel="noopener noreferrer">「AI 训练网络技术全景:从 CLOS 到 ZCube,从 RoCE 到 MRC」</a>。</p>
+</blockquote>
+<h2 id="article-section-2">131,072 块 GPU 的网络难题</h2>
+<p>2025 年底,OpenAI 的生产集群跑着 131,072 块 GPU。按传统的 InfiniBand 或 RoCEv2 网络来建,这个规模会碰上三个天花板:</p>
+<p><strong>第一,ECMP 哈希冲突。</strong> 传统网络用哈希把流量分散到多条等价路径上。但哈希是概率性的--当集群里有上万条链路、每秒数十亿个 packet,必然出现 hot-spot。某条链路被两个大流量同时选中,延迟飙升,AllReduce 等集体通信的尾巴延迟拖垮整个训练 step。</p>
+<p><strong>第二,PFC 的连锁反应。</strong> RoCEv2 依赖 Priority Flow Control 实现无损网络--接收端 buffer 快满了就发 pause frame 让发送端停下。但在大规模 Clos 拓扑里,pause frame 会沿着网络向上游传播,形成 incast 风暴。更糟糕的是,不同优先级的 pause frame 可以互相死锁。规模越大,PFC 越不可控。</p>
+<p><strong>第三,动态路由的收敛延迟。</strong> BGP/OSPF 在链路故障后需要重新计算路由表。在一个 10 万 GPU 的集群里,收敛可能需要几十毫秒到几百毫秒。训练 job 对延迟极其敏感--一次路由收敛就可能导致 AllReduce 超时,整个 job 从 checkpoint 重启。</p>
+<p>OpenAI 的回答是 MRC(Multipath Reliable Connection)--一个从零开始设计的网络传输协议。它不只解决了上述三个问题,而是从根本上改变了"网络中的智能应该放在哪里"。</p>
+<h2 id="article-section-3">五个被推翻的共识</h2>
+<p>MRC 同时推翻了数据中心网络设计三十年来形成的五个共识。不是修修补补,是逐条推翻。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig1-five-consensus-overturned.png" alt="MRC 推翻的五个共识:传统做法 vs MRC 做法" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-cb4d0cff9be54c26-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-cb4d0cff9be54c26-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig1-five-consensus-overturned.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MRC 推翻的五个共识:传统做法 vs MRC 做法</figcaption></figure>
+<h3 id="article-section-4">1. ECMP 哈希 → Entropy Value 包 Spraying</h3>
+<p><strong>旧做法:</strong> 交换机用五元组哈希选择下一跳。同一 flow 的所有 packet 走同一条路径。路径选择完全由交换机决定,终端(NIC)没有控制权。</p>
+<p><strong>MRC 做法:</strong> 每个 QP(Queue Pair)维护 128-256 个 Entropy Value(EV),每个 EV 映射到一条端到端路径。NIC 发包时 round-robin 遍历所有 active EV,把 256 条路径同时用起来。</p>
+<p><strong>为什么:</strong> ECMP 的根本问题是粒度太粗--一个 flow 只能走一条路。在 AllReduce 场景下,少数几个大 flow 就能把某条链路打满。EV spraying 把每个 QP 的流量打散到 256 条路径上,从根本上消除了 hot-spot。</p>
+<p><strong>生产数据:</strong> OpenAI 报告 256 条路径均匀分摊流量,带宽利用率从 ECMP 的 ~60% 提升到 ~95%。</p>
+<h3 id="article-section-5">2. PFC 无损网络 → 禁用 PFC,允许丢包</h3>
+<p><strong>旧做法:</strong> RoCEv2 用 PFC pause frame 实现无损网络。Buffer 快满就 pause,保证不丢包。代价是 incast 风暴和死锁风险。</p>
+<p><strong>MRC 做法:</strong> 直接禁用 PFC。允许交换机丢包。丢包的后果由 NIC 自己处理--通过 selective ACK 精确重传丢失的 packet。</p>
+<p><strong>为什么:</strong> 在 10 万 GPU 集群里,PFC pause frame 的传播链太长,任何一环出问题都可能引发级联故障。MRC 的哲学是:与其花大力气保证网络不丢包,不如让丢包成为常态,然后在终端高效处理。这和互联网的设计哲学一致--TCP 就是在一个会丢包的网络之上实现可靠传输。</p>
+<h3 id="article-section-6">3. 单路径有序交付 → 乱序直写</h3>
+<p><strong>旧做法:</strong> RoCEv2 要求 packet 按 PSN(Packet Sequence Number)顺序到达。接收端发现 PSN 不连续就丢弃乱序 packet,触发 go-back-N 重传。</p>
+<p><strong>MRC 做法:</strong> 256 条路径同时发包,packet 必然乱序到达。MRC 不但不要求有序,还专门设计了 Out-of-Order Direct Write--每个 packet 自带 RDMA 虚拟地址和 remote key,不管到达顺序,直接写入对应的内存位置。</p>
+<p><strong>为什么:</strong> 如果要求有序交付,256 条路径中任何一条慢了,都会阻塞整个 QP。这等于把并行路径的优势全部抵消。乱序直写让每条路径可以独立前进,互不干扰。只有当某个地址范围的所有 packet 都到齐了,才生成 CQE(Completion Queue Entry)通知上层。</p>
+<h3 id="article-section-7">4. 动态路由 → SRv6 uSID 静态源路由</h3>
+<p><strong>旧做法:</strong> 交换机运行 BGP/OSPF/IS-IS,动态计算路由表。链路故障后触发路由收敛,所有受影响的 flow 重新选路。</p>
+<p><strong>MRC 做法:</strong> 用 SRv6 uSID(16-bit 压缩段路由)在发送端指定完整路径。路径信息编码在 IPv6 目的地址里。交换机不需要运行任何路由协议--它只做一件事:匹配目的地址前缀,左移 16 bit,转发到对应端口。路由表在交换机启动时写入,之后不变。</p>
+<p><strong>为什么:</strong> 动态路由在大规模集群里有两个致命问题:收敛延迟(故障后流量中断)和 ECMP 哈希不可控(收敛后流量分布不均)。静态源路由把路径控制权交给发送端 NIC--NIC 知道哪些 EV 是健康的、哪些是拥塞的,可以主动选择好路径,不需要等网络收敛。</p>
+<h3 id="article-section-8">5. 交换机做拥塞控制 → 交换机只做 ECN 标记</h3>
+<p><strong>旧做法:</strong> 交换机通过 PFC pause frame 和 ECN(Explicit Congestion Notification)参与拥塞控制。网络和终端协同调节发送速率。</p>
+<p><strong>MRC 做法:</strong> 交换机的角色被简化到极致--转发 packet,标记 ECN,什么都不管。ECN 标记带有 EV tag,NIC 收到后知道具体是哪条路径拥塞,标记对应 EV 为 congested,换一个 EV 继续发包。<strong>不降速,只换路。</strong></p>
+<p><strong>为什么:</strong> 交换机不维护 per-flow 状态,不知道哪个 QP 在用哪条路径。让它做拥塞控制是"用错误的信息做错误的决策"。NIC 有完整的 EV 状态,能做出精准的路径选择。</p>
+<hr />
+<h2 id="article-section-9">MRC 不是唯一的答案:UET 在并行演进</h2>
+<p>MRC 和 UET(Ultra Ethernet Transport,UEC 1.0 规范)不是竞争关系,而是互补关系。MRC 论文明确说"借鉴了 UET 的多项技术"。</p>
+<p><strong>共享的核心概念</strong>:包喷射(packet spraying)、乱序放置、选择性重传、packet trimming、禁用 PFC。这些是两家独立得出相同结论的技术方向--说明行业对 RoCEv2 的局限性有共识。</p>
+<p><strong>关键差异</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>MRC</th>
+<th>UET (UEC 1.0)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>设计哲学</strong></td>
+<td>最小化修改 RoCEv2 RC 传输层</td>
+<td>全新传输栈(75% 来自 HPE Slingshot)</td>
+</tr>
+<tr>
+<td><strong>软件接口</strong></td>
+<td>RDMA Verbs(Write + WriteImm 子集)</td>
+<td>libfabric v2.0</td>
+</tr>
+<tr>
+<td><strong>源路由</strong></td>
+<td>SRv6 uSID 静态源路由</td>
+<td>无(依赖交换机路由)</td>
+</tr>
+<tr>
+<td><strong>拓扑 co-design</strong></td>
+<td>多平面 Clos 两层拓扑</td>
+<td>独立于拓扑</td>
+</tr>
+<tr>
+<td><strong>生态进度</strong></td>
+<td>OpenAI/Microsoft 大规模生产验证</td>
+<td>规范 2025 年 6 月发布,落地中</td>
+</tr>
+<tr>
+<td><strong>芯片支持</strong></td>
+<td>ConnectX-8 / Thor Ultra / Pollara</td>
+<td>Pollara 400(首款完全兼容)</td>
+</tr>
+</tbody>
+</table></div>
+<p>MRC 走的是实用主义路线--在现有 RDMA 生态上做最小扩展,部署门槛低。UET 走的是全新传输栈路线--从 API 层开始重新设计,理论上更干净但迁移成本更高。</p>
+<p><strong>这对选择者意味着什么</strong>:如果已有 RDMA 应用和 Verbs 软件栈,MRC 的迁移路径更平滑。如果是新部署且愿意投入软件栈重构,UET 的设计更前瞻。AMD 的 Pollara 同时支持两者,是一个聪明的对冲策略。</p>
+<h3 id="article-section-10">四协议完整对比</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>RoCEv2</th>
+<th>MRC</th>
+<th>UET (UEC 1.0)</th>
+<th>InfiniBand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>多路径</td>
+<td>无(ECMP 流级)</td>
+<td>✅ 包喷射 128-256 路径</td>
+<td>✅ 包喷射</td>
+<td>✅ 自适应路由</td>
+</tr>
+<tr>
+<td>丢包恢复</td>
+<td>Go-Back-N/选择性重传</td>
+<td>选择性重传 + trimming</td>
+<td>选择性重传 + trimming</td>
+<td>链路级+传输级重传</td>
+</tr>
+<tr>
+<td>流控</td>
+<td>PFC(无损)</td>
+<td>禁用 PFC</td>
+<td>Credit-based</td>
+<td>Credit-based</td>
+</tr>
+<tr>
+<td>源路由</td>
+<td>无</td>
+<td>SRv6 C-SID</td>
+<td>无</td>
+<td>无</td>
+</tr>
+<tr>
+<td>故障恢复</td>
+<td>秒级(路由收敛)</td>
+<td>微秒级(NIC 绕行)</td>
+<td>毫秒级(待验证)</td>
+<td>秒级(Subnet Manager)</td>
+</tr>
+<tr>
+<td>部署复杂度</td>
+<td>中</td>
+<td>中高</td>
+<td>高</td>
+<td>中(NVIDIA 一体化)</td>
+</tr>
+<tr>
+<td>成本</td>
+<td>低</td>
+<td>中</td>
+<td>中</td>
+<td>高</td>
+</tr>
+<tr>
+<td>适用规模</td>
+<td>≤64K GPU</td>
+<td>100K+ GPU</td>
+<td>100K+ GPU</td>
+<td>≤64K GPU(经济规模)</td>
+</tr>
+<tr>
+<td>软件接口</td>
+<td>RDMA Verbs(全部)</td>
+<td>RDMA Verbs(Write+WriteImm)</td>
+<td>libfabric v2.0</td>
+<td>RDMA Verbs</td>
+</tr>
+<tr>
+<td>生态成熟度</td>
+<td>★★★★★</td>
+<td>★★★★(OpenAI/MS 生产)</td>
+<td>★★★(规范刚发布)</td>
+<td>★★★★★(NVIDIA 全栈)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>InfiniBand 的角色：</strong> NVIDIA 通过收购 Mellanox 主导 IB 生态。XDR(800 Gb/s)正在部署(Quantum-X800 + ConnectX-8),GDR(1600 Gb/s)在路线图。IB 技术优势(原生无损、超低延迟 1-2μs、全栈兼容)与劣势(成本高、供应商锁定、运维人才稀缺)并存。Gartner 预测到 2029 年 &gt;65% 生成式 AI 集群将基于以太网,IB 退守对延迟极端敏感的高端细分。</p>
+<h3 id="article-section-11">标准化格局</h3>
+<p>当前 AI 网络协议标准呈"三线并行":</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>组织</th>
+<th>状态</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RFC 9800</td>
+<td>IETF</td>
+<td>✅ 已发布</td>
+<td>SRv6 压缩段列表(C-SID/uSID)</td>
+</tr>
+<tr>
+<td>RFC 9743</td>
+<td>IETF</td>
+<td>✅ 已发布</td>
+<td>新拥塞控制规范指南</td>
+</tr>
+<tr>
+<td>MRC 1.0</td>
+<td>OCP</td>
+<td>✅ 2026.05</td>
+<td>OpenAI 牵头,开放许可</td>
+</tr>
+<tr>
+<td>UET 1.0</td>
+<td>UEC</td>
+<td>✅ 2025.06</td>
+<td>120+ 公司成员</td>
+</tr>
+<tr>
+<td>802.3df</td>
+<td>IEEE</td>
+<td>✅ 2024</td>
+<td>800G 以太网标准</td>
+</tr>
+<tr>
+<td>802.3dj</td>
+<td>IEEE</td>
+<td>推进中</td>
+<td>1.6T 以太网(200G/lane),预计 2026-2027</td>
+</tr>
+<tr>
+<td>XDR</td>
+<td>IBTA</td>
+<td>✅ 2023.10</td>
+<td>800 Gb/s InfiniBand</td>
+</tr>
+</tbody>
+</table></div>
+<p>三条路线不互斥:MRC 借鉴 UET 技术,SRv6 服务于 MRC 源路由需求,IETF 提供底层源路由基础设施。</p>
+<hr />
+<h2 id="article-section-12">协议核心机制</h2>
+<h3 id="article-section-13">EV 四状态机</h3>
+<p>每个 EV 有四个状态,对应一条路径的健康程度:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig2-ev-state-machine.png" alt="EV 四状态机:active → congested → suspected_failed → confirmed_failed" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-fc90f892d6fcdaf8-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-fc90f892d6fcdaf8-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig2-ev-state-machine.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>EV 四状态机:active → congested → suspected_failed → confirmed_failed</figcaption></figure>
+<ul>
+<li><strong>Active</strong>:路径正常,可以发包。发送端 round-robin 遍历所有 active EV。</li>
+<li><strong>Congested</strong>:收到带 EV tag 的 ECN 标记后进入。该 EV 暂停发包,等待冷却后回到 active。</li>
+<li><strong>Suspected Failed</strong>:检测到 packet loss(非 trimming)后进入。启动后台 probe 检测路径是否真的断了。</li>
+<li><strong>Confirmed Failed</strong>:probe 连续失败。该 EV 被永久退役,不再使用。</li>
+</ul>
+<p>状态转换的关键设计:<strong>降级是自动的(ECN 触发、loss 触发),升级需要主动 probe 验证。</strong> 这保证了坏路径不会在恢复之前被误用。</p>
+<h3 id="article-section-14">SRv6 uSID:为什么不是标准 SRv6</h3>
+<p>SRv6(Segment Routing over IPv6)在运营商网络已经有成熟应用。但 MRC 选择了 uSID(Micro SID,RFC 9800)这个压缩变体,而不是标准 SRv6。这不是随意选择。</p>
+<p><strong>标准 SRv6 的问题</strong>:每个 segment 是一个 128-bit SID,多个 SID 组成 SRH(Segment Routing Header)--一个变长扩展头。交换机芯片的 parser 需要跳过 SRH 才能读内层 header。在大带宽场景下,处理变长头的延迟不可控,很多芯片做不到线速。</p>
+<p><strong>uSID 的解法</strong>:把多个 16-bit 的 uSID 压缩进一个 128-bit 的 IPv6 目的地址。不需要 SRH 扩展头。交换机的转发操作变成三步:</p>
+<ol>
+<li>匹配目的地址前 48 bit(本机 locator)</li>
+<li>目的地址左移 16 bit(下一个 uSID 移到前面)</li>
+<li>查静态转发表,转发到对应端口</li>
+</ol>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig3-srv6-usid-forwarding.png" alt="SRv6 uSID 转发流程:prefix match → 左移 → 查表 → 转发" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-57e329a33b0a4c10-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-57e329a33b0a4c10-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig3-srv6-usid-forwarding.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>SRv6 uSID 转发流程:prefix match → 左移 → 查表 → 转发</figcaption></figure>
+<p>这个三步操作只需要 2-3 个 pipeline stage,任何现代交换机芯片都能线速完成。标准 IPv6 parser 就够了,不需要任何特殊硬件。</p>
+<p><strong>这是一个关键的设计决策</strong>:uSID 的选择直接决定了 MRC 在交换机侧的成本趋近于零。</p>
+<h3 id="article-section-15">Packet Trimming:拥塞不丢包,但也不传数据</h3>
+<p>Packet trimming 是 MRC 的一个精巧设计:当交换机检测到拥塞,它可以选择不丢弃整个 packet,而是<strong>只保留 header、剥离 payload</strong>,把 trimmed header 作为 priority packet 转发给接收端。</p>
+<p>接收端 NIC 收到 trimmed header 后知道两件事:</p>
+<ul>
+<li>路径还活着(只是拥塞)→ 发 NACK 触发重传</li>
+<li>不需要等待 timeout → 降低重传延迟</li>
+</ul>
+<p>如果 NIC 完全没收到 packet(连 header 都没有),就知道路径可能断了 → 退役对应 EV。</p>
+<p>这个设计把丢包事件分成了两种语义:<strong>"拥塞丢包"用 trimming 处理(路径还在),"故障丢包"用 EV 退役处理(路径可能断了)。</strong> 精确区分两种情况,让恢复策略更有针对性。</p>
+<hr />
+<h2 id="article-section-16">芯片层面:NIC 要什么</h2>
+<p>协议设计是一回事,把它烧进硅片是另一回事。MRC 对 NIC 的硬件要求是结构性的--不只是多加几个寄存器,而是需要新的 IP 核。</p>
+<h3 id="article-section-17">Per-QP 状态:从 512 字节到 16KB</h3>
+<p>传统 RoCE 的 QP(Queue Pair)context 非常轻量--PSN、内存窗口、几个指针,大约 256-512 字节。</p>
+<p>MRC 让这个数字暴增到 ~16KB per QP:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig4-nic-per-qp-budget.png" alt="Per-QP MRC 存储预算:EV set 2KB + SRv6 映射 4KB + SACK 0.5KB + 重传 8KB + OOO tracker 1.5KB = ~16KB" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-a5b80a7e38653c86-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-a5b80a7e38653c86-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig4-nic-per-qp-budget.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Per-QP MRC 存储预算:EV set 2KB + SRv6 映射 4KB + SACK 0.5KB + 重传 8KB + OOO tracker 1.5KB = ~16KB</figcaption></figure>
+<p>16KB 听起来不多。但一个 800G NIC 在全负载下可能有 1,000-5,000 个活跃 QP:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>活跃 QP</th>
+<th>MRC 存储</th>
+<th>On-chip SRAM (~35MB)</th>
+<th>需要外部存储?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>500</td>
+<td>~8 MB</td>
+<td>✅ 充裕</td>
+<td>不需要</td>
+</tr>
+<tr>
+<td>1,000</td>
+<td>~16 MB</td>
+<td>⚠️ ~46%</td>
+<td>紧张但可行</td>
+</tr>
+<tr>
+<td>2,000</td>
+<td>~32 MB</td>
+<td>❌ 超出</td>
+<td>需要 DDR 缓存</td>
+</tr>
+<tr>
+<td>5,000</td>
+<td>~80 MB</td>
+<td>❌ 远超</td>
+<td>必须 DDR/HBM</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>30-60 倍的 per-QP 存储增长,直接解释了为什么 ConnectX-8 第一次引入了外部 DDR。</strong> 标准 RoCE 不需要这么多存储--40 个 QP × 512B = 20KB,轻松放进 on-chip SRAM。MRC 的 1000 个 QP × 16KB = 16MB,开始逼近 on-chip 极限。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig5-nic-sram-vs-qp.png" alt="NIC on-chip SRAM 预算 vs QP 规模:2000+ QP 超出 on-chip 容量,需要 DDR/HBM 缓存" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-7960efaa3f7b5d38-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-7960efaa3f7b5d38-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig5-nic-sram-vs-qp.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NIC on-chip SRAM 预算 vs QP 规模:2000+ QP 超出 on-chip 容量,需要 DDR/HBM 缓存</figcaption></figure>
+<h3 id="article-section-18">六个新硬件 IP</h3>
+<p>MRC 需要 NIC 芯片加入以下硬件 IP,传统 RoCE NIC 不具备:</p>
+<ol>
+<li><strong>RDMA OOO write engine</strong> - 传统 RDMA 假设有序交付,IP 核不支持乱序写入。需要新设计。</li>
+<li><strong>EV state machine</strong> - 256 个 per-QP,微秒级状态转换。需要专用 SRAM + 控制逻辑。</li>
+<li><strong>SRv6 uSID encap/decap</strong> - 发送端把 EV 映射为 IPv6 目的地址(组合逻辑),接收端剥离。</li>
+<li><strong>SACK bitmap + selective retransmit</strong> - per-QP bitmap 精确追踪已收/未收 packet,硬件重传队列。</li>
+<li><strong>ECN-to-EV mapper</strong> - 不做 rate control,做路径选择。收到 ECN 标记后定位到具体 EV 并标记为 congested。</li>
+<li><strong>Probe engine</strong> - 后台路径探测,硬件定时器 + packet 生成/解析。</li>
+</ol>
+<p><strong>粗估硅片增量:~20-30% die area vs 同代 RoCE NIC。</strong> 主要增量来自 EV state SRAM(256 × 16KB = 4MB per QP set × N QPs)。在 5nm 工艺下约 $10-20 die cost 增量。</p>
+<h3 id="article-section-19">三家 NIC 的三种策略</h3>
+<p>NVIDIA ConnectX-8、AMD Pollara、Broadcom Thor Ultra 都声称支持 MRC,但实现路径不同:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig6-three-nic-comparison.png" alt="三家 MRC NIC 对比:ConnectX-8(固件+DDR)/ Pollara(硬件+HBM)/ Thor Ultra(NPL 可编程)" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-a6bb921e8d352b4e-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-a6bb921e8d352b4e-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig6-three-nic-comparison.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>三家 MRC NIC 对比:ConnectX-8(固件+DDR)/ Pollara(硬件+HBM)/ Thor Ultra(NPL 可编程)</figcaption></figure>
+<p><strong>ConnectX-8</strong> 用嵌入式 RISC 核 + 专用 SRAM 管理 EV 状态,热 QP 放 on-chip,冷 QP 溢出到外部 DDR。固件 OTA 可以更新 MRC 逻辑,适应规范演进。</p>
+<p><strong>AMD Pollara</strong> 把 EV state machine 烧成固定硬件逻辑,状态存储放在 HBM(带宽高延迟低)。性能可能最好,但如果 MRC 规范 2.0 修改了 EV 状态机,需要新一代硅片。</p>
+<p><strong>Broadcom Thor Ultra</strong> 用 NPL(Network Programming Language)实现 MRC 逻辑。NPL 可以在芯片出厂后重新编程--如果 MRC 规范演进,只需要更新 NPL 微码,不需要新硅片。<strong>这个灵活性对 MRC 这种快速演进中的协议有实际价值。</strong></p>
+<hr />
+<h2 id="article-section-20">芯片层面:交换机反而变简单了</h2>
+<p>MRC 对交换机的改变是反直觉的:加了一点点东西,省掉了大量东西。</p>
+<h3 id="article-section-21">加法</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>功能</th>
+<th>硬件需求</th>
+<th>难度</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRv6 uSID 线速转发</td>
+<td>48-bit prefix match + 128-bit 左移 + SRAM lookup = 2-3 pipeline stages</td>
+<td>中</td>
+</tr>
+<tr>
+<td>静态路由表</td>
+<td>512 entries × 8 bytes ≈ 4KB</td>
+<td>低</td>
+</tr>
+<tr>
+<td>ECN per-port 开关</td>
+<td>512 bits</td>
+<td>低</td>
+</tr>
+<tr>
+<td>Packet trimming</td>
+<td>Ingress buffer 裁剪 + priority forwarding,~1-2MB</td>
+<td>中</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-22">减法</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>传统功能</th>
+<th>MRC 还需要吗?</th>
+<th>释放的资源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>BGP/OSPF/IS-IS FIB</td>
+<td>❌ 不需要</td>
+<td>几 MB TCAM + 控制面 CPU</td>
+</tr>
+<tr>
+<td>Large ECMP groups (256+ members)</td>
+<td>❌ 不需要</td>
+<td>大量 TCAM</td>
+</tr>
+<tr>
+<td>PFC pause frame 处理</td>
+<td>❌ 禁用</td>
+<td>~50MB buffer + pipeline 逻辑</td>
+</tr>
+<tr>
+<td>Link-layer retransmission</td>
+<td>❌ 不需要</td>
+<td>Ingress pipeline 简化</td>
+</tr>
+<tr>
+<td>PFC deadlock 检测</td>
+<td>❌ 不需要</td>
+<td>控制逻辑简化</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig7-switch-resource-delta.png" alt="交换机资源加减法:MRC 加了 ~5MB,减了 ~55MB+,净减 ~50MB buffer + 大量 TCAM" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-364f350125d89574-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-364f350125d89574-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig7-switch-resource-delta.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>交换机资源加减法:MRC 加了 ~5MB,减了 ~55MB+,净减 ~50MB buffer + 大量 TCAM</figcaption></figure>
+<p><strong>以 Spectrum-4(51.2T, ~256MB buffer)为例:</strong></p>
+<p>MRC 新增消耗约 4-5MB(trimming 暂存 + SRv6 header 开销)。但禁用 PFC 释放了约 50MB buffer,加上不再需要 LPM TCAM 和 ECMP groups TCAM。净效果是 <strong>buffer 更宽裕了,TCAM 压力降低了</strong>。</p>
+<p>102.4T 代的 Tomahawk 6 更有意思--它的 buffer 只有 267MB(比 Spectrum-4 多 11MB,但带宽翻倍,每 bit buffer 下降了 34%)。MRC 省掉的 PFC buffer 恰好弥补了这个缺口。而且 Tomahawk 6 原生支持 Cognitive Routing 2.0(智能负载均衡)和 Packet Trimming(CSIG 模块),这些特性不是 MRC 后加上去的,是芯片设计时就内置了。</p>
+<hr />
+<h2 id="article-section-23">131K GPU 集群的真实拓扑</h2>
+<p>OpenAI 的生产集群用 51.2T 设备(128×400G 交换机)部署 8 个并行网络平面:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/mrc-protocol-when-nic-becomes-the-brain/fig8-cluster-topology.png" alt="131K GPU 集群 8-plane Clos 拓扑:每 plane 96 台交换机,全集群 768 台" loading="lazy" decoding="async" width="1020" height="800" srcset="/media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-37548a5d9a1c16ec-640.webp 640w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/image.locsic-37548a5d9a1c16ec-960.webp 960w, /media/articles/mrc-protocol-when-nic-becomes-the-brain/fig8-cluster-topology.png 1020w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>131K GPU 集群 8-plane Clos 拓扑:每 plane 96 台交换机,全集群 768 台</figcaption></figure>
+<p><strong>关键参数:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>每 plane</th>
+<th>8 planes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0(接入层,128×400G)</td>
+<td>64 台</td>
+<td>512 台</td>
+</tr>
+<tr>
+<td>T1(汇聚层,128×400G)</td>
+<td>32 台</td>
+<td>256 台</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>96 台</strong></td>
+<td><strong>768 台</strong></td>
+</tr>
+<tr>
+<td>100G 光模块</td>
+<td>~49K</td>
+<td><strong>~393K</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>拓扑细节:</strong> 每个 GPU 配一块 800G NIC,breakout 成 8×100G--每条 100G 连一个 plane。T0 交换机 128×400G breakout 成 512×100G,其中 256 下行连 NIC,256 上行连 T1。</p>
+<h3 id="article-section-24">故障恢复</h3>
+<p>论文报告了几个生产环境的故障恢复案例:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>故障</th>
+<th>恢复行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 交换机重启</td>
+<td>训练 job 短暂降速 1-2 秒,不需要 restart</td>
+</tr>
+<tr>
+<td>4 条链路同时 flap</td>
+<td>训练短暂降速后自愈</td>
+</tr>
+<tr>
+<td>T1 交换机重启</td>
+<td>受影响 plane 的 NIC 退役对应 EV,其余 plane 不受影响</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>T0 交换机重启不用重启训练 job--这在传统 RoCE 网络里不可想象。</strong> 传统网络里,交换机重启意味着所有经过它的 flow 中断,AllReduce 超时,job 从 checkpoint 重启。MRC 里,NIC 检测到路径失败后退役对应 EV,自动切换到其他路径,上层几乎无感知。</p>
+<h3 id="article-section-25">O(N) Scaling</h3>
+<p>从 131K 扩展到 500K GPU:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>131K</th>
+<th>500K</th>
+<th>变化</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>交换机数量</td>
+<td>768 台</td>
+<td>~3,000 台</td>
+<td>线性</td>
+</tr>
+<tr>
+<td>每台交换机路由表</td>
+<td>512 条</td>
+<td>512 条</td>
+<td><strong>不变</strong></td>
+</tr>
+<tr>
+<td>每台交换机 buffer 需求</td>
+<td>同</td>
+<td>同</td>
+<td><strong>不变</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>每台交换机只关心本地端口的静态路由表。集群翻倍只需要加交换机,不需要改路由协议、不需要重新规划拓扑。这个 O(N) 的 scaling 特性直接来自静态路由--没有 BGP 收敛延迟、没有 ECMP 哈希重分布。</p>
+<hr />
+<h2 id="article-section-26">定量性能:MRC 在生产环境的表现</h2>
+<p>MRC 论文和 OpenAI 公开资料报告了以下生产环境数据:</p>
+<h3 id="article-section-27">带宽利用率</h3>
+<ul>
+<li><strong>ECMP (RoCEv2)</strong>:~60% 带宽利用率(flow collision 导致链路空转)</li>
+<li><strong>MRC EV spraying</strong>:~95% 带宽利用率(256 条路径均匀分摊)</li>
+<li><strong>提升</strong>:~58% 的有效带宽增加</li>
+</ul>
+<h3 id="article-section-28">故障恢复</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>故障场景</th>
+<th>MRC 行为</th>
+<th>传统 RoCEv2 行为</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>T0 交换机重启</td>
+<td>训练 job 降速 1-2 秒后自愈</td>
+<td>所有经过该交换机的 flow 中断,AllReduce 超时,job 从 checkpoint 重启</td>
+</tr>
+<tr>
+<td>4 条链路同时 flap</td>
+<td>训练短暂降速后自愈</td>
+<td>PFC 风暴扩散,多 job 受影响</td>
+</tr>
+<tr>
+<td>T1 交换机重启</td>
+<td>受影响 plane 的 NIC 退役对应 EV</td>
+<td>BGP 收敛秒级延迟,训练中断</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>关键数据</strong>:OpenAI 报告训练过程中热重启 4 台 T1 交换机,<strong>无需协调训练团队,任务继续运行</strong>。这在传统 RoCE 网络里不可想象。</p>
+<hr />
+<h2 id="article-section-29">中国产业：差距在哪</h2>
+<h3 id="article-section-30">硬件差距</h3>
+<p><strong>交换机芯片</strong>：盛科的 GoldenGate 系列做到 25.6T，而 NVIDIA Spectrum-4 和 Broadcom Tomahawk 5 已经是 51.2T，Tomahawk 6 做到了 102.4T。中国交换机芯片在容量上差了一代。</p>
+<p><strong>但交换机差距的影响在缩小</strong>——MRC 简化了交换机需求（减法 &gt; 加法），国产交换机只要支持 SRv6 uSID 线速转发就可以用。华为 CloudEngine XH9000（350ns 超低时延）和新华三 S9828-128EP（102.4T）在硬件规格上已经不落后。真正的差距在 NIC。</p>
+<p><strong>NIC 芯片</strong>：没有对标 ConnectX-8、Pollara、Thor Ultra 的产品。800G 智能 NIC（带 MRC 支持）目前是空白。这是最关键的短板——MRC 的智能全部在 NIC，NIC 不支持 MRC 就等于不支持这个协议。</p>
+<p><strong>光模块</strong>：中际旭创、新易盛等厂商在 800G/1.6T 光模块领域已进入全球第一梯队，光模块不是瓶颈。</p>
+<h3 id="article-section-31">软件差距</h3>
+<p><strong>NOS（网络操作系统）</strong>：没有任何国产 NOS 做过 MRC 适配。SRv6 uSID 的 16-bit 压缩格式和标准 SRv6 的 parser 路径不同，即便硬件支持 SRv6，也需要专门验证 uSID 的线速转发。华为 VRP 和新华三 Comware 在 SRv6 标准格式上有支持，但 uSID 需要专门的开发验证。</p>
+<p><strong>MRC 管理平面</strong>：SRv6 uSID 的路径计算、uSID 分配、故障后路径重算需要成熟的管理编排工具。OpenAI 没有公开这部分的实现细节。</p>
+<h3 id="article-section-32">MRC 对中国厂商的机会</h3>
+<p><strong>开放标准的意义</strong>：MRC 是 OCP 开放规范，不像 InfiniBand 被 NVIDIA 独家控制。中国厂商可以基于开放规范开发兼容产品，没有专利壁垒。这比追赶 InfiniBand 现实得多。</p>
+<p><strong>交换机先行的路径</strong>：由于 MRC 简化了交换机需求，中国交换机厂商（华为、新华三、锐捷）可以较快速地支持 MRC。第一步是 SRv6 uSID 线速转发——这主要是固件工作，硬件基础已经具备。</p>
+<p><strong>NIC 是追赶难点</strong>：需要从零设计 EV 状态机 + OOO write engine + SACK bitmap 等硬件 IP。考虑到 die cost 增量 20-30%，这需要相当于 ConnectX-7/8 级别的芯片设计能力。短期看，与 Broadcom/AMD 合作集成可能是更现实的路径。</p>
+<h3 id="article-section-33">核心壁垒</h3>
+<p>差距不在协议——MRC 的论文是公开的，OCP 规范也在标准化过程中。真正的壁垒是<strong>规模验证</strong>。OpenAI 在 131,072 块 GPU 上跑了数月的生产数据，证明 MRC 在大规模下的可用性。后来者需要同等规模的验证，否则没有人敢在一个 10 万 GPU 集群上赌新协议。</p>
+<p>这不是技术问题，是信任问题。</p>
+<hr />
+<h2 id="article-section-34">MRC 与非对称拓扑的协同：源路由让拓扑自由了</h2>
+<p>MRC 的设计假设是多平面两层 Clos——这是 OpenAI 的实际部署拓扑。但 MRC 的核心机制（SRv6 静态源路由 + 包喷射 + 禁用 PFC）对拓扑结构本身是中性的：只要每对 GPU 之间有多条路径，MRC 就能工作。</p>
+<p>这意味着 MRC 可以与非对称拓扑（如 ZCube）组合，而且有天然优势。</p>
+<h3 id="article-section-35">ECMP 要求对称，源路由不需要</h3>
+<p>传统 RoCEv2 + ECMP 的组合隐含了一个约束：多条路径必须"等价"，才能用哈希均匀分配。对称拓扑（如传统 Fat-Tree）天然满足这个条件，但非对称拓扑（如 ZCube 首尾层 2n 端口 vs 中间层 3n 端口）的路径数量和带宽可能不等。</p>
+<p>MRC 的 SRv6 源路由绕开了这个约束：路径不是被"分配"的，而是被"编码"的。NIC 知道每条路径的完整信息（带宽、延迟、当前状态），可以在包级别做精确调度——不需要路径"等价"。</p>
+<h3 id="article-section-36">短路径放大包喷射的效果</h3>
+<p>MRC 的包喷射在短路径上效果更好：路径越短，包到达接收端的时间窗口越窄，乱序程度越低，NIC 端的 reorder buffer 和 SACK 逻辑越简单。ZCube 的 2 跳直径（vs 三层 Clos 的 5-7 跳）在这个维度上是最优配合。</p>
+<h3 id="article-section-37">路径多样性要求 k≥2</h3>
+<p>MRC 的 EV 包喷射需要每流至少 2 条独立路径才能发挥作用（1 条路径 = 无需包喷射）。ZCube 的 k=2 配置（每个 GPU 2 个 NIC 端口连 2 个不同交换机）恰好提供最小可工作配置。k=3 或更高时，MRC 的路径多样性更充分，但硬件成本也更高——这是一个拓扑-协议联合优化的问题，目前 ATOP 的搜索空间还没有把 MRC 的包喷射效率纳入目标函数。</p>
+<h3 id="article-section-38">未探索的联合优化空间</h3>
+<p>ZCube + MRC 的组合打开了一个未被探索的优化空间：如果 ATOP 在搜索拓扑时同时考虑 MRC 的 EV 状态机参数（路径数量、EV 集合大小、故障检测阈值），能否找到比独立优化更好的拓扑-协议联合解？这是当前研究中明确的空白。</p>
+<p>→ 拓扑演进的完整分析见姊妹篇之一<a href="/zh/thinking/from-clos-to-zcube-topology-evolution/" rel="noopener noreferrer">「从 CLOS 到 ZCube」</a>。</p>
+<hr />
+<h2 id="article-section-39">判断</h2>
+<h3 id="article-section-40">MRC 会成为 AI 集群网络的标准吗?</h3>
+<p><strong>大概率会,但不是短期。</strong></p>
+<p>有利的因素:</p>
+<ul>
+<li>OpenAI 已经在生产环境跑了 131K GPU,有真实数据</li>
+<li>NVIDIA、AMD、Broadcom 三家 NIC 巨头同时支持--生态覆盖面足够</li>
+<li>交换机侧的增量成本几乎为零(甚至净减),部署阻力小</li>
+<li>O(N) 的 scaling 特性让超大规模集群的网络管理从噩梦变成线性增长</li>
+</ul>
+<p>需要观察的:</p>
+<ul>
+<li>MRC 目前只有 OpenAI 一家在生产环境验证。需要更多大规模部署案例</li>
+<li>SRv6 uSID 的管理平面(路径计算、uSID 分配)复杂度不低,需要成熟的编排工具</li>
+<li>标准 RoCEv2 + 精细调优在中小规模集群里仍然够用,MRC 的优势要到多大集群才不可替代?</li>
+</ul>
+<h3 id="article-section-41">对网络芯片产业的影响</h3>
+<p><strong>NIC 厂商</strong>:MRC 让 NIC 的复杂度和 die cost 增加了 20-30%。这对 NVIDIA 和 Broadcom 来说是可接受的(它们已经在高端 NIC 市场有利润空间),对后来的进入者意味着更高的技术门槛和投入。</p>
+<p><strong>交换机厂商</strong>：短期影响小（MRC 甚至简化了交换机）。长期影响在于：当 NIC 承担了越来越多的网络智能，交换机是否会被进一步“管道化”？如果网络智能都集中在 NIC，交换机只需要做无状态线速转发，那它的价值增值空间在哪？</p>
+<h3 id="article-section-42">从 RoCEv2 迁移到 MRC：需要换什么</h3>
+<p>读者最关心的问题：如果我现在用 RoCEv2，怎么迁移到 MRC？</p>
+<p><strong>必须换的</strong>：</p>
+<ul>
+<li><strong>NIC</strong>：必须换或升级为支持 MRC 的 NIC（ConnectX-8 / Thor Ultra / Pollara）。传统 RoCE NIC 没有 EV 状态机和 OOO write engine，无法通过固件升级支持 MRC</li>
+<li><strong>交换机固件</strong>：需要支持 SRv6 uSID 线速转发。好消息是大多数现代交换机芯片（Tomahawk 5+、Silicon One G200+）硬件已支持，只需要固件更新</li>
+</ul>
+<p><strong>可以保留的</strong>：</p>
+<ul>
+<li><strong>交换机硬件</strong>：不需要换。MRC 甚至简化了交换机（减法 &gt; 加法）</li>
+<li><strong>光模块/线缆</strong>：完全复用</li>
+<li><strong>物理布线</strong>：不需要重新布线（但多平面拓扑需要重新规划逻辑连接）</li>
+<li><strong>应用软件</strong>：MRC 兼容 RDMA Verbs API（Write + WriteImm 子集），应用层代码可能不需要改</li>
+</ul>
+<p><strong>迁移路径建议</strong>：</p>
+<ol>
+<li>先确认交换机是否支持 SRv6 uSID（查看芯片规格和固件版本）</li>
+<li>采购 MRC NIC 替换现有 NIC</li>
+<li>更新交换机固件启用 uSID 转发</li>
+<li>在小规模测试集群上验证 MRC 功能和性能</li>
+<li>逐步推广到生产集群</li>
+</ol>
+<p><strong>注意</strong>：多平面拓扑是 MRC 的推荐拓扑，但不是必须的。可以在现有 Clos 拓扑上先启用 MRC（利用其多路径和快速故障恢复），后续再考虑多平面拓扑优化。</p>
+<hr />
+<p><strong>声明:</strong> 本文基于 arXiv 论文 2605.04333(OpenAI MRC 协议规范)、OpenAI 官方博客、NVIDIA/AMD/Broadcom 厂商博客、以及 Edgecore/STORDIS 等产品资料进行交叉验证后撰写。不构成投资建议。文中数据截至 2026 年 6 月 1 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《从 RoCE 到 MRC:AI 集群传输协议与芯片重构》，Locsic，2026-06-02，https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《从 RoCE 到 MRC:AI 集群传输协议与芯片重构》，Locsic，2026-06-02，https://locsic.com/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/ai-datacenter-network-evolution/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>31 分钟阅读</span></span>
+                <strong>两场革命，一张网络：AI 训练集群的拓扑与协议协同重构</strong>
+                <em>10 万 GPU 规模的 AI 训练网络，正在物理层（拓扑）和逻辑层（协议）同时经历范式重构。ZCube 用非对称拓扑省掉 60% 交换机，MRC 把智能从交换机推到网卡——但真正的故事是：这两场革命互为前提，必须协同设计。本文建立双轴框架，覆盖 RoCEv2→MRC→UET 协议演进、Clos→Rail→ZCube→OCS 拓扑创新、芯片/设备/云厂商格局，最终给出按规模和场景的决策框架。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nic-unbundling/">
+                <span class="related-card-meta"><time datetime="2026-11-07">2026-11-07</time><span>52 分钟阅读</span></span>
+                <strong>当一张网卡拆成三种器件：AI 集群网络的功能分工</strong>
+                <em>AI 没有简单地让网卡更重要，而是让网络的功能与预算在三类器件间重新分配：跑传输协议状态机的 SuperNIC、暴露内存语义的 scale-up 接口、管光电转换与信号完整性的物理层器件。三种功能、三种生意，竞争格局各自成局。本文讲清三个器件的机制原理与 2026 年 11 月的商用状态，并给出三条判断与五个验证点。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 分钟阅读</span></span>
+                <strong>网络成为背板：Arista 把以太网打进机架</strong>
+                <em>10 月 7 日 Arista 发布 scale-up 架构 SU-144：单跳最多 144 个、跨机架 1024 个加速器，用以太网做背板、配套液冷机架参考设计。两层选择：协议上，ESUN 以 4 字节头和链路级可靠改造以太网，同内存语义的 UALink、NVLink 竞争；芯片上不自研，7060XE7 采用博通 Tomahawk 6。scale-up 的收入兑现，仍取决于开放阵营的实际部署。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/from-clos-to-zcube-topology-evolution/"><span>上一篇</span><strong>从 CLOS 到 ZCube：智算集群网络拓扑演进</strong></a><a href="/zh/thinking/computex-2026-nvidia-reinvents-pc/"><span>下一篇</span><strong>PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Networking</span><span class="tag">MRC</span><span class="tag">RoCE</span><span class="tag">NIC</span><span class="tag">SRv6</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>从 RoCE 到 MRC:AI 集群传输协议与芯片重构</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>131,072 块 GPU 的网络难题</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>五个被推翻的共识</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1. ECMP 哈希 → Entropy Value 包 Spraying</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2. PFC 无损网络 → 禁用 PFC,允许丢包</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>3. 单路径有序交付 → 乱序直写</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>4. 动态路由 → SRv6 uSID 静态源路由</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>5. 交换机做拥塞控制 → 交换机只做 ECN 标记</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>MRC 不是唯一的答案:UET 在并行演进</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>四协议完整对比</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>标准化格局</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>协议核心机制</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>EV 四状态机</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>SRv6 uSID:为什么不是标准 SRv6</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Packet Trimming:拥塞不丢包,但也不传数据</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>芯片层面:NIC 要什么</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Per-QP 状态:从 512 字节到 16KB</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>六个新硬件 IP</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>三家 NIC 的三种策略</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>芯片层面:交换机反而变简单了</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>加法</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>减法</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>131K GPU 集群的真实拓扑</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>故障恢复</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>O(N) Scaling</span></a><a class="detail-toc-link depth-h2" href="#article-section-26" data-detail-toc-link="article-section-26"><span>定量性能:MRC 在生产环境的表现</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>带宽利用率</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>故障恢复</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>中国产业：差距在哪</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>硬件差距</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>软件差距</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>MRC 对中国厂商的机会</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>核心壁垒</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>MRC 与非对称拓扑的协同：源路由让拓扑自由了</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>ECMP 要求对称，源路由不需要</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>短路径放大包喷射的效果</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>路径多样性要求 k≥2</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>未探索的联合优化空间</span></a><a class="detail-toc-link depth-h2" href="#article-section-39" data-detail-toc-link="article-section-39"><span>判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>MRC 会成为 AI 集群网络的标准吗?</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>对网络芯片产业的影响</span></a><a class="detail-toc-link depth-h3" href="#article-section-42" data-detail-toc-link="article-section-42"><span>从 RoCEv2 迁移到 MRC：需要换什么</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-02</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

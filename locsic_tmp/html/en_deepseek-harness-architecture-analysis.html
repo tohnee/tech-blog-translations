@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code — Locsic</title>
+  <meta name="description" content="Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code — Locsic" />
+  <meta property="og:description" content="Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/deepseek-harness-architecture-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/deepseek-harness-architecture-analysis/en-fig1-arch-overview.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code — Locsic" />
+  <meta name="twitter:description" content="Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/deepseek-harness-architecture-analysis/en-fig1-arch-overview.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/deepseek-harness-architecture-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/deepseek-harness-architecture-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/deepseek-harness-architecture-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/deepseek-harness-architecture-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/deepseek-harness-architecture-analysis/"},"headline":"DeepSeek Harness Architecture Design Analysis: When 'Everything Is a Plugin' Goes from Slogan to Source Code","description":"Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer.","image":["https://locsic.com/media/articles/deepseek-harness-architecture-analysis/en-fig1-arch-overview.png"],"inLanguage":"en","keywords":"AI 基础设施, The Future of Software, Software, Developer Tools, AI Coding, Work Surface, Verification, AI Reshapes Work, AI, Agent, ResearchStudio, Loop Engineering","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://agents.md/","http://architecture.md/","http://benchmark.md/","http://github.com/deepseek-ai/deepseek-harness","http://composition.md/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/deepseek-harness-architecture-analysis/","datePublished":"2026-08-13T15:44:17.356Z","dateModified":"2026-08-17T16:47:35.129Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"DeepSeek Harness Architecture Design Analysis: When 'Everything Is a Plugin' Goes from Slogan to Source Code","item":"https://locsic.com/thinking/deepseek-harness-architecture-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/deepseek-harness-architecture-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/deepseek-harness-architecture-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/deepseek-harness-architecture-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code</h1>
+        <p class="detail-summary js-detail-summary">Source-code-level architecture analysis. Nine architectural decisions point to one verdict: DSH is building an agent operating system layer. But this OS can only execute, not learn—the architecture provides every interface for evolution, but the feedback loop is empty.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-13</span><span>Thinking</span><span>25 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="fe30d8e545e84ae43a50433b4bfa5c91e638df4e994abb53a4a651674029689b"><h2 id="article-section-1">DeepSeek Harness Architecture Design Analysis: When "Everything Is a Plugin" Goes from Slogan to Source Code</h2>
+<blockquote>
+<p>The leaked report framed DSH as a "model-bound Harness competitor." The source code tells a different story.</p>
+</blockquote>
+<h2 id="article-section-2">Prologue: What We Missed</h2>
+<p>Earlier—on August 13, hours before DSH went open source—we had written a competitive landscape analysis of DSH based on the leaked report. Our judgment then: DSH was "model-bound"—like ZCode, betting on deep model-Harness synergy. We placed it in a "three-route divergence" framework, opposed to the "model-agnostic" camp of Qoder/WorkBuddy.</p>
+<p>Then, late that night, DSH went open source.</p>
+<p>The source code demolished that framework. DSH didn't pick a side on the "model-bound vs. model-agnostic" axis—it <strong>ignored the axis entirely</strong>. Its architecture points to a more fundamental question: <strong>What should the Harness layer actually look like?</strong></p>
+<p>The answer isn't "a product." It's "a runtime."</p>
+<p>The analytical logic of this article: examine each of the nine architectural decisions DSH made. Each has source code evidence. Each implies a strategic intent. Connect them, and you see a coherent judgment—DSH wants to be the operating system layer for Agents, not an Agent itself.</p>
+<hr />
+<h2 id="article-section-3">Decision 1: Vendored Cordis Fork—Betting on a Programming Paradigm, Not a Framework</h2>
+<p>DSH's README states the relationship clearly in its first sentence:</p>
+<blockquote>
+<p>"It uses an architecture where <strong>everything is a plugin</strong>, and is powered by Cordis, whose design is described in <em>A Programming Paradigm for Spatiotemporal Composability</em>."</p>
+</blockquote>
+<p>Note "described in"—Cordis's design paper wasn't written by DSH. It was independently published by the cordiverse organization. The DSH team didn't "pick an off-the-shelf framework." They built a product around a programming paradigm.</p>
+<p>The <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> repository layout confirms: Cordis source code is vendored via <code>vendor/</code>—a fork, not a dependency. Meanwhile, <code>@deepseek-ai/cordis</code> is published as a peerDependency—the vendored fork is re-scoped and exposed externally, so external plugin developers can depend on the same Cordis runtime.</p>
+<p><strong>What does this decision imply?</strong> DSH isn't "using a framework to quickly build a product." It's investing in a programming paradigm. Cordis's core concepts—registration is an effect, unmount is rollback—aren't tool features. They're runtime semantics. DSH is betting that these semantics are the correct foundation for an Agent runtime.</p>
+<hr />
+<h2 id="article-section-4">Decision 2: No Privileged Core—This Is a Microkernel Design, Not a Modular Product</h2>
+<p>The key declaration from <a href="http://architecture.md" target="_blank" rel="noopener noreferrer">architecture.md</a>:</p>
+<blockquote>
+<p>"Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so every part is replaceable from configuration. <strong>There is no privileged core to patch.</strong>"</p>
+</blockquote>
+<p>"No privileged core"—in most "extensible architectures," the core loop (agent loop) is hardcoded, and plugins can only extend the periphery. DSH makes the agent loop itself a plugin.</p>
+<p>The mermaid diagram in <code>composition.md</code> lists all <strong>78 plugin lines</strong> in the base bundle (note: some media cite "100+ built-in plugins"—likely a count that includes plugin lines added by preset layers beyond the base; our number is anchored to the base composition source). Every capability—LLM calls, bash execution, session persistence, approval policies, filesystem—is a replaceable plugin. No capability is hardcoded into the core.</p>
+<p><strong>What does this decision imply?</strong> DSH's design is closer to a microkernel operating system than an "extensible coding agent." In a microkernel, process scheduling, memory management, and filesystem are all replaceable services outside the kernel. DSH applies the same principle to the Agent domain: tool registry, model adapter, session storage are all "user-space services." The kernel only manages plugin lifecycles.</p>
+<hr />
+<h2 id="article-section-5">Decision 3: Three-Plane Separation—Multi-Tenancy as Day-One Design Foundation</h2>
+<p>This isn't "multi-session support added later." The separation of Host / Agent Preset / Client into three planes is DSH's foundation.</p>
+<p><strong>Host Plane</strong> owns process-level singletons—<code>ctx.tools</code> (tool registry), <code>ctx.llm</code> (model adapter), <code>ctx.sessions</code> (session storage), <code>ctx.fs</code> (filesystem), <code>ctx.sandbox</code> (sandbox backend). These are "kernel services."</p>
+<p><strong>Agent Preset Plane</strong> owns per-session tool instances and prompt sections. Each preset is a <code>cordis.yml</code>, mounted at session creation. <code>isolate: true</code> creates an entry-local realm—when multiple sessions coexist in the same process, their respective compaction, workflow, and terminal instances are fully isolated.</p>
+<p><strong>Client Plane</strong> injects React components into the browser UI via <code>ctx.slots.inject()</code>.</p>
+<p>The dual-aggregate TypeScript compilation (<code>tsconfig.host.json</code> and <code>tsconfig.client.json</code>) isn't an architectural preference—it's a language-level constraint. The Host and Client sides declaration-merge the same <code>Context</code> interface but register different services; placing them in the same program would cause key conflicts.</p>
+<p><strong>What does this decision imply?</strong> Multi-tenancy isn't a feature; it's a design premise. Multiple sessions within the same process each hold private tool sets, prompts, and state—this isn't "a single-user tool with multi-session support added on," but "designed as a multi-tenant runtime from the start."</p>
+<hr />
+<h2 id="article-section-6">Decision 4: Agent Lifecycle Is an Event Stream, Not a Function Call</h2>
+<p>This is the key to understanding DSH—the agent isn't a linear program that "calls a model then executes tools." It's an <strong>event-driven state machine</strong>.</p>
+<h3 id="article-section-7">Complete Lifecycle</h3>
+<p><strong>Boot</strong>: Profile composes the plugin tree. This isn't "loading a config file"—it's stacking patch layers: bundle → profile → home → CLI overlay—each layer can replace any line or insert new ones. <code>FiberState.boot()</code> mounts the final plugin tree. The same DSH installation with different profiles produces completely different runtimes.</p>
+<p><strong>Input</strong>: All input enters the same inbox. User messages are "wakeup-type" (trigger immediately); context injected via <code>agent.inject()</code> is "queued-type" (waits for the next wakeup message to be claimed). This prevents injected context from triggering uncontrollable model requests.</p>
+<p><strong>Turn Flow</strong>—one Turn is the complete cycle of processing a single user input:</p>
+<pre><code>turn/start
+  claim input + queued messages
+  assemble prompt sections + tool schemas
+  → agent/pre-step                reject | enter(messages)
+     step/start
+     derive model history from log
+     agent/request → llm/stream → assistant/chunk* → assistant/message
+     tool/call* → tools/pre-execute → tools/execute → tools/post-execute → tool/result*
+     step/end
+     more tools owed or new input → next step
+  → agent/turn-stopping
+turn/end
+</code></pre>
+<p>Six phases, each with extension points:</p>
+<p><strong><code>agent/pre-step</code></strong> is the most important valve—a waterfall event where multiple listeners chain together and can rewrite what the model sees or directly reject execution. Even when rejected, a durable turn is still recorded—permanent evidence that "the agent attempted but was blocked."</p>
+<p><strong>The tool execution pipeline</strong> is a three-stage waterfall: <code>pre-execute</code> (approval/permissions) → <code>execute</code> (actual run) → <code>post-execute</code> (redaction/truncation). Any listener can block execution.</p>
+<p><strong>Multi-step chaining</strong>: After a step ends, if the model still owes tool calls or new input has arrived in the inbox, the driver claims the next step. A "conversation round" from the user's perspective might contain 5-10 internal steps.</p>
+<h3 id="article-section-8">Three Event Types</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Behavior</th>
+<th>Persisted</th>
+<th>Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Waterfall</strong></td>
+<td>Listeners must call <code>next()</code>; failure to do so halts the chain</td>
+<td>No</td>
+<td><code>agent/pre-step</code>, <code>tools/*</code></td>
+</tr>
+<tr>
+<td><strong>Serial</strong></td>
+<td>Executed in order</td>
+<td>No</td>
+<td><code>agent/turn-stopping</code></td>
+</tr>
+<tr>
+<td><strong>Durable</strong></td>
+<td>Appended to session log</td>
+<td>Yes</td>
+<td><code>turn/*</code>, <code>assistant/*</code>, <code>tool/*</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>What does this decision imply?</strong> Policy, security, and audit aren't "shells bolted on the outside"—they're listeners on the event stream. You don't need to modify the agent loop to add an approval policy—you register a <code>tools/pre-execute</code> listener. This is a thorough separation of policy from mechanism.</p>
+<hr />
+<h2 id="article-section-9">Decision 5: Session Log as the Single Source of Truth—Financial-Grade Event Sourcing</h2>
+<p>DSH sessions aren't "conversation histories." They're <strong>append-only event logs</strong>.</p>
+<p>The core invariant:</p>
+<blockquote>
+<p>"Model-visible means logged. Anything that reaches a model request must be reconstructable from the log, and a runtime invariant asserts it."</p>
+</blockquote>
+<p>This isn't a convention—there's a runtime assertion enforcing it. Any input reaching the model must be reconstructable from the log. Adding a new model-visible input requires adding a new SessionEvent type.</p>
+<p><code>deriveMessages()</code> is a projection function—it derives the model-visible message sequence from the raw event stream. The same log serves many consumers at once: model context, UI rendering, JSONL persistence, OpenTelemetry telemetry, deterministic replay (including streaming chunks), and fork/resume.</p>
+<p>Event versioning uses a fail-loud strategy: unrecognized event types are rejected by default unless explicitly marked <code>ignorable: true</code>.</p>
+<p><strong>What does this decision imply?</strong> This is Jane Street-style financial systems thinking—the transaction log is the single source of truth; all views (positions, P&amp;L, audit) are projections. DSH applies the same principle to the Agent domain. Fork, resume, replay, and audit all come naturally, requiring no special persistence logic.</p>
+<p>The architecture diagram illustrates this directly:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/deepseek-harness-architecture-analysis/en-fig1-arch-overview.png" alt="DSH Three-Plane Architecture and Turn Flow" loading="lazy" decoding="async" width="2544" height="1764" srcset="/media/articles/deepseek-harness-architecture-analysis/image.locsic-20245b2b5b93cbc9-640.webp 640w, /media/articles/deepseek-harness-architecture-analysis/image.locsic-20245b2b5b93cbc9-960.webp 960w, /media/articles/deepseek-harness-architecture-analysis/image.locsic-20245b2b5b93cbc9-1440.webp 1440w, /media/articles/deepseek-harness-architecture-analysis/en-fig1-arch-overview.png 2544w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>DSH Three-Plane Architecture and Turn Flow</figcaption></figure>
+<hr />
+<h2 id="article-section-10">Decision 6: Four Presets Reveal the Product Roadmap</h2>
+<p>DSH isn't "one product." The four presets form a <strong>capability spectrum</strong>.</p>
+<p><strong>Minimal</strong>: Two tools (bash + str_replace_editor), persona exclusively owns the system prompt (<code>complete: true</code>), runtime context disabled. Purpose-built for benchmarks—DeepSeek's official V4-Flash release notes (July 31, 2026) state that the Terminal Bench 2.1 score of 82.7 was obtained "using DeepSeek Harness minimal mode (to be released) as the framework," i.e., on this preset (the repo's <a href="http://BENCHMARK.md" target="_blank" rel="noopener noreferrer">BENCHMARK.md</a> documents only the methodology, not the scores).</p>
+<p><strong>Standard</strong>: Full coding agent. bash/pwsh, filesystem, background tasks, skill system, sub-agents (spawn/fork), workflows, plan mode, context compaction, goal system, web search.</p>
+<p><strong>Code</strong>: Superset of Standard. Instead of calling tools one by one, the model writes TypeScript programs executed in one shot (<code>run_code</code>). Five tool round-trips compressed into one.</p>
+<p><strong>Cordis</strong>: <strong>The agent edits its own runtime.</strong> The cordis preset's declaration:</p>
+<blockquote>
+<p>"It exists so a person can ask an agent to author another agent."</p>
+<p>"TRUST: <code>cordis_mount</code> evaluates model-written JavaScript against the live runtime... Treat a session on this preset as shell access."</p>
+</blockquote>
+<p>The agent can read the current plugin tree, mount temporary JavaScript into the live runtime, and write new <code>cordis.yml</code> files as presets for other sessions. This isn't a future plan—it's implemented in v0.1.</p>
+<p><strong>What do these four presets imply?</strong> They're not "four feature tiers." They're a progressive spectrum from sandbox to metaprogramming. Minimal is "locked-down tools." Cordis is "tools that can rewrite themselves." Among the mainstream Harnesses we reviewed (Claude Code, Codex, Cursor), we have yet to see a public capability equivalent to the cordis preset.</p>
+<h3 id="article-section-11">But the Cordis Preset ≠ Harness Self-Evolution</h3>
+<p>This is where we need to apply the brakes. The "self-modification" capability showcased by the cordis preset is genuinely impressive, but equating it with "Harness self-evolution" conflates two distinct layers.</p>
+<p>Three layers of evolutionary capability, clearly distinguished:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Capability</th>
+<th>DSH v0.1 Status</th>
+<th>Source Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Human-directed change</strong></td>
+<td>User instructs agent to edit cordis.yml</td>
+<td>✅ Implemented</td>
+<td>cordis preset + <code>dsh-tool-cordis</code></td>
+</tr>
+<tr>
+<td><strong>Agent self-directed change</strong></td>
+<td>Agent decides which plugins to mount on its own</td>
+<td>⚠️ Partially implemented</td>
+<td><code>self-modification/</code> package exists, but <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> only describes "inspects/mounts its own plugins"—no decision logic</td>
+</tr>
+<tr>
+<td><strong>System learning from patterns</strong></td>
+<td>Harness automatically analyzes execution history, optimizes toolchains, generates new skills</td>
+<td>❌ Does not exist</td>
+<td>grep for <code>auto.*learn</code> / <code>feedback.*loop</code> / <code>pattern.*recogn</code> / <code>reinforce</code> across source code returns zero results</td>
+</tr>
+</tbody>
+</table></div>
+<p>The critical gap is here: DSH has Event Sourcing (complete execution history), Telemetry (OpenTelemetry export), and a Plugin System (mutable mechanism)—together, these form the <strong>raw materials</strong> for self-evolution, but they lack a learning <strong>consumer</strong>.</p>
+<p>The session log records every tool call, every model request, every error and recovery. These event streams are read by seven classes of consumers—six at runtime (session resume, fork, transcript, telemetry, title generation, statistics), plus one at test time (snapshot replay). But there is no eighth consumer: <strong>no component that extracts patterns from history</strong>. No component that tallies "this user's bash commands are 80% git operations; we should pre-load a git skill." No component that discovers "this toolchain takes three steps every time to complete a file search; we should merge it into one."</p>
+<p>In other words, DSH's architecture <strong>leaves all necessary interfaces open for Harness self-evolution</strong>—event streams, plugin hot-reloading, skill system, context injection—but v0.1 doesn't implement the feedback loop. It's like a city that built the power plant and the transmission grid but hasn't connected any appliances.</p>
+<p>This is an important judgment boundary:</p>
+<ul>
+<li>If DeepSeek plans to close this loop in subsequent versions—say, a plugin that analyzes session logs and auto-generates skills—then DSH's architectural foundation is correct</li>
+<li>If they don't plan to—then the cordis preset is merely "a fancy UI for manually editing config," not true Harness evolution</li>
+</ul>
+<p>The source code doesn't give a definitive answer. But there's an indirect signal: <code>self-modification/</code> exists as an independent package group (peer to <code>core/</code> and <code>llm/</code>), indicating the DSH team treats self-modification as a first-order capability domain, not an appendage of a preset. This package currently has only "inspects/mounts" capability, but its position implies greater ambition.</p>
+<hr />
+<h2 id="article-section-12">Decision 7: Competitors Aren't Threats—They're Plugins</h2>
+<p>The most unexpected finding in <code>standard/agent.cordis.yml</code>:</p>
+<pre><code class="language-yaml">- id: tool-subagent-codex
+  name: '@deepseek-ai/dsh-tool-subagent'
+  disabled: true
+  config:
+    provider: codex
+
+- id: tool-subagent-claude-code
+  name: '@deepseek-ai/dsh-tool-subagent'
+  disabled: true
+  config:
+    provider: claude-code
+</code></pre>
+<p>DSH ships <strong>OpenAI Codex and Anthropic Claude Code as built-in sub-agent providers</strong>, disabled by default. Once enabled in a user's preset, DeepSeek V4 can act as the lead orchestrator, delegating subtasks to GPT-5.5 or Claude Opus for execution.</p>
+<p>CI configuration further confirms: <code>.github/workflows/pi-ai-provider-e2e.yml</code> tests GPT-5.5 (Azure OpenAI) and Claude Opus 4.8 (Anthropic) via the <code>llm-pi-ai</code> adapter. Media reports claim "supporting nearly 40 model providers" (not independently verified); if true, the most likely path is llm-pi-ai—in our obtained source code, the packages/ directory is incomplete, and we couldn't verify the full provider list file by file.</p>
+<p><strong>What does this decision imply?</strong> DSH doesn't position itself as a competitor to Claude Code. It positions itself as Claude Code's <strong>orchestration layer</strong>. Competitor models aren't threats—they're pluggable components in DSH's toolchain. This posture completely contradicts the "model-bound" framing.</p>
+<hr />
+<h2 id="article-section-13">Decision 8: 100% Coverage + ts type-equiv—Infrastructure-Grade Engineering Discipline</h2>
+<p>From <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>:</p>
+<blockquote>
+<p>"<code>test:coverage</code>, not <code>test</code>, is the CI coverage gate."</p>
+</blockquote>
+<p>Per-file 100% on <code>packages/*/*/src</code>. This isn't a goal; it's a gate (note: <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> declares the project is in pre-release with <code>SESSION_FORMAT_VERSION = 0 with no compatibility promise</code>; this 100% gate may be an extreme pre-release standard).</p>
+<p><code>ts type-equiv</code> is a mechanism unique to DSH: type declarations pasted in documentation are marked with <code>```ts type-equiv</code>, and the <code>verify-type-equiv</code> gate extracts declarations from source code and runs them through a TypeScript parser to assert documentation matches source. <strong>Source types change, the documentation gate fails.</strong></p>
+<p>package.json contains over 40 <code>verify-*</code> / <code>gen-*</code> scripts—ranging from Markdown line-ending checks to runtime closure verification to Cordis config directory validation. <code>knip --treat-config-hints-as-errors</code>—even configuration hints are treated as errors.</p>
+<p>Every non-trivial change must include an Agent Note (design decision record) in the same PR.</p>
+<p>According to public records (cross-verified across multiple sources), Cui Tianyi worked at Jane Street for nine years. This engineering discipline carries clear financial-system DNA—high-frequency trading systems don't run full regressions locally, but CI runs full coverage every time. Locally, you run only the relevant checks (<a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>: "Never default to the full suite"); CI handles comprehensive coverage.</p>
+<p><strong>What does this decision imply?</strong> These aren't startup-level quality standards. If DSH only wanted to build a coding agent MVP, it wouldn't need 40 verify gates and ts type-equiv. This level of engineering discipline is only worthwhile when you're building <strong>infrastructure that others will depend on</strong>.</p>
+<hr />
+<h2 id="article-section-14">Decision 9: MIT License—Competing for Standard, Not Market</h2>
+<p>DSH chose MIT—the most permissive open-source license. It allows commercial use, modification, and re-licensing, requiring only that the copyright notice be retained.</p>
+<p>Compared to Claude Code (closed-source commercial product) and Codex (closed-source API service), MIT open source is a radical choice.</p>
+<p><strong>What does this decision imply?</strong> MIT maximizes community adoption. Enterprises can deploy and modify internally; cloud providers can offer hosted services; competitors can draw architectural inspiration. DSH is betting that: <strong>competition at the Harness layer isn't product competition—it's standard competition</strong>. Whoever controls the open-source standard controls the distribution channel between developers and models.</p>
+<hr />
+<h2 id="article-section-15">Nine Decisions Point to the Same Judgment</h2>
+<p>Connect the nine decisions:</p>
+<ol>
+<li>Investing in a programming paradigm → Not building a product, building infrastructure</li>
+<li>No privileged core → Microkernel, not modular product</li>
+<li>Three-plane separation → Multi-tenancy as design premise</li>
+<li>Event-driven lifecycle → Thorough separation of policy from mechanism</li>
+<li>Event Sourcing → Financial-system-grade state management</li>
+<li>Four-mode spectrum → Complete spectrum from sandbox to metaprogramming</li>
+<li>Competitors as plugins → Not competing, orchestrating</li>
+<li>Infrastructure-grade engineering discipline → Preparing for others to depend on it</li>
+<li>MIT license → Competing for standard, not market</li>
+</ol>
+<p><strong>DSH isn't building "China's Claude Code." It's building the operating system layer for Agents.</strong></p>
+<p>But this operating system currently only executes—it doesn't learn. The architecture provides every interface needed for evolution—event streams, plugin hot-reloading, skill system—but the feedback loop is empty. The session log records everything, yet no component learns from it.</p>
+<p>If DeepSeek closes this loop in subsequent versions—a plugin that automatically extracts patterns from execution history, generates skills, and optimizes toolchains—then DSH won't just be an Agent operating system. It'll be the first <strong>Agent operating system that grows</strong>.</p>
+<p>If they don't—then "everything is a plugin" and the cordis preset's self-modification capability will ultimately be just a very good manual configuration system.</p>
+<hr />
+<h2 id="article-section-16">Risks</h2>
+<p><strong>First: Long-term technical debt from the Cordis base.</strong> A vendored fork means every upstream update requires a manual merge. As DSH and Cordis each evolve independently, the diff will only grow.</p>
+<p><strong>Second: Security surface of the cordis preset.</strong> <code>cordis_mount</code> executes model-written JavaScript—equivalent to shell access. v0.1's candor is commendable, but production environments need sandboxing.</p>
+<p><strong>Third: Contributor barrier.</strong> ts type-equiv, 40+ verify gates, 100% coverage—the entry barrier for external contributors is non-trivial. MIT lowers the legal barrier, but engineering gates raise the technical barrier.</p>
+<p><strong>Fourth: The distance from v0.1 to v1.0.</strong> Architectural design can lead, but plugin ecosystem, community adoption, cross-platform stability, and production-grade reliability—each requires time. Many of the 78 plugin lines are still iterating rapidly (<a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>: "THERE WILL BE COMPATIBILITY-BREAKING CHANGES").</p>
+<hr />
+<h2 id="article-section-17">Data Sources</h2>
+<ul>
+<li>Analysis baseline: deepseek-harness @ 47f9438 (main branch, anchored 2026-08-13; re-verified with zero drift on 2026-08-17)</li>
+<li>DeepSeek Harness repository source code v0.1 developer preview (<a href="http://github.com/deepseek-ai/deepseek-harness" target="_blank" rel="noopener noreferrer">github.com/deepseek-ai/deepseek-harness</a>)</li>
+<li><a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> (monorepo structure, engineering discipline, CI standards)</li>
+<li>docs/architecture.md (architecture design document, obtained via GitHub raw)</li>
+<li>docs/development.md (development guide, TypeScript dual-aggregate design)</li>
+<li>apps/cli/composition.md (base composition plugin diagram)</li>
+<li>apps/cli/config/agent-presets/ (complete YAML for 4 presets)</li>
+<li>.github/workflows/ (CI configuration, including pi-ai-provider-e2e)</li>
+<li>package.json (monorepo workspace, scripts)</li>
+</ul>
+<blockquote>
+<p>Constraint statement: This article is based on the DSH v0.1 developer preview repository's complete apps/ directory source code, <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>, docs/architecture.md (obtained via GitHub raw), docs/development.md, <a href="http://composition.md" target="_blank" rel="noopener noreferrer">composition.md</a>, complete YAML for all 4 agent presets, CI configuration, and package.json. The packages/ directory was not fully obtained due to tarball truncation; some conclusions involving packages/ are inferred from the <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a> package list and <a href="http://composition.md" target="_blank" rel="noopener noreferrer">composition.md</a> plugin lines. All paragraphs quoting <a href="http://architecture.md" target="_blank" rel="noopener noreferrer">architecture.md</a> verbatim originate from the file obtained via GitHub raw and could not be verified word-by-word in the local repository.</p>
+</blockquote>
+<p>This article does not constitute investment advice. Analysis date: 2026-08-13.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/deepseek-harness-architecture-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/deepseek-harness-architecture-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code&quot;, Locsic, 2026-08-13, https://locsic.com/thinking/deepseek-harness-architecture-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;DeepSeek Harness Architecture Design Analysis: When &#039;Everything Is a Plugin&#039; Goes from Slogan to Source Code&quot;, Locsic, 2026-08-13, https://locsic.com/thinking/deepseek-harness-architecture-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/mcp-2026-spec-major-revision/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>49 min read</span></span>
+                <strong>MCP Protocol 2026-07-28 Major Revision: From Tool-Calling Protocol to Infrastructure</strong>
+                <em>On July 28, 2026, MCP published its largest specification revision since inception. Statelessness, MRTR, Tasks extension, and formal extension system collectively push MCP from a developer-facing tool-calling protocol toward enterprise-grade production infrastructure.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/deepseek-harness-composability-first/">
+                <span class="related-card-meta"><time datetime="2026-08-18">2026-08-18</time><span>55 min read</span></span>
+                <strong>Laws Before Code: DeepSeek Harness and Composability-First Design</strong>
+                <em>A theory-first distillation of composability: one meta-constraint, eight dimensions, twelve design theses, five families of portable laws. DSH does not shrink the composition space; it algebrizes every composition dimension. Most teams need not fork—the laws transplant wholesale, and this piece provides the harvest list and a three-way decision tree.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/meta-muse-code-runtime/">
+                <span class="related-card-meta"><time datetime="2026-08-07">2026-08-07</time><span>28 min read</span></span>
+                <strong>When Agents Learn to Remember: Meta Muse Code&#039;s Runtime Philosophy</strong>
+                <em>Meta releases Muse Code, its first AI coding agent. Performance isn&#039;t the strongest, but three runtime architecture choices — persistent background agents, event-log-driven crash recovery, and trading developer data for radical price cuts — point to agent execution environment competition entering the runtime layer.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/glm53-post-training-scaling/"><span>Newer</span><strong>A Generational Upgrade Without a New Engine: GLM-5.3 and the Second Half of Post-Training</strong></a><a href="/thinking/deepseek-harness-china-agent-landscape/"><span>Older</span><strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>DeepSeek Harness Architecture Design Analysis: When &quot;Everything Is a Plugin&quot; Goes from Slogan to Source Code</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Prologue: What We Missed</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Decision 1: Vendored Cordis Fork—Betting on a Programming Paradigm, Not a Framework</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Decision 2: No Privileged Core—This Is a Microkernel Design, Not a Modular Product</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Decision 3: Three-Plane Separation—Multi-Tenancy as Day-One Design Foundation</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Decision 4: Agent Lifecycle Is an Event Stream, Not a Function Call</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Complete Lifecycle</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Three Event Types</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Decision 5: Session Log as the Single Source of Truth—Financial-Grade Event Sourcing</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Decision 6: Four Presets Reveal the Product Roadmap</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>But the Cordis Preset ≠ Harness Self-Evolution</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Decision 7: Competitors Aren&#039;t Threats—They&#039;re Plugins</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Decision 8: 100% Coverage + ts type-equiv—Infrastructure-Grade Engineering Discipline</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Decision 9: MIT License—Competing for Standard, Not Market</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Nine Decisions Point to the Same Judgment</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Risks</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Data Sources</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-17</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>同样的 API，为什么还不能直接替换？ — Locsic</title>
+  <meta name="description" content="API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="同样的 API，为什么还不能直接替换？ — Locsic" />
+  <meta property="og:description" content="API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-02-api-layout-shapes/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="同样的 API，为什么还不能直接替换？ — Locsic" />
+  <meta name="twitter:description" content="API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-02-api-layout-shapes/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/"},"headline":"同样的 API，为什么还不能直接替换？","description":"API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。","image":["https://locsic.com/media/articles/dsa-02-api-layout-shapes/cover-site.png","https://locsic.com/media/articles/dsa-02-api-layout-shapes/fig1-swap-cost.png","https://locsic.com/media/articles/dsa-02-api-layout-shapes/fig2-shape.png"],"inLanguage":"zh-CN","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://github.com/deepseek-ai/DeepGEMM-Ascend"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/","datePublished":"2026-10-08T09:30:31.356Z","dateModified":"2026-10-08T15:25:54.253Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"同样的 API，为什么还不能直接替换？","item":"https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/dsa-02-api-layout-shapes/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-02-api-layout-shapes/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-02-api-layout-shapes/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">同样的 API，为什么还不能直接替换？</h1>
+        <p class="detail-summary js-detail-summary">API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。本文还构造了一个反例：内核耗时降低 30%，整段路径反而慢了 5%。评估应该比较能直接交给下游的结果。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>思考</span><span>29 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="ebfe0c16a4d00cc09d0403637e02ececda7f57ae58e06cfdddeeb47a6cc2d596"><figure class="detail-cover"><img src="/media/articles/dsa-02-api-layout-shapes/cover-site.png" alt="同样的 API，为什么还不能直接替换？" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-579d1c065f93802b-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-579d1c065f93802b-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-579d1c065f93802b-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">——从 DeepGEMM 看数据布局、矩阵形状与性能边界</h2>
+<blockquote>
+<p><strong>摘要</strong>：API 兼容减少的是调用层的改造量。接入成本由数据布局决定，性能收益由真实的矩阵形状决定，这三件事要分开评估。昇腾上的 UE8M0 缩放因子两两打包进 int16，数学等价的计算因此要换一种存放方式。同一组 N、K 下，M=128 和 M=4096 的吞吐分别是 549 和 861 TFLOPS。本文还构造了一个反例：内核耗时降低 30%，整段路径反而慢了 5%。评估应该比较能直接交给下游的结果。</p>
+</blockquote>
+<p>上一篇的结论是：迁移就是重新安排计算、数据和资源之间的关系。本篇再往下走一层，只讨论一个问题：一个矩阵乘法库声称「API 兼容」时，替换的真实成本在哪里？要回答它，得顺着接口一路往下看：数据在内存里怎样排列，矩阵以什么形状进入内核，内核又靠什么让硬件满负荷运转。</p>
+<p>「API 兼容」当然有价值，但要先弄清兼容的是哪一层。函数名和参数位置相同，说明调用代码有可能保留下来。它并不保证张量内部的数据排列、量化缩放因子和执行成本也相同。DeepGEMM-Ascend 正好是一个能把这件事讲透的例子。</p>
+<hr />
+<h3 id="article-section-2">一、兼容的是哪一层：缩放因子在内存里的排布</h3>
+<p>DeepGEMM-Ascend 的 README 写明，昇腾上的缩放因子格式与 NVIDIA 版本不同：沿 K 维每两个 UE8M0 缩放因子打包进一个 int16，并按 MN-major 顺序存储，以获得最佳硬件效率。仓库同时提供了布局转换工具（<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>）。</p>
+<p><strong>先约定记号。</strong> 本文把矩阵乘写作 A(M×K) × B(K×N) = C(M×N)：</p>
+<ul>
+<li><strong>M、N</strong> 是输出 C 的行数和列数。缩放因子正是按 MN 方向组织的：A 的因子按行，B 的因子按列。</li>
+<li><strong>K</strong> 是相乘后沿其求和的收缩维度。沿 K 方向每 32 个元素对应一个缩放因子。</li>
+<li><strong>UE8M0</strong> 是只用 8 位存储指数的因子格式。「两两打包」是指 K 维上相邻的两个 8 位因子共用一个 16 位字。</li>
+</ul>
+<p><strong>「MN-major」并不是「K 方向连续」，而是恰好相反。</strong> 以 A 的因子为例（B 同理，只是轴换成 N）：设 MN=2（两行 a、b），K=128，每 32 个 K 元素一个因子，那么两行各有四个因子 a0…a3 和 b0…b3。两两打包后每行剩下两个 int16，排成 2×2 的布局，MN 轴步长为 1，K 对轴步长为 2：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>K 对 0（k0–63）</th>
+<th>K 对 1（k64–127）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>行 a</td>
+<td>(a0, a1)</td>
+<td>(a2, a3)</td>
+</tr>
+<tr>
+<td>行 b</td>
+<td>(b0, b1)</td>
+<td>(b2, b3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>内存中的顺序是 (a0,a1)、(b0,b1)、(a2,a3)、(b2,b3)。也就是说，同一 K 位置上两行的因子对相邻存放。如果沿 K 方向读取同一行，比如 a 行从 (a0,a1) 读到 (a2,a3)，每读下一对都要跳过中间其他行的因子对，同一行相邻的 K 因子对在内存里并不连续。这和「每行的因子对连续存放」的方式正好相反。数学对象是同一个，存放顺序有两种，各自适合按不同顺序读取数据的内核。</p>
+<p><strong>于是，接口兼容的背后多出了一个实实在在的步骤。</strong> 上游量化算子输出的布局，可能与内核要求的布局不一致。但转换并非每次都会发生：布局工具会先检查现有布局是否已满足要求，满足就直接复用。转换发生在什么时候，决定了这笔开销记在哪里：</p>
+<ul>
+<li><strong>固定权重</strong>只需在加载阶段转换一次，计入启动成本；</li>
+<li><strong>每层生成的激活</strong>如果需要转换，就计入每个请求的运行时间。</li>
+</ul>
+<p>仓库提供 <code>transform_sf_into_required_layout</code> 工具，就是把这笔开销明确交给使用者来决定。</p>
+<p><strong>由此可以构造一个纯假设的替换算例</strong>，说明评估时容易踩的坑：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>原实现</th>
+<th>新实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMM 本身</td>
+<td>100 微秒</td>
+<td>70 微秒</td>
+</tr>
+<tr>
+<td>新增布局转换</td>
+<td>0</td>
+<td>20 微秒</td>
+</tr>
+<tr>
+<td>新增同步</td>
+<td>0</td>
+<td>15 微秒</td>
+</tr>
+<tr>
+<td><strong>合计</strong></td>
+<td><strong>100 微秒</strong></td>
+<td><strong>105 微秒</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>新 GEMM 本身的耗时降低了 30%，但算上转换和同步，这段执行路径反而慢了 5%。这并不说明内核优化没有价值，而是说明评估对象选错了：<strong>应该比较能直接交给下游的结果，而不是只看中间那次矩阵乘法。</strong> 上表是本文构造的反例，不是任何实测数据，目的是把「兼容之后还要算哪些账」摆到台面上。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-02-api-layout-shapes/fig1-swap-cost.png" alt="图 1 兼容的真实成本：新 GEMM 耗时降低 30%，但计入布局转换与同步后，这段执行路径反而慢了 5%（本文构造的反例）" loading="lazy" decoding="async" width="2550" height="1045" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-c22371af346ffbcd-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-c22371af346ffbcd-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-c22371af346ffbcd-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/fig1-swap-cost.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1 兼容的真实成本：新 GEMM 耗时降低 30%，但计入布局转换与同步后，这段执行路径反而慢了 5%（本文构造的反例）</figcaption></figure>
+<hr />
+<h3 id="article-section-3">二、矩阵形状：从公式到一次真实计算</h3>
+<p>DeepGEMM-Ascend 公开的 FP8 推理基准覆盖七组 (N, K) 形状和两个 M 档位。测试条件为 Ascend 950DT、CANN 9.2.0、冷 L2，计时工具为 bench_msprof（<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>）。以 N=7168、K=16384 这一档为例：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">M</th>
+<th style="text-align:right">延迟</th>
+<th style="text-align:right">计算吞吐</th>
+<th style="text-align:right">访存带宽</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">54.8 微秒</td>
+<td style="text-align:right">549 TFLOPS</td>
+<td style="text-align:right">2456 GB/s</td>
+</tr>
+<tr>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">1117.6 微秒</td>
+<td style="text-align:right">861 TFLOPS</td>
+<td style="text-align:right">186 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>读这张表时，有两种直觉容易出错：</p>
+<ul>
+<li>不能因为第二行耗时更长，就说它效率更低。它处理的矩阵更大。</li>
+<li>也不能因为它吞吐更高，就以为所有请求都能拿到 861 TFLOPS。两行对应的是不同形状，服务中实际出现什么形状，由批量规模和路由决定。</li>
+</ul>
+<p>表中最有信息量的是访存带宽一列：M=128 时高达 2456 GB/s，M=4096 时只有 186 GB/s。这不是实现退步，而是形状改变了计算量与数据搬运量之间的比例。</p>
+<p><strong>用一个理想模型可以把这件事算清楚。</strong> 先写下假设和公式。对于 C(M×N) = A(M×K) × B(K×N)：</p>
+<ul>
+<li>计算量约为 F = 2MNK；</li>
+<li>假设每个输入元素只读一次、输出只写一次，FP8 输入每个元素 1 byte，BF16 输出每个元素 2 bytes，则最低数据量为 D = MK×1 + KN×1 + MN×2；</li>
+<li>理想算术强度为 I = F/D。</li>
+</ul>
+<p><strong>代入 M=128：</strong> F ≈ 3.01 × 10¹⁰ FLOP，D ≈ 121.4 MB，I ≈ 248 FLOP/byte。权重 B 的 KN 个字节只由 128 行分摊，每搬运一个字节只能支撑约 250 次运算。按这个模型，要让该形状跑满官方 865 TFLOPS 的计算上限，需要约 3.5 TB/s 的持续带宽。</p>
+<p><strong>代入 M=4096：</strong> D ≈ 243.3 MB，I ≈ 3954 FLOP/byte。同一块权重由 4096 行分摊，跑满算力只需约 0.22 TB/s。官方实测为 861 TFLOPS，达到 865 TFLOPS 硬件上限的 99.5%。</p>
+<p>两行数字的差距由此得到解释：M 变大，摊薄的是权重读取。</p>
+<p><strong>还有一条读表时的限制。</strong> 要判断 M=128 这一档实际受限于哪种资源，不能直接用表里的 2456 GB/s。它和吞吐出自同一次测量，官方的统计方式是用张量字节量除以同一个持续时间，因此不能反过来当作独立的带宽上限。顺带一个提醒：用本文的 D 除以官方延迟，会发现两个方向都有偏差——M=128 算出约 2215 GB/s、官方 2456；M=4096 算出约 218 GB/s、官方 186。官方的字节统计口径（是否计入缩放因子、按什么输出精度计）与本文 D 的假设不完全一致，README 未公开细节；官方 GB/s 只用来提示同源的统计量，模型 D 只用来解释形状趋势，两者不互换。性能数字从哪里来，和瓶颈依据什么判断，是两件不同的事。</p>
+<p>这也是为什么看到「接近峰值」时，一定要连同形状一起问。拿到任何一个 TFLOPS 数字，先看它的 M 是多少，再看自己服务里的 M 怎样分布，才能知道实际能落在哪个区间。比较基准时，还要核对表中隐含的条件：</p>
+<ul>
+<li><strong>数据类型</strong>：表格分 FP4×FP4、FP8×FP4、FP8×FP8 和 BF16；</li>
+<li><strong>缓存状态</strong>：冷 L2；</li>
+<li><strong>工具与软件版本</strong>。</li>
+</ul>
+<p>换成热缓存或不同精度，同一形状的带宽和吞吐都会变化。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-02-api-layout-shapes/fig2-shape.png" alt="图 2 M=128 与 M=4096 的算术强度对比：同一块权重 B 读取一次，分别供 128 行和 4096 行计算使用，吞吐为 549 和 861 TFLOPS（官方数据）" loading="lazy" decoding="async" width="2550" height="998" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-1d8bd86b43868b98-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-1d8bd86b43868b98-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-1d8bd86b43868b98-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/fig2-shape.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2 M=128 与 M=4096 的算术强度对比：同一块权重 B 读取一次，分别供 128 行和 4096 行计算使用，吞吐为 549 和 861 TFLOPS（官方数据）</figcaption></figure>
+<hr />
+<h3 id="article-section-4">三、分组矩阵乘：路由之后，形状由分布决定</h3>
+<p>到了 MoE 场景，矩阵形状的问题会被放大。设一个批次有 1024 个 token，每个 token 按路由规则选出 k 个专家，并向每个选中的专家发送一份副本。这样，专家侧收到的输入总行数是 token 数 × k，第 i 个专家分到的行数 m_i 就是它收到的副本数。</p>
+<p>用分布 (m_1, m_2, …, m_E) 描述专家计算，比只记「总共 1024 个 token」更有信息量。其中 E 是专家数，在 top-k 路由下 Σm_i = token 总数 × k（等式假设没有 token 被丢弃或因容量不足被截断）。总量相同的两个批次，行数可能集中在少数几个专家，也可能均匀分布到所有专家。</p>
+<p><strong>分组矩阵乘（M-Grouped GEMM）就是为这类输入设计的</strong>：每个专家的输入矩阵算作一组，多组合并成一次内核调用。官方基准表给出的是平均每组行数很大的两档：</p>
+<ul>
+<li>4 组，每组平均 8192 行；</li>
+<li>8 组，每组平均 4096 行。</li>
+</ul>
+<p>这两档的计算吞吐为 818–862 TFLOPS，访存带宽只有 98–180 GB/s。权重读取被大行数充分摊薄，最高一档已接近 865 TFLOPS 的计算上限。</p>
+<p>读这张表时要严格按表头理解。README 写明「M per group」指平均每组收到的 token 数。所以：</p>
+<ul>
+<li>平均行数很大，是基准配置的选择，不代表真实路由的分布；</li>
+<li>平均值还会掩盖组与组之间的不均衡；</li>
+<li>小而零碎的 m_i 会把形状推向算术强度低的一端。</li>
+</ul>
+<p>要判断某种分布实际受限于哪种资源，应先用第二节的模型，按实际行数估算计算量和搬运量，再对照独立的资源上限和实测数据。表中的 GB/s 与吞吐出自同一次测量，不能作为独立的带宽证据。最忙专家的 m_i 和等待结构，则要按第三篇的方法单独分析。</p>
+<p><strong>分布还牵涉到对齐。</strong> DeepEP 的 dispatch 有一个 <code>expert_alignment</code> 参数，README 的注释写明它要「匹配分组 GEMM 的 token 对齐」。DeepGEMM 一侧则提供了按连续布局设置组级 M/K 对齐的工具，同时给出理论上的最小对齐值。路由输出的分布、通信侧的填充对齐、内核的分组形状，是同一条执行路径上的三份契约。</p>
+<p>行数分布变碎，不仅会压低算术强度，还会让更多组的行数落到对齐粒度以下，从而增加填充。是否增加、增加多少，要按实际行数和对齐粒度计算。低算术强度和高填充，常常源于同一个零碎的行数分布。</p>
+<hr />
+<h3 id="article-section-5">四、再往下一层：MAD 抽象与内核流水</h3>
+<p>「为什么替换不能只换函数名」，最后一层答案在内核实现本身。README 把这个库定位为「对昇腾 MAD（矩阵乘加）原语的轻量抽象」。它封装了分形矩阵布局、对齐约束、地址计算和底层参数转换，让 GEMM 内核保持简洁；同时「广泛采用稀疏数据加载和基于协程的流水线」，以接近硬件极限（<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>）。</p>
+<p>这三处表述各对应一件具体的事：</p>
+<ul>
+<li><strong>分形布局</strong>是昇腾矩阵单元要求的数据组织方式。上层代码按行和列理解矩阵，硬件则按分形块读取数据。中间的重组又是一个「数学等价、内存形态不同」的例子，与第一节的缩放因子一样，只是这次由库在接口之下完成。</li>
+<li><strong>稀疏数据加载</strong>（sparse data loading，README 原词）是 README 点名的优化方向，但公开说明没有展开实现细节。第四篇会讲到「只搬运选中的数据」这一目标在注意力内核中的完整形态。两者是否用了同一种手法，本文不作断言。</li>
+<li><strong>协程流水</strong>是指内核内部把搬运和计算组织成可以交错执行的阶段。哪个阶段在等数据、哪个阶段在出结果，由软件流水来调度。这与第三篇中 dispatch/combine 在流层面的重叠是同一种思想，只是应用在不同粒度上。</li>
+</ul>
+<p>抽象层把这些复杂性都封装在库内部，带来两方面的结果：对内核作者来说，代码写得更少，调优更精确；对使用者来说，看不到布局重组，也就更容易误以为「API 相同就等于执行模型相同」。</p>
+<p>因此，库附带的周边工具值得当作一份适配清单来读：</p>
+<ul>
+<li>布局转换工具：处理第一节算的那笔账；</li>
+<li><code>set_num_sms</code>：控制内核可用的 AI Core 数（官方称 AI cores；接口名沿用了 NVIDIA 的 SM 说法）；</li>
+<li>确定性算法开关：README 没有说明实现机制；</li>
+<li>与 aclnn 参考实现的交叉验证测试：针对对应的 GEMM 接口，覆盖范围以测试代码为准，第五篇会展开。</li>
+</ul>
+<p>所以，<strong>API 兼容减少的是调用层的改造量；数据布局决定接入成本；真实矩阵形状决定性能收益；内核抽象决定「兼容」二字的真实含义。</strong> 把这四件事分开评估，替换决策才有依据。</p>
+<p>下一篇将离开单机视角，完整走一遍专家并行的往返：token 怎样分发，缓冲区怎样复用，等待藏在哪里。</p>
+<hr />
+<p><strong>资料与计算说明</strong>：本文依据 DeepGEMM-Ascend 的公开仓库撰写，资料核验截至 2026 年 10 月 7 日，并保存了固定版本的副本。正文引用的缩放因子格式、周边工具、MAD 抽象的表述和各张基准表均来自<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">官方 README</a>，属于官方成绩，测试条件为 Ascend 950DT、CANN 9.2.0、冷 L2、bench_msprof。第一节布局示例的参数与内存顺序，依据官方测试对输出实际 stride 的检查（提交 8491bbb4）；「先检查布局能否复用」依据 <code>csrc/apis/layout.hpp</code>。第一节末尾的替换反例（100/70/20/15 微秒）由本文构造。第二节的 D、I，以及「跑满 865 TFLOPS 所需持续带宽（约 3.5 / 0.22 TB/s）」，是本文按 FP8 输入、BF16 输出、每个元素只读写一次的假设计算的；官方 GB/s 的字节统计口径与本文 D 不完全一致（正文已注明两个方向的偏差），不作为独立的带宽上限使用。<code>expert_alignment</code> 需「匹配分组 GEMM 的 token 对齐」，出自 DeepEP README 的注释。本文没有做硬件实测。本文是「DeepSeek 昇腾开源系列」的第二篇。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《同样的 API，为什么还不能直接替换？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《同样的 API，为什么还不能直接替换？》，Locsic，2026-10-08，https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 分钟阅读</span></span>
+                <strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong>
+                <em>把迁移理解为「加载权重、跑通生成」，解释不了这批开源为什么存在。一次推理先组批，再逐层计算：层内先由索引器挑出上下文位置、稀疏注意力按索引读取 KV，再经路由、dispatch、分组 GEMM 和 combine 完成专家计算；API 兼容之外，缩放因子排布、内核流水与同步仍要针对昇腾重新适配。本文先算清两本账（每 token 激活 37B，全服务常驻 671B），划出可复用与必须重做的边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 分钟阅读</span></span>
+                <strong>MoE 为什么容易卡在通信上？</strong>
+                <em>衡量 MoE 通信，只看 GB/s 不够，四件事要分开测：带宽——官方五档从 EP8 到 EP128 单调下降；填充——本文构造算例中，对齐填充让处理槽位达到有效数据的三倍；负载——同步执行时，一个阶段的耗时取决于最晚完成的设备；重叠——收益取决于依赖结构与资源争用，要把设备执行流、通信流与主机侧发起等待放到同一条时间线上。四件事各自测清，同样的带宽才对应解释得通的端到端结果。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-06-throughput-vs-cost/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>27 分钟阅读</span></span>
+                <strong>吞吐提高 20%，为什么成本反而可能上升？</strong>
+                <em>比较性能的单位，不是设备每秒处理多少 Token，而是相同业务约束下每单位成本完成的有效工作。内核吞吐不等于服务容量：同一配置下 token 数 64→256，MegaMoE 吞吐 266→659 TFLOPS。本文构造的算例中，资源成本低 20%、原始吞吐高 20% 的方案，按有效产出算单位成本反而高约 5.6%，打平线约在达标占比 63.3%；一次性投入与周期性维护进入回收期计算。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/dsa-04-flashmla-supply-line/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>31 分钟阅读</span></span>
+                <strong>FlashMLA 为什么快？</strong>
+                <em>FlashMLA 官方公布的 410/360 TFLOPS，是各自声明负载条件下测得的稀疏注意力成绩。成绩背后是三类性质不同的安排：少算——稀疏选择减少每个查询要计算的注意力项；少搬——片上分块与累加，减少中间结果的显存往返；排紧——执行流水（64 头分组、1C2V、经 UB 中转的供给线）决定这些工作完成得多快。三类安排各有适用条件；换输入形状后，性能不能凭峰值利用率推断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/dsa-03-moe-communication/"><span>上一篇</span><strong>MoE 为什么容易卡在通信上？</strong></a><a href="/zh/thinking/dsa-01-what-migrating-means/"><span>下一篇</span><strong>DeepSeek 迁移昇腾，究竟在迁移什么？</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>——从 DeepGEMM 看数据布局、矩阵形状与性能边界</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、兼容的是哪一层：缩放因子在内存里的排布</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、矩阵形状：从公式到一次真实计算</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、分组矩阵乘：路由之后，形状由分布决定</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、再往下一层：MAD 抽象与内核流水</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

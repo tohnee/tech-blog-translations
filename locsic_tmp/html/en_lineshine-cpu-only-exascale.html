@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update) — Locsic</title>
+  <meta name="description" content="ISC 2026 confirms LineShine #1 in both TOP500 and HPCG. Top 500 stagnation. 64GB HBM unified. Chips and Cheese analysis." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update) — Locsic" />
+  <meta property="og:description" content="ISC 2026 confirms LineShine #1 in both TOP500 and HPCG. Top 500 stagnation. 64GB HBM unified. Chips and Cheese analysis." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/lineshine-cpu-only-exascale/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="HPC" />
+  <meta property="article:tag" content="supercomputer" />
+  <meta property="article:tag" content="CPU" />
+  <meta property="article:tag" content="architecture" />
+  <meta property="article:tag" content="TOP500" />
+  <meta property="article:tag" content="LineShine" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update) — Locsic" />
+  <meta name="twitter:description" content="ISC 2026 confirms LineShine #1 in both TOP500 and HPCG. Top 500 stagnation. 64GB HBM unified. Chips and Cheese analysis." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/lineshine-cpu-only-exascale/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/lineshine-cpu-only-exascale/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/lineshine-cpu-only-exascale/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/lineshine-cpu-only-exascale/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/lineshine-cpu-only-exascale/"},"headline":"LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update)","description":"ISC 2026 confirms LineShine #1 in both TOP500 and HPCG. Top 500 stagnation. 64GB HBM unified. Chips and Cheese analysis.","image":["https://locsic.com/og-default.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig1-lx2-arch.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig2-system.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig3-interconnect.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig4-software.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig5-papers.png","https://locsic.com/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig6-compare.png"],"inLanguage":"en","keywords":"HPC, supercomputer, CPU, architecture, TOP500, LineShine, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/lineshine-cpu-only-exascale/","datePublished":"2026-06-24T06:52:39.241Z","dateModified":"2026-06-29T09:54:54.780Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update)","item":"https://locsic.com/thinking/lineshine-cpu-only-exascale/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/lineshine-cpu-only-exascale/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/lineshine-cpu-only-exascale/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/lineshine-cpu-only-exascale/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update)</h1>
+        <p class="detail-summary js-detail-summary">ISC 2026 confirms LineShine #1 in both TOP500 and HPCG. Top 500 stagnation. 64GB HBM unified. Chips and Cheese analysis.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-24</span><span>Thinking</span><span>90 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="a0519375b1c221238eed93f8b11e1e2846f876e061477994de0d3ef937989f81"><h2 id="article-section-1">LineShine Tops TOP500: 2 EFLOPS on a Fully Domestic Pure-CPU Architecture — Does the Route Still Have Hope?</h2>
+<blockquote>
+<p><strong>Update (2026-06-29):</strong> Based on Chips and Cheese's detailed analysis of the ISC 2026 TOP500 list (George Cozma, 2026-06-25), this article has been updated with official HPCG ranking data, Top 500 context, and independent verification of LineShine's real-workload competitiveness. New or revised content is marked with <strong>「Update 6/29」</strong>.</p>
+</blockquote>
+<p>June 23, 2026, ISC 2026, Hamburg — the new TOP500 list drops: China's LineShine (灵晟) hits 2.19 EFLOPS FP64, becoming the world's first supercomputer to sustain over 2 EFLOPS. 47,000 CPUs, zero GPUs, and a fully domestic stack from processor to interconnect.</p>
+<p>Meanwhile, the four other Exascale systems in the TOP500 top ten — El Capitan, Frontier, Aurora, and JUPITER — all run CPU+GPU heterogeneous architectures. Fugaku, the previous pure-CPU champion, has fallen to sixth place, and Japan has announced that its next-generation Fugaku-NEXT will pivot to ARM CPU + NVIDIA GPU heterogeneity.</p>
+<p>Is the pure CPU route at a dead end, or has a new door just opened?</p>
+<p>LineShine offers an unprecedented analytical sample: it is the most powerful pure-CPU supercomputer ever built, and three arXiv papers document real-workload performance data in detail. By tearing it down — CPU microarchitecture, interconnect network, end-to-end software path, and the empirical evidence from those three papers — we can assess where this route stands today and how much room it has left to scale.</p>
+<h2 id="article-section-2">I. The LX2 Processor: Fitting 304 Cores Into a Known Die Area</h2>
+<h3 id="article-section-3">1.1 Process Node and Die Area Estimation</h3>
+<p>The heart of LineShine is the LX2 processor: 304 cores, ARMv9 architecture, 1.55 GHz base frequency, 64 GB HBM per socket (8 TB/s, 2 × 32 GB chiplet), 690W TDP.</p>
+<p>The process node is not publicly disclosed. Working from available public information, we can constrain the estimate:</p>
+<p><strong>Reference point 1: Fujitsu A64FX.</strong> TSMC 7nm, 48 cores (including 4 helper cores) + 4 HBM2 controller groups, die area approximately 480 mm², 8.786 billion transistors. That works out to roughly 10 mm² per core (including prorated L2 and controllers).</p>
+<p><strong>Reference point 2: ARM Neoverse V2.</strong> Physical implementation on TSMC 5nm yields approximately 2–3 mm² per core (including 1 MB private L2). On 7nm, Neoverse N2 is about 3–4 mm² per core.</p>
+<p><strong>LX2's area constraint.</strong> If built on SMIC 7nm (the most likely node for domestic HPC silicon), the transistor density is approximately 90–100 MTr/mm² (N+1 tier), below TSMC N7's 91 MTr/mm² and N5's 173 MTr/mm². LX2's 304 cores on a single die, at 3–4 mm² per core (7nm-class core + prorated L2), would require 900–1200 mm² for core logic alone. Add 8 HBM controller groups, the LingQi NIC, DDR5 controllers, SDMA engines, and I/O PHYs, and total die area reaches 1400–1800 mm².</p>
+<p><strong>The reticle limit for 7nm lithography is 858 mm².</strong> A single die cannot hold this.</p>
+<p><strong>Conclusion: LX2 is almost certainly a chiplet design.</strong> The most likely configuration is 2 compute chiplets (each with 4 clusters × 38 = 152 cores, approximately 600–700 mm²) plus 1 I/O die (HBM controllers, DDR5 controllers, NIC, SDMA). This mirrors the AMD Zen chiplet strategy — advanced process for compute dies, mature and cheaper process for the I/O die.</p>
+<p>The chiplet design has direct performance implications. Communication between the 4 clusters within the same chiplet has low latency (shared L2 or ring), while cross-chiplet communication between the other 4 clusters must traverse the I/O die, incurring higher latency. This creates a two-level NUMA hierarchy:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Scope</th>
+<th>Latency Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L2 local</td>
+<td>Same cluster, 38 cores</td>
+<td>~15–20 cycles</td>
+</tr>
+<tr>
+<td>Die local</td>
+<td>Same chiplet, 4 clusters</td>
+<td>~30–50 cycles</td>
+</tr>
+<tr>
+<td>Cross-die</td>
+<td>Across chiplets, 4 clusters</td>
+<td>~80–150 cycles</td>
+</tr>
+<tr>
+<td>Cross-CPU</td>
+<td>Other LX2 in the node</td>
+<td>~200–400 ns</td>
+</tr>
+<tr>
+<td>Cross-node</td>
+<td>LingQi network</td>
+<td>~1–5 μs</td>
+</tr>
+</tbody>
+</table></div>
+<p>This NUMA hierarchy directly affects MPI process pinning strategy — communication-intensive processes should be co-located on the same chiplet.</p>
+<h3 id="article-section-4">1.2 Microarchitecture: Benchmarked Against ARM Neoverse V2</h3>
+<p>LX2's microarchitecture parameters are undisclosed. But the ARMv9 architecture specification and ARM's in-house reference cores (Neoverse V2/V3) provide a reasonable basis for inference. Neoverse V2 is ARM's flagship core targeting HPC and cloud, and it is the closest publicly known ARMv9 core to LX2's positioning.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Neoverse V2 (public)</th>
+<th>LX2 (inferred)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Decode width</td>
+<td>5–6 instructions/cycle</td>
+<td>Same class</td>
+</tr>
+<tr>
+<td>ROB depth</td>
+<td>320+</td>
+<td>Same class</td>
+</tr>
+<tr>
+<td>Physical registers (INT/FP)</td>
+<td>288/256</td>
+<td>Possibly larger (HPC workloads)</td>
+</tr>
+<tr>
+<td>SVE vector width</td>
+<td>128/256/512 bit</td>
+<td>512 bit (confirmed)</td>
+</tr>
+<tr>
+<td>SME</td>
+<td>None</td>
+<td><strong>Yes (key LX2-exclusive extension)</strong></td>
+</tr>
+<tr>
+<td>L2 cache</td>
+<td>1–2 MB private per core</td>
+<td>28.5 MB shared per cluster (different design)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The two most significant divergences between LX2 and Neoverse V2:</p>
+<p><strong>Difference 1: Fundamentally different L2 architecture.</strong> Neoverse V2 uses private per-core L2 (1–2 MB). LX2 uses a shared L2 per cluster of 38 cores (28.5 MB). Shared L2 provides large aggregate capacity (8 × 28.5 = 228 MB vs. 304 × 1 = 304 MB — comparable totals, but the shared model lets cores within a cluster reuse data loaded by their neighbors). The tradeoff: 38 cores contending for the same L2 banks and bandwidth. Earlier analysis showed that 38 cores at full FMA utilization demand approximately 7.5 TB/s of L2 bandwidth, while 28.5 MB / 32 banks × 256 GB/s/bank ≈ 8 TB/s — right at the limit. 38 cores is the maximum this L2 configuration can sustain.</p>
+<p><strong>Difference 2: SME integration.</strong> Neoverse V2 does not include SME (ARM plans to integrate it in the V3 generation). LX2 integrates SME independently — requiring a dedicated matrix execution pipeline in the core microarchitecture, a 2D accumulator register file (ZA tile), and streaming mode state-switching logic. This additional hardware occupies roughly 15–25% of the core area.</p>
+<p>If LX2 derives from a V2 base, the single-core area with SME integrated would be approximately 3.5–5 mm² (7nm). If designed from scratch, the area difference depends on how the design team rebalanced the front-end and back-end — they might reduce integer ALU count to free area for SME.</p>
+<h3 id="article-section-5">1.3 SME: Matrix Acceleration on a CPU</h3>
+<p>SME (Scalable Matrix Extension) is an instruction set extension in the ARMv9 architecture designed for matrix computation. It introduces a new execution mode — streaming SVE mode — in which the processor uses a dedicated 2D accumulator (ZA tile) to perform outer product operations, completing a partial matrix multiply in a single cycle.</p>
+<p>Each LX2 core's SME pipeline can complete one 512×512 bit outer product accumulation per cycle in BF16. At 304 cores × 1.55 GHz, this yields 240 TFLOPS BF16. By comparison, Neoverse V2 at the same frequency has no SME — its BF16 compute capability is zero without SME (it can only do BF16 FMA via SVE, which is 4–8× less efficient).</p>
+<p>The SME programming model requires care. Entering streaming mode uses the <code>smstart</code> instruction; exiting uses <code>smstop</code>. The switching cost is undisclosed, but from ARM architecture specifications we can infer approximately 20–100 cycles. This makes frequent switching between SVE and SME within a single kernel uneconomical — ideally, a kernel runs entirely in SME mode (GEMM) or entirely in SVE mode (element-wise operations). The "asymmetric SME-GEMM" scheduling strategy described in the D2AR paper confirms this: SME and SVE usage is not a balanced mix, but rather SME-primary with SVE filling gaps in the SME pipeline's schedule.</p>
+<h3 id="article-section-6">1.4 Memory Hierarchy</h3>
+<p>LX2's memory subsystem has three physical tiers:</p>
+<p><strong>L1/L2 cache.</strong> Each core has 32 KB L1-I + 32 KB L1-D; each cluster has 28.5 MB shared L2. The 228 MB total L2 (across 8 clusters) sits in the mid-range for HPC CPUs — Intel Sapphire Rapids has 2 MB L2 per core (56 cores = 112 MB), AMD Genoa has 256–384 MB shared L3. LX2's shared L2 design achieves high reuse within a cluster, but cross-cluster cache coherence requires cross-chiplet communication.</p>
+<p><strong>HBM.</strong> 64 GB, 8 TB/s per socket (2 × 32 GB chiplet). Likely HBM2E enhanced. Supports Cache mode (default, bandwidth-optimized) and Flat mode (manual tuning for advanced users). A 6.3B model's training state at approximately 55 GB fits within HBM but with little headroom. Models above 10–15B would incur SDMA scheduling overhead.</p>
+<p><strong>DDR5.</strong> Up to 256 GB, bandwidth approximately 200–400 GB/s. Used as an overflow tier for HBM — the SDMA engine shuttles data between HBM and DDR5 on demand.</p>
+<p><strong>SDMA (Software-defined DMA) engine.</strong> Located in the I/O die, responsible for data movement between HBM and DDR5. The D2AR paper describes its operation: based on operator type (compute-bound vs. memory-bound) and the lifetime of intermediate results, the runtime dynamically decides which data resides in HBM and which gets evicted to DDR5. The scheduling granularity is page-level (4 KB). This is a hardware-assisted tiered memory management mechanism — not transparent OS-level swap, but explicit application control through a driver interface.</p>
+<h3 id="article-section-7">1.5 What Multi-Precision Compute Physically Means</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Precision</th>
+<th>Per-CPU Peak</th>
+<th>Compute Unit</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FP64</td>
+<td>60.3 TFLOPS</td>
+<td>SVE FMA</td>
+<td>Scientific computing (CFD, weather, molecular dynamics)</td>
+</tr>
+<tr>
+<td>FP32</td>
+<td>120.6 TFLOPS</td>
+<td>SVE FMA</td>
+<td>uMLIP training (quantum accuracy required)</td>
+</tr>
+<tr>
+<td>BF16</td>
+<td>240 TFLOPS</td>
+<td>SME outer product</td>
+<td>AI training</td>
+</tr>
+<tr>
+<td>INT8</td>
+<td>960 TOPS</td>
+<td>SME outer product</td>
+<td>AI inference</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compared to H100: FP64 34 TFLOPS (excluding Tensor Cores), BF16 989 TFLOPS. LX2 dominates H100 in FP64 (1.8×) but reaches only 24% of H100's BF16.</p>
+<p>The physical implication: LX2's die area allocates heavily to SVE vector units and lightly to SME matrix units. This is a scientific-computing-first silicon allocation — more area for FP64 vector operations, less for matrix multiply. The exact opposite of GPU area allocation (GPUs devote most die area to Tensor Cores).</p>
+<p>If AI workloads continue to grow and scientific computing's share declines, this allocation would need to flip — but a flipped LX2 becomes "a GPU with an ARM CPU attached," losing the programming simplicity that defines the pure CPU route.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig1-lx2-arch.png" alt="LX2 processor microarchitecture: 8 clusters × 38 cores, single-core pipeline, multi-precision compute matrix, and the design logic behind 38 cores/cluster" loading="lazy" decoding="async" width="980" height="1012" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-a05613e0905a2e6d-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-a05613e0905a2e6d-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig1-lx2-arch.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LX2 processor microarchitecture: 8 clusters × 38 cores, single-core pipeline, multi-precision compute matrix, and the design logic behind 38 cores/cluster</figcaption></figure>
+<h2 id="article-section-8">II. From Node to System</h2>
+<h3 id="article-section-9">2.1 Compute Node</h3>
+<p>Each compute node carries 2 LX2 processors. The coherence interconnect between the two CPUs is undisclosed — it could be an ARM CMN (Coherent Mesh Network) based mesh, or Huawei's UB (Universal Bus) technology — analyzed below.</p>
+<p>The node's uplink bandwidth is 1.6 Tb/s. This means both LX2 processors share a single network egress — even though internal HBM bandwidth is abundant, cross-node communication is bottlenecked by this 1.6 Tb/s uplink.</p>
+<h3 id="article-section-10">2.2 Rack and Physical Scale</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Quantity</th>
+<th>Key Parameters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute racks</td>
+<td>92</td>
+<td>~200–250 nodes/rack, estimated 300–400 kW/rack</td>
+</tr>
+<tr>
+<td>Network racks</td>
+<td>36</td>
+<td>LingQi switches, line cards</td>
+</tr>
+<tr>
+<td>Storage racks</td>
+<td>67</td>
+<td>428 storage nodes, 650 PB, 10 TB/s aggregate bandwidth</td>
+</tr>
+<tr>
+<td>Cores</td>
+<td>13,789,440</td>
+<td>Used for HPL benchmark</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>~40 MW</td>
+<td></td>
+</tr>
+<tr>
+<td>Cooling</td>
+<td>100% liquid-cooled</td>
+<td>57.9 MW cooling load, estimated PUE 1.05–1.15</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>51 GFLOPS/W</td>
+<td>vs. El Capitan 58.9, vs. Fugaku 16</td>
+</tr>
+</tbody>
+</table></div>
+<p>51 GFLOPS/W means each watt of electrical power produces 51 GFLOPS of sustained FP64 compute. El Capitan's 58.9 GFLOPS/W is 15% higher — the gap stems primarily from process technology (TSMC 5nm vs. domestic 7nm-class) and architecture (MI300A APU's higher GPU compute density).</p>
+<p>The liquid cooling system was designed by China Zhongyuan, using a centralized CDU architecture with 3,214.7 meters of secondary piping, 315 kW circulating pumps, and 8,700 kW per-plate heat exchangers. 14-route 20 kV high-voltage DC power distribution.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig2-system.png" alt="LineShine system physical architecture: compute layer, network layer, storage layer, cooling/power, and RAS overview" loading="lazy" decoding="async" width="980" height="779" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-92e5d26829f74147-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-92e5d26829f74147-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig2-system.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LineShine system physical architecture: compute layer, network layer, storage layer, cooling/power, and RAS overview</figcaption></figure>
+<h3 id="article-section-11">2.3 LingQi Interconnect: The Huawei UB Hypothesis</h3>
+<p>LingQi (灵启) is LineShine's self-developed interconnect network: a dual-plane multi-rail fat-tree topology, 1.6 Tb/s per node, with stated scaling capability to 1 million ports.</p>
+<p>Public materials do not describe LingQi's protocol stack details. But from known information, there is a high probability that LingQi is technically linked to Huawei's UB (Universal Bus) high-speed interconnect technology:</p>
+<p><strong>Clue 1:</strong> LineShine's LX2 is closely related to the Huawei Kunpeng ecosystem. Launch events mentioned Huawei's participation, and LineShine's software stack interfaces with Kunpeng. Huawei has mature supernode interconnect technology internally — LingQu software (kernel layer) + hardware interconnect (including UB physical layer). LineShine's "LingQi" and "LingQu" naming even aligns with Huawei's LingQu system.</p>
+<p><strong>Clue 2:</strong> The 1.6 Tb/s per-node bandwidth matches the order of magnitude of Huawei's supernode solution's node-level interconnect bandwidth. Huawei's HCCS (Huawei Cache Coherent System) interconnect used in Ascend clusters operates at similar bandwidth levels.</p>
+<p><strong>Clue 3:</strong> LineShine's design-to-deployment timeline (approximately 3–4 years) overlaps with the maturation period of Huawei's UB technology. Designing LingQi entirely from scratch within this timeframe would be insufficient.</p>
+<p><strong>Hypothesis:</strong> LingQi is likely a hybrid of Huawei's UB physical layer plus a custom upper-layer protocol (MPI adaptation, collective communication optimization) developed by the Shenzhen Supercomputing team. The physical and link layers reuse Huawei technology; the network and transport layers are customized for HPC workloads.</p>
+<p><strong>Analytical implication:</strong> If this holds, LingQi is not "a network built from zero by one team" but "a supercomputing-scale extension of Huawei's commercial interconnect technology." This means LingQi's reliability benefits from Huawei's large-volume hardware validation, while the custom protocol layer's maturity needs to be assessed through operational data.</p>
+<p><strong>Port count estimation:</strong> 20,480 nodes × multiple ports per node (assuming 4 rails, each at 400 Gb/s = 1.6 Tb/s). Two-layer fat tree: the Leaf layer needs 20,480 access ports; assuming 64-port Leaf switches → 320 Leaf switches. The Spine layer provides uplinks for 320 Leaf switches → approximately 160–320 Spine switches. The Core layer connects the dual planes → approximately 80–160 Core switches. Total switches: approximately 560–800, total ports: approximately 700,000–1,000,000 — consistent with the publicly stated "1 million ports."</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig3-interconnect.png" alt="LingQi interconnect: dual-plane multi-rail fat-tree topology, protocol-stack layers, and comparison of three interconnect approaches" loading="lazy" decoding="async" width="980" height="890" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-dce2a8140d695cd6-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-dce2a8140d695cd6-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig3-interconnect.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>LingQi interconnect: dual-plane multi-rail fat-tree topology, protocol-stack layers, and comparison of three interconnect approaches</figcaption></figure>
+<h3 id="article-section-12">2.4 Storage</h3>
+<p>67 storage racks, 428 storage nodes, 650 PB total capacity, 10 TB/s aggregate bandwidth. Each storage node carries approximately 1.5 PB capacity and 23 GB/s bandwidth — a typical Lustre OSS (Object Storage Server) configuration. Whether burst buffers (NVMe caching layers) are deployed is undisclosed.</p>
+<h2 id="article-section-13">III. Software: From Code to SME Instructions</h2>
+<h3 id="article-section-14">3.1 Compiler</h3>
+<p>LX2's compiler selection is undisclosed. The ARM HPC ecosystem offers LLVM/Clang or GCC, both supporting SVE auto-vectorization. SME compiler support is newer — LLVM mainline's full support for SME intrinsics and streaming mode was merged progressively during 2024–2025.</p>
+<p>If LX2's toolchain is based on an earlier LLVM fork, SME auto-vectorization coverage will lag behind the latest mainline. In practice, high-performance kernels almost certainly require hand-written SME intrinsics — compiler-generated code on complex kernels may run 2–5× slower than hand-tuned code.</p>
+<p>A typical SME outer product matrix multiply kernel:</p>
+<pre><code class="language-c">// SME outer product: C += A × B (BF16 → FP32 accumulate)
+__arm_new("za")
+void sme_gemm(bfloat16_t *A, bfloat16_t *B, float *C, int M, int N, int K) {
+    svbool_t pg = svptrue_b16();
+    for (int k = 0; k &lt; K; k++) {
+        svbfloat16_t va = svld1_hor_bf16(pg, &amp;A[k * M]);
+        svbfloat16_t vb = svld1_ver_bf16(pg, &amp;B[k * N]);
+        svmopa_za16_bf16_m(pg, ZA0, va, vb);  // 外积累加到 ZA
+    }
+    svst1_hor_bf16(pg, C, svread_hor_za16_bf16(ZA0));  // 写回
+}
+</code></pre>
+<p><code>svmopa_za16_bf16_m</code> is the core instruction: it completes a 512×512 bit outer product accumulation in a single cycle. ZA is SME's dedicated 2D register array, managed separately from SVE's 1D vector registers z0–z31. After entering streaming mode, some of SVE's predicate functionality is restricted.</p>
+<h3 id="article-section-15">3.2 AI Framework Invocation Chain</h3>
+<p>The path from PyTorch to LX2 hardware:</p>
+<pre><code>torch.nn.Linear → PyTorch dispatcher → oneDNN ARM backend
+→ ARM Compute Library (ACL) GEMM kernel → SME intrinsic/assembly
+→ ZA accumulator → L2 → HBM
+</code></pre>
+<p>ARM Compute Library (ACL) is ARM's official open-source compute library, providing BLAS, CNN, and other kernels for ARM CPUs. Upstream ACL's optimized SME kernels were added progressively during 2024–2025. Whether LX2 uses upstream ACL directly or a custom fork is undisclosed — but the D2AR paper team implemented their own SME-GEMM optimization ("reuse-directed asymmetric" scheduling), suggesting that upstream ACL performance on LX2 was not ideal.</p>
+<p>PyTorch can run training on ARM CPUs, but distributed training (DDP/FSDP) across 40,000+ CPUs is an open question — PyTorch's Gloo backend has known scalability bottlenecks at very large cluster sizes, making the MPI backend more viable but requiring customization.</p>
+<h3 id="article-section-16">3.3 MPI and Software-Defined Streams</h3>
+<p>LineShine's MPI implementation is most likely a customized version based on MPICH or OpenMPI, with the underlying transport adapted to the LingQi network via libfabric or UCX.</p>
+<p>At 13.8 million ranks, collective communication algorithm choice directly impacts efficiency:</p>
+<ul>
+<li><strong>AllReduce:</strong> Recursive doubling requires log₂(13.8M) ≈ 24 steps, each with global synchronization. The ring algorithm rotates data and is more bandwidth-friendly but higher latency. Under LineShine's fat-tree topology, ring physical paths can be optimized for minimum hop count.</li>
+<li><strong>AlltoAll:</strong> The core operation in MoE routing. O(P²) messages across 40,000 ranks is the primary communication bottleneck. The "atom-type-aware communication compression" in the MatRIS-MoE paper directly compresses AlltoAll data volume.</li>
+</ul>
+<p><strong>Software-defined streams.</strong> Mentioned multiple times across the papers but never formally defined. From context, this models MPI communication operations as nodes in a directed acyclic graph (DAG), with the runtime executing independent communications in parallel according to topological order while CPU cores simultaneously execute compute kernels. The effect: compute-communication overlap exceeds 80% — meaning 80% of communication time that was originally serialized is now asynchronously hidden.</p>
+<h3 id="article-section-17">3.4 OS and Large-Scale Operations</h3>
+<p>Kylin Linux kernel. At the scale of 304 cores/CPU × 40,000 CPUs:</p>
+<p><strong>OS noise.</strong> Random scheduling of kernel threads (kworker, kswapd, timer interrupts) produces microsecond-level latency spikes. In globally synchronized MPI operations, the slowest process determines global performance. Mitigation requires interrupt affinity binding (routing all interrupts to dedicated cores) and kernel thread pinning.</p>
+<p><strong>Job launch.</strong> Launching an MPI job across 13.8 million cores via standard SSH-based startup takes minutes. HPC systems use PMI (Process Management Interface) hierarchical launch trees to keep latency in the seconds range.</p>
+<p><strong>Checkpointing.</strong> A full-system job's checkpoint data volume can reach PB scale. At 10 TB/s storage bandwidth, writing 1 PB takes approximately 100 seconds in theory — longer in practice due to concurrency contention and metadata operations. Checkpoint frequency must balance data safety against productive compute time.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig4-software.png" alt="Software stack end-to-end path: the full call chain from PyTorch to LX2 SME instructions" loading="lazy" decoding="async" width="980" height="1135" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-80d859cd17f612c5-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-80d859cd17f612c5-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig4-software.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Software stack end-to-end path: the full call chain from PyTorch to LX2 SME instructions</figcaption></figure>
+<h2 id="article-section-18">IV. Empirical Evidence: Probing the Limits of Pure CPU Clusters Through Three Case Studies</h2>
+<p>These three cases are not isolated paper validations — they are three probes, each testing the efficiency boundary of pure CPU architecture under different workload profiles. Read together, they reveal where LineShine's capability ceiling lies.</p>
+<h3 id="article-section-19">4.1 MatRIS-MoE: Why CPU Won Over GPU on Second-Derivative Training</h3>
+<p>MatRIS-MoE is a universal machine learning interatomic potential (uMLIP) model designed by the Institute of Computing Technology, Chinese Academy of Sciences. It uses neural networks to replace DFT (Density Functional Theory) for computing interatomic interaction forces. 11.5B parameter MoE architecture, 473 million configurations, 3.6 trillion interaction edges.</p>
+<p>Understanding why CPU beats GPU on this workload requires unpacking three specific properties of uMLIP training:</p>
+<p><strong>Property 1: Second derivatives.</strong> LLM training only needs first-order gradients (∂L/∂θ). uMLIP training requires force matching — force is the negative of energy's first derivative with respect to coordinates (F = −∂E/∂X). The automatic differentiation framework must run backpropagation twice: first from energy to force, then from force to parameter gradients. This second pass computes "the gradient of the gradient" on the computation graph, with intermediate activations and memory consumption more than double that of first-order training.</p>
+<p>GPU Tensor Cores are deeply optimized for first-order dense matrix multiplication — fixed tile shapes (16×16 or 32×32), predictable data prefetch patterns, highly regular pipeline scheduling. Second-order automatic differentiation produces entirely irregular computation graphs: each atom's force contribution depends on its neighbors' coordinates and energy, and neighbor counts and topology vary with the molecular system. This irregularity defeats Tensor Core tile prefetching, causing utilization to plummet.</p>
+<p>CPU's SVE vector units have no tile shape constraint. Second-derivative intermediate activations are allocated directly in HBM and pulled into L2 by SDMA on demand. The programming model is identical to first-order training — just one more backward pass. This flexibility is an inherent advantage of CPU architecture.</p>
+<p><strong>Property 2: FP32 is a hard requirement.</strong> Quantum-accuracy simulation drops to BF16 would cause force prediction errors to accumulate until the molecular dynamics trajectory diverges. So uMLIP training must use FP32.</p>
+<p>GPU FP32 compute comes in two tiers: "regular" FP32 (CUDA Cores, H100 approximately 67 TFLOPS) and Tensor Core FP32 (approximately 330 TFLOPS, but with strict tile constraints). The irregular graphs of second derivatives can only use the "regular" FP32 path, peaking at 67 TFLOPS.</p>
+<p>LX2's SVE runs FP32 at native full speed: each core does 2 × 512-bit FMA per cycle = 16 FP32 operations. 304 cores × 1.55 GHz = <strong>120.6 TFLOPS</strong>, which is 1.8× H100's "regular" FP32. This compute gap translates directly into a utilization gap.</p>
+<p><strong>Property 3: Edges are tokens, 3.6 trillion of them.</strong> GNN (Graph Neural Network) message passing operates along edges — edges are the fundamental compute unit. The memory access pattern of 3.6 trillion edges is completely irregular: adjacency lists are variable-length, and distance/angle triplets cannot be aligned and packed. This stands in sharp contrast to LLM tokens (fixed dimension, contiguous memory, regular batches). GPU Tensor Cores need regular batches to hit peak performance; irregular memory access severely degrades efficiency. CPU's out-of-order execution and hardware prefetching tolerate irregular access patterns far better.</p>
+<p><strong>Measured data.</strong> LineShine: 12.4M ARMv9 cores, FP32 peak 1.2 EFLOPS, utilization <strong>35.5%</strong>. CNIS GPU cluster: 45K GPU cores, FP32 peak 1.0 EFLOPS, utilization <strong>25.4%</strong>. A 10.1 percentage point gap. Normalized throughput: 3,201× the previous SOTA (UMA, 256 H200 GPUs training for 21 days).</p>
+<p><strong>Capability ceiling analysis.</strong> CPU's advantage here is structural — as long as uMLIP training requires second derivatives + FP32 + irregular data, CPU architecture is naturally matched to this workload. But this advantage has a precondition: sufficient HBM bandwidth. MatRIS-MoE's per-configuration data footprint is modest (local graphs of a few hundred atoms), so 64 GB HBM easily accommodates intermediate activations for multiple configurations. If future uMLIP models scale up — say from 11.5B to 50B+ — single-configuration activations may exceed HBM capacity, and SDMA scheduling becomes a bottleneck, eroding CPU's utilization advantage.</p>
+<p>A second boundary: 35.5% FP32 utilization means 64.5% of time goes to non-compute work — communication, memory access, scheduling. At 12.4M core scale, communication overhead grows sub-linearly with core count (AllReduce's log steps, AlltoAll's O(P²) message count). If LineShine's scale doubled to 25M cores, communication's share could rise from the current ~10% to 15–20%, dropping FP32 utilization below 30%. <strong>LineShine's scale is near the sweet spot for pure-CPU uMLIP training — any larger, and communication overhead begins eroding efficiency.</strong></p>
+<h3 id="article-section-20">4.2 D2AR: 64 GB HBM and the AI Training Ceiling</h3>
+<p>D2AR is a remote sensing generative compression model from Tsinghua/Sun Yat-sen University. It trains a generative compressor on historical satellite archives to achieve 100× to 10,000× data compression. 6.3B parameter Dense Transformer, BF16 precision, trained across all 40,960 LX2 CPUs in the system.</p>
+<p>Sustained performance: 1.54 EFLOPS. Peak: 2.16 EFLOPS. <strong>MFU: 15.7%.</strong></p>
+<p>The D2AR paper's Table 1 provides an excellent cross-comparison anchor. Placing it alongside large-scale GPU training data:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>Model</th>
+<th>Scale</th>
+<th>Precision</th>
+<th>MFU</th>
+<th>Sustained PFLOPS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MegaScale (A100)</td>
+<td>175B LLM</td>
+<td>12,288 GPU</td>
+<td>BF16</td>
+<td>55%</td>
+<td>2,166</td>
+</tr>
+<tr>
+<td>AxoNN (H100)</td>
+<td>60B LLM</td>
+<td>6,144 GPU</td>
+<td>BF16</td>
+<td>23%</td>
+<td>1,423</td>
+</tr>
+<tr>
+<td>ORBIT-2 (MI250X)</td>
+<td>10B Climate</td>
+<td>65,536 GPU</td>
+<td>FP32</td>
+<td>~16%</td>
+<td>4,100</td>
+</tr>
+<tr>
+<td>Fugaku (A64FX)</td>
+<td>7M Cosmology</td>
+<td>16,384 CPU</td>
+<td>FP64</td>
+<td>~2.0%</td>
+<td>2.22</td>
+</tr>
+<tr>
+<td><strong>LineShine (LX2)</strong></td>
+<td><strong>6.3B EO</strong></td>
+<td><strong>40,960 CPU</strong></td>
+<td><strong>BF16</strong></td>
+<td><strong>15.7%</strong></td>
+<td><strong>1,543</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>This table is information-dense. Several numbers demand a pause:</p>
+<p><strong>LineShine's 1,543 PFLOPS is the all-time record for a CPU platform.</strong> Second-place Fugaku sits at 2.22 PFLOPS — a 695× gap. But Fugaku's model had only 7M parameters, FP64 precision, and no matrix acceleration. LineShine's 1,543 PFLOPS comes almost entirely from SME's BF16 matrix multiplication. Swapping Fugaku's A64FX for LX2 on the same model would yield an estimated 500–800 PFLOPS — the same order of magnitude.</p>
+<p><strong>15.7% MFU is low among large-scale training runs.</strong> MegaScale achieves 55% on GPUs — a 3.5× gap. But ORBIT-2 (climate simulation, FP32, GPU) also only reaches ~16% — nearly identical to LineShine. This tells us that 15.7% MFU is not solely a CPU architecture problem; it also reflects workload type (non-LLM vision model), precision choice, and communication patterns.</p>
+<p><strong>Decomposing the 15.7%.</strong> D2AR's end-to-end time breaks into four buckets:</p>
+<ol>
+<li>
+<p><strong>SME compute (GEMM + attention):</strong> estimated 40–50% of time. Pure SME GEMM hardware utilization is limited by HBM bandwidth — at 4 TB/s bandwidth and 240 TFLOPS SME peak, each byte of data can only support ~60 GFLOPS of compute. If an operator's arithmetic intensity falls below 60 FLOP/byte, SME is memory-bound. Transformer attention layers at long sequence lengths have high compute density, but embedding and normalization layers have extremely low compute density, dragging down overall utilization.</p>
+</li>
+<li>
+<p><strong>Communication (AllReduce + AlltoAll):</strong> estimated 15–20%. The paper reports compute-communication overlap exceeding 80%, but the remaining 20% of serialized communication directly reduces MFU. Across 40,960 CPUs, one AllReduce takes approximately 24 steps (log₂(40960) ≈ 15, but effectively 20–25 steps due to fat-tree topology), each step hundreds of microseconds. AlltoAll's message count is O(P²) = O(1.7B); even at a few KB per message, total volume is in the terabytes.</p>
+</li>
+<li>
+<p><strong>SDMA memory scheduling:</strong> Negligible under 64 GB HBM. The 6.3B parameter training state is approximately 55 GB, fitting within a single LX2's 64 GB HBM — SDMA overhead is near zero. Before the HBM correction (when the analysis assumed 32 GB), SDMA was the biggest bottleneck, but this has been removed.</p>
+</li>
+<li>
+<p><strong>Data preprocessing and other:</strong> estimated 15–25%. Satellite image decompression, cropping, normalization, multispectral alignment.</p>
+</li>
+</ol>
+<p>The four buckets sum to 85–115% (with uncertainty), but the denominator is end-to-end time — non-compute overhead accounts for roughly 60%, which explains how MFU decays from ~35% for pure compute to 15.7% end-to-end.</p>
+<p><strong>64 GB HBM raises the ceiling substantially.</strong> With the full training state fitting in HBM, SDMA overhead drops to near zero. MFU rises from the originally reported 15.7% to an estimated 20–22% — comparable to ORBIT-2's GPU level. Further improvements require larger HBM or more aggressive activation checkpointing.</p>
+<p><strong>Capability ceiling analysis.</strong> Pure-CPU BF16 training capability is constrained by three factors:</p>
+<ul>
+<li>
+<p><strong>Model size ceiling:</strong> A single LX2's 64 GB HBM can hold approximately 55 GB of training state (parameters + Adam + activations). At BF16 + Adam (parameter:optimizer ≈ 1:3), <strong>the comfortable ceiling is approximately 8–12B parameters.</strong> Models up to 15–20B remain feasible with moderate SDMA scheduling overhead. 70B+ LLM training remains infeasible — not for lack of compute, but for lack of memory capacity.</p>
+</li>
+<li>
+<p><strong>MFU ceiling:</strong> Under current HBM capacity constraints, the BF16 training MFU ceiling is approximately 25–30%. Breaking through requires either larger HBM capacity (waiting for domestic HBM process advancement), reduced communication (smaller system or optimized topology), or more aggressive memory management (activation checkpointing at the SDMA layer).</p>
+</li>
+<li>
+<p><strong>System scale efficiency:</strong> D2AR used the full system's 40,960 CPUs. Weak scaling efficiency is not explicitly reported, but from sustained/peak ratio (1.54/2.16 = 71%) we can infer approximately 70–75%. If the system were halved to 20,000 CPUs, per-CPU effective utilization might rise to 20–25% — because communication overhead drops. But total compute time would double. <strong>The sweet spot for full-system BF16 training is likely 20,000–30,000 CPUs, not the full 40,960.</strong></p>
+</li>
+</ul>
+<h3 id="article-section-21">4.3 CAPES: Pure CPU's Structural Advantage in Mixed-Precision Workflows</h3>
+<p>CAPES is an East Asian summer monsoon precipitation forecasting system from Tsinghua/Shenzhen Supercomputing Center. The problem: predict summer precipitation 3–6 months in advance, a timescale where the "spring predictability barrier" renders traditional numerical models largely ineffective.</p>
+<p>The method: a 1,774-member hybrid ensemble — 174 numerical model members (different initial conditions, different physics parameterization schemes) + 1,600 AI forecast members (initial and physics perturbations). The numerical models solve coupled atmosphere/ocean/land PDEs (FP64); the AI members produce data-driven seasonal forecasts (BF16). 15 km resolution, 10-year hindcast (2016–2025).</p>
+<p>Result: the full system completes the 10-year hindcast in 14.6 hours. Forecast skill score: 75.9 ACC, surpassing ECMWF's 71.8.</p>
+<p><strong>Why does pure CPU have a structural advantage here?</strong></p>
+<p>The defining characteristic of this workflow: <strong>within a single forecast cycle, FP64 numerical models and BF16 AI models execute alternately, with a closed-loop data path.</strong></p>
+<p>Numerical model steps forward (FP64 PDE solve) → outputs intermediate atmospheric fields → AI model reads in the fields and does one inference step (BF16 matrix multiply) → AI outputs corrected fields → fed into the next numerical model step → loop.</p>
+<p>On a GPU heterogeneous system, each cycle's data path:</p>
+<pre><code>CPU memory (numerical model state)
+  → PCIe/NVLink transfer → GPU memory
+    → GPU computes AI step → GPU memory (AI output)
+  → PCIe/NVLink transfer back → CPU memory
+    → CPU numerical model next step
+</code></pre>
+<p>Data volume per transfer: a 15 km resolution global atmospheric field (temperature, humidity, wind, pressure, and other variables) is approximately 1–5 GB. Across 1,774 members × multiple time steps × many cycles — total transfer volume reaches petabyte scale. PCIe Gen5 x16 bidirectional bandwidth is approximately 64 GB/s; each 1 GB transfer takes about 15 ms. Sounds small, but compounded across millions of cycles, the overhead becomes substantial.</p>
+<p>MI300A APU (El Capitan's processor) mitigates this with unified package memory — CPU and GPU share 128 GB HBM3, eliminating PCIe transfers. But the programming model remains heterogeneous: the numerical model runs x86 code on CPU cores, the AI model runs HIP kernels on the GPU, and data handoff between them requires explicit device synchronization.</p>
+<p>LineShine's path is far shorter:</p>
+<pre><code>LX2 HBM (numerical model state, FP64)
+  → same core switches to SME instructions → AI compute (BF16)
+  → same core switches back to SVE → numerical model next step
+</code></pre>
+<p>Data never leaves HBM. Precision switching is just a change of instruction stream. No cross-device DMA, no device synchronization, no programming model switch. This is pure CPU architecture's structural advantage in mixed-precision workflows.</p>
+<p><strong>What 14.6 hours for a 10-year hindcast means.</strong> A meteorological operations center could run a complete 1,774-member ensemble hindcast daily — this meets the time window requirement for operational forecasting. The paper is no longer just academic validation; it's a production-ready system that could be delivered to a national weather service.</p>
+<p><strong>Capability ceiling analysis.</strong> CAPES's workflow characteristics (mixed precision + large numbers of independent members) happen to sidestep both of LineShine's weaknesses:</p>
+<ul>
+<li>
+<p>Avoids the HBM capacity bottleneck: individual ensemble member models are small (AI members are likely 1–3B parameters), so 64 GB HBM is sufficient. 1,774 members distributed across 40,960 CPUs means each CPU runs fewer than 0.05 members — negligible memory pressure.</p>
+</li>
+<li>
+<p>Avoids large-scale communication bottlenecks: ensemble members barely need to communicate — each member runs a complete forecast independently, with a single AllReduce at the end to aggregate statistics. Communication volume is minimal.</p>
+</li>
+</ul>
+<p>So CAPES barely touches LineShine's capability ceiling. If scaled up — say, 10,000 ensemble members, resolution improved from 15 km to 5 km — LineShine still has substantial headroom. The paper also validated that 1 km resolution typhoon simulation is feasible.</p>
+<p>This case demonstrates: <strong>in "mixed precision + embarrassingly parallel" workflows, pure CPU architecture is not merely competitive with GPU — it is structurally superior.</strong></p>
+<h3 id="article-section-22">4.4 HPCG: What the 1% Ratio Exposes</h3>
+<p>In the TOP500 listing, LineShine's HPCG score is 22 PFLOPS against an HPL of 2,198 PFLOPS. <strong>HPCG/HPL = 1.0%.</strong></p>
+<p>HPCG (High Performance Conjugate Gradient) measures sparse iterative solvers and is highly sensitive to memory bandwidth, communication latency, and irregular memory access. LineShine's 1.0% is the lowest among the TOP500 top ten:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>HPL (PFLOPS)</th>
+<th>HPCG (PFLOPS)</th>
+<th>HPCG/HPL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LineShine</td>
+<td>2,198</td>
+<td>22.004</td>
+<td><strong>1.0%</strong></td>
+</tr>
+<tr>
+<td>Fugaku</td>
+<td>442</td>
+<td>13</td>
+<td>2.9%</td>
+</tr>
+<tr>
+<td>Frontier</td>
+<td>1,353</td>
+<td>14</td>
+<td>~1.0%</td>
+</tr>
+<tr>
+<td>El Capitan</td>
+<td>1,809</td>
+<td>17.406</td>
+<td>~1.0%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>「Update 6/29」El Capitan HPCG data refresh.</strong> The original ~38 PFLOPS figure came from the November 2025 TOP500 list; the ISC 2026 official HPCG list updates El Capitan to 17.406 PFLOPS. With the new data, all four TOP500 leaders fall within a 1.0-2.9% HPCG/HPL range, with both Frontier and El Capitan at ~1.0%. This confirms that low HPCG/HPL ratios are not unique to pure-CPU architectures — GPU-heterogeneous systems struggle similarly with sparse workloads. The root cause is HPCG's irregular SpMV memory access patterns, which defeat prefetching and caching on any architecture. LineShine's 22.004 PFLOPS absolute HPCG score — #1 globally — shows that pure-CPU architectures are competitive on sparse iterative solvers in absolute terms. The low HPCG/HPL ratio reflects an extreme design bias toward dense computation, not a structural deficiency in sparse capability.</p>
+<p><strong>What this tells us:</strong> LineShine's optimal domain is dense computation (HPL, GEMM, Transformer attention), not sparse computation (HPCG, SpMV, graph analytics). If we map HPC workloads along a compute density spectrum:</p>
+<pre><code>High compute density ←────────────────────→ Low compute density
+Dense GEMM · CFD · Transformer · MD · Sparse iterative · Graph analytics
+   ████████████ ██████████ ██████████ ░░░░░░░░░░ ░░░░░░░░░░
+              LineShine efficient zone        LineShine inefficient zone
+</code></pre>
+<p>LineShine's sweet spot covers most scientific computing scenarios (CFD, weather, materials simulation) but does not extend to big data analytics and graph computation.</p>
+<h3 id="article-section-23">4.5 Cross-Comparison: The Full Capability Boundary</h3>
+<p>Placing the key data from all three cases together reveals LineShine's capability boundary with clarity:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>MatRIS-MoE</th>
+<th>D2AR</th>
+<th>CAPES</th>
+<th>Capability Assessment</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Precision</td>
+<td>FP32</td>
+<td>BF16</td>
+<td>FP64+BF16</td>
+<td>Full precision coverage ✓</td>
+</tr>
+<tr>
+<td>Model size</td>
+<td>11.5B</td>
+<td>6.3B</td>
+<td>Small models</td>
+<td><strong>≤7B is the sweet spot</strong></td>
+</tr>
+<tr>
+<td>Compute graph</td>
+<td>2nd derivatives + irregular</td>
+<td>Standard Transformer</td>
+<td>Numerical+AI alternating</td>
+<td>Mixed precision is strongest</td>
+</tr>
+<tr>
+<td>Communication pattern</td>
+<td>Heavy MoE AlltoAll</td>
+<td>Standard AllReduce</td>
+<td>Near-zero communication</td>
+<td>Efficiency drops under heavy comm</td>
+</tr>
+<tr>
+<td>Memory pressure</td>
+<td>Moderate (local graphs)</td>
+<td>High (exceeds 64 GB)</td>
+<td>Very low</td>
+<td><strong>64 GB HBM is a hard wall</strong></td>
+</tr>
+<tr>
+<td>MFU/utilization</td>
+<td>35.5% (FP32)</td>
+<td>15.7% (BF16)</td>
+<td>Not reported</td>
+<td>FP32 efficiency &gt; BF16</td>
+</tr>
+<tr>
+<td>Suited for GPU?</td>
+<td>GPU less efficient</td>
+<td>GPU more efficient</td>
+<td>GPU incurs transfer overhead</td>
+<td><strong>Workload-dependent</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Conclusions drawn from this table:</p>
+<ol>
+<li>
+<p><strong>LineShine is structurally superior to GPUs in FP32 scientific computing training</strong> (MatRIS-MoE), but this advantage holds only under specific conditions: second derivatives + FP32 + irregular data. Standard BF16 LLM training (first-order derivatives + low precision + regular batches) is more efficient on GPUs.</p>
+</li>
+<li>
+<p><strong>64 GB HBM is the ceiling for LineShine's AI training capability.</strong> Once training state (parameters + optimizer + activations) exceeds 64 GB, SDMA scheduling shuttles data between HBM and DDR5 with increasing frequency, significantly depressing MFU. At BF16 + Adam, the ceiling is approximately 6–7B parameters — low by 2026's AI model size standards, where mainstream LLMs are already 70B+ and the next generation will be larger.</p>
+</li>
+<li>
+<p><strong>LineShine has an irreplaceable advantage in "mixed precision + embarrassingly parallel" workflows.</strong> CAPES's 1,774-member ensemble with alternating numerical/AI execution is naturally efficient on pure CPU. This advantage is not a performance delta but a programming model simplification — no cross-device synchronization, no heterogeneous code management.</p>
+</li>
+<li>
+<p><strong>HPCG/HPL = 1% means LineShine should not be used for sparse workloads.</strong> It is a dense-compute machine.</p>
+</li>
+</ol>
+<p><strong>「Update 6/29」HPCG Double Crown: LineShine doesn't just win LINPACK.</strong> The official ISC 2026 HPCG list confirms LineShine at 22.004 PFLOPS, ranked #1, surpassing El Capitan (17.406 PFLOPS). HPCG/HPL = 1.0% isn't because HPCG is weak — LineShine's absolute HPCG score is the highest in the world — but because HPL is so strong (2,198 PFLOPS) that it inflates the denominator. Chips and Cheese's George Cozma wrote: "unlike prior Chinese Supercomputers, this system is not just a 'LINPACK-special'" — LineShine is world-class at both dense and sparse computation, but its design philosophy favors dense, so the HPL lead margin (21% over El Capitan) far exceeds the HPCG lead margin (~26%). A 22 PFLOPS HPCG means LineShine is also the strongest system on the HPCG-representative sparse iterative solver workloads — just not by as much as LINPACK suggests.</p>
+<p><strong>Top 500 stagnation.</strong> According to Chips and Cheese's analysis, the June 2026 Top 500 is identical to the November 2025 list — which the article calls a first in Top 500 history. This isn't because efficiency stopped improving — retirements of older systems raised the overall median — but because head-of-pack competition has stalled, suggesting GPU-heterogeneous efficiency gains may be approaching the ceiling offered by current process nodes. LineShine's 52.07 GFLOPS/W still trails the leader (73.28), but the pure-CPU route's efficiency improvement velocity (Fugaku 16 → LineShine 52, 3.3×/6 years) has been significantly faster than leading GPU-heterogeneous systems over this period. If this trend continues, the efficiency gap could narrow substantially within two generations.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig5-papers.png" alt="Performance data from three papers on LineShine: utilization and comparisons across MatRIS-MoE, D2AR, and CAPES" loading="lazy" decoding="async" width="980" height="487" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-2ea60611e3841940-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-2ea60611e3841940-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig5-papers.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Performance data from three papers on LineShine: utilization and comparisons across MatRIS-MoE, D2AR, and CAPES</figcaption></figure>
+<h2 id="article-section-24">V. Does the Pure CPU Architecture Route Still Have Hope for HPC Clusters?</h2>
+<h3 id="article-section-25">5.1 The Route's Current Position in Data</h3>
+<p>The current state of the pure CPU route: LineShine is the most powerful pure-CPU supercomputer ever built, structurally superior to GPU heterogeneous systems in specific domains (scientific computing training, mixed-precision workflows, dense computation). But in mainstream AI training (LLM) and inference, the gap with GPUs is widening, not narrowing.</p>
+<p>Comparing LineShine against two reference points:</p>
+<p><strong>vs. Fugaku (same route, previous generation):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Fugaku (A64FX, 2020)</th>
+<th>LineShine (LX2, 2026)</th>
+<th>Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISA</td>
+<td>ARMv8.2 + SVE</td>
+<td>ARMv9 + SVE2 + SME</td>
+<td>SME is the watershed</td>
+</tr>
+<tr>
+<td>Cores/CPU</td>
+<td>48</td>
+<td>304</td>
+<td>6.3×</td>
+</tr>
+<tr>
+<td>FP64/CPU</td>
+<td>3.4 TFLOPS</td>
+<td>60.3 TFLOPS</td>
+<td>18×</td>
+</tr>
+<tr>
+<td>BF16/CPU</td>
+<td>No matrix acceleration</td>
+<td>240 TFLOPS</td>
+<td>From zero to exists</td>
+</tr>
+<tr>
+<td>HPL</td>
+<td>442 PFLOPS</td>
+<td>2,198 PFLOPS</td>
+<td>5×</td>
+</tr>
+<tr>
+<td>HPCG/HPL</td>
+<td>2.9%</td>
+<td>1.0%</td>
+<td>Regressed</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>16 GFLOPS/W</td>
+<td>51 GFLOPS/W</td>
+<td>3.2×</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>TSMC 7nm</td>
+<td>Domestic (estimated 7nm)</td>
+<td>From external to self-sufficient</td>
+</tr>
+</tbody>
+</table></div>
+<p>In six years, the pure CPU route: FP64 up 18×, BF16 from zero to 240 TFLOPS, energy efficiency up 3.2×. The route is still iterating — it has not stagnated.</p>
+<p>But HPCG/HPL regressed from 2.9% to 1.0%. More cores, larger shared L2, higher aggregate bandwidth — these design choices optimized for dense computation at the cost of sparse workload efficiency. The route is increasingly specializing toward "dense compute only," with generality narrowing.</p>
+<p><strong>vs. El Capitan (heterogeneous route, current benchmark):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>LineShine</th>
+<th>El Capitan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture</td>
+<td>Pure CPU</td>
+<td>CPU+GPU APU (MI300A)</td>
+</tr>
+<tr>
+<td>HPL</td>
+<td>2.198 EFLOPS</td>
+<td>1.809 EFLOPS</td>
+</tr>
+<tr>
+<td>HPL efficiency</td>
+<td>~77%</td>
+<td>63.4%</td>
+</tr>
+<tr>
+<td>Efficiency</td>
+<td>51 GFLOPS/W</td>
+<td>58.9 GFLOPS/W</td>
+</tr>
+<tr>
+<td>Memory/unit</td>
+<td>64GB HBM + 256GB LPDDR5X</td>
+<td>128GB HBM3 (APU unified)</td>
+</tr>
+<tr>
+<td>BF16 compute/CPU</td>
+<td>240 TFLOPS</td>
+<td>~1300 TFLOPS (GPU portion)</td>
+</tr>
+<tr>
+<td>Programming model</td>
+<td>Unified ISA, MPI+OpenMP</td>
+<td>x86 + HIP heterogeneous</td>
+</tr>
+</tbody>
+</table></div>
+<p>HPL efficiency: LineShine 77% vs. El Capitan 63.4% — pure CPU avoids cross-device synchronization overhead, making it naturally more efficient for dense computation.</p>
+<p>The BF16 compute density gap is enormous: LX2's 240 TFLOPS vs. MI300A's approximately 1,300 TFLOPS (GPU portion). In the face of AI training's insatiable demand for absolute compute, this 5.4× gap means a GPU cluster can match the same training throughput with far fewer compute units.</p>
+<p>The memory capacity gap is equally critical: MI300A's 128 GB HBM3 vs. LX2's 64 GB HBM. El Capitan can hold a 70B LLM's training state in a single APU's HBM; LineShine cannot.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/lineshine-cpu-only-exascale/en-lineshine-fig6-compare.png" alt="Route comparison: LineShine vs Fugaku vs El Capitan key parameters and workload fit matrix" loading="lazy" decoding="async" width="980" height="890" srcset="/media/articles/lineshine-cpu-only-exascale/image.locsic-fa02b477034cb6a3-640.webp 640w, /media/articles/lineshine-cpu-only-exascale/image.locsic-fa02b477034cb6a3-960.webp 960w, /media/articles/lineshine-cpu-only-exascale/en-lineshine-fig6-compare.png 980w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Route comparison: LineShine vs Fugaku vs El Capitan key parameters and workload fit matrix</figcaption></figure>
+<h3 id="article-section-26">5.2 Why Japan Pivoted to Heterogeneous</h3>
+<p>Japan's Fugaku-NEXT will adopt a Fujitsu Monaka ARM CPU + NVIDIA GPU heterogeneous architecture. The logic of this decision lies not in technology itself — Fugaku was unequivocally the world's #1 in 2020–2021 — but in workload shifts.</p>
+<p>When Fugaku was designed circa 2020, HPC's dominant workloads were scientific simulations (CFD, weather, seismology, materials) — FP64 dense compute, perfectly suited to pure CPU architecture. By 2024–2026, AI training workloads had exploded in both scale and proportion — LLM parameters grew from tens of billions to trillions, and training compute requirements multiplied several-fold each year. CPU SME units cannot scale at this pace:</p>
+<ul>
+<li>Core count is bounded by L2 bandwidth: 38 cores/cluster × 8 = 304, already at the current L2 configuration's limit</li>
+<li>Clock frequency is bounded by process: 1.55 GHz on domestic 7nm-class technology</li>
+<li>Power at 700W/CPU is already near the limit of direct liquid cooling</li>
+<li>Adding more SME pipelines requires more die area, but the reticle limit forces chiplets, which introduce cross-die latency</li>
+</ul>
+<p>Every dimension has reached the point of sharply diminishing marginal returns. Next-generation GPUs (NVIDIA Rubin, AMD MI450) will push BF16 into the 3,000–5,000 TFLOPS range. To push LX2's SME to 1,000 TFLOPS BF16 would require quadrupling the SME pipeline count — 4 SME pipelines per core, increasing die area by 40–60%, pushing power beyond 1,000 W/CPU. Under current packaging and cooling technology, this is unrealistic.</p>
+<p>Japan's pivot to heterogeneous was not because pure CPU "failed," but because AI workloads' growth curve vastly outpaces the CPU matrix unit's scaling curve. When the gap between these two curves exceeds 10×, the route choice is no longer a matter of preference.</p>
+<h3 id="article-section-27">5.3 Quantitative Capability Boundaries of the Pure CPU Route</h3>
+<p>Drawing from the three cases in Section IV and the architectural analysis above, the pure CPU route's capability boundaries can be quantitatively stated:</p>
+<p><strong>Model size ceiling: approximately 8–12B parameters (BF16 + Adam).</strong> Determined by current 64 GB HBM capacity. This reflects current domestic HBM production constraints. If domestic HBM3 capacity rises to 64–96 GB per stack, the ceiling could reach 15–20B. But mainstream LLMs have already surpassed this scale.</p>
+<p><strong>MFU ceiling: approximately 25–30% (BF16).</strong> Determined by HBM bandwidth and SDMA scheduling overhead. Breaking through requires larger HBM bandwidth (&gt;8 TB/s) or more aggressive memory management. GPUs achieve approximately 50–55% MFU on equivalent workloads.</p>
+<p><strong>FP32 training efficiency advantage zone: second derivatives + irregular compute graphs.</strong> Within this zone, CPU utilization is structurally higher than GPU (MatRIS-MoE: 35.5% vs. 25.4%). But this zone represents a small fraction of the overall AI training market — most training is first-order LLM, where GPUs are more efficient.</p>
+<p><strong>Mixed-precision workflows: an irreplaceable structural advantage.</strong> Numerical+AI hybrid (the CAPES pattern) is simplest to program and most efficient on pure CPU. But this class of workflow is also not mainstream in the overall HPC market.</p>
+<p><strong>System scale sweet spot: 20,000–40,000 CPUs.</strong> Below this range, compute time is too long; above it, communication overhead begins eroding efficiency. LineShine's 40,960 CPUs is near the upper bound.</p>
+<p>Mapping these boundaries visually:</p>
+<pre><code>Workload type              Pure CPU route position
+──────────────────────────────────────────────────────
+uMLIP / scientific training  ██████████ CPU structural advantage
+Mixed precision (num+AI)    ██████████ CPU irreplaceable
+CFD / weather simulation    ███████░░░ CPU efficient, GPU also viable
+Standard BF16 AI training   ███░░░░░░░ GPU 5× compute density advantage
+LLM training (&gt;20B)         ░░░░░░░░░░ HBM capacity insufficient
+LLM inference               ░░░░░░░░░░ GPU overwhelming advantage
+Sparse / graph computing    ░░░░░░░░░░ HPCG = 1%
+</code></pre>
+<h3 id="article-section-28">5.4 How Many Generations Does This Route Have Left?</h3>
+<p>LineShine's LX2 has hit four physical boundaries of pure CPU architecture: L2 bandwidth (38 cores/cluster limit), power density (700 W/CPU), HBM capacity (64 GB), and clock frequency (1.55 GHz).</p>
+<p>The next generation on the same process node has limited room for improvement — core count cannot increase (L2 bandwidth is saturated), clock frequency cannot rise (process unchanged), and power is already at the ceiling. The only path forward is a process node transition.</p>
+<p><strong>If domestic process migrates from 7nm to 5nm:</strong></p>
+<ul>
+<li>Core density increases approximately 70–80% (5nm vs. 7nm logic density ratio) → single die could hold ~250 cores (currently ~150 cores/die at 7nm)</li>
+<li>Clock frequency increases 30–50% → 2.0–2.3 GHz</li>
+<li>Same-performance power drops 30% → or same-power performance increases 40–50%</li>
+<li>Room for larger SME units or more cores</li>
+<li>Estimate: a 5nm next-gen LX2 could reach FP64 ~100 TFLOPS, BF16 ~400 TFLOPS, approximately 60 cores/cluster × 8 = 480 cores</li>
+</ul>
+<p><strong>If reaching 3nm (likely 3–5 years out):</strong></p>
+<ul>
+<li>Core density doubles → ~500–600 cores/CPU (requires redesigning the L2 hierarchy, likely 12–16 clusters)</li>
+<li>Clock frequency 2.5–3.0 GHz</li>
+<li>FP64 ~200 TFLOPS, BF16 ~800 TFLOPS</li>
+<li>This approaches current H100's BF16 compute, but still falls far short of next-generation GPUs (Rubin expected at 3,000+ TFLOPS BF16)</li>
+</ul>
+<p><strong>How many generations does the pure CPU route have left?</strong></p>
+<p>At 5nm, the pure CPU route has one more strong iteration — BF16 rising from 240 to ~400 TFLOPS, FP64 from 60 to ~100 TFLOPS, efficiency from 51 to ~70 GFLOPS/W. This generation would maintain structural advantages in scientific computing training and mixed-precision workflows, while narrowing the gap in standard AI training from 5.4× to ~3×.</p>
+<p>At 3nm — if domestic 3nm reaches mass production in a reasonable timeframe — the pure CPU route has one final generation. Beyond that, the compute density gap between CPU and GPU will widen again, because GPU specialization extracts more FLOPS per square millimeter of silicon.</p>
+<p><strong>Final assessment: the pure CPU route still has hope in HPC clusters, but the window is narrowing.</strong> In scientific computing training, mixed-precision workflows, and dense FP64 computation, it remains the optimal choice — not a runner-up, but structurally optimal. In the mainstream AI training and inference market, however, the GPU heterogeneous route's compute density advantage continues to widen.</p>
+<p>The most likely evolutionary path after LineShine is not a continuation of pure CPU, but a move toward "ARM CPU + domestic accelerator" heterogeneity — using an LX2 successor for general-purpose and FP64 scientific computing, paired with a domestic AI accelerator (possibly based on the Ascend architecture or an entirely new design) for BF16/FP8 large-scale training. This mirrors Fugaku-NEXT's logic: preserve the ARM CPU's scientific computing advantage and programming simplicity, while introducing a dedicated accelerator to cover the AI training compute gap.</p>
+<p>This is not the failure of the pure CPU route. It is the route's natural evolution — from "one architecture for everything" toward a division of labor: "CPU for scientific computing, accelerator for AI training." LineShine has reached the highest point of pure CPU architecture, and also the fork in the road.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article is based on publicly available information, drawing from the ISC 2026 TOP500 and HPCG lists, arXiv papers 2604.15821 / 2605.08633 / 2605.24896, Tom's Hardware reporting, official information from the National Supercomputing Center in Shenzhen, and public technical documentation from Fujitsu and AMD. The microarchitecture analysis is based on inference from the ARMv9 architecture specification, Neoverse reference designs, and physical constraints. Content marked as "inferred" or "estimated" represents reasonable deduction rather than confirmed fact. This article does not constitute investment or strategic advice. Data is current as of June 29, 2026. 6/29 update sources: Chips and Cheese "TOP500 at ISC'26: We have a New Number 1" (George Cozma, 2026-06-25). Cover and machine-room photo: Science and Technology Daily (reporter Luo Yunpeng; via Guangming Online, June 24, 2026); photo provided by the National Supercomputing Center in Shenzhen.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/lineshine-cpu-only-exascale/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/lineshine-cpu-only-exascale/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update)&quot;, Locsic, 2026-06-24, https://locsic.com/thinking/lineshine-cpu-only-exascale/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;LineShine Tops TOP500: 2 EFLOPS Pure-CPU (6/29 Update)&quot;, Locsic, 2026-06-24, https://locsic.com/thinking/lineshine-cpu-only-exascale/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/lineshine-supplement-tnp/">
+                <span class="related-card-meta"><time datetime="2026-06-26">2026-06-26</time><span>28 min read</span></span>
+                <strong>LineShine Addendum: New Details Confirmed by The Next Platform&#039;s Deep Dive</strong>
+                <em>An addendum to our LineShine coverage: The Next Platform’s deep teardown and HACI 2026 slides bring new details — the LX2’s joint design by NSC Shenzhen and Huawei, the true provenance of its SVE2 and SME units, and several confirmations and corrections to the original analysis.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/looped-transformer-recurrent-depth/">
+                <span class="related-card-meta"><time datetime="2026-09-05">2026-09-05</time><span>40 min read</span></span>
+                <strong>Looped Transformers Hit the Frontline: Why OpenAI, Zhipu, and Academia Converged on the Same Stack of Layers</strong>
+                <em>Recurrent depth turns model depth from an architectural constant into a runtime variable. This piece traces the route&#039;s seven-year lineage and engineering boundaries: Huginn made the case, Nanbeige proved it in production, and Astra and Zhipu carried it into the frontier narrative. The limits of the gains, and the cost in monitorability, are equally clear.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/isc2026-ai4s-validation-gap/">
+                <span class="related-card-meta"><time datetime="2026-06-25">2026-06-25</time><span>58 min read</span></span>
+                <strong>From ISC 2026 to AI4S: HPC Is Shifting from a &quot;Peak-FLOPS Machine&quot; into a &quot;Scientific Validation Engine&quot;</strong>
+                <em>**Declaration:** This article is written based on publicly available information as of June 25, 2026 (Beijing Time), including the ISC 2026 agenda, talk abstracts, the June TOP500 list, the NVIDIA official blog, *Nature* and peer-reviewed journal papers, FDA public documents, and other sources. It d</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/diffusion-vs-autoregressive/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>13 min read</span></span>
+                <strong>Text Diffusion vs. Autoregressive: The Paradigm War</strong>
+                <em>DiffusionGemma at 1,107 tok/s, Mercury in commercial deployment, Dream 7B matching same-scale AR. Text diffusion went from papers to products in two years, but reasoning quality remains the fatal gap. Three-route landscape, scenario analysis, and architectural convergence.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/isc2026-ai4s-validation-gap/"><span>Newer</span><strong>From ISC 2026 to AI4S: HPC Is Shifting from a &quot;Peak-FLOPS Machine&quot; into a &quot;Scientific Validation Engine&quot;</strong></a><a href="/thinking/ai-compiler-layer-toll-booth/"><span>Older</span><strong>The Toll Booth in the Throat: Why the AI Compiler Layer Creates Enormous Value but Captures Almost None of It</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">HPC</span><span class="tag">supercomputer</span><span class="tag">CPU</span><span class="tag">architecture</span><span class="tag">TOP500</span><span class="tag">LineShine</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>LineShine Tops TOP500: 2 EFLOPS on a Fully Domestic Pure-CPU Architecture — Does the Route Still Have Hope?</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. The LX2 Processor: Fitting 304 Cores Into a Known Die Area</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 Process Node and Die Area Estimation</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Microarchitecture: Benchmarked Against ARM Neoverse V2</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.3 SME: Matrix Acceleration on a CPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>1.4 Memory Hierarchy</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>1.5 What Multi-Precision Compute Physically Means</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>II. From Node to System</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.1 Compute Node</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.2 Rack and Physical Scale</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.3 LingQi Interconnect: The Huawei UB Hypothesis</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>2.4 Storage</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>III. Software: From Code to SME Instructions</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.1 Compiler</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.2 AI Framework Invocation Chain</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.3 MPI and Software-Defined Streams</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>3.4 OS and Large-Scale Operations</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>IV. Empirical Evidence: Probing the Limits of Pure CPU Clusters Through Three Case Studies</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.1 MatRIS-MoE: Why CPU Won Over GPU on Second-Derivative Training</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.2 D2AR: 64 GB HBM and the AI Training Ceiling</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>4.3 CAPES: Pure CPU&#039;s Structural Advantage in Mixed-Precision Workflows</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>4.4 HPCG: What the 1% Ratio Exposes</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>4.5 Cross-Comparison: The Full Capability Boundary</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>V. Does the Pure CPU Architecture Route Still Have Hope for HPC Clusters?</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.1 The Route&#039;s Current Position in Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>5.2 Why Japan Pivoted to Heterogeneous</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>5.3 Quantitative Capability Boundaries of the Pure CPU Route</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>5.4 How Many Generations Does This Route Have Left?</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-29</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

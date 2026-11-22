@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality — Locsic</title>
+  <meta name="description" content="220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality — Locsic" />
+  <meta property="og:description" content="220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/spacex-colossus-compute-reality/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/spacex-colossus-compute-reality/en-fig1-architecture.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="SpaceX" />
+  <meta property="article:tag" content="xAI" />
+  <meta property="article:tag" content="Anthropic" />
+  <meta property="article:tag" content="算力" />
+  <meta property="article:tag" content="IPO" />
+  <meta property="article:tag" content="Colossus" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality — Locsic" />
+  <meta name="twitter:description" content="220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/spacex-colossus-compute-reality/en-fig1-architecture.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/spacex-colossus-compute-reality/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/spacex-colossus-compute-reality/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/spacex-colossus-compute-reality/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/spacex-colossus-compute-reality/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/spacex-colossus-compute-reality/"},"headline":"Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality","description":"220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively.","image":["https://locsic.com/media/articles/spacex-colossus-compute-reality/en-fig1-architecture.png","https://locsic.com/media/articles/spacex-colossus-compute-reality/en-fig2-supply-demand.png","https://locsic.com/media/articles/spacex-colossus-compute-reality/en-fig3-signals.png"],"inLanguage":"en","keywords":"AI基础设施, SpaceX, xAI, Anthropic, 算力, IPO, Colossus, GPU, AI Infrastructure Rebuild, AI, Infrastructure, Supernode","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/spacex-colossus-compute-reality/","datePublished":"2026-06-13T13:55:25.394Z","dateModified":"2026-06-13T13:55:25.394Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality","item":"https://locsic.com/thinking/spacex-colossus-compute-reality/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/spacex-colossus-compute-reality/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/spacex-colossus-compute-reality/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/spacex-colossus-compute-reality/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality</h1>
+        <p class="detail-summary js-detail-summary">220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-13</span><span>Thinking</span><span>16 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="b416a9591aa7e387e4ae74811bcf028ce90e1574f82d8242f313b6451aff06b7"><h2 id="article-section-1">Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality</h2>
+<p>220,000 GPUs built and leased out within a year. The SpaceX Colossus lease reveals the vast gap between owning compute and using it effectively.</p>
+<p>220,000 NVIDIA GPUs. 300 megawatts of power. Built inside a former appliance factory in Memphis, Tennessee. This is Colossus 1 — Elon Musk's AI supercomputer and one of the largest AI training clusters in the world. On June 12, 2026, SpaceX completed its IPO at a $2.1T valuation, the largest public offering in history. A core narrative underpinning that valuation: AI compute.</p>
+<p>But the day before the IPO, Bloomberg revealed an awkward truth: SpaceX had decided to lease out the entirety of Colossus 1's compute capacity because xAI's own team had "encountered technical difficulties" using the cluster to train Grok models.</p>
+<p>There is a wide gulf between owning compute and using it effectively — an entire chain of engineering capability, product capability, and commercial capability. The Colossus 1 lease laid bare every broken link in that chain.</p>
+<h2 id="article-section-2">I. The Event: A Supercomputer Changes Hands</h2>
+<p>The timeline is straightforward.</p>
+<p>In mid-2025, xAI (by then merged into SpaceX) rapidly built Colossus 1 in Memphis. 220,000 GPUs spanning three architecture generations — H100, H200, and GB200 — delivering 300 megawatts of compute. The project reportedly went from groundbreaking to online in a matter of months. This was classic Musk: turbine generators burning natural gas to bypass federal environmental review, firing up over community protests.</p>
+<p>On May 6, 2026, Anthropic announced it was leasing the full capacity of Colossus 1. Two weeks later, SpaceX's S-1 filing disclosed the price: $12.5B per month, with the contract running through May 2029 and a total value potentially exceeding $400B. Shortly after, Google followed suit, leasing roughly 110,000 GPUs at $9.2B per month.</p>
+<p>Musk himself posted on X that these were merely 180-day short-term leases and that the compute "might be reclaimed if capacity gets tight." But the S-1 contained no language suggesting short-term arrangements. The 90-day termination right was mutual, but neither Anthropic nor Google would trigger an exit clause right after moving in.</p>
+<p>The key numbers: SpaceX's AI segment lost $2.5B in Q1 2026 on revenue of just $818M. Meanwhile, the Anthropic contract alone represents $15B in annualized revenue.</p>
+<h2 id="article-section-3">II. The Technical Cause: Built Too Fast to Run Cohesively</h2>
+<p>Colossus 1 was leased out not because SpaceX was feeling generous, but because xAI's own team couldn't make it work.</p>
+<p>Bloomberg's reporting used two key phrases: latency issues and hardware variations. Tom's Hardware offered a more direct diagnosis: Colossus 1's mixed architecture (H100, H200, and GB200 — three different GPU generations housed in the same cluster) was the structural cause of training inefficiency.</p>
+<p>Some background is in order. Large-scale AI training — particularly the pre-training phase for frontier models — demands extremely high cluster homogeneity. Different GPU generations differ in interconnect bandwidth, memory capacity, and compute precision. When you assemble 220,000 mixed-architecture GPUs into a single cluster for parallel training, the slowest node dictates overall throughput. H100s can't keep pace with GB200s, and the entire pipeline drags. This is not a software problem. It is architectural fragmentation at the physical level.</p>
+<p>xAI had originally planned to integrate three Memphis-area data center campuses (Colossus 1 and adjacent facilities) into a unified training cluster. But hardware generational divergence made cross-campus integration unworkable. Ultimately, xAI chose to migrate frontier training to Colossus 2 — a new cluster built exclusively on Blackwell architecture — while Colossus 1 became "a first-generation asset in search of a better use case."</p>
+<p>Tom's Hardware nailed it: Colossus 1 was downgraded from a training asset to an inference asset. Training requires massive homogeneous parallelism. Inference does not. Inference runs fine on single nodes or small-scale parallel setups. A mixed-architecture cluster that chokes on training can still serve inference workloads without issue.</p>
+<p><strong>Colossus 1 went from operational to proven-unsuitable-for-frontier-training in less than a year.</strong> A 220,000-GPU supercluster on a five-year depreciation schedule became a "second-hand inference farm" in year one. This is not Musk's personal failing — it is a structural dilemma facing the entire AI industry in the compute arms race: hardware iteration cycles (Hopper → Blackwell → Rubin) move far faster than data center construction timelines. The cluster you desperately build today is obsolete next year.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/spacex-colossus-compute-reality/en-fig1-architecture.png" alt="Colossus 1 vs Colossus 2 architecture comparison" loading="lazy" decoding="async" width="1516" height="1012" srcset="/media/articles/spacex-colossus-compute-reality/image.locsic-c323e0969d75f1aa-640.webp 640w, /media/articles/spacex-colossus-compute-reality/image.locsic-c323e0969d75f1aa-960.webp 960w, /media/articles/spacex-colossus-compute-reality/image.locsic-c323e0969d75f1aa-1440.webp 1440w, /media/articles/spacex-colossus-compute-reality/en-fig1-architecture.png 1516w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Colossus 1 vs Colossus 2 architecture comparison</figcaption></figure>
+<h2 id="article-section-4">III. The Demand Side: Why Anthropic Needed It Desperately</h2>
+<p>Colossus 1 was compute that xAI couldn't use. For Anthropic, it was a lifeline.</p>
+<p>Anthropic's problem is the exact inverse of xAI's: strong models, rapid user growth, but severely insufficient inference compute. Claude Code, Claude Pro, and Claude Max have been persistently rate-limited. Users queue for tokens. Product experience suffers. In the AI application layer, model availability matters just as much as model quality. Your model can be the best in the world — if users can't access it, it equals zero.</p>
+<p>What do 220,000 GPUs mean for Anthropic? SemiAnalysis's assessment: this compute translates directly into rate-limit relief for Claude Code and Opus. More users can get on. More API requests can be processed. More subscription revenue comes in.</p>
+<p>The brilliance of this deal lies in a perfect supply-demand match. xAI has compute but shrinking inference demand. Anthropic has users but not enough inference compute. Colossus 1's mixed architecture — a liability for frontier training (low parallel efficiency) — is irrelevant for inference (which doesn't depend on massive homogeneous parallelism). One party's waste is the other's treasure.</p>
+<p>Analysts at Mirae Asset estimated that Colossus 1 could theoretically generate $5–6B in annual revenue, neatly covering xAI's roughly $6B annualized net loss. Meanwhile, Anthropic, armed with this compute, could generate an estimated additional $15B in annualized recurring revenue (ARR). One transaction, and both sides got exactly what they needed most.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/spacex-colossus-compute-reality/en-fig2-supply-demand.png" alt="Supply-demand match: xAI and Anthropic's perfect alignment" loading="lazy" decoding="async" width="1516" height="1132" srcset="/media/articles/spacex-colossus-compute-reality/image.locsic-b83a56cc0820a6de-640.webp 640w, /media/articles/spacex-colossus-compute-reality/image.locsic-b83a56cc0820a6de-960.webp 960w, /media/articles/spacex-colossus-compute-reality/image.locsic-b83a56cc0820a6de-1440.webp 1440w, /media/articles/spacex-colossus-compute-reality/en-fig2-supply-demand.png 1516w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Supply-demand match: xAI and Anthropic's perfect alignment</figcaption></figure>
+<h2 id="article-section-5">IV. Grok's Real Position: Decent Model, Not Enough Users to Fill the Compute</h2>
+<p>On why xAI chose to lease its compute, two popular misconceptions need correcting.</p>
+<p>Misconception one: "Grok is too bad, so they don't need compute."</p>
+<p>Not quite. Grok 4.3 launched on April 30, 2026, supporting 1M token context and native video input. Grok 4 Fast supports 2M context at $0.20/1M input tokens — the cheapest long-context frontier model on the market. Grok Heavy ($300/month) uses a parallel agent mode to push SWE-bench from ~69% to ~72%. In May, Grok Build 0.1 launched — a model specifically optimized for coding scenarios.</p>
+<p>This iteration pace is not slow. Model quality is competitive in the first tier, and pricing is more aggressive than OpenAI's.</p>
+<p>Misconception two: "xAI gave up on model training."</p>
+<p>Wrong. xAI's frontier training continues on Colossus 2. Colossus 2 uses a unified Blackwell architecture, purpose-built and designed for frontier training. Leasing Colossus 1 does not mean stopping training — it means repurposing an asset that wasn't suited for training.</p>
+<p>The real picture is more nuanced: Grok's model iteration is keeping pace, but the user base isn't large enough to absorb the inference capacity of 220,000 GPUs. Third-party estimates put Grok's monthly active users at roughly 50 million. That's not small, but it's an order of magnitude below ChatGPT's 800M+ weekly actives. More critically, TechCrunch reported that Grok's usage has "declined significantly" in recent months.</p>
+<p>Compute was built faster than user growth. The inference capacity of 220,000 GPUs exceeds Grok's current request volume. Rather than let GPUs idle and depreciate, xAI chose to lease them to whoever needed them most.</p>
+<p>This points to a problem the industry has systematically underestimated: the value of AI compute is realized not in owning it, but in having enough users and products to consume it. A good model doesn't guarantee a large user base. A large user base doesn't guarantee inference revenue that covers compute depreciation. xAI is doing well at the model layer but still playing catch-up on productization and commercialization.</p>
+<p>Grok also lacks enterprise compliance certifications — SOC 2, HIPAA — the basic prerequisites for regulated industries. xAI hasn't obtained them yet. This means high-value enterprise clients in finance, healthcare, and legal sectors are essentially walled off. GPT models on Azure and AWS come with full compliance backing. Grok doesn't. This is a structural bottleneck constraining its inference demand growth.</p>
+<h2 id="article-section-6">V. The Arithmetic: From Liability to Revenue Line</h2>
+<p>The numbers make it clearer.</p>
+<p>xAI's financials (S-1 disclosure):</p>
+<ul>
+<li>Q1 2026 AI segment operating loss: ~$2.5B</li>
+<li>Q1 2026 AI segment revenue: $818M</li>
+<li>Annualized net loss: ~$6B</li>
+<li>Grok usage: declining</li>
+</ul>
+<p>Colossus 1 lease revenue:</p>
+<ul>
+<li>Anthropic contract: $12.5B/month → $15B annualized</li>
+<li>Google contract: $9.2B/month → $110B annualized</li>
+<li>Combined annualized: ~$260B</li>
+</ul>
+<p>A single leasing transaction pulled a segment losing $6B a year above the breakeven line. SpaceX's S-1 called this a "dual monetization strategy" — doing AI models (Grok) and AI infrastructure (leasing GPUs) simultaneously. But the subtext is clear: xAI overbuilt compute and needed a path to monetization before the IPO.</p>
+<p>IPO valuation support:</p>
+<ul>
+<li>Market pricing: $2.1T</li>
+<li>Morningstar independent valuation: $780B</li>
+<li>Gap: ~63%</li>
+</ul>
+<p>This $260B/year in lease revenue is a critical pillar propping up the $2.1T valuation. Strip out that revenue, and xAI's AI segment is a story of $6B annual losses, declining users, and decent-but-underutilized model competitiveness. Add that revenue, and it becomes an "AI infrastructure platform company" with $260B in annualized infrastructure revenue + space + satellite internet.</p>
+<p>SpaceX is essentially doing GPU-style cloud reselling. Same logic as AWS selling EC2: you have surplus compute, you lease it out. The difference is that AWS sells general-purpose cloud, while SpaceX is leasing AI-specific GPU clusters — more vertical, more scarce, more expensive.</p>
+<h2 id="article-section-7">VI. Industry Signals: Capital Running Ahead of Engineering</h2>
+<p>The Colossus 1 lease is not an isolated event. Two other developments the same day point to the same conclusion.</p>
+<p>Signal one: Meta begins limiting internal token usage. The Information reported that Meta instructed employees in an internal memo to reduce AI inference consumption, encouraging use of the internal MetaCode tool rather than external APIs. Meta's internal AI spending projections for 2026 reached the "billions" scale. Wired reported the same day that Meta's Applied AI team — formed in March — was riddled with internal complaints about trivial projects and "soul-crushing" work. The chip integration plan was also paused due to difficulties with Rivos integration.</p>
+<p>Signal two: KPMG withdraws AI benefits report. Financial Times reported that KPMG retracted a report on the commercial value of AI after discovering that the adoption case studies in the report appeared to be fabricated by AI hallucinations. A top-tier global consulting firm used AI to write a report exaggerating AI's benefits, got caught, and retracted it. A perfect meta-irony: AI itself proved that AI adoption data is unreliable.</p>
+<h3 id="article-section-8">Three Signals, One Judgment</h3>
+<p>Put all three together:</p>
+<ul>
+<li>SpaceX has 220,000 GPUs but its own team can't run them. Owning compute ≠ Having engineering capability</li>
+<li>Meta has a multi-billion AI budget but low internal morale and cost overruns. Having budget ≠ Having execution efficiency</li>
+<li>KPMG had an AI report, but the content was AI-generated fiction. Having data ≠ Having real signal</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/spacex-colossus-compute-reality/en-fig3-signals.png" alt="Three signals one judgment" loading="lazy" decoding="async" width="1516" height="1516" srcset="/media/articles/spacex-colossus-compute-reality/image.locsic-3ba2a89add6dc93c-640.webp 640w, /media/articles/spacex-colossus-compute-reality/image.locsic-3ba2a89add6dc93c-960.webp 960w, /media/articles/spacex-colossus-compute-reality/image.locsic-3ba2a89add6dc93c-1440.webp 1440w, /media/articles/spacex-colossus-compute-reality/en-fig3-signals.png 1516w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three signals one judgment</figcaption></figure>
+<p>Dense capital deployment (SpaceX's $2.1T market cap, Mistral's €20B valuation, Kioxia's $274B market cap surpassing Toyota) is running ahead of engineering execution capability and product maturity. GPUs can be bought. Data centers can be built. But turning GPUs into products that users will pay for — that path has no shortcuts.</p>
+<h2 id="article-section-9">Conclusion: Compute Gets You In the Door — It's Not a Moat</h2>
+<p>The AI infrastructure competition is shifting from Phase One to Phase Two.</p>
+<p>Phase One (2023–2025): Who has the most GPUs, the biggest clusters, the fastest build speed. Colossus 1 is the quintessential product of this era — fast, enormous, aggressive.</p>
+<p>Phase Two (2026–): Who can convert compute into products that users will pay for. xAI has compute but a shrinking user base. Anthropic has users but not enough compute. The Colossus 1 lease is fundamentally a re-division of labor across the industry value chain: the infrastructure layer (SpaceX) selling compute to the application layer (Anthropic).</p>
+<p>Musk leasing Colossus 1 before the IPO was a shrewd business move: converting idle assets into the biggest revenue growth line in the prospectus. But it also exposed a problem every AI compute player must face: hardware iteration outpaces data center construction cycles. Hopper → Blackwell → Rubin, each generation roughly two years. A hyperscale cluster takes a year from groundbreaking to going online — and in its first year of operation, a new GPU generation may already render it a "mixed-architecture inefficient asset."</p>
+<p>Colossus 1 is not a failed experiment. It proved you can build a 220,000-GPU cluster in months — itself an engineering marvel. But it also proved: building fast doesn't mean building right, and owning compute doesn't mean creating value from it.</p>
+<p>A lighthouse can be built at the edge of the land. But if no ships need its guidance, no matter how bright the light, it's only a cost.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/spacex-colossus-compute-reality/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/spacex-colossus-compute-reality/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality&quot;, Locsic, 2026-06-13, https://locsic.com/thinking/spacex-colossus-compute-reality/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality&quot;, Locsic, 2026-06-13, https://locsic.com/thinking/spacex-colossus-compute-reality/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/token-factory-ledger/">
+                <span class="related-card-meta"><time datetime="2026-10-11">2026-10-11</time><span>85 min read</span></span>
+                <strong>The Token Factory Ledger: The Other Side of Soaring Demand</strong>
+                <em>In 2026 the compute market raises and cuts prices at once. This article audits compute as a token factory: the token is not a stable unit of account; prices split into deflating old tiers and a firm frontier; amortization, not power, drives stock cost; China&#039;s high-end GPUs run two ledgers, with stock resale near purchase price and spot at a premium; profit settles in chips and scarce stock; pricing power anchors with model labs; the risk rests on financing and 2027 utilization.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 min read</span></span>
+                <strong>Agent-Written Inference Engines Beat SGLang</strong>
+                <em>An inference engine written by an AI agent out-earned SGLang in a test run by the paper&#039;s authors. Each agent got twelve hours to write an engine from scratch for a 320-billion-parameter model, serve the same replayed coding traffic as SGLang, and be scored by simulated income per GPU-hour. Two of the eleven engines came out ahead, the best earning about forty percent more, and six earned nothing. Neither winner decoded faster than SGLang; the edge came from how requests were queued and admitted. The question the paper set out to answer is how far an agent can take this kind of systems engineering on its own.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 min read</span></span>
+                <strong>NVLink&#039;s Moat: The Battle for Open Scale-Up Interconnect</strong>
+                <em>In a 72-GPU MoE model, every token-routing all-to-all step waits on the slowest hop. Microsecond latency is catastrophic; sub-microsecond is the cure. As clusters scale from 8 to 8,192 GPUs, the network transforms from a data pipe into a shared-memory backplane. This article dissects why GPUs need interconnects, the seven walls of the Scale-Up plane, the five pillars of memory semantics, NVLink&#039;s decade of decisions, the starting points of five open camps (UALink/SUE/EthLink/Huawei), why technical divergence follows business logic, and how architects decide domain size and TCO.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/kv-cache-storage-tier-revolution/"><span>Newer</span><strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong></a><a href="/thinking/cpo-vs-npo-semianalysis-optics-debate/"><span>Older</span><strong>One Report Wiped Out Optical Stocks: Is CPO Actually Dead?</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI基础设施</span><span class="tag">SpaceX</span><span class="tag">xAI</span><span class="tag">Anthropic</span><span class="tag">算力</span><span class="tag">IPO</span><span class="tag">Colossus</span><span class="tag">GPU</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Compute Power Is Not Fighting Power: What the SpaceX Colossus Lease Tells Us About AI Infrastructure Reality</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. The Event: A Supercomputer Changes Hands</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>II. The Technical Cause: Built Too Fast to Run Cohesively</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>III. The Demand Side: Why Anthropic Needed It Desperately</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>IV. Grok&#039;s Real Position: Decent Model, Not Enough Users to Fill the Compute</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>V. The Arithmetic: From Liability to Revenue Line</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>VI. Industry Signals: Capital Running Ahead of Engineering</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Three Signals, One Judgment</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Conclusion: Compute Gets You In the Door — It&#039;s Not a Moat</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-13</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

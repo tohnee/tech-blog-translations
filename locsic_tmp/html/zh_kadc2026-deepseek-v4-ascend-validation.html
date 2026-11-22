@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>DeepSeek V4 + 昇腾：国产大模型推理的全栈验证 — Locsic</title>
+  <meta name="description" content="DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="DeepSeek V4 + 昇腾：国产大模型推理的全栈验证 — Locsic" />
+  <meta property="og:description" content="DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="thinking" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="DeepSeek V4 + 昇腾：国产大模型推理的全栈验证 — Locsic" />
+  <meta name="twitter:description" content="DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kadc2026-deepseek-v4-ascend-validation/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kadc2026-deepseek-v4-ascend-validation/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/"},"headline":"DeepSeek V4 + 昇腾：国产大模型推理的全栈验证","description":"DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"thinking, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/","datePublished":"2026-05-25T14:51:03.000Z","dateModified":"2026-09-22T07:34:51.727Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"DeepSeek V4 + 昇腾：国产大模型推理的全栈验证","item":"https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kadc2026-deepseek-v4-ascend-validation/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">DeepSeek V4 + 昇腾：国产大模型推理的全栈验证</h1>
+        <p class="detail-summary js-detail-summary">DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>思考</span><span>36 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="25f2314f42e1c31091166f037c55f31e4fdd27614dd5f4d2c6b2a702f21c0b0e"><h2 id="article-section-1">DeepSeek V4 + 昇腾：国产大模型推理的全栈验证</h2>
+<p>DeepSeek V4 是目前最极端的 MoE 推理负载：1.6T 总参、49B 激活、1.56% 激活率、1M 上下文——能完整跑通 V4，几乎就没有跑不了的模型。这给了国产算力适配一个硬标准。本文以 V4 的架构参数为尺，逐层拆解它对昇腾软硬件栈的压力点与全栈验证链。</p>
+<blockquote>
+<p>KADC 2026 系列分析 · 第 4 篇 · 端到端验证链 / 国产推理算力</p>
+</blockquote>
+<hr />
+<h2 id="article-section-2">为什么 DeepSeek V4 是昇腾的终极测试</h2>
+<p>谈国产算力适配大模型推理，最常见的说法是"支持主流模型"。但"主流"两个字太含混——DeepSeek V4 的出现，终于给了一个硬标准：如果你能完整跑通 V4 的推理，那几乎就没有你跑不了的模型。</p>
+<p>原因很简单：DeepSeek V4 是目前最极端的 MoE 推理负载，没有之一。</p>
+<p>先看架构参数。V4 总参数量 1.6T，激活参数 49B，61 层 Transformer，hidden dimension 7,168。384 个路由专家加 1 个共享专家，共 385 个 FFN 模块。每个 token 只激活 topK=6 个路由专家——激活率仅 1.56%。专家中间维度 3,072。注意力头 128 个，头维度 512。上下文窗口 1M tokens。</p>
+<p>这套参数对推理系统施加的压力是全方位的：</p>
+<p><strong>算子兼容性。</strong> MoE 的 Expert Dispatch 和 Expert Combine 是非标准算子，不同硬件的实现路径差异大。加上 V4 独特的 CSA（4× 压缩）和 HCA（128× 压缩）注意力机制，标准算子库不一定覆盖。</p>
+<p><strong>EP 通信效率。</strong> 384 路由专家意味着 Expert Parallelism 需要大规模 All-to-All 通信。每个 token 要 dispatch 给 6 个专家、再从 6 个专家 combine 回来。单包大小只有 7-14KB，但频次随专家数呈平方级增长。这对互联带宽和通信延迟极其敏感。</p>
+<p><strong>KV Cache 容量和带宽。</strong> 1M tokens 上下文 + 128 个注意力头 + 512 头维度，KV Cache 的存储需求是天文数字。V4 采用了 BF16（RoPE 部分）+ FP8（其余部分）混合精度存储来压缩，索引器甚至降到 FP4——这说明 V4 团队自己在设计时就已经把 KV Cache 压力推到了极限。</p>
+<p><strong>长序列 Attention 计算。</strong> 滑动窗口 128 固然减轻了全局 attention 的压力，但 1M tokens 的序列管理、前缀缓存、以及 attention kernel 的内存访问模式，仍然是工程挑战。</p>
+<p>一言以蔽之：DeepSeek V4 是一把尺子。昇腾在这把尺子上的刻度，就是国产推理算力的真实水位。</p>
+<hr />
+<h2 id="article-section-3">一、算子层：TileLang 的跨平台验证</h2>
+<p>适配任何新硬件，第一道关卡永远是算子。</p>
+<p>算子层的核心问题是：大模型推理用到的上百个算子，能不能在新硬件上跑起来？跑起来之后，性能够不够？开发成本高不高？</p>
+<p>昇腾的算子生态主要有两条路径：Triton 前端和 TileLang 前端。前者已有 600+ 算子，后者 300+。但这次 KADC 上最值得关注的信息，来自北京大学杨智团队的 TileLang 验证结果。</p>
+<h3 id="article-section-4">TileLang 的跨平台机制</h3>
+<p>TileLang 是一个 Tile 级编程抽象的算子框架。它的核心思路是：把算子分解为 Tile 级操作——可以理解为一块一块的数据操作——Tile 大小可以按硬件特性调整。底层 codegen（代码生成器）针对不同硬件生成不同的微架构指令。</p>
+<p>这意味着什么？一个 TileLang 算子源码，可以同时在 NVIDIA GPU 和昇腾 NPU 上运行。不同硬件的差异被 codegen 层屏蔽了，开发者只需要维护一套代码。</p>
+<p>杨智团队的验证结论是：TileLang 在 DeepSeek V4 算子实践中表现"高开发效率与高性能"，Developer 模式下不同平台的算子仅有少量代码存在区别。</p>
+<p><strong>这个结论很重要，但需要准确理解它说了什么、没说什么。</strong></p>
+<p>它说的是：用 TileLang 写 DeepSeek V4 需要的核心算子，昇腾上的适配成本很低，性能也达到了可用水平。这是经过实际验证的——不是华为自述，是北大团队的独立报告。</p>
+<p>它没说的是：所有 V4 用到的算子都已经覆盖。600+ Triton + 300+ TileLang，覆盖了"主流模型关键算子样例"，但"关键算子"不等于"全部算子"。长尾算子——尤其是一些特殊的 normalization、量化、或 V4 独有的 CSA/HCA 注意力机制中的细节算子——可能还需要逐个验证。</p>
+<h3 id="article-section-5">已验证 vs 待验证</h3>
+<p>对于 MoE 推理最核心的算子——Expert Dispatch、Expert Combine、Attention kernel——可以认为已验证。这些是 TileLang 明确展示的场景。</p>
+<p>但对于 Triton 前端的算子，情况更复杂。目前已知 Triton 算子在昇腾上的性能是 Ascend C（昇腾原生算子）的 0.6-0.9 倍。这个范围不小——0.6 倍意味着几乎慢一倍，0.9 倍则接近原生。具体到 V4 推理，哪些算子落在 0.6 哪些落在 0.9，目前没有公开的逐算子基准数据。</p>
+<hr />
+<h2 id="article-section-6">二、框架层：PyTorch 生态对齐</h2>
+<p>算子层解决"能不能跑"的问题，框架层解决"迁移成本有多高"的问题。</p>
+<p>这里的数字是：2300+ API 与 PyTorch 社区对齐。</p>
+<h3 id="article-section-7">数字背后的含义</h3>
+<p>2300+ API 对齐意味着什么？意味着大部分用 PyTorch 写的模型代码，理论上可以 zero-shot 迁移到昇腾上运行——import torch 改成 import torch_npu，大部分代码不需要修改。</p>
+<p>但"对齐"这个词需要拆开看。API 签名对齐（函数名、参数、返回值一致）和性能对齐（同样的 API 在不同硬件上跑出相似的性能）是两件事。2300+ API 对齐说的是前者，不保证后者。</p>
+<p>举个具体例子：<code>torch.nn.functional.scaled_dot_product_attention</code> 这个 API 在昇腾上可能签名完全一致，但内部实现路径不同——NVIDIA 走 FlashAttention kernel，昇腾走自己的 attention kernel——两者的性能特征、内存占用、数值精度可能都有差异。</p>
+<p>更实质的指标是这几个：</p>
+<p><strong>40+ 模型图模式入图。</strong> 图模式（torch.compile 等）是把 PyTorch 的动态图编译成静态计算图以提升性能。40+ 模型能成功入图，说明昇腾的图编译器已经覆盖了主流模型结构。</p>
+<p><strong>20+ 模型 FSDP2 开箱即用。</strong> FSDP2（Fully Sharded Data Parallel v2）是 PyTorch 的分布式训练/推理方案。20+ 主流大模型能开箱即用，说明分布式推理的框架适配已基本到位。</p>
+<h3 id="article-section-8">verl 的信号</h3>
+<p>verl 是目前最活跃的开源 RL 训练框架之一，用于 RLHF、GRPO 等训练后处理。昇腾与 verl 深度合作，实现了 fully async 模式，RL 训练效率提升 2 倍。</p>
+<p>这个信号的含金量在于：它说明昇腾的适配不只是推理，训练后处理（RLHF/GRPO）也开始跑通了。而 RL 训练对框架的要求比纯推理更高——它涉及生成、奖励模型、策略更新的复杂循环，任何一个环节断链都不行。</p>
+<p>8+ 强化学习社区合作，累计合入 10000+ 行代码。这是实实在在的开源贡献量，不是口头的"兼容"承诺。</p>
+<hr />
+<h2 id="article-section-9">三、推理引擎层：vLLM + SGLang + xLLM</h2>
+<p>框架层是基础设施，推理引擎才是用户直接交互的层。这一层的适配质量，直接决定了推理体验。</p>
+<p>昇腾在这一层同时拿下了三个推理引擎：vLLM、SGLang、xLLM。这不是随机选择，三个引擎分别覆盖了推理场景的不同需求。</p>
+<h3 id="article-section-10">vLLM：原生合入</h3>
+<p>vLLM 是当前通用 LLM 推理的事实标准。昇腾是唯一自主创新硬件厂商原生合入 vLLM 主干代码。</p>
+<p>"原生合入"和"适配层"有本质区别。适配层是事后 patch——硬件厂商维护一个 fork，用户需要用特定的分支或安装额外的 patch 包。原生合入意味着昇腾是 vLLM 的一等公民，主仓的每一次更新都会包含昇腾的适配代码。</p>
+<p>具体性能数据：长序列场景首 Token 时延降低 30%。这个数字需要有上下文——降低 30% 是相对什么？如果是相对昇腾之前的实现，那说明原生合入后的优化效果显著；如果是相对 NVIDIA GPU，那这个数字就更惊人。从 KADC 的表述来看，更可能是前者。</p>
+<h3 id="article-section-11">SGLang：原生合入</h3>
+<p>SGLang 是目前最快的开源推理框架之一，尤其在 structured generation（结构化生成）场景下表现出色。昇腾是唯一自主创新非 GPU 硬件厂商原生合入 SGLang 主仓。</p>
+<p>SGLang 的性能优势来自其对推理过程的深度优化——radix attention、continuous batching 的精细调度、以及对 KV Cache 的高效管理。昇腾能原生合入 SGLang，说明这些优化逻辑已经能在昇腾的硬件特性上正确运行。</p>
+<h3 id="article-section-12">xLLM：全模态</h3>
+<p>xLLM 是中国团队的开源大模型推理引擎，定位是"如同操作系统般连接底层芯片与上层大模型应用"。它的特点是原生支持文本、图像、视频全模态，并且深度适配昇腾超节点技术。</p>
+<p>xLLM 的意义在于：它不是在通用推理框架上加一个昇腾后端，而是从一开始就考虑了昇腾超节点的互联特性。未来将深度适配昇腾 950 超节点——这是一个面向未来的布局。</p>
+<h3 id="article-section-13">三个引擎同时适配意味着什么？</h3>
+<ul>
+<li><strong>vLLM</strong> 适合通用 LLM 服务部署，用户基数最大</li>
+<li><strong>SGLang</strong> 适合追求极致延迟和吞吐的场景</li>
+<li><strong>xLLM</strong> 适合多模态和超节点场景</li>
+</ul>
+<p>昇腾不是选边站，而是全面覆盖。这降低了用户的选择成本——不管你用哪个推理引擎，昇腾都是可选平台。</p>
+<hr />
+<h2 id="article-section-14">四、EP 通信优化：MoE 推理的核心瓶颈</h2>
+<p>前面三层（算子、框架、推理引擎）解决的还是"能不能跑"和"好不好用"的问题。EP 通信优化解决的是"能不能跑得快"的问题——而这恰恰是 MoE 推理最大的性能瓶颈。</p>
+<h3 id="article-section-15">DeepSeek V4 的 EP 挑战</h3>
+<p>Expert Parallelism（专家并行）是 MoE 模型推理的核心分布式策略。384 个路由专家分布在多张卡上，每个 token 需要被 dispatch 到其 topK=6 个专家所在的卡上，计算完后再 combine 回来。</p>
+<p>这个过程需要 All-to-All 通信。问题在于：</p>
+<ol>
+<li>
+<p><strong>单包极小。</strong> 每个 token 发给单个专家的数据包只有 7-14KB（取决于 hidden dim 和 batch 配置）。这么小的包，传统的 TCP/IP 网络协议栈效率极低——协议头开销占比大，中断处理频繁。</p>
+</li>
+<li>
+<p><strong>频次极高。</strong> 如果一个 batch 有 B 个 token，每个 token 要发 6 个包、收 6 个包。384 张卡之间，每个 step 的通信次数是 B × 6 × 2（dispatch + combine）。</p>
+</li>
+<li>
+<p><strong>延迟敏感。</strong> MoE 的 dispatch 和 combine 是在推理的 forward pass 中间发生的，不像数据并行可以和计算重叠。通信延迟直接加到推理延迟上。</p>
+</li>
+</ol>
+<h3 id="article-section-16">昇腾的解决方案</h3>
+<p>从 KADC 发布的信息看，昇腾的 EP 通信方案有几个关键设计：</p>
+<p><strong>Scale Up 域完成 EP 通信。</strong> 不经过传统网络（RoCE/InfiniBand），直接在超节点内部的 Scale Up 互联上完成。这避免了协议栈开销，降低了延迟。</p>
+<p><strong>Load&amp;Store 语义处理小包。</strong> 7-14KB 的小包不走 DMA（DMA 对小包有启动开销），而是用 Load&amp;Store 语义——本质上就是 CPU-like 的内存访问，由硬件直接完成。这大幅降低了小包通信的延迟。</p>
+<p><strong>DMA 处理大包。</strong> 当 batch size 大、包 size 超过阈值时，切换到 DMA 模式，利用硬件 DMA 引擎实现高带宽传输。</p>
+<p><strong>CCU 硬化集合通信。</strong> CCU（集合通信单元）把集合通信操作（AllReduce、All-to-All 等）硬化到芯片中，减少 CPU 参与度。这对 MoE 的高频集合通信尤其重要。</p>
+<p><strong>SSU + UB 直连 KV Cache。</strong> SSU（共享存储单元）和 UB（统一缓冲区）直连 KV Cache，带宽提升据称可达"一个数量级"。</p>
+<h3 id="article-section-17">从 CloudMatrix 384 到昇腾 950</h3>
+<p>目前已有的验证数据来自 CloudMatrix 384（基于昇腾 910C）：</p>
+<ul>
+<li>384 张 910C 组成的集群</li>
+<li>DeepSeek-R1 推理验证（注：R1 基于 V3 架构，比 V4 简单）</li>
+<li>EP320 配置（320 个专家并行）</li>
+<li>decode 性能：<strong>1,943 tok/s/NPU</strong></li>
+</ul>
+<p>这个数据来自 arXiv 论文（2506.12708），是独立可查证的。</p>
+<p>昇腾 950 超节点声称支持 EP8192（8192 卡）。如果互联带宽翻倍、加上 SSU KV Cache 的带宽提升，推理性能理论上会大幅高于 CloudMatrix 384 的水平。</p>
+<p>但"理论上"和"已验证"之间，隔着实际的交付和测试。</p>
+<hr />
+<h2 id="article-section-18">五、诚实评估：已验证 vs 待验证</h2>
+<p>把前面的分析整理成一张表：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>环节</th>
+<th>验证状态</th>
+<th>证据来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TileLang 算子跨平台支持</td>
+<td>✅ 已验证</td>
+<td>北大杨智团队公开报告</td>
+</tr>
+<tr>
+<td>DeepSeek V4 推理在昇腾上可运行</td>
+<td>✅ 已验证</td>
+<td>KADC 多方确认</td>
+</tr>
+<tr>
+<td>vLLM 原生合入昇腾后端</td>
+<td>✅ 已验证</td>
+<td>vLLM 开源仓库可查</td>
+</tr>
+<tr>
+<td>SGLang 原生合入昇腾后端</td>
+<td>✅ 已验证</td>
+<td>SGLang 开源仓库可查</td>
+</tr>
+<tr>
+<td>xLLM 深度适配昇腾</td>
+<td>✅ 已验证</td>
+<td>xLLM 开源仓库可查</td>
+</tr>
+<tr>
+<td>PyTorch 2300+ API 对齐</td>
+<td>⚠️ 部分验证</td>
+<td>API 签名对齐已确认，性能特征缺乏公开基准</td>
+</tr>
+<tr>
+<td>verl RL 训练效率 2×</td>
+<td>⚠️ 部分验证</td>
+<td>数值来自合作方，缺乏独立复现</td>
+</tr>
+<tr>
+<td>Triton 算子性能 0.6-0.9× Ascend C</td>
+<td>⚠️ 部分验证</td>
+<td>范围较大，缺乏逐算子公开数据</td>
+</tr>
+<tr>
+<td>EP320（384 卡）推理 1,943 tok/s/NPU</td>
+<td>✅ 已验证</td>
+<td>arXiv:2506.12708 论文</td>
+</tr>
+<tr>
+<td>EP8192（8192 卡）推理性能</td>
+<td>❌ 未验证</td>
+<td>无公开数据</td>
+</tr>
+<tr>
+<td>SSU + UB 直连 KV Cache 带宽提升</td>
+<td>❌ 未验证</td>
+<td>仅有华为自述，无独立测试</td>
+</tr>
+<tr>
+<td>MoE 通信时延 1ms 目标</td>
+<td>❌ 未验证</td>
+<td>仅为目标值</td>
+</tr>
+<tr>
+<td>昇腾 950 超节点实际推理性能</td>
+<td>❌ 未验证</td>
+<td>尚未交付，无测试数据</td>
+</tr>
+</tbody>
+</table></div>
+<p>这张表应该贴在每一个讨论"国产算力是否可用"的会议室里。</p>
+<hr />
+<h2 id="article-section-19">六、判断</h2>
+<h3 id="article-section-20">已确认的结论</h3>
+<p><strong>DeepSeek V4 可以在昇腾上跑推理。</strong> 这不是一个 demo 级别的验证——从算子层（TileLang）到框架层（PyTorch）到推理引擎层（vLLM/SGLang/xLLM），全栈适配已完成。多个独立方的验证（北大团队、vLLM 社区、SGLang 社区）交叉佐证了这一点。</p>
+<p>这是一个里程碑。不是因为它证明了昇腾"天下无敌"，而是因为它证明了一个最低限度的可用性：最极端的 MoE 推理负载，昇腾接住了。</p>
+<p><strong>开源社区的原生支持说明适配质量达到了社区接受标准。</strong> vLLM 和 SGLang 的维护者不会接受一个性能糟糕或 bug 遍地的后端合入主仓。原生合入本身就是质量信号。</p>
+<h3 id="article-section-21">待验证的关键问题</h3>
+<p><strong>8192 卡超节点的实际推理性能。</strong> CloudMatrix 384 的 1,943 tok/s/NPU 是在 EP320 配置下取得的。EP8192 意味着专家并行度提升 25 倍，通信复杂度指数级增长。超节点内部的互联拓扑是否真的能撑住 EP8192 的 All-to-All 通信，这是昇腾 950 必须用实际数据回答的问题。</p>
+<p><strong>SSU + UB 直连 KV Cache 的实际带宽。</strong> 华为声称"一个数量级"的带宽提升，但没有公开独立测试数据。如果这个提升是真实的，1M tokens 上下文的 KV Cache 访问延迟将大幅降低，这对长序列推理至关重要。但"一个数量级"如果只是理论峰值与实际工作负载的差距，实际提升可能大打折扣。</p>
+<p><strong>Triton 算子 0.6-0.9× 的性能差距在 V4 推理中的实际影响。</strong> 如果 V4 推理的关键路径上的算子恰好落在 0.6× 那一端，整体推理性能可能会显著低于 GPU。如果落在 0.9× 那一端，差距就很小。这需要逐算子的基准数据来回答。</p>
+<h3 id="article-section-22">关键判断</h3>
+<p>如果 CloudMatrix 384 的 1,943 tok/s/NPU 数据可靠（目前看来是，因为有论文支撑），那么 950 超节点的推理性能有望大幅提升——互联带宽翻倍、SSU KV Cache、更多卡参与并行，理论上 decode 性能可能翻倍甚至更多。</p>
+<p>但"有望"不等于"已验证"。</p>
+<p>昇腾 950 的实际交付和大规模验证是下一个关键节点。在这个节点到来之前，所有关于 EP8192 和超节点推理性能的讨论都是推测。</p>
+<h3 id="article-section-23">对决策者的建议</h3>
+<p>对于关注国产推理算力的技术决策者和投资人：</p>
+<p><strong>昇腾已从"不能用"变为"能用"。</strong> 这是最重要的结论。DeepSeek V4 的全栈推理验证证明了这一点。如果你在评估国产算力是否可以作为推理方案的备选，答案是：可以作为备选。</p>
+<p><strong>但"能用"不等于"能在成本和性能上与 GPU 竞争"。</strong> 这是下一个要验证的问题。成本不只是硬件采购成本——还包括软件适配成本、运维成本、生态成熟度带来的隐性成本。性能不只是峰值吞吐——还包括长尾延迟的稳定性、不同 batch size 下的效率、以及多模态场景的扩展性。</p>
+<p><strong>关注昇腾 950 的交付时间表和第一批用户的实测数据。</strong> 那将是"能用"到"好用"的分水岭。</p>
+<hr />
+<p><em>本文是 KADC 2026 系列分析第 4 篇。前三篇分别讨论了昇腾超节点架构、CloudMatrix 384 验证、和 CANN 算子生态。本系列持续更新中。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《DeepSeek V4 + 昇腾：国产大模型推理的全栈验证》，Locsic，2026-05-25，https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《DeepSeek V4 + 昇腾：国产大模型推理的全栈验证》，Locsic，2026-05-25，https://locsic.com/zh/thinking/kadc2026-deepseek-v4-ascend-validation/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kadc2026-ascend-supernode-architecture/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>41 分钟阅读</span></span>
+                <strong>昇腾超节点的架构跃迁：从训练优先到 Agent 优先</strong>
+                <em>昇腾 950 单卡 FP8 算力大约只有 NVIDIA B300 的 23%，但华为在 KADC 2026 上几乎不再谈单卡性能——全部叙事重心转向「超节点」：8192 张卡通过 UB 2.0 互联成单一计算域。本文拆解这场从训练优先到 Agent 优先的架构跃迁，回答一个核心问题：AI 算力的竞争焦点，是否正在从单卡算力转向大规模互联系统的效率。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 分钟阅读</span></span>
+                <strong>灵衢协议深度分析：中国算力突围的互联赌注</strong>
+                <em>灵衢（UnifiedBus）如何连接计算与内存，五层协议栈与 NVLink、UALink、以太网路线有什么差异？本文按原理、选型和产业判断提供阅读路径，区分协议能力、8192 卡产品规划与实测性能，并衔接灵衢 2.1 的后续变化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/railfly-network-topology/"><span>上一篇</span><strong>从 ZCube 谈起：面向 PD 分离推理的网络拓扑设计</strong></a><a href="/zh/thinking/kadc2026-agent-infra-new-category/"><span>下一篇</span><strong>Agent Infra：一个新基础设施类别的诞生</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>DeepSeek V4 + 昇腾：国产大模型推理的全栈验证</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>为什么 DeepSeek V4 是昇腾的终极测试</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>一、算子层：TileLang 的跨平台验证</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>TileLang 的跨平台机制</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>已验证 vs 待验证</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>二、框架层：PyTorch 生态对齐</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>数字背后的含义</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>verl 的信号</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>三、推理引擎层：vLLM + SGLang + xLLM</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>vLLM：原生合入</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>SGLang：原生合入</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>xLLM：全模态</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>三个引擎同时适配意味着什么？</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>四、EP 通信优化：MoE 推理的核心瓶颈</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>DeepSeek V4 的 EP 挑战</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>昇腾的解决方案</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>从 CloudMatrix 384 到昇腾 950</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>五、诚实评估：已验证 vs 待验证</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>六、判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>已确认的结论</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>待验证的关键问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>关键判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>对决策者的建议</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

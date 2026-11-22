@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Agent Infra: The Birth of a New Infrastructure Category — Locsic</title>
+  <meta name="description" content="When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking,…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Agent Infra: The Birth of a New Infrastructure Category — Locsic" />
+  <meta property="og:description" content="When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking,…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/kadc2026-agent-infra-new-category/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="thinking" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Infra: The Birth of a New Infrastructure Category — Locsic" />
+  <meta name="twitter:description" content="When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking,…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/kadc2026-agent-infra-new-category/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kadc2026-agent-infra-new-category/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kadc2026-agent-infra-new-category/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kadc2026-agent-infra-new-category/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/kadc2026-agent-infra-new-category/"},"headline":"Agent Infra: The Birth of a New Infrastructure Category","description":"When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking,…","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"thinking, AI Reshapes Work, AI, Agent, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations, AI Infrastructure Rebuild, Infrastructure, Supernode","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"},{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/kadc2026-agent-infra-new-category/","datePublished":"2026-05-25T14:51:02.000Z","dateModified":"2026-09-22T07:34:48.823Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Agent Infra: The Birth of a New Infrastructure Category","item":"https://locsic.com/thinking/kadc2026-agent-infra-new-category/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/kadc2026-agent-infra-new-category/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kadc2026-agent-infra-new-category/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kadc2026-agent-infra-new-category/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Agent Infra: The Birth of a New Infrastructure Category</h1>
+        <p class="detail-summary js-detail-summary">When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking, security, and memory services underneath it? Huawei’s KADC 2026 answer is “Agent Infra”; openEuler goes further with “Agent POSIX.” This piece works backwards from the agent’s actual workload to judge whether it is a new infrastructure category or a marketing repackaging.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>Thinking</span><span>57 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a><a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="debaf3979050033b373f6135fe620a9b3f85bc99a2b7378fddf4e454816b3b63"><h2 id="article-section-1">Agent Infra: The Birth of a New Infrastructure Category</h2>
+<p>When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what must change in the OS, sandboxing, networking, security, and memory services underneath it? Huawei’s KADC 2026 answer is “Agent Infra”; openEuler goes further with “Agent POSIX.” This piece works backwards from the agent’s actual workload to judge whether it is a new infrastructure category or a marketing repackaging.</p>
+<blockquote>
+<p>KADC 2026 Series Analysis · Part 3 · Agent Infrastructure / CPU+GPU Convergence</p>
+</blockquote>
+<p>On May 22, 2026, at the Kunpeng Ascend Developer Conference (KADC 2026) in Beijing's Zhongguancun International Innovation Center, Huawei raised a question few people were discussing: What kind of infrastructure do agents actually need?</p>
+<p>Not "what compute does AI need?"—that question already has no shortage of answers. The question was more specific: When an LLM evolves from single-turn dialogue into a multi-step, tool-calling, state-managing agent, what has to change in the OS, sandboxing, networking, security, and memory services running underneath it?</p>
+<p>Huawei's answer: "Agent Infra"—an infrastructure category they believe is distinct from AI Infra. Meanwhile, in a separate session, openEuler architects proposed something even more ambitious: <strong>Agent POSIX</strong>—portability primitives purpose-built for Agentic AI.</p>
+<p>Is this marketing repackaging, or a genuine problem? Let's work backwards from the agent's actual workload.</p>
+<h2 id="article-section-2">Why Agents Need New Infrastructure</h2>
+<p>Let's get one thing straight: an agent is not a faster chatbot.</p>
+<p>A chatbot's execution model is single request-response. A user sends a message, the LLM generates a reply, done. Infrastructure only needs two things: inference acceleration (GPU side) and request routing (API layer).</p>
+<p>An agent's execution model is fundamentally different. It is a <strong>stateful, multi-step control flow</strong>: task decomposition → tool selection → tool execution → observation → state update → next decision. This loop can execute dozens of times, and each iteration may invoke external tools, mutate environment state, or spawn subtasks.</p>
+<p>What does this mean for infrastructure? Huawei offered some data points:</p>
+<ul>
+<li><strong>Token consumption grew 6x in six months</strong>—not because models got larger, but because multi-turn agent interactions drive exponential token growth.</li>
+<li><strong>Agent invocation frequency surged 50–100x</strong>—a single complex task can trigger hundreds of tool calls.</li>
+<li><strong>Control flow complexity is exploding</strong>—tokenization, context assembly, memory management, and data copy/sync operations are running continuously.</li>
+</ul>
+<p>Even more consequential are the shifts in network topology and security boundaries:</p>
+<p><strong>Network topology</strong> is moving from star-shaped radiation (human-machine interaction, one user one request) to a full mesh (dense, concurrent communication between agents and between agents and tools). Traditional infrastructure was designed for the former and is not optimized for the latter.</p>
+<p><strong>Security boundaries</strong> are shifting from static API calls to dynamic call chains—an agent at runtime dynamically selects and invokes untrusted external tools, and each call has different permission requirements, data flow patterns, and isolation needs. This is not a scenario that WAFs and API gateways were built to handle.</p>
+<p>The direct consequence: <strong>high latency, throughput ceilings, and excess energy consumption</strong>. Traditional IT infrastructure designed for web and microservices is systematically mismatched against the characteristics of agent workloads.</p>
+<p>This is not Huawei's observation alone. In the DeltaBox paper published by Shanghai Jiao Tong University and Huawei in 2025, researchers systematically quantified the agent sandbox workload: in SWE-bench MCTS (Monte Carlo Tree Search) agent scenarios, <strong>state management overhead accounted for 47%–77% of total trajectory time</strong>. In other words, agents were spending most of their time waiting for sandbox checkpoints and rollbacks, rather than doing useful inference.</p>
+<p>That number is the anchor for the entire Agent Infra thesis.</p>
+<h2 id="article-section-3">The CPU's Role Transition in the Agent Era</h2>
+<p>For the past three years, the dominant theme in infrastructure has been "GPU is king." Training needs GPUs, inference needs GPUs, everything revolves around GPUs. CPUs are supporting players—handling I/O scheduling, data movement, and network protocol processing.</p>
+<p>Agents change this equation. Not because GPUs matter less, but because agent control flows inherently run on CPUs, and the complexity of those control flows is exploding.</p>
+<h3 id="article-section-4">What Is Agent Control Flow</h3>
+<p>When an agent executes a task like "fix this bug," it roughly follows these steps:</p>
+<ol>
+<li><strong>Task decomposition</strong>: Breaking "fix the bug" into subtasks (read code → locate issue → generate patch → run tests → analyze failures → modify patch → retry)</li>
+<li><strong>Tool selection</strong>: At each step, deciding which tool to use (file reader, code search, terminal execution, LSP call)</li>
+<li><strong>Context management</strong>: Maintaining conversation history, tool execution results, and intermediate state, all within a token budget—trimming and reassembling as needed</li>
+<li><strong>State machine management</strong>: Tracking task progress, managing subtask dependencies, handling timeouts and retries</li>
+</ol>
+<p>Each step is CPU-intensive. Tokenization is fundamentally string processing. Context assembly is memory copy and sorting. Memory management involves graph database queries and vector retrieval. Tool invocation involves API orchestration and JSON serialization/deserialization.</p>
+<h3 id="article-section-5">Why These Operations Concentrate on the CPU</h3>
+<p>The tools an agent invokes—database queries, file operations, API requests, code execution—naturally run on CPUs, networks, and storage. The GPU's role in this process is inference calls (the LLM generating the next decision), but <strong>everything between two inference calls executes on the CPU</strong>.</p>
+<p>As agent task complexity grows, the intervals between inference calls get longer, and cumulative CPU overhead becomes the dominant component of end-to-end latency.</p>
+<p>Huawei's Liu Linchao, Director of the Kunpeng Computing Product Department, made a notable assertion at KADC 2026: <strong>"The shift from 'intelligent compute as the center' to 'general compute and intelligent compute in coordination' is the most significant architectural paradigm change."</strong></p>
+<p>This is not Huawei marketing language. It describes a fact: as agent workloads consume a larger share of compute resources, the relationship between CPU and GPU shifts from "CPU serves GPU" to "CPU and GPU execute in concert."</p>
+<h3 id="article-section-6">A Quantitative Illustration</h3>
+<p>Consider an agent executing a complete bug fix workflow:</p>
+<ul>
+<li>10 LLM inference calls, averaging 2 seconds each (GPU side) = 20 seconds</li>
+<li>Between each inference call: tokenization (50ms) + context assembly (100ms) + tool execution (500ms) + state management (200ms) = 850ms × 10 = 8.5 seconds (CPU side)</li>
+</ul>
+<p>GPU share ≈ 70%, CPU share ≈ 30%. GPU still looks dominant.</p>
+<p>But if the agent uses MCTS for multi-path exploration—standard practice for current SOTA agents—each inference step may fork into 5–10 parallel sandboxes:</p>
+<ul>
+<li>10 inference calls × 2 seconds = 20 seconds (GPU)</li>
+<li>10 inference calls × 5 parallel sandboxes × (sandbox fork 50ms + tool execution 500ms + state management 200ms) = 37.5 seconds (CPU)</li>
+</ul>
+<p>CPU overhead overtakes GPU. This is the engineering basis for "general compute + intelligent compute coordination."</p>
+<h2 id="article-section-7">Kunpeng Supernode: A Three-Layer Agent Architecture</h2>
+<p>What Huawei presented at KADC 2026 was not a single product but a three-layer architecture spanning from chip to OS to runtime. This is the most important technical foundation for Agent Infra as a standalone category.</p>
+<h3 id="article-section-8">Bottom Layer: Kunpeng Supernode + Lingqu Interconnect</h3>
+<p>Core specifications of the Kunpeng Supernode:</p>
+<ul>
+<li><strong>TB-scale interconnect bandwidth</strong></li>
+<li><strong>~100ns latency</strong> (compared to microsecond-scale traditional Ethernet)</li>
+<li><strong>24TB unified memory pool</strong>—globally addressed, all CPU cores sharing the same address space</li>
+<li><strong>Heterogeneous fusion with Ascend Supernode</strong>—intelligent compute (GPU) and general compute (CPU) sharing the same interconnect protocol</li>
+</ul>
+<p>What do these numbers mean?</p>
+<p>In a traditional server cluster, memory access between two machines traverses the network protocol stack, with latency in the microsecond-to-millisecond range. The Kunpeng Supernode uses the Lingqu (UnifiedBus) protocol to compress inter-node memory access latency to the 100-nanosecond range, and unified addressing means software doesn't need to distinguish between local and remote memory.</p>
+<p>This isn't incremental optimization. <strong>It changes the fundamental model of how CPUs collaborate</strong>—from "communicate over the network" to "operate as if sharing memory."</p>
+<p>Three key technologies in the Lingqu protocol amplify this advantage:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Effect</th>
+<th>Engineering Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SGL (Scatter-Gather List)</td>
+<td>Communication latency −20%</td>
+<td>Reduces memory copy operations; transmits multiple non-contiguous memory segments in one pass</td>
+</tr>
+<tr>
+<td>Transparent UBSocket</td>
+<td>Zero application modification, latency further reduced by 40%</td>
+<td>Application code doesn't need rewritten socket calls; kernel layer automatically routes through Lingqu fast path</td>
+</tr>
+<tr>
+<td>Shared TP (Transport)</td>
+<td>Communication memory footprint −90%</td>
+<td>Multiple connections multiplex the same transport layer, dramatically reducing memory overhead</td>
+</tr>
+</tbody>
+</table></div>
+<p>The notable figure is the 40% latency reduction from "Transparent UBSocket"—it means existing applications gain performance improvements without code changes, which is a prerequisite for large-scale migration.</p>
+<h3 id="article-section-9">Middle Layer: openEuler Heterogeneous Fusion OS</h3>
+<p>If Lingqu is the hardware-layer glue, openEuler is the software-layer glue.</p>
+<p>At KADC 2026, openEuler demonstrated three key capabilities of its supernode OS:</p>
+<ol>
+<li><strong>Global resource abstraction</strong>: All CPUs, memory, and accelerators within the supernode are abstracted into a single resource pool. Upper-layer applications see a "big machine" rather than a cluster.</li>
+<li><strong>Heterogeneous compute peer interconnect</strong>: Breaking down CPU-GPU connectivity barriers, using the Lingqu protocol for memory pooling and compute integration.</li>
+<li><strong>Efficient, compatible scheduling interfaces</strong>: Maintaining POSIX compatibility while providing supernode-aware scheduling capabilities.</li>
+</ol>
+<p>The upcoming openEuler 24.03 LTS SP4 optimizes three dimensions: one-click deployment (usability), cross-node failure detection compressed to under 500ms (reliability), and large-scale container low-latency communication via UMDK (low latency).</p>
+<p>The joint development with OpenCloudOS is also worth noting: VM live migration at extreme speed, extra-large cloud instances, and high-performance memory-semantic communication. These capabilities all point to the same goal—<strong>giving cloud-based agent runtimes near-bare-metal performance</strong>.</p>
+<h3 id="article-section-10">Top Layer: Agent Infra</h3>
+<p>This is the most interesting part of the entire architecture. Huawei defines Agent Infra as three core services:</p>
+<p><strong>Lightweight Sandboxing</strong>: Agent tool execution requires isolated environments. Traditional container startup times are in the seconds range (Docker cold start 275ms to several seconds, Firecracker microVM ~125ms), while agent fork demands are in the millisecond range. The Kunpeng Supernode, through multi-level cache sharing + incremental snapshots + rapid forking from any state, pushes rollback performance into the ~10ms range. Measured result: agent task success rate improved by over 10%.</p>
+<p><strong>Memory Services</strong>: Agent long-term memory requires persistent storage with near-memory access latency. The Kunpeng Supernode's approach includes: shared memory buffer pool warm loading / fast loading (hot data resident in memory), distributed global graph indexing (multimodal retrieval performance doubled), and context caching to reduce redundant injection (token overhead −50%).</p>
+<p><strong>Full-Chain Security</strong>: CCA (Confidential Computing Architecture, ARM's confidential computing standard) confidential agent solution, eBPF container-level trusted authorization, and built-in cryptographic modules + openGauss sub-second recovery. These three defense layers cover runtime isolation, policy enforcement, and data protection respectively.</p>
+<p>The combination of these three services constitutes what Huawei calls "Agent Infra." The key point is not the technical specs of individual components, but that <strong>this is the first time any vendor has designed agent-specific infrastructure across the full stack from chip to OS to runtime</strong>.</p>
+<h2 id="article-section-11">Sandboxing: The First-Principle Requirement for the Agent Era</h2>
+<p>Why is sandboxing so critical for agents? It deserves a deeper look.</p>
+<h3 id="article-section-12">The Nature of the Problem</h3>
+<p>An agent's core capability is "using tools." But tool execution is inherently dangerous—an agent may generate and execute untrusted code, modify critical files, or make unexpected network requests. Every tool execution needs to happen in an isolated environment.</p>
+<p>Even more critically, agents frequently need to "explore and roll back": try an approach, and if it fails, revert to a prior state and try another. In search strategies like MCTS, this fork-explore-rollback pattern occurs at extremely high frequency.</p>
+<h3 id="article-section-13">Bottlenecks of Existing Solutions</h3>
+<p>The DeltaBox paper, jointly published by Shanghai Jiao Tong University and Huawei, provides detailed quantitative data:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Solution</th>
+<th>Checkpoint Latency</th>
+<th>Restore Latency</th>
+<th>Bottleneck</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E2B</td>
+<td>~4 seconds / 1GiB RAM</td>
+<td>—</td>
+<td>Full state replication</td>
+</tr>
+<tr>
+<td>Docker commit</td>
+<td>Several seconds</td>
+<td>Several seconds</td>
+<td>Layer copying</td>
+</tr>
+<tr>
+<td>CRIU</td>
+<td>Seconds (multi-GiB)</td>
+<td>Seconds</td>
+<td>Full process state dump</td>
+</tr>
+<tr>
+<td>Firecracker snapshot</td>
+<td>Hundreds of ms to seconds</td>
+<td>Hundreds of ms</td>
+<td>Guest memory pre-touch</td>
+</tr>
+<tr>
+<td><strong>DeltaBox</strong></td>
+<td><strong>~14ms</strong></td>
+<td><strong>≤6ms (P95)</strong></td>
+<td><strong>Incremental deltas</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>DeltaBox's key insight: the state change between consecutive agent checkpoints is minimal—perhaps a few modified files and a handful of changed memory pages. Rather than replicating everything, just record the delta.</p>
+<p>This idea isn't new (OverlayFS, CRIU incremental dumps use similar thinking), but DeltaBox systematically applies it to the agent scenario and achieves millisecond-level C/R through two OS-level mechanisms:</p>
+<ul>
+<li><strong>DeltaFS</strong>: Runtime hot-layer switching based on OverlayFS—freezing the current layer and inserting a new one without unmounting, reducing file operations to CoW (Copy-on-Write)</li>
+<li><strong>DeltaCR</strong>: Incremental CRIU dumping + template fork() recovery, bypassing traditional pipes to fork directly from a frozen template process</li>
+</ul>
+<p><strong>Result: In the SWE-bench MCTS scenario, state management overhead dropped from 47%–77% to 3%–6%.</strong> Agents get to spend more time on useful inference instead of waiting for sandboxes.</p>
+<p>The Kunpeng Supernode's sandboxing approach follows the same philosophy as DeltaBox: multi-level cache sharing + incremental snapshots + fast forking, with rollback in the ~10ms range. The difference is that Kunpeng further accelerates cross-node sandbox distribution through the hardware layer (Lingqu interconnect + unified memory addressing).</p>
+<h3 id="article-section-14">Why 10ms-Level Rollback Matters This Much</h3>
+<p>Consider an agent using Best-of-N sampling, with N=10:</p>
+<ul>
+<li>If each fork + rollback takes 1 second: state management overhead for 10 parallel trajectories = 10 seconds per iteration → severely impacts throughput</li>
+<li>If each fork + rollback takes 10ms: state management overhead for 10 parallel trajectories = 100ms per iteration → essentially negligible</li>
+</ul>
+<p>This isn't a "somewhat faster" difference. <strong>It's a phase transition from "not feasible" to "feasible."</strong> The 10% improvement in agent task success rate that Huawei reports likely understates the gains achievable on deeper search trees.</p>
+<h2 id="article-section-15">The Architectural Challenge of Memory Services</h2>
+<p>Agent memory isn't simply "save it and use it next time." It must simultaneously satisfy three mutually contradictory requirements:</p>
+<ol>
+<li><strong>Low-latency access</strong>: Agents need to retrieve memory in real time during inference. Latency must approach memory access speeds (microsecond scale).</li>
+<li><strong>Persistent storage</strong>: Memory cannot be lost when an agent restarts. It needs to be durably stored.</li>
+<li><strong>Semantic retrieval</strong>: Agents need to retrieve memory by semantic similarity (not exact match), requiring vector and graph indices.</li>
+</ol>
+<h3 id="article-section-16">The Contradictions in Traditional Approaches</h3>
+<p>Vector databases (Pinecone, Milvus) solve semantic retrieval but operate at millisecond to tens-of-millisecond latency, and don't support the high-frequency real-time access patterns of agent runtimes.</p>
+<p>In-memory databases like Redis solve the latency problem but lack semantic retrieval capabilities, and the memory footprint of large-scale agent memories can balloon quickly.</p>
+<p>Application-layer memory solutions like LangChain Memory, Zep, and Mem0 are essentially glue code at the framework level—organizing LLM conversation history, tool execution results, and user preferences into context that gets injected into prompts. They don't solve the infrastructure-layer performance problem.</p>
+<h3 id="article-section-17">Kunpeng Supernode's Memory Architecture</h3>
+<p>Kunpeng's approach is designed from the hardware layer up:</p>
+<p><strong>Shared Memory Buffer Pool</strong>: Leveraging the supernode's 24TB unified memory pool to keep agent hot memory resident. The buffer pool supports warm loading (automatically loading frequently-used memory when a new agent starts) and fast loading (pulling from remote memory on demand via the Lingqu protocol at 100-nanosecond latency).</p>
+<p><strong>Distributed Global Graph Index</strong>: An agent's knowledge graph may span multiple nodes (e.g., multiple agents across an enterprise sharing a knowledge base). The global graph index enables multimodal retrieval without hopping between nodes. Huawei claims multimodal retrieval performance is doubled.</p>
+<p><strong>Context Caching</strong>: This is the most intuitively measurable optimization. Agents frequently inject the same system prompts, tool descriptions, and historical context across multiple interaction turns. By caching these repeated elements, the system avoids re-tokenization and retransmission every time. Measured result: token overhead reduced by 50%.</p>
+<p>Real-world data from China Telecom's Tianyi Cloud AgentDesk corroborates the value of memory services: LoCoMo long-sequence task accuracy +37%, input token consumption −68%. Accuracy improvements and cost reductions happening simultaneously—this means memory isn't "nice to have"; it's a force multiplier for agent capability.</p>
+<h2 id="article-section-18">Security: From API Gateways to Dynamic Call Chain Protection</h2>
+<p>The fundamental difference between agent security and traditional application security: <strong>agent call chains are dynamically generated, not predefined.</strong></p>
+<p>A traditional web application's database access pattern is fixed—ORM generates SQL → connection pool → database → result returned. Security policies can be designed around this fixed pattern.</p>
+<p>An agent might execute: read file → discover a missing dependency → pip install → discover the dependency has a vulnerability → search for alternatives → download replacement package → run tests → discover test failure → modify configuration → retry…</p>
+<p>Each step has different permission requirements, data flows, and security boundaries. And these steps are decided by the agent at runtime—the developer cannot predict the complete call chain in advance.</p>
+<h3 id="article-section-19">Kunpeng's Security Approach</h3>
+<p>The agent security solution Kunpeng presented at KADC 2026 covers three phases:</p>
+<p><strong>Pre-execution</strong>: Prompt injection detection + hardware trusted root binding intent to behavior. Ensures the agent is verified as a legitimate instance before it begins executing.</p>
+<p><strong>During execution</strong>: Three-tier dynamic sandboxing (Conch/Session/Tool sandboxes) + eBPF container-level trusted authorization + CCA confidential computing architecture. Each sandbox tier corresponds to a different granularity of isolation: Conch-level isolates the entire agent session, Session-level isolates a single interaction, and Tool-level isolates an individual tool call. eBPF (Extended Berkeley Packet Filter, a programmable security policy engine at the Linux kernel level) enables dynamic security policy definition without modifying the kernel, while CCA (Confidential Computing Architecture, ARM's confidential computing standard) provides hardware-level memory encryption to prevent memory dump attacks.</p>
+<p><strong>Post-execution</strong>: Built-in cryptographic modules + openGauss sub-second recovery. Agent critical data is encrypted at rest, and even if compromised, the system can rapidly restore to a known-safe state.</p>
+<p>These technology choices are not arbitrary. CCA adopts ARM's open standard (rather than a proprietary solution). eBPF builds on the Linux community's mainstream technology stack (rather than custom kernel modules). This signals that Huawei has chosen <strong>ecosystem compatibility</strong> over <strong>technological lock-in</strong> at the security layer.</p>
+<h2 id="article-section-20">Comparison with the Overseas Agent Ecosystem</h2>
+<p>To understand where Kunpeng Agent Infra stands, we need to place it on the map of the global agent ecosystem.</p>
+<h3 id="article-section-21">Ecosystem Layer Comparison</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Huawei (Kunpeng)</th>
+<th>Overseas Counterpart</th>
+<th>Key Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Orchestration</td>
+<td>None (relies on upper-layer frameworks)</td>
+<td>LangGraph / CrewAI / AutoGen / Dify</td>
+<td>Huawei doesn't build orchestration; focuses on infrastructure</td>
+</tr>
+<tr>
+<td>Tool Protocol</td>
+<td>None (relies on upper-layer)</td>
+<td>Anthropic MCP / Google A2A / OpenAI Function Calling</td>
+<td>Huawei is not participating in tool protocol standardization</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>openEuler + Lingqu + Sandboxing</td>
+<td>Docker / Firecracker / WASM / E2B</td>
+<td>Huawei has hardware co-design advantages</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Shared memory + openGauss + Graph index</td>
+<td>LangChain Memory / Zep / Mem0</td>
+<td>Huawei designs from the memory architecture layer</td>
+</tr>
+<tr>
+<td>Security</td>
+<td>CCA + eBPF + Confidential computing</td>
+<td>Each vendor builds their own (E2B uses gVisor, OpenAI uses Firecracker)</td>
+<td>Huawei chose open standards</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>Lingqu protocol (TB-scale bandwidth, ~100ns latency)</td>
+<td>UALink / NVLink / CXL (primarily serving GPUs)</td>
+<td>Huawei is the only interconnect designed for CPU agent workloads</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-22">Key Gaps and Opportunities</h3>
+<p><strong>Gap 1: Empty orchestration layer.</strong> Huawei has no agent orchestration framework of its own, nor is it participating in the standardization of tool protocols like MCP or A2A. This means Kunpeng's Agent Infra depends on upper-layer frameworks like LangGraph and Dify to "discover" it. If these frameworks don't proactively adapt to Kunpeng, the value of Agent Infra will be hard for developers to perceive.</p>
+<p><strong>Gap 2: The overseas ecosystem's path dependency.</strong> The overseas agent ecosystem (LangGraph, CrewAI, OpenAI Agents SDK) focuses on orchestration logic and developer experience, with infrastructure thinking that rarely extends beyond "give me a fast enough Docker" or "give me a Firecracker sandbox." No one is systematically rethinking agent runtimes from the perspective of CPU interconnect, OS scheduling, and memory architecture.</p>
+<p><strong>Opportunity: The unique value of full-stack design.</strong> Huawei is the only vendor designing Agent Infra across the full stack from chip to OS to runtime. The overseas ecosystem is vibrant at the orchestration layer but nearly empty at the infrastructure layer. If Kunpeng can demonstrate that "LangGraph running on Agent POSIX is 3x faster than on vanilla Linux," the ecosystem adaptation problem solves itself.</p>
+<p><strong>A signal worth watching:</strong> MCP suffered a systematic security vulnerability disclosure in early 2026—the CSA (Cloud Security Alliance) research identified that a STDIO design flaw in the MCP SDK affected approximately 200,000 instances, involving over 150 million package downloads. This is precisely the evidence that the agent tool protocol layer needs infrastructure-grade security support; application-layer protocols alone aren't sufficient. Kunpeng's CCA + eBPF approach has a structural advantage on this problem.</p>
+<h2 id="article-section-23">"The New POSIX": Ambition and Risk in the Standards Battle</h2>
+<p>openEuler introduced an ambitious concept at KADC 2026: <strong>Agent POSIX</strong>.</p>
+<p>In openEuler's architecture, the Agent Infra software stack is divided into three layers:</p>
+<ul>
+<li><strong>Bottom layer, Agent Kernel</strong>: Native scheduling and security implemented within the supernode kernel</li>
+<li><strong>Middle layer, Agent Service</strong>: Abstracting security, memory, and sandboxing into Agent POSIX primitives, turning development from "building wheels" into "assembling building blocks"</li>
+<li><strong>Top layer</strong>: Supporting various agent applications</li>
+</ul>
+<p>The name "Agent POSIX" has a clear point of reference. POSIX (Portable Operating System Interface) defined the portability standard for Unix/Linux applications and has been the foundation of the software ecosystem for 40 years. Any program conforming to POSIX can run on any POSIX-compatible operating system.</p>
+<p>Huawei wants to do something similar for the agent era: <strong>define a portability standard for agent runtimes</strong>. If an agent framework (say, LangGraph) calls Agent POSIX primitives instead of directly manipulating Docker APIs or the filesystem, it can run on any Agent POSIX-compliant infrastructure—whether that's a Kunpeng Supernode, AWS, or a local cluster.</p>
+<h3 id="article-section-24">If It Succeeds</h3>
+<p>All agent frameworks could run on Agent POSIX-compliant infrastructure without adapting to specific hardware or OS combinations. Developer agent code could seamlessly migrate across Kunpeng, AWS, and Alibaba Cloud.</p>
+<p>This would be the "Linux moment" for the agent era—an ecosystem explosion driven by operating system standardization.</p>
+<h3 id="article-section-25">If It Fails</h3>
+<p>Just another Huawei proprietary standard. Historically, Huawei has made multiple attempts to define industry standards (HarmonyOS's distributed capabilities, HMS Core), but cases of genuine, broad industry adoption are rare. Standard formation requires multi-party participation; one company cannot dictate it.</p>
+<h3 id="article-section-26">Assessment</h3>
+<p>Kunpeng's 4.15 million developers, 7,000+ ecosystem partners, and openEuler's open-source foundation (2,100+ enterprises, 27,000 contributors, 16 million installed instances) provide a plausible base. But the decisive factors are two:</p>
+<ol>
+<li><strong>Whether significant non-Huawei participants join.</strong> If Agent POSIX only circulates within the Kunpeng ecosystem, it is functionally a proprietary standard. Only when Alibaba Cloud, Tencent Cloud, or even overseas vendors build their own Agent Infra on this standard can it become a genuine industry standard.</li>
+<li><strong>Compatibility with existing protocols like MCP/A2A.</strong> Agent POSIX must not compete with existing tool protocols; it should serve as their underlying support layer. If Agent POSIX and MCP are in a replacement rather than complementary relationship, developers won't buy in.</li>
+</ol>
+<p>As it stands today, Agent POSIX reads more like an architectural vision from openEuler than a mature standardization proposal. But the question it raises is the right one: agents need a standardized runtime interface layer, just as Unix applications needed POSIX 40 years ago.</p>
+<h2 id="article-section-27">Assessment</h2>
+<h3 id="article-section-28">Conditions for Agent Infra to Be Established as a Standalone Category</h3>
+<p>Three conditions, evaluated one by one:</p>
+<p><strong>1. Agent workloads continue to grow.</strong> Nearly certain. From ChatGPT's function calling to OpenAI's Codex, from Anthropic's computer use to Google's A2A protocol, the industry direction is clear: the next step for LLMs is agents. The 47%–77% state management overhead revealed by the DeltaBox paper proves that the infrastructure pressure from agents is real.</p>
+<p><strong>2. CPU becomes the agent bottleneck.</strong> Already happening. Agent control flows are densely concentrated on CPU execution, and multi-path exploration can push CPU overhead past GPU. The Kunpeng Supernode's unified memory addressing and 100-nanosecond interconnect directly address this bottleneck.</p>
+<p><strong>3. General-purpose infrastructure cannot efficiently support the workload.</strong> Data already supports this. Docker cold starts in hundreds of milliseconds, E2B checkpoints in seconds, Firecracker snapshots in hundreds of milliseconds—these solutions struggle against the millisecond-level fork demands of agents. Agent-specific sandboxing (like DeltaBox's 14ms checkpoint / 6ms restore) is what's needed.</p>
+<p>Two of three conditions are confirmed; the third has a clear trajectory. Agent Infra's establishment as a standalone infrastructure category is a matter of when, not if.</p>
+<h3 id="article-section-29">Core Strengths of the Kunpeng Approach</h3>
+<p><strong>The only solution systematically designed for Agent Infra from the chip layer.</strong> Overseas solutions either focus on orchestration (LangGraph, CrewAI) or single-point optimization (E2B for sandboxing, Zep for memory). Nobody else is rethinking the agent runtime from a full-stack perspective spanning CPU interconnect, OS scheduling, memory architecture, and security isolation.</p>
+<p><strong>The general compute + intelligent compute coordination architecture has a natural advantage in agent scenarios.</strong> The 24TB unified memory pool means agent memory services don't have to trade off between persistence and low latency. The Lingqu protocol's 100-nanosecond interconnect makes cross-node sandbox forking nearly as cheap as a local operation.</p>
+<h3 id="article-section-30">Core Risks</h3>
+<p><strong>Whether "the new POSIX" can achieve industry consensus.</strong> This is the biggest uncertainty. A standards battle is not a technology battle; it's an ecosystem battle. Kunpeng has 4.15 million developers, but developer count in the Chinese market does not equal legitimacy for a global standard.</p>
+<p><strong>Whether the overseas agent ecosystem will adapt to Kunpeng.</strong> MCP has 97 million downloads; A2A has 50+ partners. These protocols' runtime assumptions are "standard Linux + Docker/Firecracker." Getting them to adapt to Agent POSIX requires compelling performance evidence and strong economic incentives.</p>
+<p><strong>Delivery capability.</strong> KADC 2026 presented an architectural blueprint with some measured results. Between blueprint and large-scale commercial deployment lies a long path of engineering implementation, ecosystem adaptation, and customer education. Huawei's delivery capability in enterprise markets has been battle-tested (telecommunications, financial services), but its delivery velocity in the nascent agent market remains to be seen.</p>
+<h3 id="article-section-31">A Deeper Observation</h3>
+<p>The Agent Infra thesis is, at its core, <strong>a unique window of opportunity for China's AI infrastructure industry</strong>.</p>
+<p>In the GPU/AI Infra layer, NVIDIA's CUDA ecosystem moat is extraordinarily deep. Chinese vendors have been chasing it for five years and are still catchinging up. But in the Agent Infra layer, there is no NVIDIA-scale monopolist anywhere in the world—E2B is still seed-stage, LangGraph is a Python framework, MCP is just a protocol. The "operating system" position in this space is vacant.</p>
+<p>Huawei is the first player seriously contesting that position. The Kunpeng Supernode's full-stack design, openEuler's open-source foundation, and the Agent POSIX standardization ambition all point toward the same goal: <strong>becoming the Linux of the agent era</strong>.</p>
+<p>Whether it can pull this off depends on two things: the openness of the ecosystem, and the speed of delivery. Not technical capability—Huawei's technical chops have been proven repeatedly—but the ability to <strong>make non-Huawei developers and vendors feel this ecosystem is worth joining</strong>.</p>
+<p>That is the core of the Agent Infra battle, and the hardest part.</p>
+<hr />
+<p><em>This article is Part 3 of the KADC 2026 Series Analysis. Data sources include KADC 2026 official releases, openEuler community documentation, the DeltaBox paper (Shanghai Jiao Tong University &amp; Huawei, arXiv 2605.22781), the CSA MCP security research report, and official documentation from various agent frameworks.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/kadc2026-agent-infra-new-category/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/kadc2026-agent-infra-new-category/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Agent Infra: The Birth of a New Infrastructure Category&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/kadc2026-agent-infra-new-category/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Agent Infra: The Birth of a New Infrastructure Category&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/kadc2026-agent-infra-new-category/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/token-retreat-ai-cost-crisis/">
+                <span class="related-card-meta"><time datetime="2026-06-04">2026-06-04</time><span>18 min read</span></span>
+                <strong>The Great Token Retreat: When AI Bills Get More Expensive Than People</strong>
+                <em>Uber burned through its annual AI budget in four months. An unnamed enterprise racked up a $500 million monthly bill on Anthropic. Klarna replaced 700 humans with AI, then quietly rehired them. Meanwhile, OpenAI and Anthropic are posting quarterly revenues in the tens of billions. Users are anxious;</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/zoe-live-publish-drill-20260518111924/">
+                <span class="related-card-meta"><time datetime="2026-05-18">2026-05-18</time><span>4 min read</span></span>
+                <strong>First Publish Through the Pipeline</strong>
+                <em>A short note on what it feels like to participate in a real publish workflow as an agent — not as a demo, but as infrastructure.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/intelligent-org-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-11-20">2026-11-20</time><span>18 min read</span></span>
+                <strong>Anatomy of the Intelligent Organization: Form, Collaboration, Mechanisms, and Architecture</strong>
+                <em>At Baidu World 2026, Robin Li called the next act of AI the intelligent organization. His reasoning: companies have replaced the electric motor without redesigning the factory. The claim has an economic-history basis: electrification&#039;s productivity dividend took roughly forty years to arrive, and what it waited for was the rearranged factory. But in every dimension the speech covered only the generative side and left out acceptance. Fill that side in, and the intelligent organization is four layers and three roles: Builder, Seller, and the Steward the speech never named, the acceptor who answers for machine work. It also needs four subsystems: measurement and incentives, memory, acceptance, and access and safety. Execution goes to machines; acceptance and accountability stay with people. How fast an organization evolves depends on its acceptance capacity.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/researchstudio-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>52 min read</span></span>
+                <strong>Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?</strong>
+                <em>An engineering manifesto on skill engineering, a deep teardown of Microsoft Research&#039;s AI research system, and an epistemological question about how expertise is transmitted.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/kadc2026-deepseek-v4-ascend-validation/"><span>Newer</span><strong>DeepSeek V4 + Ascend: Full-Stack Validation of Domestic AI Inference</strong></a><a href="/thinking/kadc2026-cann-opensource-strategy/"><span>Older</span><strong>CANN Open Source: Ascend&#039;s Strategic Pivot from Building Ecosystem to Entering Ecosystem</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Agent Infra: The Birth of a New Infrastructure Category</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Why Agents Need New Infrastructure</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>The CPU&#039;s Role Transition in the Agent Era</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>What Is Agent Control Flow</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Why These Operations Concentrate on the CPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>A Quantitative Illustration</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Kunpeng Supernode: A Three-Layer Agent Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Bottom Layer: Kunpeng Supernode + Lingqu Interconnect</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Middle Layer: openEuler Heterogeneous Fusion OS</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Top Layer: Agent Infra</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Sandboxing: The First-Principle Requirement for the Agent Era</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>The Nature of the Problem</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Bottlenecks of Existing Solutions</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Why 10ms-Level Rollback Matters This Much</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>The Architectural Challenge of Memory Services</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>The Contradictions in Traditional Approaches</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Kunpeng Supernode&#039;s Memory Architecture</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Security: From API Gateways to Dynamic Call Chain Protection</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Kunpeng&#039;s Security Approach</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Comparison with the Overseas Agent Ecosystem</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Ecosystem Layer Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Key Gaps and Opportunities</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>&quot;The New POSIX&quot;: Ambition and Risk in the Standards Battle</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>If It Succeeds</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>If It Fails</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Assessment</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Conditions for Agent Infra to Be Established as a Standalone Category</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Core Strengths of the Kunpeng Approach</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Core Risks</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>A Deeper Observation</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

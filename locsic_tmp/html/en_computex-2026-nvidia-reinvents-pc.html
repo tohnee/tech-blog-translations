@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions — Locsic</title>
+  <meta name="description" content="At GTC Taipei, Jensen Huang unveiled RTX Spark—33 years of technology distilled into a single chip, officially marking the PC&#039;s entry into the agent era." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions — Locsic" />
+  <meta property="og:description" content="At GTC Taipei, Jensen Huang unveiled RTX Spark—33 years of technology distilled into a single chip, officially marking the PC&#039;s entry into the agent era." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="Computex 2026" />
+  <meta property="article:tag" content="ARM PC" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="RTX Spark" />
+  <meta property="article:tag" content="Vera Rubin" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions — Locsic" />
+  <meta name="twitter:description" content="At GTC Taipei, Jensen Huang unveiled RTX Spark—33 years of technology distilled into a single chip, officially marking the PC&#039;s entry into the agent era." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/"},"headline":"The PC, Reinvented: Computex 2026 and NVIDIA's Infrastructure Ambitions","description":"At GTC Taipei, Jensen Huang unveiled RTX Spark—33 years of technology distilled into a single chip, officially marking the PC's entry into the agent era.","image":["https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png"],"inLanguage":"en","keywords":"NVIDIA, Computex 2026, ARM PC, AI Infrastructure, RTX Spark, Vera Rubin, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/","datePublished":"2026-06-01T06:40:02.396Z","dateModified":"2026-06-01T07:45:25.043Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The PC, Reinvented: Computex 2026 and NVIDIA's Infrastructure Ambitions","item":"https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/computex-2026-nvidia-reinvents-pc/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/computex-2026-nvidia-reinvents-pc/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/computex-2026-nvidia-reinvents-pc/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions</h1>
+        <p class="detail-summary js-detail-summary">At GTC Taipei, Jensen Huang unveiled RTX Spark—33 years of technology distilled into a single chip, officially marking the PC&#039;s entry into the agent era. Full-volume production of Vera Rubin, DSX open-source AI factory framework, 88-core Vera CPU… This wasn&#039;t a product launch. It was a strategic declaration from an infrastructure company.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-01</span><span>Thinking</span><span>24 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="3a1ef94878ec9218f92719660fa81d07720847964c3f4a12ee11410c3c30c3ee"><h2 id="article-section-1">33 Years, Distilled into One Chip</h2>
+<p>June 1, 2026. Taipei Music Center, next to the Nangang Exhibition Hall. Jensen Huang stands on stage. Behind him, a cross-section diagram of a single chip.</p>
+<blockquote>
+<p>"Everything we've learned over 33 years, distilled into one chip."</p>
+</blockquote>
+<p>That chip is the <strong>RTX Spark</strong>. It's not just another GPU—it's NVIDIA's first complete SoC designed for Windows laptops: a 20-core ARM CPU (co-designed with MediaTek) + a 6,144-core Blackwell RTX GPU + up to 128GB of unified memory + 1 PetaFLOP of FP4 AI compute.</p>
+<p>But RTX Spark is only the consumer story from this keynote. Over two hours, Huang also announced: full-volume production of the Vera Rubin data center platform, the DSX open-source AI factory framework, an 88-core Vera CPU, the 550B-parameter open-source model Nemotron 3 Ultra, and the open physical AI model Cosmos 3…</p>
+<p>String all the announcements together, and a clear narrative emerges: <strong>NVIDIA is no longer just a GPU company. It is building full-stack AI infrastructure spanning data centers, PCs, and robots.</strong></p>
+<p>This article tries to answer three questions: What does RTX Spark actually mean? Why are Vera Rubin and DSX more than just "the next-gen GPU"? And what do these launches mean for the competitive landscape?</p>
+<hr />
+<h2 id="article-section-2">RTX Spark: More Than an ARM Laptop Chip</h2>
+<h3 id="article-section-3">Official Specifications</h3>
+<p>NVIDIA released an official press release after the keynote. The specs:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>RTX Spark (Full)</th>
+<th>N1 Standard</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>Blackwell RTX, 6,144 CUDA Cores + 5th-gen Tensor Cores</td>
+<td>2,048–2,560 CUDA Cores</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>20-core NVIDIA Grace CPU (co-designed with MediaTek)</td>
+<td>10–12 cores (7+3 / 8+4)</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>NVLink-C2C chip-to-chip</td>
+<td>NVLink-C2C</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Up to 128GB unified memory</td>
+<td>Up to 64GB LPDDR5X</td>
+</tr>
+<tr>
+<td>Memory Bandwidth</td>
+<td>600 GB/s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI Performance</td>
+<td><strong>1 PFLOP FP4</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>TDP</td>
+<td>45–80W</td>
+<td>18–45W</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" alt="RTX Spark specs: RTX Spark Superchip vs N1 Standard, core parameter comparison" loading="lazy" decoding="async" width="2040" height="1152" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark specs: RTX Spark Superchip vs N1 Standard, core parameter comparison</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png" alt="RTX Spark superchip architecture: Grace CPU + Blackwell RTX GPU connected via NVLink-C2C with unified memory" loading="lazy" decoding="async" width="2040" height="1146" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark superchip architecture: Grace CPU + Blackwell RTX GPU connected via NVLink-C2C with unified memory</figcaption></figure>
+<p>A few numbers deserve attention:</p>
+<p><strong>600 GB/s memory bandwidth.</strong> Earlier leaks put this at 273 GB/s—the actual figure is more than double. For reference, Apple's M4 Max delivers 546 GB/s of unified memory bandwidth. RTX Spark already exceeds it. For AI inference, memory bandwidth is the bottleneck—model parameters have to be moved to the compute units before any calculation happens, and bandwidth directly determines inference speed.</p>
+<p><strong>128GB unified memory.</strong> This means a 14mm-thin, 3-pound laptop can run a 120B-parameter model locally (roughly 240GB in FP16, but after FP4/INT4 quantization it fits within 128GB). The CUDA ecosystem, TensorRT, and NVIDIA's entire AI software stack are now coming to Windows laptops. This isn't the first attempt at an ARM PC—but it's the first time the CUDA ecosystem has arrived fully intact on a Windows laptop.</p>
+<p><strong>1 PFLOP FP4.</strong> A single laptop hitting 1 PetaFLOP of AI compute. Two years ago, that required a desktop workstation.</p>
+<h3 id="article-section-4">Seven OEMs on Stage Together</h3>
+<p>The keynote featured an unusual lineup: seven PC manufacturers standing on stage together, confirming day-one launches:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Confirmed Product</th>
+<th>Speaker</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dell</td>
+<td>XPS 16 Creator Edition</td>
+<td>Michael Dell</td>
+</tr>
+<tr>
+<td>HP</td>
+<td>OmniBook ("one of the thinnest RTX Spark laptops")</td>
+<td>Bruce Broussard (interim CEO)</td>
+</tr>
+<tr>
+<td>Lenovo</td>
+<td>Specific model not announced</td>
+<td>Yuanqing Yang (CEO)</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Surface Laptop Ultra</td>
+<td>Brett Ostrum</td>
+</tr>
+<tr>
+<td>ASUS</td>
+<td>Specific model not announced</td>
+<td>Jonney Shih (Chairman)</td>
+</tr>
+<tr>
+<td>MSI</td>
+<td>Specific model not announced</td>
+<td>Jeans Huang (CEO)</td>
+</tr>
+<tr>
+<td>Acer / GIGABYTE</td>
+<td>Launching after the first wave</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Microsoft's participation is particularly noteworthy. The Surface Laptop Ultra means Microsoft isn't just providing Windows on ARM system support—it's getting into the hardware itself. The logic mirrors how the original Surface Pro pushed touch-screen laptops into the mainstream.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png" alt="RTX Spark launch product matrix: confirmed products and positioning from 7 OEMs" loading="lazy" decoding="async" width="2040" height="1356" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark launch product matrix: confirmed products and positioning from 7 OEMs</figcaption></figure>
+<h3 id="article-section-5">Not "Yet Another ARM Laptop Chip"</h3>
+<p>Over the past decade, ARM laptops have had several less-than-successful attempts: Qualcomm's Windows on ARM, Samsung's Exynos laptops, Apple's M-series (successful, but closed).</p>
+<p>What makes RTX Spark different is that it's not trying to "replace x86"—it's creating a new category that x86 fundamentally can't cover: <strong>the AI-native PC.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png" alt="ARM PC price spectrum: from $300 entry-level to $20,000+ workstations, NVIDIA covers mid-to-high end" loading="lazy" decoding="async" width="2040" height="1090" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ARM PC price spectrum: from $300 entry-level to $20,000+ workstations, NVIDIA covers mid-to-high end</figcaption></figure>
+<p>Huang's positioning on stage was clear:</p>
+<blockquote>
+<p>"For forty years, you launched apps. Click. Type. With RTX Spark and Microsoft Windows, you ask — and the PC does the work."</p>
+</blockquote>
+<p>In technical terms: the traditional PC interaction model is "human drives software." RTX Spark aims to enable "agent drives workflow." The combination of 128GB unified memory + CUDA + local AI inference capability transforms the PC from "a terminal that runs applications" into "a node that runs agents."</p>
+<p>Whether this positioning holds up depends on two things:</p>
+<p><strong>First, game and creative software compatibility on ARM.</strong> NVIDIA announced at the keynote that XBOX, NetEase, and Remedy have signed on to support RTX Spark's gaming ecosystem. The specific compatibility approach (native ports vs. translation layers) wasn't disclosed. This is the biggest risk point—if AAA games can't run smoothly, RTX Spark gets relegated to "an AI developer's specialty machine" and fails to reach the mainstream.</p>
+<p><strong>Second, pricing.</strong> NVIDIA didn't announce chip pricing. The BOM cost of a Blackwell GPU + 128GB unified memory won't be low. If OEMs price RTX Spark laptops at $2,000+, they'll be out of reach for most consumers.</p>
+<hr />
+<h2 id="article-section-6">Vera Rubin Full Production: The AI Factory's "Second Engine"</h2>
+<p>If RTX Spark is the consumer story, Vera Rubin is the industrial foundation of this keynote.</p>
+<h3 id="article-section-7">Supply Chain Scale Doubled</h3>
+<p>Huang announced that Vera Rubin has entered full-volume production, with supply chain scale at <strong>twice</strong> that of Grace Blackwell. This spans 350+ factories, 30 countries, and 150 Taiwanese partners.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png" alt="Vera Rubin vs Grace Blackwell supply chain scale comparison" loading="lazy" decoding="async" width="2040" height="1062" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vera Rubin vs Grace Blackwell supply chain scale comparison</figcaption></figure>
+<p>The "twice" figure needs careful interpretation. It doesn't just mean chip shipments have doubled—it means the entire supply chain's capacity, component variety, and partner count have all doubled. Grace Blackwell was already one of the largest-scale chip production programs in semiconductor history. Vera Rubin doubling that on top means:</p>
+<ul>
+<li>HBM4 demand will once again exceed supply capacity (HBM3E is already in short supply)</li>
+<li>800G optical module procurement will scale from the millions to the tens of millions</li>
+<li>TSMC's CoWoS-L packaging capacity needs to continue expanding</li>
+<li>Liquid cooling infrastructure demand scales from the data center level to the campus level</li>
+</ul>
+<h3 id="article-section-8">Vera CPU: A Processor Designed for Agents</h3>
+<p>The keynote included a dedicated spec reveal for the Vera CPU:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Vera CPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cores</td>
+<td>88</td>
+</tr>
+<tr>
+<td>Memory Bandwidth</td>
+<td>1.2 TB/s LPDDR5X</td>
+</tr>
+<tr>
+<td>On-chip Interconnect</td>
+<td>3.6 TB/s, no chiplet boundaries</td>
+</tr>
+<tr>
+<td>Instructions per Clock</td>
+<td>10</td>
+</tr>
+</tbody>
+</table></div>
+<p>Huang's exact words:</p>
+<blockquote>
+<p>"We created CPUs for humans in the past... There will be billions of agents, and these agents are going to be using the CPUs with very little patience."</p>
+</blockquote>
+<p>This is an interesting positioning: Vera isn't trying to compete with AMD EPYC or Intel Xeon in the general-purpose server CPU market. It's specifically designed for AI agent workloads—high memory bandwidth (1.2 TB/s), low-latency on-chip interconnect (3.6 TB/s, monolithic with no chiplets), and high IPC. These traits aren't top design priorities for traditional server CPUs, but they're critical for agent-dense inference and orchestration workloads.</p>
+<h3 id="article-section-9">Five-Rack Unified Platform</h3>
+<p>Vera Rubin's deployment form factor is a five-rack platform:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vera Rubin NVL72</td>
+<td>GPU compute (72 GPUs per rack)</td>
+</tr>
+<tr>
+<td>Vera CPU</td>
+<td>Agent orchestration and inference</td>
+</tr>
+<tr>
+<td>Groq 3 LPX</td>
+<td>Inference acceleration</td>
+</tr>
+<tr>
+<td>Spectrum-6 SPX Ethernet</td>
+<td>Networking</td>
+</tr>
+<tr>
+<td>BlueField-4 STX</td>
+<td>Security and multi-tenancy</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png" alt="Vera Rubin five-rack platform architecture" loading="lazy" decoding="async" width="2040" height="1504" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vera Rubin five-rack platform architecture</figcaption></figure>
+<p>What's worth watching in this "five-rack" combo is the <strong>Spectrum-X Ethernet Photonics</strong>—the world's first switch based on co-packaged optics (CPO). CPO packages optical transceivers directly alongside the switch ASIC, eliminating the electro-optical conversion losses of traditional pluggable transceivers. NVIDIA claims the CPO approach delivers a 5x improvement in power efficiency over conventional designs.</p>
+<p>This means AI factory networking is migrating from "copper + pluggable optical modules" toward "silicon photonics integration." For optical module vendors, this is a structural shift worth watching carefully.</p>
+<hr />
+<h2 id="article-section-10">DSX: The Open-Source AI Factory Operating System</h2>
+<p>Vera Rubin is the hardware. DSX is the software. Together, they form the complete AI factory solution.</p>
+<h3 id="article-section-11">Four Components</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Function</th>
+<th>Analogy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSX MaxLPS</td>
+<td>45°C liquid cooling + rack technology, fitting 40% more GPUs at the same power</td>
+<td>Data center "space optimization"</td>
+</tr>
+<tr>
+<td>DSX OS</td>
+<td>Open-source modular AI factory operations software</td>
+<td>Data center "operating system"</td>
+</tr>
+<tr>
+<td>DSX Sim</td>
+<td>High-fidelity factory simulation (partnering with Cadence, Dassault, PTC, Siemens)</td>
+<td>Data center "digital twin"</td>
+</tr>
+<tr>
+<td>DSX Flex</td>
+<td>Grid-responsive power consumption adjustment</td>
+<td>Data center "smart meter"</td>
+</tr>
+</tbody>
+</table></div>
+<p>Making DSX OS "open source" is a shrewd strategy. NVIDIA isn't just selling hardware—it's defining the operational standard for AI factories. If DSX OS becomes the de facto standard, NVIDIA transcends being a chip supplier and becomes the platform owner for AI infrastructure—similar to Red Hat's role in the Linux ecosystem.</p>
+<h3 id="article-section-12">"Compute is Revenue"</h3>
+<p>Huang repeatedly emphasized one logic in the keynote:</p>
+<blockquote>
+<p>"If you have 1 gigawatt of power, then throughput per watt is revenue. Choosing the wrong architecture just because the chips are cheaper doesn't make sense."</p>
+</blockquote>
+<blockquote>
+<p>"The more you buy, the more you make."</p>
+</blockquote>
+<p>The logic behind these statements: in an AI factory, GPUs are not cost centers—they're revenue centers. The number of AI inference tokens each GPU can generate per hour maps directly to revenue. So choosing a more expensive but higher-throughput architecture (Vera Rubin) makes more economic sense than choosing a cheaper but lower-throughput alternative.</p>
+<p>This logic holds up for inference scenarios—inference can be billed per token. But does it hold for training? Training is a one-time investment whose output is model weights, not something you can sell per token. This argument may face challenges in the training market.</p>
+<hr />
+<h2 id="article-section-13">DGX Station for Windows: Trillion-Parameter Models at Your Desk</h2>
+<p>At the top of the RTX Spark product matrix shown at the keynote sits the DGX Station for Windows:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png" alt="DGX Station for Windows: desktop AI supercomputer specifications" loading="lazy" decoding="async" width="2040" height="1392" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>DGX Station for Windows: desktop AI supercomputer specifications</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Specification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chip</td>
+<td>GB300 Grace Blackwell Ultra Desktop Superchip</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>72-core Grace CPU</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Blackwell Ultra GPU</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Up to 748GB coherent memory</td>
+</tr>
+<tr>
+<td>AI Performance</td>
+<td>20 PFLOP FP4</td>
+</tr>
+<tr>
+<td>Networking</td>
+<td>ConnectX-8 SuperNIC, 800Gb/s</td>
+</tr>
+<tr>
+<td>Capability</td>
+<td>Run trillion-parameter models locally</td>
+</tr>
+</tbody>
+</table></div>
+<p>748GB of memory, 20 PFLOP of compute, 800Gbps networking—this isn't a workstation. It's an AI supercomputer that sits on your desk. It supports Windows + WSL, meaning developers can use Linux AI toolchains within a Windows environment.</p>
+<p>Pricing wasn't announced, but given the BOM of a GB300 + 748GB memory + ConnectX-8, expect it to land in the $15,000–25,000 range. The target customers are enterprise AI teams and research institutions.</p>
+<hr />
+<h2 id="article-section-14">Other Announcements: From Models to Robots</h2>
+<h3 id="article-section-15">Nemotron 3 Ultra: 550B Open-Source MoE</h3>
+<p>NVIDIA released Nemotron 3 Ultra—a 550B-parameter mixture-of-experts model. The key selling point: <strong>5x inference speedup</strong> and roughly 30% lower operating costs compared to current leading open models.</p>
+<p>Post-training adaptation covers mainstream agent platforms: Hermes Agent, LangChain Deep Agents, OpenClaw, OpenHands, OpenCode. CrowdStrike and Palantir are among the first adopters.</p>
+<p>Available June 4 via Hugging Face, ModelScope, and OpenRouter.</p>
+<h3 id="article-section-16">Cosmos 3: Open Physical AI Foundation Model</h3>
+<p>A physical AI omnimodel built on a mixture-of-transformers architecture, natively supporting multimodal inputs: text, image, video, ambient sound, and action. It ranks first on multiple physical AI benchmarks.</p>
+<p>Three variants: Cosmos 3 Super (highest accuracy), Nano (real-time inference), and Edge (edge devices).</p>
+<h3 id="article-section-17">Isaac GR00T: Open Humanoid Robot Reference Design</h3>
+<p>A complete open-source humanoid robot reference design based on the Jetson Thor platform. This is NVIDIA's first fully open-source hardware design for robotics.</p>
+<h3 id="article-section-18">Agent Toolkit + CUDA-X Agent Skills</h3>
+<p>Huang defined the agentic computing pattern:</p>
+<blockquote>
+<p>"An agent that is a model, wrapped in a harness that uses tools with skills and runs in a runtime."</p>
+</blockquote>
+<p>CUDA-X libraries (cuDF, cuOpt, AI-Q, NeMo, PhysicsNeMo, CUDA-Q) have been packaged as agent skills, available on the Claude Code plugin marketplace and Hermes Skills Hub. Cadence and NVIDIA's joint chip verification agent claims <strong>40x verification speedup</strong>.</p>
+<hr />
+<h2 id="article-section-19">The Competitive Landscape: NVIDIA's Three Identities</h2>
+<p>Look at all the announcements together, and NVIDIA is simultaneously playing three roles:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png" alt="NVIDIA's three identities: consumer (RTX Spark), data center (Vera Rubin + DSX), platform ecosystem (models + toolchain)" loading="lazy" decoding="async" width="2040" height="1146" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NVIDIA's three identities: consumer (RTX Spark), data center (Vera Rubin + DSX), platform ecosystem (models + toolchain)</figcaption></figure>
+<p><strong>First, a consumer chip company.</strong> RTX Spark marks NVIDIA's first direct entry into the PC processor market. Not selling GPUs to PC makers—selling complete SoCs. This changes NVIDIA's relationship with Intel, AMD, and Qualcomm. Former partners (NVIDIA selling discrete GPUs, Intel selling CPUs) are now direct competitors.</p>
+<p><strong>Second, an AI factory infrastructure company.</strong> Vera Rubin + DSX + Spectrum-X + BlueField—NVIDIA is no longer providing just GPUs, but the entire full-stack AI factory solution. From chips to networking to liquid cooling to operating systems to simulation software. This also changes the relationship with traditional data center vendors (Dell, HPE, Lenovo). They go from being NVIDIA's customers to being integrators of NVIDIA's solutions.</p>
+<p><strong>Third, an AI platform ecosystem company.</strong> Nemotron 3 Ultra, Cosmos 3, Agent Toolkit, CUDA-X Agent Skills—NVIDIA is building its own AI ecosystem. The models are open-source, the toolchains are open, but the optimal experience is always on NVIDIA hardware. It's a strategy of "open enclosure."</p>
+<h3 id="article-section-20">Impact on the Competitive Landscape</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Company</th>
+<th>Impact Level</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel</td>
+<td>🔴 High</td>
+<td>RTX Spark directly competes in consumer CPUs; Vera CPU competes in data center CPUs; Arc G3 offers a first handheld solution but at far smaller scale than NVIDIA</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>🟠 Medium-High</td>
+<td>Zen 6 won't launch until 2027, leaving NVIDIA's ARM PC solution an entire year of uncontested window; data center GPU (MI400) needs to prove itself in H2</td>
+</tr>
+<tr>
+<td>Qualcomm</td>
+<td>🟡 Medium</td>
+<td>Snapdragon C covers the $300 low end and doesn't directly compete with RTX Spark; but the power to define the ARM PC market may shift from Qualcomm to NVIDIA</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>🟡 Medium</td>
+<td>The M-series has a first-mover advantage in ARM laptops, but lacks the CUDA ecosystem. AI developers and creators are the contested ground</td>
+</tr>
+<tr>
+<td>Chinese GPU Vendors</td>
+<td>🔴 High</td>
+<td>Vera Rubin full production + DSX standardization widens the generational gap in AI infrastructure</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-21">Other Highlights from Computex 2026</h2>
+<h3 id="article-section-22">Intel Arc G3: Purpose-Built Silicon for Handhelds</h3>
+<p>Intel launched the Arc G3 series, its first chips purpose-built for handheld gaming:</p>
+<ul>
+<li>Arc G3 Extreme: 14-core Panther Lake + 12 Xe3 cores + 50 TOPS NPU, Intel 18A process</li>
+<li>Standard Arc G3: 10 Xe3 cores, 10–20% lower performance</li>
+<li>Launch devices: Acer Predator Atlas 8, MSI Claw 8 EX AI+</li>
+</ul>
+<p>Intel 18A is Intel's most advanced process node. Arc G3 is the first consumer gaming chip manufactured on Intel 18A. If this chip hits its yield and performance targets, it carries signaling value for Intel Foundry's efforts to attract external customers.</p>
+<h3 id="article-section-23">AMD: A Conservative Year</h3>
+<p>AMD's Computex cadence this year leaned conservative. Zen 6 "Medusa Point" has appeared on Geekbench (10C/20T, 32MB L3), but won't launch until 2027. This year is Zen 5 refreshes + Gorgon Halo for the mobile transition.</p>
+<p>Biostar teased next-gen AMD motherboards, hinting that the Zen 6 desktop platform may arrive ahead of mobile. The iGPU continues using RDNA 3.5 rather than RDNA 4, possibly signaling that RDNA 5 will launch alongside Zen 6 in 2027 as a unified release.</p>
+<h3 id="article-section-24">DDR6 + CAMM2</h3>
+<p>JEDEC confirmed that CAMM2 will become the new standard for desktop PCs. DDR6 starts at 8.8 Gbps, maxing out at 17.6 Gbps. MSI showcased the world's first CAMM2 DDR5 desktop motherboard at this year's Computex.</p>
+<p>A 32GB LPDDR6 CAMM2 module is estimated at around $500—cost remains a barrier to mass adoption. But the direction is set: the DIMM era is coming to an end.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png" alt="Computex 2026 key announcements comparison across vendors" loading="lazy" decoding="async" width="2040" height="1534" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Computex 2026 key announcements comparison across vendors</figcaption></figure>
+<hr />
+<h2 id="article-section-25">Assessment</h2>
+<h3 id="article-section-26">Can NVIDIA's RTX Spark Succeed?</h3>
+<p><strong>Most likely yes, but it won't be smooth sailing.</strong></p>
+<p>Favorable factors:</p>
+<ul>
+<li>The CUDA ecosystem is a killer advantage. AI developers, creators, and researchers have no real alternative—AMD ROCm and Intel oneAPI are years behind in ecosystem maturity</li>
+<li>Microsoft + seven OEMs jointly on stage provides enough launch momentum</li>
+<li>128GB unified memory + 1 PFLOP has no competition in laptop form factor</li>
+</ul>
+<p>Risk factors:</p>
+<ul>
+<li>Gaming compatibility on ARM. If AAA games can't run smoothly, RTX Spark gets boxed into the niche "AI pro laptop" market</li>
+<li>Pricing. The BOM for a Blackwell GPU + 128GB unified memory isn't low</li>
+<li>ARM PCs have a history of "this time it's different" failures (Windows RT, Qualcomm 8cx)</li>
+</ul>
+<h3 id="article-section-27">What Does Vera Rubin Mean for the Supply Chain?</h3>
+<p>Vera Rubin entering full production means the supply chain bottlenecks of 2026–2027 will be even more severe. The supply-demand gap for HBM4, 800G optical modules, CoWoS-L packaging, and liquid cooling infrastructure will continue to widen. For companies in these supply chains, the question isn't whether demand is sufficient—it's whether capacity can keep up.</p>
+<h3 id="article-section-28">AI Infrastructure Competition Enters the "Full-Stack" Phase</h3>
+<p>It used to be enough to buy GPUs and slot them into servers. Now NVIDIA sells complete AI factories—chips, networking, liquid cooling, operating systems, simulation, models. Competitors who can't offer an equally complete solution are reduced to component suppliers.</p>
+<p>For traditional server vendors like Dell, HPE, and Lenovo, this means a role shift: from "designing servers" to "integrating NVIDIA solutions." Profit margins will be squeezed.</p>
+<h3 id="article-section-29">Next Observation Points</h3>
+<ul>
+<li><strong>Microsoft Build (June 2–3)</strong>: Windows agent development details, RTX Spark software support</li>
+<li><strong>Fall 2026</strong>: RTX Spark laptops go on sale, first benchmarks and gaming compatibility tests</li>
+<li><strong>Q3–Q4 2026</strong>: First Vera Rubin volume shipments, actual performance data</li>
+<li><strong>Q1–Q2 2027</strong>: AMD Zen 6 launches, ARM PC competitive landscape becomes clearer</li>
+</ul>
+<hr />
+<p><strong>Disclosure:</strong> This article is based on NVIDIA's GTC Taipei Keynote (June 1, 2026) official press release and presentation content, cross-verified with reporting from The Verge, Tom's Hardware, XDA Developers, HotHardware, TechRadar, STORDIS, ServeTheHome, and other media outlets. It does not constitute investment advice. Data in this article is current as of June 1, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions&quot;, Locsic, 2026-06-01, https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The PC, Reinvented: Computex 2026 and NVIDIA&#039;s Infrastructure Ambitions&quot;, Locsic, 2026-06-01, https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 min read</span></span>
+                <strong>AMD Helios Supernode Teardown: Can Ethernet-Based Scale-Up Crack NVLink&#039;s Moat?</strong>
+                <em>AMD&#039;s Helios rack-scale AI platform is the first credible challenge to NVIDIA at the supernode scale. 72 MI455X GPUs, UALoE Ethernet scale-up, a 2 GW Anthropic deal, and a deep comparison of four scale-up protocol approaches.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 min read</span></span>
+                <strong>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</strong>
+                <em>Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and URMA communication primitives. This article dissects the kernel layer module by module, compares it with NVIDIA&#039;s stitching approach, and reverse-engineers 32 functional requirements.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-native-storage-architecture/">
+                <span class="related-card-meta"><time datetime="2026-07-21">2026-07-21</time><span>52 min read</span></span>
+                <strong>When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;</strong>
+                <em>Agent workloads are rewriting the foundational assumptions of storage architecture. From POSIX file systems to cognitive file systems, from KV Cache to Agent state management layers—four technical routes, SSD controller transformation, and NVIDIA&#039;s storage ambitions.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/mrc-protocol-when-nic-becomes-the-brain/"><span>Newer</span><strong>MRC: When the NIC Becomes the Brain of the Network</strong></a><a href="/thinking/analog-chip-800v-datacenter-power-revolution/"><span>Older</span><strong>The $27 Billion Hidden Thread: AI Data Center Power Distribution Revolution and the New Analog Chip Landscape</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">NVIDIA</span><span class="tag">Computex 2026</span><span class="tag">ARM PC</span><span class="tag">AI Infrastructure</span><span class="tag">RTX Spark</span><span class="tag">Vera Rubin</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>33 Years, Distilled into One Chip</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>RTX Spark: More Than an ARM Laptop Chip</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Official Specifications</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Seven OEMs on Stage Together</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Not &quot;Yet Another ARM Laptop Chip&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Vera Rubin Full Production: The AI Factory&#039;s &quot;Second Engine&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Supply Chain Scale Doubled</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Vera CPU: A Processor Designed for Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Five-Rack Unified Platform</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>DSX: The Open-Source AI Factory Operating System</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Four Components</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>&quot;Compute is Revenue&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>DGX Station for Windows: Trillion-Parameter Models at Your Desk</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Other Announcements: From Models to Robots</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Nemotron 3 Ultra: 550B Open-Source MoE</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Cosmos 3: Open Physical AI Foundation Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Isaac GR00T: Open Humanoid Robot Reference Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Agent Toolkit + CUDA-X Agent Skills</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>The Competitive Landscape: NVIDIA&#039;s Three Identities</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Impact on the Competitive Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Other Highlights from Computex 2026</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Intel Arc G3: Purpose-Built Silicon for Handhelds</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>AMD: A Conservative Year</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>DDR6 + CAMM2</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Can NVIDIA&#039;s RTX Spark Succeed?</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>What Does Vera Rubin Mean for the Supply Chain?</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>AI Infrastructure Competition Enters the &quot;Full-Stack&quot; Phase</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Next Observation Points</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-01</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

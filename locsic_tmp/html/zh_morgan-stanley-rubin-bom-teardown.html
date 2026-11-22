@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>NVIDIA Rubin NVL72 BOM：780 万美元机架估算与成本口径 — Locsic</title>
+  <meta name="description" content="复核 Rubin NVL72 的历史 BOM 估算，拆解 GPU、内存与配套成本，区分采购报价、供应商利润及电源额定容量，提供可复算数字和适用边界。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="NVIDIA Rubin NVL72 BOM：780 万美元机架估算与成本口径 — Locsic" />
+  <meta property="og:description" content="复核 Rubin NVL72 的历史 BOM 估算，拆解 GPU、内存与配套成本，区分采购报价、供应商利润及电源额定容量，提供可复算数字和适用边界。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/morgan-stanley-rubin-bom-teardown/rubin-bom-comparison.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="Hardware" />
+  <meta property="article:tag" content="Supply Chain" />
+  <meta property="article:tag" content="Morgan Stanley" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="NVIDIA Rubin NVL72 BOM：780 万美元机架估算与成本口径 — Locsic" />
+  <meta name="twitter:description" content="复核 Rubin NVL72 的历史 BOM 估算，拆解 GPU、内存与配套成本，区分采购报价、供应商利润及电源额定容量，提供可复算数字和适用边界。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/morgan-stanley-rubin-bom-teardown/rubin-bom-comparison.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/morgan-stanley-rubin-bom-teardown/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/morgan-stanley-rubin-bom-teardown/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/"},"headline":"780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径","description":"复核 Rubin NVL72 的历史 BOM 估算，拆解 GPU、内存与配套成本，区分采购报价、供应商利润及电源额定容量，提供可复算数字和适用边界。","image":["https://locsic.com/media/articles/morgan-stanley-rubin-bom-teardown/rubin-bom-comparison.png"],"inLanguage":"zh-CN","keywords":"AI, NVIDIA, Hardware, Supply Chain, Morgan Stanley, AI 基础设施重构, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/","datePublished":"2026-05-27T02:32:30.139Z","dateModified":"2026-10-19T01:56:38.575Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径","item":"https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/morgan-stanley-rubin-bom-teardown/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/morgan-stanley-rubin-bom-teardown/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径</h1>
+        <p class="detail-summary js-detail-summary">复核归于大摩的 Rubin VR200 NVL72 历史机架估算：拆开 GPU、内存及系统配套，复算金额和占比，区分 BOM、采购价与利润。780 万美元不是当前报价；价格输入仍待研报原文与供应商条件核对。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-27</span><span>思考</span><span>12 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="b0ee2edf0162d145d15adbb3484a75f95f6b874554b4950dd0bf4c48ef6fc70b"><p>本文讨论一组归于摩根士丹利 Howard Kao 团队 2026 年 5 月 21 日报告的 Rubin VR200 NVL72 机架估算：它的价值在于拆开 GPU、内存和系统配套的成本关系，而不是提供今天的采购报价。</p>
+<p><strong>数据边界（2026-10-19 复核）：</strong> 本次未取得可独立复核的研报原文与完整报价条件。下文金额保留为初稿采用的历史二手估算，不是 NVIDIA 官方定价、已成交合同或当前供应商报价；税费、交付范围、采购数量与内存归属也不能默认相同。BOM 成本、ODM 售价和供应商毛利是三个不同口径，不应混算。</p>
+<p><strong>先看可复算部分：</strong> 若采用文中四舍五入后的假设，780 万美元相对 400 万美元增加 95%；396 万美元 GPU 占总价约 50.8%，200 万美元内存占约 25.6%。这验证的是算术，不是输入价格。想看分项，跳到<a href="#article-section-10" rel="noopener noreferrer">数据一览</a>；要把采购价连接到经营回报，可继续读<a href="/zh/thinking/token-factory-financial-model/" rel="noopener noreferrer">万卡 Token 工厂投资、经营与退出测算</a>。</p>
+<h2 id="article-section-1">一台机架780万美元，钱花在了哪里</h2>
+<p>VR200 NVL72 面向 72 颗 Rubin GPU 和 36 颗 Vera CPU 的机架级系统。初稿采用的 <strong>780 万美元</strong> 是历史机架价格估算，比较基准为 GB300 的约 400 万美元，不能直接当作当前 ODM 的可成交价格。硬件配置应对照 <a href="https://docs.nvidia.com/dgx/dgxvr-user-guide/hardware.html" target="_blank" rel="noopener noreferrer">NVIDIA DGX Vera Rubin 用户指南</a>，该文档不为本文的价格假设背书。</p>
+<p>但真正震撼市场的不是总价，而是增量价值的流向。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/morgan-stanley-rubin-bom-teardown/rubin-bom-comparison.png" alt="VR200 vs GB300 BOM结构对比" loading="lazy" decoding="async" width="2040" height="1800" srcset="/media/articles/morgan-stanley-rubin-bom-teardown/image.locsic-add41b79ba3c2e95-640.webp 640w, /media/articles/morgan-stanley-rubin-bom-teardown/image.locsic-add41b79ba3c2e95-960.webp 960w, /media/articles/morgan-stanley-rubin-bom-teardown/image.locsic-add41b79ba3c2e95-1440.webp 1440w, /media/articles/morgan-stanley-rubin-bom-teardown/rubin-bom-comparison.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>VR200 vs GB300 BOM结构对比</figcaption></figure>
+<blockquote>
+<p>历史示意图：保留初稿估算，图中金额和百分比并非当前报价；复算口径与修正以本文文字为准。</p>
+</blockquote>
+<p>在这组估算中，GPU 仍是最大的单项，约 396 万美元，相对 252 万美元增加约 57%。用表内约数复算，其占比从 63% 降到约 51%；内存（HBM4、LPDDR5X 与 NAND）从约 9% 升到约 26%。PCB、MLCC 与 ABF 基板也有明显增量，但各项增长仍以这组历史输入为前提。</p>
+<p>没有一项在下降。全在涨。</p>
+<h2 id="article-section-2">内存：从配角到"新GPU"</h2>
+<p>内存估算从 37 万美元升至 200 万美元，按表内约数复算增幅约 <strong>440.5%</strong>。初稿的 435% 无法由这两个数直接复现，不能把未取得的未舍入数据当作解释。三项假设构成这部分增量：</p>
+<p><strong>HBM4（高带宽内存第四代）</strong>：72颗GPU × 288GB = 20.7TB。HBM4 产能由 SK 海力士主导，供应极为紧张，单价远高于上一代 HBM3e。估算约40-50万美元。</p>
+<p><strong>LPDDR5X</strong>：初稿按 54TB 与每 GB 8-10 美元估算；按十进制容量复算约 43.2-54 万美元。这是当时模型中的容量与单价假设，不是当前采购行情。</p>
+<p><strong>3D NAND</strong>：这是最大的结构性增量。Rubin 首次大规模集成 NAND 闪存，用于模型加载和检查点（checkpoint）保存。一个机架的 NAND 存储成本超100万美元，而 GB200 时代几乎为零。</p>
+<p>加总来看，内存相关成本接近200万美元，已经是GPU成本（396万）的一半以上。如果把英伟达以约70%毛利率转卖 SOCAMM（一种高密度内存模组，把多颗 DRAM 芯片封装成一个紧凑模块）的加价部分算进去，内存相关的实际经济价值可能更高。</p>
+<p><strong>这里藏着一个待核对的变量</strong>：初稿引用的直采 SOCAMM 情景，把机架估算从 780 万降到约 670 万美元。两数相差 110 万美元，但缺少采购范围和计价明细时，不能把这个差额直接认作 NVIDIA 的净利润，也不能保证买方实际能节省同样金额。</p>
+<h2 id="article-section-3">PCB：增幅最大的隐形赢家</h2>
+<p>PCB 的估算价值从 3.5 万美元升至 11.7 万美元，按约数复算增幅约 234.3%。</p>
+<p>增量来自三个层面的叠加：</p>
+<p><strong>新增高价值模组。</strong> ConnectX 模组 PCB（每机架72块，单价270美元）和中板 PCB（Midplane PCB，每机架18块，单价1500美元），这两类在 GB300 中根本不存在，纯增量贡献约4.64万美元。</p>
+<p><strong>现有板全面升级。</strong> 计算板从22层 HDI（高密度互连）升级到26层，覆铜板（CCL）等级从 M7 提升到 M8，单块均价从650美元涨到1400美元。交换板从24层跳到32层，均价从800美元涨到1450美元。值得注意的是交换板的升级幅度比计算板更激进——说明网络互联的复杂度提升速度不亚于计算本身。</p>
+<p><strong>物理规格提升。</strong> 计算板尺寸增大，新增44层中板 PCB。</p>
+<p>层数增加、材料升级、新模组引入，三重驱动让 PCB 成为这轮价值重估中弹性最大的环节。对 PCB 供应商（欣兴、臻鼎等）和上游 CCL 厂商而言，这是结构性增长而非周期性波动——AI 服务器需要的不是更多的板，而是更复杂、更贵的板。</p>
+<h2 id="article-section-4">MLCC和ABF：容易被忽视的增量</h2>
+<p><strong>MLCC（多层陶瓷电容）</strong> 从1530美元升至4320美元，增幅182%。计算板单板 MLCC 成本从25美元涨到90美元，交换机板从20美元涨到45美元。每块新增的 BlueField DPU 模组和 ConnectX 模组都自带 MLCC 用量。</p>
+<p>村田制作所的数据给出了直觉：一台 AI 服务器搭载约3万颗 MLCC，是智能手机的30倍、汽车的3倍。一个 NVL72 机柜消耗高达44万颗。AI 服务器正在成为 MLCC 的全新需求引擎。</p>
+<p><strong>ABF 基板</strong> 从1.1万美元升至2.0万美元，增幅82%。驱动因素清晰：Rubin GPU 的 ABF 基板单价从约100美元翻倍到200美元（芯片面积增大、层数增加），同时 NVSwitch ASIC 从18颗翻倍到36颗，ConnectX 芯片从36颗翻倍到72颗。芯片越多，需要的"底座"越贵——这是最直接的乘数效应。</p>
+<h2 id="article-section-5">电源和液冷：被功率密度逼出来的刚需</h2>
+<p><strong>电源</strong> 从 5.8 万美元升至 7.6 万美元，按约数复算增幅约 31.0%。不过，价格模型与供电规格仍是两个不同的问题。</p>
+<p><strong>规格更正：</strong> NVIDIA 硬件指南列出 4 个电源托盘，每个额定 110kW，机架内通过 54V DC 母线配电。110kW 不是整机柜功耗，4 个托盘的额定容量之和也不能直接当作运行耗电。不同代际的高压直流路线不能混入同一机架 BOM；计算电费仍需负载、利用率、实测功耗和 PUE。</p>
+<p>台达电已与至少三家美国云厂商合作 HVDC 方案，预计2026年下半年出货。电源是少数存在<strong>架构断代</strong>的环节——从 AC 到 DC、从54V到800V，每一代切换都意味着供应链格局重塑。</p>
+<p><strong>液冷</strong> 在历史估算中从 6.5 万美元升至 7.2 万美元，按约数复算约增加 10.8%；若另计约 5 万美元的 Side-car CDU，合计约 12.2 万美元。液冷计算托盘并不意味着整机所有部件都无风扇，仍应区分计算散热、电源冷却和机房侧设施边界。</p>
+<h2 id="article-section-6">ODM：绝对利润在涨，但定价权在降</h2>
+<p>在初稿使用的历史估算中，ODM 附加值从 GB300 的 10.8 万美元增至 VR200 的 15.0 万美元，按约数复算增幅约 38.9%。附加值增加不等于已经确认的利润增加。</p>
+<p>增量来源遍布全机架：计算板组装测试从1.2万增至1.6万，计算托盘组装从2.9万增至3.2万，交换板组装从2475美元增至3150美元，机架组装从2.2万增至2.9万，新增 ConnectX/BlueField 模组组装贡献约4500美元。复杂度在全面提升，ODM 要干的活更多了，不是更少。</p>
+<p>但这里有个微妙点：<strong>毛利率从约2.7%降到约1.9%</strong>。机架总价翻倍了，分母增长太快。大摩分析师明确表态"投资者应关注绝对美元利润的增长，而非毛利率的下滑"。逻辑上对，但资本市场对毛利率的敏感度是真实的。</p>
+<p>更值得关注的长期趋势是**寄售模式（Consignment）**的扩散。鸿海在2025年Q4财报电话会首次提及：客户自行采购核心零部件，ODM 只负责组装，从而减轻 ODM 的营运资金压力。广达随后在2026年Q1也确认，预计2026年下半年部分项目转向寄售。</p>
+<p>短期利好：降低 ODM 库存风险，改善现金流。长期隐忧：如果核心元器件的采购权从 ODM 转到云厂商手中，ODM 在价值链中的议价权会进一步被压缩——你只是一个"高级代工厂"，不是"方案商"。</p>
+<h2 id="article-section-7">两个深层信号</h2>
+<h3 id="article-section-8">信号一：AI硬件的成本结构正在从"买算力"变成"买内存和带宽"</h3>
+<p>按表内约数，GPU 占比从 63% 降到约 51%，内存从约 9% 升到约 26%。SOCAMM 与 DRAM 的归属及加价口径尚未核对，不能再次叠加就得出内存已经超过 GPU 的结论。</p>
+<p>这与推理领域的趋势完全吻合。在 Decode（逐 token 生成输出）阶段，瓶颈不是算力而是内存带宽。大模型推理的经济性上限，很大程度上由内存成本决定，而不是 GPU FLOPS。Rubin 的 BOM 结构在硬件成本层面印证了同样的事实：<strong>AI 的昂贵，越来越不是"计算"的昂贵，而是"存储和搬运"的昂贵。</strong></p>
+<p>这意味着什么？当内存成本超过 GPU 成本时，产业链的定价权可能从 NVIDIA 向三星、SK 海力士转移——前提是 HBM 产能不再严重紧缺。目前这个前提还不成立，但方向值得关注。</p>
+<h3 id="article-section-9">信号二：NVIDIA 的毛利率见顶风险是真实的</h3>
+<p>不是因为竞争（目前没有真正的竞争对手），而是因为三重结构性压力：</p>
+<ol>
+<li><strong>内存占比上升</strong>，而内存的定价权不在 NVIDIA 手里。GPU 毛利率再高，如果整机架成本中被内存吃掉的部分越来越大，系统级毛利率会被稀释。</li>
+<li><strong>云厂商直采 SOCAMM</strong>，可能改变采购与加价边界。上述 110 万美元情景差额仍需核对，不能直接归为 NVIDIA 利润。</li>
+<li><strong>寄售模式扩散</strong>，核心元器件采购权从 NVIDIA/ODM 向云厂商转移，进一步压缩 NVIDIA 的加价空间。</li>
+</ol>
+<p>这不是说 NVIDIA 的毛利率明天就跌。但在 Rubin 这一代，系统性风险已经在 BOM 结构中显现。</p>
+<h2 id="article-section-10">数据一览</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>GB300 价值</th>
+<th>VR200 价值</th>
+<th>涨幅</th>
+<th>核心驱动</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>~252万</td>
+<td>~396万</td>
+<td>+57%</td>
+<td>架构升级，但占比被稀释</td>
+</tr>
+<tr>
+<td>内存（全部）</td>
+<td>~37万</td>
+<td>~200万</td>
+<td>约 +440.5%</td>
+<td>按表内约数复算，不含重复加价</td>
+</tr>
+<tr>
+<td>PCB</td>
+<td>~3.5万</td>
+<td>~11.7万</td>
+<td>约 +234.3%</td>
+<td>层数升级 + 材料升级 + 新模组</td>
+</tr>
+<tr>
+<td>MLCC</td>
+<td>~1,530</td>
+<td>~4,320</td>
+<td>+182%</td>
+<td>单板用量翻倍 + 新模组增量</td>
+</tr>
+<tr>
+<td>ABF 基板</td>
+<td>~1.1万</td>
+<td>~2.0万</td>
+<td>+82%</td>
+<td>GPU基板翻倍 + 芯片数量翻倍</td>
+</tr>
+<tr>
+<td>电源</td>
+<td>~5.8万</td>
+<td>~7.6万</td>
+<td>约 +31.0%</td>
+<td>电源托盘与配电；额定容量不等于功耗</td>
+</tr>
+<tr>
+<td>液冷</td>
+<td>~6.5万</td>
+<td>~7.2万</td>
+<td>约 +10.8%</td>
+<td>液冷托盘 + QD/歧管增量</td>
+</tr>
+<tr>
+<td>ODM附加值</td>
+<td>~10.8万</td>
+<td>~15.0万</td>
+<td>约 +38.9%</td>
+<td>附加值不等于已确认利润</td>
+</tr>
+<tr>
+<td><strong>机架总价</strong></td>
+<td><strong>~400万</strong></td>
+<td><strong>~780万</strong></td>
+<td><strong>+95%</strong></td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p>金额单位：美元。历史二手估算归于 2026-05-21 研报，原文与供应商报价尚待核对。分项表不是完整可加总 BOM；约数增长率与原转载百分比可能不一致，不能据此反推真实合同或供应商利润。</p>
+</blockquote>
+<h2 id="article-section-11">判断与展望</h2>
+<p><strong>高确定性判断：</strong></p>
+<ul>
+<li>存储（HBM/LPDDR/NAND）是未来两年确定性最高的赛道之一。供给端高度集中，需求端 NVIDIA 每代产品的内存配额在指数级增长。</li>
+<li>液冷已从"可选"变为"必选"。200kW+ 功率密度下，风冷物理上不可行。</li>
+<li>电源架构从 AC/54V 向 800V HVDC 的切换是确定性趋势，台达电卡位领先。</li>
+</ul>
+<p><strong>中等确定性判断：</strong></p>
+<ul>
+<li>PCB/CCL 的结构性升级（层数+材料）是毛利率提升逻辑，不是简单的出货量逻辑。国内 PCB 厂商（胜宏科技、沪电股份等）在 AI 服务器领域的订单能见度很高。</li>
+<li>ODM 短期绝对利润上升，但长期定价权受寄售模式挤压。</li>
+</ul>
+<p><strong>需要持续跟踪的变量：</strong></p>
+<ul>
+<li>CPO（共封装光学，把光模块和芯片封装在一起以降低功耗和延迟）的爆发时机——NVL576 及后续多机架架构中，光引擎/GPU 比率可能从2-4跳到17甚至35。</li>
+<li>HBM 产能释放节奏——如果2027年供给不再紧张，NVIDIA 的系统级毛利率压力会加大。</li>
+<li>云厂商直采 SOCAMM 的进度——这直接决定 NVIDIA 内存加价空间还有多少。</li>
+</ul>
+<hr />
+<p><em>初稿使用了归于《Analysis of Rubin rack BOM, component content, and ODM value-added》（2026-05-21）的中文二手解读。本次撤回“经多源交叉验证”的保证性表述。行业展望保留为当时的分析判断，不代表已发生结果，也不构成投资建议。</em></p>
+<p>采购价格之外，网络和光互联也会改变系统边界：可继续读<a href="/zh/thinking/corning-glassbridge-cpo-coupling/" rel="noopener noreferrer">康宁 GlassBridge 的耦合与量产约束</a>与<a href="/zh/thinking/sigcomm2026-panorama/" rel="noopener noreferrer">SIGCOMM 2026 的 AI 基础设施研究主线</a>。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径》，Locsic，2026-05-27，https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径》，Locsic，2026-05-27，https://locsic.com/zh/thinking/morgan-stanley-rubin-bom-teardown/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 分钟阅读</span></span>
+                <strong>KV Cache 基础设施化：当缓存层脱离推理引擎</strong>
+                <em>从工作负载物理特征反推系统设计。六大集群挑战、排除 CXL 后的硬件推演、AFD 带宽经济学、KV Memory Node 架构想定。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/nic-unbundling/">
+                <span class="related-card-meta"><time datetime="2026-11-07">2026-11-07</time><span>52 分钟阅读</span></span>
+                <strong>当一张网卡拆成三种器件：AI 集群网络的功能分工</strong>
+                <em>AI 没有简单地让网卡更重要，而是让网络的功能与预算在三类器件间重新分配：跑传输协议状态机的 SuperNIC、暴露内存语义的 scale-up 接口、管光电转换与信号完整性的物理层器件。三种功能、三种生意，竞争格局各自成局。本文讲清三个器件的机制原理与 2026 年 11 月的商用状态，并给出三条判断与五个验证点。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/network-wall-petabit-switch/">
+                <span class="related-card-meta"><time datetime="2026-11-11">2026-11-11</time><span>55 分钟阅读</span></span>
+                <strong>AI 集群的网络墙：仿真证据与大基数交换芯片新赛道</strong>
+                <em>训练大模型时，最先到极限的可能不是 GPU，而是互连网络。Hot Interconnects 2026 上的一项仿真研究，把「架内 NVLink＋跨架 CLOS」的传统结构换成 72 台假想的 1 Pbps 大基数交换机。现实部署场景下作业完成时间缩短 17.3%，纯网络压力场景下缩短 27.5%，GPU 利用率从 56–64% 提升到 67–88%。本文对照会议幻灯片复述仿真设定与结果，逐项拆解数字背后的含义，并梳理这条路线的产业跟进，以及它对软硬件的后续影响。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/3d-stacking-chip-evolution/"><span>上一篇</span><strong>从CoWoS到韬定律：3D堆叠芯片的技术演进与路线分叉</strong></a><a href="/zh/thinking/ai-datacenter-network-evolution/"><span>下一篇</span><strong>两场革命，一张网络：AI 训练集群的拓扑与协议协同重构</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">NVIDIA</span><span class="tag">Hardware</span><span class="tag">Supply Chain</span><span class="tag">Morgan Stanley</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一台机架780万美元，钱花在了哪里</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>内存：从配角到&quot;新GPU&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>PCB：增幅最大的隐形赢家</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>MLCC和ABF：容易被忽视的增量</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>电源和液冷：被功率密度逼出来的刚需</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>ODM：绝对利润在涨，但定价权在降</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>两个深层信号</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>信号一：AI硬件的成本结构正在从&quot;买算力&quot;变成&quot;买内存和带宽&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>信号二：NVIDIA 的毛利率见顶风险是真实的</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>数据一览</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>判断与展望</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-19</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

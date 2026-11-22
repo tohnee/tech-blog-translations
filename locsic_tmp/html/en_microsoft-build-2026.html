@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Build 2026: Microsoft&#039;s Agent OS Gambit — Locsic</title>
+  <meta name="description" content="Windows is shifting from &quot;an OS that runs apps&quot; to &quot;a platform that runs agents&quot;—this isn&#039;t just a change in technical direction; it&#039;s a trillion-dollar…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Build 2026: Microsoft&#039;s Agent OS Gambit — Locsic" />
+  <meta property="og:description" content="Windows is shifting from &quot;an OS that runs apps&quot; to &quot;a platform that runs agents&quot;—this isn&#039;t just a change in technical direction; it&#039;s a trillion-dollar…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/microsoft-build-2026/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/microsoft-build-2026/fig1-agent-os-six-layers.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Microsoft" />
+  <meta property="article:tag" content="Build 2026" />
+  <meta property="article:tag" content="Agent OS" />
+  <meta property="article:tag" content="Windows" />
+  <meta property="article:tag" content="Copilot" />
+  <meta property="article:tag" content="Azure" />
+  <meta property="article:tag" content="self-driving-chips" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Build 2026: Microsoft&#039;s Agent OS Gambit — Locsic" />
+  <meta name="twitter:description" content="Windows is shifting from &quot;an OS that runs apps&quot; to &quot;a platform that runs agents&quot;—this isn&#039;t just a change in technical direction; it&#039;s a trillion-dollar…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/microsoft-build-2026/fig1-agent-os-six-layers.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/microsoft-build-2026/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/microsoft-build-2026/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/microsoft-build-2026/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/microsoft-build-2026/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/microsoft-build-2026/"},"headline":"Build 2026: Microsoft's Agent OS Gambit","description":"Windows is shifting from \"an OS that runs apps\" to \"a platform that runs agents\"—this isn't just a change in technical direction; it's a trillion-dollar…","image":["https://locsic.com/media/articles/microsoft-build-2026/fig1-agent-os-six-layers.png","https://locsic.com/media/articles/microsoft-build-2026/fig2-copilot-product-matrix.png","https://locsic.com/media/articles/microsoft-build-2026/fig3-silicon-strategy.png","https://locsic.com/media/articles/microsoft-build-2026/photo-nadella-jensen-huang.jpg","https://locsic.com/media/articles/microsoft-build-2026/photo-bathiche-solara.jpg","https://locsic.com/media/articles/microsoft-build-2026/photo-nadella-amon-arm.jpg","https://locsic.com/media/articles/microsoft-build-2026/photo-suleyman-mai.jpg","https://locsic.com/media/articles/microsoft-build-2026/photo-majorana2-chip.jpg"],"inLanguage":"en","keywords":"AI, Microsoft, Build 2026, Agent OS, Windows, Copilot, Azure, self-driving-chips, The Future of Software, Software, Developer Tools, AI Coding","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://skill.md/","http://asp.net/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/microsoft-build-2026/","datePublished":"2026-06-03T09:56:10.739Z","dateModified":"2026-06-03T09:56:10.739Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Build 2026: Microsoft's Agent OS Gambit","item":"https://locsic.com/thinking/microsoft-build-2026/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/microsoft-build-2026/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/microsoft-build-2026/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/microsoft-build-2026/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Build 2026: Microsoft&#039;s Agent OS Gambit</h1>
+        <p class="detail-summary js-detail-summary">Windows is shifting from &quot;an OS that runs apps&quot; to &quot;a platform that runs agents&quot;—this isn&#039;t just a change in technical direction; it&#039;s a trillion-dollar company redefining its core identity.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-03</span><span>Thinking</span><span>53 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="2d26ae8df3c6c8d65b101014b54df352cff1339d9206e20e8894186ff8a699c3"><blockquote>
+<p>Windows is shifting from "an OS that runs apps" to "a platform that runs agents"—this isn't just a change in technical direction; it's a trillion-dollar company redefining its core identity.</p>
+</blockquote>
+<p>June 2–3, 2026, Fort Mason Center, San Francisco. Microsoft moved Build from Seattle to San Francisco—not a random venue choice, but a geographic declaration: Microsoft is planting itself in the heart of AI territory, competing with Google, OpenAI, and Meta for developer mindshare.</p>
+<p>Satya Nadella opened with a line that the entire Build revolved around: <strong>"Windows is the best platform for building agents."</strong></p>
+<p>Note what he didn't say—"running apps," "developing software." He said "building agents."</p>
+<p>That word choice reveals Microsoft's bet: the future of development isn't just writing apps, but writing agents; not just deploying to servers, but deploying to everyone's PC. And Microsoft intends to be the operating system for this new world.</p>
+<p>This article answers three questions:</p>
+<ol>
+<li>What products is Microsoft using to turn Windows into Agent OS? How is the entire product stack laid out, from the low-level runtime to the Office suite?</li>
+<li>What has Microsoft done on the developer ecosystem front—with OpenClaw native integration, Visual Studio becoming an Agent IDE, and the developer toolchain evolving?</li>
+<li>What are the odds of this gamble paying off?</li>
+</ol>
+<hr />
+<h2 id="article-section-1">I. Product Layout: The Five-Layer Architecture of Agent OS</h2>
+<p>Build 2026 wasn't a scatter of point AI feature releases. Microsoft is effectively building a complete vertical stack—from chips to cloud, from OS to Office apps—where every layer is redesigned around agents.</p>
+<p>This stack can be divided into six layers:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/fig1-agent-os-six-layers.png" alt="Build 2026: Microsoft Agent OS Six-Layer Architecture" loading="lazy" decoding="async" width="2080" height="1508" srcset="/media/articles/microsoft-build-2026/image.locsic-c60f3ae42a8203d9-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-c60f3ae42a8203d9-960.webp 960w, /media/articles/microsoft-build-2026/image.locsic-c60f3ae42a8203d9-1440.webp 1440w, /media/articles/microsoft-build-2026/fig1-agent-os-six-layers.png 2080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Build 2026: Microsoft Agent OS Six-Layer Architecture</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Product</th>
+<th>Responsibility</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hardware</td>
+<td>RTX Spark PC / Dev Box / Solara + Maia 200 / Cobalt 200</td>
+<td>On-device and cloud AI compute vehicles</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>MXC + Windows AI Runtime + Windows 365 for Agents + Foundry Agent Service</td>
+<td>Security sandboxes, local inference, and cloud-hosted execution environments for agents</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>Microsoft IQ (Work/Fabric/Foundry/Web)</td>
+<td>Enabling agents to understand enterprise context and real-time information</td>
+</tr>
+<tr>
+<td>Cloud Platform</td>
+<td>Microsoft Foundry + Rayfin + HorizonDB</td>
+<td>Cloud hosting, orchestration, and database for agents</td>
+</tr>
+<tr>
+<td>Productivity</td>
+<td>Office 365 Copilot + Agent 365 + Copilot Studio</td>
+<td>Agents executing tasks in productivity scenarios, unified enterprise governance</td>
+</tr>
+<tr>
+<td>Protocol</td>
+<td>NLWeb + MCP</td>
+<td>Enabling agents to consume structured data from the entire Web</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-2">1.1 Hardware Layer: RTX Spark and Solara</h3>
+<p>Microsoft showcased two hardware form factors for Agent OS at Build.</p>
+<p>The <strong>Surface RTX Spark Dev Box</strong> is the developer edition: NVIDIA RTX Spark chip (Arm architecture), 1 PFLOPS AI compute, 128GB unified memory. It can run a 120B-parameter LLM locally with 1M token context, WSL2 native GPU passthrough with CUDA.</p>
+<p>Why build a local large model Dev Box instead of having developers use cloud GPUs? Two reasons: First, cost—developers frequently call APIs when debugging agents, and token fees add up fast. Local inference can absorb that cost. Second, privacy—enterprise agent debugging involves internal data and code, and running locally is easier to clear through compliance review than running in the cloud.</p>
+<p><strong>Project Solara</strong> is a concept device, a chip-to-cloud agent-first platform. These two concept devices aren't development tools but vision showcases—Qualcomm CEO Cristiano Amon took the stage to imagine agent-specific hardware. ASUS, Dell, HP, Lenovo, and MSI are all launching RTX Spark devices this fall.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/photo-nadella-jensen-huang.jpg" alt="Satya Nadella and NVIDIA CEO Jensen Huang on stage at Build 2026" loading="lazy" decoding="async" width="1024" height="683" srcset="/media/articles/microsoft-build-2026/image.locsic-82d7c5e9b07e939b-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-82d7c5e9b07e939b-960.webp 960w, /media/articles/microsoft-build-2026/photo-nadella-jensen-huang.jpg 1024w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Satya Nadella and NVIDIA CEO Jensen Huang on stage at Build 2026</figcaption></figure>
+<p>The signal Microsoft is sending at the hardware layer is: <strong>The compute power agents need is beyond what current PCs offer—120B parameters, 1M token context requires purpose-built hardware.</strong> And the energy efficiency advantages of the Arm architecture (RTX Spark is NVIDIA's first Arm superchip) make local large model inference feasible in terms of power consumption and thermal management.</p>
+<h3 id="article-section-3">1.2 Runtime Layer: MXC, Local Inference, and Cloud PC</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/photo-bathiche-solara.jpg" alt="Steven Bathiche demonstrating Project Solara at Build 2026" loading="lazy" decoding="async" width="1024" height="683" srcset="/media/articles/microsoft-build-2026/image.locsic-093c8cd6ef584432-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-093c8cd6ef584432-960.webp 960w, /media/articles/microsoft-build-2026/photo-bathiche-solara.jpg 1024w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Steven Bathiche demonstrating Project Solara at Build 2026</figcaption></figure>
+<p>This is the core layer of Agent OS. Three products address agent execution in different scenarios.</p>
+<p><strong>Microsoft Execution Containers (MXC)</strong></p>
+<p>What MXC does in one sentence: <strong>Provide OS-level isolation sandboxes for agents.</strong></p>
+<p>MXC is not Docker, not WSL, not a traditional VM. It's an OS-level sandbox purpose-built for agent runtimes—agents inside can read/write files, call APIs, and execute code, but cannot break out to the host system. Nadella demoed this live on stage: an agent attempted to delete user files and was blocked by MXC.</p>
+<p>Current agent framework security models are essentially application-layer—tool call permissions, guardrails, prompt restrictions, all checks at the application logic level. MXC's message is: I don't trust application-layer checks. I'm building isolation into the OS kernel.</p>
+<p>MXC is currently in Early Preview, with the SDK open-sourced on GitHub. But several key details weren't addressed at Build: What's the performance overhead of OS-level sandboxing? How do you control isolation granularity—is it the entire agent process, or can you isolate individual tool calls? These are engineering questions that must be answered before the product can ship.</p>
+<p><strong>Windows AI Runtime</strong></p>
+<p>Windows AI Runtime expands local inference hardware coverage: no longer limited to NPUs—CPUs and GPUs can now participate too. Local SLM support covers more device types.</p>
+<p>The surface-level reading of this is "more devices can use AI features." The deeper message is: <strong>Microsoft is turning inference capability into operating system infrastructure.</strong> An analogy—in 2006, Windows Vista built desktop search into the OS as Windows Search, absorbing what had been a third-party tool category. Now Microsoft is doing the same thing with AI inference, absorbing it from third-party applications into the operating system.</p>
+<p><strong>Windows 365 for Agents</strong></p>
+<p>This is an easily overlooked but critically important product. Windows 365 for Agents gives agents Cloud PCs—assigning agents a complete Windows desktop environment where they can operate apps, browsers, files, and enterprise systems just like a human would.</p>
+<p>In the official documentation's words: "When an agent discovers a task cannot be completed through APIs, it can invoke Windows 365 for Agents to get a Cloud PC and execute operations within a full Windows session."</p>
+<p>The implication of this design is: <strong>Agents are no longer confined to the API-accessible world.</strong> When encountering legacy systems without APIs (ERP, internal tools, outdated enterprise applications), agents can open the interface and operate it like a person. And these operations happen within enterprise boundaries—the Cloud PC's security policies, network isolation, and data protections all apply.</p>
+<p>The three runtime layers combined: <strong>Local inference for small tasks (Windows AI Runtime), local sandbox for sensitive tasks (MXC), cloud desktop for complex tasks (Windows 365 for Agents).</strong> This covers every execution scenario an agent might encounter.</p>
+<h3 id="article-section-4">1.3 Context Layer: Microsoft IQ</h3>
+<p>MXC solves the "can agents run safely" problem. Microsoft IQ solves the "can agents understand your enterprise" problem.</p>
+<p>Microsoft splits enterprise context into four layers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Name</th>
+<th>Coverage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Work IQ</td>
+<td>Email, meetings, documents, professional relationships—capturing "how work happens"</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Fabric IQ</td>
+<td>Structured business data semantic layer—unified data, business intelligence, ontologies</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Foundry IQ</td>
+<td>Cross-source knowledge retrieval and planning—enabling agents to discover and reuse knowledge</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Web IQ</td>
+<td>Real-time Web search, MCP-native—giving agents real-time global information</td>
+</tr>
+</tbody>
+</table></div>
+<p>The engineering ambition of the four layers: let agents not need to understand your enterprise from scratch every time. The biggest bottleneck for agents today isn't model capability—it's context. You give an agent a task, and it doesn't know what tools your team uses, where project documents live, what meetings happened recently, or who the decision-makers are. This information is scattered across email, Teams, SharePoint, databases, and wikis. Agents either gather it from zero each time or rely on humans feeding prompts.</p>
+<p>Microsoft IQ's bet: if the OS layer can turn these four layers of context into a unified, agent-consumable interface, agent utility will improve dramatically.</p>
+<p><strong>But there's a fundamental engineering question here:</strong> How do you ensure data quality and consistency across the four layers of context? Is "项目 A" mentioned in email the same as "Project A" tagged in Fabric? Are the professional relationships captured in Work IQ in sync with the actual organizational chart? If the context itself is noise, the smarter the agent, the more dangerous it becomes.</p>
+<p>Microsoft showed polished demos but didn't discuss this consistency problem. This may be the hardest engineering challenge in the productization phase.</p>
+<h3 id="article-section-5">1.4 Protocol Layer: NLWeb</h3>
+<p>NLWeb (Natural Language Web) is the most ambitious and most controversial announcement at Build.</p>
+<p>The core idea: <strong>Let any website respond to natural language queries, without search engines as middlemen.</strong> Built on top of MCP, once a website adds NLWeb support, agents can query it directly and get structured answers—rather than scraping HTML and parsing it.</p>
+<p>The subtext of this protocol: if agents can directly consume website content, the browser's raison d'être changes.</p>
+<p>Microsoft proposed NLWeb at Build 2025 and began real-world testing at Build 2026. But several key questions remain unresolved:</p>
+<ul>
+<li>Who pays for NLWeb's traffic costs? High-frequency agent queries are pure cost for websites.</li>
+<li>Where are the privacy boundaries? When an agent queries a website on behalf of a user, what can the website track?</li>
+<li>Why would websites voluntarily join a protocol that might weaken their traffic gateways?</li>
+</ul>
+<p>Microsoft's answer is "open protocol, community-driven," but commercial dynamics are unlikely to be resolved by goodwill alone. NLWeb's fate depends on whether Microsoft can get enough major websites on board first to create network effects.</p>
+<hr />
+<h2 id="article-section-6">II. Productivity Layer: Turning the Office Suite into Agents</h2>
+<p>If the previous four layers are infrastructure, then turning the Office suite into agents is Microsoft's path to putting agents in front of every user. This is the most critical product layer of Agent OS—because most enterprise users won't care about MXC or NLWeb, but they use Word, Excel, Outlook, and Teams every day.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/fig2-copilot-product-matrix.png" alt="The Office Suite's Agent Transformation: Four Product Lines" loading="lazy" decoding="async" width="2080" height="1246" srcset="/media/articles/microsoft-build-2026/image.locsic-bbd0a058fb783be9-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-bbd0a058fb783be9-960.webp 960w, /media/articles/microsoft-build-2026/image.locsic-bbd0a058fb783be9-1440.webp 1440w, /media/articles/microsoft-build-2026/fig2-copilot-product-matrix.png 2080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>The Office Suite's Agent Transformation: Four Product Lines</figcaption></figure>
+<h3 id="article-section-7">2.1 Copilot Agentic Mode: From "Help Me Write" to "Help Me Do"</h3>
+<p>On April 22, 2026, Copilot Agentic Mode officially reached GA in Word, Excel, and PowerPoint. This isn't the early "help me draft an email" capability—Agentic Mode means Copilot can execute multi-step, autonomous operations within documents without step-by-step instructions.</p>
+<p>The changes in <strong>Word</strong> illustrate this best. Copilot is no longer just a text generator—it can iteratively refine document tone across multiple rounds, synthesize proposals from multiple source files, and extract action items from long reports. Even more notable is the <strong>Legal Agent</strong>: specifically handling contract review, redlining, and negotiation with tracked changes. Word even added a Claude model option (from Anthropic) alongside OpenAI models—Microsoft is giving users model choice inside Office.</p>
+<p>In <strong>Excel</strong>, Copilot goes beyond formula suggestions. It can identify trends, generate formulas, create automatic pivot tables, and supports Python integration for advanced analysis. <strong>Plan Mode</strong> lays out an operation plan first, waiting for your confirmation before touching the data—this is a paradigm shift from "AI auto-executes" to "AI plans first, then executes."</p>
+<p>In <strong>Teams</strong>, Copilot handles real-time meeting transcription and action item extraction, plus a new feature: <strong>Call Delegation</strong>—Copilot answers Teams calls on your behalf, collects caller information, and schedules follow-up meetings.</p>
+<p><strong>Outlook</strong> (Frontier Preview) goes even further: proactive inbox classification, priority sorting, and schedule adjustments, all without user triggers. This is Microsoft testing the boundary of "letting agents read your email for you"—also the feature most likely to trigger user anxiety.</p>
+<h3 id="article-section-8">2.2 Copilot Studio: From Chatbot to Agent Orchestration Platform</h3>
+<p>Copilot Studio (formerly Power Virtual Agents) completed a qualitative transformation around Build: from a low-code chatbot designer to an enterprise-grade Agent orchestration platform.</p>
+<p>The core change is the shift of the "center of gravity." The old Copilot Studio used topic routing—user input matched a preset topic, then followed a dialog tree. The new version uses <strong>generative orchestration</strong>—the LLM understands user intent, checks the Agent's available knowledge, tools, topics, and connected Agents, then decides how to proceed.</p>
+<p>The May update's Workflow Designer materializes this shift: a single canvas holds both AI-native blocks (Agents, Prompts, knowledge retrieval) and traditional automation blocks (Power Automate flows, conditional branches, human approvals), orchestrated through the same pipeline.</p>
+<p>This means enterprises can build complete Agent workflows in a low-code way: Agents handle reasoning and decisions, Power Automate handles deterministic execution, and human approval nodes provide oversight. All three connect within the same canvas.</p>
+<h3 id="article-section-9">2.3 Cowork Agent: Delegating Tasks to Agents</h3>
+<p>Cowork Agent is a new product announced at Build—an Agent that accepts fully delegated tasks via natural language. You don't need to instruct it step by step; just say "compile this quarter's sales data into a presentation and send it to the team," and it plans and executes on its own.</p>
+<p>Under the hood, Cowork Agent leverages Microsoft IQ's four-layer context: it knows who your team is (Work IQ), where the sales data lives (Fabric IQ), how to retrieve relevant documents (Foundry IQ), and what the latest market information is (Web IQ). The four context layers finally have a concrete product embodiment here.</p>
+<h3 id="article-section-10">2.4 Agent 365: Enterprise Governance Layer</h3>
+<p>When an enterprise starts building more than five custom Agents, governance questions emerge: who has the right to create Agents? What data can Agents access? Where are Agent audit logs? Who's responsible when something goes wrong?</p>
+<p><strong>Agent 365</strong> is designed to solve these problems. It's not a new Agent product—it's a governance plane:</p>
+<ul>
+<li><strong>Defender Agent SPM</strong> (Security Posture Management): Security posture management for Agents</li>
+<li><strong>Entra Conditional Access</strong>: Conditional access policies for Agents, integrated with the enterprise identity system</li>
+<li><strong>Purview Classifier</strong>: Data classifier controlling which sensitive data Agents can access</li>
+<li>Bundled with the <strong>Microsoft 365 E7</strong> license</li>
+</ul>
+<p>Agent 365's positioning is to transform Agents from "IT department risks" into "enterprise-controllable infrastructure." This mirrors the historical progression from "each department buying its own SaaS" to "IT centrally managing SaaS"—first wild growth, then centralized governance.</p>
+<p><strong>Windows 365 for Agents is also integrated into Agent 365.</strong> When an Agent needs a full Windows desktop environment to execute tasks, it gets a Cloud PC under Agent 365's governance framework, with all operations staying within enterprise boundaries.</p>
+<h3 id="article-section-11">2.5 Pricing: The Business Model for Agents</h3>
+<p>Copilot's pricing model deserves a dedicated discussion.</p>
+<p><strong>Microsoft 365 Copilot</strong> is a $30/user/month add-on license (requiring E3/E5/Business Standard or Premium as the base). When launched in 2023, this price was widely considered "too expensive"—but now Microsoft bundles Agentic Mode, Cowork Agent, and Copilot Studio basic functionality into it. The $30 has become the entry fee for an Agent platform, no longer the cost of a chat assistant.</p>
+<p><strong>Copilot Studio</strong> standalone is $200/month (25K credits), suited for teams that need to build custom Agents but don't need M365 Copilot.</p>
+<p>The subtext of this pricing strategy: <strong>Microsoft is using Office's licensing system to distribute Agent capabilities.</strong> The billing relationship with 1.2 billion Office users is already established. Agents don't need to re-educate users to pay—it simply adds a line item to the existing bill.</p>
+<hr />
+<h2 id="article-section-12">III. Development Ecosystem: OpenClaw on Windows and the Agent IDE</h2>
+<h3 id="article-section-13">3.1 OpenClaw Natively on Windows</h3>
+<p>At Build 2026, Microsoft made an announcement that sent shockwaves through the open-source AI community: <strong>OpenClaw officially became a first-class citizen on Windows.</strong></p>
+<p>From the official Windows Developer Blog:</p>
+<blockquote>
+<p>"OpenClaw runs natively on Windows leveraging MXC. You can easily install and use OpenClaw in Windows with its own companion app."
+"We are invested in continuing to make OpenClaw run securely on Windows."</p>
+</blockquote>
+<p>Peter Steinberger (OpenClaw's creator) was at Build in person, demonstrating how OpenClaw runs within the MXC sandbox.</p>
+<p>This is not a "compatibility support" statement. Microsoft is saying: <strong>OpenClaw is one of the core runtimes for the Windows Agent ecosystem.</strong> It sits alongside NVIDIA's OpenShell—also an open-source Agent runtime based on MXC, jointly advanced by NVIDIA and Microsoft.</p>
+<p>Why would Microsoft bring an open-source Agent framework into native Windows support? Three reasons:</p>
+<p><strong>First, ecosystem coverage.</strong> OpenClaw is one of the fastest-growing open-source Agent frameworks today, with an active developer community and a rich Agent tooling ecosystem. Bringing OpenClaw to Windows means pulling those developers directly onto the Windows platform.</p>
+<p><strong>Second, the security narrative.</strong> OpenClaw runs inside the MXC sandbox, so Microsoft can say "even third-party open-source Agent frameworks are secure on Windows." This is far more persuasive than "we have our own security model."</p>
+<p><strong>Third, developer mindshare.</strong> When developers choose an Agent framework, "natively supported on Windows + MXC sandbox + companion app" becomes a differentiating advantage for OpenClaw. Microsoft is using platform capabilities to endorse a specific framework—something that has recurred throughout operating system history. Windows' native support for Node.js and investment in WSL follow the same strategy.</p>
+<h3 id="article-section-14">3.2 NVIDIA OpenShell</h3>
+<p>NVIDIA OpenShell is another Agent runtime based on MXC. NVIDIA's official blog puts it clearly:</p>
+<blockquote>
+<p>"Top agentic apps are looking to leverage MXC and OpenShell to strengthen their security in Windows, including the popular open source agents OpenClaw and Hermes Agent."</p>
+</blockquote>
+<p>The OpenShell + MXC combination provides Agents with two layers of security: MXC handles OS-level isolation, while OpenShell handles runtime security policies.</p>
+<p><strong>The significance of OpenClaw and OpenShell sitting side by side on MXC is this: Microsoft isn't betting on a single Agent framework—it's providing an Agent runtime platform where multiple frameworks share the same security substrate.</strong> This aligns with Windows supporting both .NET and Java—the platform doesn't pick sides, but the capabilities it provides make frameworks more inclined to stay on the platform.</p>
+<h3 id="article-section-15">3.3 Visual Studio 2026: Agent IDE</h3>
+<p>Visual Studio 2026 (v18) is the biggest version jump since VS 2022. But its significance lies not in being a "new IDE"—it's that <strong>GitHub Copilot has gone from a plugin to the core of the IDE.</strong></p>
+<p><strong>Performance improvements:</strong> UI lag reduced by 50%, large solution load times improved by 40%. These improvements are necessary—VS 2022 frequently stalls for minutes when opening large C++ projects, and developers have been complaining about this for three years.</p>
+<p><strong>But what's truly worth watching is Copilot's deep integration:</strong></p>
+<p><strong>Adaptive Paste</strong>—when you paste code, AI automatically adapts it to the project's style and context. Copilot analyzes the pasted code against the target project's naming conventions, indentation style, and code structure, then transforms it automatically. Copy code from Stack Overflow or GitHub and paste it into your project, and variable names will automatically adopt the project's style.</p>
+<p><strong>Planning Mode</strong>—let Copilot explore the codebase in read-only mode first, formulate an implementation plan, then switch to Agent Mode for execution. This is especially important for C++ projects—header dependencies and build system complexity are far greater than in scripting languages. Planning before execution avoids an Agent changing one header file and triggering recompilation of hundreds of files.</p>
+<p><strong>Cloud Agent</strong>—launch a cloud Agent session directly from VS, automatically creating GitHub Issues and Pull Requests. Copilot's workflow extends from the local editor across the entire CI/CD pipeline.</p>
+<p><strong>Agent Skills + MCP + Custom Agents:</strong> three extensibility mechanisms turn Copilot into a customizable Agent platform:</p>
+<ul>
+<li><strong>Agent Skills</strong> (<a href="http://SKILL.md" target="_blank" rel="noopener noreferrer">SKILL.md</a> files): define reusable Agent capabilities. Format paths include <code>.github/skills/</code>, <code>.claude/skills/</code>, <code>.agents/skills/</code>—note the presence of <code>.claude/skills/</code>, indicating Microsoft is actively maintaining compatibility with Anthropic's format</li>
+<li><strong>Custom Agents</strong> (<code>.agent.md</code> files): define team-specific Copilot Agents that perform code reviews, enforce coding standards, and understand codebase architecture</li>
+<li><strong>MCP Support</strong>: Copilot connects to external tools and knowledge sources via MCP, with unified management UI and enterprise governance policies</li>
+</ul>
+<p>VS 2026 supports VS 2022 solution compatibility, 4000+ extension compatibility, and side-by-side installation.</p>
+<h3 id="article-section-16">3.4 MSVC Build Tools: Major C++ Update</h3>
+<p>C++ developers may not get excited about Agent OS, but MSVC's updates represent serious engineering investment.</p>
+<p><strong>Full C++23 support</strong>—<code>std::expected</code>, <code>std::print</code>, deducing this, multidimensional <code>operator[]</code>, and other features are all landed. MSVC had previously lagged behind Clang and GCC in C++23 conformance; v14.50 finally catches up.</p>
+<p><strong>Sample Profile Guided Optimization (SPGO)</strong>—uses hardware performance counter sampling to collect data directly on release binaries, no instrumentation needed. 5-15% runtime performance improvement with no code changes—just an extra compiler flag. For game engines, quantitative trading, and AI inference engines, this is "free" performance.</p>
+<p><strong>Copilot C++ toolchain:</strong></p>
+<ul>
+<li><code>@Modernize</code>: automatically upgrades projects to the latest MSVC version, fixing compilation errors and warnings</li>
+<li><code>@BuildPerfCpp</code>: uses Build Insights to analyze build bottlenecks, creates precompiled headers, optimizes include paths, configures parallel builds</li>
+<li>Context-aware multi-file refactoring: tracks class inheritance hierarchies and function call chains</li>
+<li><strong>Debugger Agent</strong>: validates bugs based on runtime behavior, not static analysis</li>
+</ul>
+<p>416 C++ bug fixes.</p>
+<h3 id="article-section-17">3.5 .NET 10 + Blazor</h3>
+<p><strong>.NET 10 is an LTS release</strong>, bundled with VS 2026.</p>
+<p><strong>Blazor is officially the primary investment direction for <a href="http://ASP.NET" target="_blank" rel="noopener noreferrer">ASP.NET</a> Core Web UI.</strong> Microsoft stated this explicitly at Build—MVC and Razor Pages are entering long-term maintenance mode.</p>
+<p>Blazor 10's key improvements: Kestrel supports memory trimming for the first time (meaningful for high-concurrency scenarios), Native AOT for Web API templates defaults to OpenAPI 3.1 document generation, and Passkey support.</p>
+<p><strong>.NET MCP Support</strong>: SDK has a built-in MCP server; Agents can directly invoke .NET tools and services.</p>
+<h3 id="article-section-18">3.6 Windows Developer Experience: Systematically Reducing Friction</h3>
+<p>Several changes are worth noting:</p>
+<ul>
+<li><strong>Coreutils for Windows (GA)</strong>: 75+ common Linux CLI commands run natively on Windows 11, no WSL needed. <code>ls</code>, <code>grep</code>, <code>curl</code> work out of the box</li>
+<li><strong>WSL Containers (GA)</strong>: Windows 11 has built-in Linux container management, no need to install Docker Desktop separately</li>
+<li><strong>Intelligent Terminal</strong>: terminal with built-in context-aware AI that understands the current directory, recent commands, and environment variables</li>
+<li><strong>Windows Developer Configuration (WinGet-driven)</strong>: set up a complete development environment with a single command</li>
+</ul>
+<p>What Microsoft is doing: turning Windows into an out-of-the-box developer workstation, rather than an environment that requires half a day of configuration.</p>
+<h3 id="article-section-19">3.7 Arm Ecosystem: Three-Pronged Approach</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/photo-nadella-amon-arm.jpg" alt="Satya Nadella and Qualcomm CEO Cristiano Amon showcasing Arm collaboration at Build 2026" loading="lazy" decoding="async" width="1024" height="683" srcset="/media/articles/microsoft-build-2026/image.locsic-dbc1fb72e4ab0c89-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-dbc1fb72e4ab0c89-960.webp 960w, /media/articles/microsoft-build-2026/photo-nadella-amon-arm.jpg 1024w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Satya Nadella and Qualcomm CEO Cristiano Amon showcasing Arm collaboration at Build 2026</figcaption></figure>
+<ul>
+<li><strong>Hardware</strong>: Next-generation Arm PCs powered by RTX Spark, launching this fall from ASUS, Dell, HP, Lenovo, MSI</li>
+<li><strong>Toolchain</strong>: VS 2026 Arm64 native version, MSVC Arm64 toolchain, .NET Arm64 SDK</li>
+<li><strong>AI-assisted migration</strong>: Copilot can help port x86 applications to native Arm Windows</li>
+</ul>
+<h3 id="article-section-20">3.8 Rust: Steady Progress</h3>
+<p>Build 2026 had no major Rust announcements, but infrastructure-level work continues: windows-drivers-rs driver framework, ongoing windows crate updates, find-msvc-tools 0.1.5 supporting VS 2026. Microsoft's positioning for Rust remains "a second language for system-level secure code."</p>
+<hr />
+<h2 id="article-section-21">IV. Cloud Strategy: Foundry, Rayfin, and the Agent Supply Chain</h2>
+<p>The Agent OS story isn't just about Windows locally. Microsoft is simultaneously building a complete Agent cloud infrastructure on Azure—Microsoft Foundry. If MXC is the security sandbox for Agents on local PCs, then Foundry Agent Service is the secure runtime for Agents in the cloud.</p>
+<h3 id="article-section-22">4.1 Microsoft Foundry: 11,000+ Model Agent Hosting Platform</h3>
+<p>Microsoft Foundry had already GA'd before Build 2026, but a series of updates at Build transformed it from a "model supermarket" into a complete Agent lifecycle platform.</p>
+<p><strong>Model catalog</strong>: 11,000+ foundation models, open-source models, reasoning models, multimodal models, and industry-specific models. Several heavyweights were added at Build:</p>
+<ul>
+<li><strong>GPT-5.5 GA</strong> (officially launched on Day 2)</li>
+<li><strong>Claude Opus 4.8</strong> (preview)</li>
+<li><strong>Fireworks AI</strong> (GA, third-party inference engine)</li>
+<li><strong>MAI-Image-2 / MAI-Image-2e</strong> (Microsoft's in-house image generation)</li>
+<li><strong>NVIDIA Nemotron</strong> (enterprise-grade Agentic AI workloads)</li>
+</ul>
+<p>11,000+ models sounds like a numbers game, but the underlying logic is: <strong>Microsoft doesn't pick sides on models—it's the distribution and governance platform for models.</strong> Whether you want OpenAI, Anthropic, Meta, Mistral, NVIDIA, or Microsoft's own—Foundry gives you access to all of them, but billing, security policies, content safety checks, and compliance audits all live within Microsoft's control plane.</p>
+<p><strong>Foundry Agent Service</strong> is the core product. GA at the end of June, offering:</p>
+<ul>
+<li><strong>Hypervisor-level isolated sandbox</strong>: each Agent runs in an independent virtualized environment—not container-level isolation, but VM-level. This is heavier than MXC's OS-level sandbox, but also more secure</li>
+<li><strong>Per-agent Entra ID</strong>: each Agent has independent authentication, integrated into the enterprise Entra identity system. Agents no longer share a single service account</li>
+<li><strong>Source code deployment</strong>: deploy Agent code directly via <code>azd</code> (Azure Developer CLI), similar to the Web App deployment experience</li>
+<li><strong>Built-in content safety</strong>: Content Safety API automatically checks Agent inputs and outputs</li>
+<li><strong>Voice Live + WebSocket</strong>: Agents support real-time voice interaction via low-latency WebSocket connections</li>
+</ul>
+<p><strong>Foundry Control Plane</strong> is the governance layer. Enterprises can use it to:</p>
+<ul>
+<li>Discover and manage all Agents across subscriptions</li>
+<li>Centrally set security policies and access controls</li>
+<li>Publish Agents to Teams and Copilot with one click</li>
+<li>Connect enterprise AI Gateway (preview)</li>
+<li>Configure high availability and disaster recovery</li>
+</ul>
+<p><strong>Microsoft Agent Framework 1.0 GA</strong>. This is Microsoft's own Agent development framework, open-sourced on GitHub. Its positioning differs from OpenClaw—Agent Framework is more of an "enterprise-grade Agent's .NET-native development framework," while OpenClaw is more of an "open-source Agent runtime." The two can be used in parallel.</p>
+<h3 id="article-section-23">4.2 Rayfin: From Prompt to Production Backend</h3>
+<p>Rayfin is a new product announced at Build, positioned as an <strong>Agent-first SDK</strong>—turning Agents into backend services.</p>
+<p>Traditional backend development: write APIs → deploy → monitor. Rayfin's approach: write Agent behavior descriptions → Rayfin automatically generates backend services → deploy to Foundry → built-in monitoring.</p>
+<p>Microsoft describes Rayfin as "the Express.js of Agent development." The analogy means: Rayfin doesn't try to solve everything—it provides a minimal, efficient Agent backend development experience.</p>
+<p>Rayfin's actual value depends on whether it can make Agent backend development as simple as writing Express.js. If it can, it becomes an entry-point product—developers start with Rayfin, then naturally enter the Foundry ecosystem.</p>
+<h3 id="article-section-24">4.3 HorizonDB and AI-Native Databases</h3>
+<p>At Build, Microsoft released a database product line for AI applications, collectively called Microsoft Databases. The most notable is <strong>HorizonDB</strong>—a new database designed for Agent memory and state management.</p>
+<p>Agents need two types of memory: short-term memory (current session context) and long-term memory (cross-session knowledge accumulation). Most current Agent frameworks use vector databases for long-term memory, but vector databases only support semantic retrieval, not structured queries. HorizonDB's positioning is to support both semantic retrieval and structured queries—an Agent can "recall" the conclusions from last week's meeting (semantic) and also "query" all approvals processed in the past 30 days (structured).</p>
+<h3 id="article-section-25">4.4 Foundry IQ + Fabric IQ: Data Becomes Context</h3>
+<p>Foundry IQ and Fabric IQ are the concrete manifestations of the Microsoft IQ context layer in the cloud.</p>
+<p><strong>Fabric IQ</strong>'s architecture has three layers:</p>
+<ol>
+<li><strong>Unified Data</strong> (base): unified data assets, breaking down data silos</li>
+<li><strong>Business Intelligence</strong> (middle): semantic models, transforming raw data into business terms</li>
+<li><strong>Operational Intelligence</strong> (top): ontologies, defining relationships between entities</li>
+</ol>
+<p>The core problem these three layers solve: when an Agent queries "last quarter's East China sales," it doesn't need to know which table or field the data is in—Fabric IQ maps business semantics to data sources, and the Agent just asks in natural language.</p>
+<p><strong>Foundry IQ</strong> handles the knowledge layer: letting Agents discover and reuse existing knowledge assets—analyses already compiled by other Agents, indices already built, data cleansing pipelines already validated.</p>
+<h3 id="article-section-26">4.5 Agent 365 SDK GA</h3>
+<p>The Agent 365 SDK is officially GA, free, and framework-agnostic. This means you can build Agents with OpenClaw, LangChain, Microsoft Agent Framework, or any other framework, then use the Agent 365 SDK to plug into Microsoft's governance system (Defender + Entra + Purview).</p>
+<p>Build also announced <strong>Local Agents Public Preview</strong>: Claude Code, Copilot CLI, and OpenClaw can all run locally while connecting to Agent 365's cloud governance.</p>
+<h3 id="article-section-27">4.6 The Big Picture of Cloud Strategy</h3>
+<p>Putting these products together, Microsoft's cloud strategy picture becomes clear:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Product</th>
+<th>Problem Solved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Models</td>
+<td>Foundry Model Catalog (11,000+)</td>
+<td>Model selection, distribution, billing</td>
+</tr>
+<tr>
+<td>Runtime</td>
+<td>Foundry Agent Service</td>
+<td>Secure cloud hosting for Agents</td>
+</tr>
+<tr>
+<td>Development</td>
+<td>Agent Framework + Rayfin</td>
+<td>Agent development and backend-ification</td>
+</tr>
+<tr>
+<td>Data</td>
+<td>HorizonDB + Fabric IQ</td>
+<td>Agent memory and business semantics</td>
+</tr>
+<tr>
+<td>Knowledge</td>
+<td>Foundry IQ</td>
+<td>Cross-Agent knowledge reuse</td>
+</tr>
+<tr>
+<td>Governance</td>
+<td>Foundry Control Plane + Agent 365</td>
+<td>Enterprise security and compliance</td>
+</tr>
+<tr>
+<td>Distribution</td>
+<td>Teams + Copilot one-click publishing</td>
+<td>Agents reaching users</td>
+</tr>
+</tbody>
+</table></div>
+<p>The design philosophy of this stack: <strong>developers only need to focus on Agent business logic—everything else—security, identity, data, deployment, monitoring, compliance—is provided by the platform.</strong></p>
+<p>Compared to AWS Bedrock, Microsoft's advantage lies in end-to-end completeness: from Office desktop to Azure cloud, from Windows local to Cloud PC, fully connected. AWS is stronger at the IaaS layer, but lacks Office as a user-facing distribution channel.</p>
+<hr />
+<h2 id="article-section-28">V. AIDC Infrastructure: In-House Chips and Data Centers</h2>
+<p>Running Agent OS requires compute. Microsoft dedicated a Build 2026 session to "Silicon to Systems," showcasing Azure's AI infrastructure stack—from chips to racks to data centers.</p>
+<h3 id="article-section-29">5.1 Maia 200: In-House Inference Accelerator</h3>
+<p>Maia 200 is the second generation of Microsoft's in-house AI chip (announced January 2026), specifically designed for inference workloads. Key specs:</p>
+<ul>
+<li><strong>TSMC 3nm process</strong></li>
+<li><strong>Native FP8/FP4 Tensor Cores</strong>: optimized for low-precision inference</li>
+<li><strong>216GB HBM3e, 7 TB/s bandwidth</strong></li>
+<li><strong>272MB on-chip SRAM</strong></li>
+<li>Supports both <strong>air-cooled and liquid-cooled</strong> deployment, including a second-generation liquid-cooling sidecar design</li>
+</ul>
+<p>Maia 200's positioning is clear: <strong>not a training chip, but an inference chip.</strong> Microsoft EVP Scott Guthrie said at launch it will "dramatically improve the economics of AI token generation."</p>
+<p>This positioning choice reveals Microsoft's judgment on the AI compute market: <strong>inference costs are surpassing training costs.</strong> As Copilot rolls out to 1.2 billion Office users and Agents begin running continuously, inference token volume will grow exponentially. Running inference on NVIDIA GPUs is cost-unsustainable. In-house inference accelerators are a necessity.</p>
+<p>Progress showcased at Build 2026:</p>
+<ul>
+<li>Maia 200 deployed across multiple Azure regions</li>
+<li>Supports both air-cooled and liquid-cooled data centers, with the liquid cooling solution designed for high-density racks</li>
+<li>Microsoft is <strong>in discussions with Anthropic about supplying Maia 200 chips</strong>—this is the first time Microsoft has considered selling its in-house AI chips to a third party. If the deal closes, Maia becomes more than Azure's internal chip—it becomes a competitor to NVIDIA GPUs</li>
+<li>Microsoft also showcased a "Community-First AI Infrastructure" initiative at Build: committing to community benefits when building data centers, attempting to ease local opposition to hyperscale data centers</li>
+</ul>
+<h3 id="article-section-30">5.2 Cobalt 200: Second-Generation Arm CPU</h3>
+<p>Cobalt is Microsoft's in-house Arm server CPU. Cobalt 100 was announced at Ignite 2023; Cobalt 200 is the upgrade.</p>
+<p>Cobalt's role isn't running AI workloads (that's Maia and NVIDIA's job) but <strong>general-purpose cloud workloads</strong>—web servers, microservices, databases, Agent orchestration layers. Arm architecture's energy efficiency advantage makes Cobalt more power-efficient and cost-effective than x86 in these scenarios.</p>
+<p>At Build, Microsoft showcased the complete server architecture from Cobalt 200 to Maia 200: Cobalt 200 handles general computing and orchestration, Maia 200 handles AI inference, and the two cooperate within the same server. This embodies Microsoft's "silicon to service" philosophy—not buying chips to assemble servers, but considering whole-system synergy starting from chip design.</p>
+<h3 id="article-section-31">5.3 Data Center Expansion: 1 GW in a Single Quarter</h3>
+<p>Microsoft FY2026 Q2 (October–December 2025) numbers illustrate the scale of infrastructure investment:</p>
+<ul>
+<li><strong>Quarterly revenue of $81.3 billion</strong>, with Microsoft Cloud surpassing $50 billion in a single quarter for the first time ($51.5 billion, +26% YoY)</li>
+<li><strong>Quarterly capital expenditure of $37.6 billion</strong>, a record high, with roughly two-thirds going to short-lived assets like GPUs and CPUs</li>
+<li><strong>Nearly 1 GW of data center capacity brought online in a single quarter</strong></li>
+</ul>
+<p>What does 1 GW mean? A typical data center campus is about 50–100 MW. 1 GW equals 10–20 data center campuses brought online in one quarter.</p>
+<p>But this expansion rate also creates problems: Azure capacity constraints extend into 2026, with some US core regions restricting new subscriptions to prioritize existing customers and critical workloads. Microsoft didn't shy away from this issue at Build—infrastructure growth is racing to catch up with demand.</p>
+<h3 id="article-section-32">5.4 Multi-Vendor Silicon Strategy</h3>
+<p>Microsoft's AI chip strategy isn't "in-house replacing NVIDIA"—it's <strong>multi-vendor in parallel</strong>:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/fig3-silicon-strategy.png" alt="Microsoft AI chip strategy: multi-vendor in parallel" loading="lazy" decoding="async" width="2080" height="1074" srcset="/media/articles/microsoft-build-2026/image.locsic-931813306da2a220-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-931813306da2a220-960.webp 960w, /media/articles/microsoft-build-2026/image.locsic-931813306da2a220-1440.webp 1440w, /media/articles/microsoft-build-2026/fig3-silicon-strategy.png 2080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Microsoft AI chip strategy: multi-vendor in parallel</figcaption></figure>
+<p>If the Anthropic Maia 200 procurement deal materializes, this strategy upgrades to: <strong>Microsoft not only uses in-house chips to serve its own cloud, but also sells in-house chips to third-party AI companies.</strong> This would make Microsoft evolve from NVIDIA's customer to NVIDIA's competitor—at least in the inference chip domain.</p>
+<hr />
+<h2 id="article-section-33">VI. MAI In-House Model Family</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/photo-suleyman-mai.jpg" alt="Mustafa Suleyman unveiling the MAI model family at Build 2026" loading="lazy" decoding="async" width="1024" height="683" srcset="/media/articles/microsoft-build-2026/image.locsic-8fe77ab5966ebb2a-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-8fe77ab5966ebb2a-960.webp 960w, /media/articles/microsoft-build-2026/photo-suleyman-mai.jpg 1024w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Mustafa Suleyman unveiling the MAI model family at Build 2026</figcaption></figure>
+<p>Mustafa Suleyman announced 7 new models, collectively called the MAI (Microsoft AI) family.</p>
+<p><strong>MAI-Thinking-1</strong> is the most noteworthy: a 35B-parameter reasoning model with a 256K context window. Microsoft claims it beats Claude Sonnet 4.6 in blind preference tests and matches Claude Opus 4.6 in coding. The key point is <strong>zero distillation</strong>—trained on enterprise-grade clean data with no distillation from OpenAI models. This is Microsoft deliberately cutting ties with the "distilling OpenAI models" controversy.</p>
+<p><strong>MAI-Code-1</strong> is a coding model optimized for GitHub, already live in VS Code.</p>
+<p><strong>MAI-Image-2.5</strong> is a dual-mode text-to-image and image-to-image model.</p>
+<p>Suleyman claimed on stage that a new model is 10× more efficient than GPT-5.5—only one person in the audience clapped.</p>
+<p>Strategic significance of the MAI family: Microsoft owns 49% of OpenAI and exclusive cloud deployment rights, yet it's simultaneously building its own model capabilities. Two tracks run in parallel—GPT series as premium models distributed through Azure and Copilot, MAI as the efficiency and cost-optimized choice covering coding, reasoning, and images. The division of labor resembles AWS's Anthropic + in-house Titan strategy.</p>
+<hr />
+<h2 id="article-section-34">VII. Security Framework</h2>
+<p>Three Agent security-related open-source projects released simultaneously:</p>
+<ul>
+<li><strong>MDASH</strong>: A 100+ Agent multi-model safety system that automatically discovers exploitable vulnerabilities</li>
+<li><strong>ASSERT</strong>: An Agent security evaluation framework</li>
+<li><strong>Agent Control Specification</strong>: A standard for Agent runtime governance</li>
+</ul>
+<p>At this stage, it's more "standards first." Microsoft is telling the market: we're not just building Agents, we're defining how Agents should be securely managed.</p>
+<hr />
+<h2 id="article-section-35">VIII. Quantum Computing: Majorana 2</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/microsoft-build-2026/photo-majorana2-chip.jpg" alt="Majorana 2 quantum chip" loading="lazy" decoding="async" width="1024" height="683" srcset="/media/articles/microsoft-build-2026/image.locsic-8a8dc2d9880a4645-640.webp 640w, /media/articles/microsoft-build-2026/image.locsic-8a8dc2d9880a4645-960.webp 960w, /media/articles/microsoft-build-2026/photo-majorana2-chip.jpg 1024w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Majorana 2 quantum chip</figcaption></figure>
+<p>The closing note of Build was a quantum chip. Majorana 2: 20-second average lifetime, 1-microsecond operation time, targeting a million-qubit single chip.</p>
+<p>This has nothing to do with Agent OS, but it relates to Microsoft's long-term technology narrative—simultaneously positioning across classical computing (Windows/Azure), AI computing (Copilot/MAI), and quantum computing (Majorana). Showcasing a quantum chip at Build is saying "we're not betting solely on AI."</p>
+<hr />
+<h2 id="article-section-36">IX. What Are the Odds on This Bet?</h2>
+<p>Returning to the opening question. All of Microsoft's announcements at Build 2026—the five-layer product stack, Office suite Agent-ification, OpenClaw onboarding, Agent IDE—point to the same bet: <strong>Agents are the next application paradigm, and Windows will be the default platform for running them.</strong></p>
+<h3 id="article-section-37">The Bull Case</h3>
+<p><strong>1. Microsoft owns all the infrastructure Agents need.</strong> Operating system (Windows), cloud (Azure), developer tools (VS/GitHub), models (MAI + OpenAI), productivity (Office 365), enterprise relationships (M365/Entra/Defender/Purview). No other company holds all six layers simultaneously.</p>
+<p><strong>2. Office is the strongest distribution channel.</strong> Copilot Agentic Mode doesn't require users to download a new app—it's right there in Word, Excel, and Teams, ready to use out of the box. Billing relationships with 1.2 billion Office users are already established; Agents just add another line to existing invoices. This distribution channel is something OpenAI, Anthropic, and Google all lack.</p>
+<p><strong>3. Agent 365's governance narrative hits a real enterprise pain point.</strong> When enterprises start deploying multiple Agents, governance and security are the top concerns. Agent 365 integrates Defender, Entra, and Purview into a unified governance plane—the completeness of this story has no competitor in the market.</p>
+<p><strong>4. OpenClaw onboarding is smart ecosystem strategy.</strong> Instead of building its own Agent framework, Microsoft brings the fastest-growing open-source framework onto the platform. Developers use familiar tools, but run on Windows' security substrate.</p>
+<h3 id="article-section-38">The Bear Case</h3>
+<p><strong>1. MXC's security model needs real-world validation.</strong> Windows' security history is far from perfect—UAC bypasses, kernel vulnerabilities, and supply chain attacks are all precedents. The security of an OS-level sandbox depends on implementation quality, not conceptual design.</p>
+<p><strong>2. Microsoft IQ's context consistency is a hard problem.</strong> The four-layer context architecture is technically sound, but enterprise data consistency and quality are governance problems, not technical ones. Is "项目 A" in an email the same thing as "Project A" in a database? This inconsistency will directly lead to Agent misjudgments.</p>
+<p><strong>3. The pacing risk of Office Agent-ification.</strong> Outlook's proactive inbox categorization, Teams' Call Delegation—these are technically advances, but user acceptance is another matter entirely. "Let AI read your email" may face resistance in privacy-sensitive enterprise environments. Microsoft needs to prove that Agents aren't just capable of doing things, but that users are willing to let them.</p>
+<p><strong>4. NLWeb's commercial power struggle.</strong> Persuading major websites to voluntarily adopt a protocol that could weaken their own traffic gateways is no easier than getting Facebook to adopt ActivityPub.</p>
+<p><strong>5. The $30/month pricing threshold.</strong> For large enterprises, $30/user/month isn't an issue, but for SMBs and individual users, this price remains a barrier to Copilot adoption. Google's Gemini for Workspace is more aggressive on pricing.</p>
+<p><strong>6. Competitors won't sit still.</strong> Apple will almost certainly announce a competing strategy at WWDC. Google is already pushing an Agent runtime on Android. OpenAI and Anthropic still lead on model capability. Microsoft has no exclusive lock on any of this.</p>
+<h3 id="article-section-39">My Assessment</h3>
+<p>Microsoft's Agent OS bet is a <strong>directionally correct, solidly executed, but outcome-uncertain</strong> grand strategy.</p>
+<p>Directionally correct because: Agents are indeed evolving from experimental tools into productive infrastructure. Someone needs to provide the runtime, developer tools, security framework, context layer, and governance plane. Microsoft investing across all these layers simultaneously isn't spreading resources thin—it's building a vertically integrated Agent platform.</p>
+<p>Solidly executed because: Build 2026's announcements cover the full stack from chips to Office applications. The five-layer product stack isn't a scatter-shot release; it's a systematic platform strategy. OpenClaw onboarding and the Agent 365 governance layer show Microsoft tackling developer tooling and enterprise trust in parallel.</p>
+<p>Outcome uncertain because: <strong>Microsoft is fighting six battles simultaneously</strong>—Agent runtime (MXC), Office Agent-ification (Copilot), developer toolchain (VS 2026), in-house models (MAI), Arm ecosystem migration (RTX Spark), and web protocol (NLWeb). A failure in any one battle drags down the whole. And Microsoft's historical track record of fighting multiple battles at once isn't great—the Windows Phone + Surface RT + Bing lesson still lingers.</p>
+<p><strong>Next observation point: WWDC 2026.</strong> Apple will very likely announce its own Agent runtime and AI device strategy at WWDC. If Apple does better on on-device inference and privacy protection, Microsoft's "Windows is the best Agent platform" narrative will be challenged quickly.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article was written based on cross-verification of Microsoft Build 2026 official releases, Microsoft Developer Blog, reporting from The Verge / Engadget / CNET / Thurrott / Directions on Microsoft / PCMag / Firstpost / WindowsForum / Context Studios, NVIDIA Developer Blog, r/cpp and Reddit community discussions, and public GitHub repository information. This is not investment advice. Data in this article is current as of June 3, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/microsoft-build-2026/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/microsoft-build-2026/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Build 2026: Microsoft&#039;s Agent OS Gambit&quot;, Locsic, 2026-06-03, https://locsic.com/thinking/microsoft-build-2026/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Build 2026: Microsoft&#039;s Agent OS Gambit&quot;, Locsic, 2026-06-03, https://locsic.com/thinking/microsoft-build-2026/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 min read</span></span>
+                <strong>When Agents Need a Desk: The Execution Environment War Behind OpenAI&#039;s Acquisition of Ona</strong>
+                <em>OpenAI didn&#039;t buy Ona for the tool — they bought judgment. A deep dive into Agent execution environment tiers, Big Tech strategies, and the independent platform landscape.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-payment-protocol-war/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>28 min read</span></span>
+                <strong>The Agent Payment Protocol War</strong>
+                <em>In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails. This analysis breaks down the six protocols, Visa × OpenAI&#039;s six-step purchase flow, why layered settlement is inevitable, and five unsolved problems.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/spacex-cursor-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-06-17">2026-06-17</time><span>29 min read</span></span>
+                <strong>No Independent Future for Tool Companies Without Their Own Models? SpaceX&#039;s $60B Cursor Acquisition and the Endgame of AI Coding</strong>
+                <em>SpaceX acquired Cursor&#039;s parent Anysphere for $60B in stock. Simultaneously, Cursor revealed a 1.5T-parameter from-scratch model at its Compile conference. This is more than the largest AI coding M&amp;A — it reveals a &quot;four puzzle pieces&quot; framework: self-training capability, 100K-GPU compute, RL capital, and willingness to yield independence. AI search and video are the next most vulnerable domains.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/nvidia-rubin-respin-amd-mi450/"><span>Newer</span><strong>NVIDIA Rubin Respins: Is AMD GPU Competitiveness for Real?</strong></a><a href="/thinking/from-clos-to-zcube-topology-evolution/"><span>Older</span><strong>From CLOS to ZCube: Network Topology Evolution for AI Computing Clusters</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Microsoft</span><span class="tag">Build 2026</span><span class="tag">Agent OS</span><span class="tag">Windows</span><span class="tag">Copilot</span><span class="tag">Azure</span><span class="tag">self-driving-chips</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>I. Product Layout: The Five-Layer Architecture of Agent OS</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 Hardware Layer: RTX Spark and Solara</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 Runtime Layer: MXC, Local Inference, and Cloud PC</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 Context Layer: Microsoft IQ</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.4 Protocol Layer: NLWeb</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>II. Productivity Layer: Turning the Office Suite into Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.1 Copilot Agentic Mode: From &quot;Help Me Write&quot; to &quot;Help Me Do&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.2 Copilot Studio: From Chatbot to Agent Orchestration Platform</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.3 Cowork Agent: Delegating Tasks to Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.4 Agent 365: Enterprise Governance Layer</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.5 Pricing: The Business Model for Agents</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>III. Development Ecosystem: OpenClaw on Windows and the Agent IDE</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.1 OpenClaw Natively on Windows</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.2 NVIDIA OpenShell</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>3.3 Visual Studio 2026: Agent IDE</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>3.4 MSVC Build Tools: Major C++ Update</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>3.5 .NET 10 + Blazor</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>3.6 Windows Developer Experience: Systematically Reducing Friction</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>3.7 Arm Ecosystem: Three-Pronged Approach</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>3.8 Rust: Steady Progress</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>IV. Cloud Strategy: Foundry, Rayfin, and the Agent Supply Chain</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>4.1 Microsoft Foundry: 11,000+ Model Agent Hosting Platform</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>4.2 Rayfin: From Prompt to Production Backend</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>4.3 HorizonDB and AI-Native Databases</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>4.4 Foundry IQ + Fabric IQ: Data Becomes Context</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>4.5 Agent 365 SDK GA</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>4.6 The Big Picture of Cloud Strategy</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>V. AIDC Infrastructure: In-House Chips and Data Centers</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>5.1 Maia 200: In-House Inference Accelerator</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>5.2 Cobalt 200: Second-Generation Arm CPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>5.3 Data Center Expansion: 1 GW in a Single Quarter</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>5.4 Multi-Vendor Silicon Strategy</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>VI. MAI In-House Model Family</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>VII. Security Framework</span></a><a class="detail-toc-link depth-h2" href="#article-section-35" data-detail-toc-link="article-section-35"><span>VIII. Quantum Computing: Majorana 2</span></a><a class="detail-toc-link depth-h2" href="#article-section-36" data-detail-toc-link="article-section-36"><span>IX. What Are the Odds on This Bet?</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>The Bull Case</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>The Bear Case</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>My Assessment</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-03</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

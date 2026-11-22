@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>云栖 2026：阿里发力「芯片—模型—云」全家桶 — Locsic</title>
+  <meta name="description" content="云栖大会 2026 焦点三连：真武 V900（单芯 3 倍、216GB、2027Q1 量产，与昇腾 960、B300 三方对照）、Qwen 的零人工干预自主迭代（33 轮、AA 40→45）、为 Agent 重造的云（AI 存储成本降 69%、20GW 目标）。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="云栖 2026：阿里发力「芯片—模型—云」全家桶 — Locsic" />
+  <meta property="og:description" content="云栖大会 2026 焦点三连：真武 V900（单芯 3 倍、216GB、2027Q1 量产，与昇腾 960、B300 三方对照）、Qwen 的零人工干预自主迭代（33 轮、AA 40→45）、为 Agent 重造的云（AI 存储成本降 69%、20GW 目标）。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="云栖大会 2026" />
+  <meta property="article:tag" content="真武 V900" />
+  <meta property="article:tag" content="Qwen" />
+  <meta property="article:tag" content="阿里云" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="云栖 2026：阿里发力「芯片—模型—云」全家桶 — Locsic" />
+  <meta name="twitter:description" content="云栖大会 2026 焦点三连：真武 V900（单芯 3 倍、216GB、2027Q1 量产，与昇腾 960、B300 三方对照）、Qwen 的零人工干预自主迭代（33 轮、AA 40→45）、为 Agent 重造的云（AI 存储成本降 69%、20GW 目标）。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/yunqi-2026-chip-model-cloud/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/yunqi-2026-chip-model-cloud/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/"},"headline":"云栖 2026：阿里发力「芯片—模型—云」全家桶","description":"云栖大会 2026 焦点三连：真武 V900（单芯 3 倍、216GB、2027Q1 量产，与昇腾 960、B300 三方对照）、Qwen 的零人工干预自主迭代（33 轮、AA 40→45）、为 Agent 重造的云（AI 存储成本降 69%、20GW 目标）。","image":["https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/cover-site.png","https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/fig1.png","https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/fig2.png","https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/fig3.png","https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/fig4.png","https://locsic.com/media/articles/yunqi-2026-chip-model-cloud/fig5.png"],"inLanguage":"zh-CN","keywords":"云栖大会 2026, 真武 V900, Qwen, 阿里云, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/","datePublished":"2026-09-23T13:55:47.446Z","dateModified":"2026-09-23T13:55:47.446Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"云栖 2026：阿里发力「芯片—模型—云」全家桶","item":"https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/yunqi-2026-chip-model-cloud/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/yunqi-2026-chip-model-cloud/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">云栖 2026：阿里发力「芯片—模型—云」全家桶</h1>
+        <p class="detail-summary js-detail-summary">云栖大会 2026 焦点三连：真武 V900（单芯 3 倍、216GB、2027Q1 量产，与昇腾 960、B300 三方对照）、Qwen 的零人工干预自主迭代（33 轮、AA 40→45）、为 Agent 重造的云（AI 存储成本降 69%、20GW 目标）。本文拆开看三件事：3 倍的成色、RSI 的可信边界、以及「竞争单位从单颗芯片变成整套系统」。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-23</span><span>思考</span><span>44 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="c3643611347735725d66134a0d4213ca004345dd64a63694f3699661c170febd"><figure class="detail-cover"><img src="/media/articles/yunqi-2026-chip-model-cloud/cover-site.png" alt="云栖 2026：阿里发力「芯片—模型—云」全家桶（主图）" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-7ca6484070dc21b7-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-7ca6484070dc21b7-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-7ca6484070dc21b7-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>9 月 22 日上午，杭州云栖大会主论坛。阿里巴巴 CEO 吴泳铭给了两个判断、一个比喻。</p>
+<p>判断一：机器的思考总量，将达到人类的 1000 倍以上，今天这个比例还不到 3%。他的参照是动力革命：机器动力已承担 99.9% 的物理工作，思考预计也将承担 99.9%；从现在到人类的 1000 倍，中间还有数万倍的增长空间。判断二：机器智能时代的代表性产品，还没有出现。比喻是：今天的 AI 编程，只相当于 1882 年的电灯。爱迪生在珍珠街点亮第一座商用电站时，人们用它替代煤油灯；空调、冰箱、洗衣机的登场，是几十年后的事。</p>
+<p>三个说法指向同一件事：思考正在变成可以规模化生产的商品，而行业还处在「电站刚建成」的阶段。对全栈厂商来说，接下来的问题很具体：电站怎么建、电网怎么铺、电用什么发。</p>
+<p>阿里给出的回答，是一条环环相扣的链条：模型在变强，并开始反向设计运行它的芯片；芯片与系统在变强，又被模型拿来自我适配；云则按照智能体（Agent）的负载形态重新改造自己。本届大会上，这条链条第一次被拆成一串具体数字：芯片代际性能 ×3、AI 存储成本 -69%、模型零人工干预迭代 33 轮、单一集群 50 万卡。</p>
+<p>作为国内少数同时在自研 AI 芯片、大模型和 AI 云上重注的厂商，阿里如何组织这三块，对国产算力生态有参照意义。本文按芯片、模型、云三块展开，回答四个问题：真武 V900 的「3 倍」成色如何？把它与华为昇腾 960、NVIDIA B300 放在一起，三条路线各选了什么？Qwen 的「自我迭代」改了什么、可信度如何？一朵「为 Agent 重造」的云，真正改变的是什么？</p>
+<h2 id="article-section-1">芯片：3 倍性能、216GB，和一张没有绝对值的规格表</h2>
+<p>真武 V900 是平头哥第三代的训推一体 AI 芯片。按官方说法，它单芯片性能是上一代真武 M890 的 3 倍，搭载 216GB 显存，片间互联带宽 1200GB/s，原生支持 FP8、FP4 低精度计算，可同时覆盖高精度训练和低精度、超低精度推理。量产时间定在 2027 年第一季度，比原计划提前约两个季度；官方称它是目前算力性能最强的中国自研 AI 芯片。</p>
+<p>把路线图连起来看，迭代节奏比单点参数更有信息量：2024 年的 810E（96GB 显存、700GB/s 互联）→ 2026 年二季度的 M890（144GB、800GB/s，性能 3 倍于 810E）→ 2027 年一季度的 V900（216GB、1200GB/s，再翻 3 倍）→ 2028 年三季度计划推出的 J900。一年一代、每代翻三倍，按官方倍数连乘，从 810E 到 V900 约 9 倍。这个节奏已经跑了三代。商业面上，截至 4 月，真武系列累计出货 56 万片；截至 6 月，服务客户超过 650 家。按 IDC 统计的 2025 年数据，平头哥在国产云端 AI 加速器厂商中位列第二，份额约为 16%。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/yunqi-2026-chip-model-cloud/fig1.png" alt="fig1 · 真武台阶：每代 3 倍，三年约 9 倍（按官方倍数）" loading="lazy" decoding="async" width="2550" height="1568" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-9e145b0b9cefe42c-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-9e145b0b9cefe42c-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-9e145b0b9cefe42c-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/fig1.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig1 · 真武台阶：每代 3 倍，三年约 9 倍（按官方倍数）</figcaption></figure>
+<p>但整场发布留了一个空白：从头到尾没有给出绝对算力数字。单卡多少 TFLOPS、什么精度下的多少 PFLOPS，这些常规披露一律缺席。「3 倍」也没有限定条件：什么精度、稠密还是稀疏、按单芯还是整机。对习惯看算力表的读者来说，这张规格表是缺了一列的。</p>
+<p>缺列可以有另一种读法：等 V900 和昇腾 960 在同一个交付窗口里碰面，外界自然会用同一张表把它们补齐。目前能做的横向锚定是容量与互联：216GB 显存加 1200GB/s 片间带宽，大致是谷歌上一代 TPU v7 的量级，略有超出（据未尽研究整理）。</p>
+<h3 id="article-section-2">50 万卡：把跨服务器的通信，做进内存语义</h3>
+<p>单卡数字之外，V900 发布真正的主角是系统。当集群规模上万卡，芯片之间的通信会吃掉大量训练时间，华为公开的估算是四成以上；单卡再快，系统跟不上也是空转。平头哥给出的解法是 ICN Switch 互联芯片：在超节点（把上千张卡用高速互联搭成的一台逻辑计算机）里，让卡与卡之间具备原生内存语义和内存统一编址能力，实现千卡全带宽高速互联，统一显存规模达到百 TB 级。用大白话说，上层软件不必再关心数据放在哪台服务器上，上千颗 V900 更像一颗「超级芯片」。配合新一代超节点服务器（内含 V900、ICN Switch、磐脉 920 智能网卡、镇岳 510 存储主控），单一集群可扩展到 50 万卡。</p>
+<p>同一天下午，阿里云还发布了磐久 AL64，全球首个把 SNPO（Scale-Up NPO，面向多卡紧耦合互联域的近封装光学）做进产品的超节点服务器：单机 64 卡、无收敛扩展至 1024 卡，把光模块从机柜面板搬到计算芯片旁边。动因是铜的传输距离在超大规模 Scale-Up 域里已经不够用；而 SNPO 由阿里云与开放数据中心委员会（ODCC）牵头开放，不绑定任何一家的计算芯片与交换体系。开放的另一面是等待：规范给多厂商留了接口，落地速度要看生态里有多少人真的跟进。曦智科技同场首发了 3.2T/6.4T 的 SNPO 硅光芯片。</p>
+<p>在售的这一代没有闲着：基于 M890 的灵骏超节点已在乌兰察布首批开服，将扩容到宁夏中卫，跑通了 Qwen3.8-Max、Kimi K3 等超过 2 万亿参数的模型，今年第四季度还会新增服务节点。</p>
+<h3 id="article-section-3">三种拼法：V900、昇腾 960 与 B300</h3>
+<p>过去一个月，三家公司先后交代了 AI 基础设施的下一步：华为在 9 月 17 日的全联接大会上发布昇腾 960 超节点，NVIDIA 的 B300 已量产出货，阿里在本届云栖亮出 V900。把三家的牌摆上同一张桌，最先撞进视线的是趋同：华为说「把竞争单位从单颗芯片扩大到整个系统」，阿里说「像一颗超级芯片」，NVIDIA 的机柜级方案叫 NVL72。三家都在把「一台计算机」往前推。</p>
+<p>先看单卡：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>真武 V900</th>
+<th>昇腾 960DT</th>
+<th>NVIDIA B300</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>定位</td>
+<td>训推一体，2027Q1 量产</td>
+<td>训练，2027Q1 就绪</td>
+<td>训推一体，已量产</td>
+</tr>
+<tr>
+<td>显存</td>
+<td>216GB</td>
+<td>288GB HBM</td>
+<td>288GB HBM3e</td>
+</tr>
+<tr>
+<td>显存带宽</td>
+<td>未披露</td>
+<td>9.6TB/s</td>
+<td>约 8TB/s</td>
+</tr>
+<tr>
+<td>扩展互联</td>
+<td>1200GB/s（片间）</td>
+<td>2.2TB/s</td>
+<td>1.8TB/s（NVLink）</td>
+</tr>
+<tr>
+<td>低精度算力</td>
+<td>未披露（3×M890）</td>
+<td>FP8 2P／FP4 4P</td>
+<td>FP8 约 7.5P／FP4 约 15P</td>
+</tr>
+<tr>
+<td>功耗</td>
+<td>未披露</td>
+<td>未披露</td>
+<td>约 1400W</td>
+</tr>
+</tbody>
+</table></div>
+<p>三点值得细读。容量上，216GB 对 288GB，V900 小一档，而单卡容量直接决定万亿级参数模型的切分策略；互联带宽上，昇腾 960 的 2.2TB/s 是三者最高，超过了 B300 的 NVLink，这背后是华为对联接的押注：用 5500 颗 Hi-ONE 近封装光引擎替换 4.8 万颗可插拔光模块，功耗降低超过 550 千瓦；而算力一栏，只有 V900 是空的。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/yunqi-2026-chip-model-cloud/fig2.png" alt="fig2 · 三张规格表，一个空格：V900／960DT／B300 单卡对位" loading="lazy" decoding="async" width="2550" height="1643" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-dd23832746baa79d-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-dd23832746baa79d-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-dd23832746baa79d-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/fig2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig2 · 三张规格表，一个空格：V900／960DT／B300 单卡对位</figcaption></figure>
+<p>再看系统。华为昇腾 960 超节点单域 4096 卡，提供 8 EFLOPS FP8 算力与 1PB 内存，域内往返时延最低 2 微秒；多个超节点组网后，最大集群规模 51.2 万卡，配合多轨道拓扑可望向 100 万卡扩展。阿里这边，V900 超节点以「千卡全带宽 + 统一编址」为特征，集群上限 50 万卡，并用 SNPO 把光接进 Scale-Up 域。NVIDIA 的策略仍是机柜优先：NVL72 一台机柜 72 颗 GPU、铜缆全互联，机柜之间用 InfiniBand／Spectrum-X 组网。</p>
+<p>两条中国路线的相似度值得单独标注：都把光互连推进到近封装，都把集群上限公开翻过 50 万卡，也都选择了「统一内存编址」这个说法。按《超节点定义与实践白皮书》（鹏城实验室与全球计算联盟牵头、38 家单位参与，2026 年 7 月发布），这正是超节点区别于传统集群的核心特征：让几千张卡在软件眼里像一台机器。区别在于光的用法：华为用自研 NPO 光引擎替代可插拔模块、追求低功耗；阿里用开放 SNPO 规范解耦供应链、给多厂商留接口。NVIDIA 的答案暂时是「把机柜做小、把机柜内带宽做大」，光留在机柜之间。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/yunqi-2026-chip-model-cloud/fig3.png" alt="fig3 · 三台「计算机」：50 万卡、51.2 万卡、72 颗" loading="lazy" decoding="async" width="2550" height="1373" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-46fb3e7581e00f7a-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-46fb3e7581e00f7a-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-46fb3e7581e00f7a-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/fig3.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig3 · 三台「计算机」：50 万卡、51.2 万卡、72 颗</figcaption></figure>
+<p>最后是时间表，它把三家拉到了同一个考场：960DT 与 V900 都指向 2027 年第一季度，B300 已量产在售、下一代产品爬坡中。那是第一次可以用同一批公开数据做三方实测的窗口：能不能准时交付、软件栈是否就绪、超节点在真实训练任务里能否兑现理论算力，都会在那时见分晓。需要说明的是，上表三种信度并存：昇腾 960DT 为华为官方数字，B300 为媒体整理数字（非官方披露），V900 无绝对值披露。几家在稠密或稀疏等精度细节上的标注也不一致，同表并置只作量级参照。</p>
+<h3 id="article-section-4">补位的芯片们：CPU、网卡与存储主控</h3>
+<p>芯片故事还有第二层：V900 只是平头哥全栈矩阵中的一块。同场首次公布路线图的倚天服务器 CPU，指向一个判断：Agent 时代，CPU 回到了关键路径。任务规划、工具调用、代码沙箱、检索编排都依赖单核性能与内存带宽。为此，2027 年的倚天 730 采用全自研微架构、单核性能最高提升到倚天 710 的 1.4 倍，倚天 720 则以 192 核支撑大规模并发；再往后的倚天 750 会通过 ICN 总线与真武芯片直接互联。加上磐脉 920 网卡、镇岳 510 存储主控与 ICN 互联芯片，平头哥已把数据中心的核心芯片补齐。软件侧，2026 年 7 月开源的底层软件栈覆盖率超过 96%，主流框架上游版本到完成适配平均不超过一周，这是国产芯片过去最容易被卡住的环节。</p>
+<h2 id="article-section-5">模型：自我迭代，开始改到硬件头上</h2>
+<h3 id="article-section-6">RSI：把实验循环交给模型自己</h3>
+<p>递归式自我改进（Recursive Self-Improvement，RSI）的核心动作，是让模型自己发现问题、设计实验、改进自己。在吴泳铭的表述里，这是通往超级智能（ASI）的具体技术路径；一年前阿里的判断是「AGI 只是起点」。云栖大会上，阿里第一次给出了工程化细节：Qwen3.8-Max 在人类完全零参与的情况下，自主搭建训练流程、构造训练数据、设计实验、定位缺陷，持续迭代超过 1 个月，完成 33 轮有效迭代（平均约每天一轮）；结果是 Artificial Analysis 智能指数从 40 分升到 45 分，跨进海外顶级模型所在的分数区间，官方称其领先当前所有国产模型。</p>
+<p>拆开看，被自动化的是研究循环本身：假设、实验、定位、修正。过去这是研究员的工作节奏，现在模型自己跑完 33 圈。这比单点提分更值得记录，因为它改变的是能力增长的方式：迭代速度不再受人类工作时长的限制。</p>
+<p>值得问一句：为什么是现在？至少三件事凑齐了：模型跨过了一道能力门槛，能长时程执行、能调用工具、能从失败反馈里修正。支撑工具链已经就位，模型不必自己发明实验基建。度量也已就位，每一轮改动的效果都能被立刻读出来，不必等人来判断。三样缺一，自主迭代都只能停留在演示阶段。</p>
+<p>也正因如此，读的时候要带两个限定。起点与评价体系仍然是人搭的：预训练基座、评测集、训练框架的初始版本都是人类资产，模型改的是之后的循环。45 分本身也不是代差，它的意义在于把「自主研究」第一次做成了可以按月观测的过程。这些数字还全部来自阿里自述，尚无第三方复现。</p>
+<h3 id="article-section-7">模型开始改自己的供给链</h3>
+<p>RSI 的外溢，比分数更具体。大会披露的工程结果里，模型同时在供给链的两端动手。</p>
+<p>软件侧，它先完成了此前从未接触过的平头哥新款 GPU 的适配：从零搭起下一代模型 Qwen3.8-Flash-Next 的推理框架，长文本首 token 延迟下降 47%，每输出 token 延迟下降 60%，日常对话场景单实例吞吐提升 96%。新一代模型上自家新芯片的适配，大半由模型自己完成。硬件侧，它拿一份真实的芯片模块规范，自主运行超过 60 小时、调用 EDA 工具超过一万次，完成了从功能架构、验证到物理实现的完整流程，把模块物理面积减少 42%。在「AI 参与设计芯片」的各种说法里，这是一个相对硬的工程结果：约束来自真实规范，输出是可落地的物理实现。</p>
+<p>训练流水线也没落下：云侧用 PAI 异步 Agentic RL 框架，把轨迹采样、回报累计、模型训练、参数更新串成一条流水线，存储侧由 CPFS 保证数据供给。三件事的共同点：模型开始改造自己的工具链与硬件链，下一轮能力提升由此多出一个来源。提升一旦开始叠加，曲线会比单纯的规模扩张更陡。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/yunqi-2026-chip-model-cloud/fig4.png" alt="fig4 · 模型改模型，模型改芯片：RSI 的三个出口" loading="lazy" decoding="async" width="2550" height="1085" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-1fc487638976b8e4-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-1fc487638976b8e4-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-1fc487638976b8e4-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/fig4.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig4 · 模型改模型，模型改芯片：RSI 的三个出口</figcaption></figure>
+<h3 id="article-section-8">5–10 万亿参数，和一条一毛钱成本线</h3>
+<p>规模这条线没有停。Qwen4 正在以全新架构训练中，后续的 Qwen4.5、Qwen5 计划把总参数扩展到 5 万亿至 10 万亿。按业内整理出的竞争坐标，前沿模型的门槛目前在 3 万亿左右，10 万亿是国内厂商里第一个被公开喊出的目标。多模态也在同步推进：全模态的 Qwen3.8-Omni、图像 3.1、语音 3.1、视频生成 Wan3.0（Artificial Analysis 文生视频与视频编辑双榜第一），以及一批世界模型新品，下一代视频生成模型将在 11 月发布。</p>
+<p>另一条线是成本。Qwen3.8-Flash 提前开源了下一代架构：通过注意力机制与模型内部信息传递机制的改造，训练成本下降约 90%，推理时几十亿级激活参数就能达到前沿性能，缓存价格压到每百万 tokens 一毛钱。开源盘子继续扩大：460 多个开源模型、累计下载超过 30 亿次、衍生模型超过 30 万个。</p>
+<p>两条线放在一起才有意思：一边把参数推向 10 万亿，一边把每百万 token 的价格压到一毛。规模与效率是同一个问题的两面，如果思考要成为「电价」，这两件事必须同时发生。</p>
+<h2 id="article-section-9">云：为 Agent 重造的账本</h2>
+<h3 id="article-section-10">从 AI Native 到 Context Engine</h3>
+<p>阿里云 CTO 李飞飞给出的框架是：企业级 Agent 大规模落地，短板集中在四样基础设施：全面且持续更新的上下文；支持自主运行与持续进化的执行环境；融入身份、权限与审计的可信协作；以及从静态规则走向实时感知、动态推理与自主行动的能力。对应这套需求，阿里云把技术栈从 AI Native Cloud 推进到 Agent Native Cloud，再到 Context Engine（上下文引擎），核心是三个词：Model、Harness、Context。</p>
+<p>这里的代际差有具体所指：AI Native 解决的是「把模型服务化」，请求来、结果回，请求之间彼此无关；Agent 的负载正相反，任务要连续跑几天，中途要断点、要重试、要隔离，上下文要持续更新、跨会话携带。无状态架构对这几种需求都没有现成答案。Context Engine 要收回的，正是这块「有状态执行」的基础设施活。</p>
+<p>产品化落在两件东西上。其一是 AgentCore，把运行 Agent 所需的基础设施标准化、托管化：长任务支持、失败重试、断点恢复、异步执行，加上安全隔离、身份权限与全链路审计，官方称可以把任务完成率提升 99%、总拥有成本降低 70%（厂商自述数字，尚无独立验证）。托管化的对价是迁移成本：执行、状态、记忆都标准化在平台里之后，应用与云的绑定会更深一层。其二是 Agent Sandbox 及 Agentic OS、Agentic Computer 等运行环境。这组发布想解决的具体问题是：当 Agent 的任务从「回答一个问题」变成「连续运行几天」，云不能让每个应用自己实现断点、重试和沙箱，就像当年没人应该自己实现数据库事务。</p>
+<h3 id="article-section-11">上下文的搬运费：一份新账单</h3>
+<p>基础设施这边，数字更硬一些。新一代 CPFS 把并行文件存储拉到百 TB/s 级吞吐、亿级 IOPS、单文件系统 100PiB，官方给的三组效果数字是：模型启动平均耗时降低 50%、峰值算力利用率提升 30%、AI 存储成本下降 69%。推理侧，Tair KVCM 统一编排内存池、缓存与远端共享存储，把缓存有效命中率做到 99%、每 token 成本下降 50%；KV CacheStore 在客户生产环境里把缓存覆盖时间窗口扩大 900%、首 token 延迟降低 54%、吞吐提升 20%。</p>
+<p>这组数字背后的机制不复杂：Agent 时代的负载，上下文越来越长、状态越来越多，KV Cache 成了介于算力与存储之间的第三方成本中心。谁的搬运与保存更便宜，谁就能报出更低的推理价格。存储、缓存、调度这几个过去在云账单里不起眼的位置，正在变成决定推理经济性的主战场。</p>
+<p>把视野再拉远：阿里云把 2032 年的目标定在运营数据中心规模超过 20GW，并明确说客户需求远超当前供给、供应链紧缺限制扩张速度；今年第四季度先新增超节点服务节点。据华尔街见闻引述的分析师测算，按每 GW 年收入 120 亿至 150 亿美元估算，20GW 对应一条万亿级人民币收入的路线图。这只是线性外推；能不能兑现，电力、芯片供给与需求三者缺一不可。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/yunqi-2026-chip-model-cloud/fig5.png" alt="fig5 · 云的账本：降价从搬运费开始" loading="lazy" decoding="async" width="2550" height="1438" srcset="/media/articles/yunqi-2026-chip-model-cloud/image.locsic-ea04a8cf8a7e309e-640.webp 640w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-ea04a8cf8a7e309e-960.webp 960w, /media/articles/yunqi-2026-chip-model-cloud/image.locsic-ea04a8cf8a7e309e-1440.webp 1440w, /media/articles/yunqi-2026-chip-model-cloud/fig5.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>fig5 · 云的账本：降价从搬运费开始</figcaption></figure>
+<h2 id="article-section-12">终端：把智能递到手上</h2>
+<p>终端是另一条路径的触点：千问 AI 硬件一次亮出三件，AI 眼镜 N1 / N1 Pro 与 AI 耳夹式耳机，当日起预约、10 月 13 日发售；办公侧，千问办公发布「企业上下文」与 QwenNote A2 录音卡，上线一个月用户超过 3000 万；移动侧，Qwen Intelligence 面向手机厂商提供全栈 AI 方案。桌面端，开源模型 Qwen-27B 已可本地流畅运行。它们单件都不算重磅，但合起来说明一件事：云端模型能力正在通过硬件与办公软件，渗到具体的用户场景里。这些触点的共同短板也很清楚：硬件刚起步，体验与生态才决定它们能走多远。</p>
+<h2 id="article-section-13">总结与判断</h2>
+<p>把云栖 2026 的发布清单压缩成一句话：阿里把算力的竞争单位，从单颗芯片换成了整套系统，并把系统的三个部件（芯片、模型、云）塞进了同一个反馈环。</p>
+<p>竞争单位已经是系统。过去一个月，华为、阿里与 NVIDIA 在同一方向上用了几乎相同的语言：一台计算机、统一内存、超节点。单卡差距不再单独决定胜负，系统设计的自由度（光互连、内存语义、开放标准）成为新变量。中国两家把光送进 Scale-Up 域、把集群上限翻过 50 万卡，NVIDIA 继续机柜优先，三种拼法给的是三份不同的答卷。</p>
+<p>比语言更实的是数字。互相改造开始产出可度量的结果：模型把芯片模块面积减了 42%，把自己在新芯片上的推理吞吐提了 96%，云把 AI 存储成本降了 69%。但这些数字全部来自厂商自述，缺少独立复现；而披露策略本身也是竞争的一部分：只给倍数不给绝对值，就保留了「留到交付时再说」的空间。</p>
+<p>最硬的一关在时间表上：2027 年第一季度是第一个验证窗口。届时 V900 与昇腾 960DT 同季就绪、B300 在售且下一代爬坡，三家的系统设计将第一次接受同场检验。更近的观察点有三个：今年四季度阿里云超节点扩容的执行情况、RSI 的下一轮迭代数字、Qwen4 的训练进展。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 2026 云栖大会（9 月 22–24 日，杭州）公开演讲、官方新闻稿，以及科创板日报、财联社、上海证券报、南方都市报、驱动中国、未尽研究等多家媒体的报道与解读，交叉核对后撰写。部分数据为厂商自述，未经独立验证。不构成投资建议。文中数据截至 2026 年 9 月 23 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《云栖 2026：阿里发力「芯片—模型—云」全家桶》，Locsic，2026-09-23，https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《云栖 2026：阿里发力「芯片—模型—云」全家桶》，Locsic，2026-09-23，https://locsic.com/zh/thinking/yunqi-2026-chip-model-cloud/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 分钟阅读</span></span>
+                <strong>灵衢协议深度分析：中国算力突围的互联赌注</strong>
+                <em>灵衢（UnifiedBus）如何连接计算与内存，五层协议栈与 NVLink、UALink、以太网路线有什么差异？本文按原理、选型和产业判断提供阅读路径，区分协议能力、8192 卡产品规划与实测性能，并衔接灵衢 2.1 的后续变化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/tesla-roadster-2026-analysis/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>90 分钟阅读</span></span>
+                <strong>特斯拉 Roadster 如何飞起来？吸附、喷气与空中翻身的技术拆解</strong>
+                <em>特斯拉把轮胎载荷、电能输出、车底抽吸与短时气体推力放进同一个车辆运动控制问题。本文按实物、专利、工程推演与待核四级证据，核对风扇吸附、冷气推进与主动尾翼的物理依据与工程代价，并给出从原型到产品的验证清单。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/dsec-agent-training-sandbox/"><span>上一篇</span><strong>DeepSeek DSec：每天服务约 300 万个沙盒的训练基础设施</strong></a><a href="/zh/thinking/hc2026-panorama/"><span>下一篇</span><strong>HC 2026 全景：竞争单位从芯片变成系统</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">云栖大会 2026</span><span class="tag">真武 V900</span><span class="tag">Qwen</span><span class="tag">阿里云</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>芯片：3 倍性能、216GB，和一张没有绝对值的规格表</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>50 万卡：把跨服务器的通信，做进内存语义</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>三种拼法：V900、昇腾 960 与 B300</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>补位的芯片们：CPU、网卡与存储主控</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>模型：自我迭代，开始改到硬件头上</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>RSI：把实验循环交给模型自己</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>模型开始改自己的供给链</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>5–10 万亿参数，和一条一毛钱成本线</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>云：为 Agent 重造的账本</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>从 AI Native 到 Context Engine</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>上下文的搬运费：一份新账单</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>终端：把智能递到手上</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>总结与判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-23</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

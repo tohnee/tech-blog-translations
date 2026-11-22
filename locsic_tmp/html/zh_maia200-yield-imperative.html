@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构 — Locsic</title>
+  <meta name="description" content="微软 9 月 1 日的官方博客没有发布任何新产品，而是给 AI 基础设施行业提了一个新度量衡：良率。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构 — Locsic" />
+  <meta property="og:description" content="微软 9 月 1 日的官方博客没有发布任何新产品，而是给 AI 基础设施行业提了一个新度量衡：良率。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/maia200-yield-imperative/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/maia200-yield-imperative/zh-fig1.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="Maia 200" />
+  <meta property="article:tag" content="Microsoft" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构 — Locsic" />
+  <meta name="twitter:description" content="微软 9 月 1 日的官方博客没有发布任何新产品，而是给 AI 基础设施行业提了一个新度量衡：良率。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/maia200-yield-imperative/zh-fig1.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/maia200-yield-imperative/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/maia200-yield-imperative/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/maia200-yield-imperative/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/maia200-yield-imperative/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/maia200-yield-imperative/"},"headline":"微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构","description":"微软 9 月 1 日的官方博客没有发布任何新产品，而是给 AI 基础设施行业提了一个新度量衡：良率。","image":["https://locsic.com/media/articles/maia200-yield-imperative/zh-fig1.png","https://locsic.com/media/articles/maia200-yield-imperative/zh-fig5.png","https://locsic.com/media/articles/maia200-yield-imperative/zh-fig2.png","https://locsic.com/media/articles/maia200-yield-imperative/zh-fig6.png","https://locsic.com/media/articles/maia200-yield-imperative/zh-fig3.png","https://locsic.com/media/articles/maia200-yield-imperative/zh-fig4.png","https://locsic.com/media/articles/maia200-yield-imperative/src-onchip-innovation.png","https://locsic.com/media/articles/maia200-yield-imperative/src-two-tier-topology.png","https://locsic.com/media/articles/maia200-yield-imperative/src-system.jpg"],"inLanguage":"zh-CN","keywords":"AI, infrastructure, Maia 200, Microsoft, inference, AI 基础设施重构, Supernode, Rubin, UnifiedBus, CPO, Networking, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/maia200-yield-imperative/","datePublished":"2026-09-09T10:48:16.584Z","dateModified":"2026-09-09T13:39:09.267Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构","item":"https://locsic.com/zh/thinking/maia200-yield-imperative/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/maia200-yield-imperative/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/maia200-yield-imperative/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/maia200-yield-imperative/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构</h1>
+        <p class="detail-summary js-detail-summary">微软 9 月 1 日的官方博客没有发布任何新产品，而是给 AI 基础设施行业提了一个新度量衡：良率。本文把 1 月发布的推理平台 Maia 200 与这篇宣言放在一起读：FP4 优先的数据通路、两级 SRAM 与三层 DMA、FCQ + ATL 两层 scale-up 拓扑，如何把「每美元、每瓦特产出多少有用 token」做成设计目标函数；文末给出三个判断与三个可检验的后续节点。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-09</span><span>思考</span><span>41 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="b963ce7ee49a59496a76660076c05cf1da9e23ca63bf8996a28ff4da3d77653b"><p>2026 年 9 月 1 日，微软 Azure 硬件负责人 Rani Borkar 在官方博客发了一篇不像产品公告的文章。通篇没有发布任何新产品，却给整个 AI 基础设施行业提了一个新度量衡：良率（yield）。</p>
+<p>她的开场是一个类比：「每个行业都有一个塑造其思维的词。对飞行员，是安全；对保险商，是风险；对半导体行业，是良率。」良率不问方案有多优雅、花了多少年、路线图承诺过什么，它只问一个简单的问题：「我们产出了什么有用的东西？」六十多年来，半导体行业靠这个纪律把每张晶圆上的可用芯片数推到极限，也让晶体管从实验室的好奇之物变成现代生活的地基。Borkar 的主张是，AI 行业现在必须回答同一个问题：投入以国家量级计算的资本、吉瓦级的电力、史上最大的晶圆厂和数据中心之后，到底产出了什么。</p>
+<p>这句话之所以值得认真对待，是因为它背后站着一颗具体的芯片。七个多月前，微软发布了专为推理优化的 Maia 200；七个多月后的 yield imperative 宣言，实际上是把 Maia 200 的设计方法论提炼成了行业命题。宣言是叙事，芯片是证据，两者合起来才是完整的故事：当推理经济学接管 AI 基础设施，架构设计的目标函数正在从「峰值性能」换成「每美元、每瓦特产出多少有用 token」。</p>
+<h2 id="article-section-1">一、推理经济学换掉了设计目标函数</h2>
+<h3 id="article-section-2">1.1 需求端的结构变化：3,400 倍</h3>
+<p>微软给出的关键数字是：一个 agentic 任务消耗的 token 超过普通聊天交互的 3,400 倍（微软口径，出自其 AI Diffusion Report）。这个数字刻画的是结构变化：工作负载从「一问一答」变成「推理—规划—调用工具—多步执行的长时间循环」，基础设施的约束方程整个改写。</p>
+<p>另一个数字是渗透率：AI 在全球在职人口中的渗透仅 18%，且大部分使用还停留在聊天形态。渗透率还停在早期，单任务消耗量已经涨过三个数量级，而基础设施已经在承压。宣言的原话是：「我们还只在 agentic 采用的早期局，基础设施已经绷紧。电力在决定我们什么时候能建什么；封装和机架越来越大、越来越密；内存成为更紧的约束。」</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig1.png" alt="需求的两端同时拉扯：单任务消耗爆炸，渗透率仍在早期" loading="lazy" decoding="async" width="2700" height="1701" srcset="/media/articles/maia200-yield-imperative/image.locsic-bcfa9ca3c15eaf5d-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-bcfa9ca3c15eaf5d-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-bcfa9ca3c15eaf5d-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig1.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>需求的两端同时拉扯：单任务消耗爆炸，渗透率仍在早期</figcaption></figure>
+<h3 id="article-section-3">1.2 供给端的跑步机停了</h3>
+<p>Borkar 对过去几年行业做法的概括相当不留情面，值得整段引用：「多年来，行业对每一项新需求的理性回答都是『更多』：封装里更多硅片、旁边更多内存、喂更多电、连更多光纤。每一代都带来了实质进步。但当每一份新增益都需要比上一份更多的投入，我们就在跑步机上。只要还在往上加，它就还会转。」跑步机这个比喻的精确之处在于：它描述的是成功，只是这种成功不可持续。</p>
+<p>她给出的出路是两条路并行，原文的措辞分别是「演进（evolutionary）：继续改进今天的架构，在每一代之内挖掘增量的效率、利用率与经济性」和「变革（transformational）：用新架构、新材料、新的系统与模型设计方法，改变曲线本身」。历史上这种改曲线发生过两次，宣言也点名了：CPU 主频撞上功耗墙，转向多核；平面 NAND 到顶，存储转向垂直堆叠。Borkar 的判断是第三次正在到来。</p>
+<h3 id="article-section-4">1.3 方法论：约束不在它出现的那一层解决</h3>
+<p>宣言里最有含金量的，是她从微软自身实践中提炼的两条教训，值得原文引用：「第一，最大的约束很少能在它出现的层得到解决。第二，当我们跨整个技术栈攻击一个约束时，那些看似内生于问题的取舍，往往被证明是架构的产物。」换句话说，今天系统里的约束并不都是物理定律，有些继承自系统中别处做出的决策，只有跨过传统边界才能改掉。</p>
+<p>这是整篇宣言的脊柱，也是 Maia 200 的设计说明书。传统分层优化里，内存不够加内存、带宽不够加带宽，每层在自己的边界内做到最优，系统整体却在层间缝隙里漏水。良率的视角要求把问题换掉：从「每层能提供多少容量」，换成「这些层合在一起能产出多少有用的智能」。宣言自己的表述更完整：「从开发到执行，每一层都有自己的良率，损失和增益跨层复合。任何一层的容量只是起点；真正的度量，是这些层合在一起能从系统整体产出多少有用的输出。」</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig5.png" alt="良率是全栈账本：每层各有良率，损益跨层复合" loading="lazy" decoding="async" width="2700" height="1545" srcset="/media/articles/maia200-yield-imperative/image.locsic-0e3154f9a227cd63-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-0e3154f9a227cd63-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-0e3154f9a227cd63-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig5.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>良率是全栈账本：每层各有良率，损益跨层复合</figcaption></figure>
+<h2 id="article-section-5">二、宣言的三个案例：内存、网络、电力</h2>
+<p>方法论之后，宣言没有停在抽象原则，而是给了三个已经发生在微软内部的案例。三个案例对应推理基础设施的三条硬约束，也预告了 Maia 200 的设计方向。</p>
+<p><strong>内存</strong>，第一个案例。宣言的判断直截了当：「内存今天被当作供给问题或元件问题。实际上，它是系统问题。」agentic 负载把压力推到新的量级：生成、检索、工具调用与持久记忆在持续数分钟到数小时的循环里交织，记忆地平线被大幅拉长，更多信息必须留在计算附近、跨轮次可用。宣言给出的解法是一组合力：模型架构与数据科学、压缩可以减小 KV cache 的体积；软件可以更有效地管理内存层级；硅片可以为数据搬运效率优化；编译器可以把数据放到离计算更近的地方。「没有任何一项改动能单独解除这个约束。合在一起，它们让系统从同样的内存资源里产出更多有用的智能。」这个案例的收束句就是定义本身：「这就是有用的良率：不是简单加字节，而是从已有的每个字节里得到更多有用的智能。」</p>
+<p><strong>网络</strong>，第二个案例，视角从芯片拉到集群：「智能不是来自一颗芯片，而是来自数千颗芯片作为一个系统运转。」链路速率只是一部分，宣言点名的另一半是拥塞管理、故障恢复、负载摆放、编程复杂度，以及硅片、系统与软件之间的边界：「它们共同决定昂贵的算力是在产出智能，还是在空转。」目标她说得同样直白：「不只是让数据搬得更快，而是让更多算力保持生产状态，从每一瓦特、每一美元里交付更多 token。」</p>
+<p><strong>电力</strong>，第三个案例。机架功率从几十千瓦涨到几百千瓦，数据中心园区以吉瓦计。「电力过去是系统插上去的东西，现在是我们围绕它做设计的东西，从电网一直到芯片。」具体抓手有两个：固态变压器（SST）与 800V 直流配电降低输配损耗；供电与散热「不再位于设计的下游，从一开始就是产品定义的一部分」。案例落在 Cobalt 200，微软的 Arm 服务器 CPU：每个核有独立的电压与频率控制，配合软件层的每虚拟机功率封顶，「让我们在同一功率包络内运行更多服务器」。</p>
+<p>三个案例的共同模式，宣言自己总结为：「从有用的输出出发，然后优化整体，而不是任何单层。」前两个案例的完整工程形态，就是 Maia 200。</p>
+<h2 id="article-section-6">三、Maia 200：从 token 产出反推架构</h2>
+<p>Maia 200 于 2026 年 1 月 26 日发布（Scott Guthrie 官宣 + Azure 基础设施博客深度文），是微软首个从芯片到系统专门为推理优化的平台。深度文对它的定位原话是「为急剧改变大规模 token 生成经济学而设计的突破性推理架构」，自称「Azure 已部署的所有推理系统中每美元性能最高」（厂商自评，仅作定位参照）。规格先交代身份：TSMC N3 工艺，超过 1,400 亿晶体管，750W TDP 内交付 10.1 PetaOPS FP4（FP8 超过 5 PetaFLOPS；FP4 吞吐是 FP8 的两倍、BF16 的八倍），216GB HBM3e 提供 7TB/s 带宽，另有 272MB 片上 SRAM；Hot Chips 26 规格表随后补齐物理参数：裸片约 820mm²，CoWoS-S 封装，75×75mm。微软自评 FP4 性能是 Amazon Trainium 3 的三倍、FP8 超过 Google TPU v7。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig2.png" alt="Maia 200 规格与四组设计决策" loading="lazy" decoding="async" width="2700" height="1695" srcset="/media/articles/maia200-yield-imperative/image.locsic-3305f93367158631-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-3305f93367158631-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-3305f93367158631-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig2.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Maia 200 规格与四组设计决策</figcaption></figure>
+<p>规格不是重点，全貌才是入口。</p>
+<h3 id="article-section-7">3.0 先看全貌：从一颗芯片到 6,144 卡推理域</h3>
+<p>在放大每个部件之前，先把集群的物理层级一次铺开。微软披露的层级是四级：</p>
+<p>第一级是芯片。每颗 Maia 200 封装内集成计算、216GB HBM3e、272MB 两级 SRAM，以及一个直接做进裸片的片上 NIC，与计算同源设计，对外提供 1.4TB/s 单向以太网通路。</p>
+<p>第二级是 tray（节点）。深度文的原话是「四颗加速器一组，以直连、非交换链路全连接」，即 FCQ；Guthrie 的发布博客补上物理形态：每个 tray 内四颗全直连、无交换。张量并行这类最重的通信锁进四卡域内，跳过一切交换时延。</p>
+<p>第三级是机架。标准化机架与 Azure 第三方 GPU 系统共用机械/供电架构，风冷液冷双侧可部署（二代液冷 sidecar HXU）；同一套通信协议贯穿机架内与跨机架，协议栈不换，跨机架只是更多的以太网。</p>
+<p>第四级是 scale-up 域。6,144 颗加速器即 1,536 个 FCQ tray，经交换以太网层连成一个域，跨域流量以中等强度 collectives 为主，交给商用多厂商交换机。NIC 侧配置后来在 Hot Chips 26 规格表里落地：每卡 28 条 400G 通道，合计 1.4TB/s 单向。交换机侧规格微软未披露；第三方已有两份独立推演：Glenn Lockwood 按 1,536 节点推演为 128 端口交换机构成的 8 平面 fat-tree，依赖包喷洒铺满多路径；NAND Research 从 SerDes 通道分配独立得出跨机架八条独立 rail 的多平面结构，其中 28 条发送通道的分配与官方 28×400G 配置正好闭合。注意交换机侧数字均为外部推演，非微软披露口径。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig6.png" alt="Maia 200 集群全貌：芯片 → FCQ tray → 机架 → 6,144 卡域" loading="lazy" decoding="async" width="2700" height="2091" srcset="/media/articles/maia200-yield-imperative/image.locsic-c63bf261d7717a84-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-c63bf261d7717a84-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-c63bf261d7717a84-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig6.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Maia 200 集群全貌：芯片 → FCQ tray → 机架 → 6,144 卡域</figcaption></figure>
+<p>此后每一节都在这张图上放大一块：3.1 放大芯片里的 datapath，3.2 放大芯片内的 SRAM/DMA/NoC，3.3 放大片上 NIC 与 tray、域的两级网络，3.4 放大机架与软件栈。</p>
+<h3 id="article-section-8">3.1 精度：FP4 优先的 datapath</h3>
+<p>推理经济学的第一个杠杆在精度。业界已反复验证 FP4 足以维持推理精度，Maia 200 的张量单元（TTU）从底层按 FP8/FP6/FP4 优化，支持 FP8 激活 × FP4 权重的混合精度模式，配套硬件在数据通路上以线速完成低精度到计算精度的转换。向量单元（TVP）保留 BF16/FP16/FP32 能力，给确实需要高精度的算子留出口。</p>
+<p>这是一层典型的「约束跨层解决」：精度从来不只是芯片层自己的问题，模型架构、量化科学和 datapath 设计共同决定每 token 实际消耗多少比特。比特越少，同样的内存和带宽能服务越多 token。</p>
+<h3 id="article-section-9">3.2 内存与数据搬运：两级 SRAM 和三层 DMA</h3>
+<p>推理性能越来越受数据搬运约束，峰值算力反而是次要因素。Maia 200 的答案是一套有正式名字的体系：SDLA（Software Defined Local Access dataflow，软件定义的本地访问数据流）。Hot Chips 26 报告首次给出这个命名，也把设计动机挑明：推理的数据访问模式在编译期就基本可知，硬件缓存那套「预测下一笔访问」的逻辑派不上用场，按微软论文口径，缓存标签阵列与重映射电路占掉 30-35% 的面积与能耗，另加 10-15% 的访问时延；SDLA 把这笔预算整个省下，换成软件编排，数据流在编译期确定、提前可知，数据访问完全留在计算单元本地，控制、I/O 与计算各自独立运行、以信号量显式同步。具体分三层：</p>
+<ul>
+<li><strong>微架构层级</strong>：tile（张量单元+向量单元+Tile SRAM+tile 级 DMA+控制处理器）组成 cluster（共享 Cluster SRAM+cluster 级 DMA），SoC 由多个 cluster 构成。深度文原话：「CSRAM 与 TSRAM 全部软件可管理，开发者或编译器/运行时可以确定性地摆放和钉住数据，精确控制局部性与数据搬移。」Hot Chips 26 规格表为这 272MB SRAM 补上此前未披露的带宽数字：80TB/s，超过 HBM 的十一倍，片上搬运的速度优势是结构性的。</li>
+<li><strong>数据搬运层级</strong>：三层 DMA 引擎（tile 级管 TSRAM↔CSRAM，cluster 级管 CSRAM↔HBM，网络级管片外收发）支持 1D/2D/3D 跨步传输，搬运与计算重叠进行。</li>
+<li><strong>片上网络层级</strong>：NoC（片上网络）mesh 划分逻辑平面，大数据量张量走数据面，同步与控制信号走独立控制面，保证时延敏感流量永远不被批量传输阻塞。</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/src-onchip-innovation.png" alt="片上架构创新：tile 与 cluster 两级共享（图源：Microsoft Azure Infrastructure Blog）" loading="lazy" decoding="async" width="999" height="466" srcset="/media/articles/maia200-yield-imperative/image.locsic-f96520f549b60aaa-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-f96520f549b60aaa-960.webp 960w, /media/articles/maia200-yield-imperative/src-onchip-innovation.png 999w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>片上架构创新：tile 与 cluster 两级共享（图源：Microsoft Azure Infrastructure Blog）</figcaption></figure>
+<p>落到推理负载上：GEMM 的中间矩阵块留在 TSRAM 里省去 HBM 往返；attention 的 Q/K/V 和部分乘积尽量钉在片上；collective（集体通信操作）的载荷缓冲在 CSRAM、累加在 TSRAM，避免多节点操作时的带宽塌缩；HBM 取一次数据层级广播到多个 CSRAM，免去冗余读。每一条都在回答同一个问题：数据放在哪，才能让 token 产出最大。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig3.png" alt="微架构与三层 DMA 数据搬运" loading="lazy" decoding="async" width="2700" height="1632" srcset="/media/articles/maia200-yield-imperative/image.locsic-f0a256566cc42d62-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-f0a256566cc42d62-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-f0a256566cc42d62-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig3.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>微架构与三层 DMA 数据搬运</figcaption></figure>
+<h3 id="article-section-10">3.3 网络：FCQ + ATL，对 all-switched fabric 的正面反驳</h3>
+<p>网络是 Maia 200 最有立场的一层，落点对应全貌图的第一级（片上 NIC）、第二级（FCQ 直连）与第四级（交换以太网域）。宣言对设计原点的交代是原话直引：「为 Maia 做架构时，我们没有从现有网络设计出发，而是从要交付的结果出发：fleet（服务器机群）级的高效推理，横跨硅片、网络与系统软件做协同设计。我们没有采用独立的 scale-up 与 scale-out 双 fabric，而是建了两层 scale-up 网络、把 NIC 直接做进芯片、自研了传输层。」三个决策都从这个原点推出来。</p>
+<p>第一个决策是片上集成 NIC。1.4TB/s 单向、2.8TB/s 双向带宽直接做进芯片，与传输协议引擎、网络 DMA 紧耦合，去掉外置网卡的成本和功耗。</p>
+<p>第二个决策是两层 scale-up 拓扑，取代独立的 scale-up/scale-out 双网。第一层是 FCQ（Fully Connected Quad）：每四颗加速器直连、不走交换机，张量并行等高强度通信锁在四卡域内。第二层是交换以太网层，把域扩展到 6,144 颗加速器。跨域流量交给交换机，主要是中等强度的 collectives。</p>
+<p>第三个决策是 ATL 传输层。微软自研的 AI Transport Layer 端到端跑在标准以太网上，包喷洒、多路径路由、抗拥塞流控直接内建在传输层，同时保住商用多厂商交换机生态，不押注任何专有 fabric。Hot Chips 26 材料补齐了 ATL 的硬指标：每比特能耗低于 8pJ，P2P 单向时延低于 1µs，端到端加密，接收端乱序重组。I/O 议题页上还有一句分量很重的话：ATL 对 Ultra Ethernet 的 UET 传输规范与多路径可靠连接规范「有直接影响」（key influence）。自家传输层的工程结论反哺行业标准，把「以太网承载＋端点智能」这条开放路线的可信度又垫高一层。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/zh-fig4.png" alt="两层 scale-up 拓扑：FCQ 直连 + 交换以太网，6,144 卡域" loading="lazy" decoding="async" width="2700" height="1557" srcset="/media/articles/maia200-yield-imperative/image.locsic-63b5c3e31c2b4897-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-63b5c3e31c2b4897-960.webp 960w, /media/articles/maia200-yield-imperative/image.locsic-63b5c3e31c2b4897-1440.webp 1440w, /media/articles/maia200-yield-imperative/zh-fig4.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>两层 scale-up 拓扑：FCQ 直连 + 交换以太网，6,144 卡域</figcaption></figure>
+<p>微软对这套设计的论证是正面反驳式的：全交换 scale-up 架构里，连本地张量并行流量都要绕外部交换机，迫使大多数 collective 挤共享路径，增加跳数时延和功耗，还得为最坏情况的 all-to-all 模式超配端口和线缆。而推理负载的同步需求只有「中等强度」，远没有训练那种极端 all-to-all 压力。按训练的网络标准建推理的网，就是典型的过度工程。上一层的取舍（推理网络必须像训练网络一样贵），在这一层被证明是「架构的产物」。配套的 MCCL（Microsoft Collective Communication Library）按张量尺寸和通信模式动态选算法，让计算与 I/O 重叠，用层级化 collectives 压 incast（多打一汇聚）。逻辑拓扑同样是自适应的：小集合通信可单跳直达、零额外开销，大块传输自动切换环形拓扑。网络层的软硬件共同设计，到这里完成。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/src-two-tier-topology.png" alt="官方图示：两层 scale-up 拓扑（图源：Microsoft Azure Infrastructure Blog）" loading="lazy" decoding="async" width="999" height="504" srcset="/media/articles/maia200-yield-imperative/image.locsic-67f26c415c4aa56f-640.webp 640w, /media/articles/maia200-yield-imperative/image.locsic-67f26c415c4aa56f-960.webp 960w, /media/articles/maia200-yield-imperative/src-two-tier-topology.png 999w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>官方图示：两层 scale-up 拓扑（图源：Microsoft Azure Infrastructure Blog）</figcaption></figure>
+<h3 id="article-section-11">3.4 系统与软件：部署速度也是良率</h3>
+<p>最后一层容易被忽视，但同样是良率逻辑：目标不只落在 token 上，也落在部署速度和利用率上。深度文把这颗芯片定位为「云原生计算构件」：与 Azure 的 GPU fleet 共用同一套调度、分区与监控工具，运营者可以按 perf/$、时延或容量切换优化目标，无需改写编排逻辑。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maia200-yield-imperative/src-system.jpg" alt="Maia 200 系统形态：与 Azure GPU 系统同构的标准化机架（图源：Microsoft Azure Infrastructure Blog）" loading="lazy" decoding="async" width="699" height="470" srcset="/media/articles/maia200-yield-imperative/image.locsic-c8dbe0f1c2972a6c-640.webp 640w, /media/articles/maia200-yield-imperative/src-system.jpg 699w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Maia 200 系统形态：与 Azure GPU 系统同构的标准化机架（图源：Microsoft Azure Infrastructure Blog）</figcaption></figure>
+<ul>
+<li>pre-silicon 环境：流片前高保真建模 LLM 的计算与通信模式，硅片、网络、系统软件作为整体优化。结果：首批封装芯片到达数日内模型跑起来，首硅到首机架部署时间不到同类项目一半。</li>
+<li>标准化机架：Maia 200 与 Azure 的第三方 GPU 系统共用机架/供电/机械架构，风冷液冷双侧可部署（二代液冷 sidecar），与 Azure 控制面原生集成，固件升级和故障检测走无中断的 fleet 级管理工作流。</li>
+<li>软件栈三级抽象：PyTorch 直接移植 → Triton 编译器快速生成 kernel → NPL 低级语言显式控制数据搬运和 SRAM 摆放，逼近峰值利用率。全模拟器、profiler、量化验证套件让模型团队在流片前就能优化。</li>
+</ul>
+<h2 id="article-section-12">四、成绩单与三个判断</h2>
+<h3 id="article-section-13">4.1 微软交出的成绩单</h3>
+<p>以下数字全部来自微软自己，尚无独立第三方数据：</p>
+<ul>
+<li>30% perf/$ 优于自家 fleet 最新一代硬件</li>
+<li>两层 scale-up 域 6,144 加速器，2.8TB/s 双向带宽/卡</li>
+<li>Hot Chips 26 实测：6,143 个 GEMM 计算形状逼近 roofline；attention 有效峰值 1.65 PFLOPS；BF16 AllReduce 近 1.3TB/s，All2All 峰值 655GB/s</li>
+<li>40% 同机架功率下的 token 生成增益（MAI-Thinking-1 对比 fleet 内其他领先加速器，8 月深度文口径）</li>
+<li>首硅到首机架部署时间 &lt;同类项目一半</li>
+<li>已部署 US Central（Des Moines），US West 3（Phoenix）次之；服务 GPT-5.2、Foundry、M365 Copilot，Superintelligence 团队用于合成数据与 RL</li>
+</ul>
+<h3 id="article-section-14">4.2 判断一：推理专用架构成为云厂的分水岭</h3>
+<p>专用推理芯片不是新事物，AWS Inferentia 在这轮 AI 浪潮之前就证明过这个品类。Maia 200 的差异在深度。训推分兵这条线，我们在云自研芯片系列里跟踪过；Maia 200 把它推到了全栈形态：精度体系、内存层级、网络拓扑、软件栈全部按推理负载的约束方程重新求解。「训练芯片顺带跑推理」的路径，没有一层能拿到同等收益。yield imperative 宣言随后跟上，把这套方法论升格为行业命题。分水岭可以量化：微软口径下全栈重设计的收益是 30% perf/$（1.3 倍，对照组为自家 fleet 最新一代硬件）；下一代谁家的推理芯片还停留在训练架构的改良，谁就在这个指标上系统性落后。</p>
+<h3 id="article-section-15">4.3 判断二：以太网 scale-up 对专有 fabric 的替代之争进入实质阶段</h3>
+<p>ATL 的选择有明确的路线含义：跑在标准以太网上、拥抱商用交换机生态，同时把智能下沉到端点（片上 NIC+传输层）。这与 Meta 用 RoCE 按丢包设计、超以太网联盟（UEC）的推进是同一股潮流的三个侧面：scale-up 域正在从各家的专有 fabric（NVLink、ICI 等）向「以太网承载+端点智能」开放路线漂移。FCQ+交换层的两层拓扑给出了这条路线目前最完整的推理规模参照系（6,144 卡域）。胜负未定，但微软已经把「按训练标准建推理网络」钉在了过度工程的位置上。</p>
+<h3 id="article-section-16">4.4 判断三：良率叙事还缺第三方数据，三个节点可以检验</h3>
+<p>先交代数据出处：30% perf/$、3,400×、3× Trainium 3 全部来自微软，尚无独立第三方数据。「yield imperative」目前是叙事，还不是经过验证的度量体系。但叙事先于完整验证，在行业史上并不罕见。后续有三个可检验的节点：①在 Maia 200 上运行 GPT-5.2 级模型的公开性价比数据（MLPerf Inference 或等价基准）；②US West 3 部署后的 fleet 级利用率披露；③其他云厂是否跟进「良率」口径的披露方式：跟进即承认，沉默即分歧。</p>
+<h3 id="article-section-17">4.5 尾注：Maia 300 已经在路上</h3>
+<p>The Information 8 月 10 日报道（Reuters 等多家转引，信源匿名）：微软计划今秋、最早 9 月发布下一代 Maia 300，正与台积电商谈 2027 年交付超 30 万颗的产能，最终目标超 100 万颗；Nadella 在 Q4 FY26 财报电话会上重申 Maia 200 的 30% perf/$，并称正扩展支持 OpenAI 与 MAI 模型。供应链侧，J.P. Morgan 分析师预计 N3 与 CoWoS 封装产能紧张将持续到 2027 年，直接影响 Maia 300 爬坡；300 的制程与封装尚无公开确认。同一报道也提醒：Maia 200 曾因早期测试未达内部目标延期，目前只部署在少量数据中心。这给判断三的观察点加上了时间表：Maia 300 若在 9 月亮相，新口径是延续「良率」叙事还是换目标函数，两个季度内见分晓。</p>
+<h2 id="article-section-18">总结与判断</h2>
+<p>微软 2026 年的两份材料互为表里：1 月的 Maia 200 是证据，9 月的 yield imperative 是方法论提炼。核心变化是设计目标函数的更换，从峰值性能到每美元、每瓦特的有用 token 产出，并贯穿精度、内存、网络、系统、软件五层。</p>
+<p>宣言的终点也不止于 token：「token 和智能不是终点；我们的产出，会成为他人工作的投入。」在 Borkar 的叙事里，效率最终连着可及性，「在规模上，可及性取决于效率」，而当「每个人、每家公司都能获得智能、在它之上创造自己的价值，那就是全良率（full yield）」。她的收束句值得全文引用：「我们会继续建产能，因为世界需要它。但我们衡量进步的决定性标准必须是产出什么：不只是芯片或 token，而是转化为赋能、机会与人类成就的有用智能。这就是 yield imperative，也是我们整个行业必须共同承担的工作。」</p>
+<p>归结成一句：这颗芯片和这篇宣言合起来，把「按推理负载的约束方程全栈重新求解」变成了可检验的工程命题。它成立到什么程度，取决于三个可验证节点在未来两个季度交出的数据。</p>
+<p>后续重点关注：MLPerf 或等价基准中 Maia 200 的第三方成绩、US West 3 部署进度、以及 OpenAI/Anthropic 等大客户是否公开背书该口径。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于微软 Azure 官方博客 Rani Borkar《The Yield Imperative》（2026-09-01）、微软 Azure 基础设施博客 Maia 200 发布与架构材料（2026-01-26、2026-08-26）及 Hot Chips 26 报告材料撰写，文中性能与经济性数字均为微软口径，尚未经独立第三方验证。不构成投资建议。文中数据截至 2026 年 9 月 9 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/maia200-yield-imperative/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/maia200-yield-imperative/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构》，Locsic，2026-09-09，https://locsic.com/zh/thinking/maia200-yield-imperative/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《微软把「良率」搬进了 AI 基础设施：Maia 200 与良率定义架构》，Locsic，2026-09-09，https://locsic.com/zh/thinking/maia200-yield-imperative/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/glm-inference-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-09-19">2026-09-19</time><span>27 分钟阅读</span></span>
+                <strong>模型优化系统，系统运行模型：GLM 的十万卡推理基建是如何建成的</strong>
+                <em>十万卡国产集群、两周承载全量生产流量、端到端性能约 3 倍——拆解 GLM 推理基建的地基工程、反馈工程与工程循环，以及 3 倍效率如何变成 1/40 价格。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/memory-architecture-efficiency-limit/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>50 分钟阅读</span></span>
+                <strong>模型记忆架构的效率极限：从 MLA 到 CSA+HCA</strong>
+                <em>以 V4 Flash/Pro 架构选择为锚点，先理解唐杰团队记忆综述的三轴分类框架，再用生产数据检验其预测力。V4 放弃 MLA、KDA 和 Gated DeltaNet 进入生产级。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 分钟阅读</span></span>
+                <strong>当 SSD 变成内存：AI 推理正在重写存储层级</strong>
+                <em>2026 年上半年，三个事实摆在一起看，矛盾尖锐得很难忽视。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/matryoshka-meta-dcn-compiler/"><span>上一篇</span><strong>从设计图到十万卡：Meta 网络编译器 Matryoshka</strong></a><a href="/zh/thinking/rdmatracer-ebpf-ai-cluster-observability/"><span>下一篇</span><strong>AI 集群可观测性系列：Meta RDMATracer 拆解，用 13 个 eBPF 探针补上内核盲区</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">Maia 200</span><span class="tag">Microsoft</span><span class="tag">inference</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、推理经济学换掉了设计目标函数</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 需求端的结构变化：3,400 倍</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 供给端的跑步机停了</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 方法论：约束不在它出现的那一层解决</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>二、宣言的三个案例：内存、网络、电力</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>三、Maia 200：从 token 产出反推架构</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>3.0 先看全貌：从一颗芯片到 6,144 卡推理域</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 精度：FP4 优先的 datapath</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 内存与数据搬运：两级 SRAM 和三层 DMA</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 网络：FCQ + ATL，对 all-switched fabric 的正面反驳</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3.4 系统与软件：部署速度也是良率</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>四、成绩单与三个判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.1 微软交出的成绩单</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4.2 判断一：推理专用架构成为云厂的分水岭</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.3 判断二：以太网 scale-up 对专有 fabric 的替代之争进入实质阶段</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>4.4 判断三：良率叙事还缺第三方数据，三个节点可以检验</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>4.5 尾注：Maia 300 已经在路上</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>总结与判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-09</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

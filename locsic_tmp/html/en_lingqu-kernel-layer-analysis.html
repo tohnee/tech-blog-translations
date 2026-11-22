@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer — Locsic</title>
+  <meta name="description" content="Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer — Locsic" />
+  <meta property="og:description" content="Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/lingqu-kernel-layer-analysis/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="华为" />
+  <meta property="article:tag" content="灵衢" />
+  <meta property="article:tag" content="超节点" />
+  <meta property="article:tag" content="内核" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer — Locsic" />
+  <meta name="twitter:description" content="Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/lingqu-kernel-layer-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/lingqu-kernel-layer-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/lingqu-kernel-layer-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/lingqu-kernel-layer-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/lingqu-kernel-layer-analysis/"},"headline":"Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer","description":"Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and…","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI基础设施, 华为, 灵衢, 超节点, 内核, NVIDIA, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://atomgit.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/lingqu-kernel-layer-analysis/","datePublished":"2026-06-08T08:01:18.302Z","dateModified":"2026-06-08T12:35:32.389Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer","item":"https://locsic.com/thinking/lingqu-kernel-layer-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/lingqu-kernel-layer-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/lingqu-kernel-layer-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/lingqu-kernel-layer-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer</h1>
+        <p class="detail-summary js-detail-summary">Lingqu (UnifiedBus) super-nodes require systemic changes to the Linux kernel: a new bus type, cross-node address translation, unified memory management, and URMA communication primitives. This article dissects the kernel layer module by module, compares it with NVIDIA&#039;s stitching approach, and reverse-engineers 32 functional requirements.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-08</span><span>Thinking</span><span>34 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="08fdb8ba50ae88be9df95e759a58012e0869281da52c4b681dfa0022ffd34340"><blockquote>
+<p>Part 1 · Lingqu Software Deep Dive Series</p>
+</blockquote>
+<p>The kernel software stack for the Lingqu (UnifiedBus) super-node must answer a hard question: <strong>Are 8,192 cards, 128 cabinets, and optical interconnects spanning over a hundred meters "one machine" or "128 machines" in the eyes of the Linux kernel?</strong></p>
+<p>If the super-node is one machine, Linux needs a brand-new bus type, a driver for cross-node address translation hardware, and memory management that goes beyond NUMA—none of which existing kernel subsystems can provide. If it's 128 machines, you just need a faster network and standard RDMA for the software.</p>
+<p>Lingqu chose the former. It must implant thesis-level changes into the Linux kernel: the <code>ub_bus_type</code> bus, the UMMU address translation driver, cross-node memory borrowing/sharing, and URMA communication primitives. The prerequisite for doing this is a fully self-developed interconnect hardware stack—physical layer (112G/224G SerDes), protocol stack (10-part specification), and chips (UB Switch, UMMU, UDMA) are all self-developed. In the 2026 data center interconnect landscape, only two companies cover the full stack from physical layer to software: NVIDIA (NVLink+NVSwitch+IB) and Huawei (Lingqu UB).</p>
+<p>NVIDIA takes a "multi-layer protocol splicing" approach—NVLink handles intra-node, PCIe handles devices, IB handles inter-node, and GPUDirect handles storage. Four sets of drivers piece together the complete path, with CUDA unifying the upper-layer API. Lingqu takes a "single-protocol convergence" approach—all interconnects use the UB protocol, and one set of drivers covers the entire path. <strong>The cost of splicing is complexity; the cost of convergence is lock-in.</strong></p>
+<p>This article focuses on the kernel layer: deployment design → UB OS Component module-by-module anatomy → NVIDIA comparison → capability boundary analysis. The next two articles will analyze the service layer and the cloudification layer.</p>
+<hr />
+<h2 id="article-section-1">1. Deployment Design: Two Paths, One ISO</h2>
+<h3 id="article-section-2">1.1 General-Purpose Compute Super-Node (Kunpeng 950 SuperPoD)</h3>
+<p><strong>Hardware installation.</strong> UB Switch and optical module physical connections.</p>
+<p><strong>OS installation.</strong> Standard openEuler ISO. Design decision: <strong>general-purpose servers and super-nodes share the same ISO.</strong> For general-purpose servers, installation is complete. For super-nodes, the UB OS Component is patched on top—UBMM driver, 7 types of UBPU drivers (NPU/DPU/SSU/UDMA/UMMU/UNIC), userspace toolchain <code>ubctl</code>, Lingqu network configuration (topology discovery, routing table initialization), and UBM boot.</p>
+<p><strong>On-demand service deployment.</strong> UBS Engine (control plane core), and on-demand UBS Mem/Comm/IO/Virt.</p>
+<p>The engineering intent of sharing the ISO is clear: general-purpose servers and super-nodes can coexist in the same data center, and operations doesn't need to maintain two OS images. But the "extra patch" conceals the actual scale—UB OS Component is a systematic extension of the kernel bus model, memory management subsystem, and communication stack, not just installing a few <code>.ko</code> files. During a major kernel version upgrade (openEuler 24.03 → next LTS), the regression testing scope for UB OS Component adaptation is far larger than an ordinary driver update. <strong>Sharing the ISO reduces initial deployment risk, but does not reduce long-term maintenance complexity.</strong></p>
+<h3 id="article-section-3">1.2 AI Compute Super-Node (Atlas 950 SuperPoD)</h3>
+<p>Higher factory pre-installation: UBM and PodManager are built into standalone chips at the factory; Atlas 850/850E have Lingqu bus devices pre-installed. Users don't install UB Switches and optical modules themselves.</p>
+<p>OS is similarly openEuler ISO, with additional deployment of Lingqu data plane and development plane components + UBS Engine.</p>
+<p><strong>DeviceOS firmware-OS separation.</strong> NPU firmware (DeviceOS) includes its own Lingqu drivers; HostOS only installs userspace services and development toolchains. NPU firmware upgrades are independent of HostOS upgrades.</p>
+<p>The cost is a <strong>three-layer version matrix</strong>:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Content</th>
+<th>Upgrade Frequency</th>
+<th>Transparency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DeviceOS firmware</td>
+<td>UB OS Component inside NPU</td>
+<td>Follows NPU driver version</td>
+<td>Least transparent</td>
+</tr>
+<tr>
+<td>UBM firmware</td>
+<td>Topology manager on standalone chip</td>
+<td>Follows hardware firmware cycle</td>
+<td>Upgrade/rollback not disclosed</td>
+</tr>
+<tr>
+<td>HostOS software</td>
+<td>Userspace services + development toolchain</td>
+<td>Follows openEuler version</td>
+<td>Most transparent</td>
+</tr>
+</tbody>
+</table></div>
+<p>Can the three layers be upgraded independently? Who tests cross-version compatibility? What happens when a DeviceOS upgrade introduces a new UB protocol feature that the UBM firmware doesn't support? What if the HostOS UBS Engine version doesn't match? <strong>The cost of Lingqu turning 128 cabinets into "one machine" is that this "machine" has three independently evolving firmware/software layers, and the complexity of the version compatibility matrix is O(n³).</strong></p>
+<h3 id="article-section-4">1.3 Hidden Costs of Deployment</h3>
+<ol>
+<li><strong>Topology planning.</strong> 160 cabinets, full optical interconnect between cabinets. Topology structure directly affects communication performance. The communication pattern of 8,192-card AllReduce determines the optimal topology—fat trees favor all-to-all, mesh favors neighbor communication. Which topologies does the Lingqu UB Switch support? Is routing programmable? No details available.</li>
+<li><strong>UBM convergence scale.</strong> Topology discovery and routing convergence speed for 8,192 UBPUs—zero public data.</li>
+<li><strong>Leader election latency.</strong> UBS Engine provides N-1 fault tolerance. How long does leader election take? This directly impacts operations SLA.</li>
+<li><strong>Fault isolation granularity.</strong> When one UBPU fails, does UBM isolate the single device or the entire cabinet? Single-device isolation → how many routing table entries are affected by the update? Cabinet-level isolation → how much compute capacity is lost?</li>
+</ol>
+<hr />
+<h2 id="article-section-5">2. UB OS Component: Implanting Super-Nodes into the Linux Kernel</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Kernel Subsystem Extended</th>
+<th>Core Capability</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Device Mgmt</td>
+<td>bus/device/driver model</td>
+<td><code>ub_bus_type</code>, UBPU device discovery and hot-plug</td>
+</tr>
+<tr>
+<td>Memory Mgmt</td>
+<td>NUMA/DMA/SVA</td>
+<td>Cross-node memory borrowing and sharing, UMMU address translation</td>
+</tr>
+<tr>
+<td>Communication</td>
+<td>— (new middleware)</td>
+<td>URMA communication primitives (load/store/dma/rpc)</td>
+</tr>
+<tr>
+<td>Virtualization</td>
+<td>KVM/vfio</td>
+<td>UB device passthrough to VMs, super VMs</td>
+</tr>
+<tr>
+<td>UBM (firmware)</td>
+<td>— (standalone chip)</td>
+<td>Topology discovery, routing, fault isolation</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-6">2.1 Device Mgmt: <code>ub_bus_type</code></h3>
+<p>The Linux device driver model is a three-layer <code>bus_type → device → driver</code> structure. PCIe has <code>pci_bus_type</code>, USB has <code>usb_bus_type</code>. CXL doesn't have an independent bus type—it layers CXL.mem/CXL.cache on top of PCIe enumeration. Lingqu directly adds a new <code>ub_bus_type</code>.</p>
+<p>Two design philosophies: CXL takes the incremental route (physical layer is PCIe, reuses PCIe enumeration, layers memory semantics on top). The benefit is upstream Linux acceptance—the kernel has been gradually merging CXL subsystem since 5.12, and by 6.13 it's quite complete. Lingqu takes the restructuring route (physical layer is not PCIe, directly defines an independent bus). The architecture is clean, but the cost is <strong>it will never get into Linux upstream</strong>.</p>
+<p><strong>Upstreaming is impossible.</strong> Kernel merge criteria: multi-vendor, multi-product, general value. <code>drivers/accel/</code> was accepted because Intel, AMD, and Apple all have hardware. <code>ub_bus_type</code> only has Huawei hardware, and Lingqu hardware isn't sold retail (only shipped with Atlas systems). Third parties can't test or contribute.</p>
+<p>Consequences:</p>
+<ul>
+<li>Kernel components will always live in an openEuler fork, maintained solely by Huawei</li>
+<li>Merge conflicts during major kernel version upgrades are Huawei's problem alone</li>
+<li>The window between CVE publication and fix in the openEuler fork depends on Huawei's response speed</li>
+<li>Could CXL subsystem updates conflict with <code>ub_bus_type</code> memory management code?</li>
+</ul>
+<p><strong>The openEuler fork is the hidden tax of the Lingqu kernel layer.</strong> NVIDIA's closed-source drivers also have maintenance costs, but they run on the standard kernel without needing a fork. Lingqu chose the fork.</p>
+<p><strong>UBPU peer model.</strong> All devices on the Lingqu bus are called UBPU—CPU, NPU, DPU, SSU all have equal status. Any UBPU can initiate communication, access other UBPU's memory, and borrow resources. The peer model has no single bottleneck point (unlike PCIe's root complex), but routing table scale is O(n²)—a fully connected routing table for 8,192 UBPUs would exceed 67 million entries. Lingqu uses a switching topology rather than full interconnection, aggregating routing tables by destination NodeID to around 8,192 entries, but multi-path routing (ECMP) multiplies this further.</p>
+<p>Kernel-mode drivers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Driver</th>
+<th>Managed Object</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>UBMM driver</td>
+<td>UB Memory Manager configuration</td>
+</tr>
+<tr>
+<td>NPU driver</td>
+<td>NPU accelerator</td>
+</tr>
+<tr>
+<td>DPU driver</td>
+<td>Data processing unit</td>
+</tr>
+<tr>
+<td>SSU driver</td>
+<td>Storage service unit</td>
+</tr>
+<tr>
+<td>UDMA driver</td>
+<td>UB DMA engine (cross-node data transfer)</td>
+</tr>
+<tr>
+<td>UMMU driver</td>
+<td>UB MMU (address translation)</td>
+</tr>
+<tr>
+<td>UNIC driver</td>
+<td>UB network interface</td>
+</tr>
+</tbody>
+</table></div>
+<p>The userspace <code>ubctl</code> is analogous to <code>lspci</code>—device discovery, hot-plug, topology queries, configuration management.</p>
+<h3 id="article-section-7">2.2 Memory Mgmt: Cross-Node Unified Addressing</h3>
+<p>This is the most technically dense module in the kernel layer. Standard Linux <code>struct page</code> corresponds to local physical memory. NUMA extends this to multiple sockets but stops at a single chassis. Lingqu wants remote NPU's HBM to become part of the local NUMA topology.</p>
+<h4>UMMU: Cross-Node Address Translation</h4>
+<p>The UMMU hardware unit translates cross-node addresses. Workflow:</p>
+<ol>
+<li>CPU load/store accesses a virtual address</li>
+<li>Local MMU translates to physical address</li>
+<li>Physical address falls within the Lingqu address space → UMMU takes over</li>
+<li>Translates to <code>{NodeID, UASID, VA}</code></li>
+<li>Bus routes to the target node</li>
+<li>Target node executes the operation and returns data</li>
+</ol>
+<p>The entire process occurs without OS involvement. The application cannot distinguish between remote and local access—only the latency differs.</p>
+<p>The <code>{NodeID, UASID, VA}</code> three-layer structure naturally supports multi-address-space isolation. UASID is similar to x86 PCID but extended across nodes. <strong>The address translation table scale of 8,192 UBPU × N concurrent UASIDs</strong>—UMMU's TLB capacity and miss penalty are key performance parameters, not publicly disclosed.</p>
+<p><strong>Latency benchmarks and capability boundaries.</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation</th>
+<th>Latency</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Local DDR (same NUMA)</td>
+<td>100-150ns</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>Cross-NUMA (same chassis)</td>
+<td>200-300ns</td>
+<td>x86 QPI/UPI</td>
+</tr>
+<tr>
+<td><strong>Lingqu cross-cabinet</strong></td>
+<td><strong>~400ns</strong></td>
+<td>OBMM measured</td>
+</tr>
+<tr>
+<td>RDMA Read (same DC)</td>
+<td>2-5μs</td>
+<td>RoCEv2/IB</td>
+</tr>
+<tr>
+<td>NVLink (same chassis)</td>
+<td>&lt;100ns</td>
+<td>NVLink 5.0</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Capability boundary analysis.</strong> Where 400ns sits: roughly twice as slow as cross-NUMA, 5-10x faster than RDMA, 4x slower than NVLink.</p>
+<p>Consider a specific scenario: 8,192-card AllReduce reduce-scatter, where each card fetches a chunk from each of the other 8,191 cards. Synchronous load: 400ns × 8,191 = 3.3ms. NVLink equivalent in same chassis: &lt;100ns × 8,191 = 0.8ms. A 4x gap.</p>
+<p>Lingqu's response: UDMA bulk transfer + URMA async DMA—multiple small loads merged into one large block transfer, amortizing the 400ns startup latency. Effective for large data blocks (1MB KV Cache, where 400ns is amortized to negligible by 128 GB/s bandwidth), but ineffective for fine-grained random access.</p>
+<p><strong>Conclusion: Lingqu's "single-machine semantics" is a simplification of the programming model, not an equivalence of physical performance.</strong> The hardware gives you a single-machine API, but 400ns tells you it's not actually a single machine. Performance-sensitive paths still need to be aware of data placement—hot data on local NUMA, warm data on cross-cabinet UB, cold data on remote storage.</p>
+<h4>Memory Borrow</h4>
+<p>Node A runs low on memory and temporarily borrows idle HBM/DRAM from Node B. Borrowed memory is mapped as local <code>NUMA.remote</code> through UMMU. Completely transparent to applications and memory allocators.</p>
+<p>OBMM management policies: trigger threshold, borrowing ratio, reclamation timing. Measured: optimal borrowing ratio is approximately 25%, with performance loss &lt;5%.</p>
+<p><strong>Why 25%?</strong> Analysis: borrowed remote memory is 400ns, local DDR is 100-150ns. Under a uniform distribution assumption (most applications aren't uniform, but this gives an upper bound), borrowing 25% means 25% of accesses hit 400ns and 75% hit 100-150ns. Weighted average ≈ 0.25 × 400 + 0.75 × 125 = 194ns, 55% slower than pure local 125ns. But real applications have locality (hot data tends to stay local), so actual loss is &lt;5%. <strong>25% is not a hard limit; it's an empirical optimum under a locality assumption.</strong> Applications with poor locality (large-scale graph computation random walks) should use a lower ratio.</p>
+<p>Borrowing is exclusive—the borrower has full data ownership. No multiple writers → no need for cache coherence → cacheable. <strong>The CC problem is confined to the sharing scenario; borrowing sidesteps it entirely.</strong> Simpler hardware (no cross-cabinet cache coherence circuitry needed), but borrowing is only suitable for exclusive use.</p>
+<h4>Memory Share</h4>
+<p>Multiple nodes access the same data (shared weights, distributed inference KV Cache). <code>set_ownership</code> controls write access: at any time, only one owner can write; all others are read-only. Write ownership transfer occurs through a software protocol.</p>
+<p><strong>Lingqu does not have cross-node hardware cache coherence.</strong> This is a deliberate choice. Hardware CC across 128 cabinets:</p>
+<ul>
+<li>Snoop filter scale: snoop state tracking for 128 nodes × tens of TB of memory—storage and query latency are uncontrollable</li>
+<li>Coherence traffic: every write broadcasts invalidation to all nodes that might cache that line, bandwidth grows quadratically with node count</li>
+<li>Unpredictable latency: invalidation ack depends on the slowest node</li>
+</ul>
+<p>Lingqu chose <strong>software coherence + hardware transparent access</strong>. The cost: owner switching is not an atomic operation. When two nodes alternately write to the same memory region at high frequency (training gradient accumulation), <code>set_ownership</code> round-trips become a bottleneck.</p>
+<p><strong>Capability boundary: Lingqu shared memory is suitable for low-frequency-write, high-frequency-read patterns (inference: one node writes KV Cache, multiple nodes read), not for high-frequency-write, high-frequency-read patterns (training: multiple nodes alternately write gradients).</strong> Inference is the primary target for Lingqu super-nodes, so this tradeoff is reasonable.</p>
+<h4>Comparison with CXL Type 3: Different Problem Domains</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>CXL Type 3</th>
+<th>Lingqu UBM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Physical range</td>
+<td>PCIe link (1-2m)</td>
+<td>Lingqu bus (cross-cabinet, &gt;100m)</td>
+</tr>
+<tr>
+<td>Device types</td>
+<td>CXL memory expanders (homogeneous)</td>
+<td>CPU/NPU/DPU/SSU (heterogeneous)</td>
+</tr>
+<tr>
+<td>Coherence</td>
+<td>CXL.cache (hardware CC)</td>
+<td>Software ownership management</td>
+</tr>
+<tr>
+<td>Programming model</td>
+<td>Must be aware of CXL memory type</td>
+<td>Unified NUMA node, transparent</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>PCI-SIG standard, multi-vendor</td>
+<td>Huawei-exclusive</td>
+</tr>
+</tbody>
+</table></div>
+<p>CXL hardware CC is feasible within PCIe link distances. Lingqu放弃ed hardware CC because the physical range differs by two orders of magnitude.</p>
+<h4>HMM / ZONE_DEVICE Limits</h4>
+<p>Linux HMM provides <code>struct page</code> for device memory through <code>ZONE_DEVICE</code> + <code>DEVICE_PRIVATE</code>, with <code>hmm_range_fault()</code> handling CPU access page faults to device memory. This is the foundation of NVIDIA/AMD's Unified Memory implementations.</p>
+<p>HMM's scope is a single machine. Cross-node extension requires: new page table entry types, new migration paths, new coherence models. Technically feasible, but requires multi-vendor collaboration—3-5 years, and no one is currently pushing it. <strong>HMM is the closest open-source counterpart to Lingqu UBM, and the single-machine ceiling is a wall it cannot cross.</strong></p>
+<h3 id="article-section-8">2.3 Communication: URMA Communication Foundation</h3>
+<p>UMDK provides three types of primitives: URMA (RDMA analogy), RPC (gRPC analogy), and Message (MPI analogy).</p>
+<p>URMA has three modes: synchronous load/store (pointer operations), async DMA (UDMA engine), and message passing.</p>
+<p>URMA vs RDMA physical path: RDMA goes through NIC→switch→NIC, with IP/UDP encapsulation. URMA goes through UDMA→UB Switch→UDMA, with no network protocol stack. Removing IP/UDP encapsulation and NIC protocol stack drops latency from microsecond-scale to hundred-nanosecond-scale.</p>
+<p><strong>Compatibility layers.</strong> URMA only runs on Lingqu hardware. RoUB wraps it as a libibverbs-compatible interface. Socket over UB wraps it as standard socket.</p>
+<p><strong>Analysis of the three-tier adaptation path assumptions.</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Adaptation Level</th>
+<th>Benefit</th>
+<th>Source</th>
+<th>Implicit Assumption</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Zero modification</td>
+<td>~10%</td>
+<td>Faster underlying transport</td>
+<td>Bottleneck is data transfer, not compute</td>
+</tr>
+<tr>
+<td>SDK adaptation</td>
+<td>~30%</td>
+<td>Remove verbs layer</td>
+<td>Worth modifying code for 30%</td>
+</tr>
+<tr>
+<td>Deep refactoring</td>
+<td>50%+</td>
+<td>Explicit transfer → pointer operations</td>
+<td>Architecture suits pointer operations</td>
+</tr>
+</tbody>
+</table></div>
+<p>10% zero modification: Going through RoUB still passes through the verbs API. The verbs layer overhead hasn't disappeared; only the underlying transport changed from IB to Lingqu. If the application bottleneck is compute rather than communication, the benefit approaches zero.</p>
+<p>30% SDK adaptation: <code>xcopy(gva)</code> replaces <code>ibv_post_send</code> + <code>ibv_reg_mr</code> + <code>ibv_poll_cq</code>, eliminating MR registration, CQ polling, and work request construction. The benefit depends on the communication ratio.</p>
+<p>50%+ deep refactoring: Under unified addressing, explicit send/receive is replaced with direct pointer operations. This is an architectural-level change with a high ceiling on benefits but also the highest cost.</p>
+<p><strong>Cold start.</strong> 10% from zero modification isn't enough to drive migration—users with adequate IB have no motivation. The URMA API is much simpler than verbs, but the distance between "simpler" and "worth rewriting" is significant.</p>
+<h3 id="article-section-9">2.4 Virtualization: vfio + UMMU Coordination</h3>
+<p>KVM + vfio extensions. UB device passthrough to VMs: NPU passthrough, VM memory spanning multiple physical nodes ("super VM"), container live migration from 100ms → 50ms.</p>
+<p><strong>Challenge of vfio + UMMU coordination.</strong> Standard vfio maps device DMA addresses to Guest physical addresses through IOMMU. Lingqu device DMA addresses are in the UB address space <code>{NodeID, UASID, VA}</code>—not standard physical addresses. The vfio IOMMU mapping needs to be extended to UMMU format: either by adding a <code>vfio_iommu_ub</code> type that modifies vfio core code, or by wrapping through vfio platform.</p>
+<p>The core issue: <strong>Guest physical address space includes remote node memory.</strong> Standard vfio only handles local IOMMU. Lingqu's vfio extension needs to handle both local IOMMU and cross-node UMMU simultaneously. During VM live migration, not only local memory pages but also UMMU mapping relationships must be migrated. These implementation details are not publicly disclosed.</p>
+<h3 id="article-section-10">2.5 UBM: Bus Manager on a Standalone Chip</h3>
+<p>UBM firmware is deployed on a standalone chip: topology discovery and maintenance, routing configuration updates, fault detection with physical isolation, and operations monitoring. HostOS crashes don't affect bus topology.</p>
+<p><strong>UBM scale limit analysis.</strong> Topology management for 8,192 UBPUs:</p>
+<ul>
+<li><strong>Routing table scale.</strong> Full interconnection: 8,192 × 8,191 / 2 ≈ 33.5 million entries. Switching topology aggregates by destination NodeID to ~8,192 entries, with multi-path ECMP multiplying further.</li>
+<li><strong>Fault detection.</strong> Heartbeat probing for 8,192 UBPUs at ~50μs per probe (UB bus round-trip), single round ~409ms. With processing overhead, sub-second is reasonable.</li>
+<li><strong>Fault isolation granularity.</strong> Single-device isolation → routing table update; cabinet-level isolation → loss of 64 cards (assuming 64 cards per cabinet).</li>
+</ul>
+<p><strong>Inference: thousand-card topology converges in seconds; 8,192 cards may take tens of seconds.</strong> Initialization and fault recovery are not within millisecond-level SLA. Training workloads (which can tolerate brief pauses) may be OK; online inference (sub-second failover) depends on the UBS Engine failover design.</p>
+<hr />
+<h2 id="article-section-11">3. Kernel Route Comparison: Lingqu vs NVIDIA</h2>
+<h3 id="article-section-12">Interconnect Architecture</h3>
+<p>NVIDIA: multi-layer protocol splicing. NVLink (GPU-GPU, closed-source) + PCIe/Grace C2C + IB/Spectrum-X + GPUDirect Storage. Four sets of drivers, CUDA unifies the upper layer.</p>
+<p>Lingqu: single-protocol convergence. All interconnects use UB, <code>ub_bus_type</code> + UMMU + URMA in one driver set.</p>
+<h3 id="article-section-13">Memory Semantics</h3>
+<p>NVIDIA ICMSP (CES 2026): three-tier KV cache. HBM (~100ns, ~$20/GB) → DRAM (~150ns, ~$3/GB) → NVMe SSD (~10μs, ~$0.3/GB). BlueField-4 DPU handles inter-tier transfer and prefetching. <strong>Storage semantics</strong>—runtime manages which tier data resides on.</p>
+<p>Lingqu MemFabric: global virtual address space. <strong>Memory semantics</strong>—load instructions reach remote NPU HBM directly; hardware/OS decides data placement.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>ICMSP (Storage Semantics)</th>
+<th>MemFabric (Memory Semantics)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Data placement management</td>
+<td>Runtime explicit</td>
+<td>Hardware/OS implicit</td>
+</tr>
+<tr>
+<td>Hotness matching</td>
+<td>Naturally tiered</td>
+<td>Relies on page migration</td>
+</tr>
+<tr>
+<td>Programming complexity</td>
+<td>High</td>
+<td>Low</td>
+</tr>
+<tr>
+<td>Suitable scenario</td>
+<td>Predictable hotness (inference)</td>
+<td>Unpredictable hotness (general-purpose)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Boundary.</strong> In inference, KV Cache hotness is predictable—prefill tokens are hot, historical tokens have decreasing temperature. Storage semantics can precisely match cost/latency for each tier. Memory semantics relies on page migration—if migration granularity is too coarse (4KB pages) or trigger latency is too high, hot data may land on slow storage. Whether Lingqu's UCM (analyzed in the next article) adds an explicit management layer akin to storage semantics on top of memory semantics is worth tracking.</p>
+<hr />
+<h2 id="article-section-14">4. Overall Capability Boundary Assessment</h2>
+<p><strong>Irreplaceable: UB bus driver + UBM memory management.</strong> Direct dependency on Lingqu hardware. The closest open-source counterpart is the Linux CXL subsystem, but the physical and semantic scope is not on the same level. An equivalent solution would take 150-200 person-months, assuming you have your own interconnect hardware.</p>
+<p><strong>Approximable: URMA → UCX.</strong> Equivalent programming interface, but goes over the network (microsecond-scale) vs. over the bus (hundred-nanosecond-scale). When hundred-nanosecond latency isn't needed, UCX is perfectly usable.</p>
+<p><strong>Mature replacement: Virtualization → KVM/vfio/CRIU.</strong> Lingqu's acceleration comes from UB shared memory (100ms→50ms); standard 100ms is sufficient for most workloads.</p>
+<p><strong>Core judgment: the irreplaceability of the Lingqu kernel layer lies not in software, but in hardware.</strong> The value of UB drivers and UBM comes from the unique capabilities of the Lingqu physical interconnect—cross-cabinet unified addressing, hundred-nanosecond latency, and heterogeneous device peer access. Open-sourcing the code without opening the hardware ecosystem is like publishing blueprints without selling building materials.</p>
+<p>The degree of openness itself is worth examining. The Lingqu kernel layer is open-sourced in openEuler, significantly more open than NVIDIA's closed-source drivers. But the UBS Core repository has only 24 commits, all from Huawei. Without third-party Lingqu hardware, no one can test or contribute. <strong>The code is open-sourced, but no community has been built.</strong></p>
+<hr />
+<h2 id="article-section-15">5. Signals Worth Tracking</h2>
+<p><strong>1. UBS Core community activity.</strong> 24 commits, all from Huawei. The inflection point would be a third-party chip vendor submitting a UBPU driver—even just one for a DPU.</p>
+<p><strong>2. Lingqu 2.0.1 specification adoption.</strong> The May 2026 refined edition (based on 30,000+ enterprise feedback) detailed 112G/224G SerDes parameters. Is any third party building chips based on it?</p>
+<p><strong>3. Linux kernel heterogeneous memory upstream progress.</strong> CXL Type 3 continues advancing (significant update in 6.13), HMM matures under GPU vendor promotion. If upstream solves cross-node heterogeneous memory—no current direction visible—Lingqu's moat is weakened.</p>
+<p><strong>4. 8,192-card production validation data.</strong> UMMU latency distribution, memory borrowing stability, UBM topology convergence speed—zero public data. Architecture blueprints without production data have limited persuasiveness.</p>
+<p><strong>5. Boundaries of openFuyao's K8s integration.</strong> Kernel-layer value is ultimately exposed through K8s. openFuyao's UB memory pooling plugin can only run on Lingqu hardware, limiting its influence to the Huawei ecosystem. Whether it can provide a degraded but usable experience on standard K8s determines the influence boundary of Lingqu's kernel capabilities.</p>
+<h2 id="article-section-16">6. Reverse-Engineering from Analysis: What Should the Kernel Layer's Functional Specification Look Like?</h2>
+<p>The first five chapters analyzed what the Lingqu kernel layer does and where its capability boundaries lie. Now let's reverse the perspective: <strong>if we were writing a "super-node kernel software functional specification" from scratch, based on the preceding analysis, what functional requirements should it list? Which has Lingqu already implemented, and which are gaps revealed by our analysis?</strong></p>
+<p>This is not Lingqu's actual roadmap; it's a functional specification view derived from this article's analysis. Requirements are numbered with FR (Functional Requirement), organized by module.</p>
+<h3 id="article-section-17">6.1 Bus and Device Management</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-1</td>
+<td>Independent bus type (<code>ub_bus_type</code>), supporting heterogeneous UBPU peer discovery and hot-plug</td>
+<td>Single-protocol convergence design requirement</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-2</td>
+<td>Programmable routing tables: support fat tree / mesh / custom topologies, dynamic optimization by communication pattern</td>
+<td>§1.3 topology planning analysis—160-cabinet topology directly affects AllReduce performance</td>
+<td>❓ Not publicly disclosed whether programmable</td>
+</tr>
+<tr>
+<td>FR-3</td>
+<td>Routing table scale ceiling: 8,192 UBPU aggregated routing table + ECMP multi-path, total entries manageable</td>
+<td>§2.1 routing table O(n²) analysis—full interconnection at 67M entries is infeasible, switching topology aggregation is required</td>
+<td>❓ No data</td>
+</tr>
+<tr>
+<td>FR-4</td>
+<td><code>ubctl</code> topology visualization: display complete topology map of 8,192 UBPUs, routing paths, bottleneck links</td>
+<td>§1.3 operations needs topology awareness—fault localization across 160 cabinets can't rely on guessing</td>
+<td>✅ Basic functionality exists, visualization depth unknown</td>
+</tr>
+<tr>
+<td>FR-5</td>
+<td>Independent kernel module versioning, decoupled from openEuler kernel version</td>
+<td>§2.1 fork maintenance—UB OS Component regression testing shouldn't be tied to every openEuler minor version upgrade</td>
+<td>❌ Currently part of the openEuler fork</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FR-2 is the critical gap.</strong> Static topology means the optimal structure must be determined at deployment time and cannot be adjusted later based on workload. An 8,192-card cluster doesn't run a single workload—training and inference have completely different communication patterns. If Lingqu super-nodes are to serve both training and inference (time-sharing), programmable routing is a hard requirement.</p>
+<h3 id="article-section-18">6.2 Cross-Node Memory Management</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-6</td>
+<td>UMMU address translation: virtual address → <code>{NodeID, UASID, VA}</code>, hardware-completed</td>
+<td>Core capability of super-node = one machine</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-7</td>
+<td>UMMU TLB capacity configurable, miss penalty observable</td>
+<td>§2.2 8,192 UBPU × N UASID translation table scale—TLB miss could be a source of latency spikes</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-8</td>
+<td>Tunable memory borrowing policy: trigger threshold, borrowing ratio cap, reclamation timeout, locality detection</td>
+<td>§2.2 25% is empirical—applications with poor locality need lower ratios</td>
+<td>✅ OBMM framework exists, tunability degree unknown</td>
+</tr>
+<tr>
+<td>FR-9</td>
+<td>Precise NUMA distance annotation for borrowed memory (reflecting actual latency, not a fixed value)</td>
+<td>§2.2 remote HBM vs remote DRAM have different latencies—NUMA distance should differentiate</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-10</td>
+<td>Measurable shared memory owner switch latency, with switch count and wait time metrics</td>
+<td>§2.3 <code>set_ownership</code> software overhead is the bottleneck in training scenarios—must be observable for tuning</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-11</td>
+<td>Batch owner transfer for shared memory: transfer write ownership for multiple regions in a single call</td>
+<td>§2.3 gradient accumulation in training involves many regions with alternating writes—per-region <code>set_ownership</code> overhead accumulates</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-12</td>
+<td>Data placement awareness API: applications can query the physical location of a virtual address (local/cross-node/remote storage) and proactively trigger migration</td>
+<td>§2.2 "single-machine semantics is programming simplification, not performance equivalence"—performance-sensitive paths need placement awareness</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-13</td>
+<td>Cross-node memory cgroup limits: restrict the total remote memory a single container/process can borrow</td>
+<td>§2.2 multi-tenant scenario—one tenant cannot indefinitely borrow other nodes' memory</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FR-7 and FR-12 are the most important gaps.</strong> FR-7 determines UMMU debuggability—if TLB misses cause latency spikes, operations needs to know. FR-12 determines whether applications can implement a "hot data local, warm data remote" tiering strategy—without this API, application performance optimization is pure guesswork.</p>
+<p>FR-11 deserves separate mention. Lingqu shared memory's <code>set_ownership</code> is a single-operation call. A single gradient accumulation step in training may involve ownership switching for hundreds of memory regions. If each switch goes through a software protocol (request→confirm→effect), the latency of hundreds of serial switches is non-negligible. A batch transfer interface (transferring N regions in a single call) can compress N protocol round-trips into one. This isn't an optimization; it's a hard requirement for training scenarios.</p>
+<h3 id="article-section-19">6.3 Communication and Compatibility</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-14</td>
+<td>URMA three modes (synchronous load/store, async DMA, message passing)</td>
+<td>Communication foundation</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-15</td>
+<td>RoUB compatibility layer: libibverbs interface compatibility</td>
+<td>§2.3 zero-modification migration path</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-16</td>
+<td>Socket over UB compatibility layer</td>
+<td>§2.3 transparent TCP application acceleration</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-17</td>
+<td>Communication performance observability: per-URMA-operation latency distribution, bandwidth utilization, UDMA queue depth</td>
+<td>§2.3 three-tier adaptation path benefits need empirical validation—without observability, the 10%/30%/50% assumptions cannot be proven</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-18</td>
+<td>RDMA application compatibility certification matrix: which mainstream RDMA applications (NCCL/oneCCL/MPI) have been validated on RoUB</td>
+<td>§2.3 cold start problem—users need to know if existing applications can run directly</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-19</td>
+<td>URMA → UCX adaptation layer: enable UCX applications to run on Lingqu hardware</td>
+<td>§4 open-source alternative analysis—UCX is the closest cross-platform communication framework</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FR-17 and FR-18 are the lifelines for cold start.</strong> Lingqu ecosystem cold start depends on user migration. The prerequisite for user migration is: knowing whether existing applications can run (FR-18) and how much faster they'll be (FR-17). Without these two data points, the 10% zero-modification benefit is just a paper number.</p>
+<h3 id="article-section-20">6.4 Virtualization</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-20</td>
+<td>UB device vfio passthrough, supporting NPU/DPU passthrough to VMs</td>
+<td>§2.4 compliance scenarios</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-21</td>
+<td>Cross-node VM memory mapping + live migration</td>
+<td>§2.4 "super VM"</td>
+<td>✅ 100ms→50ms</td>
+</tr>
+<tr>
+<td>FR-22</td>
+<td>Independent vfio UMMU mapping type (<code>vfio_iommu_ub</code>), without modifying vfio core code</td>
+<td>§2.4 vfio+UMMU coordination—modifying vfio core increases upstream compatibility risk</td>
+<td>❓ Implementation approach not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-23</td>
+<td>Super VM memory limits: restrict the total cross-node memory a single VM can use</td>
+<td>§6.2 multi-tenancy—one VM cannot consume an entire super-node's memory</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-21">6.5 Bus Management (UBM)</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-24</td>
+<td>Topology discovery and routing configuration</td>
+<td>Basic capability</td>
+<td>✅ Implemented</td>
+</tr>
+<tr>
+<td>FR-25</td>
+<td>Configurable fault detection period, measurable convergence time</td>
+<td>§2.5 thousand-card seconds → 8,192 cards may take tens of seconds—operations needs to know actual convergence time</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-26</td>
+<td>Configurable fault isolation granularity: single-device vs cabinet-level, configurable per SLA requirements</td>
+<td>§1.3 isolation granularity affects lost compute—training can tolerate single-device isolation (more precise but slower convergence), inference may need cabinet-level isolation (more loss but faster recovery)</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-27</td>
+<td>Independent UBM firmware upgrade/rollback, without affecting HostOS and DeviceOS</td>
+<td>§1.2 three-layer version matrix—all three layers must be independently upgradeable</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-28</td>
+<td>UBM topology change event notification: notify HostOS when routing changes, triggering application-layer rerouting</td>
+<td>§2.5 during topology convergence, applications need to know which paths are unavailable</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>FR-25 is the key parameter for determining the Lingqu super-node's scale ceiling.</strong> If 8,192-card topology convergence time is in the tens-of-seconds range, it means: initialization &gt;10 seconds, single-device fault recovery &gt;10 seconds, large-scale topology recomputation possibly &gt;30 seconds. These numbers directly impact operations SLA and business availability design.</p>
+<h3 id="article-section-22">6.6 Versioning and Operations</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Functional Requirement</th>
+<th>Source</th>
+<th>Lingqu Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FR-29</td>
+<td>Automatic three-layer version (DeviceOS / UBM / HostOS) compatibility matrix checking</td>
+<td>§1.2 O(n³) compatibility—manual checking is infeasible</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-30</td>
+<td>Firmware hot upgrade: UBM and DeviceOS firmware upgrades without interrupting services</td>
+<td>§1.2 three-layer versioning—cold upgrades mean service interruption</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-31</td>
+<td>Version rollback: any layer can roll back to the previous version on upgrade failure, rollback time &lt;SLA</td>
+<td>§1.2 production environment requirement</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+<tr>
+<td>FR-32</td>
+<td>Kernel module ABI stability: UB OS Component's userspace-kernel ABI remains stable across versions</td>
+<td>§2.1 fork maintenance—if ABI changes every version, userspace toolchains must follow</td>
+<td>❓ Not publicly disclosed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-23">6.7 Specification Summary: Implemented, Gaps, Unknowns</h3>
+<p>Tallying the above FRs:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Status</th>
+<th>Count</th>
+<th>Percentage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✅ Implemented</td>
+<td>11 (FR 1/6/8/14/15/16/20/21/24)</td>
+<td>34%</td>
+</tr>
+<tr>
+<td>❓ Not publicly disclosed / not implemented</td>
+<td>21 (FR 2-5, 7, 9-13, 17-19, 22-23, 25-32)</td>
+<td>66%</td>
+</tr>
+<tr>
+<td>❌ Explicitly missing</td>
+<td>0</td>
+<td>0%</td>
+</tr>
+</tbody>
+</table></div>
+<p>34% implemented, 66% unknown. This ratio is itself a signal: <strong>Lingqu has published the architecture blueprint but not the engineering details.</strong> Architecture blueprints tell you what the system looks like; engineering details tell you whether it actually works.</p>
+<p>Of the 66% unknown, the five highest-priority items:</p>
+<ol>
+<li><strong>FR-25 (UBM convergence time)</strong>—determines the super-node's scale ceiling</li>
+<li><strong>FR-12 (Data placement awareness API)</strong>—determines whether applications can do performance optimization</li>
+<li><strong>FR-7 (UMMU TLB observability)</strong>—determines whether latency issues can be diagnosed</li>
+<li><strong>FR-18 (RDMA compatibility matrix)</strong>—determines whether cold start can happen</li>
+<li><strong>FR-29 (Version compatibility auto-check)</strong>—determines whether operating 128 cabinets is a nightmare</li>
+</ol>
+<p>These five capabilities won't appear on architecture diagrams, but they will show up in operations tickets.</p>
+<hr />
+<p><em>The next article will analyze the Lingqu service layer—UBS Engine control plane, MemFabric 128 TB + 48 TB hybrid pool, UCM TTFT -90% and throughput 22x, NPU Direct Storage bypassing CPU for direct storage access, and the full picture of application integration from training to inference pipelines.</em></p>
+<hr />
+<p><em>Sources: Lingqu System Software Architecture &amp; Deployment Public Course (Niu Tao), openEuler UB Service Core White Paper 2.0, APNet'21 "Huawei UB: Towards Compute-Native Networking" (Bojie Li), Huawei Connect 2025 Eric Xu Keynote, Lingqu Interconnect Community Specification Documents, openEuler SIG-Long Heterogeneous Fusion SIG Materials, KADC 2026 openFuyao Sub-forum, CLK 2025 Technical Talks, Linux Kernel CXL/HMM/ZONE_DEVICE Documentation, UCX Project Documentation, comentropy Super-Node Industry Chain Analysis, ubs-core Repository (<a href="http://atomgit.com" target="_blank" rel="noopener noreferrer">atomgit.com</a>)</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/lingqu-kernel-layer-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/lingqu-kernel-layer-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer&quot;, Locsic, 2026-06-08, https://locsic.com/thinking/lingqu-kernel-layer-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Making Linux Understand Super-Nodes: Technical Anatomy of the Lingqu Kernel Layer&quot;, Locsic, 2026-06-08, https://locsic.com/thinking/lingqu-kernel-layer-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/lingqu-unifiedbus-2-1/">
+                <span class="related-card-meta"><time datetime="2026-09-22">2026-09-22</time><span>52 min read</span></span>
+                <strong>UnifiedBus 2.1: Compute Interconnect Sets Its Own Pace</strong>
+                <em>One day after Huawei Connect 2026 opened, the 586-page UnifiedBus Base Specification 2.1 landed: three new rate tiers, reliable reroute, fused-write transactions, 24-bit CNA — 12 categories of revision. The same forum also delivered a compatibility test spec and the first third-party silicon timeline. This piece takes apart 2.1 against 2.0 and reads two signals: the compute interconnect has started setting its own rate cadence, and the UnifiedBus ecosystem now has a timeline for stepping outside Huawei’s walls.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-service-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>11 min read</span></span>
+                <strong>Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together</strong>
+                <em>The Lingqu service layer answers how 8,192 cards cooperate — UBS Engine control plane, MemFabric unified memory weaving, HCCL collective communication, NPU Direct storage bypass, and super-VM virtualization. This article dissects each component, compares with NVIDIA&#039;s service layer, assesses open-source alternatives, and deduces 15 service-layer functional spec gaps.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-cloud-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>13 min read</span></span>
+                <strong>Making K8s Understand Super-Nodes: openFuyao and the Lingqu Cloud-Layer Breakout</strong>
+                <em>The Lingqu cloud layer wraps hardware capabilities into K8s-native interfaces via openFuyao. InferNex inference cluster orchestration is the most commercially valuable component. This article analyzes openFuyao&#039;s architecture, InferNex competitiveness, hyperscale scheduling challenges, makes a strategic assessment of the entire Lingqu software stack, and reverse-engineers 41 system-level functional specifications across all three articles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/lingqu-service-layer-analysis/"><span>Newer</span><strong>Heart of the Super-Node: How the Lingqu Service Layer Weaves 8,192 Cards Together</strong></a><a href="/thinking/optical-shuffle-ai-fabric-supplement/"><span>Older</span><strong>Breaking the Transceiver Bottleneck: How Optical Shuffle Reshapes AI Cluster Economics</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI基础设施</span><span class="tag">华为</span><span class="tag">灵衢</span><span class="tag">超节点</span><span class="tag">内核</span><span class="tag">NVIDIA</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Deployment Design: Two Paths, One ISO</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1.1 General-Purpose Compute Super-Node (Kunpeng 950 SuperPoD)</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.2 AI Compute Super-Node (Atlas 950 SuperPoD)</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.3 Hidden Costs of Deployment</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2. UB OS Component: Implanting Super-Nodes into the Linux Kernel</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.1 Device Mgmt: ub_bus_type</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.2 Memory Mgmt: Cross-Node Unified Addressing</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.3 Communication: URMA Communication Foundation</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.4 Virtualization: vfio + UMMU Coordination</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.5 UBM: Bus Manager on a Standalone Chip</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3. Kernel Route Comparison: Lingqu vs NVIDIA</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Interconnect Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Memory Semantics</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4. Overall Capability Boundary Assessment</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>5. Signals Worth Tracking</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>6. Reverse-Engineering from Analysis: What Should the Kernel Layer&#039;s Functional Specification Look Like?</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>6.1 Bus and Device Management</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>6.2 Cross-Node Memory Management</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>6.3 Communication and Compatibility</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>6.4 Virtualization</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>6.5 Bus Management (UBM)</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.6 Versioning and Operations</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6.7 Specification Summary: Implemented, Gaps, Unknowns</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

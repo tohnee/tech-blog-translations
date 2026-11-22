@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>ODCC 2026 夏季全会：AI 数据中心六大基础设施趋势 — Locsic</title>
+  <meta name="description" content="ODCC 2026 夏季全会释放了哪些 AI 数据中心信号？解析 800V 直流供电与液冷、UEC、超节点、在网计算、Token 经济学和 NPO 六条相互耦合的基础设施路线。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="ODCC 2026 夏季全会：AI 数据中心六大基础设施趋势 — Locsic" />
+  <meta property="og:description" content="ODCC 2026 夏季全会释放了哪些 AI 数据中心信号？解析 800V 直流供电与液冷、UEC、超节点、在网计算、Token 经济学和 NPO 六条相互耦合的基础设施路线。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/odcc-2026-summer-overview/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/odcc-2026-summer-overview/fig1-power-density.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="ODCC" />
+  <meta property="article:tag" content="data-center" />
+  <meta property="article:tag" content="AI-infrastructure" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="ODCC 2026 夏季全会：AI 数据中心六大基础设施趋势 — Locsic" />
+  <meta name="twitter:description" content="ODCC 2026 夏季全会释放了哪些 AI 数据中心信号？解析 800V 直流供电与液冷、UEC、超节点、在网计算、Token 经济学和 NPO 六条相互耦合的基础设施路线。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/odcc-2026-summer-overview/fig1-power-density.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/odcc-2026-summer-overview/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/odcc-2026-summer-overview/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/odcc-2026-summer-overview/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/odcc-2026-summer-overview/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/odcc-2026-summer-overview/"},"headline":"从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁","description":"ODCC 2026 夏季全会释放了哪些 AI 数据中心信号？解析 800V 直流供电与液冷、UEC、超节点、在网计算、Token 经济学和 NPO 六条相互耦合的基础设施路线。","image":["https://locsic.com/media/articles/odcc-2026-summer-overview/fig1-power-density.png","https://locsic.com/media/articles/odcc-2026-summer-overview/fig2-six-directions.png","https://locsic.com/media/articles/odcc-2026-summer-overview/fig3-china-position.png"],"inLanguage":"zh-CN","keywords":"ODCC, data-center, AI-infrastructure, infrastructure, networking, AI 基础设施重构, AI, Supernode, Rubin, UnifiedBus, CPO, Inference","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/odcc-2026-summer-overview/","datePublished":"2026-07-04T15:33:22.897Z","dateModified":"2026-08-26T08:15:40.988Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁","item":"https://locsic.com/zh/thinking/odcc-2026-summer-overview/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/odcc-2026-summer-overview/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/odcc-2026-summer-overview/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/odcc-2026-summer-overview/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁</h1>
+        <p class="detail-summary js-detail-summary">功率密度八年翻了 15-25 倍，AI 数据中心基础设施正在经历代际跃迁。六个方向——供电与液冷、UEC、超节点、在网计算、Token 经济学、NPO——彼此耦合、同时演进。中国在供电和液冷标准上已进入前排，但在网络核心标准上仍有差距。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-04</span><span>思考</span><span>19 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="4cb3adc8b97433377d062a1180ff23df3208609001e04c4df0d56cc6674d5c00"><h2 id="article-section-1">从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁</h2>
+<p>功率密度八年翻了 15-25 倍，AI 数据中心基础设施正在经历代际跃迁。六个方向——供电与液冷、UEC、超节点、在网计算、Token 经济学、NPO——彼此耦合、同时演进。中国在供电和液冷标准上已进入前排，但在网络核心标准上仍有差距。</p>
+<blockquote>
+<p><strong>先看结论</strong>：ODCC 2026 夏季全会最重要的信号，不是某项单点技术胜出，而是 AI 数据中心开始围绕机架级系统效率重写基础设施。供电与液冷、UEC、超节点、在网计算、Token 经济学和 NPO 六条路线，正在从各自演进转向协同设计。</p>
+</blockquote>
+<p>2026 年 6 月 24-26 日，景德镇。开放数据中心委员会（ODCC）夏季全会在这里举办。六大工作组、百余位产业链专家、三天密集研讨，核心议题只有一个：AI 正在重写数据中心的基础设施规则。</p>
+<p>这次会议可以浓缩为六个变化：</p>
+<ol>
+<li><strong>供电与散热一起换代</strong>：800V 直流和整机液冷由可选方案变为高密机柜的工程前提。</li>
+<li><strong>开放以太网进入验证期</strong>：UEC 从规范讨论走向交换机测试和互操作验证。</li>
+<li><strong>超节点成为系统边界</strong>：Scale-Up 互联开始同时影响内存、网络、部署和软件栈。</li>
+<li><strong>交换机开始参与计算</strong>：在网计算需要新的功能、性能和可靠性评价框架。</li>
+<li><strong>Token 成为效率尺度</strong>：网络评价从带宽与时延，进一步转向 Token 吞吐和单位成本。</li>
+<li><strong>光互联逼近封装</strong>：NPO 正从概念进入 1024-lane 高密场景的工程验证。</li>
+</ol>
+<p>相关深度分析可继续阅读：<a href="/zh/thinking/analog-chip-800v-datacenter-power-revolution/" rel="noopener noreferrer">800V 直流供电与数据中心配电革命</a>、<a href="/zh/thinking/ai-datacenter-network-evolution/" rel="noopener noreferrer">AI 数据中心网络的拓扑与协议重构</a>和<a href="/zh/thinking/waic-supernode-enterprise-decision/" rel="noopener noreferrer">超节点的工程选择与企业决策</a>。</p>
+<blockquote>
+<p><strong>资料边界</strong>：ODCC 夏季全会属于内部会议，完整议程、PPT 与讨论纪要不对外公开。本文依据华为、正泰、超聚变、格兰富、XSKY 等参会企业的公开发布，以及 UALink 联盟主席 Kurtis 的现场实录交叉整理；具体来源与日期保留在文末声明中。</p>
+</blockquote>
+<h2 id="article-section-2">一、一个简单的算术题</h2>
+<p>2018 年，一个标准数据中心机柜的功率密度是 5-8 kW。2024 年，NVIDIA GB200 NVL72 机柜的功率密度达到 120 kW。2026 年，行业已经在讨论单柜 200 kW 甚至更高的场景。</p>
+<p>八年时间，功率密度翻了 15-25 倍。</p>
+<p>这意味着什么？传统数据中心建设的每一个假设——供电方式、散热方案、网络架构、机柜形态、运维模式——全部需要重写。不是微调，是重写。</p>
+<p>ODCC 2026 夏季全会传递出的最强烈信号就是这个：<strong>AI 数据中心基础设施正在经历一次代际跃迁，而不是渐进式优化。</strong> 这次跃迁涉及六个技术方向，它们彼此耦合、相互牵引，正在同时发生。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/odcc-2026-summer-overview/fig1-power-density.png" alt="功率密度演进：八年 15-25 倍的代际跃迁" loading="lazy" decoding="async" width="2100" height="1058" srcset="/media/articles/odcc-2026-summer-overview/image.locsic-086b1a70ab121c72-640.webp 640w, /media/articles/odcc-2026-summer-overview/image.locsic-086b1a70ab121c72-960.webp 960w, /media/articles/odcc-2026-summer-overview/image.locsic-086b1a70ab121c72-1440.webp 1440w, /media/articles/odcc-2026-summer-overview/fig1-power-density.png 2100w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>功率密度演进：八年 15-25 倍的代际跃迁</figcaption></figure>
+<h2 id="article-section-3">二、六个方向，一个问题</h2>
+<h3 id="article-section-4">物理基础设施：从交流到直流，从风冷到液冷</h3>
+<p>第一个方向是供电和散热——数据中心的"水电煤"。</p>
+<p>供电方面，传统 400V 交流配电的天花板已经到了。当单柜功率超过 100 kW，交流系统的线缆截面积、断路器分断能力、谐波干扰都变成工程噩梦。ODCC 设施工作组明确把 800V 直流供电作为未来主流方向，这不是技术偏好，是物理约束倒逼的结果。</p>
+<p>正泰在会上展示了三级直流断路器矩阵：从传统直流专用断路器（DCCB），到混合式固态断路器 SSHCB（100μs–10ms 响应），再到全固态断路器 SSCB（1μs–50μs 响应）。直流灭弧——这个困扰行业多年的难题——终于有了从器件到系统的工程解。</p>
+<p>散热方面，当单芯片功耗突破 1000 W，风冷的热传导效率已经不够用。超聚变以液冷产业推进组组长单位身份提出"整机液冷标准"概念——液冷标准化从冷板、管路、冷却液的部件级，上升到机柜级和设施级。这是一个标准体系的跃迁。</p>
+<p>OCP 和 ODCC 的 ±400V HVDC sidecar 标准已经定稿。Meta、Microsoft、Google、字节、腾讯的下一代液冷机柜规格里都写入了 HVDC 母线。供电和散热正在同时换代。</p>
+<h3 id="article-section-5">网络架构：从"够快"到"够用"</h3>
+<p>剩下五个方向都与网络有关，但它们的核心矛盾不是"带宽不够大"，而是"网络评价标准变了"。</p>
+<p>第二个方向，UEC（Ultra Ethernet Consortium）标准的落地。华为 CloudEngine XH9000 在本次全会上通过 ODCC"算力强基行动"测评，获得泰尔实验室颁发的国内首个对标 UEC 标准的以太交换机测评证书。但这不是 UEC 联盟官方的合规认证（UEC 的正式认证程序仍在建设中），而是 ODCC 基于《交换机设备 LLR&amp;CBCF 功能对接测试规范》执行的验证。InfiniBand 在 AI 高性能网络领域的垄断地位，正在面临来自开放以太网生态的第一个系统性挑战。中国厂商的适配速度，决定了国内智算网络的建网成本和供应链安全。</p>
+<p>第三个方向，超节点（Scale-Up）。AI 大模型的参数规模已经超出单 GPU 的内存容量，必须把多张 GPU 的内存池化成单一地址空间。本次夏季全会上，<strong>UALink 联盟拥有独立专场（UALink Track）</strong>，董事会主席 Kurtis 亲临景德镇做开幕致辞。他透露：2026 年 4 月 UALink 发布了四个新规范（Common 2.0 / 200G DL/PL 2.0 / Chiplet 1.0 / Manageability 1.0），从单一链路规范扩展为完整的部署框架。更重要的是，<strong>UALink 与 ODCC 正在中国本地合作提供互操作性测试服务</strong>——这标志着开放 Scale-Up 标准从"纸面规范"进入"工程验证"阶段。与此同时，华为灵衢 2.0 已大规模商用部署（Atlas 900 累计 300+ 套），腾讯 ETH-X 推进全光互联演进，六条 Scale-Up 协议路线的产业化竞赛进入加速期。</p>
+<p>第四个方向，在网计算。传统网络设备只负责搬数据，计算发生在端点（CPU/GPU）。在网计算让交换机参与到 collective 操作（如 AllReduce 的 reduction 步骤）中来，减少数据搬运量。华为在本次全会上提出了覆盖功能、性能、可靠性的三维测试框架——这个领域此前缺乏标准化测试体系。当 Agent 多智能体场景爆发，集合通信的模式会变得更加复杂，在网计算的价值会被重新评估。</p>
+<p>第五个方向，Token 经济学重塑网络设计。这是一个新视角：如果 Token 成为算力的基础计量单位（国家数据局已给出定义：可计量、可定价、可交易），那么网络架构的评价标准要从"带宽/延迟"转向"Token 吞吐效率/Token 传输成本"。华为在新技术与测试工作组上首次以 Token 经济学视角分析数据中心网络的底层演进逻辑。这不是营销概念——中国日均 Token 调用量已经突破 140 万亿，两年增长 1000 倍。当 Token 流量成为数据中心的主要流量类型，网络必须围绕 Token 效率重新设计。</p>
+<p>第六个方向，NPO（近封装光学）的工程落地。AI 集群的 Scale-Up 域正在从百卡级扩展到千卡级，铜互联的物理距离限制（7 米以内）变成硬约束。NPO 把光引擎放在交换芯片封装附近，在性能、成本和工程风险之间取得平衡，被视为从铜互联到 CPO（共封装光学）的关键过渡。华为在本次全会上详细拆解了 1024-lane 超高密场景下 NPO 交换机的工程挑战——连接器选型、物理尺寸设计、整机布局——说明 NPO 已进入真实的工程验证阶段。</p>
+<h2 id="article-section-6">三、耦合关系：为什么这六个方向必须一起看</h2>
+<p>这六个方向不是独立的技术赛道，它们之间存在强耦合：</p>
+<p><strong>供电 ↔ 散热</strong>：800V DC 直接触发液冷需求——高密供电带来高密热量，传统风冷的 COP（性能系数）在 200 kW/柜面前完全失效。反过来，液冷系统本身的泵和冷却液循环也需要更精确的电力管理。</p>
+<p><strong>网络 ↔ 供电</strong>：NPO 和 CPO 的光模块功耗远高于铜缆，1024-lane NPO 交换机的供电需求可能翻倍。超节点架构下的全光互联方案，对供电密度提出了新要求。</p>
+<p><strong>超节点 ↔ 在网计算</strong>：Scale-Up 域的扩大改变了通信模式——域内通信走内存语义协议（NVLink/ETH-X/UALink），域间通信走以太网。在网计算的价值边界随 Scale-Up 域的大小而变化。</p>
+<p><strong>Token 经济学 ↔ 所有方向</strong>：Token 效率是一个系统性指标。供电影响 Token 的能源成本，散热影响 Token 的密度上限，网络影响 Token 的吞吐延迟，超节点影响 Token 的内存访问效率。用 Token 作为统一度量，可以横向比较不同技术方案的投入产出比。</p>
+<p><strong>UEC ↔ 超节点</strong>：UEC 定义的是 Scale-Out（跨机柜、跨集群）网络的开放标准，超节点定义的是 Scale-Up（机柜内）网络的技术路线。两者构成 AI 集群的双层网络架构，标准需要协同设计。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/odcc-2026-summer-overview/fig2-six-directions.png" alt="六个技术方向的耦合关系" loading="lazy" decoding="async" width="2100" height="1722" srcset="/media/articles/odcc-2026-summer-overview/image.locsic-b3eef68946812bbe-640.webp 640w, /media/articles/odcc-2026-summer-overview/image.locsic-b3eef68946812bbe-960.webp 960w, /media/articles/odcc-2026-summer-overview/image.locsic-b3eef68946812bbe-1440.webp 1440w, /media/articles/odcc-2026-summer-overview/fig2-six-directions.png 2100w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>六个技术方向的耦合关系</figcaption></figure>
+<h2 id="article-section-7">四、中国位置</h2>
+<p>这次全会让我注意到一个结构性变化：<strong>中国不再只是标准的跟随者，在若干方向上正在成为标准制定者。</strong></p>
+<p>ODCC 的决策层——腾讯、阿里、百度、中国移动、中国电信、中国信通院、美团、京东——代表着全球最大的 AI 算力消费群体。当这些用户联合制定标准，供应链必须跟上。几个具体信号：</p>
+<ul>
+<li>ODCC 与 UALink 联盟签署 MOU，超节点互联协议有了跨组织协同</li>
+<li>华为拿到首个对标 UEC 标准的以太交换机测评证书，中国交换机厂商的超以太适配进入实质阶段</li>
+<li>正泰、超聚变分别在供电和液冷标准制定中担任组长单位</li>
+<li>中国信通院郭亮（ODCC 新测组组长）主导的《AI 计算节点发展研究报告》已体系化覆盖超节点全链路</li>
+</ul>
+<p>但也要看到差距：UEC 核心规范由 AMD、Intel、Meta、Microsoft 等主导，中国厂商在标准制定的话语权上仍弱于在产品制造上的能力。UALink 同样由西方企业主导规范——但在 ODCC 夏季全会上，UALink 联盟董事会主席 Kurtis 明确把中国定位为"关键重心"（one of the big centers of revenue），并确认 UALink 与 ODCC 正在中国本地合作提供互操作测试服务。这是一个实质性的生态合作信号。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/odcc-2026-summer-overview/fig3-china-position.png" alt="中国在 AI 数据中心标准版图上的位置" loading="lazy" decoding="async" width="2100" height="1578" srcset="/media/articles/odcc-2026-summer-overview/image.locsic-7152ad9f67fc0ca0-640.webp 640w, /media/articles/odcc-2026-summer-overview/image.locsic-7152ad9f67fc0ca0-960.webp 960w, /media/articles/odcc-2026-summer-overview/image.locsic-7152ad9f67fc0ca0-1440.webp 1440w, /media/articles/odcc-2026-summer-overview/fig3-china-position.png 2100w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>中国在 AI 数据中心标准版图上的位置</figcaption></figure>
+<h2 id="article-section-8">五、本系列文章要回答的问题</h2>
+<p>接下来的六篇深度分析，每篇聚焦一个方向，各自独立但相互呼应：</p>
+<ol>
+<li><strong>AI 数据中心物理基础设施代际跃迁</strong>：800V DC + 整机液冷如何重构供配电与散热全链条</li>
+<li><strong>UEC 标准落地——中国厂商的超以太适配竞赛</strong>：Ultra Ethernet 从规范到产品的关键路径</li>
+<li><strong>超节点 Scale-Up 方向技术跟踪</strong>：ETH-X / UALink / NVLink 三条路线的工程进展</li>
+<li><strong>在网计算标准化测试框架</strong>：交换机参与计算的技术原理、标准化缺口和 Agent 时代的新需求</li>
+<li><strong>Token 经济学如何重塑网络设计原则</strong>：从带宽延迟到 Token 效率的评价范式转变</li>
+<li><strong>NPO 从概念到 1024-lane 工程实施</strong>：光互联在 Scale-Up 域的技术经济性分析</li>
+</ol>
+<p>每篇文章都遵循同一框架：技术原理 → 工程约束 → 产业进展 → 风险与边界。</p>
+<h2 id="article-section-9">六、一个判断</h2>
+<p>如果把这次 ODCC 夏季全会放在更长的技术周期里看，它标志着一个转折点：<strong>AI 数据中心的基础设施创新重心，正在从芯片层（GPU/加速器）下移到设施层（供电/散热/网络），同时从单点优化转向系统级标准化。</strong></p>
+<p>过去两年的故事是"谁的 GPU 最强"，接下来两年的故事可能是"谁的机房更高效"。芯片性能的提升正在逼近物理极限，但数据中心的系统效率——从电网到芯片的端到端能量转化效率——还有巨大的优化空间。</p>
+<p>谁能在 800V DC 供电、整机液冷、超节点互联、光互联这些方向上率先跑通标准化的工程闭环，谁就掌握了 AI 基础设施的下一代定义权。</p>
+<p>这不是一个关于"哪项技术更好"的问题，而是一个关于"谁能率先把好技术变成可复制标准"的问题。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 2026 ODCC 夏季全会（6月24-26日，景德镇）公开信息撰写，综合参考了 ODCC 官网新闻、参会企业（华为、正泰、超聚变、格兰富等）发布的技术解读，以及中国信通院相关研究报告。不构成投资建议。文中数据截至 2026 年 7 月 2 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/odcc-2026-summer-overview/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/odcc-2026-summer-overview/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁》，Locsic，2026-07-04，https://locsic.com/zh/thinking/odcc-2026-summer-overview/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁》，Locsic，2026-07-04，https://locsic.com/zh/thinking/odcc-2026-summer-overview/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/scale-across-ai-networking/">
+                <span class="related-card-meta"><time datetime="2026-07-16">2026-07-16</time><span>26 分钟阅读</span></span>
+                <strong>Scale-Across：AI 集群正在跨城生长</strong>
+                <em>GPU 集群的规模已经超过了单 site 的供电极限。下一步——不是建得更大，而是连得更远。从电力瓶颈到训练策略，Scale-Across 正在成为 AI 基础设施的第三个正式维度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 分钟阅读</span></span>
+                <strong>OCP 2026 全景分析：AI 基础设施的系统边界与产业机会</strong>
+                <em>OCP Global Summit 2026 全景分析：系统边界从芯片扩大到设施与电网，开放程度在机架、网络、供电、液冷、内存与安全各层分化。10 章拆解公开信号的成熟度边界，附录汇总重点对象与使用边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/sigcomm2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-08-22">2026-08-22</time><span>19 分钟阅读</span></span>
+                <strong>SIGCOMM 2026 丹佛会议日程与 110 篇录用论文导读</strong>
+                <em>ACM SIGCOMM 2026 于 8 月 17–21 日在美国丹佛举行。17 日是研讨会与教程，18–21 日是主会。本文从 110 篇录用论文中选取代表作，梳理最佳论文，并沿 KV 缓存、集合通信、机架内互联、光网络和太比特协议栈五条主线解读本届研究。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/co-design-100x-ai-efficiency/"><span>上一篇</span><strong>100 倍效率从哪里来：拆解 AI 软硬件协同设计的三层乘法</strong></a><a href="/zh/thinking/tau-scaling-v2-production-evidence/"><span>下一篇</span><strong>韬定律 V2：从理论框架到生产级验证</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">ODCC</span><span class="tag">data-center</span><span class="tag">AI-infrastructure</span><span class="tag">infrastructure</span><span class="tag">networking</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>从 ODCC 2026 夏季全会看 AI 数据中心基础设施代际跃迁</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、一个简单的算术题</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、六个方向，一个问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>物理基础设施：从交流到直流，从风冷到液冷</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>网络架构：从&quot;够快&quot;到&quot;够用&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>三、耦合关系：为什么这六个方向必须一起看</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>四、中国位置</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>五、本系列文章要回答的问题</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>六、一个判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-26</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose — Locsic</title>
+  <meta name="description" content="Maintenance scope and recovery time decide the compute hours you lose OCP 2026: Liquid-Cooling Interface Standardization Maintenance scope and recovery time…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose — Locsic" />
+  <meta property="og:description" content="Maintenance scope and recovery time decide the compute hours you lose OCP 2026: Liquid-Cooling Interface Standardization Maintenance scope and recovery time…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="OCP" />
+  <meta property="article:tag" content="Liquid Cooling" />
+  <meta property="article:tag" content="Data Center" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="Maintenance" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose — Locsic" />
+  <meta name="twitter:description" content="Maintenance scope and recovery time decide the compute hours you lose OCP 2026: Liquid-Cooling Interface Standardization Maintenance scope and recovery time…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ocp-2026-liquid-cooling-interfaces/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/"},"headline":"OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose","description":"Maintenance scope and recovery time decide the compute hours you lose OCP 2026: Liquid-Cooling Interface Standardization Maintenance scope and recovery time…","image":["https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/en-cover-site.png","https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/en-fig1-maintenance-boundary-gpu-hours.png","https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/en-fig2-cooling-spec-three-layers.png","https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/fig3-mqdb-panel-distance.png","https://locsic.com/media/articles/ocp-2026-liquid-cooling-interfaces/fig4-coldplate-assembly.png"],"inLanguage":"en","keywords":"OCP, Liquid Cooling, Data Center, AI Infrastructure, Maintenance, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/","https://www.opencompute.org/wp-content/uploads/2026/10/MQD-MQDB-OCP-Design-Specification-1.0.0.pdf","https://www.opencompute.org/wp-content/uploads/2026/10/OCP-Cold-Plate-Test-Specification-V1.0.0.pdf","https://www.vertiv.com/4abace/globalassets/shared/guidelines-for-deployment-of-single-phase-technology-cooling-system-sl-80056.pdf","https://www.opencompute.org/documents/ocp-modular-tcs-rev-1-final-2025-pdf","https://www.opencompute.org/documents/oai-system-liquid-cooling-guidelines-in-ocp-template-mar-3-2023-update-pdf"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/","datePublished":"2026-10-18T02:09:20.945Z","dateModified":"2026-10-18T02:09:20.945Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose","item":"https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ocp-2026-liquid-cooling-interfaces/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ocp-2026-liquid-cooling-interfaces/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose</h1>
+        <p class="detail-summary js-detail-summary">Maintenance scope and recovery time decide the compute hours you lose</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-18</span><span>Thinking</span><span>36 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="2c8f116351400574d65597b26704385805f6eb13cf599c355840efe9800ad0e7"><figure class="detail-cover"><img src="/media/articles/ocp-2026-liquid-cooling-interfaces/en-cover-site.png" alt="Site cover: OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-2f90c940d68a02a3-640.webp 640w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-2f90c940d68a02a3-960.webp 960w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-2f90c940d68a02a3-1440.webp 1440w, /media/articles/ocp-2026-liquid-cooling-interfaces/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">OCP 2026: Liquid-Cooling Interface Standardization</h2>
+<p>Maintenance scope and recovery time decide the compute hours you lose</p>
+<p>Replacing one compute tray: why does one design lose 4 GPU-hours, another 128, and another 2,048? Assume a tray with 8 GPUs and half an hour for isolation and recovery — the loss is 4 GPU-hours. Shutting down a 64-GPU full rack for two hours is 128 GPU-hours; shutting down a 512-GPU cooling zone for four hours is 2,048. All counts, topologies, and durations here are assumptions for comparing maintenance boundaries — not an MGX product commitment.</p>
+<p>For a token factory, whether open liquid cooling helps comes back to this question: to replace one board, how much compute must stop, and how long until it recovers? A quicker-disconnect coupling shortens only one step. Fault localization, branch isolation, spare matching, retest, and rejoining the cluster all shape the total loss.</p>
+<p>This year's MGX 1.2 rack and tray contribution, together with the recently published MQD/MQDB quick-disconnect and cold-plate test specifications, respond to this maintenance question from three angles: assembly, mating interoperability, and design validation. [1][2][3]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-liquid-cooling-interfaces/en-fig1-maintenance-boundary-gpu-hours.png" alt="Figure 1  Maintenance boundaries and assumed compute-hour losses" loading="lazy" decoding="async" width="2550" height="1265" srcset="/media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-96ccd7d43555722a-640.webp 640w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-96ccd7d43555722a-960.webp 960w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-96ccd7d43555722a-1440.webp 1440w, /media/articles/ocp-2026-liquid-cooling-interfaces/en-fig1-maintenance-boundary-gpu-hours.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 1  Maintenance boundaries and assumed compute-hour losses. The assumed tray, full-rack, and cooling-zone maintenance scenarios lose 4, 128, and 2,048 GPU-hours respectively. Horizontal axis is logarithmic; recomputation, migration, and labor costs are not yet counted.</figcaption></figure>
+<p>At the 2026 OCP Global Summit, NVIDIA contributed the Vera Rubin rack and compute-tray designs under MGX 1.2. Specifications available to the industry in the same period include MQD/MQDB v1.0.0, approved October 8 per its version history, and the Single-Phase Direct-to-Chip Cold Plate Test Specification v1.0.0, effective September 3 per its cover. [1][2][3] They each reduce one of three uncertainties: how equipment is installed and serviced, whether connector combinations mate reliably, and how cold-plate designs are validated. Internal date inconsistencies in the two PDFs are covered in the sources note.</p>
+<p>These three layers of work do not unify every liquid-cooling interface, and "OCP-compliant" alone does not certify a cross-vendor interchangeable rack. What they provide is a more concrete design and validation foundation; system vendors still must convert that foundation into bounded, drillable repair capability.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-liquid-cooling-interfaces/en-fig2-cooling-spec-three-layers.png" alt="Figure 2  The three-layer division of liquid-cooling design and specifications" loading="lazy" decoding="async" width="2550" height="1328" srcset="/media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-8d658ab05971c9d4-640.webp 640w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-8d658ab05971c9d4-960.webp 960w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-8d658ab05971c9d4-1440.webp 1440w, /media/articles/ocp-2026-liquid-cooling-interfaces/en-fig2-cooling-spec-three-layers.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 2  The three-layer division of liquid-cooling design and specifications. The summit's design contributions and recently published specifications cover rack/tray, connectors, and cold-plate qualification respectively. Each reduces a different maintenance uncertainty; combined system responsibility still needs an owner. [1]</figcaption></figure>
+<h2 id="article-section-2">MGX 1.2 reduces uncertainty in assembly and maintenance sequencing</h2>
+<p>NVIDIA stated this year that MGX 1.2 adds native 19-inch support, rack-level blind-mate liquid cooling, 5,000-amp liquid-cooled busbars, and support for racks up to 250 kW. [1] These are platform design capabilities: peak capability does not transfer automatically to every cabinet labeled MGX, nor does it certify that every supplier variant is in volume production. For manufacturers, a unified tray and rack infrastructure can reduce duplicate design; for operators, the value still depends on how the specific configuration is validated.</p>
+<p>More notable than choosing cold plates, tubing, or connectors one by one is that cross-layer interfaces are starting to connect. When a tray slides into a rack, mechanical alignment, power connection, fluid engagement, and management state must coordinate — and disengage in a safe order during maintenance. Blind-mating only makes some of those actions more repeatable; the whole machine still must define when power-on is allowed, how an incomplete engagement is detected, and who blocks the device from entering operation on an anomaly.</p>
+<p>Compatibility in particular needs version discipline. The MQD/MQDB specification states explicitly that these interfaces are for MGX v1.2.0 rack and tray designs, which derive from MGX 1.1 but are not fully compatible. [2] That sentence describes a boundary between MGX designs — it must not be simplified into "the new coupling fits all old racks." A real retrofit checks space, travel, power, and fluid interfaces item by item; miss one dimension and "reusable" becomes on-site rework.</p>
+<p>Back to the opening comparison of GPU-hours: the MGX framework provides the design basis for narrowing replacement scope, but whether one tray alone can be stopped still depends on the target configuration's isolation, power, and management states working together. System procurement should be governed by the specifications, drawings, and test reports frozen at delivery.</p>
+<h2 id="article-section-3">MQD and MQDB reduce uncertainty in mating and interoperability</h2>
+<p>MQD stands for MGX Quick Disconnect; MQDB is the blind-mate variant, for nonflammable single-phase water or water-glycol and water-propylene-glycol systems. The specification publishes dimensional boundaries, connection force, flow performance, and validation methods, and requires cross-validation of supplier combinations at the same nominal size. [2] Purchasing used to stop at interface names and similar outlines; the more valuable change now is that buyers can demand evidence for specific plug-and-socket combinations.</p>
+<p>Blind-mating also pushes requirements onto whole-machine tolerances. A manual coupling lets a person see the interface, adjust posture, and confirm locking; blind-mating hands those actions to guides, float mechanisms, and tray travel. Slide-rail clearance, chassis deformation, tube reaction force, and the insertion force of multiple couplings all accumulate. A coupling that mates smoothly on a bench does not guarantee a reliable seal and flow in a fully populated cabinet.</p>
+<p>Connector reports and target-tray validation must therefore coexist. The state to rule out is a tray fully locked while a coupling never reached its effective engagement position; pull-test cycles must also confirm insertion does not transmit excessive lateral force to sealing surfaces. The dimensions and tolerances in the specification are design inputs; field staff cannot compensate for system deviation by pushing harder. The simpler maintenance is meant to be, the more the design phase needs explicit guiding, keying, and engagement-state feedback.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-liquid-cooling-interfaces/fig3-mqdb-panel-distance.png" alt="Figure 3  MQDB panel distance and engineering fit" loading="lazy" decoding="async" width="1040" height="804" srcset="/media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-17aba6eb300fc21d-640.webp 640w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-17aba6eb300fc21d-960.webp 960w, /media/articles/ocp-2026-liquid-cooling-interfaces/fig3-mqdb-panel-distance.png 1040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 3  MQDB panel distance and engineering fit. Panel-distance schematic from the MQD/MQDB specification. Coupling engagement depth, mounting face, and tray travel must be validated together; exact dimensions per the original specification. [2]</figcaption></figure>
+<p>Sealing and flow must be checked separately too. No drips does not rule out a valve not fully open, contamination, or extra flow resistance from local stress; normal initial flow does not replace post-cycling seal validation. For system-management software, temperature alarms are only the last line of detection — engagement position, branch flow, and pressure change provide earlier signals. Sensor placement and thresholds come from platform validation, not from packaging them as a uniform configuration the specification already mandates.</p>
+<h2 id="article-section-4">What cross-validation provides for spare-parts interchangeability</h2>
+<p>MQD/MQDB requires each supplier to cross-validate with at least three other suppliers and to publish successful-validation lists and reports for end users. [2] That gives multi-source procurement a more concrete basis, but conclusions bind to the tested combinations, sizes, materials, and versions. One qualified product from a vendor does not cover all its part numbers and later changes; one mating pair passing does not prove the two vendors' CDUs, manifolds, and servers work reliably together long-term.</p>
+<p>Buyers therefore need a maintained compatibility list, not a brand whitelist. When seals, molds, surface treatments, or fluid formulations change, the system vendor should state whether existing reports are affected and which items need retesting. Open interfaces can widen supply sources — and simultaneously require clarity on who owns combination validation and final system responsibility, so that parts makers each proving themselves individually does not leave all the gaps to field operations.</p>
+<p>The 5,000-cycle mechanical insertion test in the specification is a qualification requirement under stated conditions; it converts neither into field lifetime nor into a guaranteed fault-free interval. [2] Real service adds long dwell, thermal cycling, fluid chemistry, and contamination. Qualification testing, factory acceptance, and in-service inspection are designed separately; cycle counts prove one class of test behavior and do not substitute for the other evidence.</p>
+<h2 id="article-section-5">Cold-plate testing reduces uncertainty in performance comparison and fault diagnosis</h2>
+<p>The single-phase cold-plate test specification addresses design and prototype qualification, covering leakage, pressure, thermal resistance and flow, mechanical, material compatibility, and cleanliness. It does not cover factory acceptance, production sampling, or per-unit screening. [3] That scope matters: system vendors can compare candidate designs by a common method, but purchase contracts must still define production release, defect screening, batch traceability, and change-based retest — "tested per OCP" does not mean every delivered plate passed every test.</p>
+<p>Nor does the test method dictate one internal channel, material, or structure. It provides a comparable validation basis while preserving vendor design space in performance and manufacturing. For a CTO, the measure of effective openness is how much testing carries over when a new supplier is introduced and how many failure boundaries need re-proving — not how many times "open" appears on a bill of materials.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-liquid-cooling-interfaces/fig4-coldplate-assembly.png" alt="Figure 4  Typical cold-plate assembly and validation interfaces" loading="lazy" decoding="async" width="1047" height="564" srcset="/media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-9cbdb8a92b1bad6d-640.webp 640w, /media/articles/ocp-2026-liquid-cooling-interfaces/image.locsic-9cbdb8a92b1bad6d-960.webp 960w, /media/articles/ocp-2026-liquid-cooling-interfaces/fig4-coldplate-assembly.png 1047w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 4  Typical cold-plate assembly and validation interfaces. The typical assembly diagram from the OCP cold-plate test specification. Fluid seals, base plate, thermal interface material, and fasteners form distinct validation interfaces. [3]</figcaption></figure>
+<p>Cold-plate installation also involves thermal contact and mechanical loading at once. No leak after a repair does not mean TIM contact is restored; normal temperatures for a while do not cover later thermal cycling. Maintenance records should state which materials were replaced, with what assembly process, and how fluid and thermal performance were each retested. Collapsing both recoveries into one "replacement complete" state makes slow degradation impossible to trace.</p>
+<h2 id="article-section-6">The real repair boundary runs along the whole fluid path</h2>
+<p>Heat travels from the chip through TIM into the cold plate, then out through quick disconnects, branch lines, manifolds, and the CDU. A cold-plate leak, a manifold leak, a pump failure, and a shared-controller failure each need different isolation actions. "Dual pumps" on a bill of materials describes part count, not proof that control, power, and common plumbing are free of single points of failure. Repair scope is decided by the actual valves, plumbing, and control logic together.</p>
+<p>If a product promises tray-only withdrawal, it must prove that the branch isolates independently, that other branches still receive sufficient flow, and that alarm policy does not escalate a local repair into a full-rack shutdown. If the site must close a common upstream valve, the real blast radius already exceeds the tray. Preserving the rest of the equipment fluidically is not business-loss-free either: a synchronous-training communication group may span the failed tray and still pause, regroup, or recover.</p>
+<p>Delivery reports should therefore record both the hardware scope that lost cooling and the task scope affected. The former governs mechanical and electrical isolation design; the latter governs scheduling and spare capacity. A vendor-approved hot-pluggable connector does not mean the server can be pulled in any running state — maintenance follows the whole-machine approved safety procedure, drilled under real load.</p>
+<h2 id="article-section-7">Maintenance isolation must not break the remaining branches' cooling</h2>
+<p>Closing one branch during repair changes the operating point of the rest. Even with qualified quick disconnects and cold plates, the system vendor must still prove that after local isolation, flow, pressure, and temperature of remaining equipment stay within bounds. Full conditions and computation for the hydraulic example are in the technical appendix; the key conclusion is that more total flow can also mean more pump power, and CDU total flow cannot replace branch validation.</p>
+<p>Meeting total flow can hide branch imbalance: a low-resistance branch takes excess fluid while a high-heat branch starves, and the CDU total still looks fine. Cold plates, quick disconnects, hoses, and manifolds must be evaluated as one hydraulic network; closing a branch for maintenance, switching in a standby pump, or a local blockage each shift the operating point. Open connectors reduce some uncertainty; they do not cancel system-level flow and pressure-drop validation.</p>
+<p>Vertiv's single-phase technology cooling deployment guide emphasizes supply-return isolation, venting, and filtration at the CDU and heat-load connections, and cleaning before IT attach. [4] Those established practices should enter new platforms' delivery plans; otherwise racks and couplings can meet specification and still suffer thermal faults from out-of-spec site fluid condition. Facility and server teams should sign off fluid-path conditions jointly rather than each watching only its own gauges.</p>
+<h2 id="article-section-8">Materials, cleanliness, and spares form long-term interfaces</h2>
+<p>Coolant touches a full material chain: cold plates, couplings, solder, tubing, seals, and tooling residues. One qualified metal or elastomer does not certify a mixed loop compatible long-term in real fluid and temperature. Changing suppliers — even with identical external dimensions — can shift corrosion, leachables, or seal behavior. The cold-plate specification's material and fluid compatibility validation exists to be combined with the actual system list. [3]</p>
+<p>Cleanliness does not end at the factory either. OCP's Modular Technology Cooling System guide discusses pre-cleaning, running-fluid introduction, and controls for bringing later equipment online. [5] A new server joining a shared loop needs fluid acceptance independent of compute performance; one uncontrolled maintenance contamination can turn a local replacement into a multi-plate problem. Records should keep who opened the loop, with what cleaning and capping, and the confirmation before reconnection.</p>
+<p>Spares have shelf states too. Dust caps, seal revisions, storage conditions, and fluid requirements follow supplier rules. How long-stocked components return to service, and whether refurbished parts enter the same pool, should be defined by the system vendor. Otherwise the combination improvised for an urgent repair can land precisely outside the cross-validation reports. The dividend of open procurement should be manageable alternative sources — not unlimited mixing.</p>
+<h2 id="article-section-9">Turning maintenance boundaries into availability commitments</h2>
+<p>The opening 4, 128, and 2,048 GPU-hours measure direct impact, not complete financial loss. Synchronous-task recomputation, model warm-up, request migration, labor, spares, and contractual penalties can add cost; idle equipment does not necessarily cause equal revenue loss. Enterprises should measure physical impact first, then combine with real utilization and contribution margin. Finer isolation has its own price: more valves, couplings, and sensors mean more potential leak points, pressure drop, manufacturing cost, and spare types.</p>
+<p>The earlier OAI liquid-cooling guidelines already discussed whole-board-plus-loop, multi-module, and single-module FRU boundaries — design options, not field capabilities every platform supports. [6] Whether the new specifications create value depends on system vendors choosing these boundaries and counting waiting for staff, localization, spare retrieval, isolation, swap, refill-and-vent, retest, and rejoin into recovery time. Minutes of bench insertion do not substitute for an annual service commitment.</p>
+<p>The most promising outcome of this year's liquid-cooling openness is therefore a maintained, versioned, combination-evidenced, drillable service system. MGX 1.2 supplies the rack and tray framework; MQD/MQDB makes fluid-connection promises concrete; cold-plate testing gives design comparison a common basis. The last mile still belongs to the system product: when a fault happens, how much compute stops, who owns localization and recovery, and whether post-recovery token cost stays predictable.</p>
+<h2 id="article-section-10">Technical appendix  Conditional derivation of hydraulic demand and pump power</h2>
+<p>A transparent example. Assume 100 kW of heat entirely into the water loop, specific heat 4.18 kJ/(kg·K), supply-return ΔT of 10 °C: the flow is about 2.39 kg/s, roughly 143 L/min at 1 kg per liter. With glycol or propylene-glycol mixtures, use the properties at the actual temperature and concentration; do not carry over these numbers.</p>
+<p>If the ΔT target halves to 5 °C, flow roughly doubles. Further assume pressure drop varies with flow squared in the relevant range and pump efficiency is constant: pump input power rises roughly eightfold. A loop at 100 kPa differential and 50% efficiency draws about 478 W at 143 L/min; the doubled-flow simplified model gives about 3.8 kW. It is not a vendor pump curve, but it shows that "higher flow" at an interface does not by itself prove a more efficient system.</p>
+<p>The heat balance uses mass flow = heat load ÷ (specific heat × ΔT); pump input = differential pressure × volumetric flow ÷ efficiency. 143 L/min ≈ 0.00239 m³/s, so 100,000 Pa × 0.00239 ÷ 0.5 ≈ 478 W. At doubled flow with fourfold assumed differential pressure and twofold flow, pump power reaches eightfold. Real loops have varying flow regimes, valve states, and pump-efficiency shifts; procurement and acceptance should use measured curves at the actual operating points.</p>
+<h2 id="article-section-11">Sources and caveats</h2>
+<p>Information as of October 17, 2026. Hydraulic and outage examples are the author's assumptions; maintenance advice is not a new specification clause. The MQD cover prints "Effective Oct 8, 2024" while the version history records OCP steering-committee approval on October 8, 2026, and the footer prints 2026; this article follows the version-history reading and discloses the editorial inconsistency. The cold-plate test specification's cover reads effective September 3, 2026 while the inner footer still reads August 11. MGX capabilities follow this year's official announcement and are not treated as full-configuration volume production or cross-vendor rack certification.</p>
+<p>The MQD text still calls MGX v1.2.0 "to be contributed," while the October 12 summit announcement declares the new rack and tray contribution. This article keeps both records: the older wording cannot prove nothing was published after it, and the new announcement cannot replace certification and production evidence for specific configurations.</p>
+<p>[1] NVIDIA, OCP Global Summit: Amid Ecosystem Adoption, NVIDIA Opens Vera Rubin Architecture to Help Scale AI Factories Worldwide, October 12, 2026, MGX 1.2 and rack/tray contributions.<br />
+<a href="https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/" target="_blank" rel="noopener noreferrer">https://blogs.nvidia.com/blog/ocp-global-summit-vera-rubin-scale-ai-factories/</a></p>
+<p>[2] OCP, MQD/MQDB OCP Design Specification v1.0.0, sections 3.1, 4, 5, 6; version history approved October 8, 2026.<br />
+<a href="https://www.opencompute.org/wp-content/uploads/2026/10/MQD-MQDB-OCP-Design-Specification-1.0.0.pdf" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/wp-content/uploads/2026/10/MQD-MQDB-OCP-Design-Specification-1.0.0.pdf</a></p>
+<p>[3] OCP, Single-Phase Direct-to-Chip Cold Plate Test Specification v1.0.0, sections 4.1, 5, and Figure 1.<br />
+<a href="https://www.opencompute.org/wp-content/uploads/2026/10/OCP-Cold-Plate-Test-Specification-V1.0.0.pdf" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/wp-content/uploads/2026/10/OCP-Cold-Plate-Test-Specification-V1.0.0.pdf</a></p>
+<p>[4] Vertiv, Guidelines for Deployment of Single Phase Technology Cooling System, 2025-copyright edition, sections 6.4, 7.<br />
+<a href="https://www.vertiv.com/4abace/globalassets/shared/guidelines-for-deployment-of-single-phase-technology-cooling-system-sl-80056.pdf" target="_blank" rel="noopener noreferrer">https://www.vertiv.com/4abace/globalassets/shared/guidelines-for-deployment-of-single-phase-technology-cooling-system-sl-80056.pdf</a></p>
+<p>[5] OCP, Modular Technology Cooling System Rev.1, 2025 edition, Appendix G.<br />
+<a href="https://www.opencompute.org/documents/ocp-modular-tcs-rev-1-final-2025-pdf" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/documents/ocp-modular-tcs-rev-1-final-2025-pdf</a></p>
+<p>[6] OCP, OAI System Liquid Cooling Guidelines, 2023 update, section 1.6.<br />
+<a href="https://www.opencompute.org/documents/oai-system-liquid-cooling-guidelines-in-ocp-template-mar-3-2023-update-pdf" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/documents/oai-system-liquid-cooling-guidelines-in-ocp-template-mar-3-2023-update-pdf</a></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose&quot;, Locsic, 2026-10-18, https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;OCP 2026: Liquid-Cooling Interface Standardization — Maintenance Scope and Recovery Time Decide the Compute Hours You Lose&quot;, Locsic, 2026-10-18, https://locsic.com/thinking/ocp-2026-liquid-cooling-interfaces/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 min read</span></span>
+                <strong>OCP 2026 Panorama: AI Infrastructure’s System Boundaries and Industry Opportunities</strong>
+                <em>A panorama of OCP Global Summit 2026: the system boundary expands from chips to facilities and the grid, while openness diverges across racks, networking, power, liquid cooling, memory, and security. Ten chapters unpack the maturity boundaries of public signals; an appendix summarizes key items and their limits.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-ai-factory-power/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>38 min read</span></span>
+                <strong>OCP 2026: Power Standardization for the AI Factory — Power Design Must Join Disturbance Response and Service Recovery</strong>
+                <em>Power design must join disturbance response and service recovery</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-rack-wars/">
+                <span class="related-card-meta"><time datetime="2026-10-17">2026-10-17</time><span>52 min read</span></span>
+                <strong>OCP 2026: Racks Keep Getting More Open — Why Platforms Remain Hard to Replace</strong>
+                <em>Chip supply and deployment capacity are now constraining AI infrastructure together. NVIDIA is widening what it opens around racks, facilities, and operations software; AMD is using Helion to organize agents&#039; execution and inference resources; Intel is stressing capacity gains inside existing air-cooled facilities. All three compete for faster time to production — but drawings available, parts swappable, and platforms migratable remain three different things.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-open-networks/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>35 min read</span></span>
+                <strong>OCP 2026: Open Networks Deepen — From Switch-Chip Adaptation to Endpoint Co-Design and Platform Management</strong>
+                <em>From switch-chip adaptation to endpoint co-design and platform management</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/ocp-2026-usfp-cpo/"><span>Newer</span><strong>OCP 2026: USFP and CPO Advance in Parallel — Optical Interconnect Choice Depends on Link Bottleneck and Service Boundary</strong></a><a href="/thinking/ocp-2026-ai-factory-power/"><span>Older</span><strong>OCP 2026: Power Standardization for the AI Factory — Power Design Must Join Disturbance Response and Service Recovery</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">OCP</span><span class="tag">Liquid Cooling</span><span class="tag">Data Center</span><span class="tag">AI Infrastructure</span><span class="tag">Maintenance</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>OCP 2026: Liquid-Cooling Interface Standardization</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>MGX 1.2 reduces uncertainty in assembly and maintenance sequencing</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>MQD and MQDB reduce uncertainty in mating and interoperability</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>What cross-validation provides for spare-parts interchangeability</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Cold-plate testing reduces uncertainty in performance comparison and fault diagnosis</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>The real repair boundary runs along the whole fluid path</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Maintenance isolation must not break the remaining branches&#039; cooling</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Materials, cleanliness, and spares form long-term interfaces</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>Turning maintenance boundaries into availability commitments</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Technical appendix Conditional derivation of hydraulic demand and pump power</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Sources and caveats</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-10-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

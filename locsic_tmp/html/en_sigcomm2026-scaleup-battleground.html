@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020 — Locsic</title>
+  <meta name="description" content="NVL72 and CloudMatrix384 production volumes turned the intra-rack interconnect into a real network: measurement first, a topology cost revolution (Huawei…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020 — Locsic" />
+  <meta property="og:description" content="NVL72 and CloudMatrix384 production volumes turned the intra-rack interconnect into a real network: measurement first, a topology cost revolution (Huawei…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig1-history-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="SIGCOMM" />
+  <meta property="article:tag" content="scale-up" />
+  <meta property="article:tag" content="supernode" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020 — Locsic" />
+  <meta name="twitter:description" content="NVL72 and CloudMatrix384 production volumes turned the intra-rack interconnect into a real network: measurement first, a topology cost revolution (Huawei…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig1-history-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/sigcomm2026-scaleup-battleground/"},"headline":"Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020","description":"NVL72 and CloudMatrix384 production volumes turned the intra-rack interconnect into a real network: measurement first, a topology cost revolution (Huawei…","image":["https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig1-history-v2.png","https://locsic.com/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig2-turbobus-v2.png"],"inLanguage":"en","keywords":"SIGCOMM, scale-up, supernode, AI Infrastructure Rebuild, AI, Infrastructure, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/sigcomm2026-scaleup-battleground/","datePublished":"2026-08-22T15:54:27.756Z","dateModified":"2026-08-22T15:54:27.756Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020","item":"https://locsic.com/thinking/sigcomm2026-scaleup-battleground/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/sigcomm2026-scaleup-battleground/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/sigcomm2026-scaleup-battleground/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/sigcomm2026-scaleup-battleground/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020</h1>
+        <p class="detail-summary js-detail-summary">NVL72 and CloudMatrix384 production volumes turned the intra-rack interconnect into a real network: measurement first, a topology cost revolution (Huawei BST at half the cost), elastic dataplanes, PCIe pooling recovering 60%+ idle bandwidth, and the first wafer-scale transport paper. Scale-out&#039;s 2015-2020 history replayed faster — this is its 2016.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-22</span><span>Thinking</span><span>33 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="f1b6833f8a9079cebc9f00625f5fb9c895cb0961e348753ccf54305bfb5f117c"><h2 id="article-section-1">Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015–2020</h2>
+<h2 id="article-section-2">1. The Claim</h2>
+<p>For a decade, "datacenter networking" meant the scale-out network across servers — Clos topologies, BGP/ECMP, RDMA, congestion control: SIGCOMM's home turf. In 2026, a new network domain is taking shape in the same researchers' hands: <strong>the scale-up domain — GPU-to-GPU intra-rack fabrics, and below them, chiplet networks and wafer-scale networks.</strong></p>
+<p>The evidence is structural. SIGCOMM 2026 gives Scale-Up Fabrics its own session (RS8, four papers), and related work is scattered across RS1 (TurboBus), RS15 (Scale-up PIFO), RS17 (Harvest, Credit-Guided), RS9 (photonic fabrics — Opus belongs to the Piece 4 thread) — nine papers in all, with eight as this piece's subject, spanning measurement, topology, dataplanes, scheduling, and transport.</p>
+<p>Align this session distribution with scale-out's research history and an almost layer-by-layer replay emerges:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Stage</th>
+<th>Scale-out (2015–2020)</th>
+<th>Scale-up (SIGCOMM 2026)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Measurement</td>
+<td>Pingmesh et al.</td>
+<td>FabricPerf (NVLink fabrics), PingPoint (chiplet networks)</td>
+</tr>
+<tr>
+<td>Topology</td>
+<td>F10/Jupiter/Clos variants</td>
+<td>Balanced Sparse Tree (Huawei), Opus (photonic)</td>
+</tr>
+<tr>
+<td>Dataplane</td>
+<td>SNP/SilkRoad programmable forwarding</td>
+<td>Elastic QP (rack-scale fine-grained dataplanes)</td>
+</tr>
+<tr>
+<td>Scheduling/transport</td>
+<td>PIAS/PIFO/congestion-control series</td>
+<td>Scale-up PIFO, Credit-Guided (wafer-scale), Harvest (optical scheduling)</td>
+</tr>
+<tr>
+<td>Resource sharing</td>
+<td>multi-tenant bandwidth management</td>
+<td>TurboBus (PCIe pooling)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Measurement first, toolchain unfixed — this is scale-out's "2016." The difference is tempo: this round is compressed, because demand (NVL72/576, CloudMatrix384 production volumes) is more urgent than the cloud expansion ever was.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig1-history-v2.png" alt="Research history replayed: the five stages of scale-out 2015-2020 mapped one-for-one onto scale-up 2026 — measurement, topology, dataplane, scheduling/transport, resource sharing" loading="lazy" decoding="async" width="2120" height="1350" srcset="/media/articles/sigcomm2026-scaleup-battleground/image.locsic-0cd582c876d956b8-640.webp 640w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-0cd582c876d956b8-960.webp 960w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-0cd582c876d956b8-1440.webp 1440w, /media/articles/sigcomm2026-scaleup-battleground/en-p3-fig1-history-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Research history replayed: the five stages of scale-out 2015-2020 mapped one-for-one onto scale-up 2026 — measurement, topology, dataplane, scheduling/transport, resource sharing</figcaption></figure>
+<p><strong>Why does scale-up suddenly deserve a research agenda?</strong> Three forces. First, PD disaggregation and MoE training push intra-rack traffic to new orders of magnitude — the intra-rack interconnect is no longer a system bus but a real network, with topology choices, congestion, and scheduling problems. Second, superpod physical latency is non-uniform (UBEP's synchronization tax and topology-blind scheduling): the unified logical address space hides physical heterogeneity that must be managed explicitly. Third, PCIe/NVLink/UB resources sit under-shared across jobs (TurboBus shows 60%+ of PCIe bandwidth idle) — resource pooling is being reinvented inside the rack.</p>
+<h2 id="article-section-3">2. What the Papers Actually Do</h2>
+<h3 id="article-section-4">2.1 FabricPerf: how do you measure a network with no NICs?</h3>
+<p>The NVLink fabric poses a paradox for measurement: it is a real multi-hop network with topology, congestion, and subtle path behavior — and it contains not a single NIC. The entire methodology of network measurement — insert probes, capture packets, read NIC counters — fails here. You want to know why an AllGather is slow, and you do not even have ping.</p>
+<p>FabricPerf's (HKU) methodological move is the paper's real contribution: <strong>turn network telemetry into a GPU kernel-profiling problem</strong>. The execution footprints of communication kernels (SEND/RECV) on the GPU — launch latencies, throughput wobble, inter-channel imbalance — themselves carry the fabric's behavior; extend GPU instrumentation tooling and network state can be inferred from the software side. The diagnostic object changes layers; the question does not.</p>
+<p>The engineering output along this line is concrete: work-stealing rebalances channels by 46% (AllGather throughput +17.5GB/s); LLC read hit-rate tuning adds ~16GB/s of bandwidth. For operators, this is a tuning playbook usable today — no switch interfaces required.</p>
+<p>The effectiveness boundary comes from the methodology itself: kernel footprints are indirect evidence; the fabric's internal queuing detail (which hop, which port) cannot be recovered. A stopgap with immediate value and limited resolution — the typical state of a "measurement first" phase.</p>
+<h3 id="article-section-5">2.2 PingPoint: one level down, the network between chiplets</h3>
+<p>PingPoint (UW-Madison) pushes the same question one level down: the <strong>Accelerator Chiplet Network (ACN)</strong> — the network linking compute chiplets, IO chiplets, and memory stacks. Chiplets are now the dominant accelerator form factor; ACN behavior increasingly governs application performance; and it is even harder to observe than an NVLink fabric — there is not even a host side, so kernel profiling cannot reach it either.</p>
+<p>PingPoint makes the first move with probe injection plus low-overhead co-resident analysis (abstract-level; details in the paper). The value is positional: the first paper to pose "chiplet-network observability" as a problem; every later standardization discussion starts from it.</p>
+<h3 id="article-section-6">2.3 Balanced Sparse Tree: the economics of topology at ten-thousand-GPU scale</h3>
+<p>The scale-up domain's first topology-design paper comes from nine Huawei authors plus SJTU (the analogue of the Clos-variant era). The problem is direct: ByteDance has built 12,288-GPU clusters to train 175B-parameter models (BST's citation of public deployment information; original provenance not independently verified). At that scale, topology cost itself becomes the first-order variable. Full interconnect in a three-layer Clos pays a double toll in power and cost on high-radix silicon, and NVL72-class racks scaling upward deserve a fresh look at where the money goes.</p>
+<p>BST's answer is a sparse tree: keep Clos's tiering, cut the redundant links, and pair it with Ranktable orchestration that confines traffic within groups and kills inter-group congestion. The ledger: <strong>half the cost of a three-layer Clos at comparable scale</strong>, and 1.7x the reach of Zettafly.</p>
+<p>Effective, but it is a Huawei-ecosystem design: BST's orchestration assumptions bind to the UB/supernode form and do not transplant across ecosystems. Its significance is in re-opening "topology cost" as a research question — scale-out had the same moment around 2015.</p>
+<h3 id="article-section-7">2.4 Elastic QP: the software route to rack-scale dataplanes</h3>
+<p>The dataplane-layer problem: queue pairs on scale-up fabrics are statically allocated at coarse grain; small-message rates stall and bandwidth utilization suffers. Elastic QP (UW + UW-Madison) makes QPs elastic at rack scale; small-message rates reach up to 11.03x over RDMA baselines (abstract wording), on a BlueField-3 DPA + ConnectX-8 (2x400G) testbed.</p>
+<p>The paper continues this group's long line in efficient RDMA. The positional relationship worth noting: it and Huawei's BST are two routes to the same problem — the software-stack route (change the dataplane, run on commercial hardware) versus the hardware-topology route (change the structure, need new build-out). Which scales first depends on how fast NVLink-class fabrics open dataplane interfaces.</p>
+<h3 id="article-section-8">2.5 Scale-up PIFO: the programmable-scheduling abstraction moves into the rack</h3>
+<p>The P4 era left the switch world the PIFO abstraction (the theoretical model of programmable scheduling); Fudan's Scale-up PIFO moves it into the scale-up interconnect. The problem: intra-rack scheduling is fixed hardware logic today — changing the scheduling algorithm means changing the chip; the problem PIFO solved in switches, scheduling as programmable policy, exists equally in the rack.</p>
+<p>The approach: interleaved parallel PIFO queues, paying in peak scheduling error. The result: error down to 1/64 (against simple parallel PIFOs, Errmax = K/R = 1,562), hardware complexity down 51%. The P4-era abstraction replayed inside the rack — itself evidence of "research problems exporting across domains" (§3, Observation 3).</p>
+<h3 id="article-section-9">2.6 Credit-Guided: the first transport-layer paper for wafer-scale networks</h3>
+<p>ICT CAS occupies a farther position still: <strong>the first transport-layer paper for wafer-scale on-chip networks</strong>. Wafer-scale architectures (Cerebras-class) put an entire accelerator on one die-sized wafer, and the on-chip network is finally large enough to need transport semantics — congestion control, tail-latency management, host-networking concepts entering silicon.</p>
+<p>Its motivating quantification deserves record: molecular-dynamics workloads are acutely tail-latency-sensitive; inflate per-hop tail latency by 10% and throughput falls to 22-40% of baseline. That number turns "on-chip needs a transport layer" from intuition into measured fact. The mechanism is an on-chip credit scheme — classic datacenter congestion control, transplanted once more across domains.</p>
+<p>Farthest from production of all eight, but as a first-paper claim, its five-year option value is already visible.</p>
+<h3 id="article-section-10">2.7 TurboBus: PCIe pooling, the first high-value application of scale-up fabrics</h3>
+<p>HKUST tells a counterintuitive story. GPU memory offloading (KV-cache spilling, elastic training) pushes the bottleneck onto GPU-CPU transfer: up to 90% of end-to-end time. The reflex conclusion is "not enough PCIe bandwidth". But TurboBus's measurement shows: <strong>over 60% of cluster PCIe bandwidth sits idle at the same time</strong>. Per-link bottlenecks with collective underutilization — each GPU's PCIe works alone; bursty loads saturate each own link while neighbors' links idle.</p>
+<p>The structural fix for the mismatch is pooling: TurboBus lets a GPU relay data through neighboring GPUs' PCIe links over the scale-up fabric. FlexGen-class workloads (offload fraction f~=90%) gain up to 3.0x with four borrowed links; on-demand model loading cuts first-token latency by up to 40% (within 5% of the analytical optimum); KV-cache-offloaded inference throughput up to 1.6x, training iterations +7%, with &lt;1% overhead on co-located jobs.</p>
+<p><strong>The first high-value application of scale-up fabrics is not collective communication but PCIe pooling</strong> — a new abstraction for intra-rack resource sharing. Deployability is the most direct of the eight: anyone with NVLink racks can replicate it; a privileged daemon keeps isolation.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-scaleup-battleground/en-p3-fig2-turbobus-v2.png" alt="TurboBus PCIe pooling: per-link bottlenecks coexisting with 60%+ idle bandwidth (left); relaying through neighboring GPUs' links over the scale-up fabric, FlexGen 3.0x with four borrowed links (right)" loading="lazy" decoding="async" width="2120" height="1608" srcset="/media/articles/sigcomm2026-scaleup-battleground/image.locsic-978d2d05bf7a2650-640.webp 640w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-978d2d05bf7a2650-960.webp 960w, /media/articles/sigcomm2026-scaleup-battleground/image.locsic-978d2d05bf7a2650-1440.webp 1440w, /media/articles/sigcomm2026-scaleup-battleground/en-p3-fig2-turbobus-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>TurboBus PCIe pooling: per-link bottlenecks coexisting with 60%+ idle bandwidth (left); relaying through neighboring GPUs' links over the scale-up fabric, FlexGen 3.0x with four borrowed links (right)</figcaption></figure>
+<h3 id="article-section-11">2.8 Harvest: the photonic crossing</h3>
+<p>Purdue + MSR on optical-switch scheduling (detailed in Piece 4), noted here as the physical-layer evolution of the scale-up domain: once optical circuit switching enters the rack, topology itself becomes a reconfigurable resource, and scheduling follows.</p>
+<h2 id="article-section-12">3. Route Analysis</h2>
+<p>The eight papers are not parallel topics but a standard formation path of a research domain from zero:</p>
+<p><strong>Observation 1: measurement is the field's biggest gap.</strong> Scale-out matured ping/traceroute/tcpdump/perfSONA; the scale-up domain today has two papers. FabricPerf's kernel-profiling workaround is a stopgap — what's needed is fabric-native telemetry (link-level counters exposed on NVLink/UB, probe standards for chiplet NoCs). When the toolchain settles, the field graduates from "measurement first" to "systems optimization."</p>
+<p><strong>Observation 2: Huawei has placed three positions in scale-up.</strong> BST (topology) + UBEP (communication library, Piece 2) + the UB ecosystem itself — full depth from physical interconnect to topology to library. Contrast NVIDIA: NVLink/NVSwitch is the de facto standard but publishes no papers (Meta's 100K+ GPU paper serves as its deployment-side validation). Huawei's route is "make every ecosystem layer publishable academic output" — a discourse strategy that also reflects the reality that domestic stacks must build every layer themselves.</p>
+<p><strong>Observation 3: scale-up and scale-out are exporting problems to each other.</strong> The PIFO abstraction moves from switches into scale-up (Scale-up PIFO); credit-based congestion control moves from datacenters onto wafers (Credit-Guided); PCIe pooling replicates network bandwidth management into the bus domain (TurboBus). The reverse flow has begun too — OptCCL's topology modeling already treats intra-host interconnects as first-class constraints. When two domains share abstractions, fusion — not just coexistence — begins.</p>
+<p><strong>Observation 4: three downward scales open at once.</strong> Rack (NVL72-class fabrics) → chiplet (ACN) → wafer-scale. PingPoint and Credit-Guided occupy the first-paper positions on the latter two — and "first paper" value is agenda-setting: successors must cite them.</p>
+<h2 id="article-section-13">4. Evidence Check</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Number</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Offloading transfers up to 90% of e2e; PCIe idle 60%+</td>
+<td>offload workload measurement</td>
+<td>TurboBus abstract/§2</td>
+</tr>
+<tr>
+<td>TurboBus FlexGen 3.0× with 4 links; FT -40% (within 5% of optimum); inference 1.6×; training +7%; &lt;1% overhead</td>
+<td>f≈90% offload; abstract trio</td>
+<td>TurboBus abstract/§5</td>
+</tr>
+<tr>
+<td>BST cost −50% vs 3-layer Clos; 1.7× vs Zettafly</td>
+<td>topology cost model</td>
+<td>BST abstract/§5</td>
+</tr>
+<tr>
+<td>FabricPerf channel rebalance +46% (+17.5GB/s AllGather)</td>
+<td>measured</td>
+<td>FabricPerf abstract</td>
+</tr>
+<tr>
+<td>Elastic QP small-message rate up to 11.03× vs RDMA baselines</td>
+<td>abstract wording</td>
+<td>Elastic QP abstract</td>
+</tr>
+<tr>
+<td>Scale-up PIFO peak error to 1/64 (Errmax≈1,562), complexity −51%</td>
+<td>vs simple parallel PIFOs</td>
+<td>Scale-up PIFO abstract</td>
+</tr>
+<tr>
+<td>Harvest vs BvN: RD 7.3× / Swing 10× / pA2A 5.3×</td>
+<td>optical reconfiguration schedules</td>
+<td>Harvest §6</td>
+</tr>
+<tr>
+<td>Wafer-scale: +10% per-hop tail inflation → throughput 22–40% of baseline</td>
+<td>MD perturbation experiments</td>
+<td>Credit-Guided §2</td>
+</tr>
+<tr>
+<td>ByteDance 12,288 GPUs training 175B</td>
+<td>cited in BST §1 (secondary source noted)</td>
+<td>BST §1 citation</td>
+</tr>
+</tbody>
+</table></div>
+<p>Provenance notes: PingPoint's "8×" overhead-improvement figure could not be anchored to full context in the sections read and is excluded from this piece; "PingPoint cites 160 references" was cut for lack of anchoring. Harvest's own figures carry over from its fact card; its session home is RS17.</p>
+<h2 id="article-section-14">5. Assessment and Predictions</h2>
+<p><strong>1. Scale-up will grow its own star abstraction within 2–3 years.</strong> Scale-out gave the world SDN/P4/eBPF; candidates here: fabric-native telemetry interfaces, a unified programming layer across PCIe/NVLink/UB, isolation primitives for intra-rack pooling (TurboBus's privileged daemon is the primitive form). Which one wins is too early to call, but the schedule is legible: 2027 measurement and telemetry, 2028 programming abstractions.</p>
+<p><strong>2. PCIe pooling is the near-term commercial landing.</strong> TurboBus's value is engineering translatability: PCIe bandwidth management software inside an NVL72 rack could be a product line for switch-silicon vendors, server vendors, or clouds alike. Recovering 60% idle bandwidth is a direct cost reduction for offload-heavy workloads (KV cache offloading, elastic training).</p>
+<p><strong>3. The chiplet-network standards contest is next.</strong> With PingPoint opening ACN measurement, telemetry and QoS interfaces above UCIe will be on the agenda — whoever defines them locks the next-generation chiplet supply chain's network layer. ICT CAS appearing simultaneously on the wafer-scale line (Credit-Guided) is not accidental.</p>
+<p><strong>4. Deployability: Huawei-ecosystem pieces are immediately usable as a set (BST+UBEP); the Ethernet ecosystem waits for EPIC/Centec silicon; PCIe pooling (the TurboBus approach) is replicable by anyone with NVLink racks.</strong> Wafer-scale is furthest from production, but as companion research for Cerebras-class architectures its five-year option value is already visible.</p>
+<p><strong>5. Ledger against earlier locsic analysis.</strong> The supernode-series judgment — "the interconnect protocol is only the foundation; libraries and topology are the user-perceivable surface" — is directly validated by the BST+UBEP combination; "scale-up is replaying scale-out's research history," proposed in June's supernode-evolution analysis, now has its academic-side confirmation — and the replay of research history is tidier than the replay of industry history.</p>
+<hr />
+<p><strong>Disclosure:</strong> Based on eight papers (full text or abstracts as marked per claim) plus UBEP cross-referenced from Piece 2. BST's 12,288-GPU figure is a deployment fact cited by the paper (primary source not independently verified); PingPoint's 8x figure could not be anchored and is excluded. Data as of August 22, 2026.</p>
+<p><em>Piece 3 of the SIGCOMM 2026 close-reading series. Previous: overview, KV cache, collectives as a runtime. Next: "The Photonic P4 Moment Hasn't Arrived, but the Language Has" (Piece 4).</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/sigcomm2026-scaleup-battleground/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020&quot;, Locsic, 2026-08-22, https://locsic.com/thinking/sigcomm2026-scaleup-battleground/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015-2020&quot;, Locsic, 2026-08-22, https://locsic.com/thinking/sigcomm2026-scaleup-battleground/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/waic-supernode-enterprise-decision/">
+                <span class="related-card-meta"><time datetime="2026-07-22">2026-07-22</time><span>45 min read</span></span>
+                <strong>WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design</strong>
+                <em>Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your data center can support hundred-kilowatt racks, whether your software team can absorb platform migration, and whether the system can maintain high effective utilization over three years.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ascend-960-npo-superpod/">
+                <span class="related-card-meta"><time datetime="2026-09-17">2026-09-17</time><span>31 min read</span></span>
+                <strong>Same Node, Double the Compute: How Ascend 960 Rebuilds the Chip, the Supernode, and the Cluster</strong>
+                <em>With the process node pinned at N+2, Ascend 960 doubles compute through three system-level levers: chiplet packaging and in-house HBM at the card level, a 4,096-card supernode whose 5,500 NPO optical engines replace 48,000 pluggable modules, and cluster topology that fences communication inside a 2-microsecond latency domain. Set half a generation off from Rubin Ultra in 2027, the domestic inference cost curve is starting to decouple from GPU pricing.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 min read</span></span>
+                <strong>NVLink&#039;s Moat: The Battle for Open Scale-Up Interconnect</strong>
+                <em>In a 72-GPU MoE model, every token-routing all-to-all step waits on the slowest hop. Microsecond latency is catastrophic; sub-microsecond is the cure. As clusters scale from 8 to 8,192 GPUs, the network transforms from a data pipe into a shared-memory backplane. This article dissects why GPUs need interconnects, the seven walls of the Scale-Up plane, the five pillars of memory semantics, NVLink&#039;s decade of decisions, the starting points of five open camps (UALink/SUE/EthLink/Huawei), why technical divergence follows business logic, and how architects decide domain size and TCO.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-2-1/">
+                <span class="related-card-meta"><time datetime="2026-09-22">2026-09-22</time><span>52 min read</span></span>
+                <strong>UnifiedBus 2.1: Compute Interconnect Sets Its Own Pace</strong>
+                <em>One day after Huawei Connect 2026 opened, the 586-page UnifiedBus Base Specification 2.1 landed: three new rate tiers, reliable reroute, fused-write transactions, 24-bit CNA — 12 categories of revision. The same forum also delivered a compatibility test spec and the first third-party silicon timeline. This piece takes apart 2.1 against 2.0 and reads two signals: the compute interconnect has started setting its own rate cadence, and the UnifiedBus ecosystem now has a timeline for stepping outside Huawei’s walls.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/sigcomm2026-collectives-runtime/"><span>Newer</span><strong>Collectives Become a Runtime: SIGCOMM 2026&#039;s Collective-Communication Turning Point</strong></a><a href="/thinking/sigcomm2026-kv-cache-network-citizen/"><span>Older</span><strong>KV Cache Becomes a Network Citizen: How SIGCOMM 2026 Rewired LLM Inference as a Networking Problem</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">SIGCOMM</span><span class="tag">scale-up</span><span class="tag">supernode</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Scale-Up Is the New Datacenter Network: SIGCOMM 2026 Re-runs 2015–2020</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. The Claim</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. What the Papers Actually Do</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.1 FabricPerf: how do you measure a network with no NICs?</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.2 PingPoint: one level down, the network between chiplets</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.3 Balanced Sparse Tree: the economics of topology at ten-thousand-GPU scale</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.4 Elastic QP: the software route to rack-scale dataplanes</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.5 Scale-up PIFO: the programmable-scheduling abstraction moves into the rack</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.6 Credit-Guided: the first transport-layer paper for wafer-scale networks</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.7 TurboBus: PCIe pooling, the first high-value application of scale-up fabrics</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>2.8 Harvest: the photonic crossing</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3. Route Analysis</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4. Evidence Check</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>5. Assessment and Predictions</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

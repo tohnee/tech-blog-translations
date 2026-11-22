@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure — Locsic</title>
+  <meta name="description" content="Context is the third enterprise resource after compute and data. Enterprise Context OS = Context Store + Context Compiler + Agent Runtime." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure — Locsic" />
+  <meta property="og:description" content="Context is the third enterprise resource after compute and data. Enterprise Context OS = Context Store + Context Compiler + Agent Runtime." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/enterprise-context-os/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/enterprise-context-os/fig-01-architecture-en.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="Context OS" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="enterprise" />
+  <meta property="article:tag" content="AI-native" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure — Locsic" />
+  <meta name="twitter:description" content="Context is the third enterprise resource after compute and data. Enterprise Context OS = Context Store + Context Compiler + Agent Runtime." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/enterprise-context-os/fig-01-architecture-en.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/enterprise-context-os/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/enterprise-context-os/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/enterprise-context-os/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/enterprise-context-os/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/enterprise-context-os/"},"headline":"When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure","description":"Context is the third enterprise resource after compute and data. Enterprise Context OS = Context Store + Context Compiler + Agent Runtime.","image":["https://locsic.com/media/articles/enterprise-context-os/fig-01-architecture-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-02-cognitive-chain-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-03-entity-graph-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-04-context-store-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-05-compiler-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-06-package-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-07-runtime-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-08-ownership-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-09-three-phases-en.png","https://locsic.com/media/articles/enterprise-context-os/fig-10-kv-analogy-en.png"],"inLanguage":"en","keywords":"Context OS, Agent, infrastructure, enterprise, AI-native, AI Reshapes Work, AI, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"citation":["http://fetch.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/enterprise-context-os/","datePublished":"2026-07-25T14:22:27.172Z","dateModified":"2026-07-25T14:22:27.172Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure","item":"https://locsic.com/thinking/enterprise-context-os/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/enterprise-context-os/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/enterprise-context-os/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/enterprise-context-os/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure</h1>
+        <p class="detail-summary js-detail-summary">Context is the third enterprise resource after compute and data. Enterprise Context OS = Context Store + Context Compiler + Agent Runtime.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-25</span><span>Thinking</span><span>41 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="3894f0e6c23086cc971a533fe171359c3cd7008a470b4d10904f46c4301f6ba4"><h2 id="article-section-1">From AI Compute Infrastructure to AI Context Infrastructure</h2>
+<h3 id="article-section-2">——Enterprise Infrastructure Software Architecture Evolution in the AI Era</h3>
+<hr />
+<h2 id="article-section-3">Executive Summary</h2>
+<p><strong>Why now?</strong> The number of agents inside organizations is surpassing the number of employees. Human-agent collaboration density already exceeds human-human collaboration by one to two orders of magnitude. Agents have no tacit understanding, no implicit memory — the only thing they can work from is context that is explicitly provided. Context is becoming the bottleneck resource for intelligent organizational operations.</p>
+<p><strong>What is the new system?</strong> Enterprise Context OS: a new infrastructure software layer situated between Agents and Data Infrastructure, comprising three components:</p>
+<blockquote>
+<p>Enterprise Context OS = Context Store + Context Compiler + Agent Runtime</p>
+</blockquote>
+<p>These components answer three questions: Where does the organization's cognition reside? How is it compiled into agent working sets? How does it drive human-agent collaboration?</p>
+<p><strong>Why does it matter?</strong> The previous generation of IT systems managed organizational data. This generation must manage organizational cognition. This is the largest category-creation opportunity in enterprise infrastructure software since the database.</p>
+<hr />
+<h2 id="article-section-4">Chapter 1 Why Enterprise Context OS Is Needed</h2>
+<h3 id="article-section-5">1.1 The Fifth Infrastructure Revolution: Defined by Resource Management Paradigms</h3>
+<p>Every generational shift in enterprise IT infrastructure has a dividing line that is not "the technology got faster." The line is the emergence of a <strong>new, scarce resource that must be explicitly managed</strong>. The framework of this paper is based on <strong>resource management paradigms</strong> rather than industry technology eras — whenever a new scarce resource must be explicitly managed, it gives rise to a new layer of infrastructure software.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Resource Paradigm</th>
+<th>Scarce Resource</th>
+<th>Infrastructure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Compute Paradigm</td>
+<td>Compute tasks</td>
+<td>Operating systems</td>
+</tr>
+<tr>
+<td>Data Paradigm</td>
+<td>Data records</td>
+<td>Databases</td>
+</tr>
+<tr>
+<td>Connection Paradigm</td>
+<td>Information connections</td>
+<td>The Web</td>
+</tr>
+<tr>
+<td>Collaboration Paradigm</td>
+<td>Parallel evolution of documents / code</td>
+<td>Git / collaboration platforms</td>
+</tr>
+<tr>
+<td>Agent Paradigm</td>
+<td><strong>Context</strong></td>
+<td><strong>Enterprise Context OS</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>Context is the third resource — after compute and data — that enterprises must manage as a first-class resource.</p>
+<p>Boundary statement: Enterprise Context OS does not replace Linux or Windows. It sits between Agents and Data Infrastructure as a new infrastructure software layer. We call it an OS because it assumes operating-system-like responsibilities — abstracting, scheduling, isolating, and authorizing access to a scarce resource. We prefix it with Enterprise because what it manages is <strong>organizational cognition</strong>, not the context of a single model session.</p>
+<h3 id="article-section-6">1.2 Overall Architecture</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-01-architecture-en.png" alt="Overall Architecture" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-1ce1a23166e0d414-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-1ce1a23166e0d414-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-1ce1a23166e0d414-1440.webp 1440w, /media/articles/enterprise-context-os/fig-01-architecture-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Overall Architecture</figcaption></figure>
+<h3 id="article-section-7">1.3 First Principle: The Read-Write Cost Inversion</h3>
+<p>For forty years, information systems were built on an implicit assumption: <strong>writing is expensive, reading is free</strong>. A document is written once and read by a hundred people at near-zero marginal cost, so the entire architecture is optimized around "reducing the cost of writing."</p>
+<p>In the Agent era, this assumption inverts. A piece of knowledge is produced once, then invoked 10,000 times by 10,000 agents. Each invocation costs tokens, incurs inference latency, and consumes window space. Read volume has exploded by three to four orders of magnitude, and read quality directly determines work quality — stuffing 20,000 tokens of irrelevant content into a window wastes money and dilutes attention.</p>
+<p>From this we derive the first principle that runs through the entire paper:</p>
+<blockquote>
+<p><strong>AI-era information infrastructure is fundamentally about optimizing the cost of machines reading organizational cognition.</strong></p>
+</blockquote>
+<p>Structuring is not for human readability — it is to compress machine read cost. Versioning is not for archiving — it is to enable incremental reads. Indexing is not for a search box — it is to surface the minimum sufficient set within a bounded window. Every design decision that follows can be traced back to this principle.</p>
+<hr />
+<h2 id="article-section-8">Chapter 2 Why Existing Systems Fail</h2>
+<h3 id="article-section-9">2.1 Four Verbs and Five Gaps</h3>
+<p>High-density collaboration requires solving four verbs: <strong>understand</strong> (a new agent acquires complete task cognition within minutes), <strong>share</strong> (multiple agents access the same cognition at appropriate granularity and permission levels), <strong>hand off</strong> (transfer becomes a system operation rather than an alignment meeting), and <strong>continue</strong> (work builds on existing cognition, with increments automatically merging into history). The gaps in current systems are structural:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>System</th>
+<th>What It Does</th>
+<th>Structural Deficiency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Document platforms</td>
+<td>Store conclusions</td>
+<td>File-centric, not context-centric; loses "how the conclusion was reached"</td>
+</tr>
+<tr>
+<td>Knowledge bases</td>
+<td>Accumulate knowledge</td>
+<td>Depends on after-the-fact manual distillation; cannot keep pace with collaboration</td>
+</tr>
+<tr>
+<td>RAG</td>
+<td>Find information</td>
+<td>Answers "what," not "why"; no evolution history or causal chain</td>
+</tr>
+<tr>
+<td>Agent Memory</td>
+<td>Per-agent memory</td>
+<td>No version semantics, no permission model, no cross-agent merge</td>
+</tr>
+<tr>
+<td>Git</td>
+<td>Version text</td>
+<td>Manages textual diffs, not cognitive diffs</td>
+</tr>
+</tbody>
+</table></div>
+<p>The common deficiency points to a single void: <strong>no system treats the organization's cognitive process as a first-class resource to model, store, and govern.</strong></p>
+<h3 id="article-section-10">2.2 Boundary Clarification: Enterprise Context OS Is Not an Agent Platform</h3>
+<p>The most common market misconception is "Isn't this just an Agent Platform?" We must draw the boundary explicitly:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>Agent Platform</th>
+<th>Enterprise Context OS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core object</td>
+<td>The agent</td>
+<td>Organizational cognition</td>
+</tr>
+<tr>
+<td>Problem solved</td>
+<td>How tasks execute</td>
+<td>How cognition is managed</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>Session memory</td>
+<td>Organization-level context</td>
+</tr>
+<tr>
+<td>Collaboration model</td>
+<td>Agents calling agents</td>
+<td>Context Git (versioned cognitive collaboration)</td>
+</tr>
+<tr>
+<td>Knowledge source</td>
+<td>Bolted-on RAG</td>
+<td>Native Context Model</td>
+</tr>
+<tr>
+<td>Core capability</td>
+<td>Workflow orchestration</td>
+<td>Context Compiler</td>
+</tr>
+<tr>
+<td>Lifecycle</td>
+<td>Disappears when the task ends</td>
+<td>Grows with the organization</td>
+</tr>
+</tbody>
+</table></div>
+<p>In one sentence: <strong>Agent Platforms solve "who does the work"; Enterprise Context OS solves "on what basis, for what reason, and how does it continuously evolve."</strong> The relationship mirrors that of application servers and databases: Agent Platforms run agents; Enterprise Context OS supplies cognition to all agent platforms. There will be many Agent Platforms, and they will churn rapidly. Enterprise Context OS needs only one instance, and it accumulates value over the long term — this is precisely the line between infrastructure software and application software.</p>
+<hr />
+<h2 id="article-section-11">Chapter 3 Context Model: The Five-Level Object Hierarchy for Organizational Cognition</h2>
+<h3 id="article-section-12">3.1 The Cognitive Promotion Chain</h3>
+<p>The core design decision: <strong>do not model context as a single object type, but as a cognitive promotion chain</strong> — information is progressively promoted from raw events to formal organizational cognition, with each level carrying different confidence, merge rules, and lifecycle characteristics.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-02-cognitive-chain-en.png" alt="Cognitive Promotion Chain" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-97f4475d6b99bba6-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-97f4475d6b99bba6-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-97f4475d6b99bba6-1440.webp 1440w, /media/articles/enterprise-context-os/fig-02-cognitive-chain-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Cognitive Promotion Chain</figcaption></figure>
+<p><strong>Event</strong>: A spoken sentence, an edit, an agent inference step — append-only, immutable, signed by the actor, and the ground-truth source of the entire system. <strong>Claim</strong>: An assertion extracted from events, carrying provenance chains and confidence annotations, distinguishing "confirmed facts" from "an agent's speculation." <strong>Intent</strong>: The reason a task exists — its goals, constraints, and acceptance criteria. It is the sole basis for an agent to judge "what is relevant to me" and "what counts as done"; a Context Package without Intent is an incomplete deliverable. <strong>Decision</strong>: The organization's formal stance — it must be explicitly confirmed by a person with decision authority and is never auto-merged. <strong>Artifact</strong>: Code, documents, or data, existing as references rather than copies.</p>
+<h3 id="article-section-13">3.2 Entity Graph: The Relationship Layer</h3>
+<p>Entities (people, customers, products, technologies, projects) <strong>do not enter the main chain</strong> — they are not cognitive lifecycle objects; they are mounting points for cognition. The five-level objects interconnect through the Entity Graph:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-03-entity-graph-en.png" alt="Entity Graph Relationship Layer" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-413aacb7077d885f-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-413aacb7077d885f-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-413aacb7077d885f-1440.webp 1440w, /media/articles/enterprise-context-os/fig-03-entity-graph-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Entity Graph Relationship Layer</figcaption></figure>
+<p>The five-level objects are organized within <strong>Context Spaces</strong>: one task maps to one Space. Inside a Space, objects form a graph; the whole Space supports versioning. This chain draws a clear boundary from documents — <strong>merging two chat transcripts is meaningless; merging Claims, Intents, and Decisions is meaningful.</strong></p>
+<hr />
+<h2 id="article-section-14">Chapter 4 Context Store = Context Git + Memory Hierarchy</h2>
+<p>Context Store is a new storage category, on par with file systems, databases, and object stores. It is defined by two orthogonal dimensions: <strong>Context Git manages the evolution of cognition, and Memory Hierarchy manages the access efficiency of cognition.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-04-context-store-en.png" alt="Context Store Dual Dimensions" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-cad7323edf993267-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-cad7323edf993267-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-cad7323edf993267-1440.webp 1440w, /media/articles/enterprise-context-os/fig-04-context-store-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Context Store Dual Dimensions</figcaption></figure>
+<h3 id="article-section-15">4.1 Context Git: The Evolution Dimension</h3>
+<p>This is what fundamentally separates Context Store from databases, knowledge bases, and RAG. Five primitives fall into two categories: the <strong>daily cycle</strong> consists of commit / branch / merge — organizational work manifests as a context tree that constantly forks and converges; <strong>event-triggered</strong> primitives are fork / rebase — fork is triggered by cross-boundary collaboration (suppliers, partners, with automatic desensitization when crossing trust boundaries), and rebase is triggered by premise changes.</p>
+<p>Version topology is a first-class structure at the storage layer, not application-layer metadata. All object contents are content-addressed and immutable. Hot/cold lifecycle is semantically driven — once a task is archived, procedural details cool down, while key decision nodes remain permanently warm.</p>
+<h3 id="article-section-16">4.2 Memory Hierarchy: The Access Dimension</h3>
+<p><strong>Persistent Context</strong> (source of truth): The five-level objects, version topology, and Entity Graph are stored as an integrated whole and persisted permanently. <strong>Semantic Memory</strong> (acceleration layer): Vector indices, entity graphs, and multi-resolution summaries for each Space (one-sentence version / one-page version / full version, automatically updated as the Space evolves). This layer can be fully rebuilt from the persistent layer — just as a database index can be rebuilt from its table. <strong>Attention State Cache</strong> (Computational Memory Tier): KV Cache and other attention states — non-persistent, rebuildable, with lifetimes ranging from seconds to hours. Scale varies enormously with model architecture and precision, so we avoid giving fixed numbers; however, under long-context, high-concurrency workloads, aggregate volume entering the TB range is a clear trend. The reason to incorporate this tier is economics: when multiple agents share a context prefix, reusing attention states directly offsets the explosion in read cost — the first principle manifested at the most microscopic scale.</p>
+<hr />
+<h2 id="article-section-17">Chapter 5 Context Compiler: The Compiler of the Agent Era</h2>
+<h3 id="article-section-18">5.1 From Retrieval to Compilation</h3>
+<p>The Store answers "where does cognition reside." The Compiler tackles a sharper question: <strong>given a finite context window, generate the optimal cognitive working set for a specific task.</strong> This is not a retrieval problem. It is a compilation problem. What an agent needs is not "the top 20 relevant documents" but a precise, window-fitting working set ordered by attention efficiency.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-05-compiler-en.png" alt="Context Compiler Pipeline" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-ec6190b8f928d6ef-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-ec6190b8f928d6ef-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-ec6190b8f928d6ef-1440.webp 1440w, /media/articles/enterprise-context-os/fig-05-compiler-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Context Compiler Pipeline</figcaption></figure>
+<blockquote>
+<p><strong>Prompts go from handcrafted artifacts to compiled outputs.</strong></p>
+</blockquote>
+<h3 id="article-section-19">5.2 Context Package: The Standard Compilation Output</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-06-package-en.png" alt="Context Package Structure" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-9ddb66e4084014d9-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-9ddb66e4084014d9-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-9ddb66e4084014d9-1440.webp 1440w, /media/articles/enterprise-context-os/fig-06-package-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Context Package Structure</figcaption></figure>
+<p>The <strong>omissions</strong> field is especially critical: the compiler must explicitly state what it omitted, so the agent knows the boundaries of its own cognition. This is the mechanism that prevents "confident ignorance."</p>
+<h3 id="article-section-20">5.3 Context Compilation as Competitive Advantage</h3>
+<p>In the CPU era, the compiler determined software performance on the same hardware. In the AI era, the Context Compiler determines agent efficiency on the same model. Future gaps between organizations will not come from who has more data — data will commoditize — but from who can compile smaller, more accurate, and cheaper working sets from the same cognitive repository. Compilation quality is multiplied across every agent call, amplified by four orders of magnitude in call volume. <strong>The Context Compiler is the most intelligence-dense and hardest-to-replicate component in Enterprise Context OS. Enterprise competition will move from data competition to Context Compilation competition.</strong></p>
+<hr />
+<h2 id="article-section-21">Chapter 6 Agent Runtime: Control Plane and Execution Plane</h2>
+<h3 id="article-section-22">6.1 Dual-Plane Architecture</h3>
+<p>Drawing from the Kubernetes control-plane / data-plane separation:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-07-runtime-en.png" alt="Agent Runtime Dual Plane" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-4e1ae07b4b486522-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-4e1ae07b4b486522-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-4e1ae07b4b486522-1440.webp 1440w, /media/articles/enterprise-context-os/fig-07-runtime-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Agent Runtime Dual Plane</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Kubernetes</th>
+<th>Agent Runtime</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pod</td>
+<td>Agent Task</td>
+</tr>
+<tr>
+<td>Scheduler</td>
+<td>Agent Scheduler</td>
+</tr>
+<tr>
+<td>Controller (desired state convergence)</td>
+<td>Agent Controller (Intent attainment convergence)</td>
+</tr>
+<tr>
+<td>Namespace</td>
+<td>Context Space</td>
+</tr>
+<tr>
+<td>RBAC</td>
+<td>Capability (down to context slices)</td>
+</tr>
+<tr>
+<td>Resource quotas</td>
+<td>Token / compute budget</td>
+</tr>
+</tbody>
+</table></div>
+<p>The Control Plane continuously compares the task's Intent against the current State, driving the agent toward acceptance criteria convergence. <strong>The Control Plane is stable while the Execution Plane churns fast</strong> — this separation lets the Runtime both accumulate value and keep pace with model evolution.</p>
+<h3 id="article-section-23">6.2 Personal Agent and Agent Ownership Model</h3>
+<p>Each person's Personal Agent is their interface and trustee within the system: internally, it counteracts information overload ("three branches await your review, one has a cognitive conflict"); externally, it can be queried within authorized scope to represent the person. Its underlying asset is a continuously growing <strong>Personal Context Graph</strong>.</p>
+<p>Ownership clarification: <strong>enterprises will never "own" an employee's agent — they will only own "the authorized portion of a personal agent."</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-08-ownership-en.png" alt="Agent Ownership Model" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-e442079b07f49dcc-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-e442079b07f49dcc-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-e442079b07f49dcc-1440.webp 1440w, /media/articles/enterprise-context-os/fig-08-ownership-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Agent Ownership Model</figcaption></figure>
+<p>Three non-negotiable principles: <strong>Accountability chains must be traceable</strong> — every action is traceable along the delegation chain to a specific person; "my agent did it" is not a defense. <strong>Informed consent precedes agentification</strong> — authorization must be explicit and revocable. <strong>The graph must not be reverse-engineered for surveillance</strong> — prohibited for performance evaluation; enforced through hard technical guarantees in the permission layer, not policy promises.</p>
+<hr />
+<h2 id="article-section-24">Chapter 7 Cognitive Collaboration: Merge, Conflict, and Premise Propagation</h2>
+<p>Chapter 4 defined the structure of Context Git. This chapter defines its collaboration semantics — where the fundamental difference between cognition and code becomes visible.</p>
+<h3 id="article-section-25">7.1 Cognitive Merge: Surfacing Conflict, Not Eliminating It</h3>
+<p>The design philosophy must be unequivocal: <strong>the goal is to surface conflicts early, explicitly, and unavoidably, rather than to auto-resolve them.</strong> The biggest risk in the Agent era is not that agents fail to work — it is that the system quietly auto-generates a false consensus. An incorrect conclusion entering the organization's formal cognition under the guise of "merged" is far more destructive than any single-point error.</p>
+<p>Merge rules are tiered by object level: Events are auto-deduplicated; Claims auto-merge when evidence is sufficient and non-contradictory, escalating to <strong>Cognitive Conflict</strong> — a first-class status analogous to a Git merge conflict, entering an adjudication queue — when contradictions exist; Intent changes must be explicitly declared and trigger a rebase; <strong>Decisions are never auto-merged.</strong> The system's role is to "prepare the case file, not to act as judge": present the divergence points, the evidence and strength on each side, and available synthesis options — then stop, and hand the adjudication to a human. <strong>The process itself is sedimentation; conflict itself is signal.</strong></p>
+<h3 id="article-section-26">7.2 Context Rebase: Premise Propagation</h3>
+<p><strong>Rebase is the most widely overlooked yet highest-value primitive.</strong> The biggest waste in enterprises is not lack of knowledge — it is <strong>old assumptions continuing to drive new work</strong>: an upstream decision has changed, yet ten parallel downstream tasks continue for weeks on invalidated premises. Context Rebase makes premise changes propagate automatically — when a Decision is overturned, the system traverses the dependency graph to identify all affected active branches, flags the invalidated Claims and Intents, and notifies the relevant agents to re-validate. This is a capability entirely absent from traditional collaboration systems, and a direct payoff of storing the Entity Graph and version topology as an integrated whole.</p>
+<hr />
+<h2 id="article-section-27">Chapter 8 Three Phases of AI Infrastructure: Three Resource Types, Three Infrastructure Layers</h2>
+<p>The three phases of AI Infrastructure are, in essence, the sequential takeover of three resource types' management — closing the loop with the resource paradigm table in Chapter 1:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-09-three-phases-en.png" alt="AI Infra Three Phases" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-b2fad0e11fe7e9d2-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-b2fad0e11fe7e9d2-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-b2fad0e11fe7e9d2-1440.webp 1440w, /media/articles/enterprise-context-os/fig-09-three-phases-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI Infra Three Phases</figcaption></figure>
+<p>The first two phases optimize the price-performance ratio of model capabilities. Yet an awkward truth is emerging: <strong>model capability utilization is extremely low</strong> — organizations pay for powerful models but, unable to supply high-quality context, they extract only a fraction of the value. The bottleneck is migrating from "is there enough compute, is the model strong enough" to "how accurately can context be supplied." <strong>Compute management gave rise to Phase 1; model capability management gave rise to Phase 2; organizational cognition management will inevitably give rise to Phase 3 — three unfoldings of the same evolutionary logic.</strong></p>
+<p>The three phases are additive, not substitutive, and they share a single technical thread:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/enterprise-context-os/fig-10-kv-analogy-en.png" alt="KV Cache and Context Store Isomorphism" loading="lazy" decoding="async" width="1920" height="1280" srcset="/media/articles/enterprise-context-os/image.locsic-401002ab56efd7ab-640.webp 640w, /media/articles/enterprise-context-os/image.locsic-401002ab56efd7ab-960.webp 960w, /media/articles/enterprise-context-os/image.locsic-401002ab56efd7ab-1440.webp 1440w, /media/articles/enterprise-context-os/fig-10-kv-analogy-en.png 1920w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>KV Cache and Context Store Isomorphism</figcaption></figure>
+<p>For teams already building super-nodes, converged storage, and KV Cache pooling, extending upward to Context Store and Context Compiler is the natural continuation of the same technical line — <strong>from compute intelligence infrastructure to organizational intelligence infrastructure.</strong></p>
+<hr />
+<h2 id="article-section-28">Chapter 9 Deployment Roadmap and Endgame</h2>
+<h3 id="article-section-29">9.1 Three-Step Evolution</h3>
+<p><strong>Step 1 (Pilot)</strong>: Complete capture and five-level object modeling in three high-density scenarios — meetings, development, and documentation. Make "branch a task with an Intent contract to an agent, review, then merge back" work locally. Introduce the explicit cognitive conflict surfacing mechanism from day one. <strong>Step 2 (Platformization)</strong>: Build the first versions of the Memory Hierarchy and Compiler. Context Packages become the standard consumption interface for agents. Personal Agents cover core roles. The Ownership Model and authorization system launch in parallel. <strong>Step 3 (Ecosystem)</strong>: Open protocols to accept multi-source agent platforms. The context tree expands into an organization-wide cognitive graph, with controlled fork extending to supply chains and partners. The iron law remains unchanged: <strong>permissions, audit, and personal data boundaries precede scaling.</strong></p>
+<p>Stability dividing line: Context Model, Context Store, Context Compiler, and Control Plane are the foundation — they should be standardized and evolve slowly. Execution Plane and experience layers iterate rapidly with model capabilities. Get the foundation right, and the upper layers can be rewritten as many times as needed.</p>
+<h3 id="article-section-30">9.2 Endgame</h3>
+<p>The future enterprise technology stack has four layers: Agent — <strong>Enterprise Context OS</strong> — Data Infrastructure — Compute Infrastructure. The new layer comprises three components: Context Store answers where organizational cognition resides, Context Compiler answers how cognition is compiled into working sets, and Agent Runtime answers how collaboration is driven. Its significance to the Agent era equals that of the operating system to the computing era and the database to the data era — <strong>this is the largest category-creation opportunity in enterprise infrastructure software since the database.</strong></p>
+<p>The previous generation of IT systems managed organizational data. This generation must manage organizational cognition. When the cost of reading inverts, when cognition needs versioning, when premise changes need rebase, when conflicts need to be surfaced rather than buried, when every person's agent needs an authorizable memory — a new category of infrastructure software becomes inevitable. Whoever first turns context into a storable, compilable, authorizable, and continuable first-class resource will be the first to gain the ability to make a thousand agents and a hundred people truly collaborate. And the company that defines this category will stand at the center of the enterprise software landscape in the AI era.</p>
+<hr />
+<p>Disclaimer: This article is based on publicly available information, drawing on the MCP protocol specification (Anthropic, 2024–2026), Karpathy's Context Engineering concept (June 2025), Claude Code context management architecture analyses, the Agent Harness Engineering survey (CMU/Yale/Amazon et al., 2026), the <a href="http://Fetch.ai" target="_blank" rel="noopener noreferrer">Fetch.ai</a> Agentverse seven-layer Agent Cloud Stack paper (arXiv, July 2026), and multiple industry analyses of Agent infrastructure. This article does not constitute investment advice. Data herein is current as of July 25, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/enterprise-context-os/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/enterprise-context-os/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure&quot;, Locsic, 2026-07-25, https://locsic.com/thinking/enterprise-context-os/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When Agents Enter the Organization: How Enterprise Context OS Reconstructs Enterprise Information Infrastructure&quot;, Locsic, 2026-07-25, https://locsic.com/thinking/enterprise-context-os/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/context-as-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-07-25">2026-07-25</time><span>18 min read</span></span>
+                <strong>When Agents Enter the Organization: How Context Becomes Enterprise Infrastructure&#039;s Next Frontier</strong>
+                <em>As agent populations surge, context becomes the new bottleneck resource. Starting from the read-write cost inversion, the article derives the cognitive object model, Cognitive Merge, Context Rebase, and ultimately Enterprise Context OS — a new infrastructure layer for managing organizational cognition.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ai-native-organization-rewrite/">
+                <span class="related-card-meta"><time datetime="2026-07-25">2026-07-25</time><span>67 min read</span></span>
+                <strong>The Future of AI Native Organizations: A Topology Rewrite</strong>
+                <em>Starting from the NBER paradox, this article defines AI Native organizations and dissects their operating model across seven dimensions: collaboration, communication, organizational structure, efficiency, product and operations, industry impact, and talent.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/loop-engineering/">
+                <span class="related-card-meta"><time datetime="2026-07-10">2026-07-10</time><span>66 min read</span></span>
+                <strong>When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop</strong>
+                <em>Boris Cherny said he no longer writes prompts—he writes loops. As Anthropic and OpenAI converge on the same loop primitives, loop engineering is moving from concept to engineering practice. But 88% of agent projects fail in production—the real challenge isn&#039;t model intelligence, it&#039;s engineering reliability.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/open-weight-war/"><span>Newer</span><strong>The Open-Weight War: When the People Selling Walls Want to Close Open Source</strong></a><a href="/thinking/context-as-infrastructure/"><span>Older</span><strong>When Agents Enter the Organization: How Context Becomes Enterprise Infrastructure&#039;s Next Frontier</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">Context OS</span><span class="tag">Agent</span><span class="tag">infrastructure</span><span class="tag">enterprise</span><span class="tag">AI-native</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>From AI Compute Infrastructure to AI Context Infrastructure</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>——Enterprise Infrastructure Software Architecture Evolution in the AI Era</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Executive Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Chapter 1 Why Enterprise Context OS Is Needed</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.1 The Fifth Infrastructure Revolution: Defined by Resource Management Paradigms</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>1.2 Overall Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>1.3 First Principle: The Read-Write Cost Inversion</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Chapter 2 Why Existing Systems Fail</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.1 Four Verbs and Five Gaps</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.2 Boundary Clarification: Enterprise Context OS Is Not an Agent Platform</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Chapter 3 Context Model: The Five-Level Object Hierarchy for Organizational Cognition</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>3.1 The Cognitive Promotion Chain</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>3.2 Entity Graph: The Relationship Layer</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Chapter 4 Context Store = Context Git + Memory Hierarchy</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.1 Context Git: The Evolution Dimension</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>4.2 Memory Hierarchy: The Access Dimension</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Chapter 5 Context Compiler: The Compiler of the Agent Era</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>5.1 From Retrieval to Compilation</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>5.2 Context Package: The Standard Compilation Output</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5.3 Context Compilation as Competitive Advantage</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Chapter 6 Agent Runtime: Control Plane and Execution Plane</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.1 Dual-Plane Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6.2 Personal Agent and Agent Ownership Model</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Chapter 7 Cognitive Collaboration: Merge, Conflict, and Premise Propagation</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>7.1 Cognitive Merge: Surfacing Conflict, Not Eliminating It</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>7.2 Context Rebase: Premise Propagation</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Chapter 8 Three Phases of AI Infrastructure: Three Resource Types, Three Infrastructure Layers</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Chapter 9 Deployment Roadmap and Endgame</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>9.1 Three-Step Evolution</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>9.2 Endgame</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-25</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

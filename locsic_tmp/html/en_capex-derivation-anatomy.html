@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables — Locsic</title>
+  <meta name="description" content="AI data center optical interconnect is transitioning from pluggable to NPO/CPO." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables — Locsic" />
+  <meta property="og:description" content="AI data center optical interconnect is transitioning from pluggable to NPO/CPO." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="silicon photonics" />
+  <meta property="article:tag" content="optical communication" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="NPO" />
+  <meta property="article:tag" content="DSP" />
+  <meta property="article:tag" content="data center" />
+  <meta property="article:tag" content="semiconductor" />
+  <meta property="article:tag" content="supply chain" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables — Locsic" />
+  <meta name="twitter:description" content="AI data center optical interconnect is transitioning from pluggable to NPO/CPO." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/capex-derivation-anatomy/"},"headline":"Silicon Photonics' Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables","description":"AI data center optical interconnect is transitioning from pluggable to NPO/CPO.","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, silicon photonics, optical communication, CPO, NPO, DSP, data center, semiconductor, supply chain, AI Infrastructure Rebuild, Infrastructure, Supernode","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/capex-derivation-anatomy/","datePublished":"2026-07-15T07:05:56.297Z","dateModified":"2026-07-15T15:02:51.048Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Silicon Photonics' Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables","item":"https://locsic.com/thinking/capex-derivation-anatomy/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/capex-derivation-anatomy/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/capex-derivation-anatomy/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/capex-derivation-anatomy/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables</h1>
+        <p class="detail-summary js-detail-summary">AI data center optical interconnect is transitioning from pluggable to NPO/CPO. Who&#039;s at the bottleneck, where are the opportunities, and where are the supply gaps?</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-15</span><span>Thinking</span><span>27 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="210410652125d59927f6cd2e3ef72b75e82c7ae4af4bb740d8d81a90b11c0e79"><blockquote>
+<p>AI data center optical interconnect demand is undergoing an architectural transition from pluggable modules to NPO/CPO. Who holds the chokepoints in the supply chain, who has opportunities, and where are the supply-demand gaps — this article breaks down the silicon photonics value chain over the next three years from a component technology perspective.</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">I. The Demand Baseline</h2>
+<p>The most frequently cited 2030 AI capex figure is $3 trillion, derived from a five-step chain (GDP anchoring → gross margin conversion → physical ceiling verification). But every parameter picks the most optimistic value — 10% GDP contribution is 20–50x the IMF estimate, and 75% gross margin is a four-year-out target, not today's reality. Cross-checking with four independent methods yields a convergence range of approximately <strong>$1–2.5 trillion/year</strong>.</p>
+<p>For the optical communications supply chain, what matters is the implication: even at the most conservative end, total demand still has upside relative to today. Optical interconnects currently account for roughly 5–6% of computing center costs (cross-verified with industry sources), corresponding to a global optical module and component market of approximately $20–25 billion/year (LightCounting / TrendForce 2025–2026 estimates). If capex reaches $1–2.5 trillion by 2030 and optical interconnect's cost share breaks through from 5–6% toward 10% (driven by scale-up opticalization), the optical communications market could expand to $50–100 billion/year — doubling to tripling from current levels.</p>
+<p>This is not a shrinking market. What follows is a supply-demand breakdown within this market.</p>
+<hr />
+<h2 id="article-section-2">II. Component Technology Breakdown: Chokepoints from Electrical to Optical</h2>
+<p>The bill of materials for an optical module can be divided into three concentric layers: <strong>electrical chips</strong> (DSP/TIA/Driver/SerDes), <strong>optical chips and light sources</strong> (EML/silicon photonics wafers/CW lasers), and <strong>materials and packaging</strong> (TFLN/glass substrates/NPO-CPO processes). The barriers differ across layers, domestic substitution progress differs, and the impact on industry structure differs.</p>
+<p>Starting from the highest-barrier layer.</p>
+<h3 id="article-section-3">2.1 Electrical Chips: Highest Barriers, Hardest for Domestic Substitution</h3>
+<p><strong>DSP.</strong> Only three companies can deliver 1.6T optical module DSPs at volume globally: Marvell, Broadcom, and NVIDIA. Credo has 800G products but is still catching up on 1.6T. MaxLinear quotes roughly half of Marvell's price, but its production scale is far from the million-unit level.</p>
+<p>The DSP accounts for one of the highest BOM shares of any single component in an optical module. Its barriers come from two compounded factors: design complexity (a 1.6T DSP respin costs roughly $100 million), and manufacturing process (requiring successive generations of advanced-node refinement). Chips are made through iteration — without manufacturing capability you can't hone design capability, without design capability you can't win customers, and without customers you never get another iteration cycle. This loop is extremely hostile to latecomers.</p>
+<p>More subtle is the pricing power dynamic. According to industry sources, for the same DSP model, the purchase price paid by top-tier module makers versus second-tier players differs by roughly 30–40%. This is not a volume discount; it stems from structural cost advantages that top-tier manufacturers obtain by locking in chip suppliers (Innolight → Marvell, Eoptolink → Broadcom, TFC → NVIDIA). Even when second-tier companies win orders, turning a profit is extremely difficult.</p>
+<p><strong>TIA and Driver.</strong> For 1.6T modules that pass top-tier customer validation, essentially only Marvell's TIA qualifies. "Low value in BOM but a critical bottleneck" — the TIA accounts for far less BOM share than the DSP, but without it the entire chain stops. On the Driver side, MACOM is the exclusive Driver/TIA supplier for NVIDIA's in-house modules, while Marvell has a head start in the merchant market.</p>
+<p><strong>SerDes.</strong> 112G will be constrained for a while; 224G power consumption can't be brought down; and anything beyond that will definitely hit a wall. SerDes is the fundamental ceiling on electrical chip performance — it determines how fast the DSP can run and therefore the upper speed limit of the optical module.</p>
+<p><strong>Trend assessment: electrical chip chokepoints are hardening.</strong> Process and design barriers rise rather than fall as speeds increase, making domestic substitution the toughest challenge. No breakthrough path is visible in the near term.</p>
+<h3 id="article-section-4">2.2 Optical Chips: Segmented Assessment</h3>
+<p>Electrical chips have the highest barriers, but the optical chip landscape is more complex — it requires a component-by-component, tier-by-tier assessment.</p>
+<p><strong>EML (Electro-Absorption Modulated Laser).</strong> Industry consensus identifies a roughly 30–40% supply gap that will persist at least through next year. High-end EML remains in chronic shortage; low-end EML may face oversupply. Overseas suppliers (Lumentum, Coherent) are prioritizing wafer capacity toward high-power and EML products, while low-power legacy products may be strategically phased out.</p>
+<p><strong>Silicon Photonics Wafers.</strong> Tower Semiconductor is the key foundry. Its visible 2027 capacity corresponds to approximately 80–100 million 800G-equivalent optical modules. What does this mean? Global demand for 800G + 1.6T combined in 2026 is roughly 65–100 million units (multi-source cross-estimate). In other words, Tower's visible capacity alone approaches satisfying global demand — but capacity ramp takes time, and high-end capacity is prioritized for long-term agreement customers. The new fab scheduled for 2028 production is, according to industry sources, "built almost entirely for NPO." Silicon photonics wafer shortages mirror the EML pattern — tight at the high end, loose at the low end, with "the chokepoint shifting every two quarters."</p>
+<p><strong>High-Power CW Laser Sources.</strong> These need to be assessed in two tiers. NPO mainstream solutions use built-in light sources requiring only 100–130mW — this tier already has mature domestic solutions. The truly constrained tier is the roughly 400mW class aligned with NVIDIA's external light source architecture: domestic leader Yuanjie has just produced samples and is undergoing customer validation, with volume shipments expected no earlier than next year. Currently this tier is mainly supplied by Lumentum and Coherent. One revealing signal: during the most heated period of the NPO vs. CPO debate, orders for high-power CW lasers from these two suppliers rose rather than fell — indicating that total demand is exploding.</p>
+<p><strong>Trend assessment: optical chip chokepoints are diverging.</strong> EML and high-end CW laser sources remain in persistent shortage, but silicon photonics chips themselves are not the bottleneck. "Moore's Law has failed in photonics manufacturing, and that is precisely what benefits domestic players most." Photonics manufacturing does not depend on advanced process nodes; the process stays in place, allowing latecomers to catch up. Five to eight years ago, Chinese companies already held seven of the top ten global optical module rankings, and all silicon photonics chips used in Innolight's 800G/1.6T modules are now fully self-developed.</p>
+<h3 id="article-section-5">2.3 Materials Side: Opportunities for Breakthrough</h3>
+<p>The first two layers — electrical chips and optical chips — have relatively fixed competitive landscapes. But the third layer (materials and packaging) is where variables capable of reshaping the landscape are emerging.</p>
+<p><strong>Thin-Film Lithium Niobate (TFLN).</strong> The fundamental limitation of traditional silicon photonic modulators is this: silicon's own electro-optic coefficient is low, so high-speed modulation relies on PN junction carrier dispersion effects — at the cost of high drive voltage and limited bandwidth. TFLN uses lithium niobate's electro-optic effect to achieve modulation directly — higher bandwidth, lower drive voltage, and lower insertion loss (referencing HyperLight product data from the Harvard spinout).</p>
+<p>More critically, the industrialization barrier is extremely low. The ultimate bill-of-materials cost for an 8-inch wafer is roughly ¥2,000 RMB, with a full production line investment of about ¥100 million RMB. The two critical equipment types — ion implantation and hybrid bonding — already have domestic turnkey solutions. "The barrier is so low that individual entrepreneurs can enter the space." If TFLN achieves scaled adoption in 1.6T and above modules, the profit distribution of the modulator segment will be reshuffled.</p>
+<p><strong>Strained Germanium Substrates.</strong> Silicon's low hole mobility limits the performance ceiling of silicon-based modulators and photodetectors. Strained germanium uses lattice strain to raise hole mobility to compound-semiconductor levels — roughly 10× that of silicon. If volume production matures, it could enable silicon-based optoelectronic integrated chips to approach InP performance, reducing dependence on scarce III-V materials. Still in early R&amp;D, but the direction merits attention.</p>
+<p><strong>Glass Substrates and TGV (Through-Glass Via).</strong> Traditional organic substrates (ABF carriers) suffer from high dielectric loss at high-speed signals, becoming a bottleneck for 224G and beyond SerDes. Glass substrates have a lower dielectric constant and lower loss, significantly improving signal integrity. Universities have already built 8-inch pilot lines. NVIDIA senior management recently visited TFC to discuss a "glass bridge" approach — using glass substrates to replace traditional organic substrates.</p>
+<p><strong>Trend assessment: the acoustic filter industry proved this once before.</strong> From Murata's monopoly to domestic substitution, the core driver was material switching. The silicon photonics industry may be undergoing the same transition: material changes alter manufacturing barriers, and manufacturing barrier changes alter competitive landscapes.</p>
+<h3 id="article-section-6">2.4 Packaging and Interconnects: Yield Decides the Winner</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">Route</th>
+<th style="text-align:center">Current Yield</th>
+<th style="text-align:center">Expected Next Year</th>
+<th style="text-align:center">Key Challenges</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">Pluggable</td>
+<td style="text-align:center">≥95%</td>
+<td style="text-align:center">Stable</td>
+<td style="text-align:center">Power pressure at higher speeds</td>
+</tr>
+<tr>
+<td style="text-align:center">NPO</td>
+<td style="text-align:center">&lt;60%</td>
+<td style="text-align:center">80–90%</td>
+<td style="text-align:center">Socket signal integrity, impedance, stress</td>
+</tr>
+<tr>
+<td style="text-align:center">CPO</td>
+<td style="text-align:center">Low</td>
+<td style="text-align:center">Gradually improving</td>
+<td style="text-align:center">TSMC process yield ramp</td>
+</tr>
+</tbody>
+</table></div>
+<p>Every route competition ultimately resolves on the yield curve.</p>
+<p>NPO's current yield is below 60%, meaning that for every 100 optical engines produced, over 40 have something go wrong at some stage — coupling deviation, solder defects, socket contact failure. Next year it's expected to reach 80–90%. This is the dividing line for NPO economics — and it's not just a number.</p>
+<p>Why is 80% the critical inflection point? The cost structure of optical module assembly follows a classic yield curve: every 10 percentage points of yield improvement increases effective output by roughly 17% (1/0.6 → 1/0.7). But the more important effect is non-linear: fixed costs (equipment depreciation, production line construction) account for a disproportionately large share of total cost, and during the yield ramp-up phase, those fixed costs are borne entirely by the first N units. When yield moves from 60% to 80%, the fixed-cost allocation per good unit shifts from "1/0.6" to "1/0.8" — a ~25% reduction. And beyond 80%, every additional 5 points of yield improvement produces an even sharper cost drop, because the breakeven point has already been crossed.</p>
+<p>This means NPO is uneconomical in 2026 but may suddenly become economical in 2027 — and the non-linear cost curve means this transition could happen within a single quarter. Module makers that invest in NPO socket design and precision assembly equipment in 2026 — even if they lose money on early deliveries — will face a cost advantage reversal in 2027. Those who wait until NPO economics are confirmed will confront an already-matured supply chain and locked-in customer relationships.</p>
+<p>NPO's serviceability is often questioned. But NVIDIA's "external laser + replaceable optical assembly" architecture has already thought through the maintenance interface — what remains is primarily a yield problem. That said, "everyone assumes you just plug it in, but that's not how it works." NPO sockets involve high-speed differential signals (112G/224G) transmitting through mechanical contact surfaces — impedance matching, contact stress, and mechanical stability after thermal cycling are all hard engineering problems. These cannot be solved by "production-line tuning"; they require incorporating the socket into signal-link simulation from the design stage.</p>
+<p><strong>Trend assessment: the packaging segment represents an opportunity window for coupling, bonding, and inspection equipment vendors.</strong> Regardless of whether CPO or NPO ultimately succeeds, demand for precision manufacturing equipment is growing.</p>
+<hr />
+<h2 id="article-section-7">III. Industry Structure: A Technology-Driven Reshuffle</h2>
+<p>The chokepoint analysis at the component level reveals barrier heights. But barriers are only part of the picture — who is surmounting them and who is being crushed by them requires looking at the direction of industrial organization.</p>
+<h3 id="article-section-8">3.1 Route Divergence: Two Models of Industrial Organization</h3>
+<p>Co-Packaged Optics (CPO) is, in essence, integration — it requires a single dominant player who simultaneously controls AI chip design, advanced packaging processes, and optical integration. Globally, only one or two groups fit this profile: NVIDIA plus TSMC. CPO is not a standalone technology; it is system-level integration — the AI chip and the optical engine are interconnected on the same advanced packaging substrate, physically inseparable.</p>
+<p>Near-Packaged Optics (NPO) is, in essence, decoupling — the optical engine and the switch ASIC are independently packaged and connected through a standardized socket. Each segment can be supplied by different specialized companies; the system is serviceable and replaceable.</p>
+<p>This is not purely a technology choice. The US is pursuing CPO because it lacks a massive optical module supply chain comparable to China's, but possesses a "master integrator" in NVIDIA + TSMC. China is pursuing NPO because it commands 70% of global optical module production capacity, yet "suffers from a severe shortage of electrical chips" — without an advanced packaging and high-end electrical chip ecosystem, blindly pursuing CPO would be suicidal.</p>
+<p><strong>Signal for domestic CPO activation:</strong> It is not a yield number breakthrough; it is the emergence of a domestic "master integrator" — that is, a company that simultaneously possesses its own AI chips, advanced packaging integration capability, and optical integration capability. For most domestic GPU companies, "before talking about CPO, talk about whether you'll still be in business." If the chip itself lacks competitiveness, no optical interconnect solution — however advanced — earns you a seat at the table.</p>
+<p>Demand-side evidence also supports the NPO route: Amazon and Meta have signed long-term agreements for NPO with volume ramping next year; NVIDIA is testing 3.2T NPO, Amazon is testing 6.4T NPO; Tower's 2028 new fab is built essentially for NPO.</p>
+<h3 id="article-section-9">3.2 Whose Hand Is Strengthening, Whose Hand Is Weakening</h3>
+<p><strong>NVIDIA is evolving from a chip supplier into an optical system integrator.</strong> It doesn't just sell GPUs — it is manufacturing its own optical modules (future share may exceed 50%), replacing external DSP procurement with in-house designs, and locking up upstream high-power laser capacity by investing $2 billion each into Coherent and Lumentum. $4 billion is not a financial investment; it is about securing delivery and exclusivity. NVIDIA's "external laser + replaceable optical assembly" architecture effectively pulls a portion of the optical module industry's profit and decision rights from module makers into its own ecosystem.</p>
+<p><strong>Cloud providers are fighting for upstream bargaining power.</strong> Meta is paying Corning $6 billion to source glass substrates directly, bypassing the entire intermediary chain. Google has long self-developed TPUs and OCS (Optical Circuit Switching), keeping optical interconnect control in its own hands. The party that pays does not want intermediaries skimming profits — "whoever decides, whoever pays" — and when optical interconnect costs rise from 5–6% to 10% of computing center capex, the paying party will only care more.</p>
+<p><strong>China's top-tier module makers hold their ground through chip supplier lock-in.</strong> Innolight locks in Marvell, Eoptolink locks in Broadcom, TFC locks in NVIDIA. For the same DSP, top-tier firms buy 30–40% cheaper than second-tier players. This price gap is not a simple "volume discount" — it is a structural cost advantage. Chip vendors allocate limited capacity to long-term order partners who already have customer qualification. Top-tier module makers operate a virtuous cycle: "chip resource lock-in → cost advantage → customer qualification → larger orders → stronger lock-in."</p>
+<p><strong>Second-tier module makers are being squeezed from both sides.</strong> One quote from the industry captures the situation sharply: "Even if you give me an order, I still can't make money." Without chip resource lock-in or a top-tier customer qualification cycle, the same DSP costs 30–40% more on procurement, leaving essentially zero profit margin. The pressure comes from both directions: upstream, chip vendors prioritize capacity for top-tier customers — second-tier players face higher procurement prices or cannot access the latest models; downstream, the cloud provider qualification cycle runs 2–3 years, and failing to enter the qualification list means no bidding eligibility at all. Hundreds of companies make 800G modules, but only a handful of top-tier firms can actually turn a profit.</p>
+<h3 id="article-section-10">3.3 Two Simultaneous Movements: Integration and Decoupling</h3>
+<p>Two opposing movements are happening in this industry at the same time:</p>
+<p><strong>Upstream is integrating.</strong> Barriers in electrical chips (DSP, TIA) rise with speed increases. The number of suppliers capable of delivering 1.6T at volume has never increased — it is actually shrinking. NVIDIA's in-house DSP replaces some of Marvell/Broadcom's addressable market, but the set of external options does not expand. In optical chips, high-end EML and 400mW CW laser source capacity is concentrated among a small number of overseas suppliers (Lumentum, Coherent). The upstream is characterized by "a shrinking supplier count and rising individual bargaining power."</p>
+<p><strong>Midstream is diverging.</strong> The technology barrier for module assembly is declining (standardization is increasing), but the commercial barrier is rising (2–3 year qualification cycles, non-replicable chip supplier lock-in). The result: top-tier concentration rises, while the number of tail players increases but without profitability. "Hundreds of module makers produce 800G, but only about ten optical module companies are listed on A-shares, and roughly one-third of them are unprofitable." By comparison, there are about 80 listed LED companies and about 40 listed PCB companies — the optical module segment shows notably higher concentration and "top-tier profitability" than comparable industries.</p>
+<p><strong>Downstream is thriving.</strong> Coupling equipment, bonding equipment, inspection equipment, optical assembly — regardless of whether CPO or NPO ultimately succeeds, demand for precision manufacturing equipment and advanced packaging is structurally inelastic. As NPO yields climb from under 60% toward 80–90%, massive engineering investment and equipment upgrades will be required.</p>
+<h3 id="article-section-11">3.4 An Additional Layer: Global vs. China Divergence</h3>
+<p>The same route question may have two different answers in the global market versus the Chinese market.</p>
+<p>Globally, the three system platform players — NVIDIA (GPU architecture) + Broadcom (switch ASIC) + TSMC (advanced packaging) — hold enormous pricing power. Optical module makers are "spec-guided contract manufacturers" in this system: NVIDIA defines architecture and specifications, TSMC defines process and yield, and module makers execute to drawings. Profit margins are compressed between manufacturing cost and a thin engineering premium.</p>
+<p>In China, procurement logic differs. Cloud providers and state-owned enterprises prioritize power reduction and cost savings over matching the global cutting edge in absolute performance. This implies two things: first, domestic module makers do not need to keep pace with NVIDIA's latest specifications every generation — 1.6T can arrive six months to a year later, as long as power and cost are under control; second, value allocation may shift back toward chip suppliers — because customers are willing to pay a premium for power reduction, and the core of power reduction often lies at the chip level.</p>
+<p>For domestic module makers, this is both a buffer and a constraint. The buffer: no need to participate in the global frontier arms race; they can follow behind and scale up mature products. The constraint: profit margins are squeezed by chip suppliers, and if they stay out of frontier iteration long enough, the technology gap keeps widening.</p>
+<p>A signal worth noting: an NPO advancement organization led by Huawei has recently been established. This means China is attempting to define NPO standards at its own pace — not following NVIDIA's CPO route, but building technical specifications suited to the capabilities of China's optical communications supply chain within the NPO framework. If this route gains procurement support from domestic cloud providers, China's optical communications supply chain will form a relatively self-contained supply-demand loop within the NPO ecosystem.</p>
+<hr />
+<h2 id="article-section-12">IV. Market Assessment: Where the Light Is, and Who Pays</h2>
+<p>The previous three sections analyzed the technology landscape and competitive structure of the supply chain. The final question: what do these structural changes mean? Where is the optical market? Who pays? Which way does the supply-demand balance tilt?</p>
+<h3 id="article-section-13">4.1 Where is the Optical Market?</h3>
+<p>Optical interconnect demand is not a homogeneous market; it has three tiers with different growth rates:</p>
+<p><strong>Scale-out (horizontal expansion): largest volume, steady growth.</strong> Switch interconnects within AI clusters, currently dominated by 800G and transitioning toward 1.6T. This is the main body of the current optical module market — approximately 70%+ of global optical module shipments (TrendForce estimate). Growth follows AI cluster scale expansion linearly — not the fastest, but the largest volume. The 1.6T transition will push single-mode ASP up 30–50%.</p>
+<p><strong>Scale-up (vertical expansion): fastest growth, largest increment.</strong> GPU interconnects are approaching the bandwidth and power ceiling of copper. The opticalization of NVIDIA's NVLink is the single largest incremental driver over the next three years — if scale-up opticalization lands in 2027–2028, this tier alone will create a multi-billion-dollar market that does not exist today. This is also the primary driver of optical interconnect's cost share breaking through from 5–6% toward 10%.</p>
+<p><strong>Scale-across (inter-building interconnect): steady growth.</strong> When AI clusters are distributed across multiple buildings due to power and space constraints, DCI (Data Center Interconnect) modules are a structural necessity. Marvell's integrated coherent DSP solution holds a first-mover advantage in this segment. Growth is slower than scale-out and scale-up, but highly certain.</p>
+<p><strong>Assessment: whichever interconnect tier gets opticalized first is the largest incremental market. Scale-up opticalization is the key variable over the next three years.</strong></p>
+<h3 id="article-section-14">4.2 Shifting Customer Landscape</h3>
+<p>The current buying structure is dominated by cloud providers. "Whoever decides, whoever pays" — the higher optical interconnect costs rise as a share of computing center capex, the more the paying party cares.</p>
+<p>But this structure is being challenged from multiple directions:</p>
+<ul>
+<li><strong>NVIDIA's role is evolving from supplier to integrator.</strong> It doesn't just sell GPUs — it manufactures its own modules, locks up laser capacity, and defines interconnect architectures. $4 billion invested in Coherent + Lumentum is not a financial investment; it is about securing supply and exclusivity. When NVIDIA's in-house module share exceeds 50%, it effectively becomes the world's largest optical module "buyer-manufacturer" — procuring from itself while defining market standards.</li>
+<li><strong>Cloud providers are extending upstream.</strong> Meta sources glass substrates directly from Corning for $6 billion; Google self-develops OCS. The paying party does not want intermediaries skimming profits.</li>
+<li><strong>Model companies as a potential wildcard.</strong> If a "token factory" business model emerges — model companies bypassing cloud providers to deploy inference capacity directly — the buying structure shifts yet again. The precondition is that model companies' inference revenue is sufficient to cover data center depreciation and operating costs; the current threshold is around 75% inference gross margin (Anthropic's 2028 target). If token prices fall faster than costs, the "token factory" is uneconomical; if the reverse, model companies have every incentive to build their own inference infrastructure and order directly from laser and silicon photonics wafer suppliers. This scenario in 2026 is only a possibility, but it may be the biggest variable reshaping the buying structure after 2028. "In the end, it's a power game over who controls the token exit."</li>
+<li><strong>The survival question for domestic GPU companies.</strong> For most domestic GPU companies, "before talking about CPO, talk about whether you'll still be in business" — if the chip itself lacks competitiveness, no optical interconnect solution matters.</li>
+</ul>
+<h3 id="article-section-15">4.3 Supply-Demand Summary</h3>
+<p>Back to the original question: will silicon photonics capacity be oversupplied?</p>
+<p>Segmented view:</p>
+<ul>
+<li><strong>Pluggable modules: possible oversupply.</strong> China's production capacity is large, standardization is high — "any standardized product that China can manufacture at scale will inevitably face oversupply."</li>
+<li><strong>Upstream optical chips, EML, silicon photonics wafers: persistent shortage.</strong> Gap of roughly 30–40%, persisting at least through next year. "The chokepoint shifts every two quarters."</li>
+<li><strong>CPO capacity: far from sufficient.</strong> Yield is still low; volume production is at least 2–3 years away.</li>
+<li><strong>Electrical chips (DSP/TIA): tightest bottleneck.</strong> Three-company monopoly with rising barriers.</li>
+</ul>
+<p>Why is "the fear not oversupply, but becoming obsolete right when you've built it"? Because the technology generation cycle in silicon photonics is accelerating — the window from pluggable to NPO to CPO may be only 3–5 years. A company investing in an 800G pluggable line today may face NPO substitution pressure by 2028. Investment logic is replacing consumption logic: the competition is no longer about how cheap each module is, but whether you show up at the right technology node at the right time.</p>
+<p>In this landscape, "getting a seat at the table" comes before parameter leadership. No top-tier cloud provider has ever had more than five optical module suppliers. The top-tier manufacturers obtain structural cost advantages through chip supplier lock-in. For every entrant — solve the qualification problem first, then debate the merit problem.</p>
+<hr />
+<h2 id="article-section-16">Closing: Three Layers of Judgment</h2>
+<p>Returning to the opening question: optical interconnect is transitioning from pluggable to NPO/CPO — what does this mean for the supply chain?</p>
+<p><strong>First layer: not every segment benefits simultaneously.</strong> Electrical chip barriers are rising, optical chip chokepoints are diverging, and the materials side is producing disruptors. The biggest beneficiaries are those standing at technology inflection points — if TFLN matures, the modulator segment gets reshuffled; if NPO yield crosses 80%, the NPO economics inflection point arrives; if scale-up opticalization lands, optical interconnect's cost share doubles. Each inflection point is a window.</p>
+<p><strong>Second layer: the route debate is not about technology, it's about industrial organization.</strong> Whether CPO or NPO wins does not depend on whose parameters are better, but on which model of industrial organization suits its soil. America's integration route requires a "master integrator"; China's decoupling route requires ecosystem collaboration. Both answers can be correct simultaneously.</p>
+<p><strong>Third layer: the biggest risk is not oversupply, it's mismatch.</strong> In a window of accelerating technology generations — pluggable to NPO to CPO may span only 3–5 years — the most expensive outcome is not building something nobody wants, but building something that gets replaced just as you finish. Investment logic has already replaced consumption logic. The survivors will not be the cheapest, but those standing on the right node.</p>
+<p>Beneath these three layers of judgment, there is only one word: positioning.</p>
+<hr />
+<p><em>Data sources: IMF World Economic Outlook (April 2026); Gartner IT Spending Forecast (April 2026); BloombergNEF AI Data Center Report (March 2026); Epoch AI Data Insights (May 2026); Futurum Group AI Capex 2026; LightCounting / TrendForce optical module market estimates 2025–2026; Forbes / Sacra / SemiAnalysis model company financial analysis; DeepFundamental optical module market analysis; ASML 2025 Annual Report and Q1 2026 Earnings; CNBC / BusinessWire / Meta / Tower Semiconductor / Coherent / Lumentum official announcements. Industry supply-demand data cross-verified with industry sources and not independently audited. This is not investment advice.</em></p>
+<p><em>Data as of: July 15, 2026.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/capex-derivation-anatomy/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/capex-derivation-anatomy/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables&quot;, Locsic, 2026-07-15, https://locsic.com/thinking/capex-derivation-anatomy/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Silicon Photonics&#039; Three-Year Reshuffle: Component Bottlenecks, Route Divergence, and Supply-Demand Variables&quot;, Locsic, 2026-07-15, https://locsic.com/thinking/capex-derivation-anatomy/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 min read</span></span>
+                <strong>Corning GlassBridge: Fiber-to-PIC Coupling and the Limits of CPO Manufacturing Claims</strong>
+                <em>What GlassBridge changes at the fiber-to-PIC interface, how coupling loss affects laser power, and what detachable assembly does not prove. Manufacturer specifications, calculations and production milestones are separated so the engineering claims can be checked.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/morgan-stanley-rubin-bom-teardown/">
+                <span class="related-card-meta"><time datetime="2026-05-27">2026-05-27</time><span>12 min read</span></span>
+                <strong>The $7.8M AI Rack Estimate: Reading Morgan Stanley&#039;s Rubin BOM Assumptions</strong>
+                <em>A review of historical Rubin VR200 NVL72 rack estimates attributed to Morgan Stanley: GPU and memory shares, reproducible arithmetic, and the difference between BOM cost, rack price and margin. The $7.8M figure is not a current supplier quote; original pricing inputs remain unverified.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 min read</span></span>
+                <strong>Physical Constraints in the AI Supply Chain: Four Bottlenecks and the Reshaping Landscape</strong>
+                <em>AI investment commitments are not the same as delivered capacity. This analysis separates qualified CoWoS packages, HBM bit supply, energized power and domestic substitution, explaining which measurements reveal a real bottleneck and which comparisons overstate one.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/scale-across-ai-networking/"><span>Newer</span><strong>Scale-Across: AI Clusters Are Growing Across Cities</strong></a><a href="/thinking/semiconductor-crash-memory-forecast/"><span>Older</span><strong>When the Best Earnings Meet the Worst Crash: A Structural Anatomy of the Semiconductor Selloff and Memory Market Forecasts</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">silicon photonics</span><span class="tag">optical communication</span><span class="tag">CPO</span><span class="tag">NPO</span><span class="tag">DSP</span><span class="tag">data center</span><span class="tag">semiconductor</span><span class="tag">supply chain</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>I. The Demand Baseline</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>II. Component Technology Breakdown: Chokepoints from Electrical to Optical</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2.1 Electrical Chips: Highest Barriers, Hardest for Domestic Substitution</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.2 Optical Chips: Segmented Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.3 Materials Side: Opportunities for Breakthrough</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.4 Packaging and Interconnects: Yield Decides the Winner</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>III. Industry Structure: A Technology-Driven Reshuffle</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 Route Divergence: Two Models of Industrial Organization</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 Whose Hand Is Strengthening, Whose Hand Is Weakening</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 Two Simultaneous Movements: Integration and Decoupling</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3.4 An Additional Layer: Global vs. China Divergence</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>IV. Market Assessment: Where the Light Is, and Who Pays</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.1 Where is the Optical Market?</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4.2 Shifting Customer Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.3 Supply-Demand Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Closing: Three Layers of Judgment</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-15</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

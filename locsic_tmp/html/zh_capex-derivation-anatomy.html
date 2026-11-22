@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>硅光产业链的三年重构：器件卡位、路线分叉与供需变量 — Locsic</title>
+  <meta name="description" content="AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。 AI 数据中心的光互联需求正在经历从可插拔向 NPO/CPO…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="硅光产业链的三年重构：器件卡位、路线分叉与供需变量 — Locsic" />
+  <meta property="og:description" content="AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。 AI 数据中心的光互联需求正在经历从可插拔向 NPO/CPO…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/capex-derivation-anatomy/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="silicon photonics" />
+  <meta property="article:tag" content="optical communication" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="NPO" />
+  <meta property="article:tag" content="DSP" />
+  <meta property="article:tag" content="data center" />
+  <meta property="article:tag" content="semiconductor" />
+  <meta property="article:tag" content="supply chain" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="硅光产业链的三年重构：器件卡位、路线分叉与供需变量 — Locsic" />
+  <meta name="twitter:description" content="AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。 AI 数据中心的光互联需求正在经历从可插拔向 NPO/CPO…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/capex-derivation-anatomy/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/capex-derivation-anatomy/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/capex-derivation-anatomy/"},"headline":"硅光产业链的三年重构：器件卡位、路线分叉与供需变量","description":"AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。 AI 数据中心的光互联需求正在经历从可插拔向 NPO/CPO…","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"AI, silicon photonics, optical communication, CPO, NPO, DSP, data center, semiconductor, supply chain, AI 基础设施重构, Infrastructure, Supernode","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/capex-derivation-anatomy/","datePublished":"2026-07-15T07:05:56.297Z","dateModified":"2026-07-15T15:02:51.048Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"硅光产业链的三年重构：器件卡位、路线分叉与供需变量","item":"https://locsic.com/zh/thinking/capex-derivation-anatomy/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/capex-derivation-anatomy/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/capex-derivation-anatomy/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/capex-derivation-anatomy/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">硅光产业链的三年重构：器件卡位、路线分叉与供需变量</h1>
+        <p class="detail-summary js-detail-summary">AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-15</span><span>思考</span><span>27 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="7f5215c7379136447d3e96b9ae02f42eb1c92541f38b30d5de89921e9385ee14"><blockquote>
+<p>AI 数据中心的光互联需求正在经历从可插拔向 NPO/CPO 的架构跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里——本文从器件技术分析出发，拆解硅光产业链的未来三年。</p>
+</blockquote>
+<hr />
+<h2 id="article-section-1">一、需求坐标</h2>
+<p>在拆解光通信产业链之前，先确定一个需求端的地板。产业界引用最多的 2030 年 AI capex 预测是 $3 万亿，来自一套五步推导链（GDP 锚定 → 毛利率换算 → 物理天花板验算）。但每一步的参数都取了最乐观值——GDP 贡献 10% 是 IMF 测算值的 20-50 倍，75% 毛利率是四年后的目标而非现状。用四种独立方法重新推导（支出外推、物理约束、企业替代逻辑、GDP 增量映射），收敛区间约 <strong>$1-2.5 万亿/年</strong>。</p>
+<p>对光通信产业链来说，这个区间意味着：即使取最保守端，需求总量相比当前仍有上行空间。光互联目前约占算力中心成本的 5-6%（产业链交叉核实），对应全球光模块和光器件市场约 $200-250 亿/年（LightCounting / TrendForce 2025-2026 估算）。如果 capex 在 2030 年达到 $1-2.5 万亿，且光互联占比从 5-6% 向 10% 突破（scale-up 光化驱动），光通信市场可能扩张到 $500-1,000 亿/年级别——相比当前翻一到两番。</p>
+<p>这不是一个即将萎缩的市场。以下是这个市场内部的供需拆解。</p>
+<hr />
+<h2 id="article-section-2">二、器件技术拆解：从电到光的卡位</h2>
+<p>光模块的物料结构可以分为三个圈层：<strong>电芯片</strong>（DSP/TIA/Driver/SerDes）、<strong>光芯片与光源</strong>（EML/硅光晶圆/CW 激光器）、<strong>材料与封装</strong>（TFLN/玻璃基板/NPO-CPO 工艺）。三个圈层的壁垒高低不同、国产化进度不同、对产业格局的影响也不同。</p>
+<p>从壁垒最高的圈层开始。</p>
+<h3 id="article-section-3">2.1 电芯片：壁垒最高，国产最难</h3>
+<p><strong>DSP。</strong> 全球能批量交付 1.6T 光模块 DSP 的只有三家：Marvell、Broadcom、NVIDIA。Credo 有 800G 产品，1.6T 还在追赶。MaxLinear 报价约为 Marvell 的一半，但量产规模还远未到百万级。</p>
+<p>DSP 是整个光模块中 BOM 占比最高的单一器件之一。它的壁垒来自两个叠加：一是设计复杂度（1.6T DSP 的改版成本约一亿美元），二是制造工艺（需要先进制程迭代锤炼）。芯片是靠迭代做出来的——没有制造能力就无法锤炼设计能力，没有设计能力就拿不到客户，拿不到客户就更没有迭代机会。这个循环对后进者极其不友好。</p>
+<p>更微妙的是定价权。据产业链人士透露，同款 DSP，头部模组厂的买价与二线厂相差约 30-40%。这不是因为量大优惠，而是因为头部厂通过绑定芯片厂（旭创→Marvell、新易盛→Broadcom、天孚→NVIDIA）获得了结构性成本优势。二线厂即使拿到订单也很难赚钱。</p>
+<p><strong>TIA 与 Driver。</strong> 1.6T 模块能通过头部客户验证的 TIA 基本只有 Marvell 一家。"价值量不高但卡脖子"——TIA 在 BOM 中占比远低于 DSP，但缺了它整条链就跑不通。Driver 方面，MACOM 是 NVIDIA 自产模块的独家 Driver/TIA 供应商，Marvell 在外部市场占先机。</p>
+<p><strong>SerDes。</strong> 112G 会卡一段时间，224G 功耗下不来，再往上肯定被卡。SerDes 是电芯片性能天花板的基础约束——它决定了 DSP 能跑到多快，也决定了光模块的速率上限。</p>
+<p><strong>趋势判断：电芯片卡位在强化。</strong> 工艺和设计壁垒随速率提升不降反升，国产替代难度最高。短期内看不到破局路径。</p>
+<h3 id="article-section-4">2.2 光芯片：分档看待</h3>
+<p>电芯片是最高壁垒，但光芯片的情况更复杂——需要分器件、分档次看。</p>
+<p><strong>EML（电吸收调制激光器）。</strong> 产业链共识认为存在约 30-40% 的供应缺口，至少持续到明年。高端 EML 持续紧缺，低端可能过剩。海外厂（Lumentum、Coherent）正在把晶圆产能优先挪向高功率和 EML，低功率老品可能被战略性放弃。</p>
+<p><strong>硅光晶圆。</strong> Tower Semiconductor 是关键代工方。其 2027 年可见产能对应约 8,000 万至 1 亿只 800G 等效光模块——这是什么概念？2026 年全球 800G+1.6T 需求合计约 6,500 万至 1 亿只（多源交叉估算）。也就是说，仅 Tower 一家的可见产能就接近满足全球需求，但产能爬坡需要时间，且高端产能优先供给长协客户。2028 年投产的新厂据产业链信息"基本全为 NPO 而建"。</p>
+<p>硅光晶圆的紧缺节奏与 EML 类似——高端紧、低端松，且"卡点每两个季度换一次"。</p>
+<p><strong>大功率 CW 光源。</strong> 需要分两档看。NPO 主流方案光源内置，100-130mW 即可满足——这一档已有成熟的国产方案。真正紧张的是对齐 NVIDIA 外置光源架构的约 400mW 档：国内龙头源杰刚做出产品、正在客户验证，批量供货最早明年。当前该档主要由 Lumentum 和 Coherent 供应。一个侧面信号：NPO 与 CPO 之争最激烈的时候，两家高功率光源的订单不降反涨——说明总需求在爆发。</p>
+<p><strong>趋势判断：光芯片的卡位在分化。</strong> EML 和高端 CW 光源持续紧缺，但硅光芯片本身不是瓶颈。"摩尔定律在光的制造里失效了——这恰恰是对国产最友好的地方。"光芯片的制造不依赖先进制程，制程停在原地等后进者追平。五到八年前全球前十大光模块公司中国已占七席，旭创 800G/1.6T 所用硅光芯片已全部自研。</p>
+<h3 id="article-section-5">2.3 材料侧：破局的机会</h3>
+<p>前两个圈层——电芯片和光芯片——的格局相对固定。但第三个圈层（材料与封装）正在出现可能改变格局的变量。</p>
+<p><strong>薄膜铌酸锂（TFLN）。</strong> 传统硅光调制器的瓶颈在于：硅材料本身的电光系数低，高速调制需要依赖 PN 结载流子色散效应，代价是高驱动电压和有限的带宽。TFLN 用铌酸锂的电光效应直接实现调制——带宽更高、驱动电压更低、插损更小（参照哈佛系 HyperLight 产品数据）。</p>
+<p>更关键的是产业化门槛极低。8 英寸片极致物料成本约 2,000 元，整线投资约 1 亿元。离子注入与混合键合两大关键设备已有国产交钥匙方案。这意味着 TFLN 调制器不会像 DSP 那样被少数厂商锁死——"门槛低到个人创业者都可以干。"如果 TFLN 在 1.6T 及以上速率模块中规模化采用，调制器环节的利润分配会被重新洗牌。</p>
+<p><strong>应变锗衬底。</strong> 硅的空穴迁移率低，这限制了硅基调制器和探测器的性能上限。应变锗通过晶格应变将空穴迁移率提升到化合物半导体水平——约为硅的 10 倍。如果量产成熟，可以让硅基光电集成芯片的性能逼近 InP 方案，减少对稀缺 III-V 材料的依赖。仍处于研发早期，但方向值得关注。</p>
+<p><strong>玻璃基板与 TGV（玻璃通孔）。</strong> 传统有机基板（ABF 载板）在高速信号下介电损耗大，成为 224G 及以上 SerDes 的瓶颈。玻璃基板的介电常数更低、损耗更小，可以显著改善信号完整性。高校已建 8 英寸试验线。NVIDIA 高层近期到访天孚研讨"玻璃桥"方案——用玻璃基板替代传统有机基板。</p>
+<p><strong>趋势判断：</strong> 声学滤波器行业已经证明过一次——从 Murata 独大到国产替代，核心驱动力就是材料切换。硅光行业可能正在经历同样的转折：材料的改变会改变制造门槛，制造门槛的改变会改变竞争格局。</p>
+<h3 id="article-section-6">2.4 封装与互联：良率决定胜负</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:center">路线</th>
+<th style="text-align:center">当前良率</th>
+<th style="text-align:center">明年预期</th>
+<th style="text-align:center">关键挑战</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:center">可插拔</td>
+<td style="text-align:center">≥95%</td>
+<td style="text-align:center">稳定</td>
+<td style="text-align:center">速率提升后功耗压力</td>
+</tr>
+<tr>
+<td style="text-align:center">NPO</td>
+<td style="text-align:center">&lt;60%</td>
+<td style="text-align:center">80-90%</td>
+<td style="text-align:center">socket 信号完整性、阻抗、应力</td>
+</tr>
+<tr>
+<td style="text-align:center">CPO</td>
+<td style="text-align:center">低位</td>
+<td style="text-align:center">逐步改善</td>
+<td style="text-align:center">台积电工艺良率爬坡</td>
+</tr>
+</tbody>
+</table></div>
+<p>每一条路线之争，最终都会在良率曲线上分出胜负。</p>
+<p>NPO 良率当前不到 60%，意味着每生产 100 个光学引擎，有 40 多个在某个环节出了问题——可能是耦合偏差、可能是焊接缺陷、可能是 socket 接触不良。明年预期 80-90%。这是 NPO 经济性的分水岭——不仅仅是一个数字。</p>
+<p>为什么 80% 是关键拐点？光模块制造的成本结构符合一条典型的组装良率曲线：良率每提升 10 个百分点，有效产出增加约 17%（1/0.6 → 1/0.7）。但更重要的非线性效应：固定成本（设备折旧、产线建设）占总成本的比例极高，在良率爬坡阶段由前 N 片产品全部承担。当良率从 60% 走到 80%，单位成本中固定成本的摊薄从"1/0.6"变成了"1/0.8"——降幅约 25%。而在 80% 之后，每往上走 5 个百分点，固定成本摊薄效果会更显著，因为已经跨过了盈亏平衡点。</p>
+<p>这意味着 NPO 在 2026 年不经济，但在 2027 年可能突然变得经济。而且成本曲线的非线性意味着这个转折可能在一个季度内完成。那些在 2026 年就已经布局 NPO socket 设计和精密组装设备的模组厂——哪怕前三季度都在亏本交货——会在 2027 年迎来成本优势的逆转。而那些等到 NPO 经济性确认后才开始投资的，面对的是一个已经成熟的供应链和已被锁定的客户关系。</p>
+<p>NPO 的可维修性常被质疑。但 NVIDIA"外置光源+可更换光学组件"的架构已把维修界面想清楚——剩下的主要就是良率问题。不过，"大家以为插上就行了，实际上并不是。"NPO 的 socket 连接涉及高速差分信号（112G/224G）通过机械接触面的完整传输，阻抗匹配、接触应力、热循环后的机械稳定性都是硬工程问题——这些不是"量产调试"能解决的，需要从设计阶段就把 socket 纳入信号链路仿真。</p>
+<p><strong>趋势判断：封装环节是耦合、键合、检测设备商的机会窗口。</strong> 无论 CPO 还是 NPO 走通，对精密制造设备的需求都在增长。</p>
+<hr />
+<h2 id="article-section-7">三、产业格局：技术驱动的洗牌</h2>
+<p>器件层面的卡位分析揭示了壁垒的高低。但壁垒只是格局的一部分——谁在翻越壁垒、谁在被壁垒挤压，需要看产业组织的方向。</p>
+<h3 id="article-section-8">3.1 路线分叉：两种产业组织方式</h3>
+<p>Co-Packaged Optics（CPO）的本质是集成——需要一个同时掌控 AI 芯片设计、先进封装工艺和光学集成的同一主导者。全球这样的玩家只有一两组：NVIDIA 加上台积电。CPO 不是一项独立技术，而是系统级整合——AI 芯片和光学引擎在同一个先进封装基板上互连，物理上不可分离。</p>
+<p>Near-Packaged Optics（NPO）的本质是解耦——光学引擎和交换 ASIC 各自独立封装，通过标准化的 socket 连接。每个环节可以由不同的专业公司提供，可维修、可替换。</p>
+<p>这不是纯粹的技术选择。美国走 CPO，是因为没有中国那样庞大的光模块产业链，却拥有 NVIDIA+台积电这样的"集大成者"。中国走 NPO，是因为光模块产能全球第一（七成份额），却"严重缺电芯片"——在没有先进封装和高端电芯片生态的情况下强行走 CPO 等于自杀。</p>
+<p><strong>判断国内 CPO 启动信号：</strong> 不是某个良率数字的突破，而是某个国产"集大成者"——即同时拥有自有 AI 芯片、先进封装整合能力和光学集成能力的公司——的成型。对多数国产 GPU 公司，"谈 CPO 之前，先谈自己活不活得下来"。如果芯片本身没有竞争力，光互联方案再先进也没有上桌的资格。</p>
+<p>需求端的证据也在支撑 NPO 路线：Amazon 和 Meta 已为 NPO 签长协、明年起量；NVIDIA 在测 3.2T NPO、Amazon 在测 6.4T NPO；Tower 2028 年新厂基本为 NPO 而建。</p>
+<h3 id="article-section-9">3.2 谁的牌在变强，谁的牌在变弱</h3>
+<p><strong>NVIDIA 正在从芯片供应商变成光学系统整合者。</strong> 它不只是卖 GPU——它在自产光模块（未来比例或超 50%），自研 DSP 逐步替代外部采购，并通过向 Coherent 和 Lumentum 各注资 $20 亿锁定了上游大功率光源的优先产能。$40 亿不是财务投资，是保交付和排他性。NVIDIA 在推的"外置光源+可更换光学组件"架构，本质上是把光模块行业的一部分利润和决策权从模组厂拉到自己的生态版图里。</p>
+<p><strong>云厂在争夺向上游的议价权。</strong> Meta 向 Corning 支付 $60 亿直采玻璃基材，绕过整条中间商链路。Google 长期自研 TPU 和 OCS（光电路交换），把光互联的控制权握在自己手里。买单方不愿意被中间商截留利润——"谁决策，谁买单"，当光互联占算力中心成本从 5-6% 向 10% 突破时，买单方只会越来越在意。</p>
+<p><strong>中国头部模组厂通过芯片绑定守住阵脚。</strong> 旭创绑定 Marvell，新易盛绑定 Broadcom，天孚绑定 NVIDIA。同款 DSP，头部厂的买价比二线厂低 30-40%。这种价差不是简单的"量大从优"，而是结构性成本优势——芯片厂商把有限产能优先分配给有客户认证的长单伙伴。头部模组厂形成了"芯片资源绑定→成本优势→客户认证→更大订单→更强绑定"的正向循环。</p>
+<p><strong>二线模组厂在被压缩。</strong> 产业链里有一句话很能说明问题——"给我订单我也赚不到钱。"没有芯片资源绑定、没有头部客户认证周期，同款 DSP 的采购成本高了 30-40%，利润空间几乎不存在。压力来自两头：上游，芯片厂优先保头部客户的产能，二线厂拿货价格高或拿不到最新型号；下游，云厂的认证周期 2-3 年，没有进入认证名单意味着连投标资格都没有。做 800G 的公司数以百计，但真正能赚钱的只有头部那几家。</p>
+<h3 id="article-section-10">3.3 整合与解耦的双向运动</h3>
+<p>这个行业正在同时发生两个方向相反的运动：</p>
+<p><strong>上游在整合。</strong> 电芯片（DSP、TIA）的壁垒随速率升高而上升。能批量交付 1.6T 的供应商从未增加——反而在减少。NVIDIA 自研 DSP 替代了一部分 Marvell/Broadcom 的市场，但外部可选的供应商并没有因此变多。光芯片方面，高端 EML 和 400mW CW 光源的产能集中在 Lumentum 和 Coherent 手中。上游的特征是"供应商数量在减少、单体议价权在上升"。</p>
+<p><strong>中游在分化。</strong> 模组组装环节的技术门槛在降低（标准化程度升高），但商业门槛在升高（认证周期长、芯片绑定不可复制）。结果是头部集中度上升，尾部数量增加但无利可图。"做 800G 的模组厂数以百计，但 A 股光模块公司只约十家，其中约三分之一不赚钱。"对照之下，LED 上市公司约 80 家、PCB 约 40 家——光模块赛道的集中度和"头部赚钱效应"显著高于同类行业。</p>
+<p><strong>下游在繁荣。</strong> 耦合设备、键合设备、检测设备、光学组装——无论 CPO 还是 NPO 最终走通，精密制造设备和先进封装的需求是刚性的。NPO 良率从不到 60% 往 80-90% 爬坡的路上，需要大量的工程投入和设备更新。</p>
+<h3 id="article-section-11">3.4 全球-中国分叉的额外一层</h3>
+<p>同样的路线问题，在全球和中国市场可能有两个答案。</p>
+<p>全球范围内，系统平台三方（NVIDIA 的 GPU 架构 + Broadcom 的交换 ASIC + 台积电的先进封装）拥有极强的议价权。光模块厂在这个体系中是"受规格指导的代工方"——NVIDIA 定义架构和规格，台积电定义工艺和良率，光模块厂按图纸执行。利润空间被压缩在制造成本和少量工程溢价之间。</p>
+<p>在国内，采购逻辑不同。云厂和国企的采购评估偏向降功耗、降成本优先于追求绝对性能对标全球最前沿。这意味着两件事：第一，国产模组厂不必每一代都跟上 NVIDIA 的最新规格——1.6T 可以晚半年到一年，只要功耗和成本可控；第二，价值分配可能向芯片厂适度回流——因为客户愿意为降功耗方案付溢价，而降功耗的核心往往在芯片端。</p>
+<p>对国产模组厂来说，这既是缓冲也是限制。缓冲在于不必参与全球最前沿的军备竞赛，可以跟在后面做成熟产品的规模化。限制在于利润空间受芯片厂挤压，且如果长期不参与前沿迭代，技术差距会持续扩大。</p>
+<p>一个值得注意的信号：华为牵头的 NPO 推进组织已在近期成立。这意味着国内正在尝试用自己的节奏定义 NPO 标准——不跟随 NVIDIA 的 CPO 路线，而是在 NPO 框架内建立适合中国产业链能力的技术规范。如果这条路线获得国内云厂的采购支持，中国光通信产业链将在 NPO 生态内形成相对独立的供需闭环。</p>
+<hr />
+<h2 id="article-section-12">四、市场判断：光在哪里，谁买单</h2>
+<p>前 three 节分析了产业链的技术格局和竞争结构。最终的问题是：这些结构变化意味着什么？光的市场在哪里？谁在买单？供需的天平往哪边倾斜？</p>
+<h3 id="article-section-13">4.1 光的市场在哪</h3>
+<p>光互联的需求不是一个匀质的市场，而是三个增速不同的层级：</p>
+<p><strong>Scale-out（横向扩展）：量最大，增速稳定。</strong> AI 集群内部的交换机互联，目前以 800G 为主，正在向 1.6T 过渡。这是当前光模块市场的主体——大约占全球光模块出货量的 70% 以上（TrendForce 估算）。增速跟随 AI 集群规模线性扩张，不快但量最大。1.6T 过渡将推高单模 ASP 30-50%。</p>
+<p><strong>Scale-up（纵向扩展）：增速最快，增量最大。</strong> GPU 之间的互联正在触及铜连的带宽和功耗天花板。NVIDIA NVLink 的光学化是未来三年增量最大的方向——如果 scale-up 光化在 2027-2028 年落地，这一个层级就会单独创造出今天不存在的数十亿美元级市场。这也是光互联在算力中心成本中占比从 5-6% 向 10% 突破的主要驱动力。</p>
+<p><strong>Scale-across（跨楼宇互联）：稳定增长。</strong> AI 集群因电力和空间约束分散到多栋建筑时，DCI（Data Center Interconnect）模块是刚需。Marvell 的集成相干 DSP 方案在这个环节占先机。增速低于 scale-out 和 scale-up，但确定性高。</p>
+<p><strong>判断：哪个互联层级先光化，哪个层级就是增量最大的市场。Scale-up 光化是未来三年的关键变量。</strong></p>
+<h3 id="article-section-14">4.2 客户分布的变化</h3>
+<p>当前的买单结构以云厂为主。"谁决策，谁买单"——光互联占算力中心成本越高，买单方越在意。</p>
+<p>但这个结构正在多个方向上被挑战：</p>
+<ul>
+<li><strong>NVIDIA 的角色从供应商变成整合者。</strong> 它不只卖 GPU——它在自产模块、锁定光源产能、定义互联架构。$40 亿投资 Coherent+Lumentum 不是财务投资，是保交付和排他性。当 NVIDIA 自产模块比例超过 50%，它实际上成为了全球最大的光模块"买家-制造者"——既向自己采购，也定义市场标准</li>
+<li><strong>云厂在向上游延伸。</strong> Meta 直采玻璃、Google 自研 OCS。买单方不愿被中间商截留利润</li>
+<li><strong>模型公司的潜在变数。</strong> 如果"token 工厂"业态兴起——模型公司绕过云厂直接部署推理产能——买单结构会再变一层。前提是模型公司的推理收入足以覆盖数据中心折旧和运营成本，目前这个门槛大约在 75% 推理毛利率（Anthropic 2028 年目标）附近。如果 token 价格下跌速度快于成本下降，"token 工厂"就不经济；如果反过来，模型公司就有动力自建推理基础设施，直接向光源和硅光晶圆厂下订单。这个场景在 2026 年还只是可能性，但它可能是 2028 年以后重塑买单结构的最大变量。"最终是一场权力游戏，看谁掌握 token 的出口"</li>
+<li><strong>国内 GPU 公司的生存问题。</strong> 对多数国产 GPU 公司，"谈 CPO 之前先谈自己活不活得下来"——如果芯片本身没有竞争力，光互联方案再先进也没有意义</li>
+</ul>
+<h3 id="article-section-15">4.3 供需总结</h3>
+<p>回到最初的问题：硅光产能会不会过剩？</p>
+<p>分层看：</p>
+<ul>
+<li><strong>可插拔模组：可能过剩。</strong> 中国产能大、标准化程度高——"只要中国能规模化制造的标准品必然过剩"</li>
+<li><strong>上游光芯片、EML、硅光晶圆：持续紧缺。</strong> 缺口约 30-40%，至少到明年。"卡点每两个季度换一次"</li>
+<li><strong>CPO 产能：远远不足。</strong> 良率仍在低位，大规模量产至少还有 2-3 年</li>
+<li><strong>电芯片（DSP/TIA）：最紧的瓶颈。</strong> 三家垄断且壁垒在升高</li>
+</ul>
+<p>为什么"怕的不是过剩，怕的是刚做成就过时"？因为硅光行业的技术代际正在加速——可插拔到 NPO 到 CPO 的窗口可能只有 3-5 年。一家公司如果今天投资 800G 可插拔产线，到 2028 年可能面临 NPO 替代的压力。投资逻辑正在替代消费逻辑：未来比拼的不是每个模块多便宜，而是能不能在正确的时间出现在正确的技术节点上。</p>
+<p>在这个格局中，"上桌资格"先于参数领先。头部云厂的供应商从未超过 5 家。头部厂通过芯片绑定获得结构性成本优势。对所有入局者——先解决资格问题，再谈优劣问题。</p>
+<hr />
+<h2 id="article-section-16">结语：三层判断</h2>
+<p>回到开篇的问题：光互联正在从可插拔向 NPO/CPO 跃迁，这对产业链意味着什么？</p>
+<p><strong>第一层：不是所有环节都会同时受益。</strong> 电芯片的壁垒在升高，光芯片的卡位在分化，材料侧正在出现破局者。受益最大的是站在技术拐点上的人——TFLN 如果成熟，调制器环节重新洗牌；NPO 良率过 80%，NPO 经济性拐点到来；scale-up 光化落地，光互联占比翻倍。每一个拐点都是一个窗口。</p>
+<p><strong>第二层：路线之争不是技术之争，是产业组织之争。</strong> CPO 和 NPO 谁赢，不取决于谁的参数更好，而取决于哪种产业组织方式更适合自己的土壤。美国的集成路线需要"集大成者"，中国的解耦路线需要生态协同。两个答案可以同时成立。</p>
+<p><strong>第三层：最大的风险不是过剩，是错配。</strong> 在技术代际加速的窗口里——可插拔到 NPO 到 CPO 可能只有 3-5 年——最贵的不是做了没人要，而是做了刚赶上就被替代。投资逻辑已经替代了消费逻辑。能活下来的不是最便宜的，而是站在正确节点上的。</p>
+<p>这三层判断的底层只有一个词：卡位。</p>
+<hr />
+<p><em>数据来源：IMF World Economic Outlook (April 2026)；Gartner IT Spending Forecast (April 2026)；BloombergNEF AI Data Center Report (March 2026)；Epoch AI Data Insights (May 2026)；Futurum Group AI Capex 2026；LightCounting / TrendForce 光模块市场估算 2025-2026；Forbes / Sacra / SemiAnalysis 模型公司财务分析；DeepFundamental 光模块市场分析；ASML 2025 年报及 Q1 2026 财报；CNBC / BusinessWire / Meta / Tower Semiconductor / Coherent / Lumentum 官方公告。产业链供需数据来自行业人士交叉核实，未经独立审计。本文不构成任何投资建议。</em></p>
+<p><em>数据截止：2026 年 7 月 15 日。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/capex-derivation-anatomy/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/capex-derivation-anatomy/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《硅光产业链的三年重构：器件卡位、路线分叉与供需变量》，Locsic，2026-07-15，https://locsic.com/zh/thinking/capex-derivation-anatomy/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《硅光产业链的三年重构：器件卡位、路线分叉与供需变量》，Locsic，2026-07-15，https://locsic.com/zh/thinking/capex-derivation-anatomy/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 分钟阅读</span></span>
+                <strong>康宁 GlassBridge：光纤到 PIC 的耦合原理与 CPO 量产边界</strong>
+                <em>GlassBridge 改变了光纤与光子芯片之间的什么？从耦合损耗与激光功率的可复算关系，到 IOX 波导、可拆卸装配和量产验证，区分厂商参数、工程推导与产业假设，不把一个接口的改善等同于 CPO 全面量产。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/morgan-stanley-rubin-bom-teardown/">
+                <span class="related-card-meta"><time datetime="2026-05-27">2026-05-27</time><span>12 分钟阅读</span></span>
+                <strong>780 万美元 AI 机架估算：重新读懂大摩 Rubin BOM 的成本口径</strong>
+                <em>复核归于大摩的 Rubin VR200 NVL72 历史机架估算：拆开 GPU、内存及系统配套，复算金额和占比，区分 BOM、采购价与利润。780 万美元不是当前报价；价格输入仍待研报原文与供应商条件核对。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 分钟阅读</span></span>
+                <strong>AI 供应链的物理约束：四重瓶颈与格局重塑</strong>
+                <em>AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/scale-across-ai-networking/"><span>上一篇</span><strong>Scale-Across：AI 集群正在跨城生长</strong></a><a href="/zh/thinking/semiconductor-crash-memory-forecast/"><span>下一篇</span><strong>当最佳业绩遇上最大跌幅：半导体股暴跌的结构性解剖与存储市场预测</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">silicon photonics</span><span class="tag">optical communication</span><span class="tag">CPO</span><span class="tag">NPO</span><span class="tag">DSP</span><span class="tag">data center</span><span class="tag">semiconductor</span><span class="tag">supply chain</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一、需求坐标</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>二、器件技术拆解：从电到光的卡位</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2.1 电芯片：壁垒最高，国产最难</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.2 光芯片：分档看待</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.3 材料侧：破局的机会</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.4 封装与互联：良率决定胜负</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>三、产业格局：技术驱动的洗牌</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3.1 路线分叉：两种产业组织方式</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3.2 谁的牌在变强，谁的牌在变弱</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>3.3 整合与解耦的双向运动</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3.4 全球-中国分叉的额外一层</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>四、市场判断：光在哪里，谁买单</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>4.1 光的市场在哪</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>4.2 客户分布的变化</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4.3 供需总结</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>结语：三层判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-07-15</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,2585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era — Locsic</title>
+  <meta name="description" content="From Operating System to Intelligence System — Google&#039;s full-stack Agent flywheel completes its first closed loop." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era — Locsic" />
+  <meta property="og:description" content="From Operating System to Intelligence System — Google&#039;s full-stack Agent flywheel completes its first closed loop." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Google" />
+  <meta property="article:tag" content="Gemini" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="Search" />
+  <meta property="article:tag" content="Android" />
+  <meta property="article:tag" content="I/O 2026" />
+  <meta property="article:tag" content="TPU" />
+  <meta property="article:tag" content="Googlebook" />
+  <meta property="article:tag" content="Android XR" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era — Locsic" />
+  <meta name="twitter:description" content="From Operating System to Intelligence System — Google&#039;s full-stack Agent flywheel completes its first closed loop." />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/"},"headline":"Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era","description":"From Operating System to Intelligence System — Google's full-stack Agent flywheel completes its first closed loop.","image":["https://locsic.com/og-default.png","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-3-5-flash-header.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-social.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/ai-mode-search.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-halo.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/googlebook-laptop.webp","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg","https://locsic.com/media/articles/google-io-2026-agentic-gemini-deep-analysis/project-genie-social.webp"],"inLanguage":"en","keywords":"AI, Google, Gemini, Agent, Search, Android, I/O 2026, TPU, Googlebook, Android XR, The Future of Software, Software","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"},{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/","datePublished":"2026-05-21T03:56:17.439Z","dateModified":"2026-05-21T03:56:17.439Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era","item":"https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/google-io-2026-agentic-gemini-deep-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era</h1>
+        <p class="detail-summary js-detail-summary">From Operating System to Intelligence System — Google&#039;s full-stack Agent flywheel completes its first closed loop. 3.2Q tokens/month, Gemini 3.5 Flash, Omni video generation, Antigravity 2.0 Agent platform, Gemini Spark 24/7 personal Agent, AI Mode 1B MAU, Googlebook, Android XR glasses, and deep ROI analysis of $180-190B Capex.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-21</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a><a href="/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Reshapes Work</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="0b3054ce18412b506e6602131af42089b18e43cfb543b5d1adab64de397deef3"><h2 id="article-section-1">Google I/O 2026 In-Depth Technical Analysis (Enhanced Edition): The Full Activation of the Agentic Gemini Era</h2>
+<blockquote>
+<p>Date: May 19-20, 2026 · Shoreline Amphitheatre · Sundar Pichai Keynote
+Core Theme: <strong>From Operating System to Intelligence System — The Full-Stack Agent Flywheel Completes Its First Closed Loop</strong>
+Enhanced Edition Notes: Adds in-depth technical analysis, Mermaid architecture diagrams, competitive comparisons, cost projections, and business model analysis on top of the original article</p>
+</blockquote>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg" alt="Google I/O 2026 Keynote — Token Growth Scale (Source: Google Official Livestream)" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-f6ee06cc9455d4b3-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/token-leaderboard.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Google I/O 2026 Keynote — Token Growth Scale (Source: Google Official Livestream)</figcaption></figure>
+<hr />
+<h2 id="article-section-2">I. Scale Baseline: How Big Is Google's AI Flywheel?</h2>
+<p>Sundar opened with three numbers to set the tone:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Data</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly Tokens Processed</td>
+<td><strong>3.2 quadrillion</strong>, 7x YoY growth (480T last year)</td>
+</tr>
+<tr>
+<td>Gemini Monthly Active Users</td>
+<td><strong>900M+</strong> (400M same period last year)</td>
+</tr>
+<tr>
+<td>AI Overviews Monthly Active Users</td>
+<td><strong>2.5 billion</strong></td>
+</tr>
+<tr>
+<td>AI Mode Monthly Active Users</td>
+<td><strong>1 billion</strong> (only one year since launch)</td>
+</tr>
+<tr>
+<td>Products with 1B+ Users</td>
+<td><strong>13</strong> (5 of which exceed 3 billion)</td>
+</tr>
+<tr>
+<td>Developers</td>
+<td><strong>8.5M+</strong> monthly active developers using Google models</td>
+</tr>
+<tr>
+<td>API Throughput</td>
+<td><strong>19 billion tokens/minute</strong></td>
+</tr>
+<tr>
+<td>Annual Capex</td>
+<td><strong>$180-190 billion</strong> (6x compared to $31B in 2022)</td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers are not vanity metrics — tokens are the atomic unit of AI tasks. 3.2 quadrillion/month means AI has become Google's <strong>load-bearing infrastructure</strong>, not an experimental project.</p>
+<h3 id="article-section-3">🔬 In-Depth Technical Analysis: Infrastructure Projections for 3.2Q Tokens/Month</h3>
+<h4>Token Processing Scale Growth Curve (2022-2026)</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">xychart-beta
+    title "Google Monthly Token Processing Volume Growth (2022-2026, Unit: Trillions)"
+    x-axis ["2022", "2023", "2024-H2", "2025-H1", "2025-I/O", "2026-I/O"]
+    y-axis "Monthly Tokens Processed (Trillions)" 0 --&gt; 3500
+    line [5, 30, 120, 250, 480, 3200]
+</pre></figure><p><strong>Key Projections:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Projection Dimension</th>
+<th>Value</th>
+<th>Calculation Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Monthly Tokens</td>
+<td>3.2Q = 3.2 × 10¹⁵</td>
+<td>Official data</td>
+</tr>
+<tr>
+<td>Peak Tokens/Second</td>
+<td>~1.2M tok/s</td>
+<td>3.2Q ÷ (30 × 24 × 3600), assuming uniform distribution</td>
+</tr>
+<tr>
+<td>Peak Tokens/Second (with fluctuation)</td>
+<td>~3-5M tok/s</td>
+<td>Accounting for 3-4x intra-day peaks</td>
+</tr>
+<tr>
+<td>Required TPU v5p Equivalent Chips</td>
+<td>~2-4 million</td>
+<td>Based on TPU v5p ~5T tok/s/chip/year, considering inference/training mixed workloads</td>
+</tr>
+<tr>
+<td>TPU 8th-Gen (Ironwood) Equivalent</td>
+<td>~500K-1 million</td>
+<td>Assuming Ironwood performance is 4x of v5p</td>
+</tr>
+<tr>
+<td>Data Center Power Requirements</td>
+<td>~2-4 GW</td>
+<td>Based on Ironwood ~500W/chip, including cooling and supporting facilities</td>
+</tr>
+<tr>
+<td>Data Center Floor Space</td>
+<td>~2-4 million sq ft</td>
+<td>Based on ~5MW/sq ft typical density</td>
+</tr>
+<tr>
+<td>Annual Power Cost</td>
+<td>~$3-6 billion</td>
+<td>At $0.06-0.08/kWh industrial electricity rates</td>
+</tr>
+<tr>
+<td>Capex Recovery Period</td>
+<td>~3-5 years</td>
+<td>$180-190B annual Capex ÷ annual incremental revenue</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Insights:</strong></p>
+<ol>
+<li><strong>The growth curve of 3.2Q tokens/month is super-exponential</strong> — from approximately 120T at end of 2024 to 3,200T in 2026, a 27x increase in less than two years. This is not linear scaling but a flywheel effect: better models → more users → more data → more infrastructure → better models.</li>
+<li><strong>A peak throughput of 19 billion tokens/minute</strong> means Google's inference infrastructure has reached a scale comparable to traditional internet CDNs. This number corresponds to approximately <strong>tens of millions of concurrent requests</strong> (assuming an average request of 2K tokens).</li>
+<li><strong>The core question for $180-190B Capex is ROI</strong> — if we estimate based on Gemini API average price of ~$3/M tokens, 3.2Q tokens/month corresponds to ~$9.6B/month potential API revenue ceiling (actual figure is far lower, as the majority is internal consumption and free tier). This means infrastructure investment recovery may require a 3-5+ year time window.</li>
+</ol>
+<hr />
+<h3 id="article-section-4">🔬 Google Full-Stack Flywheel Architecture Diagram</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Infrastructure Layer"
+        TPU["TPU Ironwood&lt;br/&gt;8th Gen"]
+        GCP["Google Cloud&lt;br/&gt;Agentic Data Cloud"]
+        ENERGY["Data Centers&lt;br/&gt;~3-4 GW Power"]
+    end
+
+    subgraph "Models Layer"
+        FLASH["Gemini 3.5 Flash&lt;br/&gt;Agent/Coding Core"]
+        PRO["Gemini 3.5 Pro&lt;br/&gt;Coming Next Month"]
+        OMNI["Gemini Omni&lt;br/&gt;Any→Any Multimodal"]
+        VEO["Veo 3.1&lt;br/&gt;Video Generation"]
+        IMAGEN["Imagen 4&lt;br/&gt;Text-to-Image"]
+        LYRIA["Lyria 2&lt;br/&gt;Music Generation"]
+    end
+
+    subgraph "Agent Platform"
+        AG["Antigravity 2.0&lt;br/&gt;Desktop/CLI/SDK"]
+        MAA["Managed Agents API&lt;br/&gt;Hosted Sandbox"]
+        SPARK["Gemini Spark&lt;br/&gt;24/7 Personal Agent"]
+        FIREBASE["Firebase&lt;br/&gt;Full Development Pipeline"]
+    end
+
+    subgraph "Consumer Entry Points"
+        SEARCH["Search&lt;br/&gt;AI Mode 1B+ MAU"]
+        GEMINI_APP["Gemini App&lt;br/&gt;900M+ MAU"]
+        ANDROID["Android 17&lt;br/&gt;Gemini Intelligence"]
+        WORKSPACE["Workspace&lt;br/&gt;Enterprise AI Layer"]
+    end
+
+    subgraph "Hardware Vehicles"
+        GBOOK["Googlebook&lt;br/&gt;Intelligence Laptop"]
+        XR["Android XR Glasses&lt;br/&gt;Gentle Monster/Warby Parker"]
+        PIXEL["Pixel / Samsung"]
+    end
+
+    TPU --&gt; FLASH
+    TPU --&gt; PRO
+    TPU --&gt; OMNI
+    GCP --&gt; MAA
+    ENERGY --&gt; TPU
+
+    FLASH --&gt; AG
+    FLASH --&gt; MAA
+    OMNI --&gt; VEO
+    OMNI --&gt; IMAGEN
+    FLASH --&gt; SPARK
+
+    AG --&gt; SEARCH
+    MAA --&gt; WORKSPACE
+    SPARK --&gt; GEMINI_APP
+    AG --&gt; FIREBASE
+
+    SEARCH --&gt; GBOOK
+    GEMINI_APP --&gt; XR
+    ANDROID --&gt; PIXEL
+    WORKSPACE --&gt; GBOOK
+</pre></figure><hr />
+<h2 id="article-section-5">II. Model Layer: Gemini 3.5 Flash + Gemini Omni</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-3-5-flash-header.webp" alt="Gemini 3.5 Flash Official Blog Cover (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="338" /><figcaption>Gemini 3.5 Flash Official Blog Cover (Source: Google Blog)</figcaption></figure>
+<h3 id="article-section-6">2.1 Gemini 3.5 Flash — "Flash Is No Longer the Budget Tier"</h3>
+<p>This is the most technically significant release at I/O 2026. Google positions it as "the strongest agent/coding model" (note: not the strongest absolute intelligence), <strong>GA and available immediately</strong>.</p>
+<p><strong>Core Specifications:</strong></p>
+<ul>
+<li>Context window: <strong>1M tokens</strong></li>
+<li>Max output: <strong>65K tokens</strong></li>
+<li>Thinking levels: 4 tiers (minimal / low / medium / high), medium is the new default</li>
+<li>Cross-turn Thought Preservation</li>
+<li>Input modalities: text + image + video + audio</li>
+<li>Pricing: $1.50 / $9.00 (input/output per million tokens), 90% discount on cached input</li>
+</ul>
+<p><strong>Key Benchmarks:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Score</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Terminal-Bench 2.1</td>
+<td>76.2%</td>
+</tr>
+<tr>
+<td>GDPval-AA (Agentic Elo)</td>
+<td>1656</td>
+</tr>
+<tr>
+<td>MCP Atlas</td>
+<td>83.6%</td>
+</tr>
+<tr>
+<td>MMMU-Pro</td>
+<td>84%</td>
+</tr>
+<tr>
+<td>Artificial Analysis Intelligence Index</td>
+<td>55 (+9 vs Gemini 3 Flash)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Speed:</strong></p>
+<ul>
+<li>Officially claimed <strong>4x faster</strong> than comparable frontier models</li>
+<li>Up to <strong>12x</strong> within Antigravity (~867 tok/s)</li>
+<li>Independent benchmarks &gt; 280 output tok/s</li>
+</ul>
+<p><strong>Noteworthy Signals:</strong></p>
+<ul>
+<li>The Flash label is absorbing what was previously Pro's positioning — and the price has risen accordingly (Artificial Analysis reports running costs at 5.5x of Gemini 3 Flash, 75% more expensive than Gemini 3.1 Pro)</li>
+<li>Gemini 3.5 Pro <strong>coming next month</strong>; Flash ships first to rapidly scale agent scenarios</li>
+<li>Hallucination rate dropped 31 percentage points (down to 61% in Artificial Analysis omniscience test)</li>
+</ul>
+<p><strong>External Reactions:</strong></p>
+<ul>
+<li>Positive: "insane evals for a Flash model", "Google is back"</li>
+<li>Skepticism: MRCR and ARC-AGI-2 performance is mediocre, pricing is no longer "Flash"; GPT-5.5-medium may be better on certain slices</li>
+</ul>
+<h3 id="article-section-7">🔬 In-Depth Technical Analysis: Gemini 3.5 Flash Technical Architecture</h3>
+<h4>Thinking 4-Tier Mechanism and Inference Cost Analysis</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "Thinking Level"
+        MIN["Minimal&lt;br/&gt;~1x token cost"]
+        LOW["Low&lt;br/&gt;~2-3x token cost"]
+        MED["Medium&lt;br/&gt;~5-8x token cost&lt;br/&gt;【New Default】"]
+        HIGH["High&lt;br/&gt;~15-20x token cost"]
+    end
+
+    MIN --&gt;|+Reasoning| LOW
+    LOW --&gt;|+Reasoning| MED
+    MED --&gt;|+Reasoning| HIGH
+
+    subgraph "Output Characteristics"
+        SPEED["Speed: High &gt; Med &gt; Low &gt; Min"]
+        QUALITY["Quality: High &gt; Med &gt; Low &gt; Min"]
+        COST["Cost: High &gt;&gt; Med &gt; Low &gt; Min"]
+    end
+</pre></figure><p><strong>Thinking 4-Tier Cost Projection Table:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Thinking Level</th>
+<th>Estimated Thinking Token Consumption</th>
+<th>Effective Input Cost</th>
+<th>Effective Output Cost</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Minimal</td>
+<td>~500-1K tokens</td>
+<td>~$1.50/M</td>
+<td>~$9.00/M</td>
+<td>Simple Q&amp;A, format conversion</td>
+</tr>
+<tr>
+<td>Low</td>
+<td>~2K-5K tokens</td>
+<td>~$1.50/M + ~$1.50/M(think)</td>
+<td>~$9.00/M</td>
+<td>Daily conversation, basic coding</td>
+</tr>
+<tr>
+<td><strong>Medium (default)</strong></td>
+<td>~5K-15K tokens</td>
+<td>~$1.50/M + ~$4.50/M(think)</td>
+<td>~$9.00/M</td>
+<td>Agent orchestration, complex coding, analysis</td>
+</tr>
+<tr>
+<td>High</td>
+<td>~20K-50K+ tokens</td>
+<td>~$1.50/M + ~$15-30/M(think)</td>
+<td>~$9.00/M</td>
+<td>Difficult reasoning, multi-step planning</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Insights:</strong></p>
+<ol>
+<li><strong>The Hidden Cost of Thinking Tokens</strong> — Google has not publicly disclosed pricing details for Thinking Tokens, but based on industry practice (Anthropic's extended thinking also consumes additional tokens), the medium default means the actual cost per API call is 3-5x higher than the nominal price.</li>
+<li><strong>Strategic Drift of the Flash Positioning</strong> — Gemini 3.5 Flash's running cost is 5.5x that of Gemini 3 Flash, and 75% more expensive than Gemini 3.1 Pro. The "Flash" label is drifting from "cheap and fast" to "flagship-tier but relatively fast." This poses a risk to developer cost expectation management.</li>
+<li><strong>The Secret Behind 12x Acceleration Within Antigravity</strong> — The 867 tok/s output speed may come from: a) custom KV cache optimization; b) speculative decoding paired with a smaller draft model; c) internal batching optimization. This suggests Google has an undisclosed inference acceleration stack internally.</li>
+</ol>
+<h4>Thought Preservation — Technical Implications</h4>
+<p>Thought Preservation (cross-turn thought retention) is an underrated technical feature. In traditional LLM conversations, each turn only has text history as context; Thought Preservation means:</p>
+<pre><code>Traditional Mode:
+  User → [Text History + System Prompt] → Model → Response
+
+Thought Preservation Mode:
+  User → [Text History + System Prompt + Previous Thinking Chains] → Model → Response
+  ↑ The model can "see" the internal reasoning process from previous turns
+</code></pre>
+<p><strong>Implementation Challenges:</strong></p>
+<ul>
+<li><strong>Context Window Pressure</strong>: If all thinking tokens are retained, 10 turns of conversation may consume 100K+ tokens just for chain-of-thought history</li>
+<li><strong>Selective Retention Strategy</strong>: Google likely adopted some form of "thought compression" mechanism — not retaining raw thinking tokens, but rather retaining structured summaries of the reasoning</li>
+<li><strong>Privacy Considerations</strong>: Thinking tokens may contain reasoning details about user input; cross-turn retention increases the data exposure surface</li>
+<li><strong>Consistency Risk</strong>: If thinking from earlier turns contains errors, retaining that thinking may amplify those errors</li>
+</ul>
+<p><strong>Value for Agent Scenarios:</strong>
+This is a key technical underpinning for Antigravity and Spark. Agents need to maintain task context and reasoning consistency across multiple rounds of execution. Thought Preservation provides a richer state transfer mechanism than plain text history.</p>
+<h4>Gemini 3.5 Flash Technical Architecture</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Input Pipeline"
+        TEXT["Text Input&lt;br/&gt;Tokenization"]
+        IMAGE["Image Input&lt;br/&gt;ViT Encoding"]
+        VIDEO["Video Input&lt;br/&gt;Frame Sampling + ViT"]
+        AUDIO["Audio Input&lt;br/&gt;ASR + Semantic Encoding"]
+    end
+
+    TEXT --&gt; FUSION["Multimodal Fusion Layer&lt;br/&gt;Cross-Attention Fusion"]
+    IMAGE --&gt; FUSION
+    VIDEO --&gt; FUSION
+    AUDIO --&gt; FUSION
+
+    FUSION --&gt; CONTEXT["Context Management&lt;br/&gt;1M Token Window&lt;br/&gt;+ KV Cache"]
+    CONTEXT --&gt; THINK["Thinking Engine&lt;br/&gt;4-Level Adaptive"]
+    
+    THINK --&gt; |"Minimal"| OUT_FAST["Fast Output&lt;br/&gt;~280+ tok/s"]
+    THINK --&gt; |"Medium (default)"| OUT_MED["Standard Reasoning Output&lt;br/&gt;~150 tok/s"]
+    THINK --&gt; |"High"| OUT_DEEP["Deep Reasoning Output&lt;br/&gt;~50 tok/s"]
+
+    subgraph "Thought Preservation"
+        TP_STORE["Chain-of-Thought Storage"]
+        TP_COMPRESS["Thought Compression"]
+        TP_RETRIEVE["Cross-Turn Retrieval"]
+    end
+
+    THINK &lt;--&gt; TP_STORE
+    TP_STORE --&gt; TP_COMPRESS
+    TP_COMPRESS --&gt; TP_RETRIEVE
+    TP_RETRIEVE --&gt; CONTEXT
+</pre></figure><hr />
+<h3 id="article-section-8">2.2 Gemini Omni — A Unified Entry Point from Understanding to Creation</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg" alt="Gemini Omni Keynote Presentation (Source: Google I/O 2026 Livestream)" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-33747bc0caedc862-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-keynote.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Gemini Omni Keynote Presentation (Source: Google I/O 2026 Livestream)</figcaption></figure>
+<p><strong>Positioning:</strong> Merging Gemini's reasoning/world knowledge with Google's generative media stack to achieve "any input → any output." Initial launch focuses on <strong>video</strong>.</p>
+<p><strong>Core Capabilities:</strong></p>
+<ul>
+<li>Input: text / image / audio / video</li>
+<li>Output: video generation and editing (up to 10 seconds initially, with native audio)</li>
+<li>Multi-turn editing: scene/character consistency preservation</li>
+<li>"Reimagine": re-imagining user-uploaded video素材 using conversational instructions</li>
+<li>Stronger physical world understanding and motion consistency</li>
+</ul>
+<p><strong>Release Cadence:</strong></p>
+<ul>
+<li>Paid users: available immediately in Gemini App / Flow</li>
+<li>YouTube Shorts/Create: free access starting this week</li>
+<li>API: coming in the coming weeks</li>
+</ul>
+<p><strong>Strategic Significance:</strong> Omni is not just another video model — it is Google's unified entry point for "multimodal understanding + media editing + world modeling + Agent interface." It aligns with DeepMind's long-term world model strategy.</p>
+<p><strong>Related Product Matrix:</strong></p>
+<ul>
+<li><strong>Veo 3.1</strong>: text→video generation, available on Vertex AI, supports advanced editing including "first/last frame", "scene expansion", "object insertion"</li>
+<li><strong>Imagen 4</strong>: Google's highest quality text-to-image model</li>
+<li><strong>Lyria 2</strong>: AI music generation</li>
+<li><strong>Flow / Flow Music</strong>: Google's creative workstation integrating all of the above models</li>
+<li><strong>Nano Banana</strong>: has cumulatively generated <strong>50 billion images</strong></li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-omni-social.webp" alt="Gemini Omni Official Social Image (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="338" /><figcaption>Gemini Omni Official Social Image (Source: Google Blog)</figcaption></figure>
+<h3 id="article-section-9">🔬 In-Depth Technical Analysis: Omni "Any→Any" Technical Architecture Projection</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Input Encoders"
+        I_TEXT["Text Encoder&lt;br/&gt;Gemini Tokenizer"]
+        I_IMAGE["Image Encoder&lt;br/&gt;ViT + Patch Embedding"]
+        I_AUDIO["Audio Encoder&lt;br/&gt;SoundStream/EnCodec"]
+        I_VIDEO["Video Encoder&lt;br/&gt;Spatiotemporal Tokenizer"]
+    end
+
+    subgraph "Unified Latent Space"
+        LATENT["Multimodal Latent&lt;br/&gt;Diffusion Foundation&lt;br/&gt;+ World Model"]
+    end
+
+    subgraph "Output Decoders"
+        O_TEXT["Text Decoder&lt;br/&gt;Gemini LM Head"]
+        O_IMAGE["Image Decoder&lt;br/&gt;Diffusion + VAE"]
+        O_AUDIO["Audio Decoder&lt;br/&gt;Neural Vocoder"]
+        O_VIDEO["Video Decoder&lt;br/&gt;Temporal Diffusion&lt;br/&gt;+ Native Audio"]
+    end
+
+    I_TEXT --&gt; LATENT
+    I_IMAGE --&gt; LATENT
+    I_AUDIO --&gt; LATENT
+    I_VIDEO --&gt; LATENT
+
+    LATENT --&gt; O_TEXT
+    LATENT --&gt; O_IMAGE
+    LATENT --&gt; O_AUDIO
+    LATENT --&gt; O_VIDEO
+
+    subgraph "Key Technical Innovations"
+        CONSISTENCY["Scene/Character Consistency&lt;br/&gt;Identity Preservation"]
+        PHYSICS["Physical World Understanding&lt;br/&gt;Physics Simulation"]
+        MULTI_TURN["Multi-Turn Editing&lt;br/&gt;Diffusion Inversion"]
+    end
+
+    LATENT --&gt; CONSISTENCY
+    CONSISTENCY --&gt; PHYSICS
+    PHYSICS --&gt; MULTI_TURN
+</pre></figure><p><strong>Technical Architecture Projection for "Any Input → Any Output":</strong></p>
+<p>Omni's core breakthrough is not the quality of any single modality, but rather mapping all modalities to a unified latent space. This means:</p>
+<ol>
+<li><strong>Unified Latent Space</strong> — Omni likely adopted an architectural approach similar to UniDiffuser or CM3leon, encoding all modalities into the same high-dimensional space, then decoding from this space to the target modality. This is more efficient than a cascaded pipeline (text→image→video→audio).</li>
+<li><strong>Technical Foundation for Multi-Turn Editing</strong> — The Reimagine feature implies Omni supports latent space inversion and editing. After a user uploads a video, Omni encodes it into the latent space, then uses text instructions to locate and modify specific attributes (style, objects, scenes) in the latent space, and finally decodes back to video.</li>
+<li><strong>Significance of Native Audio Generation</strong> — 10-second videos include native audio, meaning Omni's video decoder and audio decoder are jointly trained, sharing spatiotemporal representations. This is a capability that current competitors (Sora, Runway Gen-4) do not fully possess.</li>
+<li><strong>Connection to the Agent Layer</strong> — As part of the Gemini ecosystem, Omni can be directly invoked by Antigravity Agents. This means Agents can not only process text/code, but also generate and edit multimedia content.</li>
+</ol>
+<hr />
+<h2 id="article-section-10">III. Agent Layer: Antigravity 2.0 + Gemini Spark</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg" alt="Gemini App Neural Expressive Design (Source: Google I/O 2026 Livestream)" loading="lazy" decoding="async" width="780" height="585" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-eec00cc2c21aecf3-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/gemini-spark.jpg 780w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Gemini App Neural Expressive Design (Source: Google I/O 2026 Livestream)</figcaption></figure>
+<p>This is the most architecturally significant change at this I/O — Google is no longer treating Agents as thin wrappers around chat models, but is building a complete execution foundation.</p>
+<h3 id="article-section-11">3.1 Antigravity 2.0 — Google's Agent Operating System</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Component</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Desktop App</strong></td>
+<td>Agent-first desktop, core conversation + Artifacts + multi-Agent orchestration</td>
+</tr>
+<tr>
+<td><strong>CLI</strong></td>
+<td>Command-line Agent execution environment</td>
+</tr>
+<tr>
+<td><strong>SDK</strong></td>
+<td>Developer-facing Agent development kit</td>
+</tr>
+<tr>
+<td><strong>Managed Agents API</strong></td>
+<td>Create an Agent + hosted Linux sandbox (Bash/Python/Node, file operations, browsing, custom Skills) with a single API call</td>
+</tr>
+<tr>
+<td><strong>AI Studio → Antigravity</strong></td>
+<td>One-click export</td>
+</tr>
+<tr>
+<td><strong>Android Native</strong></td>
+<td>AI Studio supports generating Android applications</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Flagship Demo:</strong></p>
+<blockquote>
+<p>Using Antigravity + Gemini 3.5 Flash, 93 parallel sub-Agents spent 12 hours building a complete operating system. 15,000+ model requests, consuming 2.6 billion tokens.</p>
+</blockquote>
+<p>While this is a carefully crafted demo, it reveals the architecture Google wants developers to adopt: <strong>many fast Agents collaborating, rather than one slow giant model working alone.</strong></p>
+<p>Jeff Dean's exact words: 3.5 Flash is a powerful engine for "deploying sub-agents that collaborate, run high-frequency iterative loops, and solve real-world problems at scale."</p>
+<p><strong>External Reactions:</strong></p>
+<ul>
+<li>Positive: This is Google's answer to Codex / Claude Code / OpenClaw, with a stronger infrastructure story</li>
+<li>Criticism: Brand and product confusion — Gemini CLI vs Antigravity CLI is hard to distinguish, UX design was panned</li>
+</ul>
+<h3 id="article-section-12">🔬 In-Depth Technical Analysis: Antigravity 2.0 Architecture Full Breakdown</h3>
+<h4>Antigravity 2.0 Component Architecture Relationship Diagram</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Developer Entry Points"
+        DESKTOP["Antigravity Desktop&lt;br/&gt;Agent-first IDE&lt;br/&gt;Conversation + Artifacts + Multi-Agent Orchestration"]
+        CLI["Antigravity CLI&lt;br/&gt;Command-Line Agent Execution"]
+        SDK["Antigravity SDK&lt;br/&gt;Python/TypeScript SDK"]
+        STUDIO["AI Studio&lt;br/&gt;Prompt → Agent One-Click Export"]
+    end
+
+    subgraph "Runtime"
+        LOCAL_RT["Local Runtime&lt;br/&gt;Built into Desktop/CLI"]
+        MANAGED_RT["Managed Agents Runtime&lt;br/&gt;Google Cloud Hosted"]
+    end
+
+    subgraph "Managed Sandbox"
+        SANDBOX["Linux Sandbox Environment"]
+        BASH["Bash Execution"]
+        PYTHON["Python Runtime"]
+        NODE["Node.js Runtime"]
+        FILES["File System Operations"]
+        BROWSER["Headless Browser&lt;br/&gt;Web Browsing"]
+        SKILLS["Custom Skills&lt;br/&gt;Skill Registry"]
+    end
+
+    subgraph "Orchestration"
+        ORCHESTRATOR["Agent Orchestrator&lt;br/&gt;Single/Multi-Agent Orchestration"]
+        SINGLE["Single Agent Mode&lt;br/&gt;Simple Tasks"]
+        MULTI["Multi-Agent Collaboration&lt;br/&gt;Complex Task Decomposition"]
+    end
+
+    subgraph "Model Backend"
+        FLASH_BE["Gemini 3.5 Flash&lt;br/&gt;High-Frequency Inference"]
+        PRO_BE["Gemini 3.5 Pro&lt;br/&gt;Deep Reasoning"]
+        API_BE["Gemini API&lt;br/&gt;1M Context + Thinking"]
+    end
+
+    DESKTOP --&gt; LOCAL_RT
+    CLI --&gt; LOCAL_RT
+    SDK --&gt; LOCAL_RT
+    SDK --&gt; MANAGED_RT
+    STUDIO --&gt; DESKTOP
+
+    MANAGED_RT --&gt; SANDBOX
+    SANDBOX --&gt; BASH
+    SANDBOX --&gt; PYTHON
+    SANDBOX --&gt; NODE
+    SANDBOX --&gt; FILES
+    SANDBOX --&gt; BROWSER
+    SANDBOX --&gt; SKILLS
+
+    LOCAL_RT --&gt; ORCHESTRATOR
+    MANAGED_RT --&gt; ORCHESTRATOR
+
+    ORCHESTRATOR --&gt; SINGLE
+    ORCHESTRATOR --&gt; MULTI
+
+    SINGLE --&gt; FLASH_BE
+    MULTI --&gt; FLASH_BE
+    SINGLE --&gt; PRO_BE
+</pre></figure><h4>Managed Agents API Sandbox Security Model Projection</h4>
+<p>Google officially only mentioned "secure remote environment" and "Linux sandbox" without disclosing specific technical implementation. Based on Google Cloud's existing technology stack and industry practices, the projection is as follows:</p>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Security Boundary"
+        API_GATEWAY["API Gateway&lt;br/&gt;Authentication + Rate Limiting"]
+        ORCHESTRATOR_S["Agent Orchestrator&lt;br/&gt;Task Scheduling"]
+    end
+
+    subgraph "Sandbox Options (Projected)"
+        OPT1["Option 1: gVisor&lt;br/&gt;User-Space Kernel&lt;br/&gt;Syscall Filtering&lt;br/&gt;★★★☆☆ Isolation"]
+        OPT2["Option 2: Firecracker microVM&lt;br/&gt;Lightweight VM&lt;br/&gt;Hardware-Level Isolation&lt;br/&gt;★★★★★ Isolation"]
+        OPT3["Option 3: Linux Namespace&lt;br/&gt;+ cgroup + seccomp&lt;br/&gt;Container-Level Isolation&lt;br/&gt;★★★☆☆ Isolation"]
+    end
+
+    subgraph "Security Controls"
+        NETWORK["Network Isolation&lt;br/&gt;Outbound Whitelist"]
+        STORAGE["Storage Isolation&lt;br/&gt;Temporary File System"]
+        RESOURCE["Resource Limits&lt;br/&gt;CPU/Mem/Time"]
+        AUDIT["Audit Logging&lt;br/&gt;All Operations Recorded"]
+    end
+
+    API_GATEWAY --&gt; ORCHESTRATOR_S
+    ORCHESTRATOR_S --&gt; OPT1
+    ORCHESTRATOR_S --&gt; OPT2
+    ORCHESTRATOR_S --&gt; OPT3
+
+    OPT1 --&gt; NETWORK
+    OPT2 --&gt; NETWORK
+    OPT3 --&gt; NETWORK
+    OPT1 --&gt; STORAGE
+    OPT2 --&gt; STORAGE
+    OPT3 --&gt; STORAGE
+    OPT1 --&gt; RESOURCE
+    OPT2 --&gt; RESOURCE
+    OPT3 --&gt; RESOURCE
+
+    NETWORK --&gt; AUDIT
+    STORAGE --&gt; AUDIT
+    RESOURCE --&gt; AUDIT
+</pre></figure><p><strong>Most Likely Implementation Projection:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Likelihood</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Firecracker microVM</strong></td>
+<td>★★★★☆</td>
+<td>Google Cloud already has Firecracker experience (via Kata Containers), hardware-level isolation is most secure, ~125ms boot time is acceptable</td>
+</tr>
+<tr>
+<td><strong>gVisor</strong></td>
+<td>★★★☆☆</td>
+<td>Google in-house, but significant performance overhead, unsuitable for high-frequency Agent scenarios</td>
+</tr>
+<tr>
+<td><strong>Linux Namespace + cgroup</strong></td>
+<td>★★☆☆☆</td>
+<td>Insufficient isolation, higher multi-tenant risk</td>
+</tr>
+<tr>
+<td><strong>Hybrid Approach</strong></td>
+<td>★★★★★</td>
+<td>Most likely: Firecracker for base isolation + custom seccomp for syscall filtering + network policy for outbound control</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Questions for Security Boundary Design:</strong></p>
+<ol>
+<li><strong>Network Egress Control</strong> — Agents need to "browse the web" but cannot become DDoS amplifiers or data exfiltration channels. The likely approach: outbound requests go through Google's proxy gateway with rate limiting and domain whitelisting.</li>
+<li><strong>File System Lifecycle</strong> — "Temporary file system" means Agent files are destroyed after task completion. This eliminates persistent attacks but also limits stateful Agent capabilities.</li>
+<li><strong>Security Review of Skill Registration</strong> — Does custom Skills code undergo static analysis? Is there runtime monitoring? Google hasn't disclosed this, but it directly relates to supply chain security.</li>
+</ol>
+<h4>Agent Lifecycle Management</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">stateDiagram-v2
+    [*] --&gt; Created: API Call / CLI Launch
+    Created --&gt; Initializing: Allocate Sandbox + Load Skills
+    Initializing --&gt; Ready: Environment Ready
+    Ready --&gt; Executing: Receive Task
+    Executing --&gt; Thinking: Reasoning
+    Thinking --&gt; Acting: Generate Action
+    Acting --&gt; Observing: Execute Action + Get Results
+    Observing --&gt; Thinking: Continue Reasoning
+    Thinking --&gt; WaitingConfirm: User Confirmation Required
+    WaitingConfirm --&gt; Executing: User Approved
+    WaitingConfirm --&gt; Aborted: User Rejected
+    Executing --&gt; Completed: Task Complete
+    Executing --&gt; Failed: Error/Timeout
+    Failed --&gt; Retrying: Auto Retry
+    Retrying --&gt; Executing: Retry Successful
+    Retrying --&gt; Failed: Retries Exhausted
+    Completed --&gt; Cleanup: Reclaim Resources
+    Failed --&gt; Cleanup: Reclaim Resources
+    Aborted --&gt; Cleanup: Reclaim Resources
+    Cleanup --&gt; [*]: Sandbox Destroyed
+</pre></figure><p><strong>Key Design Projections:</strong></p>
+<ul>
+<li><strong>Creation Phase</strong>: API call triggers sandbox allocation (Firecracker microVM boot ~125ms), loads pre-configured Skills and environment variables</li>
+<li><strong>Execution Loop</strong>: Follows the classic ReAct (Reasoning + Acting) pattern — think → generate action → execute → observe results → continue thinking</li>
+<li><strong>Confirmation Mechanism</strong>: High-risk operations (delete files, send email, payments) trigger confirmation wait; Google likely maintains an "operation risk level table"</li>
+<li><strong>Failure Recovery</strong>: Agents should have a checkpoint mechanism — if interrupted mid-execution, they can resume from the last checkpoint rather than starting from scratch</li>
+<li><strong>Resource Reclamation</strong>: After task completion, the sandbox is destroyed, file system cleared, audit logs archived</li>
+</ul>
+<h4>Skill Registration Mechanism and Custom Skills</h4>
+<pre><code>Skill Registration Structure (Projected):
+{
+  "skill_id": "web-scraper",
+  "name": "Web Scraper",
+  "description": "Extract structured data from web pages",
+  "runtime": "python",           // Execution environment
+  "entry_point": "scraper.py",   // Entry file
+  "permissions": [               // Required permissions
+    "network.outbound.https",
+    "filesystem.read",
+    "filesystem.write.temp"
+  ],
+  "dependencies": [              // Dependencies
+    "beautifulsoup4",
+    "requests"
+  ],
+  "input_schema": { ... },       // Input parameter schema
+  "output_schema": { ... }       // Output parameter schema
+}
+</code></pre>
+<p><strong>Custom Skills Implementation Approach (Projected):</strong></p>
+<ol>
+<li><strong>Declarative Registration</strong> — Declare Skill metadata, permission requirements, and dependencies through YAML/JSON configuration files</li>
+<li><strong>Code Upload</strong> — Package and upload Skill code to the Agent's environment</li>
+<li><strong>Runtime Loading</strong> — Agent dynamically loads the corresponding Skill based on task needs during execution</li>
+<li><strong>Permission Control</strong> — Each Skill has independent permission declarations; the sandbox controls execution based on permission whitelists</li>
+</ol>
+<h4>Single Agent vs Multi-Agent Collaboration Orchestration Strategy</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Single Agent Mode"
+        SA_TASK["Task"] --&gt; SA_AGENT["Agent&lt;br/&gt;+ All Skills"]
+        SA_AGENT --&gt; SA_RESULT["Result"]
+    end
+
+    subgraph "Multi-Agent Orchestration Mode"
+        MA_TASK["Complex Task"] --&gt; MA_ORCH["Orchestrator&lt;br/&gt;Task Decomposition + Assignment"]
+        MA_ORCH --&gt; MA_A1["Agent 1&lt;br/&gt;Coding"]
+        MA_ORCH --&gt; MA_A2["Agent 2&lt;br/&gt;Testing"]
+        MA_ORCH --&gt; MA_A3["Agent 3&lt;br/&gt;Documentation"]
+        MA_A1 --&gt;|Code| MA_A2
+        MA_A2 --&gt;|Test Results| MA_A1
+        MA_A1 --&gt; MA_ORCH
+        MA_A2 --&gt; MA_ORCH
+        MA_A3 --&gt; MA_ORCH
+        MA_ORCH --&gt; MA_RESULT["Integrated Result"]
+    end
+</pre></figure><p><strong>Orchestration Strategy Selection (Projected):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Use Case</th>
+<th>Advantages</th>
+<th>Disadvantages</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Single Agent</strong></td>
+<td>Simple tasks, linear workflows</td>
+<td>Simple, low latency, low cost</td>
+<td>No parallelism, prone to losing context on complex tasks</td>
+</tr>
+<tr>
+<td><strong>Master-Worker</strong></td>
+<td>Decomposable sub-tasks</td>
+<td>Parallel acceleration, clear task boundaries</td>
+<td>Communication overhead, context sharing difficulties</td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>Steps with dependencies</td>
+<td>Natural dependency management</td>
+<td>No parallelism, single point bottleneck</td>
+</tr>
+<tr>
+<td><strong>Peer-to-Peer</strong></td>
+<td>Exploratory tasks</td>
+<td>Flexible, self-organizing</td>
+<td>Hard to control, potential circular dependencies</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-13">🔬 Technical Breakdown of the 93-Agent OS Building Demo</h3>
+<p>This was the most talked-about demo at I/O. Let's break down its technical implications in depth.</p>
+<h4>Consumption Analysis</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Value</th>
+<th>Projection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Number of Agents</td>
+<td>93</td>
+<td>Official data</td>
+</tr>
+<tr>
+<td>Total Token Consumption</td>
+<td>2.6 billion (2.6B)</td>
+<td>Official data</td>
+</tr>
+<tr>
+<td>Total Model Requests</td>
+<td>15,000+</td>
+<td>Official data</td>
+</tr>
+<tr>
+<td>Total Duration</td>
+<td>12 hours</td>
+<td>Official data</td>
+</tr>
+<tr>
+<td><strong>Average Tokens per Agent</strong></td>
+<td><strong>~28 million</strong></td>
+<td>2.6B ÷ 93</td>
+</tr>
+<tr>
+<td><strong>Average Requests per Agent</strong></td>
+<td><strong>~161</strong></td>
+<td>15,000 ÷ 93</td>
+</tr>
+<tr>
+<td><strong>Average Tokens per Request</strong></td>
+<td><strong>~173K</strong></td>
+<td>2.6B ÷ 15,000</td>
+</tr>
+<tr>
+<td><strong>Average Duration per Request</strong></td>
+<td><strong>~2.88 seconds</strong></td>
+<td>12h ÷ 15,000</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Implications of 28M Tokens per Agent:</strong></p>
+<ul>
+<li>At Gemini 3.5 Flash's $1.50/$9.00 pricing (assuming 50/50 input/output split), the token cost per Agent is approximately $126 (input 14M × $1.50/M + output 14M × $9.00/M)</li>
+<li>Total cost for 93 Agents is approximately <strong>$11,718</strong></li>
+<li>But with Thinking Tokens (medium level), actual cost may increase 3-5x to <strong>$35,000-60,000</strong></li>
+<li>With volume discounts and internal pricing, actual cost may be much lower</li>
+</ul>
+<h4>Parallelism Analysis</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">gantt
+    title 93-Agent OS Build Demo Scheduling Projection
+    dateFormat X
+    axisFormat %H
+
+    section Phase 1: Architecture Design
+    Master Agent Architecture Planning     :a1, 0, 3600
+    Subsystem Division               :a2, 3600, 7200
+
+    section Phase 2: Core Modules (Parallel)
+    Kernel Agents (×5)          :b1, 7200, 18000
+    Driver Agents (×8)          :b2, 7200, 21600
+    File System Agents (×6)      :b3, 7200, 25200
+    Memory Management Agents (×4)      :b4, 7200, 18000
+
+    section Phase 3: User Space (Parallel)
+    Shell Agents (×3)         :c1, 18000, 28800
+    Toolchain Agents (×10)       :c2, 18000, 32400
+    UI Agents (×8)            :c3, 21600, 36000
+    Network Stack Agents (×6)        :c4, 18000, 32400
+
+    section Phase 4: Integration Testing
+    Integration Agents (×15)         :d1, 32400, 39600
+    Test Agents (×20)         :d2, 36000, 43200
+
+    section Phase 5: Debug &amp; Fix
+    Fix Agents (×8)          :e1, 39600, 43200
+</pre></figure><p><strong>Parallelism Projection:</strong></p>
+<p>93 Agents cannot all run in parallel — there are clear dependency relationships. Projected parallelism distribution:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Phase</th>
+<th>Agent Count</th>
+<th>Parallelism</th>
+<th>Dependencies</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture Design</td>
+<td>1-3</td>
+<td>Serial</td>
+<td>None (starting point)</td>
+</tr>
+<tr>
+<td>Core Module Development</td>
+<td>20-25</td>
+<td>~20 parallel</td>
+<td>Depends on architecture design completion</td>
+</tr>
+<tr>
+<td>User Space Development</td>
+<td>25-30</td>
+<td>~25 parallel</td>
+<td>Partially depends on core modules</td>
+</tr>
+<tr>
+<td>Integration Testing</td>
+<td>15-20</td>
+<td>~15 parallel</td>
+<td>Depends on development completion</td>
+</tr>
+<tr>
+<td>Debug &amp; Fix</td>
+<td>8-10</td>
+<td>~8 parallel</td>
+<td>Depends on test results</td>
+</tr>
+<tr>
+<td><strong>Max Parallelism</strong></td>
+<td></td>
+<td><strong>~25-30</strong></td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Comparison with Human Developer Work Effort:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>93-Agent Demo</th>
+<th>Equivalent Human Team</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Time</td>
+<td>12 hours</td>
+<td>6-12 months (10-person team)</td>
+</tr>
+<tr>
+<td>Effort</td>
+<td>93 Agents × 12h = 1,116 Agent-hours</td>
+<td>10 people × 1,600h = 16,000 person-hours</td>
+</tr>
+<tr>
+<td>Cost (Tokens)</td>
+<td>~$12,000-60,000</td>
+<td>~$800K-1.6M (including salary + facilities)</td>
+</tr>
+<tr>
+<td>Cost Efficiency</td>
+<td></td>
+<td><strong>13-130x cost advantage</strong></td>
+</tr>
+<tr>
+<td>Code Quality</td>
+<td>Demo-level (likely not production-ready)</td>
+<td>Production-level</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Insight:</strong> The true value of this Demo is not "AI replaced 10 programmers" but rather demonstrating the <strong>orchestration pattern of multi-Agent collaboration</strong> — how 93 Agents are decomposed, scheduled, communicated, and merged. This is a demonstration of Agent infrastructure capability, not code generation capability.</p>
+<hr />
+<h3 id="article-section-14">3.2 Gemini Spark — 24/7 Personal Agent</h3>
+<p>The most aggressive consumer-facing release at this I/O.</p>
+<p><strong>Core Concept:</strong></p>
+<ul>
+<li>You get a dedicated Gmail address to <strong>assign tasks to Spark like emailing a colleague</strong></li>
+<li>Spark runs on a <strong>dedicated Google Cloud virtual machine</strong>, online 24/7</li>
+<li>Natively integrated with Gmail, Calendar, Drive, Docs, Chrome browsing</li>
+<li><strong>Continues working even when your device is off</strong></li>
+<li>Requests your confirmation before executing significant operations</li>
+</ul>
+<p><strong>Typical Scenarios:</strong></p>
+<ul>
+<li>"Monitor these three news sources for updates and send me a summary every morning"</li>
+<li>"Research all 2027 electric SUV comparison reviews and give me a table"</li>
+<li>"Schedule all my meetings for next week, avoiding existing appointments"</li>
+</ul>
+<p><strong>Availability:</strong> AI Ultra subscribers ($200/month) starting next week</p>
+<p><strong>Industry Interpretation:</strong> Google has essentially skipped the chatbot era and jumped straight into the persistent personal agent era. Spark's existence means Google believes the chat window is not AI's final form — a background-running, email-address-bearing, web-browsing Agent is.</p>
+<h3 id="article-section-15">🔬 In-Depth Technical Analysis: Gemini Spark Full Breakdown</h3>
+<h4>Spark 24/7 Agent Workflow</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "User Interface"
+        EMAIL["Gmail&lt;br/&gt;Task Email"]
+        VOICE["Gemini Voice&lt;br/&gt;Voice Command"]
+        APP["Gemini App&lt;br/&gt;Conversation Interface"]
+    end
+
+    subgraph "Spark Engine"
+        PARSER["Task Parser&lt;br/&gt;Intent + Entity Extraction"]
+        QUEUE["Task Queue&lt;br/&gt;Priority + Scheduling"]
+        EXECUTOR["Execution Engine&lt;br/&gt;Antigravity Runtime"]
+        NOTIFIER["Notification Engine&lt;br/&gt;Email / Push"]
+    end
+
+    subgraph "Google Workspace Integration"
+        G_GMAIL["Gmail API&lt;br/&gt;Read/Write Email"]
+        G_CAL["Calendar API&lt;br/&gt;Schedule Management"]
+        G_DRIVE["Drive API&lt;br/&gt;File Operations"]
+        G_DOCS["Docs API&lt;br/&gt;Document Editing"]
+        G_CHROME["Chrome&lt;br/&gt;Autobrowse&lt;br/&gt;Web Operations"]
+    end
+
+    subgraph "Security Layer"
+        CONFIRM["Confirmation Mechanism&lt;br/&gt;High-Risk Operations"]
+        AUDIT_S["Audit Logging"]
+        ISOLATION["Data Isolation"]
+    end
+
+    EMAIL --&gt; PARSER
+    VOICE --&gt; PARSER
+    APP --&gt; PARSER
+    PARSER --&gt; QUEUE
+    QUEUE --&gt; EXECUTOR
+    EXECUTOR --&gt; G_GMAIL
+    EXECUTOR --&gt; G_CAL
+    EXECUTOR --&gt; G_DRIVE
+    EXECUTOR --&gt; G_DOCS
+    EXECUTOR --&gt; G_CHROME
+    EXECUTOR --&gt; CONFIRM
+    CONFIRM --&gt;|Approved| EXECUTOR
+    CONFIRM --&gt; NOTIFIER
+    G_GMAIL --&gt; AUDIT_S
+    G_CAL --&gt; AUDIT_S
+    EXECUTOR --&gt; ISOLATION
+</pre></figure><h4>State Management Mechanism for Persistent Agents</h4>
+<p>As a 24/7 persistent Agent, Spark's state management is a core technical challenge:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>State Type</th>
+<th>Storage Method</th>
+<th>Lifecycle</th>
+<th>Projection</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Task Queue</strong></td>
+<td>Google Cloud Firestore/Spanner</td>
+<td>Persistent until task completion or cancellation</td>
+<td>Needs to support priority, dependencies, and scheduled triggers</td>
+</tr>
+<tr>
+<td><strong>Execution Context</strong></td>
+<td>Gemini Thought Preservation</td>
+<td>Maintained across sessions</td>
+<td>Maintains task coherence through cross-turn chain-of-thought</td>
+</tr>
+<tr>
+<td><strong>User Preferences</strong></td>
+<td>User Profile Storage</td>
+<td>Long-term persistent</td>
+<td>Gradually learns user habits, style, and preferences</td>
+</tr>
+<tr>
+<td><strong>Temporary Working Files</strong></td>
+<td>Google Drive temporary folder</td>
+<td>Exists during task period</td>
+<td>Research reports, spreadsheet drafts, and other intermediate artifacts</td>
+</tr>
+<tr>
+<td><strong>Browser State</strong></td>
+<td>Headless Chrome Session</td>
+<td>Maintained during task period</td>
+<td>Maintains login state, cookies, browsing history</td>
+</tr>
+<tr>
+<td><strong>Notification State</strong></td>
+<td>Gmail/push queue</td>
+<td>Immediately consumed</td>
+<td>Task completion notifications, confirmation requests, etc.</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Permission Model: Boundary Conditions of the Confirmation Mechanism</h4>
+<p>This is the most critical issue in Spark's security design. Based on Google's public descriptions and industry practices, the projection is as follows:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Operation Type</th>
+<th>Risk Level</th>
+<th>Confirmation Required</th>
+<th>Projected Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Read email</td>
+<td>Low</td>
+<td>❌ Auto-execute</td>
+<td>Read-only operation, manageable risk</td>
+</tr>
+<tr>
+<td>Search the web</td>
+<td>Low</td>
+<td>❌ Auto-execute</td>
+<td>Public information, no side effects</td>
+</tr>
+<tr>
+<td>Generate document draft</td>
+<td>Low</td>
+<td>❌ Auto-execute</td>
+<td>Draft can be human-reviewed</td>
+</tr>
+<tr>
+<td>Send calendar invitation</td>
+<td>Medium</td>
+<td>⚠️ Likely required</td>
+<td>Involves third parties, but revocable</td>
+</tr>
+<tr>
+<td>Send email</td>
+<td>Medium-High</td>
+<td>✅ Most likely required</td>
+<td>Irrevocable, represents user identity</td>
+</tr>
+<tr>
+<td>Modify existing document</td>
+<td>Medium</td>
+<td>⚠️ Likely required</td>
+<td>Recoverable via version history</td>
+</tr>
+<tr>
+<td>Delete files/email</td>
+<td>High</td>
+<td>✅ Confirmation required</td>
+<td>Irreversible operation</td>
+</tr>
+<tr>
+<td>Payment/purchase</td>
+<td>Very High</td>
+<td>✅ Must confirm</td>
+<td>Financial risk</td>
+</tr>
+<tr>
+<td>Modify system settings</td>
+<td>Very High</td>
+<td>✅ Must confirm</td>
+<td>Security risk</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The "Golden Zone" Problem of Confirmation Mechanisms:</strong></p>
+<ul>
+<li>Too few confirmations → Users don't trust it, afraid to use it</li>
+<li>Too many confirmations → Too much friction, users abandon it</li>
+<li>Google's optimal strategy may be <strong>adaptive confirmation</strong> — more conservative initially (more confirmations), gradually relaxing as the model learns user preferences</li>
+</ul>
+<h4>Integration Architecture with Google Workspace</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">sequenceDiagram
+    participant User as User
+    participant Spark as Spark Engine
+    participant Gmail as Gmail API
+    participant Calendar as Calendar API
+    participant Drive as Drive API
+    participant Chrome as Chrome Autobrowse
+    participant Gemini as Gemini 3.5 Flash
+
+    User-&gt;&gt;Spark: Send email "Help me schedule next week's meetings"
+    Spark-&gt;&gt;Gemini: Parse task intent
+    Gemini--&gt;&gt;Spark: Task decomposition: 1. Check schedule 2. Contact attendees 3. Create invitations
+
+    loop Check existing schedule
+        Spark-&gt;&gt;Calendar: Get next week's schedule
+        Calendar--&gt;&gt;Spark: Return schedule data
+    end
+
+    loop Search available times
+        Spark-&gt;&gt;Gmail: Check related email threads
+        Gmail--&gt;&gt;Spark: Return email content
+    end
+
+    Spark-&gt;&gt;Gemini: Comprehensive analysis + generate meeting proposals
+    Gemini--&gt;&gt;Spark: Meeting proposals (3 options)
+
+    Spark-&gt;&gt;User: Push confirmation request
+    User-&gt;&gt;Spark: Confirm Option A
+
+    Spark-&gt;&gt;Calendar: Create meeting invitation
+    Calendar--&gt;&gt;Spark: Created successfully
+
+    Spark-&gt;&gt;Gmail: Send invitation email
+    Gmail--&gt;&gt;Spark: Sent successfully
+
+    Spark-&gt;&gt;User: Notify completion
+</pre></figure><h4>Competitive Comparison: Spark vs OpenAI Operator vs Anthropic Computer Use</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Google Spark</th>
+<th>OpenAI Operator</th>
+<th>Anthropic Computer Use</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Operating Mode</strong></td>
+<td>24/7 persistent, background</td>
+<td>On-demand session-based</td>
+<td>On-demand session-based</td>
+</tr>
+<tr>
+<td><strong>Task Interface</strong></td>
+<td>Email + Voice + App</td>
+<td>Chat window</td>
+<td>Chat window</td>
+</tr>
+<tr>
+<td><strong>Execution Environment</strong></td>
+<td>Google Cloud VM</td>
+<td>Sandbox browser</td>
+<td>Sandbox desktop</td>
+</tr>
+<tr>
+<td><strong>Ecosystem Integration</strong></td>
+<td>Gmail/Calendar/Drive/Docs/Chrome</td>
+<td>Primarily web operations</td>
+<td>Desktop application operations</td>
+</tr>
+<tr>
+<td><strong>State Persistence</strong></td>
+<td>✅ Cross-session</td>
+<td>❌ Within session</td>
+<td>❌ Within session</td>
+</tr>
+<tr>
+<td><strong>Offline Execution</strong></td>
+<td>✅ Continues when device is off</td>
+<td>❌ Requires online</td>
+<td>❌ Requires online</td>
+</tr>
+<tr>
+<td><strong>Confirmation Mechanism</strong></td>
+<td>Adaptive (projected)</td>
+<td>Explicit confirmation</td>
+<td>Explicit confirmation</td>
+</tr>
+<tr>
+<td><strong>Pricing</strong></td>
+<td>$200/month (included in Ultra)</td>
+<td>Included in ChatGPT Pro</td>
+<td>Included in Max subscription</td>
+</tr>
+<tr>
+<td><strong>Maturity</strong></td>
+<td>First-release preview</td>
+<td>Released and iterated</td>
+<td>Released and iterated</td>
+</tr>
+<tr>
+<td><strong>Core Strength</strong></td>
+<td>Persistence + ecosystem integration</td>
+<td>Strong web interaction capability</td>
+<td>Strong desktop operation capability</td>
+</tr>
+<tr>
+<td><strong>Core Weakness</strong></td>
+<td>Google ecosystem lock-in</td>
+<td>No persistence capability</td>
+<td>No persistence capability</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Insight:</strong> Spark's persistence capability is its greatest differentiating advantage. Operator and Computer Use are both "you ask, I do" request-response modes, while Spark is a "you delegate, I monitor" delegation-monitoring mode. This is a fundamental difference in Agent paradigms.</p>
+<h3 id="article-section-16">🔬 Agent Security and Trust Analysis</h3>
+<h4>Spark/Antigravity Security Boundary Design</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Security Dimension</th>
+<th>Antigravity</th>
+<th>Spark</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Execution Environment</strong></td>
+<td>Hosted Linux sandbox</td>
+<td>Google Cloud VM</td>
+<td>Antigravity is stricter (sandbox), Spark is more permissive (VM)</td>
+</tr>
+<tr>
+<td><strong>Network Access</strong></td>
+<td>Restricted (projected: whitelist)</td>
+<td>Full browser access</td>
+<td>Spark needs to browse the web, larger attack surface</td>
+</tr>
+<tr>
+<td><strong>Data Scope</strong></td>
+<td>User-uploaded code/files</td>
+<td>User's entire Workspace data</td>
+<td>Spark's access surface is far larger than Antigravity</td>
+</tr>
+<tr>
+<td><strong>Operation Permissions</strong></td>
+<td>Code execution + file operations</td>
+<td>Email/calendar/documents/browsing</td>
+<td>Spark has broader permissions, higher risk</td>
+</tr>
+<tr>
+<td><strong>Audit Capability</strong></td>
+<td>Full operation logs (projected)</td>
+<td>Full operation logs (projected)</td>
+<td>Both require strong auditing</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Fundamental Difference from Traditional Application Permission Models</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Traditional Applications</th>
+<th>AI Agents</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Permission Granularity</strong></td>
+<td>API-level (read/write)</td>
+<td>Task-level (autonomous decisions)</td>
+</tr>
+<tr>
+<td><strong>Operation Predictability</strong></td>
+<td>High (deterministic code paths)</td>
+<td>Low (model reasoning-driven)</td>
+</tr>
+<tr>
+<td><strong>Error Modes</strong></td>
+<td>Bugs/crashes</td>
+<td>Hallucinations/misunderstandings/over-execution</td>
+</tr>
+<tr>
+<td><strong>Accountability</strong></td>
+<td>Clear (developer)</td>
+<td>Ambiguous (model + developer + user)</td>
+</tr>
+<tr>
+<td><strong>Audit Complexity</strong></td>
+<td>Low (structured logs)</td>
+<td>High (requires understanding model reasoning chain)</td>
+</tr>
+<tr>
+<td><strong>Remediation Method</strong></td>
+<td>Code fix</td>
+<td>Prompt adjustment + system constraints</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Core Challenge:</strong> The permission model for traditional applications is a "whitelist" — applications can only do what they're authorized to do. The permission model for AI Agents is more like a "graylist" — Agents can do things within the authorized scope, but the "scope" itself is dynamically defined by model reasoning rather than static code. This makes traditional security audit methods (permission reviews, penetration testing) insufficient.</p>
+<hr />
+<h2 id="article-section-17">IV. Search: From Search Engine to Agent Monitoring Platform</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/ai-mode-search.webp" alt="AI Mode in Google Search (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="337" /><figcaption>AI Mode in Google Search (Source: Google Blog)</figcaption></figure>
+<h3 id="article-section-18">4.1 AI Mode at Scale</h3>
+<ul>
+<li>AI Mode has <strong>1 billion monthly active users</strong>, query volume doubling every quarter</li>
+<li>Redesigned search box supporting multimodal input</li>
+<li><strong>Generative UI</strong>: Search can dynamically generate visualization tools and simulators based on your query (powered by Antigravity + Gemini 3.5 Flash)</li>
+</ul>
+<p>This is a fundamental shift in the Search experience — search is no longer just returning blue links or AI summaries, but directly <strong>generating interactive tools</strong> within your query context. For example, searching "compare specs of two cameras" will dynamically generate an interactive comparison tool, not just display text.</p>
+<h3 id="article-section-19">4.2 Information Agents</h3>
+<ul>
+<li><strong>Persistent monitoring tasks</strong>: Set once, then continuously track web/news/social media/real-time signals</li>
+<li><strong>Comprehensive updates</strong>: With links and actionable operations</li>
+<li>Available this summer for Pro/Ultra users</li>
+</ul>
+<p><strong>Strategic Shift:</strong> Search is going from "you ask, I answer" to "you set, I monitor." Retrieval/ranking recede to the infrastructure layer, while Agent monitoring + generated mini-applications become the new user interface. The impact on the entire SEO industry and content ecosystem will be profound.</p>
+<h3 id="article-section-20">4.3 Ask YouTube</h3>
+<p>Google also showcased the Ask YouTube feature, allowing users to conversationally query YouTube video content directly and receive answers based on the actual video content, rather than merely searching video titles and descriptions.</p>
+<h3 id="article-section-21">🔬 In-Depth Technical Analysis: Search Paradigm Shift</h3>
+<h4>Search Architecture Evolution</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Search 1.0 (1998-2023)&lt;br/&gt;Search Engine"
+        S1_CRAWL["Crawler&lt;br/&gt;Web Index"]
+        S1_RANK["PageRank + ML Ranking"]
+        S1_RESULT["Blue Links&lt;br/&gt;10 Results"]
+    end
+
+    subgraph "Search 2.0 (2023-2025)&lt;br/&gt;AI Summary Engine"
+        S2_CRAWL["Crawler + Real-Time Indexing"]
+        S2_RAG["RAG&lt;br/&gt;Retrieval + Generation"]
+        S2_RESULT["AI Overview&lt;br/&gt;Summary + Source Links"]
+    end
+
+    subgraph "Search 3.0 (2026-)&lt;br/&gt;Agent Monitoring Platform"
+        S3_AGENT["Information Agents&lt;br/&gt;Persistent Monitoring"]
+        S3_GENUI["Generative UI&lt;br/&gt;Dynamic Interactive Tools"]
+        S3_RESULT["Customized Information Flow&lt;br/&gt;+ Interactive Tools"]
+    end
+
+    S1_CRAWL --&gt; S1_RANK --&gt; S1_RESULT
+    S2_CRAWL --&gt; S2_RAG --&gt; S2_RESULT
+    S3_AGENT --&gt; S3_GENUI --&gt; S3_RESULT
+</pre></figure><h4>Generative UI Technical Implementation Projection</h4>
+<p>"Search dynamically generates interactive tools based on queries" — how is this technically implemented?</p>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">sequenceDiagram
+    participant User as User
+    participant Search as Search AI Mode
+    participant Agent as Antigravity Agent
+    participant GenUI as Generative UI Engine
+    participant Render as Frontend Renderer
+
+    User-&gt;&gt;Search: "Compare Sony A7IV and Canon R6II"
+    Search-&gt;&gt;Agent: Parse intent → Comparison tool requirement
+    Agent-&gt;&gt;Agent: Call Gemini 3.5 Flash&lt;br/&gt;Extract specs + generate UI description
+    Agent-&gt;&gt;GenUI: UI specification description&lt;br/&gt;(Structured JSON)
+    GenUI-&gt;&gt;GenUI: Secure sandbox generation&lt;br/&gt;React/Svelte components
+    GenUI-&gt;&gt;Render: Compiled UI components
+    Render-&gt;&gt;User: Render interactive comparison tool
+
+    User-&gt;&gt;Render: Drag slider to adjust ISO
+    Render-&gt;&gt;Agent: Parameter change request
+    Agent-&gt;&gt;Agent: Recalculate comparison results
+    Agent-&gt;&gt;Render: Update data
+</pre></figure><p><strong>Technical Implementation Projection:</strong></p>
+<ol>
+<li><strong>Intent Recognition + UI Schema Generation</strong> — After Gemini 3.5 Flash understands the query intent, it generates a structured UI Schema (likely based on JSON Schema or a similar DSL), describing the required component types (tables, charts, sliders, etc.) and data binding relationships.</li>
+<li><strong>Component Generation Sandbox</strong> — Antigravity Agent generates frontend component code (possibly React/Web Components) in a sandbox based on the Schema, which is then compiled into executable code after security auditing.</li>
+<li><strong>Secure Rendering</strong> — Generated UI components are rendered in a sandboxed iframe or Web Worker, restricting their access to the DOM and network.</li>
+<li><strong>Interaction Loop</strong> — User interaction operations trigger new Agent requests, the Agent returns updated data, and the UI updates in real-time.</li>
+</ol>
+<p><strong>Impact on SEO:</strong></p>
+<ul>
+<li><strong>Decline of Traditional SEO</strong>: If Search no longer returns blue links, the value of ranking optimization drops precipitously</li>
+<li><strong>New Agent SEO Track</strong>: Optimizing content for Agent retrieval and citation becomes the new optimization direction</li>
+<li><strong>Structured Data Becomes More Important</strong>: Agents more easily extract information from structured data</li>
+<li><strong>Advertising Model Restructuring</strong>: Ad slots next to blue links disappear; advertising needs to be integrated into Generative UI</li>
+</ul>
+<hr />
+<h2 id="article-section-22">V. Android 17 + Gemini Intelligence</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-halo.webp" alt="Android Halo — Agent Task Notification Space (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Android Halo — Agent Task Notification Space (Source: Google Blog)</figcaption></figure>
+<h3 id="article-section-23">5.1 Gemini Intelligence: From OS to Intelligence System</h3>
+<p>Google defines Gemini Intelligence as the next evolution of Android — not just pre-installing an AI assistant, but making AI the core scheduling layer of the operating system.</p>
+<p><strong>Key Capabilities:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Smart Schedule Management</td>
+<td>AI understands your habits and preferences, proactively suggests schedule arrangements</td>
+</tr>
+<tr>
+<td>Cross-App Auto-Fill</td>
+<td>Extracts data from Gmail / Drive / Calendar etc. to automatically fill documents and forms</td>
+</tr>
+<tr>
+<td>AI-Generated Widgets</td>
+<td>Describe the desktop widget you want in natural language, the system generates it automatically</td>
+</tr>
+<tr>
+<td>Screen Automation</td>
+<td>Gemini can operate UI elements on screen to complete multi-step tasks</td>
+</tr>
+<tr>
+<td>Chrome Autobrowse</td>
+<td>Automatically browse, fill forms, and extract information in Chrome</td>
+</tr>
+<tr>
+<td>Enhanced Voice-to-Text</td>
+<td>AI automatically removes filler words like "um" and "uh", outputting clean text</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-24">5.2 Android 17 Interface and Ecosystem Updates</h3>
+<ul>
+<li><strong>Material 3 Expressive</strong> design language rolled out comprehensively: more expressive typography and smoother animations</li>
+<li><strong>Google Maps edge-to-edge fullscreen</strong>: Immersive navigation experience</li>
+<li><strong>Instagram Edits Smart Enhance</strong>: On-device AI photo/video enhancement (in partnership with Meta)</li>
+<li><strong>Adobe Premiere arrives on Android</strong>: Including YouTube Shorts-specific templates and effects</li>
+<li><strong>Real-time threat detection</strong>: System-level security enhancement</li>
+</ul>
+<h3 id="article-section-25">5.3 Device Coverage and Release Timeline</h3>
+<p>Gemini Intelligence will cover phones, watches, automotive, glasses, and laptops — Google is building a unified experience layer with Gemini across all screens.</p>
+<ul>
+<li>First devices: this summer, Samsung Galaxy and Google Pixel</li>
+<li>Subsequently expanding to other OEMs and device types</li>
+</ul>
+<h3 id="article-section-26">🔬 In-Depth Technical Analysis: Gemini Intelligence System Architecture</h3>
+<h4>Gemini Intelligence System Architecture in Android</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Applications Layer"
+        APP_3RD["Third-Party Apps"]
+        APP_GOOGLE["Google Apps&lt;br/&gt;Gmail/Maps/Chrome/..."]
+        APP_SYSTEM["System Apps&lt;br/&gt;Settings/Phone/Messages"]
+    end
+
+    subgraph "Gemini Intelligence Layer"
+        GI_API["Gemini API&lt;br/&gt;Developer Interface"]
+        GI_SERVICE["Gemini System Service&lt;br/&gt;Core Scheduling Service"]
+        GI_ONDEVICE["On-Device Model&lt;br/&gt;Gemini Nano"]
+        GI_CLOUD["Cloud Model&lt;br/&gt;Gemini 3.5 Flash"]
+        GI_AGENT["Agent Runtime&lt;br/&gt;Task Orchestration Engine"]
+    end
+
+    subgraph "System Capabilities"
+        SCREEN_READ["Screen Understanding&lt;br/&gt;UI Element Tree"]
+        ACTION_EXEC["Action Execution&lt;br/&gt;Accessibility API"]
+        NOTIF_CTRL["Notification Management"]
+        WIDGET_GEN["Widget Generation Engine"]
+        AUTO_FILL["Smart Fill"]
+    end
+
+    subgraph "Android Framework"
+        FRAMEWORK["Android 17 Framework&lt;br/&gt;Activity Manager / Window Manager"]
+        LINUX_KERNEL["Linux Kernel"]
+    end
+
+    APP_3RD --&gt; GI_API
+    APP_GOOGLE --&gt; GI_SERVICE
+    APP_SYSTEM --&gt; GI_SERVICE
+
+    GI_API --&gt; GI_SERVICE
+    GI_SERVICE --&gt; GI_ONDEVICE
+    GI_SERVICE --&gt; GI_CLOUD
+    GI_SERVICE --&gt; GI_AGENT
+
+    GI_AGENT --&gt; SCREEN_READ
+    GI_AGENT --&gt; ACTION_EXEC
+    GI_AGENT --&gt; NOTIF_CTRL
+    GI_AGENT --&gt; WIDGET_GEN
+    GI_AGENT --&gt; AUTO_FILL
+
+    SCREEN_READ --&gt; FRAMEWORK
+    ACTION_EXEC --&gt; FRAMEWORK
+    NOTIF_CTRL --&gt; FRAMEWORK
+    WIDGET_GEN --&gt; FRAMEWORK
+    AUTO_FILL --&gt; FRAMEWORK
+
+    FRAMEWORK --&gt; LINUX_KERNEL
+</pre></figure><p><strong>Key Architecture Projections:</strong></p>
+<ol>
+<li><strong>Gemini System Service</strong> — This is a system-level service in Android (similar to SystemUI or ActivityManager), running in an independent process with system-level permissions. It receives AI requests from various apps and dispatches them to the on-device model (Nano) or cloud model (Flash).</li>
+<li><strong>Technical Foundation for Screen Automation</strong> — Screen Automation relies on Android's Accessibility Service API. Gemini uses this API to obtain the semantic tree of all UI elements on screen (similar to DOM), then uses model reasoning to determine click/swipe/input operations. This is conceptually similar to Anthropic's Computer Use, but the underlying implementation is more structured (based on UI tree rather than visual pixels).</li>
+<li><strong>On-Device + Cloud Hybrid</strong> — Simple tasks (voice-to-text, auto-fill) use on-device Gemini Nano; complex tasks (schedule management, information research) use cloud Gemini 3.5 Flash. This hybrid strategy balances latency and cost.</li>
+<li><strong>Privacy Challenges</strong> — Screen Automation means Gemini can "see" everything on the user's screen, including passwords, banking information, and private messages. Google must have very strict isolation mechanisms to prevent this data from being sent to the cloud or used for training.</li>
+</ol>
+<hr />
+<h2 id="article-section-27">VI. Googlebook — An Entirely New Product Category</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/googlebook-laptop.webp" alt="Googlebook Official Product Image (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Googlebook Official Product Image (Source: Google Blog)</figcaption></figure>
+<p><strong>Positioning:</strong> A laptop designed from scratch for Gemini Intelligence — the spiritual successor to Chromebook, but positioned higher.</p>
+<p><strong>Architecture:</strong></p>
+<ul>
+<li>Based on Android technology stack + ChromeOS world-class browser experience</li>
+<li>Gemini Intelligence as the connecting layer woven through every interaction</li>
+<li><strong>Not replacing Chromebook</strong>, but an entirely new premium category</li>
+<li>Google explicitly calls this an "intelligence system" rather than a traditional OS</li>
+</ul>
+<p><strong>Core Features:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Magic Pointer</strong></td>
+<td>AI cursor that understands context and provides intelligent suggestions</td>
+</tr>
+<tr>
+<td><strong>Custom Widgets</strong></td>
+<td>Describe your needs with a prompt, the system generates desktop widgets</td>
+</tr>
+<tr>
+<td><strong>Cast My Apps</strong></td>
+<td>Seamlessly cast phone apps to run on the desktop</td>
+</tr>
+<tr>
+<td><strong>Glowbar</strong></td>
+<td>Distinctive hardware design element</td>
+</tr>
+<tr>
+<td><strong>Seamless File Sync</strong></td>
+<td>Automatic synchronization between phone and laptop</td>
+</tr>
+<tr>
+<td><strong>Rapid Feature Migration</strong></td>
+<td>Since it's based on Android, phone features can be brought to laptops faster</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Significance:</strong> Google has finally found a credible path to bring Android into laptops. This is no longer the clumsy port of Android desktop mode, but a Gemini-first, Android tech-stack-driven, ChromeOS browser-advantage-preserving new computing paradigm.</p>
+<p><strong>Implicit Signal:</strong> Google didn't explicitly say the OS is "Android," but rather said "Android and everything around it is an important component" — this hints that Googlebook may be a hybrid of Android and ChromeOS, or the starting point for the convergence of the two tech stacks.</p>
+<h3 id="article-section-28">🔬 In-Depth Technical Analysis: Googlebook Technology Stack</h3>
+<h4>Googlebook Technology Stack Architecture (Android + ChromeOS Fusion)</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "User Interaction Layer"
+        MAGIC_PTR["Magic Pointer&lt;br/&gt;AI Cursor"]
+        WIDGET_G["AI-Generated Widgets"]
+        GLOWBAR["Glowbar&lt;br/&gt;Hardware Interaction"]
+    end
+
+    subgraph "Gemini Intelligence Layer"
+        GI_DESKTOP["Gemini Desktop Service&lt;br/&gt;Laptop-Optimized Version"]
+        GI_AGENT_D["Desktop Agent Runtime&lt;br/&gt;Desktop Task Orchestration"]
+    end
+
+    subgraph "Fusion OS Layer"
+        ANDROID_RUNTIME["Android Runtime&lt;br/&gt;ART + App Compatibility Layer"]
+        CHROME_RUNTIME["Chrome Runtime&lt;br/&gt;Browser Engine"]
+        CAST_ENGINE["Cast My Apps&lt;br/&gt;Phone App Casting Engine"]
+        FILE_SYNC["File Sync Engine&lt;br/&gt;Phone ↔ Laptop"]
+    end
+
+    subgraph "Linux Kernel Layer"
+        KERNEL["Linux Kernel&lt;br/&gt;Desktop-Optimized Configuration"]
+        DRIVER["Hardware Drivers&lt;br/&gt;Laptop Peripherals"]
+        GPU_ACCEL["GPU Acceleration&lt;br/&gt;AI Inference"]
+    end
+
+    MAGIC_PTR --&gt; GI_DESKTOP
+    WIDGET_G --&gt; GI_DESKTOP
+    GI_DESKTOP --&gt; GI_AGENT_D
+    GI_AGENT_D --&gt; ANDROID_RUNTIME
+    GI_AGENT_D --&gt; CHROME_RUNTIME
+    CAST_ENGINE --&gt; ANDROID_RUNTIME
+    FILE_SYNC --&gt; KERNEL
+    ANDROID_RUNTIME --&gt; KERNEL
+    CHROME_RUNTIME --&gt; KERNEL
+    KERNEL --&gt; DRIVER
+    KERNEL --&gt; GPU_ACCEL
+</pre></figure><p><strong>Technology Fusion Projection:</strong></p>
+<p>Googlebook's OS is not simply "Android Desktop Edition" or "ChromeOS + Android Apps," but a fusion:</p>
+<ol>
+<li><strong>Android Runtime Provides App Compatibility</strong> — Googlebook can run all Android apps; Cast My Apps even enables seamless casting of phone apps to the desktop. This is an experience ChromeOS's Android compatibility layer never achieved.</li>
+<li><strong>Chrome Runtime Provides Browser Experience</strong> — ChromeOS's browser advantages (performance, web compatibility, extension ecosystem) are preserved. This is what pure Android desktop mode lacks.</li>
+<li><strong>Gemini Intelligence as Unified Interaction Layer</strong> — Magic Pointer, AI Widgets, etc. are not standalone features but natural extensions of Gemini Intelligence in the desktop environment. This means every interaction on Googlebook may involve AI.</li>
+<li><strong>Hardware AI Acceleration</strong> — Given Googlebook's positioning, it likely features NPU/TPU chips for on-device AI inference, supporting offline operation of some Gemini Intelligence features.</li>
+</ol>
+<p><strong>Strategic Significance:</strong> Googlebook is Google's answer to the "AI PC" track — not stacking AI features on traditional PCs (Microsoft Copilot+ PC), but redesigning computing devices from an AI-native starting point. The risk is: whether the market is ready to accept an entirely new OS ecosystem.</p>
+<hr />
+<h2 id="article-section-29">VII. Android XR Smart Glasses</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg" alt="Samsung × Google × Gentle Monster Smart Glasses (Source: Wired)" loading="lazy" decoding="async" width="1080" height="1350" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-fdf1732c819016b5-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-fdf1732c819016b5-960.webp 960w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-gentle-monster.jpg 1080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Samsung × Google × Gentle Monster Smart Glasses (Source: Wired)</figcaption></figure>
+<p><strong>The smart glasses release closest to consumer reality.</strong></p>
+<h3 id="article-section-30">7.1 Product Form Factor</h3>
+<ul>
+<li><strong>Two design partners:</strong>
+<ul>
+<li><strong>Gentle Monster</strong> (fashion-forward approach)</li>
+<li><strong>Warby Parker</strong> (everyday wearable approach)</li>
+</ul>
+</li>
+<li><strong>Hardware partner: Samsung</strong> (responsible for engineering and manufacturing)</li>
+<li><strong>Compatibility:</strong> Android + iOS</li>
+<li><strong>Positioning:</strong> Companion device for phones (connects via Bluetooth/WiFi to the phone for compute-intensive tasks)</li>
+</ul>
+<h3 id="article-section-31">7.2 Features</h3>
+<ul>
+<li>Real-time voice navigation (Google Maps + Gemini)</li>
+<li>Notification push</li>
+<li>Real-time voice/text translation</li>
+<li>Gemini voice control</li>
+<li>Hands-free photo taking</li>
+</ul>
+<h3 id="article-section-32">7.3 On-Site I/O Demo</h3>
+<ul>
+<li>Voice-guided walking navigation</li>
+<li>Hands-free coffee ordering with Gemini + DoorDash</li>
+<li>AI text summarization and calendar updates</li>
+<li>Entirely without taking out the phone</li>
+</ul>
+<h3 id="article-section-33">7.4 Evaluation</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg" alt="Android XR Smart Glasses — Warby Parker Design (Source: Wired)" loading="lazy" decoding="async" width="1080" height="1350" srcset="/media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-1a681b2b4ed363c0-640.webp 640w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/image.locsic-1a681b2b4ed363c0-960.webp 960w, /media/articles/google-io-2026-agentic-gemini-deep-analysis/android-xr-warby-parker.jpg 1080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Android XR Smart Glasses — Warby Parker Design (Source: Wired)</figcaption></figure>
+<p>More likely to appear on the street than any previous Google glasses attempt. Three key changes:</p>
+<ol>
+<li><strong>No longer designing hardware themselves</strong> — handing it to Gentle Monster and Warby Parker, letting the experts do what they do best</li>
+<li><strong>Companion device positioning</strong> rather than standalone computing device — lowering the barriers for weight, power consumption, and price</li>
+<li><strong>Gemini all-day integration</strong> — not an AR display, but an AI voice assistant + lightweight visual feedback when needed</li>
+</ol>
+<p><strong>Release Date:</strong> This fall. Price and detailed specs not yet announced.</p>
+<hr />
+<h2 id="article-section-34">VIII. Developer Tools &amp; Cloud</h2>
+<h3 id="article-section-35">8.1 Developer Tools Overview</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Antigravity Desktop</strong></td>
+<td>Agent-first desktop IDE, core conversation + Artifacts + multi-Agent orchestration</td>
+</tr>
+<tr>
+<td><strong>Antigravity CLI</strong></td>
+<td>Command-line Agent execution environment</td>
+</tr>
+<tr>
+<td><strong>Antigravity SDK</strong></td>
+<td>Developer-facing Agent development kit</td>
+</tr>
+<tr>
+<td><strong>Managed Agents API</strong></td>
+<td>Create hosted Agent with a single API call, Google hosts Linux sandbox</td>
+</tr>
+<tr>
+<td><strong>Gemini API Upgrade</strong></td>
+<td>Supports 3.5 Flash + Omni, thought preservation</td>
+</tr>
+<tr>
+<td><strong>AI Studio → Antigravity</strong></td>
+<td>One-click export from Prompt to Agent</td>
+</tr>
+<tr>
+<td><strong>AI Studio Android</strong></td>
+<td>Native Android app generation</td>
+</tr>
+<tr>
+<td><strong>Firebase Integration</strong></td>
+<td>Full Agent development pipeline</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-36">8.2 Managed Agents API Technical Details</h3>
+<p>This is a key release for enterprise developers:</p>
+<ul>
+<li><strong>Single API call</strong> creates a custom Agent</li>
+<li>Agent runs in Google-hosted secure remote environment</li>
+<li>Supports Bash / Python / Node execution</li>
+<li>Supports file operations, web browsing, custom Skills</li>
+<li>Built-in security sandbox and audit logs</li>
+</ul>
+<h3 id="article-section-37">8.3 Google Cloud</h3>
+<ul>
+<li><strong>Gemini Enterprise Agent Platform</strong>: Enterprise-grade Agent development platform</li>
+<li><strong>Agentic Data Cloud</strong>: Data infrastructure designed for Agent scenarios</li>
+<li><strong>AI Content Detection API</strong>: AI-generated content detection, available immediately</li>
+<li><strong>TPU 8th Generation (Ironwood)</strong>: Previously announced at Cloud Next '26</li>
+<li><strong>Gemini 3.5 Flash</strong> available immediately on Agent Platform</li>
+<li><strong>Workspace Intelligence</strong>: AI layer upgrade for enterprise Workspace</li>
+</ul>
+<hr />
+<h2 id="article-section-38">IX. Security, Content Provenance &amp; Pricing</h2>
+<h3 id="article-section-39">9.1 SynthID Full-Stack Expansion</h3>
+<ul>
+<li>SynthID marking expanded to Search, Gemini, Chrome, and the entire hardware/media stack</li>
+<li><strong>Cross-industry collaboration</strong>: Google has partnered with <strong>OpenAI, NVIDIA, Kakao, ElevenLabs</strong> to promote SynthID as a standard</li>
+<li>New AI Content Detection API available for enterprise use</li>
+</ul>
+<p><strong>An Easily Overlooked Signal:</strong> Google is pushing SynthID to become an industry standard. If successful, Google will gain <strong>rule-making power</strong> in AI content provenance — a massive strategic asset in an increasingly regulated environment.</p>
+<h3 id="article-section-40">9.2 Pricing Strategy Adjustments</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Monthly Fee</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI Free</td>
+<td>$0</td>
+<td>Basic Gemini usage</td>
+</tr>
+<tr>
+<td>AI+</td>
+<td><strong>New $100/month</strong></td>
+<td>For advanced users</td>
+</tr>
+<tr>
+<td>AI Ultra</td>
+<td><strong>$200/month</strong> (reduced from $250)</td>
+<td>Includes Spark, Omni, highest-tier models</td>
+</tr>
+<tr>
+<td>Gemini API</td>
+<td>Pay-per-use</td>
+<td>Flash: $1.50/$9.00 per M tokens</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Strategy Interpretation:</strong> Google is using more aggressive pricing to compete for high-end users (developers + creators) while expanding the user base through the Ultra price reduction. The introduction of the $100 tier fills the gap between free and $200.</p>
+<h3 id="article-section-41">🔬 In-Depth Technical Analysis: Pricing Strategy and Business Model</h3>
+<h4>Pricing Strategy vs Competitor Comparison</h4>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph LR
+    subgraph "Google"
+        G_FREE["AI Free&lt;br/&gt;$0/month"]
+        G_PLUS["AI+&lt;br/&gt;$100/month"]
+        G_ULTRA["AI Ultra&lt;br/&gt;$200/month&lt;br/&gt;Includes Spark + Omni"]
+    end
+
+    subgraph "OpenAI"
+        O_FREE["Free&lt;br/&gt;$0/month"]
+        O_PLUS["Plus&lt;br/&gt;$20/month"]
+        O_PRO["Pro&lt;br/&gt;$200/month&lt;br/&gt;Includes Operator"]
+    end
+
+    subgraph "Anthropic"
+        A_FREE["Free&lt;br/&gt;$0/month"]
+        A_PRO["Pro&lt;br/&gt;$20/month"]
+        A_MAX["Max&lt;br/&gt;$100-200/month&lt;br/&gt;Includes Computer Use"]
+    end
+
+    G_FREE -.-&gt;|"Competes"| O_FREE
+    G_PLUS -.-&gt;|"Competes"| O_PRO
+    G_ULTRA -.-&gt;|"Competes"| O_PRO
+</pre></figure><p><strong>Pricing Strategy Deep Analysis:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Google</th>
+<th>OpenAI</th>
+<th>Anthropic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Free Tier</strong></td>
+<td>Gemini App basic features</td>
+<td>ChatGPT basic</td>
+<td>Claude basic</td>
+</tr>
+<tr>
+<td><strong>Mid-Tier</strong></td>
+<td>AI+ $100/month (new)</td>
+<td>Plus $20/month</td>
+<td>Pro $20/month</td>
+</tr>
+<tr>
+<td><strong>High-End</strong></td>
+<td>Ultra $200/month</td>
+<td>Pro $200/month</td>
+<td>Max $100-200/month</td>
+</tr>
+<tr>
+<td><strong>API Pricing</strong></td>
+<td>Flash $1.50/$9.00/M</td>
+<td>GPT-5.5 ~$5/$15/M</td>
+<td>Sonnet 4 ~$3/$15/M</td>
+</tr>
+<tr>
+<td><strong>Core Differentiator</strong></td>
+<td>Spark persistent Agent</td>
+<td>Operator Web Agent</td>
+<td>Computer Use desktop Agent</td>
+</tr>
+<tr>
+<td><strong>Hardware Bundling</strong></td>
+<td>Googlebook/XR glasses</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Search Bundling</strong></td>
+<td>AI Mode 1B+</td>
+<td>SearchGPT</td>
+<td>None</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>$200/month Ultra ARPU Analysis:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Estimate</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ultra subscription revenue</td>
+<td>$200/month/user</td>
+</tr>
+<tr>
+<td>Spark running cost (VM + Tokens)</td>
+<td>$30-80/month/user (projected)</td>
+</tr>
+<tr>
+<td>Omni/Veo usage cost</td>
+<td>$10-30/month/user (projected)</td>
+</tr>
+<tr>
+<td>Gross margin</td>
+<td>~50-70%</td>
+</tr>
+<tr>
+<td>Annual ARPU</td>
+<td>$2,400</td>
+</tr>
+<tr>
+<td>Target user count (estimate)</td>
+<td>500K-1M (first year)</td>
+</tr>
+<tr>
+<td>Annual revenue contribution</td>
+<td>$1.2-2.4B</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-42">X. Other Notable Product Updates</h2>
+<h3 id="article-section-43">10.1 Gemini App Consumer</h3>
+<ul>
+<li><strong>"Neural Expressive" design language</strong>: Entirely new visual system</li>
+<li><strong>Gemini Live Voice</strong>: Inline/instant voice conversation, no waiting</li>
+<li><strong>Daily Brief</strong>: Personalized daily summary, integrating email/calendar/tasks</li>
+<li><strong>macOS App</strong>: Native desktop application</li>
+<li><strong>Spark + Voice Desktop workflow</strong>: Coming soon</li>
+</ul>
+<h3 id="article-section-44">10.2 Workspace</h3>
+<ul>
+<li>Gemini Intelligence deeply integrated into Gmail, Docs, Sheets, Slides</li>
+<li>Agent-driven automated workflows</li>
+</ul>
+<h3 id="article-section-45">10.3 Project Genie + Street View</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/google-io-2026-agentic-gemini-deep-analysis/project-genie-social.webp" alt="Project Genie + Street View (Source: Google Blog)" loading="lazy" decoding="async" width="600" height="337" /><figcaption>Project Genie + Street View (Source: Google Blog)</figcaption></figure>
+<ul>
+<li>Using AI to simulate real-world locations and scenes</li>
+<li>Interactive world-building based on Street View data</li>
+</ul>
+<h3 id="article-section-46">10.4 Gemini for Science</h3>
+<ul>
+<li>New scientific tools and experiment collections</li>
+<li>Expanding the scale and precision of scientific exploration</li>
+</ul>
+<h3 id="article-section-47">10.5 SIMA 2</h3>
+<ul>
+<li>AI Agents can play, reason, and learn in virtual 3D worlds</li>
+</ul>
+<hr />
+<h2 id="article-section-48">XI. Overall Assessment</h2>
+<h3 id="article-section-49">What Is Google Doing? — Full-Stack Flywheel Closed Loop</h3>
+<p>Every layer advances in sync, reinforcing each other. Read any single announcement in isolation, and it is incremental. Read them together, and it is <strong>structural</strong>.</p>
+<p>Business Engineer's analysis is spot on: <em>"Read any single announcement in isolation, and it is incremental. Read them together, and you see something structural: the full-stack flywheel completing its first revolution."</em></p>
+<h3 id="article-section-50">Google's Advantages</h3>
+<ol>
+<li><strong>Distribution Advantage</strong>: 13 products with 1B+ users, Gemini covers 230+ countries in 70+ languages</li>
+<li><strong>Infrastructure</strong>: 3.2Q tokens/month operational experience + in-house TPU, 8.5M developers</li>
+<li><strong>Multimodal Integration</strong>: Omni unifies understanding, generation, editing, and world modeling; competitors currently have no equivalent offering</li>
+<li><strong>Agent Foundation</strong>: Antigravity is several orders of magnitude deeper than "chat wrapper" — from IDE to CLI to SDK to managed platform, the full pipeline</li>
+<li><strong>Hardware Category Expansion</strong>: Googlebook + XR glasses simultaneously targeting two directions (laptop and wearable)</li>
+</ol>
+<h3 id="article-section-51">Risks and Concerns</h3>
+<ol>
+<li><strong>Product Naming Confusion</strong>: Gemini CLI vs Antigravity CLI, Flash getting more expensive but still called Flash — even developers are confused, let alone regular users</li>
+<li><strong>Price Inflation</strong>: Flash running cost is 5.5x its predecessor; Artificial Analysis explicitly notes worse cost-performance than expected; the Flash label is losing its original meaning</li>
+<li><strong>Self-Reported Benchmarks</strong>: Google's self-tested data looks too perfect; third-party conclusions are more cautious. Performance on some benchmarks (MRCR, ARC-AGI-2, TerminalBench-Hard) is not standout</li>
+<li><strong>Agent Security &amp; Trust</strong>: Spark can send emails, browse the web, manipulate calendars — where are the permission boundaries? Who is responsible when things go wrong? Google says "it will request confirmation before significant operations," but the definition and execution details are unclear</li>
+<li><strong>New Category Risk</strong>: Googlebook and XR glasses are both new categories; consumer acceptance is unknown. Google's hardware history (Nest, Stadia, Glass) doesn't inspire complete confidence</li>
+<li><strong>Lock-in Risk</strong>: Once enterprises build business logic on Antigravity / Managed Agents, migration costs will be very high</li>
+</ol>
+<h3 id="article-section-52">Signals for the Industry</h3>
+<ol>
+<li><strong>Agents are the main battlefield</strong>; chat models are merely a transitional state. Google, OpenAI, and Anthropic are all moving in this direction, but Google has the most complete full-stack layout</li>
+<li><strong>Video generation has entered the practical stage</strong> — Omni + Veo 3.1 + Flow form a complete creative chain from idea to finished product; 10-second video generation with audio is already a usable product</li>
+<li><strong>Smart glasses may be the next terminal</strong> — Google chose to partner with fashion brands rather than build hardware themselves, which is the right posture. Meta Ray-Ban has already validated the demand</li>
+<li><strong>AI is becoming civilization-level infrastructure</strong> — a scale of 3.2 quadrillion tokens/month means AI is no longer a "feature" but an underlying service like electricity</li>
+<li><strong>Search's paradigm shift</strong>: From retrieval to monitoring + generation; the SEO industry and content ecosystem will face deep restructuring</li>
+<li><strong>The commercialization year of personal Agents</strong>: Spark's $200/month pricing means Google believes enough people are willing to pay for a 24/7 AI assistant</li>
+</ol>
+<hr />
+<h2 id="article-section-53">XII. Competitive Landscape In-Depth Analysis</h2>
+<h3 id="article-section-54">🔬 Google vs OpenAI vs Anthropic Full-Stack Capability Comparison</h3>
+<figure class="markdown-mermaid" data-diagram="mermaid"><pre class="mermaid">graph TB
+    subgraph "Full-Stack Capability Comparison"
+        direction TB
+
+        subgraph "Google — Most Complete Full Stack"
+            G_MODEL["✅ Top-Tier Models&lt;br/&gt;Gemini 3.5 Flash/Pro"]
+            G_SEARCH["✅ Search Engine&lt;br/&gt;AI Mode 1B+"]
+            G_OS["✅ Operating System&lt;br/&gt;Android 17"]
+            G_CLOUD["✅ Cloud Infrastructure&lt;br/&gt;TPU + GCP"]
+            G_HW["⚠️ Hardware&lt;br/&gt;Pixel/XR/Googlebook"]
+            G_AGENT["✅ Agent Platform&lt;br/&gt;Antigravity + Spark"]
+            G_MEDIA["✅ Media Generation&lt;br/&gt;Omni + Veo + Imagen"]
+            G_WORKSPACE["✅ Productivity Tools&lt;br/&gt;Workspace"]
+        end
+
+        subgraph "OpenAI — Strongest Models + Applications"
+            O_MODEL["✅ Top-Tier Models&lt;br/&gt;GPT-5.5"]
+            O_SEARCH["⚠️ SearchGPT&lt;br/&gt;Limited Scale"]
+            O_OS["❌ No Operating System"]
+            O_CLOUD["⚠️ Azure Partnership&lt;br/&gt;No Own Infrastructure"]
+            O_HW["❌ No Hardware"]
+            O_AGENT["✅ Agent Platform&lt;br/&gt;Codex + Operator"]
+            O_MEDIA["⚠️ Sora&lt;br/&gt;Video Only"]
+            O_WORKSPACE["❌ No Productivity Tools"]
+        end
+
+        subgraph "Anthropic — Strongest Safety + Research"
+            A_MODEL["✅ Top-Tier Models&lt;br/&gt;Claude Opus 4"]
+            A_SEARCH["❌ No Search Engine"]
+            A_OS["❌ No Operating System"]
+            A_CLOUD["⚠️ AWS Partnership&lt;br/&gt;No Own Infrastructure"]
+            A_HW["❌ No Hardware"]
+            A_AGENT["✅ Agent Platform&lt;br/&gt;Claude Code + Computer Use"]
+            A_MEDIA["❌ No Media Generation"]
+            A_WORKSPACE["❌ No Productivity Tools"]
+        end
+    end
+</pre></figure><h3 id="article-section-55">Competitive Deep Comparison Tables</h3>
+<h4>Model Layer: Gemini 3.5 Flash vs GPT-5.5-medium vs Claude Sonnet 4</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Benchmark</th>
+<th>Gemini 3.5 Flash</th>
+<th>GPT-5.5-medium (est.)</th>
+<th>Claude Sonnet 4 (est.)</th>
+<th>Analysis</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Reasoning/Code</strong></td>
+<td>Terminal-Bench 2.1: 76.2%</td>
+<td>~72-75%</td>
+<td>~70-74%</td>
+<td>Flash slightly ahead</td>
+</tr>
+<tr>
+<td><strong>Agent Capability</strong></td>
+<td>GDPval-AA: 1656</td>
+<td>~1620-1640</td>
+<td>~1600-1630</td>
+<td>Flash clearly ahead</td>
+</tr>
+<tr>
+<td><strong>Tool Calling</strong></td>
+<td>MCP Atlas: 83.6%</td>
+<td>~80-82%</td>
+<td>~78-81%</td>
+<td>Flash ahead</td>
+</tr>
+<tr>
+<td><strong>Multimodal</strong></td>
+<td>MMMU-Pro: 84%</td>
+<td>~80-82%</td>
+<td>~75-78%</td>
+<td>Flash significantly ahead</td>
+</tr>
+<tr>
+<td><strong>Inference Speed</strong></td>
+<td>280+ tok/s</td>
+<td>~120-150 tok/s</td>
+<td>~100-120 tok/s</td>
+<td>Flash 2-3x faster</td>
+</tr>
+<tr>
+<td><strong>Price (Input)</strong></td>
+<td>$1.50/M</td>
+<td>~$5/M</td>
+<td>~$3/M</td>
+<td>Flash cheapest</td>
+</tr>
+<tr>
+<td><strong>Price (Output)</strong></td>
+<td>$9.00/M</td>
+<td>~$15/M</td>
+<td>~$15/M</td>
+<td>Flash cheapest</td>
+</tr>
+<tr>
+<td><strong>Context Window</strong></td>
+<td>1M</td>
+<td>~256K-1M</td>
+<td>~200K</td>
+<td>Flash largest</td>
+</tr>
+<tr>
+<td><strong>Hallucination Rate</strong></td>
+<td>61% (still high)</td>
+<td>~55-60%</td>
+<td>~50-55%</td>
+<td>Sonnet more reliable</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Agent Platform: Antigravity vs Codex vs Claude Code</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Antigravity 2.0</th>
+<th>OpenAI Codex</th>
+<th>Claude Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Entry Point</strong></td>
+<td>Desktop + CLI + SDK</td>
+<td>Cloud + CLI</td>
+<td>CLI + API</td>
+</tr>
+<tr>
+<td><strong>Execution Environment</strong></td>
+<td>Google-hosted sandbox</td>
+<td>OpenAI sandbox</td>
+<td>Local + sandbox</td>
+</tr>
+<tr>
+<td><strong>Programming Languages</strong></td>
+<td>Bash/Python/Node</td>
+<td>Python/JS</td>
+<td>Bash/Python/Node</td>
+</tr>
+<tr>
+<td><strong>Multi-Agent</strong></td>
+<td>✅ Native support (93-Agent Demo)</td>
+<td>⚠️ Limited support</td>
+<td>⚠️ Via tool orchestration</td>
+</tr>
+<tr>
+<td><strong>Custom Skills</strong></td>
+<td>✅ Supported</td>
+<td>❌ Not supported</td>
+<td>⚠️ Via MCP</td>
+</tr>
+<tr>
+<td><strong>IDE Integration</strong></td>
+<td>Desktop App</td>
+<td>Embedded in ChatGPT</td>
+<td>VS Code / JetBrains</td>
+</tr>
+<tr>
+<td><strong>File Operations</strong></td>
+<td>✅ Complete</td>
+<td>✅ Complete</td>
+<td>✅ Complete</td>
+</tr>
+<tr>
+<td><strong>Web Browsing</strong></td>
+<td>✅ Built-in</td>
+<td>✅ Built-in</td>
+<td>⚠️ Limited</td>
+</tr>
+<tr>
+<td><strong>Android Integration</strong></td>
+<td>✅ Native</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td><strong>Maturity</strong></td>
+<td>First-release preview</td>
+<td>Iterated multiple versions</td>
+<td>Iterated multiple versions</td>
+</tr>
+<tr>
+<td><strong>Brand Clarity</strong></td>
+<td>❌ Confusing (Gemini CLI vs Antigravity CLI)</td>
+<td>✅ Clear</td>
+<td>✅ Clear</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Hardware Ecosystem: Google vs Apple vs Meta</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Google</th>
+<th>Apple</th>
+<th>Meta</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Phone</strong></td>
+<td>Pixel + Samsung ecosystem</td>
+<td>iPhone</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Laptop</strong></td>
+<td>Googlebook (new category)</td>
+<td>MacBook</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>Smart Glasses</strong></td>
+<td>Android XR (fall launch)</td>
+<td>Vision Pro</td>
+<td>Ray-Ban Meta ✅</td>
+</tr>
+<tr>
+<td><strong>Watch</strong></td>
+<td>Wear OS</td>
+<td>Apple Watch</td>
+<td>Meta Watch (discontinued)</td>
+</tr>
+<tr>
+<td><strong>Automotive</strong></td>
+<td>Android Auto</td>
+<td>CarPlay</td>
+<td>None</td>
+</tr>
+<tr>
+<td><strong>AI Chip</strong></td>
+<td>TPU Ironwood</td>
+<td>Apple Neural Engine</td>
+<td>MTIA v2</td>
+</tr>
+<tr>
+<td><strong>AI OS Layer</strong></td>
+<td>Gemini Intelligence</td>
+<td>Apple Intelligence</td>
+<td>Meta AI</td>
+</tr>
+<tr>
+<td><strong>Hardware Design</strong></td>
+<td>Partnerships (Samsung/Gentle Monster)</td>
+<td>In-house</td>
+<td>Partnerships (Ray-Ban/EssilorLuxottica)</td>
+</tr>
+<tr>
+<td><strong>Hardware Success Track Record</strong></td>
+<td>⚠️ Mixed (Pixel success, Stadia failure)</td>
+<td>✅ Strong</td>
+<td>⚠️ Quest success, others failed</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h3 id="article-section-56">🔬 Business Model Projection</h3>
+<h4>Target User Profile for AI+ $100/month Tier</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>User Profile</th>
+<th>Needs</th>
+<th>Willingness to Pay</th>
+<th>Estimated Scale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Heavy Creators</strong></td>
+<td>Omni + Veo high-quality video generation</td>
+<td>High</td>
+<td>2-5M</td>
+</tr>
+<tr>
+<td><strong>Professional Developers</strong></td>
+<td>More API calls + advanced models</td>
+<td>Medium-High</td>
+<td>5-10M</td>
+</tr>
+<tr>
+<td><strong>Knowledge Workers</strong></td>
+<td>Workspace AI enhancement + deep analysis</td>
+<td>Medium</td>
+<td>10-20M</td>
+</tr>
+<tr>
+<td><strong>AI Enthusiasts</strong></td>
+<td>Latest models + advanced features</td>
+<td>Medium</td>
+<td>5-10M</td>
+</tr>
+<tr>
+<td><strong>Estimated TAM</strong></td>
+<td></td>
+<td></td>
+<td><strong>22-45M</strong></td>
+</tr>
+</tbody>
+</table></div>
+<h4>Managed Agents API Pricing Logic and TAM Estimation</h4>
+<p><strong>Pricing Logic Projection:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Cost Item</th>
+<th>Estimate</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Token Consumption</td>
+<td>$1.50-9.00/M tokens</td>
+<td>Pay-per-use</td>
+</tr>
+<tr>
+<td>Sandbox Compute</td>
+<td>~$0.05-0.20/hour</td>
+<td>Firecracker VM cost</td>
+</tr>
+<tr>
+<td>Temporary File Storage</td>
+<td>~$0.01-0.05/GB</td>
+<td>Temporary storage cost</td>
+</tr>
+<tr>
+<td>Network Traffic</td>
+<td>~$0.01-0.10/GB</td>
+<td>Outbound traffic cost</td>
+</tr>
+<tr>
+<td><strong>Total Cost per Agent Task</strong></td>
+<td><strong>$0.50-50/task</strong></td>
+<td>Depends on task complexity</td>
+</tr>
+<tr>
+<td><strong>Platform Markup</strong></td>
+<td><strong>2-5x</strong></td>
+<td>Standard SaaS markup</td>
+</tr>
+<tr>
+<td><strong>Price Range</strong></td>
+<td><strong>$1-250/task</strong></td>
+<td>From simple to complex</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>TAM Estimation:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Market Layer</th>
+<th>Scale</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Developer Tools</strong></td>
+<td>$5-10B/year</td>
+<td>Replaces some CI/CD, testing, ops tools</td>
+</tr>
+<tr>
+<td><strong>Enterprise Automation</strong></td>
+<td>$10-30B/year</td>
+<td>Replaces RPA, workflow automation</td>
+</tr>
+<tr>
+<td><strong>AI Agent as a Service</strong></td>
+<td>$20-50B/year</td>
+<td>New market (Agent hosting + orchestration)</td>
+</tr>
+<tr>
+<td><strong>Total Addressable Market</strong></td>
+<td><strong>$35-90B/year</strong></td>
+<td>5-10 year time window</td>
+</tr>
+</tbody>
+</table></div>
+<h4>Search AI Mode's Impact on the Advertising Business Model</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Current Model</th>
+<th>AI Mode Model</th>
+<th>Impact</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Ad Format</strong></td>
+<td>Blue links + text ads</td>
+<td>Native ads in Generative UI</td>
+<td>Ads need to be redesigned</td>
+</tr>
+<tr>
+<td><strong>Ad Slots</strong></td>
+<td>10+ ad slots/page</td>
+<td>1-3 ad slots/query</td>
+<td>Ad slots reduced 50-70%</td>
+</tr>
+<tr>
+<td><strong>Click Value</strong></td>
+<td>High (user actively clicks)</td>
+<td>Potentially lower (Agent gives direct answers)</td>
+<td>CPC decline</td>
+</tr>
+<tr>
+<td><strong>Ad Relevance</strong></td>
+<td>Medium (keyword matching)</td>
+<td>Very high (semantic understanding)</td>
+<td>Conversion rate may improve</td>
+</tr>
+<tr>
+<td><strong>Measurement</strong></td>
+<td>CPM/CPC</td>
+<td>May shift to CPA/subscription</td>
+<td>Business model restructuring</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Key Risk:</strong> If Search goes from "10 blue links" to "1 AI answer + Generative UI," the reduction in ad slots could significantly impact Google's core revenue. Google's strategy may be:</p>
+<ol>
+<li><strong>Embed native ads in Generative UI</strong> (product recommendations in comparison tools)</li>
+<li><strong>Create new advertising scenarios through Information Agents</strong> (commercial recommendations in monitoring tasks)</li>
+<li><strong>Offset advertising revenue decline through AI+ and Ultra subscriptions</strong></li>
+</ol>
+<h4>Cost Structure Projection for 3.2Q Tokens/Month</h4>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Cost Item</th>
+<th>Annual Estimate</th>
+<th>Calculation Logic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>TPU/Compute</strong></td>
+<td>$60-90B</td>
+<td>Main portion of Capex</td>
+</tr>
+<tr>
+<td><strong>Data Center Facilities</strong></td>
+<td>$20-30B</td>
+<td>Construction, cooling, power facilities</td>
+</tr>
+<tr>
+<td><strong>Power</strong></td>
+<td>$3-6B</td>
+<td>Based on ~3-4 GW × $0.06-0.08/kWh</td>
+</tr>
+<tr>
+<td><strong>Network Bandwidth</strong></td>
+<td>$2-4B</td>
+<td>Global CDN and backbone</td>
+</tr>
+<tr>
+<td><strong>Personnel</strong></td>
+<td>$5-8B</td>
+<td>AI researchers + engineers</td>
+</tr>
+<tr>
+<td><strong>Software/Licenses</strong></td>
+<td>$1-2B</td>
+<td>Third-party software and services</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>$91-140B/year</strong></td>
+<td>Consistent with $180-190B Capex + $30-50B Opex scale</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Revenue Coverage Analysis:</strong></p>
+<ul>
+<li>Google's 2025 total revenue approximately $400B+</li>
+<li>AI-related revenue (API + subscriptions + search incremental) estimated $20-40B/year</li>
+<li><strong>AI infrastructure investment as a percentage of revenue is approximately 25-35%</strong> — this is a strategic-bet-level commitment</li>
+</ul>
+<hr />
+<p><em>Analysis based on the Google I/O 2026 keynote (2026-05-19), Google official blog, Latent Space AINews, Artificial Analysis, The Verge, Wired, Engadget, PCMag, and other sources. Third-party benchmark data from Artificial Analysis and Arena. In-depth technical projections are based on publicly available information and industry practices; sections marked as "projected" are analyst estimates, not officially confirmed.</em></p>
+<p><em>Enhanced Edition v2 · 2026-05-20 · In-Depth Technical Analysis Edition</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era&quot;, Locsic, 2026-05-21, https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Google I/O 2026 Deep Technical Analysis (Enhanced): The Full Launch of the Agentic Gemini Era&quot;, Locsic, 2026-05-21, https://locsic.com/thinking/google-io-2026-agentic-gemini-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 min read</span></span>
+                <strong>When Agents Need a Desk: The Execution Environment War Behind OpenAI&#039;s Acquisition of Ona</strong>
+                <em>OpenAI didn&#039;t buy Ona for the tool — they bought judgment. A deep dive into Agent execution environment tiers, Big Tech strategies, and the independent platform landscape.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-toolchain-productization/">
+                <span class="related-card-meta"><time datetime="2026-07-11">2026-07-11</time><span>42 min read</span></span>
+                <strong>The Productization of Agent Toolchain: When Loop Engineering&#039;s Six Building Blocks Become a Market</strong>
+                <em>From Claude Cowork to ChatGPT Work, from MCP to Agent Gateway, loop engineering&#039;s six building blocks are crystallizing into a five-layer product market.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-payment-protocol-war/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>28 min read</span></span>
+                <strong>The Agent Payment Protocol War</strong>
+                <em>In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails. This analysis breaks down the six protocols, Visa × OpenAI&#039;s six-step purchase flow, why layered settlement is inevitable, and five unsolved problems.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/nvidia-q1-fy2027-earnings-deep-analysis/"><span>Newer</span><strong>NVIDIA Q1 FY2027 Earnings Deep Analysis: Technical Signals and Strategic Games Behind $81.6B</strong></a><a href="/thinking/cpx-lpu-inference-paradigm-shift/"><span>Older</span><strong>The Death of CPX and the Birth of LPU: A Paradigm Shift in AI Inference Architecture</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Google</span><span class="tag">Gemini</span><span class="tag">Agent</span><span class="tag">Search</span><span class="tag">Android</span><span class="tag">I/O 2026</span><span class="tag">TPU</span><span class="tag">Googlebook</span><span class="tag">Android XR</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Google I/O 2026 In-Depth Technical Analysis (Enhanced Edition): The Full Activation of the Agentic Gemini Era</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. Scale Baseline: How Big Is Google&#039;s AI Flywheel?</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>🔬 In-Depth Technical Analysis: Infrastructure Projections for 3.2Q Tokens/Month</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>🔬 Google Full-Stack Flywheel Architecture Diagram</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>II. Model Layer: Gemini 3.5 Flash + Gemini Omni</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.1 Gemini 3.5 Flash — &quot;Flash Is No Longer the Budget Tier&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>🔬 In-Depth Technical Analysis: Gemini 3.5 Flash Technical Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.2 Gemini Omni — A Unified Entry Point from Understanding to Creation</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>🔬 In-Depth Technical Analysis: Omni &quot;Any→Any&quot; Technical Architecture Projection</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>III. Agent Layer: Antigravity 2.0 + Gemini Spark</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3.1 Antigravity 2.0 — Google&#039;s Agent Operating System</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>🔬 In-Depth Technical Analysis: Antigravity 2.0 Architecture Full Breakdown</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>🔬 Technical Breakdown of the 93-Agent OS Building Demo</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>3.2 Gemini Spark — 24/7 Personal Agent</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>🔬 In-Depth Technical Analysis: Gemini Spark Full Breakdown</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>🔬 Agent Security and Trust Analysis</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>IV. Search: From Search Engine to Agent Monitoring Platform</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>4.1 AI Mode at Scale</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>4.2 Information Agents</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>4.3 Ask YouTube</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>🔬 In-Depth Technical Analysis: Search Paradigm Shift</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>V. Android 17 + Gemini Intelligence</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>5.1 Gemini Intelligence: From OS to Intelligence System</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>5.2 Android 17 Interface and Ecosystem Updates</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>5.3 Device Coverage and Release Timeline</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>🔬 In-Depth Technical Analysis: Gemini Intelligence System Architecture</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>VI. Googlebook — An Entirely New Product Category</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>🔬 In-Depth Technical Analysis: Googlebook Technology Stack</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>VII. Android XR Smart Glasses</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>7.1 Product Form Factor</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>7.2 Features</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>7.3 On-Site I/O Demo</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>7.4 Evaluation</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>VIII. Developer Tools &amp; Cloud</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>8.1 Developer Tools Overview</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>8.2 Managed Agents API Technical Details</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>8.3 Google Cloud</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>IX. Security, Content Provenance &amp; Pricing</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>9.1 SynthID Full-Stack Expansion</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>9.2 Pricing Strategy Adjustments</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>🔬 In-Depth Technical Analysis: Pricing Strategy and Business Model</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>X. Other Notable Product Updates</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>10.1 Gemini App Consumer</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>10.2 Workspace</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>10.3 Project Genie + Street View</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>10.4 Gemini for Science</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>10.5 SIMA 2</span></a><a class="detail-toc-link depth-h2" href="#article-section-48" data-detail-toc-link="article-section-48"><span>XI. Overall Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>What Is Google Doing? — Full-Stack Flywheel Closed Loop</span></a><a class="detail-toc-link depth-h3" href="#article-section-50" data-detail-toc-link="article-section-50"><span>Google&#039;s Advantages</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>Risks and Concerns</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>Signals for the Industry</span></a><a class="detail-toc-link depth-h2" href="#article-section-53" data-detail-toc-link="article-section-53"><span>XII. Competitive Landscape In-Depth Analysis</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>🔬 Google vs OpenAI vs Anthropic Full-Stack Capability Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>Competitive Deep Comparison Tables</span></a><a class="detail-toc-link depth-h3" href="#article-section-56" data-detail-toc-link="article-section-56"><span>🔬 Business Model Projection</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-21</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

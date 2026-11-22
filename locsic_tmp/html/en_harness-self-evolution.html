@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Can a Harness Evolve Itself? — Locsic</title>
+  <meta name="description" content="A 9B model, weights frozen, nothing changed but the runtime logic — success rate jumped 9.3 percentage points." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Can a Harness Evolve Itself? — Locsic" />
+  <meta property="og:description" content="A 9B model, weights frozen, nothing changed but the runtime logic — success rate jumped 9.3 percentage points." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/harness-self-evolution/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/harness-self-evolution/en-fig1-approaches.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI Agent" />
+  <meta property="article:tag" content="Harness" />
+  <meta property="article:tag" content="RL" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Can a Harness Evolve Itself? — Locsic" />
+  <meta name="twitter:description" content="A 9B model, weights frozen, nothing changed but the runtime logic — success rate jumped 9.3 percentage points." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/harness-self-evolution/en-fig1-approaches.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/harness-self-evolution/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/harness-self-evolution/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/harness-self-evolution/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/harness-self-evolution/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/harness-self-evolution/"},"headline":"Can a Harness Evolve Itself?","description":"A 9B model, weights frozen, nothing changed but the runtime logic — success rate jumped 9.3 percentage points.","image":["https://locsic.com/media/articles/harness-self-evolution/en-fig1-approaches.png","https://locsic.com/media/articles/harness-self-evolution/en-fig2-training-loop.png","https://locsic.com/media/articles/harness-self-evolution/en-fig3-matrix.png","https://locsic.com/media/articles/harness-self-evolution/en-fig4-principles-v2.png"],"inLanguage":"en","keywords":"AI Agent, Harness, RL, AI Reshapes Work, AI, Agent, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations, The Future of Software","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"},{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/harness-self-evolution/","datePublished":"2026-08-11T00:26:44.306Z","dateModified":"2026-08-11T01:21:36.997Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Can a Harness Evolve Itself?","item":"https://locsic.com/thinking/harness-self-evolution/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/harness-self-evolution/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/harness-self-evolution/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/harness-self-evolution/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Can a Harness Evolve Itself?</h1>
+        <p class="detail-summary js-detail-summary">A 9B model, weights frozen, nothing changed but the runtime logic — success rate jumped 9.3 percentage points. Harness-R1 is the first to turn harness modification from a manual process into a trainable capability. Whether it learned a transferable craft or just handy code snippets determines whether AI Agent evolution runs through the model layer or the harness layer.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-11</span><span>Thinking</span><span>51 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a><a href="/observe/future-of-software/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>The Future of Software</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="a72de3c40dd4241bacf1404ebe7d7eeebe89e89c6e85685fb6ba4db148bb520e"><p>44.3% → 53.6%. A 9B model, weights frozen, nothing changed but the runtime logic wrapped around it — and success rate jumped 9.3 percentage points. That number beats GPT-5.5 acting as an editor. Beats GLM-5.2. Beats DeepSeek-V4-Pro.</p>
+<p>This isn't model progress. This is harness progress.</p>
+<p>The Harness-R1 paper from Shanghai Jiao Tong University, Xiaohongshu, and Southeast University is the first to turn "fixing the harness" from a job for human experts into a trainable capability. The question that follows: did that 9B model learn a transferable craft, or just a few snippets of code that happen to work?</p>
+<p>The answer determines whether AI Agent evolution runs through the model layer or the harness layer.</p>
+<h2 id="article-section-1">1. Why It Didn't Work Before</h2>
+<p>Before Harness-R1, two mainstream approaches to harness modification existed. Both had hard ceiling problems.</p>
+<h3 id="article-section-2">Fixed Rules: One Size Fits None</h3>
+<p>The most intuitive approach is to apply a uniform strategy to all agents — Self-Refine (letting the model double-check its own output), for instance. Harness-R1's experiments confirmed the failure: across three benchmarks (WebShop, ALFWorld, DBBench), applying a fixed Self-Refine rule produced uniformly negative reward. A one-shot global policy didn't just fail to help — it degraded original performance.</p>
+<p>The reason is straightforward. Different agents have different weaknesses: one might fumble tool-call formatting, another might be too aggressive in error recovery. Universally adding self-verification is a patch for one and noise for another. Harness has no universal optimum.</p>
+<h3 id="article-section-3">Strong Models as Editors: Smart but No Gradient</h3>
+<p>The second approach enlists a more powerful model as an "editor" — it reads the target agent's failure trajectories and proposes modifications. GPT-5.5, GLM-5.2, and DeepSeek-V4-Pro have all been tried. Results oscillated; on WebShop, the effect was actually negative.</p>
+<p>Three structural flaws killed this path:</p>
+<p>The editor was never trained to modify harnesses. It excels at writing code and reasoning, but "read failure trajectories → diagnose the harness-layer problem → write a working patch" is a distinct skill chain. General reasoning ability does not equal harness engineering ability.</p>
+<p>The editor submits patches and leaves. It never runs the modified agent back through the task suite to verify whether the fix actually works. What gets optimized is "does this suggestion look reasonable," not "does it work."</p>
+<p>Feedback signals are used only to filter and roll back — they never reach the editor's parameters. Round one fails? Round two features the exact same editor, having learned nothing.</p>
+<h3 id="article-section-4">The Real Problem: No Gradient in the Feedback</h3>
+<p>All three paths fail for the same root cause: the feedback signal carries no gradient.</p>
+<p>Fixed rules get "try it and see" feedback — keep it if it helps, revert if it doesn't; the rule itself never changes. Strong-model editors get "was this suggestion any good" feedback — adopt it or try another; the editor itself never changes. In neither case does feedback produce gradient improvement in the modifier's own capability.</p>
+<p>Think of it this way: a code reviewer who gives feedback on a hundred pull requests but never adjusts their judgment based on whether they were right. After a hundred reviews, they're exactly as good as they were at review one. Without a hard signal, iteration becomes gradient ascent on noise — every step looks like progress, and after a few rounds you have no idea where you've climbed to.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/harness-self-evolution/en-fig1-approaches.png" alt="Three approaches to harness modification" loading="lazy" decoding="async" width="2550" height="1240" srcset="/media/articles/harness-self-evolution/image.locsic-3d126b97e6cee814-640.webp 640w, /media/articles/harness-self-evolution/image.locsic-3d126b97e6cee814-960.webp 960w, /media/articles/harness-self-evolution/image.locsic-3d126b97e6cee814-1440.webp 1440w, /media/articles/harness-self-evolution/en-fig1-approaches.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three approaches to harness modification</figcaption></figure>
+<p>Making "modify the harness" a trainable capability requires three things: the modifier itself must be trained, the modification effect must be objectively measurable, and the feedback signal must reach the modifier's parameters. Harness-R1's design is built around exactly these three conditions.</p>
+<h2 id="article-section-5">2. How Harness-R1 Does It</h2>
+<h3 id="article-section-6">Core Architecture: Decoupled Training + Closed-Loop Verification</h3>
+<p>The Harness-R1 system has three roles:</p>
+<p><strong>Target Agent</strong> (e.g., Qwen3.5-9B): the subject being tested and improved. Weights frozen throughout. It has no awareness that its harness is being rewritten.</p>
+<p><strong>Harness Engineer</strong>: the subject being trained. Starts as a 9B model, learns through reinforcement learning to read failure traces and write harness patches.</p>
+<p><strong>Four Lifecycle Hooks</strong>: four insertion points in the agent's execution cycle, each a Python function whose logic the engineer model can rewrite:</p>
+<ul>
+<li><strong>pre-action</strong>: fires before the agent executes each action. Modifiable: context assembly (what history the agent sees), tool-call format constraints (how output is parsed into actions), and pre-execution validation logic.</li>
+<li><strong>post-feedback</strong>: fires after the agent receives execution results from the environment. Modifiable: error classification strategy (distinguishing retryable from fatal errors) and recovery instruction generation (telling the agent how to remediate).</li>
+<li><strong>pre-action + reflection</strong>: inserts an additional reflection step on top of pre-action. Modifiable: the structure of the reflection prompt (guiding the agent to diagnose before acting) and filtering rules for reflection results.</li>
+<li><strong>terminal</strong>: decides whether an interaction round should terminate. Modifiable: stop conditions (how many consecutive failures before quitting) and final output quality checks.</li>
+</ul>
+<p>The training loop uses GRPO (Group Relative Policy Optimization, an online RL algorithm):</p>
+<ol>
+<li>The engineer reads a batch of the target agent's failure trajectories (10 per environment).</li>
+<li>It writes a Python patch modifying a hook's behavior (typically dozens of lines).</li>
+<li>The patch is installed back into the frozen target agent, which is rerun on the original task set.</li>
+<li>The success rate delta before and after the patch is the reward — positive for improvement, negative for degradation, zero for unparseable patches or no-ops.</li>
+<li>Patches pass through an AST sandbox (abstract syntax tree parsing + safe execution environment) first; syntax errors or dangerous operations are rejected outright.</li>
+</ol>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/harness-self-evolution/en-fig2-training-loop.png" alt="Harness-R1 training loop: GRPO online RL five-step closed loop" loading="lazy" decoding="async" width="2550" height="1258" srcset="/media/articles/harness-self-evolution/image.locsic-3d6bac48ddb2a125-640.webp 640w, /media/articles/harness-self-evolution/image.locsic-3d6bac48ddb2a125-960.webp 960w, /media/articles/harness-self-evolution/image.locsic-3d6bac48ddb2a125-1440.webp 1440w, /media/articles/harness-self-evolution/en-fig2-training-loop.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Harness-R1 training loop: GRPO online RL five-step closed loop</figcaption></figure>
+<h3 id="article-section-7">Three Design Decisions and the Logic Behind Them</h3>
+<p><strong>Patches are executable code, not natural-language suggestions.</strong> Natural-language suggestions are unverifiable — "add a self-check step" could be implemented ten different ways by ten models, with wildly varying results. Code is deterministic: AST parses its structure, the sandbox executes validation, pass means pass, fail means fail. Every Harness-R1 modification is a precise Python function that drops into a hook and runs.</p>
+<hr />
+<p><strong>Reward is the before-after delta, not the absolute score.</strong> Absolute scores mix in task-difficulty noise — hard tasks stay low-scoring no matter how you modify the harness. The delta controls for this: same agent, same task suite, success rate after minus success rate before. This difference cleanly isolates "the effect of this modification."</p>
+<hr />
+<p><strong>The editor is trained, not prompted.</strong> This is the most important of the three. Under old approaches — whether fixed-rule designers or strong-model editors — the modifier never grows with experience. Harness-R1's editor is trained online with GRPO; every success and failure updates its parameters. Round one might produce crude patches; by round one hundred, it can precisely locate failure modes and calibrate modification magnitude. Feedback reaches the parameters, creating a genuine gradient.</p>
+<h3 id="article-section-8">Experimental Results</h3>
+<p>With Qwen3.5-9B frozen as the target agent, the Harness-R1-trained engineer raised its success rate from 44.3% to 53.6% (+9.3 percentage points).</p>
+<p>Cross-agent generalization: tested on 20 target agents never seen during training, average improvement was +7.06 percentage points. Every single one was positive. <strong>The full matrix of 21 agents × 3 benchmarks (63 cells): 56 improved, 4 held flat, 3 showed minor regression (all under 2.0 percentage points)</strong> — the single most compelling data point in the entire paper.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/harness-self-evolution/en-fig3-matrix.png" alt="21 agents × 3 benchmarks cross-agent generalization matrix" loading="lazy" decoding="async" width="2550" height="2490" srcset="/media/articles/harness-self-evolution/image.locsic-4f9e9c6bec265cbe-640.webp 640w, /media/articles/harness-self-evolution/image.locsic-4f9e9c6bec265cbe-960.webp 960w, /media/articles/harness-self-evolution/image.locsic-4f9e9c6bec265cbe-1440.webp 1440w, /media/articles/harness-self-evolution/en-fig3-matrix.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>21 agents × 3 benchmarks cross-agent generalization matrix</figcaption></figure>
+<p>Compared to GPT-5.5 as editor: Harness-R1 averaged +8.9±1.5 improvement. GPT-5.5's improvement values straddled zero across three random seeds — sometimes helping, sometimes hurting.</p>
+<p>Alternating with model-layer gains: first SFT (supervised fine-tuning) lifted the agent from 53.6% to 59.2%, then a Harness-R1 round on the harness pushed it further to 64.2%. The two rounds of gains don't cannibalize each other — model-layer and harness-layer improvements are orthogonal.</p>
+<h2 id="article-section-9">3. What It Learns Is a Craft, Not a Few Good Code Snippets</h2>
+<p>This is the most critical judgment in the paper.</p>
+<p>If the Harness-R1 engineer model had merely memorized a few handy code snippets, it should fall apart when applied to a different agent or a different batch of tasks. Instead, it generalized to 20 agents it had never encountered — and improved every single one. With only 10 failure trajectories per environment, it wrote modification rules that held across hundreds of remaining tasks.</p>
+<p>What's stored in the engineer model's parameters isn't a specific patch — it's a craft: read failure trajectories → locate the harness-layer problem → calibrate the modification. The transferability of this craft proves the training signal has graduated from "remember this particular fix" to "understand what kinds of fixes work."</p>
+<h3 id="article-section-10">Three Counterintuitive Findings</h3>
+<p><strong>The improver doesn't need to be smarter than the improvee.</strong> A 9B model out-improved a 70B model's harness and beat GPT-5.5 as an editor. Harness engineering ability is trained, not spilled out of model scale. Strong general reasoning does not equal strong harness engineering — the latter is an independent skill chain that requires dedicated training to build.</p>
+<p><strong>Agent and harness can rise alternately.</strong> First harness modification (+9.3pp), then SFT on the model (→59.2%), then another harness modification (→64.2%). Three rounds of improvement stacked without eating each other's gains. This means model-layer progress and harness-layer progress are two independent improvement axes that can be advanced in alternation. Where this alternation converges, the paper lists as an open question.</p>
+<p><strong>Modifications are readable and rejectable.</strong> Each modification is a few dozen lines of Python — not a weight update. Patches pass through an AST sandbox; unparseable ones score 0, degradative ones get negative reward. Code written by the model never bypassed inspection to enter the runtime directly. Evolvability and controllability aren't in conflict — provided modifications come as code rather than weights, giving you a deterministic security boundary.</p>
+<h2 id="article-section-11">4. How Should the Next Generation of Harnesses Be Designed?</h2>
+<p>Harness-R1 proved one thing: harnesses can be trained to be modified. But the three benchmarks it tested had their hooks bolted on after the fact — first came the agent, then someone wrote the harness, then someone figured out how to improve it.</p>
+<p>What if we flip that? What if the harness is designed for evolvability from the start?</p>
+<p>Harness-R1's success didn't come from inventing a novel architectural component — it came from satisfying four conditions. Distilled, those four conditions become design principles for building harnesses that can evolve.</p>
+<h3 id="article-section-12">Principle 1: Model and Harness Must Be Cleanly Separable</h3>
+<p>This is the physical prerequisite for the entire approach. Harness-R1's training assumes frozen model weights, modifying only the outer logic. If harness code is deeply coupled with model inference, decoupled training breaks down.</p>
+<p>WebShop's harness is a positive example. It has three layers: context assembly (structuring interaction history into model input), tool-call format (how model output gets parsed into actions), and error recovery strategy (how failures get fed back to the model). All three are independent of the model's internal reasoning process. Modifying the harness doesn't require understanding what the model is "thinking" — only what it's "doing."</p>
+<p>The anti-pattern is harness logic deeply intertwined with model inference. For instance, if an agent's reasoning quality depends on a specific CoT scaffolding embedded in the prompt — that structure is simultaneously harness configuration and an influence on model reasoning behavior. Touching it means simultaneously modifying both model and harness, making improvement effects impossible to attribute.</p>
+<p>Design implication: harnesses should expose declarative interfaces. The interface says "context is needed here," "a tool call is needed here," "error handling is needed here" — not "make the model think this way." Declarative interfaces let a modifier swap implementations without crossing the model's reasoning boundary.</p>
+<p>This maps to the C layer (Context Management) and L layer (Lifecycle Orchestration) of the ETCLOVG seven-layer taxonomy proposed in the Agent Harness Engineering survey (CMU + Yale + Amazon et al., May 2026). These two layers sit naturally outside model inference — the zone where decoupled training can reach.</p>
+<h3 id="article-section-13">Principle 2: Lifecycle Hooks Must Be Exposed</h3>
+<p>Harness-R1's training attaches hooks at four points in the agent's execution cycle. These hooks aren't retrofitted patches — if the agent runtime doesn't have modification points pre-built in, the engineer model's patches have nowhere to insert during training.</p>
+<p>HarnessX (Xiaomi AI Team, 2026) systematized this thinking. It defines 9 independent dimensions — model selection, context assembly, memory management, tool ecosystem, execution environment, evaluation reward, control safety, observability, training bridge — each with Typed Processors attached to 8 lifecycle time points. Every processor can be independently replaced and independently optimized.</p>
+<p>Hook granularity is a critical design decision. Too few (say, only a system prompt you can modify), and the optimization space is narrow, training signal impoverished. Too fine (say, a hook at every reasoning step), and runtime overhead and training complexity both explode. Harness-R1's 4 hooks represent the minimum viable set validated in a published paper — sufficient for the engineer model to learn transferable modification skills, without making the training pipeline unmanageable.</p>
+<p>Claude Code's production architecture follows the same path. Per analysis of Anthropic's engineering team, 98.4% of Claude Code's harness is Operational Harness — permission systems, a five-layer context compression pipeline, tool routing, safety guardrails, lifecycle hooks — and only 1.6% is direct model inference. Hooks aren't an add-on; they're the body of the agent. The model is just one component.</p>
+<h3 id="article-section-14">Principle 3: Feedback Signals Must Be Attributable</h3>
+<p>Harness-R1's training succeeds because its reward signal cleanly isolates the effect of harness changes. Same agent, same task suite, run once before the patch and once after — the success rate delta is the net effect of the modification. Task difficulty, the noise variable, is controlled out.</p>
+<p>Old approaches couldn't do this. Absolute scores mix in task difficulty — hard tasks score low regardless of harness changes, easy tasks score high regardless of changes. Using absolute scores as reward, the editor learns "which tasks are easy" instead of "which modifications work."</p>
+<p>Making attributable feedback a design principle means the harness should have built-in A/B comparison capability. Same agent, two runs — one with the old harness, one with the new — same task suite, same random seed. The delta is the verdict. This isn't a luxury; it's the infrastructure for harness evolvability. Without it, every modification is blind tuning without a ruler. Attribution depends on a prerequisite from Principle 4 — if modifications aren't code but vague natural-language suggestions, the before-after delta loses its comparison baseline.</p>
+<p>Mapped to the ETCLOVG taxonomy, this is the responsibility of the V layer (Verification) and O layer (Observability). The verification layer checks not only "did the agent do it right" but also "did the harness change make things better." The observability layer records every modification's diff, execution trace, and before-after metrics, making comparisons auditable.</p>
+<h3 id="article-section-15">Principle 4: Modifications Must Be Executable, Inspectable, Rejectable Code</h3>
+<p>Every Harness-R1 modification is a Python function. That means it can be AST-parsed for syntax, sandboxed for safety validation, and outright rejected if it fails to load or degrades performance. Each modification passes through a deterministic gate: pass it and install, fail it and roll back.</p>
+<p>The Code as Agent Harness survey (UIUC + Meta + Stanford, 2026) elevates this to theory. Code in a harness has three properties that natural-language suggestions lack: executable (intent becomes real operations, not descriptions awaiting interpretation), inspectable (can be audited and verified through tests), and stateful (can persist task progress and runtime context). Natural-language suggestions satisfy none of these.</p>
+<p>Design implication: the harness's configuration layer should be code. Not YAML, not JSON, not prompt strings. Code can be version-controlled to track every change, unit-tested for coverage, and sandboxed for safe execution. Configuration files and prompt strings — you don't actually know what you changed after editing them; they're declarative, with behavior dependent on interpreter implementation. Code — you know exactly what you changed; it's imperative, with behavior defined by itself.</p>
+<p>Security boundaries depend on this too. Harness-R1's AST sandbox plus negative-reward mechanism proved something: code written by the engineer model never bypassed inspection to enter the runtime. Every modification passes through three gates — structural inspection, sandbox execution, effect verification. Evolvability and controllability aren't in conflict, provided modifications come as code rather than weights — because code can be inspected, and weights cannot.</p>
+<h3 id="article-section-16">The Unified Logic of Four Principles</h3>
+<p>Separation lets changes be independently evaluated — if model and harness are entangled, you can't tell whose contribution the improvement was. Hooks give changes a mounting point — without predefined insertion points, patches have nowhere to go. Attribution gives changes a gradient — if feedback signals carry noise, training loses its direction. Code-as-modification gives changes a security boundary — if it's not code, it can't be inspected or rejected.</p>
+<p>Miss any one of the four, and harness self-evolution stalls. Without separation, you can't tell what you changed. Without hooks, there's nowhere to change. Without attribution, there's no learning signal. Without code, there's no safe control.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/harness-self-evolution/en-fig4-principles-v2.png" alt="Four design principles for evolvable harnesses" loading="lazy" decoding="async" width="2550" height="1905" srcset="/media/articles/harness-self-evolution/image.locsic-fbba27d80462acde-640.webp 640w, /media/articles/harness-self-evolution/image.locsic-fbba27d80462acde-960.webp 960w, /media/articles/harness-self-evolution/image.locsic-fbba27d80462acde-1440.webp 1440w, /media/articles/harness-self-evolution/en-fig4-principles-v2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Four design principles for evolvable harnesses</figcaption></figure>
+<p>These four principles also define the design space for the harness layer. In the ETCLOVG seven-layer taxonomy, the C (Context Management), L (Lifecycle Orchestration), V (Verification), and O (Observability) layers correspond exactly to the four principles' landing zones. The E (Execution Environment), T (Tool Interface), and G (Governance) layers are supporting infrastructure — without them the agent can't run, but they don't directly participate in the "evolvability" proposition. A harness designed for evolvability should center its weight on C/L/V/O, not distribute evenly across all seven.</p>
+<h2 id="article-section-17">5. Where Are the Boundaries?</h2>
+<p>Harness-R1 isn't a silver bullet. Boundaries make it worth taking seriously.</p>
+<h3 id="article-section-18">Deeply Coupled Harness and Model</h3>
+<p>The three benchmarks in the paper have relatively independent harnesses — all three layers can be cleanly peeled away from model inference. But if harness logic is deeply intertwined with model inference — say, reasoning quality heavily depends on a specific CoT scaffolding structure — the decoupled-training assumption breaks down (see §4 Principle 1's anti-pattern discussion). This boundary is the physical prerequisite for the entire methodology: scenarios that don't meet the separation condition are naturally out of scope.</p>
+<h3 id="article-section-19">Extremely Sparse Training Data</h3>
+<p>Harness-R1 needs only 10 failure trajectories per environment. This works on the three benchmarks because failure modes are relatively concentrated — WebShop failures are mainly poor search strategies, ALFWorld failures are mainly action-sequence planning deviations.</p>
+<p>But if failure modes are highly heterogeneous — 100 tasks with 100 different failure causes — 10 trajectories won't cover the space. The engineer model reads 10 failures, writes a rule that works for those 10, and fails on the remaining 90. The higher the heterogeneity, the more failure trajectories needed, and training cost rises accordingly.</p>
+<h3 id="article-section-20">Architectural-Level Reconstruction</h3>
+<p>Current patches modify runtime behavior: adding a self-verification step, changing tool-call output format, adjusting error recovery strategy. These are local modifications within the existing architecture.</p>
+<p>Patches don't handle architectural-level reconstruction — single-agent to multi-agent, linear pipeline to graph structure, stateless to stateful. The code volume and complexity of such restructurings far exceed dozens of lines of Python, and the current patch granularity and training framework can't support them.</p>
+<h3 id="article-section-21">Positioning Against ADAS / Meta-Harness</h3>
+<p>The three approaches are currently complementary, not substitutive:</p>
+<p>ADAS (Automated Design of Agentic Systems, UBC + Vector Institute, ICLR 2025) searches the entire design space of agent systems, programming new architectures from scratch. Coarse granularity, broad coverage, but no guarantee that every modification produces positive effects.</p>
+<p>Harness-R1 precisely trains harness editing ability, modifying only within existing hook frameworks. Fine granularity, controllable effects, but narrow scope.</p>
+<p>Meta-Harness (Lee et al., 2026) sits between the two: instead of training a standalone editor, it uses automated search to modify system prompts, middleware context injection, and self-verification hooks. Trivedy (2026) achieved a jump from 52.8% to 66.5% on Terminal-Bench for GPT-5.2-Codex with just these three modifications. Bölük (2026a) achieved up to 10× improvement across 15 models by modifying only editing tool format and peripheral tool harness.</p>
+<p>The relationship: ADAS builds the architecture, Meta-Harness tunes the configuration, Harness-R1 trains the capability. When building an agent system from scratch, use ADAS. Once the architecture stabilizes, use Meta-Harness for rapid tuning. When you need transferable deep-modification capability, use Harness-R1.</p>
+<h2 id="article-section-22">6. If Harnesses Can Evolve, What's Next?</h2>
+<p>Harness-R1 still requires offline training of a standalone engineer model. Once trained, the engineer's parameters freeze — they don't adapt to online task distribution.</p>
+<p>The next step is moving training online.</p>
+<p>Agent runs a task → hits a failure → analyzes the failure mode → writes a harness patch → reruns to verify → keeps it if effective, rolls back if not. No offline training round needed. No standalone engineer model. Harness modification capability grows continuously with the agent's operational experience.</p>
+<p>This is the direction explored by SkillHone (Tencent WeChat AI, June 2026) and EvolveR (ICML 2026). SkillHone maintains a persistent decision history — each skill revision records diagnosis, revision plan, evaluation evidence, and final outcome, forming a traceable evolution trajectory. Candidate revisions run on practice probes, reports are sanitized, and new revisions build on prior decisions. Without a pre-integrated search stack, it beats commercial deep-research agents by 15.8 points on GAIA. EvolveR contributes a framework for automatically distilling reusable experience from successful trajectories — no explicit failure-repair loop needed, but rather letting the agent extract generalized strategy templates from its own successful behavior and reuse them directly in subsequent tasks.</p>
+<p>The advantage of online self-evolution over offline training is shorter feedback latency — modifications are immediately verifiable, no need to wait for a full training cycle. The disadvantage is a more constrained exploration space — online operation can only make modifications based on tasks it currently encounters, unlike offline training, which can systematically cover diverse failure modes.</p>
+<h3 id="article-section-23">A Falsifiable Prediction</h3>
+<p>Within 12 months, a complete "online harness self-evolution" solution will appear: agents modifying their own harness in real time during task execution, with no offline training round. The validation criterion: on SWE-bench or Terminal-Bench, an agent with a self-evolving harness surpasses the ceiling achievable with a fixed harness plus manual tuning.</p>
+<p>If this prediction holds, the center of gravity for agent evolution shifts further from the model layer to the harness layer. Models provide base reasoning capability; harnesses provide cumulative engineering experience. Model iteration runs on a monthly scale (training takes months); harness evolution runs on a daily scale (continuous online learning). This timescale gap will make the harness layer the primary battleground for AI Agent differentiation.</p>
+<p>Back to the opening question: did the 9B model learn a craft or code snippets? The answer is a craft. But the more important question is: whose craft grows faster from here — the model's parameters, or the harness's code? If the direction pointed by Harness-R1 and SkillHone holds, the answer is already being written.</p>
+<hr />
+<p><strong>Disclosure:</strong> This article is based on Harness-R1 (Shanghai Jiao Tong University / Xiaohongshu / Southeast University, August 2026), Agent Harness Engineering: A Survey (CMU/Yale/Amazon et al., May 2026), Code as Agent Harness (UIUC/Meta/Stanford, 2026), ADAS (UBC/Vector Institute, ICLR 2025), HarnessX (Xiaomi AI, 2026), SkillHone (Tencent WeChat AI, June 2026), and public engineering materials from Anthropic/OpenAI. Not investment advice. Experimental data is current as of August 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/harness-self-evolution/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/harness-self-evolution/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Can a Harness Evolve Itself?&quot;, Locsic, 2026-08-11, https://locsic.com/thinking/harness-self-evolution/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Can a Harness Evolve Itself?&quot;, Locsic, 2026-08-11, https://locsic.com/thinking/harness-self-evolution/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/intelligent-org-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-11-20">2026-11-20</time><span>18 min read</span></span>
+                <strong>Anatomy of the Intelligent Organization: Form, Collaboration, Mechanisms, and Architecture</strong>
+                <em>At Baidu World 2026, Robin Li called the next act of AI the intelligent organization. His reasoning: companies have replaced the electric motor without redesigning the factory. The claim has an economic-history basis: electrification&#039;s productivity dividend took roughly forty years to arrive, and what it waited for was the rearranged factory. But in every dimension the speech covered only the generative side and left out acceptance. Fill that side in, and the intelligent organization is four layers and three roles: Builder, Seller, and the Steward the speech never named, the acceptor who answers for machine work. It also needs four subsystems: measurement and incentives, memory, acceptance, and access and safety. Execution goes to machines; acceptance and accountability stay with people. How fast an organization evolves depends on its acceptance capacity.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/researchstudio-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>52 min read</span></span>
+                <strong>Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?</strong>
+                <em>An engineering manifesto on skill engineering, a deep teardown of Microsoft Research&#039;s AI research system, and an epistemological question about how expertise is transmitted.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/chia-agentic-chip-design/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>13 min read</span></span>
+                <strong>When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows</strong>
+                <em>From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously. Architects don&#039;t write RTL; architects design loops</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/fms-2026-storage-hierarchy/"><span>Newer</span><strong>FMS 2026: The Storage Hierarchy Is Being Networked</strong></a><a href="/thinking/kv-cache-scheduling-7-percent/"><span>Older</span><strong>KV Cache Scheduling Engineering: After Compressing to 7%</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI Agent</span><span class="tag">Harness</span><span class="tag">RL</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Why It Didn&#039;t Work Before</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Fixed Rules: One Size Fits None</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Strong Models as Editors: Smart but No Gradient</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>The Real Problem: No Gradient in the Feedback</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2. How Harness-R1 Does It</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Core Architecture: Decoupled Training + Closed-Loop Verification</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Three Design Decisions and the Logic Behind Them</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Experimental Results</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3. What It Learns Is a Craft, Not a Few Good Code Snippets</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Three Counterintuitive Findings</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>4. How Should the Next Generation of Harnesses Be Designed?</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Principle 1: Model and Harness Must Be Cleanly Separable</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Principle 2: Lifecycle Hooks Must Be Exposed</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Principle 3: Feedback Signals Must Be Attributable</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Principle 4: Modifications Must Be Executable, Inspectable, Rejectable Code</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>The Unified Logic of Four Principles</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>5. Where Are the Boundaries?</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Deeply Coupled Harness and Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Extremely Sparse Training Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Architectural-Level Reconstruction</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Positioning Against ADAS / Meta-Harness</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6. If Harnesses Can Evolve, What&#039;s Next?</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>A Falsifiable Prediction</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

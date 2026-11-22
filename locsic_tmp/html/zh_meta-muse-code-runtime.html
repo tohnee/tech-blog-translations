@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>当 Agent 学会不忘记：Meta Muse Code 的运行时哲学 — Locsic</title>
+  <meta name="description" content="Meta 发布首款 AI 编程 Agent Muse Code。性能不是最强，但三个运行时架构选择——持久化后台 Agent、事件日志驱动崩溃恢复、用数据换极致降价——指向 Agent 执行环境竞争进入 runtime 层面的判断。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="当 Agent 学会不忘记：Meta Muse Code 的运行时哲学 — Locsic" />
+  <meta property="og:description" content="Meta 发布首款 AI 编程 Agent Muse Code。性能不是最强，但三个运行时架构选择——持久化后台 Agent、事件日志驱动崩溃恢复、用数据换极致降价——指向 Agent 执行环境竞争进入 runtime 层面的判断。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/meta-muse-code-runtime/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/meta-muse-code-runtime/fig1-zh.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="Meta" />
+  <meta property="article:tag" content="编程工具" />
+  <meta property="article:tag" content="软件的未来" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="AI 重构工作方式" />
+  <meta property="article:tag" content="AI" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="当 Agent 学会不忘记：Meta Muse Code 的运行时哲学 — Locsic" />
+  <meta name="twitter:description" content="Meta 发布首款 AI 编程 Agent Muse Code。性能不是最强，但三个运行时架构选择——持久化后台 Agent、事件日志驱动崩溃恢复、用数据换极致降价——指向 Agent 执行环境竞争进入 runtime 层面的判断。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/meta-muse-code-runtime/fig1-zh.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/meta-muse-code-runtime/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/meta-muse-code-runtime/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/meta-muse-code-runtime/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/meta-muse-code-runtime/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/meta-muse-code-runtime/"},"headline":"当 Agent 学会不忘记：Meta Muse Code 的运行时哲学","description":"Meta 发布首款 AI 编程 Agent Muse Code。性能不是最强，但三个运行时架构选择——持久化后台 Agent、事件日志驱动崩溃恢复、用数据换极致降价——指向 Agent 执行环境竞争进入 runtime 层面的判断。","image":["https://locsic.com/media/articles/meta-muse-code-runtime/fig1-zh.png","https://locsic.com/media/articles/meta-muse-code-runtime/fig2-zh.png","https://locsic.com/media/articles/meta-muse-code-runtime/fig3-zh.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, Agent, Meta, 编程工具, 软件的未来, Software, Developer Tools, AI Coding, Work Surface, Verification, AI 重构工作方式, AI","articleSection":"思考","about":[{"@type":"Thing","name":"软件的未来","url":"https://locsic.com/zh/observe/future-of-software/"},{"@type":"Thing","name":"AI 重构工作方式","url":"https://locsic.com/zh/observe/ai-reshapes-work/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/meta-muse-code-runtime/","datePublished":"2026-08-07T23:22:01.949Z","dateModified":"2026-08-07T23:22:01.949Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"当 Agent 学会不忘记：Meta Muse Code 的运行时哲学","item":"https://locsic.com/zh/thinking/meta-muse-code-runtime/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/meta-muse-code-runtime/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/meta-muse-code-runtime/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/meta-muse-code-runtime/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">当 Agent 学会不忘记：Meta Muse Code 的运行时哲学</h1>
+        <p class="detail-summary js-detail-summary">Meta 发布首款 AI 编程 Agent Muse Code。性能不是最强，但三个运行时架构选择——持久化后台 Agent、事件日志驱动崩溃恢复、用数据换极致降价——指向 Agent 执行环境竞争进入 runtime 层面的判断。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-07</span><span>思考</span><span>28 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/future-of-software/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>软件的未来</strong>
+    </a><a href="/zh/observe/ai-reshapes-work/" data-observe-relation="related">
+      <span>扩展关联</span>
+      <strong>AI 重构工作方式</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="8c192b75f9ad65ea2f148fe040def0e61d85dfa3ed7b2ecb7946aa01c03d02e8"><blockquote>
+<p>编码 Agent 的竞争正在从"谁的模型更强"变成"谁的 runtime 更可靠、谁的成本结构更低"。Meta 用 Muse Code 给出了自己的答案。</p>
+</blockquote>
+<h2 id="article-section-1">引言</h2>
+<p>2026 年 8 月 5 日，Meta 发布首款 AI 编程 Agent Muse Code，由专用模型 Muse Spark 1.2 驱动。Terminal-Bench 2.1 跑分 82.9%——超过 OpenAI Codex（81.8%），但落后 Anthropic Claude Code（86.7%）。性能不是最强，但这不是重点。</p>
+<p>Muse Code 的真正价值在于三个运行时架构选择：持久化后台 Agent、事件日志驱动的崩溃恢复、以及用开发者数据换极致降价的商业模式。这三个选择合在一起，指向一个判断：Agent 执行环境的竞争已经进入了 runtime 层面。</p>
+<h2 id="article-section-2">一、三巨头的 Agent Runtime 路线分歧</h2>
+<p>当前 AI 编程 Agent 市场的三巨头，各自选择了不同的架构路线：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>Anthropic Claude Code</th>
+<th>OpenAI Codex</th>
+<th>Meta Muse Code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>用户规模</td>
+<td>~2000 万用户</td>
+<td>~800 万周活</td>
+<td>刚上线</td>
+</tr>
+<tr>
+<td>驱动模型</td>
+<td>Claude Opus 5 / Sonnet 5</td>
+<td>GPT-5.6 Terra / Sol</td>
+<td>Muse Spark 1.2</td>
+</tr>
+<tr>
+<td>Terminal-Bench 2.1</td>
+<td>86.7%（基于 Opus 5）</td>
+<td>81.8%</td>
+<td>82.9%</td>
+</tr>
+<tr>
+<td>输出价格 $/M tokens</td>
+<td>$15（标准）/ $10（限时折扣）</td>
+<td>$12-30</td>
+<td>$0.20-4.25</td>
+</tr>
+<tr>
+<td>架构哲学</td>
+<td>模型能力优先</td>
+<td>规模飞轮优先</td>
+<td>Runtime 可靠性 + 极致低价</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/meta-muse-code-runtime/fig1-zh.png" alt="三巨头的 Agent Runtime 路线分歧" loading="lazy" decoding="async" width="2240" height="1032" srcset="/media/articles/meta-muse-code-runtime/image.locsic-6e18b19e95a3057c-640.webp 640w, /media/articles/meta-muse-code-runtime/image.locsic-6e18b19e95a3057c-960.webp 960w, /media/articles/meta-muse-code-runtime/image.locsic-6e18b19e95a3057c-1440.webp 1440w, /media/articles/meta-muse-code-runtime/fig1-zh.png 2240w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>三巨头的 Agent Runtime 路线分歧</figcaption></figure>
+<p>三条路线反映的是三种不同的判断：Anthropic 认为模型能力是终极护城河；OpenAI 认为规模飞轮（模型降价 → 产品渗透 → 数据回流 → 模型优化）会碾平一切；Meta 认为 Agent runtime 的可靠性和成本结构才是长期竞争的关键。</p>
+<h2 id="article-section-3">二、Muse Code 的三个架构选择</h2>
+<h3 id="article-section-4">2.1 持久化后台 Agent</h3>
+<p>绝大多数竞品 harness 的工作模式是"任务驱动"：开发者提一个需求 → 系统临时 spawn 一批辅助 agent → 任务完成后销毁。每次新需求都从零开始理解代码库。</p>
+<p>Muse Code 反过来。它维护一组<strong>异步后台 Agent</strong>，在整个 session 期间持续存活。Meta 官方原话：</p>
+<blockquote>
+<p>"These agents stay active throughout the session rather than being spawned for individual tasks, avoiding redundant information gathering."</p>
+</blockquote>
+<p>这些后台 agent 自主推进后续步骤，自主判断何时向主 agent 回报结果。实际效果是：一个已经"认识"了代码仓库的 agent，不需要在每次新需求时重新探索地形。延迟更低、人工引导更少。</p>
+<p>这个设计选择的深层逻辑是<strong>上下文成本的会计学</strong>。在 Agent 系统中，最贵的操作不是生成 token，而是重建上下文。每次让一个新 agent 从头理解一个百万行的代码库，消耗的 token 量和时间远超实际编码任务本身。把上下文构建从"每次重算"变成"一次摊销"，是 Agent 从"一次性工具"走向"持续协作同事"的关键一步。</p>
+<h3 id="article-section-5">2.2 事件日志 + 崩溃恢复</h3>
+<p>Muse Code 的第二个核心设计是可审计性（auditability）。每次模型调用、工具运行、审批操作、代码编辑，<strong>在执行之前</strong>就追加到一份本地事件日志中。Meta 称这个 runtime 为 "replay-exact and restart-safe"。</p>
+<p>这意味着如果一个跑了 20 小时的长任务中途崩溃，重启后 agent 会从断点精确恢复——不丢工作，不需要重新 prompt，不需要人工确认已完成步骤。</p>
+<p>这对企业采用的意义很大。企业不敢用 Agent 做长周期任务的根本原因不是能力不够，而是<strong>不确定性</strong>：一个跑了 20 小时的 agent 如果崩溃了，你不知道它做到了哪一步、修改了哪些文件、是否已经引入了错误。一份完整的本地审计轨迹，直接对准这个痛点。</p>
+<p>从工程角度看，"先写日志再执行"是数据库和分布式系统中的经典 WAL（Write-Ahead Log）模式。Muse Code 把这个模式引入了 Agent runtime——这说明 Agent 执行环境正在经历从"实验性脚本"到"生产级系统"的成熟化迁移。</p>
+<h3 id="article-section-6">2.3 并行子 Agent + git worktree 隔离</h3>
+<p>当任务足够大时，Muse Code 会把工作扇出到并行子 Agent。每个子 Agent 跑在独立的 git worktree 中，开发者的工作副本永不被直接修改。扎克伯格亲自演示了内部测试：同时给一个游戏构建六个功能，六个子 Agent 并行工作，无冲突。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/meta-muse-code-runtime/fig2-zh.png" alt="Muse Code 运行时架构：三个设计选择" loading="lazy" decoding="async" width="2248" height="1576" srcset="/media/articles/meta-muse-code-runtime/image.locsic-4a6f8a2cfc4e6058-640.webp 640w, /media/articles/meta-muse-code-runtime/image.locsic-4a6f8a2cfc4e6058-960.webp 960w, /media/articles/meta-muse-code-runtime/image.locsic-4a6f8a2cfc4e6058-1440.webp 1440w, /media/articles/meta-muse-code-runtime/fig2-zh.png 2248w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Muse Code 运行时架构：三个设计选择</figcaption></figure>
+<p>git worktree 隔离本身不是新概念——Claude Code 和其他工具也有类似机制。但 Muse Code 的差异在于把"持久化"和"并行"两件事拼在一起卖：后台 Agent 已经积累了代码库上下文，当任务并行化时，每个子 Agent 可以直接继承父 Agent 的上下文状态，而非各自从零开始。</p>
+<h2 id="article-section-7">三、内置 Skills：把 Loop Engineering 固化成命令</h2>
+<p>Muse Code 内置了三个命令式 skill：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>命令</th>
+<th>功能</th>
+<th>对应的 Loop 模式</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/plan</code></td>
+<td>把任务转成带审批门的方案</td>
+<td>规划循环</td>
+</tr>
+<tr>
+<td><code>/grill</code></td>
+<td>反复拷问方案直到扛得住</td>
+<td>验证循环</td>
+</tr>
+<tr>
+<td><code>/goal</code></td>
+<td>把 agent 推向目标完成态</td>
+<td>执行循环</td>
+</tr>
+</tbody>
+</table></div>
+<p>这与 Anthropic 在其 Loop Engineering 指南中定义的循环模式直接对应。Muse Code 把其中三种固化成了一键命令。</p>
+<p>更重要的事实是：Muse Code 的模型 Muse Spark 1.2 与 Muse Code 工具<strong>协同训练</strong>。Meta 表示在训练中注入了代码执行轨迹和 Agent 交互模式的优化配方，专门适配这套 runtime 的交互模式。</p>
+<p>这是"模型即产品"思路的延伸——不是做一个通用模型再在上面套工具，而是模型和工具一起设计、一起训练。</p>
+<h2 id="article-section-8">四、定价：用数据换降价</h2>
+<p>Muse Code 的定价策略激进到不能用传统成本定价解释：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>方案</th>
+<th>输入 $/M</th>
+<th>缓存输入 $/M</th>
+<th>输出 $/M</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准按量（零数据留存）</td>
+<td>$1.25</td>
+<td>—</td>
+<td>$4.25</td>
+</tr>
+<tr>
+<td><strong>贡献者档</strong>（允许数据训练）</td>
+<td><strong>$0.10</strong></td>
+<td><strong>$0.002</strong></td>
+<td><strong>$0.20</strong></td>
+</tr>
+<tr>
+<td>Claude Sonnet 5（标准）</td>
+<td>$3</td>
+<td>—</td>
+<td>$15</td>
+</tr>
+<tr>
+<td>Claude Sonnet 5（限时折扣）</td>
+<td>—</td>
+<td>—</td>
+<td>$10</td>
+</tr>
+<tr>
+<td>GPT-5.6 Sol</td>
+<td>—</td>
+<td>—</td>
+<td>$30</td>
+</tr>
+<tr>
+<td>DeepSeek V4 Flash</td>
+<td>~$0.14</td>
+<td>~$0.003</td>
+<td>~$0.28</td>
+</tr>
+</tbody>
+</table></div>
+<p>贡献者档相比标准档：输出价格便宜 <strong>21 倍</strong>，输入价格便宜 <strong>12.5 倍</strong>，还提供了极低的缓存价格（$0.002/M）进一步拉大实际使用成本的优势。相比 Claude Sonnet 5 标准输出价 $15，Muse Code 贡献者档输出 $0.20——<strong>75 倍差距</strong>。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/meta-muse-code-runtime/fig3-zh.png" alt="输出价格对比：用数据换降价" loading="lazy" decoding="async" width="2176" height="1400" srcset="/media/articles/meta-muse-code-runtime/image.locsic-64743e427ea8939f-640.webp 640w, /media/articles/meta-muse-code-runtime/image.locsic-64743e427ea8939f-960.webp 960w, /media/articles/meta-muse-code-runtime/image.locsic-64743e427ea8939f-1440.webp 1440w, /media/articles/meta-muse-code-runtime/fig3-zh.png 2176w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>输出价格对比：用数据换降价</figcaption></figure>
+<p>甚至比同一周宣布引入峰谷定价机制的 DeepSeek V4 Flash 还便宜。这不再是正常的定价策略。Meta 的策略很明确：<strong>用价格换数据</strong>。</p>
+<p>Meta 目前最缺的不是算力（它有全球最大的 GPU 集群之一），不是人才（Meta 首席 AI 官 Alexandr Wang 领导超级智能实验室），而是<strong>高质量编程数据</strong>。公开代码数据集（GitHub、StackOverflow）已经被所有模型训练过，边际价值递减。真正有价值的是：开发者在使用 Agent 时的真实交互轨迹——什么任务怎么拆解、什么方案被拒绝、什么修改被接受、什么错误如何修复。</p>
+<p>贡献者档的实质是用大幅降价购买这些交互轨迹。如果大量开发者接受这个交换，Meta 获得的训练数据质量和多样性将远超任何公开数据集。这是一个飞轮：低价吸引开发者 → 开发者使用产生数据 → 数据改善模型 → 模型更好用 → 吸引更多开发者。</p>
+<p>值得注意的是，DeepSeek 在同一周宣布引入峰谷定价机制（高峰时段 2 倍），基础价格不变。这跟 Meta 的降价方向不同——DeepSeek 在优化推理成本效率，Meta 在用数据补贴覆盖成本。两者的成本结构完全不同。</p>
+<h2 id="article-section-9">五、Agent 执行环境竞争的新阶段</h2>
+<p>把 Muse Code 放回行业脉络中看，Agent 执行环境的竞争重心正在经历三个维度的迁移。这三个维度不是严格替代关系，而是竞争重心逐步转移——每个玩家在三个维度上同时布局，只是权重不同。</p>
+<p>**维度一：模型能力（2025 年初—2026 年中为主战场）。**谁的模型更强，谁的 Agent 就更好用。这个阶段的赢家是 Anthropic——Claude Opus 5 在编码能力和指令遵循上的优势直接转化为 Claude Code 的市场领先。</p>
+<p>**维度二：Runtime 架构（2026 年中起加速）。**模型能力趋同后，差异化转移到 Agent runtime 的可靠性上。Muse Code 的事件日志、崩溃恢复、持久化 agent 都是 runtime 层面的创新。Anthropic 的 skill 系统、OpenAI 的 Codex 沙箱也在往同一方向走。</p>
+<p>**维度三：成本结构（正在到来）。**当模型能力和 runtime 都趋同后，价格成为决定性维度。Meta 正在用成本维度的定价打 runtime 维度的市场——不等 runtime 成熟到可以溢价，直接把价格压到极低。</p>
+<p>这个策略跟电商平台的价格战是同一个逻辑：短期亏损换长期锁定。区别在于 Meta 换的不是市场份额，是训练数据。</p>
+<h2 id="article-section-10">六、判断</h2>
+<h3 id="article-section-11">6.1 持久化 agent 会不会成为行业标准？</h3>
+<p>大概率会。上下文重建是 Agent 系统中最大的浪费。任何一个做过 Agent 工程的团队都会意识到，让 agent 每次从零理解代码库是行不通的。Muse Code 把持久化作为默认行为而非可选项，是一个明确的产品判断。预计 Claude Code 和 Codex 会在后续版本中跟进类似机制。</p>
+<h3 id="article-section-12">6.2 事件日志会不会成为企业采用的门槛？</h3>
+<p>有可能。企业对 Agent 的最大顾虑不是能力，是可审计性。在合规要求高的行业（金融、医疗、国防），一个不可审计的 agent 根本不会被允许接入生产系统。Muse Code 的 "replay-exact, restart-safe" runtime 直接对准这个需求。如果 Meta 把这个日志格式标准化，甚至可能成为 Agent 行业的审计基准。</p>
+<h3 id="article-section-13">6.3 数据换价格的飞轮能转多快？</h3>
+<p>取决于开发者对隐私的接受度。个人开发者和创业公司可能很乐意用代码数据换大幅降价。大企业的法务和安全团队几乎一定不会接受"贡献者档"——代码是核心资产，数据留存政策不可妥协。因此 Meta 的飞轮在个人/小团队端会转得很快，在企业端需要靠"零数据留存"档（标准按量价格）竞争，价格优势大幅缩水。</p>
+<p>同时需要注意两个摩擦：第一，开发者交互轨迹的训练价值尚未被公开验证——交互数据中可能有大量噪声（错误尝试、无效路径），Meta 没有公布过这种数据对模型提升的量化效果。第二，Anthropic 和 OpenAI 的按量计费模式本身也在收集交互数据——它们并不需要单独设"贡献者档"来获取训练数据。Meta 需要用显式低价激励，恰恰说明它的常规用户基数还不够大。</p>
+<h3 id="article-section-14">6.4 对 Meta 更深的信号</h3>
+<p>Meta 在广告业务增速放缓、AI 基础设施投入剧增的背景下，急需展示 AI 商业化能力。Muse Code 是一条新的收入管道——虽然短期内可能亏损运营，但它同时服务两个目标：开辟 AI 工具收入线，以及获取高质量训练数据。这两个目标中，后者对 Meta 的长期战略价值远大于前者。</p>
+<p>如果 Muse Code 的数据飞轮转起来，Meta 下一代的编码模型（Muse Spark 2.x）可能会在性能上逼近甚至追平 Claude 和 GPT——因为它拥有了竞品没有的东西：大规模的真实开发者交互轨迹。到那时，模型能力差距会被数据优势抹平，而 Meta 已经在 runtime 和成本两个维度上建立了位置。</p>
+<h2 id="article-section-15">七、更大的图景</h2>
+<p>这篇文章是 <a href="http://locsic.com" target="_blank" rel="noopener noreferrer">locsic.com</a> Agent 基础设施系列的延续，可以跟之前的几篇文章串起来读：</p>
+<ul>
+<li><strong>Loop Engineering</strong>（"当 Loop 成为工程单位"）：定义了 Agent 的循环模式和 Token 管理杠杆。Muse Code 的三个 skill 命令直接对应了其中的规划、验证、执行循环。</li>
+<li><strong>Agent 执行环境战争</strong>（"当 AI Agent 需要一个工位"）：判断执行环境会成为新的竞争维度。Muse Code 的 runtime 设计正在验证这个判断。</li>
+<li><strong>MCP 协议改版</strong>（"从工具调用协议走向基础设施"）：MCP 让 Agent 标准化地接入外部工具。Muse Code 的内置 skill 和事件日志是 MCP 生态中的上层 runtime，跟 MCP 的下层连接协议互补。</li>
+</ul>
+<p>Agent 基础设施的竞争正在从单点创新（更强的模型、更好的补全）转向系统集成（runtime + 模型 + 数据飞轮 + 成本结构）。Muse Code 是第一个明确把所有维度都打包在一起的产品。它未必是最终赢家，但它定义了竞争的新基线。</p>
+<hr />
+<p><em>数据来源：Meta 官方博客、扎克伯格 X 平台公告、CNBC、TechCrunch、Artificial Analysis、智东西。基准测试数据来自 Meta 官方公布。定价数据截至 2026 年 8 月 7 日，Claude Sonnet 5 限时折扣至 2026-08-31。不构成投资建议。</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/meta-muse-code-runtime/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/meta-muse-code-runtime/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《当 Agent 学会不忘记：Meta Muse Code 的运行时哲学》，Locsic，2026-08-07，https://locsic.com/zh/thinking/meta-muse-code-runtime/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《当 Agent 学会不忘记：Meta Muse Code 的运行时哲学》，Locsic，2026-08-07，https://locsic.com/zh/thinking/meta-muse-code-runtime/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 分钟阅读</span></span>
+                <strong>DeepSeek Harness 与中国 Agent Harness 六强格局</strong>
+                <em>DeepSeek Harness 适合要把内部工具接入 Agent、定制调试界面的开发者。ZCode 适合已使用 GLM、希望让 Agent 按验收目标修改代码和运行测试的团队。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/deepseek-harness-architecture-analysis/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>25 分钟阅读</span></span>
+                <strong>DeepSeek Harness 架构设计分析：当「一切皆插件」从口号变成源码</strong>
+                <em>DSH 开源后的源码级架构分析。九个架构决策指向一个判断：DSH 在建 Agent 操作系统层。但这个操作系统只会执行不会学习——架构提供了进化的全部接口，反馈回路却是空的。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/mcp-2026-spec-major-revision/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>49 分钟阅读</span></span>
+                <strong>MCP 协议 2026-07-28 重大改版：从工具调用协议走向基础设施</strong>
+                <em>2026 年 7 月 28 日 MCP 发布自诞生以来最大规模规范修订。无状态化、MRTR、Tasks 扩展、正式扩展体系四项变化叠加，把 MCP 从开发者工具调用协议推向企业级生产基础设施。本文从协议规范、关键变化和生产就绪三个层面全面拆解。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 分钟阅读</span></span>
+                <strong>当 Agent 需要一个“工位”：OpenAI 收购 Ona 背后的执行环境战争</strong>
+                <em>OpenAI 收购 Ona 不是买工具，而是买判断力。本文拆解 Agent 执行环境的技术层级、大厂策略差异和独立平台格局。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/inference-pricing-physics-floor/"><span>上一篇</span><strong>推理定价拆解：一个 Token 的物理成本</strong></a><a href="/zh/thinking/amd-taalas-acquisition/"><span>下一篇</span><strong>模型即计算机：AMD 为什么要买下 Taalas</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">Agent</span><span class="tag">Meta</span><span class="tag">编程工具</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>引言</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、三巨头的 Agent Runtime 路线分歧</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、Muse Code 的三个架构选择</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>2.1 持久化后台 Agent</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>2.2 事件日志 + 崩溃恢复</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.3 并行子 Agent + git worktree 隔离</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>三、内置 Skills：把 Loop Engineering 固化成命令</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>四、定价：用数据换降价</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>五、Agent 执行环境竞争的新阶段</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>六、判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>6.1 持久化 agent 会不会成为行业标准？</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>6.2 事件日志会不会成为企业采用的门槛？</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>6.3 数据换价格的飞轮能转多快？</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>6.4 对 Meta 更深的信号</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>七、更大的图景</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-07</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop — Locsic</title>
+  <meta name="description" content="Boris Cherny said he no longer writes prompts—he writes loops." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop — Locsic" />
+  <meta property="og:description" content="Boris Cherny said he no longer writes prompts—he writes loops." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/loop-engineering/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/loop-engineering/fig-loop-4layers.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="agent" />
+  <meta property="article:tag" content="loop-engineering" />
+  <meta property="article:tag" content="context-engineering" />
+  <meta property="article:tag" content="LLM" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop — Locsic" />
+  <meta name="twitter:description" content="Boris Cherny said he no longer writes prompts—he writes loops." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/loop-engineering/fig-loop-4layers.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/loop-engineering/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/loop-engineering/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/loop-engineering/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/loop-engineering/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/loop-engineering/"},"headline":"When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop","description":"Boris Cherny said he no longer writes prompts—he writes loops.","image":["https://locsic.com/media/articles/loop-engineering/fig-loop-4layers.png","https://locsic.com/media/articles/loop-engineering/fig-loop-architecture.png","https://locsic.com/media/articles/loop-engineering/fig-skill-loop.png"],"inLanguage":"en","keywords":"AI, agent, loop-engineering, context-engineering, LLM, AI Reshapes Work, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations, The Future of Software","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"},{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"}],"citation":["http://deeplearning.ai/","http://claude.md/","http://agents.md/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/loop-engineering/","datePublished":"2026-07-10T23:45:08.265Z","dateModified":"2026-07-10T23:45:08.265Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop","item":"https://locsic.com/thinking/loop-engineering/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/loop-engineering/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/loop-engineering/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/loop-engineering/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop</h1>
+        <p class="detail-summary js-detail-summary">Boris Cherny said he no longer writes prompts—he writes loops. As Anthropic and OpenAI converge on the same loop primitives, loop engineering is moving from concept to engineering practice. But 88% of agent projects fail in production—the real challenge isn&#039;t model intelligence, it&#039;s engineering reliability.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-10</span><span>Thinking</span><span>66 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a><a href="/observe/future-of-software/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>The Future of Software</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="7b7667d7a7564c72118c65738fe4776f5665b14644de26af63e479dfe71d9403"><blockquote>
+<p>Skill engineering answers "how do you encode experience?" Loop engineering answers "how do you execute experience?" In our previous teardown of ResearchStudio, we saw Microsoft encode human mentor judgment as skill files—experience frozen in files. But experience only comes alive at runtime. Who decides when experience should trigger? Who checks execution results? Who corrects errors? Who decides "enough, we can stop"? The answer is a running loop system. That is what loop engineering solves.</p>
+</blockquote>
+<h2 id="article-section-1">I. A Single Sentence That Sparked a Paradigm Discussion</h2>
+<p>In June 2026, Boris Cherny—creator and lead of Anthropic's Claude Code—said something in an interview that sent shockwaves through the developer community:</p>
+<blockquote>
+<p>"I don't prompt Claude anymore. I have loops running that prompt Claude and figuring out what to do. My job is to write loops."</p>
+</blockquote>
+<p>Almost simultaneously, Peter Steinberger (creator of OpenClaw) posted on X to roughly 6.5 million views:</p>
+<blockquote>
+<p>"You shouldn't be prompting coding agents anymore. You should be designing loops that prompt your agents."</p>
+</blockquote>
+<p>Then Google Cloud AI Director Addy Osmani published a long-form article on June 7, 2026, giving the practice a name: Loop Engineering.</p>
+<p>Three voices from three different companies, three different products, all pointing to the same thing: the leverage point in human-AI collaboration has shifted. You used to optimize how you write prompts. Now you optimize how you design loops.</p>
+<p>Andrew Ng, in <a href="http://DeepLearning.AI" target="_blank" rel="noopener noreferrer">DeepLearning.AI</a>'s The Batch column (2026-06-30), summarized the three loops he uses: an agentic coding loop, a developer feedback loop, and an external feedback loop. Business Insider reported that the term has been spreading among developers using OpenAI Codex, Anthropic Claude Code, Cursor, and OpenClaw.</p>
+<p>But most discussions remain at the "what is loop engineering" explainer level. This article aims at deeper questions: Why has the loop become the unit of engineering? What makes it actually hard to build well? Which loops are fragile, and which can survive production?</p>
+<h2 id="article-section-2">II. Four Layers of Evolution: Prompt → Context → Harness → Loop</h2>
+<p>To understand loop engineering, you first need to see where it came from. Addy Osmani and subsequent authors traced a clear evolutionary line:</p>
+<h3 id="article-section-3">Layer 1: Prompt Engineering (2022–2024)</h3>
+<p>The core skill is wording. Give the model a role, break the task into steps, add a few examples, let it think step by step. Prompt engineering optimizes expression—how to translate your intent into the format the model most easily understands.</p>
+<p>Its ceiling is hard: no matter how well you write a prompt, the model cannot know information it has never seen. If your codebase uses an obscure framework, the model doesn't know its API, and no amount of prompt craft will conjure it.</p>
+<h3 id="article-section-4">Layer 2: Context Engineering (2024–2025)</h3>
+<p>The core skill is environment construction. Don't just write prompts—package relevant documentation, code snippets, API definitions, historical decisions, project conventions—everything the model needs—into the context window.</p>
+<p>Anthropic's Boris Cherny himself said: "Prompt engineering is about 10% of the work, context engineering is about 90%." This means the Claude Code team puts the bulk of its engineering effort into "how to give the model enough context," not "how to phrase things."</p>
+<p>Context engineering's breakthrough was recognizing that LLMs are stateless. Between calls, the model remembers nothing. All persistent information—project rules, historical decisions, intermediate results—must live outside the model, in disk files, git repos, or structured memory. Context engineering is building this external memory layer.</p>
+<p>But context engineering has a hidden assumption: a human is in the loop. The human reads the model's output, judges whether it's correct, and writes the next prompt. The human is both scheduler and quality gate.</p>
+<h3 id="article-section-5">Layer 3: Harness Engineering (2025)</h3>
+<p>In September 2025, Simon Willison wrote "Designing agentic loops," clearly describing this middle layer for the first time: you're no longer just providing context to the model—you're designing the environment the agent runs in. Security sandboxes, tool sets, credential permissions, automated tests, YOLO mode (no step-by-step approval needed).</p>
+<p>The harness is the agent's "workstation": an isolated code repository (worktree), a set of tools (shell, filesystem, browser, API), a set of permissions (read-only? can file PRs? can deploy?), and a set of feedback signals (test pass rate, lint results, type checking).</p>
+<p>Harness engineering automates some of the human's in-loop behaviors. The human no longer manually judges "did the model do this right" every single time—the test suite and lint rules run first, and only when they pass does the human step in.</p>
+<h3 id="article-section-6">Layer 4: Loop Engineering (2026)</h3>
+<p>If you put a harness on a timer—letting it discover work on its own, assign it to agents, check results, remember state, and decide the next step—you get a loop.</p>
+<p>Loop engineering adds a scheduling system on top of the harness. In Osmani's words: "Loop engineering sits one layer above the harness. The harness is the environment a single agent runs in; the loop is a system running on a timer that generates its own little helpers (sub-agents) and feeds itself."</p>
+<p>The four layers are nested, not substitutive:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Core Question</th>
+<th>What Humans Still Do</th>
+<th>What's Automated</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prompt</td>
+<td>How to phrase</td>
+<td>Write every instruction</td>
+<td>Almost nothing</td>
+</tr>
+<tr>
+<td>Context</td>
+<td>What the model needs to know</td>
+<td>Organize and provide background</td>
+<td>Single-shot context assembly</td>
+</tr>
+<tr>
+<td>Harness</td>
+<td>What environment the agent runs in</td>
+<td>Design tools and permission boundaries</td>
+<td>Single-task execution</td>
+</tr>
+<tr>
+<td>Loop</td>
+<td>How the system runs continuously</td>
+<td>Design loops and stopping rules</td>
+<td>Work discovery, assignment, verification, state persistence</td>
+</tr>
+</tbody>
+</table></div>
+<p>None of these layers disappear. You still need to write good prompts (just not line by line), still need to manage context, still need to design harnesses. But your biggest leverage point has moved to the loop layer.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/loop-engineering/fig-loop-4layers.png" alt="From Prompt to Loop: Four Layers of Evolution" loading="lazy" decoding="async" width="1509" height="1692" srcset="/media/articles/loop-engineering/image.locsic-883a8d847cc9fb7d-640.webp 640w, /media/articles/loop-engineering/image.locsic-883a8d847cc9fb7d-960.webp 960w, /media/articles/loop-engineering/image.locsic-883a8d847cc9fb7d-1440.webp 1440w, /media/articles/loop-engineering/fig-loop-4layers.png 1509w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>From Prompt to Loop: Four Layers of Evolution</figcaption></figure>
+<h2 id="article-section-7">III. Why Loops Are Necessary: The Stateless Nature of LLMs</h2>
+<p>Cherny's "my job is to write loops" sounds like a manifesto, but behind it is a cold technical fact: every Transformer-based LLM is stateless.</p>
+<p>The model doesn't remember the last conversation. Doesn't remember the project spec you gave it yesterday. Doesn't remember whether the code it wrote three minutes ago passed tests. Every inference call is a blank slate.</p>
+<p>This means any task requiring multi-step continuation—writing code, fixing bugs, conducting research, processing tickets—must rely on a system external to the model to maintain state. That "system" is a loop.</p>
+<p>A minimal agent loop can be written as:</p>
+<pre><code>while not done:
+    context = assemble_context(history, tools, memory)
+    response = llm(context)
+    action = parse_action(response)
+    result = execute(action)
+    history.append((action, result))
+    done = check_goal(result)
+</code></pre>
+<p>This pseudocode appeared in a 2026 arXiv paper analyzing Claude Code's architecture (arXiv: 2604.14228). The paper describes Claude Code's core as "a simple while loop that calls the model, runs tools, then repeats."</p>
+<p>But "simple" is deceptive. The real engineering happens outside the loop: permission management, context compression, extensibility, sub-agent delegation, storage. This engineering determines whether the loop runs stably or spirals out of control.</p>
+<h3 id="article-section-8">Tool Convergence Between Claude Code and Codex</h3>
+<p>A noteworthy signal: although Anthropic's Claude Code and OpenAI's Codex are competitors, in the first half of 2026 they shipped nearly identical loop primitives. Cobus Greyling noted in his loop engineering survey: "The convergence in tools is striking—Claude Code and Codex have both landed very similar primitives, so the shape of the loop is becoming tool-independent."</p>
+<p>This means loop engineering isn't one company's product feature—it's an industry-wide engineering consensus taking shape.</p>
+<p>Six building blocks confirmed by both ecosystems (Osmani's framework):</p>
+<ol>
+<li><strong>Automations</strong>: Timer- or event-triggered loop entry points. Not manually started, but triggered by cron, webhooks, file changes, PR creation, and other events. Once triggered, the loop runs on its own.</li>
+<li><strong>Worktrees</strong>: Letting multiple agents work in parallel on independent branches of the same repository without interfering. Without worktree isolation, two agents editing the same file simultaneously is a disaster.</li>
+<li><strong>Skills</strong>: Writing project knowledge as structured files (e.g., <a href="http://CLAUDE.md" target="_blank" rel="noopener noreferrer">CLAUDE.md</a>, <a href="http://AGENTS.md" target="_blank" rel="noopener noreferrer">AGENTS.md</a>) so agents don't have to guess. Skills are externalized experience—the ideation patterns and anti-patterns from the previous ResearchStudio article are essentially skills.</li>
+<li><strong>Connectors</strong>: Connecting agents to your existing toolchain—GitHub, Slack, Jira, databases, browsers. Connectors define the operational boundary an agent can reach.</li>
+<li><strong>Sub-agents</strong>: Letting one agent generate ideas and another review them. Osmani emphasized "sub-agents so one of them has the idea and a different one checks it"—encoding generate-verify separation into the system structure.</li>
+<li><strong>Memory</strong>: Each loop iteration starts from zero unless you recorded what happened. Without memory, loops don't improve—they repeatedly hit the same wall. Osmani's oft-quoted line: "The agent forgets, the repo doesn't." Anthropic's official documentation also advises: "Provide a place to write notes, as simple as a markdown file."</li>
+</ol>
+<p>These six building blocks answer one core question: when you're not present, what keeps the system running?</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/loop-engineering/fig-loop-architecture.png" alt="Agent Loop Architecture: Core + Six Building Blocks" loading="lazy" decoding="async" width="1524" height="1356" srcset="/media/articles/loop-engineering/image.locsic-8ab137a19f1082a9-640.webp 640w, /media/articles/loop-engineering/image.locsic-8ab137a19f1082a9-960.webp 960w, /media/articles/loop-engineering/image.locsic-8ab137a19f1082a9-1440.webp 1440w, /media/articles/loop-engineering/fig-loop-architecture.png 1524w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Agent Loop Architecture: Core + Six Building Blocks</figcaption></figure>
+<h2 id="article-section-9">IV. The 88% Failure Rate: The Engineering Gulf Between Demo and Production</h2>
+<p>Loop engineering became a focal point in 2026 not just because of what Cherny and Steinberger said, but because a cold statistic reverberated through the industry: 88% of AI agent projects fail in production.</p>
+<p>This number comes from Digital Applied's analysis of 2024–2025 enterprise deployments. Gartner's January 2026 analysis confirmed the same direction: at least 50% of generative AI projects are abandoned after the POC (proof of concept) stage. McKinsey's 2025 State of AI report found that fewer than 20% of AI pilots scale to production within 18 months.</p>
+<p>Fiddler AI synthesized multiple studies for a more detailed breakdown: on the WebArena benchmark, the best GPT-4-based agent's end-to-end task success rate was only 14.41%, compared to 78.24% for humans. Carnegie Mellon researchers found that AI agents fail approximately 70% of the time on common office tasks. MIT's report found that 95% of generative AI pilots cannot produce measurable impact on the P&amp;L.</p>
+<p>The question: why do agents look great in demos but collapse in production?</p>
+<p>The answer isn't that models aren't smart enough. GPT-5.2 and Claude 4.6 are already very strong on capability benchmarks. The real failures happen in the engineering layer outside the model.</p>
+<h3 id="article-section-10">Failure Mode Breakdown</h3>
+<p>Synthesizing multiple studies and industry reports, agent failures in production concentrate around seven modes:</p>
+<p><strong>1. Silent Tool Call Failures</strong></p>
+<p>An agent calls a tool. The tool returns data in an unexpected format—maybe the API schema changed, maybe a downstream service timed out and returned an empty payload, maybe the auth token expired. The agent doesn't know this is an error and continues making decisions based on bad data.</p>
+<p>This is the most dangerous failure mode because the system appears to be working normally. No error logs, no exception alerts. The agent builds an entire reasoning edifice on faulty data.</p>
+<p><strong>2. Context Window Collapse</strong></p>
+<p>In long conversations, early instructions gradually lose weight. The model starts "forgetting" project conventions, ignoring constraints established earlier. Datadog's State of AI Engineering report notes that this isn't a model bug—it's a statistical property of the attention mechanism. Content that appears earlier gets lower attention weight in long contexts.</p>
+<p><strong>3. Infinite Execution Loops</strong></p>
+<p>An agent repeatedly retries a failed operation. There's no termination condition, or the signal the termination condition depends on is itself broken. Each retry burns tokens, but nobody notices. Datadog's March 2026 data showed that 2% of LLM calls return errors, nearly a third of which are rate limit errors—8.4 million rate limit errors. When an agent hits a rate limit without a backoff strategy, it enters futile retries.</p>
+<p><strong>4. Retrieval Corruption</strong></p>
+<p>A RAG system retrieves low-quality or irrelevant chunks, and the agent generates wrong answers based on them. The problem isn't the model—it's the retrieval layer. But the user experience is "the model was wrong."</p>
+<p><strong>5. Routing Chaos</strong></p>
+<p>Production systems typically route to multiple model providers—dynamically switching based on latency, cost, reliability. Without a central control layer, routing behavior is inconsistent across providers, causing the same type of request to produce completely different behavior on different providers.</p>
+<p><strong>6. Integration Complexity</strong></p>
+<p>Demos run on clean API samples and well-documented endpoints. Production environments connect to CRMs with thousands of custom fields, ERPs running on legacy architectures, internal tools with zero documentation. The integration complexity of agents far exceeds what demo preparation anticipates.</p>
+<p><strong>7. Cost Explosion at Scale</strong></p>
+<p>A loop running every 5 minutes, each iteration spawning an implementer agent and a verifier agent, can burn through a quota-limited API plan before breakfast. Token cost in loop mode isn't linear—each iteration consumes tokens, and introducing sub-agents multiplies the consumption.</p>
+<p>These seven failure modes share one trait: none are caused directly by insufficient model intelligence. They are all gaps in the engineering layer—system design, tool integration, state management, error handling.</p>
+<p>This is why loop engineering exists. It's not a nice-to-have—it's a response to a proven engineering gulf.</p>
+<h2 id="article-section-11">V. Designing Loops as Control Systems</h2>
+<p>At this point, a deeper insight emerges: loop engineering is essentially applying the ancient wisdom of cybernetics to the AI agent scenario.</p>
+<p>An agent loop and an industrial control system are structurally the same. Industrial control has sensors (measuring temperature, pressure, flow), controllers (PID), actuators (valves, motors), and feedback circuits. Agent loops have observations (tool call results), decisions (model reasoning), execution (actions), and feedback (success/failure signals).</p>
+<p>Control engineering has accumulated nearly a century of experience. Its most central lessons transfer directly to loop engineering:</p>
+<h3 id="article-section-12">Stopping Conditions Are Not Optional</h3>
+<p>The first rule of control systems: there must be a termination condition. A motor can't accelerate forever. A valve can't stay open forever.</p>
+<p>In agent loops, termination conditions operate at several levels:</p>
+<ul>
+<li><strong>Goal achievement</strong>: Task completed (tests pass, PR merged, file generated).</li>
+<li><strong>Budget exhaustion</strong>: Token usage hits the ceiling, time exceeds budget, call count exceeds limit.</li>
+<li><strong>Convergence determination</strong>: N consecutive iterations without improvement (diminishing returns).</li>
+<li><strong>Exception escalation</strong>: The loop encountered an error it can't handle itself and escalates to a human.</li>
+</ul>
+<p>Osmani's warning is blunt: "A loop running unattended is also a loop making mistakes unattended."</p>
+<p>Datadog's data provides a concrete number: 5% of LLM call spans report errors. If you have a 20-step agent loop with independent error rates per step, the probability of a complete loop failing is 1 - 0.95^20 ≈ 64%. Without retry and recovery mechanisms, nearly two-thirds of loops will fail at some step.</p>
+<h3 id="article-section-13">Feedback Signal Density Determines Loop Quality</h3>
+<p>Simon Willison proposed a core idea in "Designing agentic loops": agents are "brute force tools for finding solutions." But for brute force to be effective, you need dense feedback signals—each iteration must know whether it's "closer to or farther from the goal."</p>
+<p>Willison emphasized the value of automated testing: "The value you get out of a programming agent is massively amplified by a good, clean-passing test suite." Without tests, neither the agent nor you know whether the code it wrote is correct. The loop becomes blind iteration.</p>
+<p>The principle is the same as in control systems: the more precise the sensors and the higher the sampling frequency, the better the control effect. Agent feedback signals include:</p>
+<ul>
+<li>Automated tests (unit, integration, end-to-end)</li>
+<li>Lint and type checking</li>
+<li>Compilation results</li>
+<li>Browser screenshot comparison</li>
+<li>Log inspection</li>
+<li>Code review (human or another agent)</li>
+</ul>
+<p>The density and accuracy of feedback signals directly determine the loop's convergence speed. A loop with sparse signals will keep hitting the same error; a loop with rich signals can converge to the correct result in a few steps.</p>
+<h3 id="article-section-14">Separating Generation and Verification</h3>
+<p>Sub-agents rank fifth in Osmani's framework—not by coincidence. "One agent has the idea, another checks it"—this is "dual-channel" design from control engineering: the execution channel and monitoring channel are physically isolated, so when one fails, the other is unaffected.</p>
+<p>In the agent context, this means: same model, different prompts and context, playing different roles. The generation agent's context emphasizes "implement this feature"; the verification agent's context emphasizes "review this implementation." The two agents don't share intermediate state—only the final artifact.</p>
+<p>Both Anthropic's Claude Code and OpenAI's Codex support this pattern at the product level. Claude Code's sub-agent mechanism allows the main agent to delegate tasks to independent sub-agents. Codex's parallel workflow allows the same task to be independently processed by multiple agents and then merged.</p>
+<p>But there's a cost tradeoff: every additional verification agent means more token consumption. A "generate + verify" dual-agent loop costs 2x or more in tokens compared to a single agent. If the verification agent also needs to call tools (run tests, check docs), the cost is even higher.</p>
+<h3 id="article-section-15">Budget Gates Are Not Punishment—They're Safety Valves</h3>
+<p>The control engineering concept of a safety valve maps to budget gates in loop engineering. Not "stop because you spent too much" punishment, but "stop before causing irreversible damage" protection.</p>
+<p>Budget gates can be set at several levels:</p>
+<ul>
+<li><strong>Per-loop budget</strong>: Maximum tokens/dollars per loop iteration.</li>
+<li><strong>Task-level budget</strong>: Maximum total cost from task start to completion.</li>
+<li><strong>Daily budget</strong>: Maximum combined cost of all loops in a day.</li>
+<li><strong>Failure budget</strong>: Stop after N consecutive failures (not retry forever).</li>
+</ul>
+<p>TrueFoundry introduced the concept of "standing permissions" in their enterprise loop engineering analysis: each step in a loop—trigger, execution, verification, delivery—has its own permission boundary. Permissions aren't granted to the agent—they're granted to a specific position in the loop.</p>
+<h2 id="article-section-16">VI. Comprehension Debt: The Better the Loop, the Less Humans Understand</h2>
+<p>Armin Ronacher (creator of Flask) wrote an article titled "The Coming Loop" (2026-06-23) that raised the most easily overlooked risk in loop engineering: comprehension debt.</p>
+<p>Here's how comprehension debt works: as loops become more automated and code becomes more easily machine-modifiable, it also becomes harder for humans to understand. Agents write large amounts of code in loops—each piece reasonable in isolation, but cumulatively, the system's logic becomes a pile of changes that humans haven't fully reviewed.</p>
+<p>Ronacher's concern isn't theoretical. A 2026 MIT study (reported by Forbes, 2026-06-10) found that AI-assisted programming increased code commit volume by approximately 180%, but release frequency only grew by 30%. Where did the extra code go? Some was rejected after review, some was accepted but failed in production.</p>
+<p>JetBrains' analysis based on IDE behavior data also showed that "10x automatic productivity for everyone" remains a minority scenario. An engineer on Hacker News shared a personal experience pointing in the same direction: "AI lets me produce 2-3x the code, but if quality needs to stay stable, review time is also 2-3x." (This is a personal anecdote, not a statistical conclusion.)</p>
+<p>This data points to the same conclusion: loops amplify generation speed without proportionally amplifying verification speed. The scissors gap between generation and verification is comprehension debt.</p>
+<p>The consequences of comprehension debt are most severe when loops run autonomously. While you sleep, the loop runs—it discovers a problem, attempts a fix, the fix introduces a subtle side effect, the next iteration builds on that side effect. By the time you wake up, the codebase's logic is no longer what it was when you left.</p>
+<p>Addy Osmani himself was clear-eyed about this: "If I don't review the code myself, or if I rely entirely on automated loops to fix things, my product quality degrades. I can get into a downward spiral, pushing myself deeper into a hole."</p>
+<p>This isn't an argument against loops. It's saying: the better the loop, the more you need to invest in human-comprehensible feedback layers. Agent loops need a "translation" mechanism—presenting every change and decision from the loop in a way humans can quickly grasp. This is the same need as audit trails in traditional software, just with an order of magnitude more complexity in the agent scenario.</p>
+<h2 id="article-section-17">VII. Skills Are Static Experience; Loops Are Dynamic Experience</h2>
+<p>Returning to the question from the end of our previous ResearchStudio teardown. In that article, we divided AI system professional competence into three layers:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Source</th>
+<th>ResearchStudio Equivalent</th>
+<th>Core Question</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Knowledge</td>
+<td>Training data</td>
+<td>The LLM itself</td>
+<td>"What is known"</td>
+</tr>
+<tr>
+<td>Experience</td>
+<td>Skill files</td>
+<td>Ideation patterns / anti-patterns</td>
+<td>"What judgment to make"</td>
+</tr>
+<tr>
+<td>Judgment</td>
+<td>Hard gates / measured-fill loop</td>
+<td>Phase 3 quality checks</td>
+<td>"What state is absolutely unacceptable"</td>
+</tr>
+</tbody>
+</table></div>
+<p>ResearchStudio showed that experience can be encoded as skill files, letting AI "guard quality like an experienced mentor." But it left an unanswered question: Who calls these skills? Who checks the hard gate results? Who decides "enough, we can stop"?</p>
+<p>The answer is the loop.</p>
+<p>Skills are static encoded experience—they define "what judgment to make in this situation." Loops are dynamic experience execution—they decide at runtime "is this the situation now, what was the judgment result, what to do next."</p>
+<p>A loop without skills is blind—it has execution capability but no experience, repeatedly making the same class of errors in the loop.</p>
+<p>Skills without a loop are dormant—experience written into files but never triggered, because nobody calls them manually.</p>
+<p>Together they form a complete whole:</p>
+<ul>
+<li>Skills tell the loop "what to do in this situation"</li>
+<li>The loop determines "what is the situation right now"</li>
+<li>Skills' hard gates tell the loop "what states are unacceptable"</li>
+<li>The loop's stopping conditions tell the system "enough"</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/loop-engineering/fig-skill-loop.png" alt="Skill × Loop: Encoding and Execution of Experience" loading="lazy" decoding="async" width="1524" height="1332" srcset="/media/articles/loop-engineering/image.locsic-71e70dceda80e91b-640.webp 640w, /media/articles/loop-engineering/image.locsic-71e70dceda80e91b-960.webp 960w, /media/articles/loop-engineering/image.locsic-71e70dceda80e91b-1440.webp 1440w, /media/articles/loop-engineering/fig-skill-loop.png 1524w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Skill × Loop: Encoding and Execution of Experience</figcaption></figure>
+<p>ResearchStudio's Paper2Assets skill is essentially an experience unit invoked by a loop. It defines 5 stages of paper extraction, each stage's input/output contract, and pass/fail gates. The IdeaSpark 5-phase pipeline and 4 hard gates from the previous article map precisely in the loop engineering framework: each Phase corresponds to an execution step in the loop, each hard gate corresponds to a verification checkpoint in the loop, and Phase 2's decision not to load anti-patterns corresponds to a context management strategy in the loop. Making these stages run in sequence, retrying on failure, and delivering results when complete—that's the loop's job.</p>
+<p>This perspective also explains why 88% of agent projects fail: they have a model (knowledge layer), maybe some prompts (context layer), but lack skills (experience layer) and loops (reliable execution layer). They're trying to make a stateless, experience-less, error-correction-less system accomplish tasks that require continuous judgment.</p>
+<h2 id="article-section-18">VIII. The Economics of Loop Engineering: Token Compounding in Loops</h2>
+<p>When discussing loop engineering, the most easily ignored but most decisive constraint is token cost.</p>
+<p>The cost of a single prompt is controllable—you send a request, the model returns a response, you know what it cost. But loops change the cost structure: token consumption is no longer one-time but compound.</p>
+<p>Let's do the math. Assume a typical scenario:</p>
+<ul>
+<li>A loop runs every 5 minutes (288 times per day)</li>
+<li>Each loop triggers a triage agent (~2,000 tokens)</li>
+<li>If triage finds actionable work, it triggers an implementer agent (~8,000 tokens)</li>
+<li>After the implementer finishes, it triggers a verifier agent (~5,000 tokens)</li>
+<li>Assume 30% of loops trigger the implementer</li>
+</ul>
+<p>Daily cost:</p>
+<ul>
+<li>Triage: 288 × 2,000 = 576,000 tokens</li>
+<li>Implementer: 288 × 0.3 × 8,000 = 691,200 tokens</li>
+<li>Verifier: 288 × 0.3 × 5,000 = 432,000 tokens</li>
+<li>Total: ~1.7 million tokens/day</li>
+</ul>
+<p>At July 2026 public pricing (official provider pricing pages):</p>
+<ul>
+<li>GPT-5.2 Pro: $21/$168 per MTok → ~$17.8/day (input) + potentially more in output costs</li>
+<li>Claude 4.6 Opus: $5/$25 per MTok → ~$4.2/day</li>
+<li>DeepSeek V4-Flash: ¥1/¥2 per MTok → ~¥1.7/day (under $0.25)</li>
+<li>GLM-4-Flash: ¥0.1/MTok → ~¥0.17/day</li>
+</ul>
+<p>Flagship model loop costs run about $18–50/day, $540–1,500/month. And this is a conservative estimate—real-world loops are often more complex, with more sub-agents and longer contexts.</p>
+<p>With open-source models (DeepSeek, GLM), costs can be one to two orders of magnitude lower. This is why Cobus Greyling repeatedly emphasized in his loop engineering practice guide: "triage should be cheap; sub-agents should spawn only when state says actionable."</p>
+<p>Cost isn't a side effect of loop engineering—it's one of the primary inputs to architectural decisions. Good loop design, like good system design, minimizes resource consumption while meeting functional requirements.</p>
+<h2 id="article-section-19">IX. Unresolved Questions and Assessment</h2>
+<p>Loop engineering in mid-2026 sits at an awkward inflection point: the concept is clear, tools have shipped, but engineering practice is far from mature. Several key questions remain open.</p>
+<h3 id="article-section-20">The "Democratization" Threshold</h3>
+<p>Today, developers who can run loop engineering are essentially those already deeply using Claude Code or Codex—early adopters fluent in command-line tools, agent architecture, worktree design, skill file authoring, and permission configuration.</p>
+<p>But the real value of loop engineering lies in benefiting more people—including those who can't write loops. Osmani's article, Steinberger's post, Cherny's interview all aim to turn this from "insider code" into "a method everyone can use."</p>
+<p>Where's the barrier? You need to understand several concepts: worktree (Git worktree isolation), sub-agent (delegation and verification separation), context engineering (background management), budget gate (budget control), skill file (experience encoding). Each is individually approachable, but combined they require systems thinking.</p>
+<p>Cobus Greyling open-sourced a loop-engineering repository on GitHub with CLI tools like <code>loop-init</code>, <code>loop-audit</code>, <code>loop-cost</code>, attempting to package best practices into executable commands. This is the right direction—encapsulating engineering wisdom into tools rather than relying on everyone's intuition.</p>
+<h3 id="article-section-21">"Stopping" and "Success" Are Two Different Problems</h3>
+<p>In the comments of Osmani's Substack, a reader named Penelope Lawrence wrote: "backpressure just tells you the loop stopped, not that it worked. had a triage loop exit clean this week and fix exactly nothing. stopping condition and success condition are completely different problems."</p>
+<p>This pinpoints a deep challenge in loop engineering: exit conditions are easy to define (budget exhausted, time's up, N rounds without improvement), but success conditions are extremely hard to define. In traditional automated testing, success = tests pass. But test coverage is never complete—passing tests doesn't mean the code is correct. An agent can introduce a subtle security vulnerability or performance regression while all tests are green.</p>
+<p>The deeper question: what success signals are sufficient? Automated tests, lint, and type checking are the easiest to automate. But code style, architectural consistency, business logic correctness—these require human or higher-level judgment. Introducing human approval in the loop (human-in-the-loop) is one approach, but it breaks the loop's autonomy, returning to the "human online" model.</p>
+<h3 id="article-section-22">Governance: When Loops Gain Operational Authority</h3>
+<p>In subsequent discussions on LinkedIn, Osmani introduced an important dimension: runtime governance.</p>
+<p>Once loops can operate across tools, repositories, ticket systems, APIs, and production systems, the question is no longer just "did the loop complete its task," but "is every operation in the loop within authorized scope, supported by evidence, and permitted to have consequences."</p>
+<p>The governance layer includes:</p>
+<ul>
+<li><strong>Authorization boundaries</strong>: What the loop can and cannot do. Not a vague "don't mess up," but specific: can file PRs but not merge them, can read production logs but not write, can create tickets but not modify priority.</li>
+<li><strong>Audit trails</strong>: Every agent decision's input, output, and reasoning process during the loop must be recorded. Not just for debugging (though that's valuable too), but so that when things go wrong, you can trace back.</li>
+<li><strong>Escalation strategies</strong>: What gets handled automatically vs. escalated to humans. The escalation strategy itself needs to adjust dynamically based on risk level: low-risk operations can execute automatically; high-risk operations require human confirmation.</li>
+</ul>
+<p>This is identical in requirements to traditional software IAM (Identity and Access Management) and audit systems—except the agent's autonomy expands the risk surface significantly. A loop that can operate autonomously, if misconfigured, fails faster and with wider impact than any human operator.</p>
+<h2 id="article-section-23">X. Assessment: The True Position of Loop Engineering</h2>
+<h3 id="article-section-24">Not a New Concept, but a New Practice</h3>
+<p>The underlying ideas of loop engineering—replacing manual operations with loops, driving iteration through feedback signals, controlling systems with budgets and termination conditions—have existed for decades in control engineering, CI/CD, and DevOps. Simon Willison clearly described the design principles of agentic loops in September 2025, before the June 2026 naming wave.</p>
+<p>But what turned it from "concept" to "practice" in 2026 was tool maturity. Claude Code and Codex shipped similar primitives (worktree, sub-agent, skill file, scheduled automation), making loops no longer theoretical models but things you can run in a terminal. This is the turning point from "discussing how to design" to "starting to design."</p>
+<h3 id="article-section-25">Core Value Isn't Just Automation—It's Reliability</h3>
+<p>Many people focus on "automation" when understanding loop engineering—letting humans stop doing repetitive manual operations. Automation is the means, not the end. The real value is reliability: transforming agent behavior from "occasionally right, frequently wrong, no idea when it's wrong" to "mostly right, can recover when wrong, with clear boundaries."</p>
+<p>This is exactly what the 88% failure rate demands. The capabilities agents demonstrate in demos get dragged down by seven failure modes in production. Loop engineering's six building blocks (automations, worktrees, skills, connectors, sub-agents, memory) aren't adding features to agents—they're building fences: making errors bounded, recoverable, and observable.</p>
+<h3 id="article-section-26">Who Should Pay Attention, Who Can Wait</h3>
+<p>The most direct users of loop engineering today are engineers already using Claude Code, Codex, or similar tools for daily development. If you're manually prompting agents every day to write code, fix bugs, and run tests, designing a loop to replace your "scheduling" role delivers immediate returns.</p>
+<p>But if you haven't yet entered the agent-assisted development workflow, loop engineering isn't your entry point—context engineering and harness engineering are. Before jumping to loops, you need to answer: does your agent have sufficient context? Is the runtime environment safe? Are the tool set and permissions reasonable? If these three layers aren't solid, loops will only make errors happen faster.</p>
+<h3 id="article-section-27">Industry Assessment</h3>
+<p>Tool convergence is the strongest signal. When Anthropic and OpenAI—two companies competing fiercely on model capability—converge on loop primitives, it signals that this engineering paradigm isn't one company's product strategy but the necessary path for agents to reach production at scale.</p>
+<p>In the second half of 2026 through 2027, I'll be watching three signals:</p>
+<ol>
+<li><strong>Standardization of loop primitives</strong>: Will worktrees, sub-agents, and skill files move toward cross-tool standard formats (like Docker did for containers)?</li>
+<li><strong>Productization of the governance layer</strong>: Will authorization boundaries, audit trails, and escalation strategies shift from "design it yourself" to built-in product features?</li>
+<li><strong>The failure rate inflection point</strong>: Will the 88% failure rate start to decline? If it does, that validates loop engineering's maturity.</li>
+</ol>
+<p>Until these signals are clear, loop engineering is a practice worth understanding but not worth rushing to all-in on. Understanding it tells you where agents are going next; not rushing to all-in is because the tool stack, best practices, and governance frameworks are all still shifting rapidly.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article is based on publicly available information, synthesizing Addy Osmani's original "Loop Engineering" article, public interviews and posts by Boris Cherny and Peter Steinberger, Simon Willison's "Designing agentic loops," Datadog's State of AI Engineering report, Fiddler AI and Digital Applied's agent failure rate analyses, and multiple arXiv papers and industry reports. It does not constitute investment advice. Data in this article is current as of July 10, 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/loop-engineering/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/loop-engineering/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop&quot;, Locsic, 2026-07-10, https://locsic.com/thinking/loop-engineering/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When the Loop Becomes the Unit of Engineering: The Paradigm Shift from Prompt to Context to Loop&quot;, Locsic, 2026-07-10, https://locsic.com/thinking/loop-engineering/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/ai-observability-dd3-agent-decision/">
+                <span class="related-card-meta"><time datetime="2026-06-21">2026-06-21</time><span>19 min read</span></span>
+                <strong>How Agents Go Off Track</strong>
+                <em>When an AI Agent picks the wrong tool at step 7, the remaining 13 steps are pure waste — and traditional monitoring can&#039;t see it</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/context-as-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-07-25">2026-07-25</time><span>18 min read</span></span>
+                <strong>When Agents Enter the Organization: How Context Becomes Enterprise Infrastructure&#039;s Next Frontier</strong>
+                <em>As agent populations surge, context becomes the new bottleneck resource. Starting from the read-write cost inversion, the article derives the cognitive object model, Cognitive Merge, Context Rebase, and ultimately Enterprise Context OS — a new infrastructure layer for managing organizational cognition.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hammer-shell-human-three-body-ai-engineering/">
+                <span class="related-card-meta"><time datetime="2026-05-18">2026-05-18</time><span>30 min read</span></span>
+                <strong>Hammer, Shell, and Human: The Three-Body Problem of AI-Era Engineering Capability</strong>
+                <em>The previous article argued that judgment is the architect&#039;s core competency in the AI era. But judgment trapped in minds is neither scalable nor accumulable. This article proposes a three-body model — Model provides capability, Shell (Harness) provides constraints, Human provides judgment — and warns of a neglected risk: when judgment is encoded into machine rules, will humans quietly degrade in comfort?</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/gpu-commoditization/"><span>Newer</span><strong>GPU Is Becoming Oil: When Compute Turns from Scarce Resource to Tradable Commodity</strong></a><a href="/thinking/researchstudio-deep-analysis/"><span>Older</span><strong>Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">agent</span><span class="tag">loop-engineering</span><span class="tag">context-engineering</span><span class="tag">LLM</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>I. A Single Sentence That Sparked a Paradigm Discussion</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>II. Four Layers of Evolution: Prompt → Context → Harness → Loop</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Layer 1: Prompt Engineering (2022–2024)</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Layer 2: Context Engineering (2024–2025)</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Layer 3: Harness Engineering (2025)</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Layer 4: Loop Engineering (2026)</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>III. Why Loops Are Necessary: The Stateless Nature of LLMs</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Tool Convergence Between Claude Code and Codex</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>IV. The 88% Failure Rate: The Engineering Gulf Between Demo and Production</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Failure Mode Breakdown</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>V. Designing Loops as Control Systems</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Stopping Conditions Are Not Optional</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Feedback Signal Density Determines Loop Quality</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Separating Generation and Verification</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Budget Gates Are Not Punishment—They&#039;re Safety Valves</span></a><a class="detail-toc-link depth-h2" href="#article-section-16" data-detail-toc-link="article-section-16"><span>VI. Comprehension Debt: The Better the Loop, the Less Humans Understand</span></a><a class="detail-toc-link depth-h2" href="#article-section-17" data-detail-toc-link="article-section-17"><span>VII. Skills Are Static Experience; Loops Are Dynamic Experience</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>VIII. The Economics of Loop Engineering: Token Compounding in Loops</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>IX. Unresolved Questions and Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>The &quot;Democratization&quot; Threshold</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>&quot;Stopping&quot; and &quot;Success&quot; Are Two Different Problems</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Governance: When Loops Gain Operational Authority</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>X. Assessment: The True Position of Loop Engineering</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Not a New Concept, but a New Practice</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Core Value Isn&#039;t Just Automation—It&#039;s Reliability</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Who Should Pay Attention, Who Can Wait</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Industry Assessment</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-10</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

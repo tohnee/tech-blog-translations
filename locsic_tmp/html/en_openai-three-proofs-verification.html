@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims — Locsic</title>
+  <meta name="description" content="OpenAI announced three claims produced by an internal research model: local smoothing in all dimensions, a refutation of ETH, and Yang-Mills existence in…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims — Locsic" />
+  <meta property="og:description" content="OpenAI announced three claims produced by an internal research model: local smoothing in all dimensions, a refutation of ETH, and Yang-Mills existence in…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/openai-three-proofs-verification/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/openai-three-proofs-verification/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="OpenAI" />
+  <meta property="article:tag" content="理论计算机科学" />
+  <meta property="article:tag" content="数学证明" />
+  <meta property="article:tag" content="Lean" />
+  <meta property="article:tag" content="AI 科学" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims — Locsic" />
+  <meta name="twitter:description" content="OpenAI announced three claims produced by an internal research model: local smoothing in all dimensions, a refutation of ETH, and Yang-Mills existence in…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/openai-three-proofs-verification/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/openai-three-proofs-verification/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/openai-three-proofs-verification/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/openai-three-proofs-verification/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/openai-three-proofs-verification/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/openai-three-proofs-verification/"},"headline":"When AI Hands Over Verifiable Proofs: Inside OpenAI's Three Scientific Claims","description":"OpenAI announced three claims produced by an internal research model: local smoothing in all dimensions, a refutation of ETH, and Yang-Mills existence in…","image":["https://locsic.com/media/articles/openai-three-proofs-verification/en-cover-site.png","https://locsic.com/media/articles/openai-three-proofs-verification/en-fig1-complexity-spectrum.png","https://locsic.com/media/articles/openai-three-proofs-verification/en-fig2-trust-pipeline.png"],"inLanguage":"en","keywords":"OpenAI, 理论计算机科学, 数学证明, Lean, AI 科学, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/openai-three-proofs-verification/","datePublished":"2026-10-27T15:01:55.040Z","dateModified":"2026-11-19T00:56:56.839Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When AI Hands Over Verifiable Proofs: Inside OpenAI's Three Scientific Claims","item":"https://locsic.com/thinking/openai-three-proofs-verification/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/openai-three-proofs-verification/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/openai-three-proofs-verification/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/openai-three-proofs-verification/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims</h1>
+        <p class="detail-summary js-detail-summary">OpenAI announced three claims produced by an internal research model: local smoothing in all dimensions, a refutation of ETH, and Yang-Mills existence in four dimensions. The three claims shipped with three release strategies, matching three trust tiers. This analysis unpacks ETH&#039;s role in nearly thirty years of conditional lower bounds, the three boundaries of the new &quot;subexponential but far from polynomial&quot; algorithm, what Lean formal verification can and cannot check, and four points of contention, from the research model to the theory-engineering gap. Final validity rests with independent academic review.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-27</span><span>Thinking</span><span>32 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="e4f57ffa907c0cb2dba5b7d16e7b2278dfa41450aa61e31e121bb6cc487f3b8c"><figure class="detail-cover"><img src="/media/articles/openai-three-proofs-verification/en-cover-site.png" alt="When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/openai-three-proofs-verification/image.locsic-746c280591643468-640.webp 640w, /media/articles/openai-three-proofs-verification/image.locsic-746c280591643468-960.webp 960w, /media/articles/openai-three-proofs-verification/image.locsic-746c280591643468-1440.webp 1440w, /media/articles/openai-three-proofs-verification/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>Based on OpenAI's public announcements of October 26, 2026 and cross-checked reporting | Information current as of the evening of October 27</p>
+<p>On October 26, OpenAI announced in one burst three results produced by an internal research model: a proof of the local smoothing conjecture in all dimensions (harmonic analysis), a refutation of the Exponential Time Hypothesis (computational complexity theory), and a rigorous mathematical existence proof for four-dimensional Yang-Mills theory (quantum field theory). Reactions stretched to both ends of the opinion spectrum: on one side, the social-network cheer that "if these hold up, this is the biggest single day in the history of math and theoretical computer science"; on the other, the demand to "put the AI back in its cage." Both are right, because the most revealing part of this event is not the three proofs themselves but the three different trust tiers OpenAI assigned to them.</p>
+<h2 id="article-section-1">1. Three Announcements, Three Levels of Trust</h2>
+<p>Start with the facts. All three claims come from an unreleased internal research model. For the computer science result, the model produced a natural-language proof on October 16 and completed Lean formal verification the next day: one day from proof to machine-checked, line by line.</p>
+<p>But OpenAI adopted three markedly different release strategies for the three results, and this detail says more than the results themselves:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Claim</th>
+<th>Released materials</th>
+<th>Vetting arrangement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ETH refuted</td>
+<td>67-page paper + Lean 4 code, fully public</td>
+<td>Original proposers Impagliazzo and Paturi, with MIT's Ryan Williams, organize an open independent review</td>
+</tr>
+<tr>
+<td>Local smoothing conjecture (all dimensions)</td>
+<td>59-page paper + Lean 4 code, fully public</td>
+<td>Experts advised direct release, for researchers to work through on their own</td>
+</tr>
+<tr>
+<td>Yang-Mills existence, 4D</td>
+<td>Preprint and code not released</td>
+<td>Handed to five physicists, including Arthur Jaffe and David Gross, to rewrite and digest first</td>
+</tr>
+</tbody>
+</table></div>
+<p>The first tier is "everything released, reviewed by the original proposers": Russell Impagliazzo and Ramamohan Paturi, who defined the hypothesis in 1999, have been invited to examine whether AI overturned it, alongside the review's third member, MIT's Ryan Williams, a leading scholar in lower bounds and algorithm design. The three have stated explicitly that organizing the review does not amount to endorsing the result. OpenAI has also agreed to fund a conference organizing the global academic community's examination.</p>
+<p>The second tier is "everything released, community digests": for the mathematics direction, the advising experts recommended simply publishing the AI-generated manuscripts and letting researchers derive and refine them. In OpenAI's own words, the most appropriate way to read these manuscripts is as "raw research data," not as papers.</p>
+<p>The third tier is "nothing released, authorities rewrite first": although OpenAI says the Yang-Mills work passed formal verification on October 16, it is the only one of the three with no manuscript posted. The stated reason is that five physicists are rewriting and digesting it first.</p>
+<p>Three strategies, three self-assessed credibility levels. This may be the first time an AI lab has admitted so plainly that AI-generated proofs do not all deserve the same trust.</p>
+<h2 id="article-section-2">2. ETH: The Pillar Under Thirty Years of Lower Bounds</h2>
+<p>The result that genuinely stunned theoretical computer science is the ETH refutation. To understand it, start with a combination lock: n dials, each set to 0 or 1. You do not know the password, but you hold a stack of clues, each involving at most three dials—"dials one and two cannot both be 0," "dial two is 0, or dial three is 0." Is there an assignment satisfying every clue? This is 3-SAT, the patriarch of NP-complete problems.</p>
+<p>A four-dial lock has at most 16 combinations. A hundred-dial lock has 2^100; a clever algorithm need not try them all, but for general 3-SAT, how fast can an algorithm possibly be? In 1999, Impagliazzo and Paturi gave their answer: no algorithm running in 2^{o(n)} time (subexponential) solves general 3-SAT; in the worst case, exponential cost in the number of variables cannot be avoided. This is the Exponential Time Hypothesis.</p>
+<p>The hypothesis was never proved, but for nearly thirty years almost everyone believed it, and on top of it they built an entire edifice of conditional lower bounds: hundreds of papers in graph theory, database queries, computational geometry, and computational biology whose conclusions read "assuming ETH, problem X admits no subquadratic-time algorithm." ETH became the coordinate origin for declaring "computational death sentences" in theoretical computer science.</p>
+<p>OpenAI's paper title is unambiguous: "The Exponential Time Hypothesis Is False." The manuscript gives a deterministic algorithm that, in subexponential time exp(n/(log n)^{1/2+o(1)}) and polynomial space, exactly counts the number of satisfying assignments of constant-width CNF formulas. Note that this is the counting version: not merely deciding whether a solution exists, but counting solutions exactly, which is stronger than decision. 3-SAT is a special case. If a subexponential algorithm exists, ETH's assertion is negated.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-three-proofs-verification/en-fig1-complexity-spectrum.png" alt="Figure 1: The 3-SAT complexity spectrum: the wall ETH drew, and where the new algorithm lands" loading="lazy" decoding="async" width="2550" height="1513" srcset="/media/articles/openai-three-proofs-verification/image.locsic-1d4ec82ae23722d3-640.webp 640w, /media/articles/openai-three-proofs-verification/image.locsic-1d4ec82ae23722d3-960.webp 960w, /media/articles/openai-three-proofs-verification/image.locsic-1d4ec82ae23722d3-1440.webp 1440w, /media/articles/openai-three-proofs-verification/en-fig1-complexity-spectrum.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 1: The 3-SAT complexity spectrum: the wall ETH drew, and where the new algorithm lands</figcaption></figure>
+<p>Three boundaries must be drawn. First, this does not prove P=NP: ETH implies P≠NP, so conversely, a refutation of ETH only shows that 3-SAT has a subexponential algorithm, still an essential distance from polynomial time. The door between P and NP has not opened. Second, cryptography is not broken today: subexponential still means astronomically large; on the order of exp(n/√log n), the workload at n=1000 runs to roughly 10^95–10^165 depending on the logarithm base, with no engineering significance. Third, this algorithm will not ship in any practical SAT solver: its value is not speed, but erasing a meridian from the lower-bound map.</p>
+<p>What about the hundreds of papers built on ETH? Logically they remain valid—"if ETH then X" is still a theorem. But the plausibility of the premise has collapsed, and the practical meaning of those bounds needs reassessment: either find unconditional proofs, or substitute an assumption that is still believable. And since the stronger SETH (Strong Exponential Time Hypothesis) implies ETH, ETH's fall also pulls the premise out from under the lower bounds conditional on SETH. Rarely in the history of science has this happened: the people who posed the question have been invited back to organize the review of an AI proof that overturns their own hypothesis.</p>
+<h2 id="article-section-3">3. Kakeya and Yang-Mills: The Other Two Claims</h2>
+<p>The mathematics result carries real weight as well. The local smoothing conjecture is a central problem in harmonic analysis, concerning how the regularity of solutions to the wave equation evolves in time; it implies the Kakeya maximal conjecture, the Kakeya dimension conjecture, and Stein's spherical restriction estimate—together, it nearly levels four classic open problems in the field. The background deserves respect: in February 2025, Hong Wang and Joshua Zahl settled the three-dimensional Kakeya conjecture in a paper of over a hundred pages, an achievement hailed as a once-in-a-generation advance in harmonic analysis. OpenAI now claims local smoothing in all dimensions (n≥2), a broader sweep, and reportedly the core tool is an auxiliary partial differential equation nobody had used before—if it holds, this is a toolbox-level upgrade, not a single-point breakthrough. The 59-page preprint and Lean 4 code are fully public.</p>
+<p>The physics claim warrants far more restraint. The Clay Millennium problem "Yang-Mills Existence and Mass Gap" asks for two things: constructive existence, meaning the rigorous construction of a nontrivial quantum gauge theory in four dimensions satisfying the axioms (Wightman or Osterwalder-Schrader reflection positivity), and a proof of the mass gap. OpenAI's claim concerns the first: existence for four-dimensional QCD and pure Yang-Mills. The mass gap is not mentioned. Quantum field theory, the foundation of modern physics, has never had a rigorous mathematical footing; any real progress is significant. But this is the one claim of the three with no published manuscript or code, and the loudest community discussion is precisely about that contrast: why does a result that reportedly passed formal verification on October 16 come with no original materials? The official account is that five physicists—including the problem's author Arthur Jaffe and Nobel laureate David Gross—are rewriting it first. That arrangement is defensible; the translation between physics-style proofs and traditional mathematical formalization may be enormous. But it also means this claim currently rests entirely on the credibility of five experts, with no entry point for outsiders to check.</p>
+<h2 id="article-section-4">4. What Lean Verification Can and Cannot Prove</h2>
+<p>The "formal verification in one day" narrative needs a precise decomposition, because it sits at the exact intersection of all the excitement and all the controversy.</p>
+<p>What a proof assistant like Lean does: given a formal statement and a proof script, the machine checks, line by line, that every inference step follows from axioms and previously established theorems. What it proves is: <strong>if the statement is the right one, the proof has no gaps</strong>. On this, machines beat humans—human reviewers get tired, skip steps, and are persuaded by fame; Lean is not.</p>
+<p>What it cannot prove: <strong>whether the statement faithfully captures the mathematical proposition you meant</strong>. Translating "ETH is false" into a formal language involves choices: how each definition maps, how quantifiers are ordered, how boundary conditions are handled. Those translation steps still come from humans (or AI). A Lean-verified script can perfectly well prove a proposition subtly different from the intended one—incidents of this "statement correctness" kind are not unheard of in the formalization community. That is exactly why the review group of Impagliazzo, Paturi, and Williams remains necessary: the machine owns the inference chain; people own the statement and its meaning.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-three-proofs-verification/en-fig2-trust-pipeline.png" alt="Figure 2: The three-layer trust pipeline for AI proofs: what machines check and what humans own" loading="lazy" decoding="async" width="2550" height="1910" srcset="/media/articles/openai-three-proofs-verification/image.locsic-848caf218bf8dff1-640.webp 640w, /media/articles/openai-three-proofs-verification/image.locsic-848caf218bf8dff1-960.webp 960w, /media/articles/openai-three-proofs-verification/image.locsic-848caf218bf8dff1-1440.webp 1440w, /media/articles/openai-three-proofs-verification/en-fig2-trust-pipeline.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 2: The three-layer trust pipeline for AI proofs: what machines check and what humans own</figcaption></figure>
+<p>This also explains why OpenAI's "raw research data" framing is smart. Three weeks earlier (October 6), OpenAI had released 722 AI-generated mathematical manuscripts (372 result families, 17 directions), and Nature's headline at the time was "the verification crisis of AI mathematics." The three announcements are the post-mortem edition: no longer throwing AI manuscripts out as papers, but processing them in tiers—formalize what can be formalized, organize reviews where review is possible, and let authorities digest first where translation costs are enormous. The release process itself became part of the research output.</p>
+<p>One observation about the information ecosystem: a claim has circulated in Chinese-language coverage that Anthropic's Claude independently found a similar ETH refutation the same day, "independent and concurrent." As of this writing, it traces to a single Chinese source, with no Anthropic statement or second source. It is a fitting specimen of this week's information ecology: the more a rumor fits the "AI race" narrative, the faster it travels and the costlier it is to check.</p>
+<h2 id="article-section-5">5. Reactions and Points of Contention</h2>
+<p>The reaction spectrum stretches wide. Nobel laureate David Gross said that for anyone outside the field, ETH being refuted is "very surprising, and the implications are far-reaching." Tsinghua complexity theorist Lijie Chen publicly reflected on "the Exponential Time Hypothesis being false." On social networks, one model-generated reflection called it "the biggest single day in the history of mathematics and theoretical computer science, if it holds," while a sizable chorus demanded AI be "put back in its cage." Terence Tao had earlier shared a statement from the "Association for Human Mathematics" responding to the 722 manuscripts, representing the mathematical community's institutional wariness of the flood of AI papers.</p>
+<p>The contention concentrates on four points.</p>
+<p><strong>The dispute over the research model.</strong> "Raw research data" implies a complete division of labor: AI produces proofs; human mathematicians translate, explain, and digest. Supporters call it leverage for mathematicians; skeptics ask: if comprehension cannot keep pace with production, is mathematical knowledge still human knowledge? What is the epistemic status of a proof nobody understands?</p>
+<p><strong>The cascade review of conditional results.</strong> Hundreds of "assuming ETH" lower-bound papers face a reassessment of their premise. This is textbook-revision-scale work, and it may also seed a wave of papers rebuilding bounds under new assumptions—for the theory community, both a loss and a subject bonanza.</p>
+<p><strong>The polarization of media narratives.</strong> Coverage swung between celebratory framing—AI cracking three century-old problems overnight—and sober reminders that independent verification has not happened, in sharp contrast to the reviewers' restraint of "participation is not endorsement." The key to a cold reading: everything so far is "OpenAI's claim plus machine verification passed." The independent human review has just begun, and cases do exist in the history of formalization where verified proofs later turned out to prove the wrong statement.</p>
+<p><strong>The gap between theory and engineering.</strong> A subexponential algorithm has no engineering significance for n=1000 instances and will not change the running speed of any deployed system in the near term. ETH's fall redraws the theoretical map of what is possible, not the practical map of what is feasible. Conflating the two is the most common amplifier of this kind of news.</p>
+<h2 id="article-section-6">6. How to Read This Event</h2>
+<p>Three judgments.</p>
+<p>First, <strong>the gradation of credibility matters more than the conclusions themselves</strong>. The three claims shipped with three release strategies—the first time AI scientific output has been institutionally treated as an object of tiered trust. Whatever the fate of the three proofs, the three-layer structure of "AI proof + Lean verification + human review of statements" is likely to become the standard pipeline for AI research output going forward.</p>
+<p>Second, <strong>the asymmetry of verification is the real news</strong>. AI-written marketing copy cannot be machine-checked; AI-written proofs can. Fields that can be formalized—mathematics, theoretical computer science, parts of theoretical physics—will feel the impact of AI production first, because machine checking radically lowers the cost of trust; fields that cannot be formalized still depend on traditional peer review. The order in which disciplines benefit from AI is being re-sorted by verifiability.</p>
+<p>Third, <strong>it is too early to conclude that "AI leads humanity in understanding the universe."</strong> The ETH review has not concluded, the Yang-Mills manuscript has not been released, and the local smoothing proof awaits community digestion. What may be remembered is the image: the people who proposed the hypothesis in 1999 organizing, in 2026, the review of an AI proof that overturns it. The scientific community's self-correcting mechanism is being activated by this shock, not disabled.</p>
+<p>Four things to watch: the review group's public conclusion on the ETH proof; independent recomputation of the Lean code (anyone can run it); whether the Yang-Mills manuscript is released; and how the wave of conditional lower-bound reassessment unfolds. Until the independent review lands, every statement in this article that "ETH has been refuted" should be read as "OpenAI claims, machine verification passed, human review in progress."</p>
+<h3 id="article-section-7">Sources</h3>
+<ul>
+<li>OpenAI public announcement of 2026-10-26 and its GitHub repository (67-page ETH paper, 59-page local smoothing paper, Lean 4 code)</li>
+<li>JiQiZhiXin (machine heart), "OpenAI Topples a 30-Year Cornerstone of Computer Science, and Solves the Kakeya Conjecture" (2026-10-27)</li>
+<li>XinZhiYuan, "'The King's Conjecture' Falls in All Dimensions; the 30-Year Iron Law of ETH Collapses" (2026-10-27)</li>
+<li>51CTO, "OpenAI Announces Solutions to Three Century-Old Scientific Problems" (2026-10-27)</li>
+<li>NetEase (review-arrangement details; its claim of a concurrent Anthropic replication is single-source and not adopted as fact)</li>
+<li>Zhihu Q&amp;A threads: breakdown of the Yang-Mills existence problem statement; discussion of the local smoothing release process (2026-10-27)</li>
+<li>Techmeme front page, 2026-10-27 (English-language reaction spectrum)</li>
+<li>Hong Wang and Joshua Zahl, proof of the three-dimensional Kakeya conjecture (2025-02, arXiv)</li>
+</ul>
+<p>This article is research analysis. The final validity of the three claims rests with the conclusions of independent academic review.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/openai-three-proofs-verification/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/openai-three-proofs-verification/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims&quot;, Locsic, 2026-10-27, https://locsic.com/thinking/openai-three-proofs-verification/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When AI Hands Over Verifiable Proofs: Inside OpenAI&#039;s Three Scientific Claims&quot;, Locsic, 2026-10-27, https://locsic.com/thinking/openai-three-proofs-verification/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/openai-jalapeno-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-27">2026-06-27</time><span>90 min read</span></span>
+                <strong>Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart</strong>
+                <em># Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI&#039;s first in-hous</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 min read</span></span>
+                <strong>Agent-Written Inference Engines Beat SGLang</strong>
+                <em>An inference engine written by an AI agent out-earned SGLang in a test run by the paper&#039;s authors. Each agent got twelve hours to write an engine from scratch for a 320-billion-parameter model, serve the same replayed coding traffic as SGLang, and be scored by simulated income per GPU-hour. Two of the eleven engines came out ahead, the best earning about forty percent more, and six earned nothing. Neither winner decoded faster than SGLang; the edge came from how requests were queued and admitted. The question the paper set out to answer is how far an agent can take this kind of systems engineering on its own.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/ai-compute-chain-balance-sheet/"><span>Newer</span><strong>The AI Compute Chain&#039;s Ledger: From Neoclouds to the Lab IPO</strong></a><a href="/thinking/anthropic-s1-prospectus-analysis/"><span>Older</span><strong>Reading Anthropic&#039;s S-1: Operating Profitability Has Arrived; Compute Delivery Is the Next Test</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">OpenAI</span><span class="tag">理论计算机科学</span><span class="tag">数学证明</span><span class="tag">Lean</span><span class="tag">AI 科学</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Three Announcements, Three Levels of Trust</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. ETH: The Pillar Under Thirty Years of Lower Bounds</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. Kakeya and Yang-Mills: The Other Two Claims</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. What Lean Verification Can and Cannot Prove</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>5. Reactions and Points of Contention</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>6. How to Read This Event</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Sources</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-11-19</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

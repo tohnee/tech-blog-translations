@@ -1,0 +1,939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol — Locsic</title>
+  <meta name="description" content="AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube&#039;s asymmetric design cuts 60%…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol — Locsic" />
+  <meta property="og:description" content="AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube&#039;s asymmetric design cuts 60%…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/ai-datacenter-network-evolution/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="MRC" />
+  <meta property="article:tag" content="ZCube" />
+  <meta property="article:tag" content="RoCE" />
+  <meta property="article:tag" content="Topology" />
+  <meta property="article:tag" content="SRv6" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol — Locsic" />
+  <meta name="twitter:description" content="AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube&#039;s asymmetric design cuts 60%…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/ai-datacenter-network-evolution/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-datacenter-network-evolution/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-datacenter-network-evolution/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-datacenter-network-evolution/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/ai-datacenter-network-evolution/"},"headline":"Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol","description":"AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube's asymmetric design cuts 60%…","image":["https://locsic.com/og-default.png","https://locsic.com/media/articles/ai-datacenter-network-evolution/fig2-dual-axis-timeline.png","https://locsic.com/media/articles/ai-datacenter-network-evolution/fig1-synergy-matrix.png","https://locsic.com/media/articles/ai-datacenter-network-evolution/fig3-decision-matrix.png"],"inLanguage":"en","keywords":"AI, Networking, MRC, ZCube, RoCE, Topology, SRv6, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/ai-datacenter-network-evolution/","datePublished":"2026-05-26T10:22:15.677Z","dateModified":"2026-06-03T00:29:06.687Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol","item":"https://locsic.com/thinking/ai-datacenter-network-evolution/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/ai-datacenter-network-evolution/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-datacenter-network-evolution/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-datacenter-network-evolution/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol</h1>
+        <p class="detail-summary js-detail-summary">AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube&#039;s asymmetric design cuts 60% of switches) and logical-layer protocol (MRC pushes intelligence from switches to NICs). The real story is that these two revolutions are mutually dependent — they must be co-designed. This overview builds a dual-axis framework, covering RoCEv2→MRC→UET protocol evolution, Clos→Rail→ZCube→OCS topology innovation, chip/vendor/cloud landscapes, and a scale-by-scenario decision framework.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-26</span><span>Thinking</span><span>31 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="579879fecc18c9d8c8b31e6aee10a4776aae9c85ff0865e8f8213894e607e69d"><h2 id="article-section-1">Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol</h2>
+<p>AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube's asymmetric design cuts 60% of switches) and logical-layer protocol (MRC pushes intelligence from switches to NICs). The real story is that these two revolutions are mutually dependent — they must be co-designed. This overview builds a dual-axis framework, covering RoCEv2→MRC→UET protocol evolution, Clos→Rail→ZCube→OCS topology innovation, chip/vendor/cloud landscapes, and a scale-by-scenario decision framework.</p>
+<blockquote>
+<p>This is the overview article of a three-part series. Companion piece one, <a href="/thinking/from-clos-to-zcube-topology-evolution/" rel="noopener noreferrer">"From CLOS to ZCube: Network Topology Evolution for AI Computing Clusters"</a>, dives deep into physical-layer topology innovation — ATOP automated search, asymmetric structures, sweet-spot scale, physical constraints. Companion piece two, <a href="/thinking/mrc-protocol-when-nic-becomes-the-brain/" rel="noopener noreferrer">"From RoCE to MRC: AI Cluster Transport Protocols and Chip Rearchitecture"</a>, dives deep into transport protocol evolution and chip implementation — EV state machine, SRv6 uSID, NIC/switch chip rearchitecture, China industry gap.</p>
+</blockquote>
+<h2 id="article-section-2">One Problem, Two Dimensions</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-datacenter-network-evolution/fig2-dual-axis-timeline.png" alt="Dual-axis evolution timeline: the parallel revolutions of topology and protocol" loading="lazy" decoding="async" width="960" height="600" srcset="/media/articles/ai-datacenter-network-evolution/image.locsic-f390a4a5e4da65b3-640.webp 640w, /media/articles/ai-datacenter-network-evolution/fig2-dual-axis-timeline.png 960w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Dual-axis evolution timeline: the parallel revolutions of topology and protocol</figcaption></figure>
+<p>By late 2025, OpenAI's production cluster runs 131,072 GPUs. ByteDance's training cluster reaches 16,384 GPUs. Google, Meta, Alibaba, and Microsoft are all pushing toward 100K GPU scale.</p>
+<p>At this scale, the design assumptions of traditional datacenter networks collapse entirely. But the collapse doesn't happen in one place — it happens simultaneously on two dimensions:</p>
+<p><strong>Physical layer: how to connect.</strong> Traditional three-tier Clos at 100K GPU requires four switch layers, explosive numbers of optical modules, and severe latency stacking. Topology design shifts from "how to connect more" to "how to connect smarter."</p>
+<p><strong>Logical layer: how to route packets.</strong> RoCEv2's ECMP hashing inevitably produces flow collisions at scale. PFC creates cascading storms in multi-tier topologies. Dynamic routing convergence takes seconds while training jobs need microsecond-level recovery. Protocol design shifts from "how to route reliably" to "how to route fast and tolerate failures."</p>
+<p>Over the past three years, each dimension has produced a paradigm-level breakthrough:</p>
+<ul>
+<li><strong>Topology</strong>: ByteDance's SIGCOMM 2025 Best Paper ZCube transformed topology design from "expert intuition" to "automated search," discovering that asymmetric structures consistently outperform symmetric ones in AI training — cutting 60% of switches at the sweet-spot scale.</li>
+<li><strong>Protocol</strong>: OpenAI, jointly with NVIDIA/AMD/Broadcom/Cisco/Arista, introduced MRC, simultaneously overturning five consensus assumptions in datacenter networking — rewriting everything from ECMP to PFC to dynamic routing, with the core idea of pushing intelligence from switches to NICs.</li>
+</ul>
+<p>But these two revolutions didn't happen independently. <strong>ZCube's 2-hop diameter dramatically simplifies MRC's failure detection; MRC's SRv6 static source routing makes asymmetric topology path management feasible.</strong> They are two faces of the same problem and must be understood together.</p>
+<hr />
+<h2 id="article-section-3">Topology Revolution: From General-Purpose Non-Blocking to AI-Load-Specific</h2>
+<h3 id="article-section-4">Three Assumptions of Clos</h3>
+<p>Charles Clos's 1953 non-blocking multistage switching network forms the basis of modern datacenter Fat-Tree topologies. Charles Leiserson brought it into parallel computing in 1985. It carries three implicit assumptions:</p>
+<ol>
+<li><strong>Traffic patterns are unpredictable</strong> — requiring full bisection bandwidth for "any input to any output"</li>
+<li><strong>Many independent small flows</strong> — ECMP hashing distributes evenly statistically</li>
+<li><strong>Switches are homogeneous</strong> — same port count, same specs, simplifying procurement and operations</li>
+</ol>
+<p>Under AI training workloads, all three assumptions collapse: collective communication patterns are highly regular (AllReduce/All-to-All repeat the same pattern every step — "any-to-any" is unnecessary); elephant flows collide easily (ECMP is uneven with few large flows); and ATOP's automated search reveals asymmetric structures consistently outperform symmetric ones.</p>
+<p><strong>Scale ceiling:</strong> A three-tier Fat-Tree with 64-port switches supports ~32K endpoints; four tiers reach ~64K but with sharply higher latency and cost. Three-tier Clos at 100K GPU scale either needs four tiers (higher latency/cost) or oversubscription (no bandwidth guarantee).</p>
+<h3 id="article-section-5">Rail-Optimized: From "General Connectivity" to "Matching Communication Patterns"</h3>
+<p>NVIDIA DGX SuperPOD's Rail+Global design represents the first step in topology evolution — no longer pursuing full connectivity, but matching actual AI training communication patterns.</p>
+<p>Core idea: a GPU server has 8 GPUs, each with its own NIC. Instead of connecting all 8 NICs to the same ToR switch, connect GPUs in the same position across all servers to the same switch, forming 8 independent "Rails." Same-rank GPU communication requires only one hop; most traffic is absorbed at the Leaf layer, reducing Spine pressure.</p>
+<p><strong>Rail-Only vs Rail+Global:</strong> Rail-Only eliminates top-tier switches for lowest cost, but only supports highly localized communication (e.g., pure data parallelism). Rail+Global adds a Spine layer for All-to-All and other global communication, but at higher cost. Rail-Optimized is effective for AI, but remains fundamentally a <strong>symmetric topology</strong> — it doesn't challenge the "switches must be homogeneous" assumption.</p>
+<p>→ Detailed Rail-Optimized design and PD-disaggregated inference analysis in Companion Piece One.</p>
+<h3 id="article-section-6">ZCube: Turning Topology Design into Hyperparameter Search</h3>
+<p>ByteDance, jointly with Tsinghua University, did something simple but unprecedented with ATOP (Automated Topology Optimization Pipeline): encoded all topology design decisions into 11 hyperparameter classes and searched the Pareto front using NSGA-II evolutionary algorithm.</p>
+<p><strong>11 hyperparameter classes</strong> cover inter-layer connections (GPU count, layer count, nodes per layer, blocking parameters, connection count, bandwidth factor 200G-800G) and intra-layer connections (dimensions, nodes per dimension, outward connections, coordinate computation factors), compressing the search space from O(2^N²) adjacency matrices to something searchable on a single 256-core server in 3 days.</p>
+<p><strong>14 optimization objectives</strong>: 9 DP/PP/Mixed traffic JCT + 2 MoE JCT + ForestColl all-gather + APS fault tolerance + cost. The flow-level simulator achieves only 1.5% average error versus NS-3 packet-level simulation.</p>
+<p><strong>Asymmetric structure discovery:</strong> Across searches at 256/1024/4096/16384 GPU scales, the optimal solution at the Pareto front knee consistently exhibits the same asymmetric characteristic — 2n ports for first/last layers, 3n ports for middle layers. The paper formalizes this as ZCube.</p>
+<p><strong>ZCube(n,k) recursive definition:</strong></p>
+<ul>
+<li>ZCube(n,1) = 1 switch + n GPUs</li>
+<li>ZCube(n,k+1) = n × ZCube(n,k) + n^k switches</li>
+<li>GPU count = n^(k+1), switch count = (k+1) × n^k, each GPU has k+1 NIC ports</li>
+</ul>
+<p><strong>Key property:</strong> Network diameter = k (ZCube(128,2) has diameter just 2, vs 5-7 hops for three-tier Clos). Low diameter directly reduces PP traffic completion time — the primary source of end-to-end training speedup.</p>
+<h3 id="article-section-7">16K GPU Quantitative Comparison</h3>
+<p>Using Broadcom Tomahawk 5 (51.2T) switches:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Topology</th>
+<th>Switches</th>
+<th>Cables</th>
+<th>Training Iteration</th>
+<th>Network Cost</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ROFT</td>
+<td>640</td>
+<td>49,152×400G</td>
+<td>5.19s</td>
+<td>$92.93M</td>
+</tr>
+<tr>
+<td>Rail-only</td>
+<td>384</td>
+<td>32,768×400G</td>
+<td>5.15s</td>
+<td>$76.38M</td>
+</tr>
+<tr>
+<td>HPN</td>
+<td>384</td>
+<td>16,384×400G + 32,768×200G</td>
+<td>5.10s</td>
+<td>$84.03M</td>
+</tr>
+<tr>
+<td><strong>ZCube(128,2)</strong></td>
+<td><strong>256</strong></td>
+<td><strong>49,152×200G</strong></td>
+<td><strong>4.95s</strong></td>
+<td><strong>$57.28M</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>ZCube uses 60% fewer switches than ROFT, 200G cables (vs 400G) cutting optical module cost by 25-50%, training 3-7% faster, with 26-46% lower network cost.</p>
+<h3 id="article-section-8">Sweet-Spot Scale and Production Validation</h3>
+<p>ZCube(n,k) requires each GPU to have k NIC ports. k=2 means each GPU needs 2 ports (one 800G NIC breakout into 2×400G), which most servers support. k=3 is beyond most servers.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU Scale</th>
+<th>Optimal ZCube</th>
+<th>Switches</th>
+<th>Worth it?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>&lt;500</td>
+<td>—</td>
+<td>—</td>
+<td>❌ Flat is optimal</td>
+</tr>
+<tr>
+<td>512</td>
+<td>ZCube(23,2)</td>
+<td>46</td>
+<td>⚠️ Marginal advantage</td>
+</tr>
+<tr>
+<td><strong>1024</strong></td>
+<td><strong>ZCube(32,2)</strong></td>
+<td><strong>64</strong></td>
+<td><strong>✅ Sweet spot</strong></td>
+</tr>
+<tr>
+<td>4096</td>
+<td>ZCube(64,2)</td>
+<td>128</td>
+<td>✅</td>
+</tr>
+<tr>
+<td><strong>16384</strong></td>
+<td><strong>ZCube(128,2)</strong></td>
+<td><strong>256</strong></td>
+<td><strong>✅ Paper's core case</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>1024-GPU ZCube(32,2) is the sweet spot: 64-port switches perfectly map to Tomahawk 5's standard configuration, zero port waste. Zhipu AI's ~1000-GPU inference cluster benefits at this scale — saving 1/3 optical modules and switches, boosting inference throughput 15%.</p>
+<p>Fault tolerance: at 16K GPU, single ToR failure causes only 2.8% performance degradation for ZCube (vs 46.9% for ROFT). Fault-free probability: ZCube 93% (vs ROFT 83%) — fewer switches is itself a source of higher reliability.</p>
+<p>→ Complete ZCube analysis (ATOP methodology, NVLink domain expansion, fault tolerance, production validation details, OCS comparison) in Companion Piece One.</p>
+<h3 id="article-section-9">OCS: Another Path for Topology Evolution</h3>
+<p>ZCube optimizes topology "within the electrical switching framework." Another path: replace Spine-layer electrical switches with Optical Circuit Switching (OCS).</p>
+<p>Google Apollo has deployed OCS at scale since 2022 (3D MEMS micro-mirror arrays), saving an estimated $3B+ (SemiAnalysis). SIGCOMM 2025's InfiniteHBD goes further — integrating dynamic connection capability at the optical transceiver level.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Electrical Switching</th>
+<th>OCS</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switching granularity</td>
+<td>Packet-level (μs)</td>
+<td>Circuit-level (ms)</td>
+</tr>
+<tr>
+<td>Latency</td>
+<td>Multi-hop accumulation</td>
+<td>All-optical path, minimal</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>Electrical processing per hop</td>
+<td>Optical path passthrough</td>
+</tr>
+<tr>
+<td>Best for</td>
+<td>General purpose</td>
+<td>Coarse-grained, predictable traffic</td>
+</tr>
+</tbody>
+</table></div>
+<p>OCS wins when: traffic is large, patterns are predictable, and scale is sufficient to make the Spine layer a bottleneck. AI training's collective communication fits perfectly. ZCube and OCS aren't competing — ZCube saves electrical switches, OCS replaces the Spine layer; they complement at different scale points.</p>
+<h3 id="article-section-10">Topology Evolution Summary</h3>
+<p>Four parallel directions:</p>
+<ol>
+<li><strong>From symmetric to asymmetric</strong> (ZCube) — ATOP search proves asymmetric is superior</li>
+<li><strong>From three tiers to two tiers</strong> (MRC multi-plane Clos) — OpenAI/Microsoft compress to two tiers</li>
+<li><strong>From electrical to optical-electrical hybrid</strong> (Google Apollo OCS) — optics replacing electrical in Spine</li>
+<li><strong>From switch intelligence to endpoint intelligence</strong> (MRC) — routing decisions shift from switch to NIC</li>
+</ol>
+<p>→ Complete topology evolution path, quantitative comparisons, NVLink domain expansion, fault tolerance analysis, <strong>physical constraints (optical module cost, cabinet power, cabling distance as hard limits on topology choice)</strong> in Companion Piece One.</p>
+<hr />
+<h2 id="article-section-11">Protocol Revolution: From Switch Intelligence to NIC Intelligence</h2>
+<h3 id="article-section-12">RoCEv2: Status and Limitations</h3>
+<p>RoCEv2 (RDMA over Converged Ethernet v2) is the de facto standard for AI training networks. 2-5μs latency, mature operations, only 0.5%-3% performance gap versus InfiniBand. Meta deploys RoCEv2 + DCQCN + ECN at &gt;30K GPU scale — the industry benchmark.</p>
+<p>But as scale grows, three bottlenecks cascade:</p>
+<p><strong>ECMP hash collisions.</strong> Each flow is hashed to one path. AI training produces few elephant flows (collective communication); two large flows landing on the same link causes congestion. Larger scale = higher collision probability.</p>
+<p><strong>PFC storms.</strong> RoCEv2 relies on PFC for lossless transport — when receive buffers near full, pause frames tell senders to stop. In multi-tier topologies, pause frames propagate upstream forming head-of-line blocking; pause frames at different priorities can even deadlock each other.</p>
+<p><strong>Dynamic routing convergence.</strong> BGP/OSPF recalculation after link failure takes tens to hundreds of milliseconds. Training jobs are extremely latency-sensitive — one convergence event can cause AllReduce timeout.</p>
+<p>Meta's Ghost paper (SIGCOMM 2024) reveals a deeper problem: link flapping causes topology knowledge invalidation, producing "ghost" nodes. This isn't a "fix RoCEv2" problem — it's systematic design assumption collapse at scale.</p>
+<h3 id="article-section-13">RFC 9800: SRv6 Source Routing Infrastructure</h3>
+<p>RFC 9800 (published June 2025) defines Compressed SRv6 Segment List Encoding (C-SID/uSID/micro-SID). Standard SRv6 SID occupies 128 bits; a 10-segment path needs 160 bytes overhead — unacceptable in large-scale datacenters. C-SID packs multiple 16-32 bit compressed SIDs into one 128-bit container, reducing SRH overhead by 50%+.</p>
+<p>Two implementation approaches: NEXT-C-SID (Cisco/F5, shift-and-lookup) and REPLACE-C-SID (China Mobile, deployed in 2022 cloud backbone, 10+ vendor interop tested).</p>
+<p>Significance for AI networks: <strong>source routing enables multipathing</strong> — the sender encodes the complete path in the packet header; switches don't need dynamic routing. C-SID compression makes encoding overhead manageable. <strong>Microsecond-level failure bypass</strong> — path information is in the packet header, not the forwarding table; NICs detect failures and immediately switch to backup paths.</p>
+<h3 id="article-section-14">MRC: Overturning Five Consensus Assumptions</h3>
+<p>In May 2026, OpenAI jointly with AMD/Broadcom/Intel/Microsoft/NVIDIA released MRC (Multipath Reliable Connection) at OCP. Not a patch on RoCEv2 — a systematic overturning:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Consensus</th>
+<th>Traditional</th>
+<th>MRC</th>
+<th>Core Change</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Load balancing</td>
+<td>ECMP hash (flow-level)</td>
+<td>Entropy Value packet spraying (packet-level)</td>
+<td>Eliminates flow collision</td>
+</tr>
+<tr>
+<td>Lossless transport</td>
+<td>PFC (pause frames)</td>
+<td>Disable PFC + selective retransmission</td>
+<td>Eliminates head-of-line blocking</td>
+</tr>
+<tr>
+<td>Ordered delivery</td>
+<td>Single-path ordered</td>
+<td>Out-of-order direct write (per-packet virtual address)</td>
+<td>Eliminates ordering latency</td>
+</tr>
+<tr>
+<td>Routing</td>
+<td>Dynamic (BGP/OSPF)</td>
+<td>SRv6 uSID static source routing</td>
+<td>Eliminates convergence latency</td>
+</tr>
+<tr>
+<td>Congestion control</td>
+<td>Switch + host cooperative</td>
+<td>Switch only marks ECN</td>
+<td>Eliminates control plane conflict</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Design philosophy: push intelligence from switches to NICs; let switches return to stateless forwarding.</strong></p>
+<p>MRC is a minimal extension to RoCEv2 RC transport, retaining only RDMA Write and Write-with-Immediate (AI workloads need only this subset), reusing existing RDMA Verbs/QP ecosystem. MRC explicitly "draws on multiple techniques from UET" (paper's own words).</p>
+<p><strong>Multi-plane two-tier Clos:</strong> Each 800G NIC breakouts to 8×100G connecting 8 T0 switches. A 51.2T switch goes from 64×800G to 512×100G; a single plane accommodates 131,072 GPUs. Versus three-tier: optical modules reduced to 2/3, switches to 3/5, longest path only 3 hops.</p>
+<p><strong>Production deployment:</strong> OpenAI's largest NVIDIA GB200 supercomputer (including Oracle/OCI's Abilene, Texas site), Microsoft Fairwater (Atlanta + Wisconsin). During training, hot-restarting 4 T1 switches required no coordination with the training team — jobs continued running.</p>
+<h3 id="article-section-15">UET: Parallel Evolution</h3>
+<p>UEC (Ultra Ethernet Consortium, 120+ members, Linux Foundation's fastest-growing working group) released UET Specification 1.0 in June 2025. Technical foundation ~75% from HPE Slingshot transport protocol.</p>
+<p>UET and MRC share multiple core concepts: packet spraying, out-of-order placement, selective retransmission, packet trimming. Key differences:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>MRC</th>
+<th>UET</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Design path</td>
+<td>Minimal RoCEv2 RC extension</td>
+<td>Entirely new transport stack</td>
+</tr>
+<tr>
+<td>Software interface</td>
+<td>RDMA Verbs (Write+WriteImm)</td>
+<td>libfabric v2.0</td>
+</tr>
+<tr>
+<td>Flow control</td>
+<td>Disable PFC</td>
+<td>Credit-based</td>
+</tr>
+<tr>
+<td>Source routing</td>
+<td>SRv6 uSID</td>
+<td>None (relies on switch routing)</td>
+</tr>
+<tr>
+<td>Deployment barrier</td>
+<td>Medium (MRC NIC + SRv6 switch)</td>
+<td>High (entirely new software stack)</td>
+</tr>
+<tr>
+<td>Production validation</td>
+<td>OpenAI/MS 131K GPUs</td>
+<td>Spec just released</td>
+</tr>
+</tbody>
+</table></div>
+<p>AMD's NSCC congestion control algorithm also became part of the UEC congestion control specification. MRC and UET are <strong>complementary, not competing</strong> — MRC takes the pragmatic fast-deployment path; UET takes the clean-slate long-term evolution path.</p>
+<h3 id="article-section-16">InfiniBand: The Last Bastion of Closed Ecosystems</h3>
+<p>NVIDIA dominates IB through its Mellanox acquisition. XDR (800 Gb/s) is being deployed (Quantum-X800 + ConnectX-8); GDR (1600 Gb/s) is on the roadmap.</p>
+<p>IB technical advantages: native lossless (credit-based, no PFC storms), native multipathing, ultra-low latency (1-2μs), NVIDIA full-stack compatibility guarantee. Disadvantages: high cost, vendor lock-in (effectively only NVIDIA), scarce operations talent, closed ecosystem.</p>
+<p><strong>Trend:</strong> IB retains the high-end market in 2026, but Ethernet (MRC/UET) eroding it is the probable medium-term outcome. NVIDIA itself supports both paths (ConnectX-8 supports both RoCEv2 and MRC). Gartner predicts &gt;65% of generative AI clusters will be Ethernet-based by 2029.</p>
+<h3 id="article-section-17">Protocol Comparison Matrix</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>RoCEv2</th>
+<th>MRC</th>
+<th>UET</th>
+<th>InfiniBand</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multipathing</td>
+<td>None (ECMP flow-level)</td>
+<td>✅ Packet spraying 128-256 paths</td>
+<td>✅ Packet spraying</td>
+<td>✅ Adaptive routing</td>
+</tr>
+<tr>
+<td>Loss recovery</td>
+<td>Go-Back-N/selective retransmission</td>
+<td>Selective retransmission + trimming</td>
+<td>Selective retransmission + trimming</td>
+<td>Link-level + transport-level retransmission</td>
+</tr>
+<tr>
+<td>Flow control</td>
+<td>PFC (lossless)</td>
+<td>Disable PFC</td>
+<td>Credit-based</td>
+<td>Credit-based</td>
+</tr>
+<tr>
+<td>Source routing</td>
+<td>None</td>
+<td>SRv6 C-SID</td>
+<td>None</td>
+<td>None</td>
+</tr>
+<tr>
+<td>Failure recovery</td>
+<td>Seconds (routing convergence)</td>
+<td>Microseconds (NIC bypass)</td>
+<td>Milliseconds (TBD)</td>
+<td>Seconds (Subnet Manager)</td>
+</tr>
+<tr>
+<td>Deployment complexity</td>
+<td>Medium</td>
+<td>Medium-high</td>
+<td>High</td>
+<td>Medium (NVIDIA integrated)</td>
+</tr>
+<tr>
+<td>Cost</td>
+<td>Low</td>
+<td>Medium</td>
+<td>Medium</td>
+<td>High</td>
+</tr>
+<tr>
+<td>Suitable scale</td>
+<td>≤64K GPU</td>
+<td>100K+ GPU</td>
+<td>100K+ GPU</td>
+<td>≤64K GPU (economic scale)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-18">Standardization Landscape</h3>
+<p>Three parallel tracks: IETF (SRv6/RFC 9800) provides underlying source routing infrastructure; OCP (MRC) takes the pragmatic path of minimally modifying RoCEv2 for rapid deployment; UEC (UET/UEC 1.0) takes the clean-slate transport stack path. The three aren't mutually exclusive: MRC draws on UET technology; SRv6 serves MRC's source routing needs.</p>
+<p>→ Protocol core mechanisms (EV state machine details, SRv6 uSID forwarding process, Packet Trimming, NIC/switch chip quantitative analysis), <strong>protocol comparison details and standardization progress (IETF/OCP/UEC/IEEE/IBTA)</strong> in Companion Piece Two.</p>
+<hr />
+<h2 id="article-section-19">Why These Two Revolutions Are Mutually Prerequisite</h2>
+<p>This is the overview's core argument: topology and protocol revolutions are deeply coupled co-designs; they cannot be chosen independently.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-datacenter-network-evolution/fig1-synergy-matrix.png" alt="Topology × Protocol synergy matrix: traditional vs new approaches, and synergy effects" loading="lazy" decoding="async" width="960" height="600" srcset="/media/articles/ai-datacenter-network-evolution/image.locsic-9efdfba3aeb17f64-640.webp 640w, /media/articles/ai-datacenter-network-evolution/fig1-synergy-matrix.png 960w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Topology × Protocol synergy matrix: traditional vs new approaches, and synergy effects</figcaption></figure>
+<h3 id="article-section-20">Synergy 1: Short Diameter Reduces Protocol Complexity</h3>
+<p>ZCube's 2-hop diameter doesn't just reduce latency — it directly simplifies every key aspect of the transport protocol:</p>
+<ul>
+<li><strong>Faster failure detection:</strong> MRC's EV four-state machine (active → congested → suspected_failed → confirmed_failed) judges path health every RTT. 2-hop topology RTT is far shorter than 5-7-hop three-tier Clos; convergence is faster, confidence higher.</li>
+<li><strong>Lower SRv6 overhead:</strong> 2 hops need only 2-3 uSID segments; overhead after compression is negligible. 5-7 hops need more segments; accumulated overhead eats into payload.</li>
+<li><strong>Simpler reordering:</strong> Fewer intermediate nodes = less out-of-order extent = lighter NIC reorder buffer and SACK logic.</li>
+</ul>
+<p>Conversely, MRC works in traditional three-tier Clos, but 5-7-hop paths weaken packet spraying advantage, SRv6 overhead is larger, and failure detection is slower.</p>
+<h3 id="article-section-21">Synergy 2: Source Routing Makes Asymmetric Topology Feasible</h3>
+<p>Traditional ECMP requires multiple equal-cost paths — this implicitly assumes symmetric topology. Asymmetric topology (ZCube's 2n first/last layer vs 3n middle layer) creates unequal path counts under ECMP; some links may be overused or idle.</p>
+<p>MRC's SRv6 static source routing bypasses this constraint: <strong>NICs encode complete paths at send time; switches forward per SRv6 headers without understanding topology.</strong> Path management shifts from "switches need complex routing protocols" to "NIC pre-computation + static encoding."</p>
+<p>Without MRC (or similar source routing), ZCube's asymmetric structure would be much harder to manage in production. Conversely, without ZCube-class short-diameter topology, MRC's packet spraying and fast failure detection advantages are weakened.</p>
+<h3 id="article-section-22">Synergy 3: Dual Savings from Switch Simplification and Topology Cost</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Traditional 3-tier Clos + RoCEv2</th>
+<th>ZCube + MRC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Switch count</td>
+<td>Baseline</td>
+<td>-60%</td>
+</tr>
+<tr>
+<td>Per-switch complexity</td>
+<td>Large TCAM/Buffer/PFC needed</td>
+<td>Net reduction ~50MB buffer, no dynamic routing</td>
+</tr>
+<tr>
+<td>Optical module count</td>
+<td>Baseline</td>
+<td>-40% (shorter paths = fewer modules)</td>
+</tr>
+<tr>
+<td>Failure recovery</td>
+<td>~100ms (routing convergence)</td>
+<td>~10μs (NIC autonomous bypass)</td>
+</tr>
+<tr>
+<td>Paths per flow</td>
+<td>1</td>
+<td>128-256</td>
+</tr>
+<tr>
+<td>NIC overhead</td>
+<td>Baseline</td>
+<td>+16KB/QP (EV/SRv6/SACK/retransmit/OOO)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Network cost reduction comes not from topology alone or protocol alone, but from both together.</strong> Switches become simpler, so reducing count doesn't sacrifice reliability; topology becomes shallower, so protocol failure detection windows shrink.</p>
+<h3 id="article-section-23">Not Two Independent Choices</h3>
+<ul>
+<li><strong>ZCube with RoCEv2</strong>: Asymmetric topology creates ECMP path management difficulties; PFC cascading effects persist</li>
+<li><strong>MRC with traditional 3-tier Clos</strong>: 5-7 hops weaken packet spraying; SRv6 overhead larger; failure detection slower</li>
+<li><strong>Only both together</strong> achieve 2-hop + source routing + no PFC + microsecond-level failure recovery</li>
+</ul>
+<p>→ More detailed technical analysis: Companion Piece One's "ZCube and MRC Synergy" section (how 2-hop diameter simplifies EV state machine, why asymmetric topology needs source routing, relationship between k ports and multipathing), and Companion Piece Two's "MRC and Asymmetric Topology Synergy" section (source routing enables asymmetry, short paths amplify packet spraying, unexplored joint optimization space).</p>
+<hr />
+<h2 id="article-section-24">Chip Industry Landscape</h2>
+<h3 id="article-section-25">NIC: From Accessory to Core</h3>
+<p>Traditional NICs are server peripherals — simple function, low differentiation. MRC makes NICs the core of network intelligence — EV state machine, SRv6 encoding, packet spraying scheduling, and out-of-order reassembly all happen on the NIC. Per-QP state balloons from 512 bytes to ~16KB (EV set 2KB + SRv6 mapping 4KB + SACK 0.5KB + retransmit 8KB + OOO tracker 1.5KB); at 2000+ QP scale, on-chip SRAM is insufficient, requiring DDR or HBM.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Product</th>
+<th>Strategy</th>
+<th>SRv6</th>
+<th>MRC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>NVIDIA</td>
+<td>ConnectX-8</td>
+<td>Firmware + DDR cache</td>
+<td>✅</td>
+<td>✅</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>Pollara 400</td>
+<td>Hardware + HBM cache</td>
+<td>✅ (via UEC)</td>
+<td>✅ (first compatible)</td>
+</tr>
+<tr>
+<td>Broadcom</td>
+<td>Thor Ultra</td>
+<td>NPL programmable</td>
+<td>✅ native</td>
+<td>✅ native</td>
+</tr>
+</tbody>
+</table></div>
+<p>NIC die cost is trending up: MRC functionality occupies ~15-20% of die area. Acceptable for NVIDIA/Broadcom; a higher barrier for newcomers.</p>
+<h3 id="article-section-26">Switches: Simpler But Not Cheaper</h3>
+<p>MRC returns switches to stateless forwarding — net reduction ~50MB buffer + significant TCAM. But bandwidth demand grows exponentially: 102.4T → 204.8T requires more advanced SerDes (200G→400G/lane) and CPO (co-packaged optics).</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Generation</th>
+<th>Bandwidth</th>
+<th>MRC Support</th>
+<th>Key Features</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Broadcom TH6</td>
+<td>102.4T</td>
+<td>64×800G / 128×400G / 512×100G</td>
+<td>✅ Hardware</td>
+<td>Cognitive Routing 2.0, Packet Trimming (CSIG)</td>
+</tr>
+<tr>
+<td>Cisco G300</td>
+<td>102.4T</td>
+<td>64×800G</td>
+<td>✅ P4</td>
+<td>uSID acceleration, high programmability</td>
+</tr>
+<tr>
+<td>NVIDIA Spectrum-6</td>
+<td>102.4T</td>
+<td>64×800G</td>
+<td>Limited/roadmap</td>
+<td>Unified IB ops stack</td>
+</tr>
+<tr>
+<td>Marvell Teralynx 10</td>
+<td>51.2T</td>
+<td>64×800G</td>
+<td>—</td>
+<td>No multipathing support currently</td>
+</tr>
+<tr>
+<td>Huawei CloudEngine</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>China market leader</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Chip × Protocol Matrix:</strong> Broadcom leads in MRC support with TH6 + Thor Ultra end-to-end; Cisco maintains flexibility through P4 programmability; NVIDIA keeps exclusivity in IB ecosystem. <strong>MRC/UET support is the key differentiator in the 102.4T generation</strong> — switch chips without multipath reliable transport will be marginalized in the AI market.</p>
+<p><strong>Path to 204.8T:</strong> 200G/lane SerDes design difficulty grows exponentially; CPO shifts from "optional" to "essential"; cross-die coherence in chiplet architectures is an unsolved problem.</p>
+<h3 id="article-section-27">Competitive Landscape</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Strategy</th>
+<th>Players</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Closed full-stack</strong></td>
+<td>NVIDIA (IB+ETH+GPU), Google (TPU+ICI+OCS)</td>
+<td>Peak performance, tight integration</td>
+<td>High cost, vendor lock-in</td>
+</tr>
+<tr>
+<td><strong>Chip + Device</strong></td>
+<td>Cisco (Silicon One+Nexus), Huawei (in-house+CloudEngine)</td>
+<td>Differentiation + control</td>
+<td>Narrower ecosystem</td>
+</tr>
+<tr>
+<td><strong>Device + Software</strong></td>
+<td>Arista (Broadcom chip+EOS)</td>
+<td>Software differentiation</td>
+<td>Chip dependency on Broadcom</td>
+</tr>
+<tr>
+<td><strong>Component Supply</strong></td>
+<td>Broadcom, Marvell</td>
+<td>Horizontal platform</td>
+<td>Lower margins</td>
+</tr>
+</tbody>
+</table></div>
+<p>The open ecosystem (MRC/OCP + UEC, 120+ members) is systematically challenging closed ecosystems. Most hyperscalers choose a hybrid strategy: NVIDIA IB for core training, open Ethernet for scale-out and inference.</p>
+<hr />
+<h2 id="article-section-28">Who Uses What</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Cloud Provider</th>
+<th>Network Solution</th>
+<th>Scale</th>
+<th>Key Characteristic</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>OpenAI/MS</strong></td>
+<td>MRC + multi-plane 2-tier Clos</td>
+<td>131K GPU</td>
+<td>Largest MRC production deployment</td>
+</tr>
+<tr>
+<td><strong>Google</strong></td>
+<td>OCS + ICI + Virgo</td>
+<td>TPU full-stack in-house</td>
+<td>Only fully self-developed path</td>
+</tr>
+<tr>
+<td><strong>Meta</strong></td>
+<td>RoCEv2 + large-scale tuning</td>
+<td>&gt;30K GPU</td>
+<td>Largest RoCEv2 + ECN/DCQCN deployment; Ghost paper reveals reliability risks</td>
+</tr>
+<tr>
+<td><strong>ByteDance</strong></td>
+<td>ZCube + Rail-Optimized</td>
+<td>16K GPU</td>
+<td>ZCube paper source</td>
+</tr>
+<tr>
+<td><strong>Alibaba</strong></td>
+<td>HPN + Stellar</td>
+<td>&gt;15K GPU</td>
+<td>Most SIGCOMM 2025 contributions (11 papers)</td>
+</tr>
+<tr>
+<td><strong>AWS</strong></td>
+<td>EFA/SRD</td>
+<td>In-house</td>
+<td>Non-mainstream approach</td>
+</tr>
+<tr>
+<td><strong>xAI</strong></td>
+<td>Ethernet</td>
+<td>—</td>
+<td>Arista + Broadcom</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Software-side common trends:</strong></p>
+<ul>
+<li>AI-driven network operations (AgenticOps / Intent-Based Networking) becoming the new management battlefield</li>
+<li>Shift from "manually tune PFC/ECN parameters" to "AI adaptive optimization"</li>
+<li>Dramatically increased observability investment — 100K GPU network state cannot be inspected manually</li>
+</ul>
+<p><strong>China market specifics:</strong></p>
+<ul>
+<li>Domestic substitution is irreversible; Huawei + H3C + Ruijie dominate</li>
+<li>Domestic 800G switch shipments grew from 15K (2023) to 60K (2025), CAGR &gt;100%</li>
+<li>DeepSeek and other domestic LLMs driving inference-side 200G/400G switch demand</li>
+<li>SIGCOMM 2025 Chinese institutional contributions are exceptionally prominent (Alibaba 11 papers, ByteDance 2 best papers, Tsinghua/PKU/HKUST) — hyperscale practice demands drive systematic academic innovation</li>
+</ul>
+<hr />
+<h2 id="article-section-29">Decision Framework</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-datacenter-network-evolution/fig3-decision-matrix.png" alt="Decision matrix: choose network solution by GPU scale × workload scenario" loading="lazy" decoding="async" width="960" height="600" srcset="/media/articles/ai-datacenter-network-evolution/image.locsic-70af79d1a8267036-640.webp 640w, /media/articles/ai-datacenter-network-evolution/fig3-decision-matrix.png 960w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Decision matrix: choose network solution by GPU scale × workload scenario</figcaption></figure>
+<h3 id="article-section-30">Topology by Scale × Protocol by Scenario</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPU Scale</th>
+<th>Recommended Topology</th>
+<th>Recommended Protocol</th>
+<th>Rationale</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>&gt;50K</strong></td>
+<td>Multi-plane 2-tier Clos</td>
+<td>MRC + SRv6</td>
+<td>Failure recovery and packet spraying are essential</td>
+</tr>
+<tr>
+<td><strong>10K-50K</strong></td>
+<td>Multi-plane or Rail+Global</td>
+<td>MRC or RoCEv2+tuning</td>
+<td>Transition zone</td>
+</tr>
+<tr>
+<td><strong>1K-10K</strong></td>
+<td>ZCube / Rail-Optimized</td>
+<td>RoCEv2 or MRC</td>
+<td>ZCube sweet spot</td>
+</tr>
+<tr>
+<td><strong>&lt;1K</strong></td>
+<td>1-hop / Flat</td>
+<td>RoCEv2</td>
+<td>Protocol choice insensitive</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-31">Scenario Differentiation</h3>
+<p><strong>Large-scale synchronous pre-training (&gt;10K GPU):</strong> Most sensitive to tail latency and failure recovery. MRC's packet spraying and microsecond-level failure bypass are optimal. Multi-plane 2-tier Clos provides shortest paths.</p>
+<p><strong>Medium-scale training (1K-10K):</strong> RoCEv2 + DCQCN + ECN tuning is manageable at current scale. ZCube provides better cost efficiency.</p>
+<p><strong>Inference services:</strong> More sensitive to cost and throughput; lower tail latency requirements. ZCube's advantage is most pronounced here (Zhipu AI: 15% throughput + 1/3 hardware savings).</p>
+<p><strong>Mixed workloads (training+inference+general):</strong> Consider RoCEv2 + UET evolution path, or zoned deployment (training zone MRC + inference zone ZCube).</p>
+<h3 id="article-section-32">China Industry: Gap and Opportunity</h3>
+<p>→ Full analysis in Companion Piece Two's China industry section. Core judgments:</p>
+<ul>
+<li><strong>Hardware gap:</strong> Domestic NIC chips lag 1-2 generations in MRC support; cannot produce ConnectX-8/Thor Ultra equivalents short-term</li>
+<li><strong>Software gap:</strong> MRC's open-source implementation (OCP) provides a catch-up window, but requires deep standards participation</li>
+<li><strong>Opportunity:</strong> China's hyperscale deployment demands are driving original academic contributions. ZCube itself is a ByteDance+Tsinghua collaboration</li>
+</ul>
+<hr />
+<h2 id="article-section-33">Key Judgments and Risks</h2>
+<h3 id="article-section-34">Core Judgments</h3>
+<p><strong>Judgment 1: Ethernet will become the mainstream AI backend network within 3-5 years.</strong> RoCEv2 + MRC/UET systematically resolve Ethernet's three core shortcomings in AI (single path, PFC storms, slow failure recovery). InfiniBand won't disappear but retreats from mainstream to a latency-sensitive high-end niche.</p>
+<p><strong>Judgment 2: MRC is the most aggressive Ethernet solution today.</strong> MRC + SRv6 + multi-plane Clos represents the frontier: eliminate dynamic routing, replace with source routing, replace ECMP with packet spraying, replace multi-tier with multi-plane. OpenAI and Microsoft production validation provides the strongest practical endorsement.</p>
+<p><strong>Judgment 3: Topology design shifts from "engineering intuition" to "automated search."</strong> ATOP's methodological contribution is greater than ZCube itself — reusable, eliminates cognitive bias, supports multi-objective. When new hardware/models appear, just re-run ATOP.</p>
+<p><strong>Judgment 4: The open ecosystem is systematically challenging closed ecosystems.</strong> MRC (OCP open source), UET (UEC 120+ members), P4 programmable chips, multi-vendor devices — building high-performance AI networks without NVIDIA lock-in. But NVIDIA's top-end full-stack optimization remains irreplaceable.</p>
+<p><strong>Judgment 5: Chinese institutions are already globally leading in AI networking academic research.</strong> Not accidental — hyperscale practice demands drive systematic innovation.</p>
+<h3 id="article-section-35">Key Risks</h3>
+<ol>
+<li><strong>MRC interoperability:</strong> Not yet fully validated in multi-vendor heterogeneous environments. UET is still early; from spec to large-scale deployment takes 1-2 years.</li>
+<li><strong>PFC alternative uncertainty:</strong> MRC disables PFC, UET uses credit-based, SIGCOMM 2025 DCP proposes a third path — which approach works reliably at the broadest scale needs more validation.</li>
+<li><strong>Ghost problem:</strong> Link flapping causing topology knowledge invalidation may become a systemic risk at 100K GPU scale; faster failure detection alone cannot fundamentally solve it.</li>
+<li><strong>1.6T physical layer:</strong> 200G/lane SerDes difficulty grows exponentially; CPO serviceability and supply chain unresolved; 204.8T chiplet cross-die coherence is unknown.</li>
+<li><strong>Supply chain geopolitics:</strong> Export controls and domestic substitution requirements affect equipment availability and cost.</li>
+</ol>
+<h3 id="article-section-36">Three-Year Roadmap</h3>
+<p><strong>2026:</strong> MRC begins small-scale deployment beyond OpenAI/MS. ZCube trials by vendors beyond ByteDance/Zhipu. UEC 1.0 interoperability testing begins. 102.4T switch chips enter mass production.</p>
+<p><strong>2027:</strong> 800V power distribution + 102.4T + MRC "golden combination" becomes the default for new hyperscale training clusters. OCS pilots in non-Google environments. 1.6T ports and CPO begin small-scale deployment.</p>
+<p><strong>2028:</strong> UET ecosystem matures, complementing MRC. 204.8T chips in mass production. Topology-protocol co-design becomes mainstream methodology — ATOP-class tools integrate MRC constraints for joint search.</p>
+<h3 id="article-section-37">Advice by Role</h3>
+<p><strong>AI infrastructure decision-makers:</strong></p>
+<ul>
+<li>Short-term (2026): New training clusters should prioritize Ethernet + RoCEv2 with MRC-upgradable equipment; 1K-10K scale consider ZCube</li>
+<li>Medium-term (2027-2028): Evaluate MRC/UET migration as ecosystem matures; watch 1.6T and OCS deployment timing</li>
+<li>Avoid lock-in: Choose P4 programmable switch chips for protocol evolution headroom</li>
+</ul>
+<p><strong>Network equipment vendors:</strong></p>
+<ul>
+<li>Differentiation shifts from "speed competition" to "architecture competition" — Buffer management, programmability, load balancing strategy</li>
+<li>Software value: AI-driven network operations (AgenticOps), Intent-Based Networking (IBN) are the new battlefield</li>
+<li>Chinese vendors: Domestic substitution window accelerating; Huawei full-stack + H3C DDC innovation has differentiation space</li>
+</ul>
+<p><strong>Chip vendors:</strong></p>
+<ul>
+<li>MRC/UET support is the key differentiator in the 102.4T generation</li>
+<li>CPO capability is the entry ticket for the 204.8T generation</li>
+<li>P4 programmability provides "standards not yet set, chips first" insurance for customers</li>
+</ul>
+<p><strong>Researchers and investors:</strong></p>
+<ul>
+<li>Watch: MRC adoption speed, UEC interoperability results, ZCube validation at 64K+, OCS deployment outside Google</li>
+<li>Investment directions: Optical interconnect (CPO/DSP/silicon photonics), open Ethernet ecosystem (UEC/MRC), AI network management, China domestic substitution</li>
+</ul>
+<hr />
+<h2 id="article-section-38">Appendix: Paper and Standards Tracking</h2>
+<h3 id="article-section-39">SIGCOMM/NSDI Papers</h3>
+<p><strong>SIGCOMM 2025 (core AI networking papers):</strong></p>
+<ul>
+<li>ZCube / ATOP (ByteDance + Tsinghua) — Best Paper, automated topology search</li>
+<li>InfiniteHBD (OCS optical circuit switching new approach)</li>
+<li>DCP (de-PFC congestion control new approach)</li>
+</ul>
+<p><strong>SIGCOMM 2024:</strong></p>
+<ul>
+<li>Ghost in the Datacenter (Meta) — link flapping causes topology knowledge invalidation</li>
+<li>MegaScale / ByteScale (ByteDance) — large-scale training systems engineering</li>
+</ul>
+<h3 id="article-section-40">IETF / OCP / UEC / IEEE / IBTA Standards</h3>
+<p>→ See Companion Piece Two's standardization landscape section for details. Core standards: RFC 9800 (SRv6 C-SID), MRC 1.0 (OCP), UET 1.0 (UEC), 802.3dj (1.6T Ethernet in progress), XDR (IBTA).</p>
+<hr />
+<h2 id="article-section-41">Three-Part Series Navigation</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Article</th>
+<th>Focus</th>
+<th>Core Content</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>This overview</strong></td>
+<td>Dual-axis synergy framework</td>
+<td>Topology × Protocol cross-relationships, chip/device/cloud landscape, decision framework, risks and roadmap</td>
+</tr>
+<tr>
+<td><a href="/thinking/from-clos-to-zcube-topology-evolution/" rel="noopener noreferrer">Companion One: Topology</a></td>
+<td>Physical-layer deep dive</td>
+<td>ATOP methodology, asymmetric structures, sweet-spot quantitative comparison, NVLink domain expansion, fault tolerance, production validation, OCS, physical constraints</td>
+</tr>
+<tr>
+<td><a href="/thinking/mrc-protocol-when-nic-becomes-the-brain/" rel="noopener noreferrer">Companion Two: Protocol</a></td>
+<td>Logical-layer deep dive</td>
+<td>MRC five consensus overturns, EV state machine, SRv6 uSID forwarding, Per-QP state, three NIC comparison, switch resource add/subtract, China industry gap</td>
+</tr>
+</tbody>
+</table></div>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/ai-datacenter-network-evolution/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/ai-datacenter-network-evolution/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol&quot;, Locsic, 2026-05-26, https://locsic.com/thinking/ai-datacenter-network-evolution/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol&quot;, Locsic, 2026-05-26, https://locsic.com/thinking/ai-datacenter-network-evolution/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/mrc-protocol-when-nic-becomes-the-brain/">
+                <span class="related-card-meta"><time datetime="2026-06-02">2026-06-02</time><span>52 min read</span></span>
+                <strong>MRC: When the NIC Becomes the Brain of the Network</strong>
+                <em>OpenAI, together with NVIDIA, AMD, Broadcom, Arista, and Cisco, overturned five long-standing data center networking conventions simultaneously with the MRC protocol. By pushing intelligence from switches to NICs and reducing switches to stateless forwarding, this design philosophy shift is backed by a comprehensive chip-level architectural restructuring.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/from-clos-to-zcube-topology-evolution/">
+                <span class="related-card-meta"><time datetime="2026-06-02">2026-06-02</time><span>52 min read</span></span>
+                <strong>From CLOS to ZCube: Network Topology Evolution for AI Computing Clusters</strong>
+                <em>From Charles Clos&#039;s non-blocking telephone switching network in 1953 to ByteDance&#039;s SIGCOMM 2025 Best Paper ZCube — topology design has evolved from expert intuition to automated search. ZCube&#039;s asymmetric architecture eliminates 60% of switches at 16K GPU scale while boosting training speed by 5%, and Zhipu AI&#039;s production deployment proves it works beyond training.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/railfly-network-architecture/">
+                <span class="related-card-meta"><time datetime="2026-05-25">2026-05-25</time><span>35 min read</span></span>
+                <strong>RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference</strong>
+                <em>Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement strategies, and propose RailFly — a pragmatic topology family covering mixed training+inference workloads, and its pure-inference evolution PDX-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/railfly-network-topology/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>30 min read</span></span>
+                <strong>Starting from ZCube: Network Topology Design for PD Disaggregated Inference</strong>
+                <em>As inference replaces training as the primary battlefield for AI infrastructure, GPU cluster network topology needs to be rethought from scratch. Starting from ZCube, this article analyzes network bottlenecks in PD disaggregated inference, derives P:D ratios and placement strategies, and proposes the RailFly topology family and its pure-inference evolution, Rail-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/morgan-stanley-rubin-bom-teardown/"><span>Newer</span><strong>The $7.8M AI Rack Estimate: Reading Morgan Stanley&#039;s Rubin BOM Assumptions</strong></a><a href="/thinking/railfly-network-topology/"><span>Older</span><strong>Starting from ZCube: Network Topology Design for PD Disaggregated Inference</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Networking</span><span class="tag">MRC</span><span class="tag">ZCube</span><span class="tag">RoCE</span><span class="tag">Topology</span><span class="tag">SRv6</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>One Problem, Two Dimensions</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Topology Revolution: From General-Purpose Non-Blocking to AI-Load-Specific</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Three Assumptions of Clos</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Rail-Optimized: From &quot;General Connectivity&quot; to &quot;Matching Communication Patterns&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>ZCube: Turning Topology Design into Hyperparameter Search</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>16K GPU Quantitative Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Sweet-Spot Scale and Production Validation</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>OCS: Another Path for Topology Evolution</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Topology Evolution Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Protocol Revolution: From Switch Intelligence to NIC Intelligence</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>RoCEv2: Status and Limitations</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>RFC 9800: SRv6 Source Routing Infrastructure</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>MRC: Overturning Five Consensus Assumptions</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>UET: Parallel Evolution</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>InfiniBand: The Last Bastion of Closed Ecosystems</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Protocol Comparison Matrix</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Standardization Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Why These Two Revolutions Are Mutually Prerequisite</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Synergy 1: Short Diameter Reduces Protocol Complexity</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Synergy 2: Source Routing Makes Asymmetric Topology Feasible</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Synergy 3: Dual Savings from Switch Simplification and Topology Cost</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Not Two Independent Choices</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Chip Industry Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>NIC: From Accessory to Core</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Switches: Simpler But Not Cheaper</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Competitive Landscape</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Who Uses What</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Decision Framework</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Topology by Scale × Protocol by Scenario</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Scenario Differentiation</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>China Industry: Gap and Opportunity</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Key Judgments and Risks</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>Core Judgments</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>Key Risks</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>Three-Year Roadmap</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>Advice by Role</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>Appendix: Paper and Standards Tracking</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>SIGCOMM/NSDI Papers</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>IETF / OCP / UEC / IEEE / IBTA Standards</span></a><a class="detail-toc-link depth-h2" href="#article-section-41" data-detail-toc-link="article-section-41"><span>Three-Part Series Navigation</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-03</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

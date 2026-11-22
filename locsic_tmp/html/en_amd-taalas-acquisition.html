@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The Model Is the Computer: Why AMD Bought Taalas — Locsic</title>
+  <meta name="description" content="Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The Model Is the Computer: Why AMD Bought Taalas — Locsic" />
+  <meta property="og:description" content="Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/amd-taalas-acquisition/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/amd-taalas-acquisition/en-fig2-amd-taalas-benchmark-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="chips" />
+  <meta property="article:tag" content="AMD" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Model Is the Computer: Why AMD Bought Taalas — Locsic" />
+  <meta name="twitter:description" content="Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/amd-taalas-acquisition/en-fig2-amd-taalas-benchmark-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/amd-taalas-acquisition/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/amd-taalas-acquisition/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/amd-taalas-acquisition/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/amd-taalas-acquisition/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/amd-taalas-acquisition/"},"headline":"The Model Is the Computer: Why AMD Bought Taalas","description":"Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed.","image":["https://locsic.com/media/articles/amd-taalas-acquisition/en-fig2-amd-taalas-benchmark-v2.png","https://locsic.com/media/articles/amd-taalas-acquisition/en-fig1-amd-taalas-hc1-v2.png"],"inLanguage":"en","keywords":"AI, chips, AMD, inference, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://chatjimmy.ai/","http://taalas.com/","http://newsroom.amd.com/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/amd-taalas-acquisition/","datePublished":"2026-08-07T09:33:37.223Z","dateModified":"2026-08-07T09:41:56.643Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The Model Is the Computer: Why AMD Bought Taalas","item":"https://locsic.com/thinking/amd-taalas-acquisition/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/amd-taalas-acquisition/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/amd-taalas-acquisition/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/amd-taalas-acquisition/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The Model Is the Computer: Why AMD Bought Taalas</h1>
+        <p class="detail-summary js-detail-summary">Taalas etches model weights directly into mask ROM silicon, eliminating HBM dependency and achieving 48x GPU inference speed. AMD likely positions it as a decode accelerator in Helios racks alongside Cerebras—but MoE architecture and model iteration speed are key constraints.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-07</span><span>Thinking</span><span>46 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="f93f4f9f4a9995d28b1f980539c2e75ea395786ec324177725d8066705ecfabd"><blockquote>
+<p>When model weights become part of the silicon, inference no longer requires moving data — computation becomes the wiring itself.</p>
+</blockquote>
+<h2 id="article-section-1">Introduction</h2>
+<p>On August 4, 2026 (US Eastern Time), AMD announced the acquisition of Taalas, a Toronto-based AI inference chip startup. The deal price was not disclosed. Taalas had raised $219 million in cumulative funding, with a team of 24 people who spent just $30 million to take an 815mm², 53-billion-transistor chip from design through tapeout to a live API.</p>
+<p>The deal comes seven months after NVIDIA's ~$20 billion acquisition of Groq's inference assets. Both GPU giants have now placed bets on inference-specialized silicon. The signal is clear: the AI chip competition is shifting from "whose GPU is faster" to "whose inference stack is more efficient."</p>
+<p>But Taalas's technical approach differs fundamentally from Groq, Cerebras, and even mainstream GPUs. Understanding this difference is essential to judging what AMD actually bought.</p>
+<h2 id="article-section-2">I. Taalas's Approach: Etching Models Into Silicon</h2>
+<h3 id="article-section-3">1.1 Core Concept: The Hardcore Model</h3>
+<p>Taalas's design philosophy can be summarized in one line from CEO Ljubisa Bajic:</p>
+<blockquote>
+<p>"The model is The Computer."</p>
+</blockquote>
+<p>Bajic is no stranger to AI chips. He founded Tenstorrent in 2016 (valued at $3.2 billion), pursuing a general-purpose AI chip approach. In 2023, he left to start Taalas, choosing the exact opposite direction — radical specialization. The contrast is itself telling: someone who tried the general-purpose path concluded that specialization is the endgame for inference.</p>
+<p>Traditional AI inference works as follows: model weights reside in HBM, and every computation requires shuttling them across a high-speed bus to the compute cores, then back again. This is the classic von Neumann architecture — memory and compute are separated. When model parameter counts reach tens of billions, the data movement itself becomes the bottleneck. In LLM inference workloads, modern GPUs spend a large fraction of their energy and die area moving data rather than computing (estimates vary widely by architecture and workload, generally 60–90%+).</p>
+<p>Taalas eliminates this movement entirely. Through a mask ROM process, model weights are etched directly into the chip's metal interconnect layers. Weights are no longer "data being read" — they are the physical structure of the chip.</p>
+<p>In implementation, each transistor does not perform arithmetic — it acts as a physical router. The chip pre-computes all possible products for 4-bit quantized values at manufacturing time, physically encoding the results into the silicon interconnect. Transistors simply select the correct pre-computed channel and pass the result to an adder. Bajic's words: "A single transistor can store 4 bits and perform the associated multiply — everything happens in one transistor, and the density is staggering."</p>
+<p>The result: storage and computation are physically unified. No HBM, no advanced packaging, no 3D stacking, no liquid cooling, no high-speed I/O.</p>
+<h3 id="article-section-4">1.2 Chip Architecture: Dual-Domain Design</h3>
+<p>The Taalas chip consists of two functional domains:</p>
+<ul>
+<li><strong>Mask ROM domain (immutable):</strong> Stores etched model weights. Weights are固化 at tapeout time and cannot be modified at runtime. Changing models requires a new tapeout.</li>
+<li><strong>SRAM domain (mutable):</strong> Holds KV cache and LoRA fine-tuning adapters, preserving limited runtime flexibility.</li>
+</ul>
+<p>This means the model's "skeleton" (weights) is part of the silicon, while "dynamic state" (context cache, fine-tuning parameters) remains variable. The runtime boundary:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Mutable?</th>
+<th>Mechanism</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base weights</td>
+<td>No</td>
+<td>Etched in mask ROM</td>
+</tr>
+<tr>
+<td>Model architecture (layers/heads/dimensions)</td>
+<td>No</td>
+<td>Hardwired</td>
+</tr>
+<tr>
+<td>Context window size</td>
+<td>Yes</td>
+<td>SRAM configuration</td>
+</tr>
+<tr>
+<td>LoRA adapters</td>
+<td>Yes</td>
+<td>Loaded in SRAM</td>
+</tr>
+<tr>
+<td>System prompt</td>
+<td>Yes</td>
+<td>Passed as input tokens</td>
+</tr>
+<tr>
+<td>Model version upgrade</td>
+<td>No</td>
+<td>Requires re-tapeout</td>
+</tr>
+</tbody>
+</table></div>
+<p>LoRA support is an important flexibility source — customers can apply lightweight behavioral adaptations (tone, domain knowledge, safety policies) on top of a fixed model without re-taping out. But LoRA cannot change the model's base capability ceiling.</p>
+<h3 id="article-section-5">1.3 HC1 Specifications and Benchmarks</h3>
+<p>Taalas released its first test chip, HC1, in February 2026. Official specifications:</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/amd-taalas-acquisition/en-fig1-amd-taalas-hc1-v2.png" alt="Taalas HC1 board" loading="lazy" decoding="async" width="612" height="408" /><figcaption>Taalas HC1 board</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Parameter</th>
+<th>Value</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Die area</td>
+<td>815 mm² (near reticle limit)</td>
+</tr>
+<tr>
+<td>Transistor count</td>
+<td>53 billion</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>TSMC 6nm</td>
+</tr>
+<tr>
+<td>Server power</td>
+<td>2.5 kW/server</td>
+</tr>
+<tr>
+<td>Model running</td>
+<td>Llama 3.1 8B</td>
+</tr>
+<tr>
+<td>Single-user throughput</td>
+<td>17,000 tokens/sec</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>3-bit + 6-bit mixed</td>
+</tr>
+<tr>
+<td>Configurable items</td>
+<td>Context window size, LoRA fine-tuning</td>
+</tr>
+</tbody>
+</table></div>
+<p>Performance comparison (Llama 3.1 8B, input 1k/1k):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Platform</th>
+<th>tokens/sec/user</th>
+<th>Ratio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Taalas HC1</td>
+<td>~17,000</td>
+<td>Baseline</td>
+</tr>
+<tr>
+<td>Cerebras</td>
+<td>~2,000</td>
+<td>HC1 ≈ 8.5×</td>
+</tr>
+<tr>
+<td>Groq</td>
+<td>~600–800</td>
+<td>HC1 ≈ 20–28×</td>
+</tr>
+<tr>
+<td>NVIDIA B200</td>
+<td>~350</td>
+<td>HC1 ≈ 48×</td>
+</tr>
+<tr>
+<td>NVIDIA H200</td>
+<td>~200</td>
+<td>HC1 ≈ 85×</td>
+</tr>
+</tbody>
+</table></div>
+<p>Note: NVIDIA data from official inference guide (H200) and Taalas internal testing (B200); Groq/SambaNova/Cerebras from Artificial Analysis third-party platform; Taalas data from Taalas labs self-testing. Figures reflect the Taalas announcement timeframe; different configurations and software versions may vary significantly. All performance numbers are vendor-reported with no independent third-party verification.</p>
+<p>Taalas claims HC1 achieves 20× lower build cost and 10× lower power consumption compared to GPU solutions.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/amd-taalas-acquisition/en-fig2-amd-taalas-benchmark-v2.png" alt="HC1 inference performance comparison (Llama 3.1 8B)" loading="lazy" decoding="async" width="2080" height="990" srcset="/media/articles/amd-taalas-acquisition/image.locsic-d4ee18329ec22202-640.webp 640w, /media/articles/amd-taalas-acquisition/image.locsic-d4ee18329ec22202-960.webp 960w, /media/articles/amd-taalas-acquisition/image.locsic-d4ee18329ec22202-1440.webp 1440w, /media/articles/amd-taalas-acquisition/en-fig2-amd-taalas-benchmark-v2.png 2080w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>HC1 inference performance comparison (Llama 3.1 8B)</figcaption></figure>
+<h3 id="article-section-6">1.4 Cost Structure</h3>
+<p>Traditional AI inference chip costs stack up from several expensive components: HBM (40–60% of GPU board cost), CoWoS advanced packaging, 3D stacking, liquid cooling infrastructure, and high-speed transceivers. Taalas eliminates all of these, radically simplifying the cost structure.</p>
+<p>Bajic claims that etching weights into silicon costs 100× less than training a frontier model. This number needs context: an HC1 chip runs exactly one model (Llama 3.1 8B), while a GPU runs any model. The cost comparison is only fair if you need to run that one specific model for long enough to amortize the tapeout cost.</p>
+<p>Taalas states that model updates require "only changing two metal layers." In semiconductor manufacturing, modifying metal layers does not require redoing the front-end transistor process. Mask costs run approximately 10–20% of a full tapeout, with turnaround times of 4–8 weeks. This is much faster than a from-scratch design, but still represents a millions-of-dollars, weeks-long commitment — not something you do casually like a software update.</p>
+<h2 id="article-section-7">II. Model Compatibility: What Can Be Etched Into Silicon</h2>
+<p>This is the critical dimension for evaluating Taalas's feasibility. Taalas claims its Foundry platform can "turn any AI model into custom silicon," but from physical principles and available information, the constraints are clear and multi-dimensional.</p>
+<h3 id="article-section-8">2.1 Architecture Constraints</h3>
+<p>HC1 has validated exactly one architecture: standard Transformer decoder-only. Llama 3.1 8B is the canonical decoder-only Transformer.</p>
+<p>If Taalas's Foundry toolchain is truly general-purpose, it could theoretically support other architectures — but each architecture change requires an entirely new chip design:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Feasibility</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Transformer decoder-only</td>
+<td>Validated</td>
+<td>HC1 proven</td>
+</tr>
+<tr>
+<td>Encoder-decoder (T5-type)</td>
+<td>Theoretically feasible</td>
+<td>More complex compute graph but fixed structure</td>
+</tr>
+<tr>
+<td>MoE Transformer</td>
+<td>Feasible but costly</td>
+<td>All experts must physically exist on silicon</td>
+</tr>
+<tr>
+<td>Mamba / SSM / RWKV</td>
+<td>Requires new design</td>
+<td>Different computation paradigm</td>
+</tr>
+<tr>
+<td>Diffusion models</td>
+<td>Requires new design</td>
+<td>Iterative denoising graph fundamentally different</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The MoE problem is the most critical.</strong> Current trillion-parameter MoE models — Kimi K3 (16 activated out of 896 experts), DeepSeek V4 (activated from 384+1 experts) — activate only 3–5% of all experts per inference. On GPUs, inactive experts reside in HBM and are loaded on demand; sparse activation saves computation. But on a Taalas chip, all experts' weights must be physically etched into the silicon — even though only a small fraction is used per inference. MoE's sparse activation advantage is entirely negated by area cost in fixed silicon. A trillion-parameter MoE model would require far more chips than a dense model of equivalent total parameters.</p>
+<p>Conversely, <strong>dense models are the optimal fit for Taalas</strong> — all parameters participate in every inference, so no silicon area is wasted. The Llama family is dense architecture, which is precisely why Taalas chose it for the first product.</p>
+<h3 id="article-section-9">2.2 Model Size Limits</h3>
+<p>Single-chip parameter capacity is bounded by two physical constraints:</p>
+<ul>
+<li><strong>Reticle limit:</strong> TSMC's reticle limit is approximately 858mm². HC1 is already 815mm² — nearly at the ceiling. A single chip cannot be made larger.</li>
+<li><strong>Quantization precision:</strong> Lower precision means fewer transistors per parameter. HC1 uses 3-bit + 6-bit mixed (averaging ~4 bits/parameter), with 815mm² / 53B transistors hosting 8B parameters. HC2 upgrades to FP4, increasing density with a target of 20B parameters per chip. Precision and density are in direct trade-off: moving to FP8 would roughly double the transistors per parameter, halving the parameter capacity.</li>
+</ul>
+<p><strong>The only way to scale model size is pipeline parallelism</strong> — distributing different transformer layers across multiple chips. Tokens flow through chip 1's N layers, then to chip 2's M layers, and so on. Fifty HC2 chips (20B each) could theoretically serve a trillion-parameter dense model.</p>
+<p>But there is a critical unpublished specification: <strong>inter-chip interconnect bandwidth.</strong> Pipeline parallelism requires passing KV cache and intermediate activations between chips. If interconnect bandwidth is insufficient, it becomes the throughput bottleneck, wasting the time saved by etching weights. Taalas has never disclosed data here — this is the most significant engineering unknown on the path from concept chip to trillion-parameter deployment.</p>
+<h2 id="article-section-10">III. Product Roadmap</h2>
+<p>Based on Taalas's official information:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Timeline</th>
+<th>Product</th>
+<th>Description</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Feb 2026</td>
+<td>HC1 + Llama 3.1 8B</td>
+<td>Concept validation; live chatbot (<a href="http://chatjimmy.ai" target="_blank" rel="noopener noreferrer">chatjimmy.ai</a>) and inference API</td>
+</tr>
+<tr>
+<td>Spring 2026</td>
+<td>HC1 + mid-sized reasoning LLM</td>
+<td>Second model, still on first-generation silicon</td>
+</tr>
+<tr>
+<td>Winter 2026</td>
+<td>HC2 + frontier LLM</td>
+<td>Second-generation silicon, standard FP4 floating-point, higher density</td>
+</tr>
+</tbody>
+</table></div>
+<p>Key upgrade: HC1 uses custom 3-bit + 6-bit mixed precision, which Bajic acknowledges introduces "some quality degradation." HC2 adopts standard 4-bit floating-point (FP4), aligning with industry-standard quantization and potentially resolving the precision issue.</p>
+<p>HC1's choice of Llama 3.1 8B as the launch model was not because it was the strongest model at the time, but because its small size and open-source availability allowed Taalas to harden it "with minimal logistical effort." This confirms HC1's positioning as a technology demonstration — proving that a model can be etched into silicon and run extremely fast.</p>
+<p>Taalas also provides a live demo (<a href="http://chatjimmy.ai" target="_blank" rel="noopener noreferrer">chatjimmy.ai</a>) and an inference API service, letting developers experience 17K tokens/sec latency firsthand. This "let developers use it first" strategy suggests Taalas wants to cultivate an application ecosystem before chips reach mass production.</p>
+<h2 id="article-section-11">IV. Design Philosophy: Three Principles</h2>
+<p>Bajic articulated three design principles in his official article:</p>
+<h3 id="article-section-12">Principle 1: Total Specialization</h3>
+<blockquote>
+<p>"AI inference is the most critical computational workload humanity has ever faced, and the one that stands to gain the most from specialization."</p>
+</blockquote>
+<p>Every model deserves its own optimal silicon. This mirrors the bitcoin mining trajectory: once the algorithm fixed, ASICs entirely displaced GPUs. Taalas bets that AI inference will experience the same "ASIC moment."</p>
+<h3 id="article-section-13">Principle 2: Merging Storage and Computation</h3>
+<blockquote>
+<p>"By unifying storage and compute on a single chip at DRAM-level density, our architecture far surpasses what was previously possible."</p>
+</blockquote>
+<p>Mask ROM achieves DRAM-level storage density without refresh cycles, without HBM stacking, without high-speed I/O interfaces. Weights do not need to be moved because they are the wiring itself.</p>
+<h3 id="article-section-14">Principle 3: Radical Simplification</h3>
+<blockquote>
+<p>"The result is a system that does not depend on difficult or exotic technologies: no HBM, no advanced packaging, no 3D stacking, no liquid cooling, no high-speed I/O."</p>
+</blockquote>
+<p>Engineering simplification drives order-of-magnitude reductions in total system cost. Taalas chips can be manufactured on a mature process (6nm) and operate with standard air cooling, entirely avoiding the most congested links in the AI chip supply chain — HBM capacity, CoWoS packaging, liquid cooling infrastructure. This is not only a cost advantage but a supply chain resilience advantage.</p>
+<h2 id="article-section-15">V. AMD's Integration Strategy</h2>
+<p>AMD's official press release rewards close reading:</p>
+<blockquote>
+<p>"Taalas' technology will complement AMD's full-stack AI platform, including AMD Helios rackscale solutions, AMD Instinct GPUs, AMD EPYC CPUs, AMD ROCm software."</p>
+</blockquote>
+<p>The key word is <strong>complement</strong>, not replace. AMD does not intend to swap out Instinct GPUs for Taalas — it is adding an entirely new accelerator type to the Helios rack.</p>
+<h3 id="article-section-16">5.1 PD Disaggregation: Two Horses Already in the Race</h3>
+<p>Prefill-Decode disaggregation is a major inference optimization trend: the Prefill phase processes the entire input sequence in one parallel pass (compute-bound), while the Decode phase generates tokens one at a time autoregressively (memory-bandwidth-bound). Mainstream frameworks — vLLM, TensorRT-LLM, SGLang — all natively support PD disaggregation.</p>
+<p>AMD <strong>already has a public partner</strong> in this space: on July 22, 2026, at Advancing AI 2026, AMD announced a推理 partnership with Cerebras — Helios racks handle Prefill, Cerebras WSE handles Decode. Cerebras stores weights in on-chip SRAM, offering faster decode than HBM-based solutions while still allowing model switching.</p>
+<p>Taalas's role must be understood against this existing Cerebras partnership. The two are not simple substitutes — they target different points on the efficiency-flexibility spectrum:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Cerebras WSE</th>
+<th>Taalas MSIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Weight storage</td>
+<td>On-chip SRAM (reloadable)</td>
+<td>Mask ROM (fixed)</td>
+</tr>
+<tr>
+<td>Model switching</td>
+<td>Supported</td>
+<td>Not supported</td>
+</tr>
+<tr>
+<td>Single-model efficiency</td>
+<td>High</td>
+<td>Extremely high</td>
+</tr>
+<tr>
+<td>Target use case</td>
+<td>Flexible model switching</td>
+<td>Ultra-large-scale fixed deployment</td>
+</tr>
+<tr>
+<td>Supply chain</td>
+<td>Wafer-scale chip (hard to manufacture)</td>
+<td>Standard process (simple to manufacture)</td>
+</tr>
+</tbody>
+</table></div>
+<p>Likely positioning: Cerebras for scenarios requiring moderate model-switching frequency (e.g., CSP multi-tenant inference), Taalas for single-model ultra-large-scale deployment (e.g., Meta's Llama inference infrastructure). AMD is hedging across both paths to cover a wider customer spectrum.</p>
+<h3 id="article-section-17">5.2 Tick-Tock Deployment Model</h3>
+<p>Another possible integration pattern: customers first deploy and validate a model on Instinct GPUs, then commit to a Taalas hardened version once confirmed. GPUs handle "flexible validation"; Taalas handles "efficient production."</p>
+<p>This model reduces customer fear of model lock-in. You are not betting on whether a chip can run your model — you validate on general-purpose GPUs first, then decide whether to invest in custom silicon. Taalas claims a two-month turnaround from receiving a model to hardware realization, making a tick-tock rhythm commercially viable.</p>
+<h3 id="article-section-18">5.3 Rack-Level Differentiation</h3>
+<p>AMD's acquisition puzzle from 2024 onward is closing:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Acquisition</th>
+<th>Date</th>
+<th>Amount</th>
+<th>Strategic role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Silo AI</td>
+<td>Aug 2024</td>
+<td>$665M</td>
+<td>Model development and adaptation</td>
+</tr>
+<tr>
+<td>ZT Systems</td>
+<td>Aug 2024</td>
+<td>$4.9B</td>
+<td>Rack-level system integration</td>
+</tr>
+<tr>
+<td>MK1</td>
+<td>Nov 2025</td>
+<td>Undisclosed</td>
+<td>Inference software stack</td>
+</tr>
+<tr>
+<td>Taalas</td>
+<td>Aug 2026</td>
+<td>Undisclosed</td>
+<td>Inference-specialized silicon</td>
+</tr>
+</tbody>
+</table></div>
+<p>Over two years and four acquisitions, AMD has assembled a complete heterogeneous inference stack: from model adaptation to rack integration to inference software to specialized silicon.</p>
+<p>NVIDIA's strategy: GPU + NVLink + InfiniBand for full-stack lock-in. AMD's strategy: EPYC CPU + Instinct GPU + Cerebras WSE + Taalas accelerator + ROCm software, delivering heterogeneous inference within the Helios rack.</p>
+<p>Lisa Su said at Advancing AI in July 2026: "I firmly believe there is no one-size-fits-all solution in silicon." This is becoming AMD's product philosophy.</p>
+<h2 id="article-section-19">VI. Key Risks</h2>
+<h3 id="article-section-20">6.1 Model Fixation vs. Iteration Speed</h3>
+<p>Taalas's biggest constraint: model weights are fixed in silicon. Changing models requires re-tapeout. Even modifying metal layers is a weeks-long, millions-of-dollars commitment (see §1.4).</p>
+<p>The prerequisite is clear: <strong>models must be sufficiently stable.</strong> Specifically, Taalas's approach naturally filters its addressable models — large-scale dense Transformers are the best fit. MoE models suffer because all experts must physically exist on silicon, eliminating the area efficiency advantage of sparse activation (see §2.1).</p>
+<p>If frontier model architectures undergo fundamental changes every few months — Transformer to Mamba/SSM, dense to MoE — then silicon fixation can never catch up with model evolution.</p>
+<h3 id="article-section-21">6.2 The Quantization Ceiling</h3>
+<p>HC1 uses 3-bit + 6-bit mixed precision, which Bajic acknowledges introduces "quality degradation." HC2's upgrade to standard FP4 will help, but whether 4-bit is sufficient for complex reasoning, long chain-of-thought, and code generation remains an open question.</p>
+<p>Google, NVIDIA, and AMD's own GPU inference are all standardizing on FP4, but mainstream production environments still treat FP8/INT8 as the precision floor. If certain workloads genuinely require FP8 or higher, Taalas loses competitiveness there — and increasing precision means more transistors per parameter, reducing the parameter capacity per chip.</p>
+<h3 id="article-section-22">6.3 Scaling Engineering Challenges</h3>
+<p>A 24-person team spending $30 million to produce the HC1 concept chip is a remarkable achievement, but the gap between concept chip and mass-production product is enormous:</p>
+<ul>
+<li>HC1 only runs Llama 3.1 8B (8 billion parameters), while current frontier models are in the hundreds of billions to trillion-parameter range</li>
+<li>Multi-chip pipeline parallelism interconnect is undisclosed — the most critical engineering unknown for trillion-parameter deployment (see §2.2)</li>
+<li>Batch size support is unknown — 17K tokens/sec is a single-user figure; multi-user concurrent throughput is unpublished</li>
+<li>No independent third-party benchmark verification exists</li>
+</ul>
+<h3 id="article-section-23">6.4 Customer Profile Constraints</h3>
+<p>Taalas's approach naturally filters its customer base:</p>
+<ul>
+<li><strong>Suitable:</strong> Large model companies' flagship dense model hardened versions, CSP high-frequency standardized API calls, national-scale AI infrastructure</li>
+<li><strong>Unsuitable:</strong> Service providers needing frequent model switching, research institutions, multi-tenant model platforms, model services using MoE architectures</li>
+</ul>
+<p>The market ceiling depends on "how many customers are willing to pay for single-model extreme inference efficiency."</p>
+<h2 id="article-section-24">VII. Competitive Landscape</h2>
+<h3 id="article-section-25">7.1 The Inference Accelerator Spectrum</h3>
+<p>Current inference accelerators arrayed on the flexibility-efficiency axis:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Approach</th>
+<th>Flexibility</th>
+<th>Efficiency</th>
+<th>Weight storage</th>
+<th>Example</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General-purpose GPU</td>
+<td>Highest</td>
+<td>Lowest</td>
+<td>HBM</td>
+<td>NVIDIA H100/B200</td>
+</tr>
+<tr>
+<td>Dataflow architecture</td>
+<td>Medium</td>
+<td>Medium-high</td>
+<td>SRAM</td>
+<td>Groq LPU, Cerebras WSE</td>
+</tr>
+<tr>
+<td>Programmable ASIC</td>
+<td>Low</td>
+<td>High</td>
+<td>HBM/DRAM</td>
+<td>Google TPU</td>
+</tr>
+<tr>
+<td>Model-fixed ASIC</td>
+<td>Lowest</td>
+<td>Highest</td>
+<td>Mask ROM</td>
+<td>Taalas MSIC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Groq and Cerebras store weights in SRAM — far faster than GPU's HBM, but still requiring on-chip data movement. Taalas physically etches weights into silicon, eliminating movement entirely — higher theoretical efficiency ceiling, but each chip runs exactly one model.</p>
+<p>Notably, Groq and Cerebras are now absorbed into NVIDIA and AMD's respective inference product lines. The inference chip competition is shifting from "startups vs. GPU giants" to "NVIDIA ecosystem vs. AMD ecosystem."</p>
+<h3 id="article-section-26">7.2 NVIDIA vs. AMD: Diverging Inference Strategies</h3>
+<p>NVIDIA's acquisition of Groq (~$20 billion, structured as non-exclusive technology licensing + team absorption) added dataflow architecture capability — Groq chips can still run different models by reloading weights. AMD partnered with Cerebras for SRAM-based efficient decode capability, then acquired Taalas for model-fixation capability — each chip runs one model, but an order of magnitude more efficient.</p>
+<p>Three paths, three bets:</p>
+<ul>
+<li>NVIDIA bets customers need "flexible enough high-efficiency inference" → Groq path, widest coverage</li>
+<li>AMD-Cerebras bets customers need "switchable high-efficiency decode" → SRAM path, middle ground</li>
+<li>AMD-Taalas bets some customers need "inflexible but extreme-efficiency inference" → fixation path, specialized scenarios</li>
+</ul>
+<p>The three are not mutually exclusive. If models converge, Taalas's approach gains unique competitiveness in large-scale fixed deployment. If models keep iterating rapidly, flexible approaches remain safer.</p>
+<h2 id="article-section-27">VIII. Assessment</h2>
+<h3 id="article-section-28">8.1 Short Term (12–18 months)</h3>
+<p>Taalas technology is unlikely to ship as a standalone product. More probable directions:</p>
+<ul>
+<li>AMD positions Taalas as an optional decode acceleration module within Helios racks, offered alongside the Cerebras solution</li>
+<li>Prioritize ROCm software stack adaptation so Taalas chips can be scheduled by inference frameworks</li>
+<li>HC2 mass production timeline (officially "winter") may shift due to acquisition integration</li>
+<li>First customer engagements likely with existing Helios-deployed Tier-1 customers</li>
+</ul>
+<h3 id="article-section-29">8.2 Medium Term (2–3 years)</h3>
+<p>If HC2 delivers on "FP4 + higher density," AMD can offer a全新的 procurement option: <strong>semi-custom inference racks.</strong> Customers select a model; AMD + Taalas etch it into chips integrated into Helios racks, delivering inference at far lower TCO than pure-GPU solutions.</p>
+<p>This business model resembles Google's TPU — custom chips for specific models — but offered to external customers. The key prerequisite: the target model must be dense architecture and sufficiently stable. If MoE becomes the dominant frontier model architecture (as Kimi K3 and DeepSeek V4 already demonstrate), Taalas's appeal diminishes — unless Taalas finds a way to efficiently support MoE sparse activation on fixed silicon.</p>
+<h3 id="article-section-30">8.3 The Deeper Signal</h3>
+<p>This acquisition reflects a core trend: <strong>the AI chip industry is bifurcating into two independent technology stacks — training and inference.</strong></p>
+<p>Training market: GPUs remain the only choice because training requires continuously updating weights. NVIDIA's CUDA ecosystem moat is nearly insurmountable on this side.</p>
+<p>Inference market: Multiple technology paths are competing in parallel — GPUs (general-purpose), dataflow LPU (semi-specialized), TPUs (programmable ASICs), MSICs (model-fixed). Each finds its position in a different latency-cost-flexibility triangle.</p>
+<p>AMD is not buying a chip — it is buying a fundamentally new inference paradigm. Whether this paradigm holds depends on two judgments:</p>
+<ol>
+<li><strong>Will frontier models become stable enough at some point that fixing them in silicon is a reasonable investment?</strong></li>
+<li><strong>Will dense architecture remain the dominant deployment form, or will MoE's sparse activation become the absolute mainstream?</strong></li>
+</ol>
+<p>Taalas's team clearly believes the answer is yes. AMD's acquisition is a vote of confidence. NVIDIA's $20 billion Groq deal is a more moderate version of the same bet.</p>
+<p>If models are indeed converging — and dense architecture remains important for mainstream inference — then Taalas represents not an edge experiment, but one of the endgame forms of inference infrastructure.</p>
+<hr />
+<p><em>Sources: Taalas official website (<a href="http://taalas.com" target="_blank" rel="noopener noreferrer">taalas.com</a>), AMD Newsroom (<a href="http://newsroom.amd.com" target="_blank" rel="noopener noreferrer">newsroom.amd.com</a>), Artificial Analysis platform, The Next Platform. All performance figures are vendor-reported with no independent third-party verification. Not investment advice. Data as of August 7, 2026.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/amd-taalas-acquisition/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/amd-taalas-acquisition/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The Model Is the Computer: Why AMD Bought Taalas&quot;, Locsic, 2026-08-07, https://locsic.com/thinking/amd-taalas-acquisition/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The Model Is the Computer: Why AMD Bought Taalas&quot;, Locsic, 2026-08-07, https://locsic.com/thinking/amd-taalas-acquisition/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/cpu-comes-back-agent-inference/">
+                <span class="related-card-meta"><time datetime="2026-05-28">2026-05-28</time><span>18 min read</span></span>
+                <strong>The CPU Is Back: How Agentic AI Is Rewriting the Server Processor Landscape</strong>
+                <em>Three things happened almost simultaneously in May 2026. AMD&#039;s Venice entered volume production on TSMC&#039;s 2nm node, becoming the world&#039;s first 2nm HPC processor. NVIDIA&#039;s Vera CPU shipped its first units to OpenAI and Anthropic — 88 custom Arm cores with benchmark numbers reviewers called &quot;unprecedented.&quot; And Intel disclosed that CPU-to-GPU ratios in AI clusters are shifting from 1:8 toward 1:4, even 1:1. Meanwhile, Citi projected the server CPU market would hit $132 billion by 2030, with a new category — &quot;Agentic CPUs&quot; — growing at a 185% CAGR. For three years, all eyes were on GPUs. CPUs in AI servers were just there to feed the GPUs. Now, the CPU is going from afterthought to bottleneck.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/groq3-lpx-full-production/">
+                <span class="related-card-meta"><time datetime="2026-08-25">2026-08-25</time><span>35 min read</span></span>
+                <strong>From Solo Bet to Consensus: Groq 3 LPX Full Production and Low-Latency Inference&#039;s Eight Months</strong>
+                <em>Eight months ago, folding an inference-chip company into its platform was NVIDIA&#039;s solo bet; eight months later it became six companies&#039; default architecture. This piece grades three production-day numbers, maps four dependencies between production and availability, settles a ledger against our May predictions, and examines the SRAM-vs-HBM bet.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 min read</span></span>
+                <strong>KV Cache as Infrastructure: When the Cache Layer Decouples from the Inference Engine</strong>
+                <em>Reasoning system design from workload physics. Six cluster challenges, post-CXL hardware reasoning, AFD bandwidth economics, KV Memory Node architecture.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/meta-muse-code-runtime/"><span>Newer</span><strong>When Agents Learn to Remember: Meta Muse Code&#039;s Runtime Philosophy</strong></a><a href="/thinking/k3-vs-dsv4-architecture-divergence/"><span>Older</span><strong>Two Paths: Kimi K3 vs DeepSeek V4 Architecture Divergence</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">chips</span><span class="tag">AMD</span><span class="tag">inference</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Introduction</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. Taalas&#039;s Approach: Etching Models Into Silicon</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 Core Concept: The Hardcore Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Chip Architecture: Dual-Domain Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.3 HC1 Specifications and Benchmarks</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>1.4 Cost Structure</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>II. Model Compatibility: What Can Be Etched Into Silicon</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.1 Architecture Constraints</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.2 Model Size Limits</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>III. Product Roadmap</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>IV. Design Philosophy: Three Principles</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Principle 1: Total Specialization</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Principle 2: Merging Storage and Computation</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Principle 3: Radical Simplification</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>V. AMD&#039;s Integration Strategy</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>5.1 PD Disaggregation: Two Horses Already in the Race</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>5.2 Tick-Tock Deployment Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>5.3 Rack-Level Differentiation</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>VI. Key Risks</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>6.1 Model Fixation vs. Iteration Speed</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>6.2 The Quantization Ceiling</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>6.3 Scaling Engineering Challenges</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>6.4 Customer Profile Constraints</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>VII. Competitive Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>7.1 The Inference Accelerator Spectrum</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>7.2 NVIDIA vs. AMD: Diverging Inference Strategies</span></a><a class="detail-toc-link depth-h2" href="#article-section-27" data-detail-toc-link="article-section-27"><span>VIII. Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>8.1 Short Term (12–18 months)</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>8.2 Medium Term (2–3 years)</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>8.3 The Deeper Signal</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-07</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

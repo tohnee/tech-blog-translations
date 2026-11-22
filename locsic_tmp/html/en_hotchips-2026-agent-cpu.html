@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026 — Locsic</title>
+  <meta name="description" content="Six Hot Chips 2026 CPU talks distilled into four questions: the serial bottleneck (Vera&#039;s wide front end vs IBM&#039;s 5.7GHz), the memory power budget…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026 — Locsic" />
+  <meta property="og:description" content="Six Hot Chips 2026 CPU talks distilled into four questions: the serial bottleneck (Vera&#039;s wide front end vs IBM&#039;s 5.7GHz), the memory power budget…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/hotchips-2026-agent-cpu/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig1-four-questions.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta property="article:tag" content="Memory" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026 — Locsic" />
+  <meta name="twitter:description" content="Six Hot Chips 2026 CPU talks distilled into four questions: the serial bottleneck (Vera&#039;s wide front end vs IBM&#039;s 5.7GHz), the memory power budget…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig1-four-questions.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/hotchips-2026-agent-cpu/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hotchips-2026-agent-cpu/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hotchips-2026-agent-cpu/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hotchips-2026-agent-cpu/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/hotchips-2026-agent-cpu/"},"headline":"Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026","description":"Six Hot Chips 2026 CPU talks distilled into four questions: the serial bottleneck (Vera's wide front end vs IBM's 5.7GHz), the memory power budget…","image":["https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig1-four-questions.png","https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig2-memory-budget.png","https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig3-packaging-routes.png","https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig4-delivery-spectrum-v2.png","https://locsic.com/media/articles/hotchips-2026-agent-cpu/en-fig5-spec-sheet-v2.png"],"inLanguage":"en","keywords":"AI 基础设施, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter, Memory","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/hotchips-2026-agent-cpu/","datePublished":"2026-08-30T07:36:12.660Z","dateModified":"2026-08-30T07:36:12.660Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026","item":"https://locsic.com/thinking/hotchips-2026-agent-cpu/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/hotchips-2026-agent-cpu/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hotchips-2026-agent-cpu/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hotchips-2026-agent-cpu/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026</h1>
+        <p class="detail-summary js-detail-summary">Six Hot Chips 2026 CPU talks distilled into four questions: the serial bottleneck (Vera&#039;s wide front end vs IBM&#039;s 5.7GHz), the memory power budget (SOCAMM2&#039;s 30-40W full load vs 100W-class RDIMM), three packaging routes (the economics of advanced-node area), and ecosystem delivery (Arm&#039;s reference systems, IBM&#039;s native dual-ISA core, Fujitsu&#039;s pivot to general-purpose). Three judgments with verification points; the series&#039; four directions complete.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-30</span><span>Thinking</span><span>30 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="6e58d604912e3068aa32b4a49cc396c6011d52c45c836d5322be217105945a66"><h2 id="article-section-1">Intro</h2>
+<p>The first bottleneck of agent workflows has landed on the CPU. Every stretch of model output passes through a serial chain: Python interpretation, sandbox scheduling, tool calls, multi-turn control flow, where each step's output is the next step's input. However abundant GPU capacity is, it still waits for the CPU to prepare the next round of prompts — the fleet's effective compute (duty cycle) sits on that chain. NVIDIA's official workload decomposition says it plainly: orchestration lands on the CPU, memory spans CPU, DPU, CUDA, LLM, and network, and security lands on CPU and DPU.</p>
+<p>The overview piece set up four directions, and the CPU orchestration layer is the only one not yet covered. This year's six CPU talks gave the answers directly: five server CPUs answering one question, what the server control plane should look like in the inference era. Those answers are already highly market-driven: the pitch has shifted from clock frequency to cores per rack, bandwidth per core, and deployment cost. The sixth chip, Wildcat Lake, is an entry-level client SoC answering a different question (cost democratization, detailed in the Intel piece).</p>
+<p>Pull the five answers apart and you get four questions: serial, power, area, and ecosystem. How to solve the serial bottleneck, how to allocate memory power, how to spend advanced-node area, and how to break the ecosystem barrier; the four questions each stand as a chapter and interlock.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-agent-cpu/en-fig1-four-questions.png" alt="Agent workload traits mapped to four questions, five server CPUs placed, Wildcat contrasted on another question" loading="lazy" decoding="async" width="2550" height="1945" srcset="/media/articles/hotchips-2026-agent-cpu/image.locsic-741d0be588d65790-640.webp 640w, /media/articles/hotchips-2026-agent-cpu/image.locsic-741d0be588d65790-960.webp 960w, /media/articles/hotchips-2026-agent-cpu/image.locsic-741d0be588d65790-1440.webp 1440w, /media/articles/hotchips-2026-agent-cpu/en-fig1-four-questions.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Agent workload traits mapped to four questions, five server CPUs placed, Wildcat contrasted on another question</figcaption></figure>
+<h2 id="article-section-2">One. The Serial Bottleneck: Two Ways to Rebuild the Front End for Agents</h2>
+<p>Agent workloads squeeze CPU microarchitecture from three sides. Interpreted execution is control-flow-dense, with high branch density and irregular targets; tool calls and graph retrieval bring pointer chasing and sparse traversal, and once cache hit rates fall, the pipeline starts waiting for data; multi-tenant sandboxes add an isolation requirement on top. Against such workloads the answers split into two routes: widen the front end, or raise the clock.</p>
+<p>Vera is the complete answer on the wide route, and the only CPU that says out loud it was designed for agents. It has 88 self-designed Olympus cores (Armv9.2, not the stock Neoverse) and 176 threads (SMT-X). At the microarchitecture level, the 10-wide physical decode front end swallows the control-flow-dense instruction stream; the homegrown neural branch predictor calls the branches right amid the irregular jumps; the graph prefetcher watches array-indirection access patterns and moves graph nodes into the cache ahead of time — graph traversal and pointer chasing are precisely the memory accesses that hurt pipelines most in agent workloads. Each core also carries six 128-bit SVE2 vector pipelines (with dual crypto units), supporting FP8. For microarchitecture numbers we accept only two kinds of sourcing: the July whitepaper, and what Hot Chips itself disclosed (the latter amounts to two or three items, one being the SPEC 2017 comparison for Spatial SMT).</p>
+<p>Spatial SMT is the most distinctive design in this CPU. Conventional SMT has two threads dynamically contending for the same front end and issue queues; multi-tenant agent sandboxes become noisy neighbors, and tail latency wobbles. As an analogy: conventional SMT is two families sharing one kitchen and bathroom; Spatial SMT walls it off, each with its own set. In single-thread mode, all resources go to one thread for peak single-core performance; in dual-thread mode, the decode front end, issue queues, and execution units are physically partitioned, each thread with its own path. The other half of isolation is security: Vera is the industry's first confidential-computing CPU to enable TDISP for coherent devices (official claim), with the hardware trust boundary extending from the CPU to GPUs on NVLink. Wherever the orchestration layer extends, the security boundary follows.</p>
+<p>NVIDIA's scorecard: "agentic tasks" complete 1.8x faster with 2x the efficiency versus traditional x86; in the SPEC CPU 2026 official proxy estimate, 2P scores 925 against 898 for AMD Turin. These are marketing figures; independent verification is still pending.</p>
+<p>IBM takes the other route: frequency. It pushes the base clock above 5.7GHz on 2nm (a GAA-class node), with SMT-2. Wide bodies trade area for instructions per cycle, high clocks trade per-cycle work for cycles per second. The two routes point to one judgment: the serial chain is once again the server CPU's first constraint.</p>
+<h2 id="article-section-3">Two. The Memory Power Budget: Power Moves from Memory to Compute</h2>
+<p>In Vera's memory design, what matters more than capacity and bandwidth is power. Eight SOCAMM2 modules running LPDDR5X-9600 deliver 1.2TB/s of aggregate bandwidth and up to 1.5TB per socket, at a full-load memory power of just 30-40W (as quoted at Hot Chips); a conventional RDIMM array typically exceeds 100W by comparison. Rack power is a hard budget, and saved power does not sit idle; the GPUs take it directly. The socketed, field-replaceable design closes the remaining operations gap: LPDDR efficiency and server-memory maintainability are finally attainable together, and the single-point scrap risk of board-mounted soldering is eliminated.</p>
+<p>Arm's answer is latency. Twelve channels of DDR5-8800 deliver a total of 845GB/s of aggregate bandwidth (844.8 exact), with loaded end-to-end access latency held under 100ns, backed by a fully out-of-order memory scheduling engine and anti-starvation mechanisms. The 6GB/s per core is the 136-core SKU number; the 64-core SKU trades core count for bandwidth density, reaching 13GB/s per core.</p>
+<p>Intel's Diamond Rapids offers a fourth approach: push the conventional route to its limit. With 16 memory channels, it stacks bandwidth and capacity to the scale rack orchestration demands. Vera left this route to save power; Intel stayed on it for bandwidth: the two choices run in opposite directions (the deployment details of Diamond Rapids are in the Intel piece).</p>
+<p>IBM moves this constraint outside the CPU domain. 96GB of HBM3e at roughly 4TB/s sits directly attached to the second-generation AI inference accelerator chipset, with model weights resident on the accelerator — officially, roughly 20x the bandwidth of the current generation's LPDDR5 route. Those figures belong to the accelerator chipset, not with the Z processor's own memory; the processor side keeps its own high-bandwidth cache hierarchy: 36MB of private L2 per core, 432MB of virtual L3, 3.5GB of virtual L4. Transaction data turns inside the cache hierarchy while model weights sit in in-package HBM: two domains, each independent.</p>
+<p>The memory subsystem's competitive dimension has therefore changed: no longer peak bandwidth, but bandwidth per watt. The memory-wall direction from the overview reaches this point on the CPU side.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-agent-cpu/en-fig2-memory-budget.png" alt="SOCAMM2, 12-channel DDR5, and in-package HBM3e compared on bandwidth and loaded power, AGI's sub-100ns loaded latency annotated" loading="lazy" decoding="async" width="2550" height="1485" srcset="/media/articles/hotchips-2026-agent-cpu/image.locsic-4f0bc2fd968ece46-640.webp 640w, /media/articles/hotchips-2026-agent-cpu/image.locsic-4f0bc2fd968ece46-960.webp 960w, /media/articles/hotchips-2026-agent-cpu/image.locsic-4f0bc2fd968ece46-1440.webp 1440w, /media/articles/hotchips-2026-agent-cpu/en-fig2-memory-budget.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>SOCAMM2, 12-channel DDR5, and in-package HBM3e compared on bandwidth and loaded power, AGI's sub-100ns loaded latency annotated</figcaption></figure>
+<h2 id="article-section-4">Three. Packaging: Three Ways to Spend Advanced-Node Area</h2>
+<p>The physical constraints on packaging are clear: SRAM and analog I/O scaling gains have stalled at advanced nodes, and reticle area is capped. Every square millimeter of advanced process is budget, and three companies spend it three ways.</p>
+<p>MONAKA does this math in public. The 2nm compute chiplets are held under 30% of total silicon area (official figure), the bulk LLC is carved out entirely onto 5nm SRAM base dies, and Cu-Cu hybrid bonding stacks them in 3D. The structure: four 36-core compute chiplets bonded onto four SRAM base dies, plus one I/O die on a silicon interposer. Tucked into the layout is a detail worth noting: LDOs, the analog circuits that scale worst at 2nm, sit in the SRAM base die directly beneath the floating-point units, keeping per-core DVFS supply paths extremely short. MONAKA offers two SKUs: a 350W air-cooled version at a 2.1GHz base clock and a 500W liquid-cooled version at 2.9GHz; the air version is the deployment-cost option for existing machine rooms.</p>
+<p>Arm's AGI is the counter-example that doesn't layer. Both N3P chiplets are all advanced node, no process split, with yield risk absorbed by redundant cores (140 cores in hardware, 4 held back, 136 delivered; the yield design is in the Intel piece). The inter-chiplet link is deliberately generous: a UCIe 16x16 macro array running at 32GT/s, 2TB/s aggregate, intentionally above local memory bandwidth (845GB/s), letting the dual chiplets deliver near-monolithic NUMA performance. Flattening cross-die overhead with interconnect above local bandwidth; over-provisioning is itself the design language.</p>
+<p>Vera takes the third route: a monolithic compute die with no compute-chiplet split (the full package is six dies on an interposer; so far only one outlet has recorded this detail).</p>
+<p>Intel's two parts cover the other two routes. Diamond Rapids pushes the 3D route onto the server mainline: Foveros Direct 3D direct bonding lifts per-unit-area die-to-die bandwidth an order of magnitude above conventional bumps, with compute dies and cache/IO dies each built on the fitting process, then vertically composed into 256 cores and 1.28GB of LLC; loading the LLC into a mature-process base tile is precisely the Intel edition of the layered route. Wildcat Lake covers the low-cost end: UCIe organic substrate into clients, the open interconnect serving both high-bandwidth advanced packaging and cost-sensitive traditional substrates, with an entry-level 2P+4E configuration (NPU 17 TOPS, official claim) aimed at a different need. The full details of both are in the Intel piece.</p>
+<p>All three routes face the same physical constraint and diverge on cost-versus-scale trade-offs. AGI shows the price of not layering: every square millimeter pays advanced-node rates.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-agent-cpu/en-fig3-packaging-routes.png" alt="Monolithic, 3D hybrid bonding, and 2.5D UCIe cross-sections, with MONAKA's area split and AGI's all-advanced-node counter-example" loading="lazy" decoding="async" width="2550" height="1670" srcset="/media/articles/hotchips-2026-agent-cpu/image.locsic-2e9cfb6e2993c36a-640.webp 640w, /media/articles/hotchips-2026-agent-cpu/image.locsic-2e9cfb6e2993c36a-960.webp 960w, /media/articles/hotchips-2026-agent-cpu/image.locsic-2e9cfb6e2993c36a-1440.webp 1440w, /media/articles/hotchips-2026-agent-cpu/en-fig3-packaging-routes.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Monolithic, 3D hybrid bonding, and 2.5D UCIe cross-sections, with MONAKA's area split and AGI's all-advanced-node counter-example</figcaption></figure>
+<h2 id="article-section-5">Four. Delivery and the Ecosystem Wall: From Selling Chips to Selling Reference Systems</h2>
+<p>For the first time, Arm builds its own whole-machine chip, and the delivery form changes with it: from selling IP licenses to delivering a reference system validated on N3P and UCIe packaging. The SKU sheet is itself a market judgment: 136 cores for performance, 128 for TCO, 64 for maximum bandwidth at 13GB/s per core, one design covering three market segments. "Arm AGI, 136 cores at 3.7GHz," a widely circulated reading, we checked against Arm's official SKU sheet: it splices two SKUs. The 136-core SKU tops out at 3.5GHz, and 3.7GHz belongs to the 64-core SKU. On the ecosystem side, Meta is the lead partner, and Arm management disclosed demand above $2 billion (FY27-28 basis); the official rack reference is 8,160 cores in a 36kW rack, in both 1U dual-node and 2U dual-socket chassis.</p>
+<p>The most thorough form of ecosystem breakthrough appears at IBM. A single physical core natively executes two instruction sets, with z/Architecture and AArch64 running concurrently, not big.LITTLE and not software translation. The ARM XML specification is automatically synthesized into decode logic, with 2,792 AArch64 instructions and the 239-system-register mapping executed natively in hardware (the 239 figure has appeared in only one outlet's account), and thread-level ISA switching completes in nanoseconds. There is direct evidence of engineering continuity: the branch prediction unit is reused wholesale from Telum II. So CICS and DB2 transaction code that has run on z/OS for decades, and cloud-native Arm containers, can execute in the same physical core, sharing the same 36MB of L2 — keeping the Z assets or entering the Arm ecosystem, that either/or choice has been canceled by hardware. The AI accelerator chipset (16+1 redundant, FP4/MXFP4, up to 4x the TOPS of the previous generation) opens to the Arm ecosystem as a Linux platform device, with latency close to native Z.</p>
+<p>Fujitsu's approach is contraction. A64FX's 512-bit special-purpose SVE converges to the general 256-bit SVE2 route, and the supercomputer special becomes an enterprise generalist. Official software-stack estimates: PyTorch, oneDNN, and OpenBLAS gain 1.2 to 3x; vLLM, llama.cpp, and OpenVINO gain 2 to 3x; Milvus and PostgreSQL get near-memory optimization; the CCA sovereignty platform shapes confidential computing into what the European market needs. The follow-on roadmap is already announced: Monaka-X points to FugakuNEXT, on a 1.4nm process, built by Rapidus in Japan, adding SME2, and connecting to NVIDIA GPUs via NVLink Fusion.</p>
+<p>Vera's name is absent from the delivery list. The absence itself explains its position: its ecosystem comes directly from the NVIDIA system stack; it faces no ecosystem wall, so no breakthrough is needed.</p>
+<p>ISA fusion, delivery upgrade, special-to-general: the three forms of breakthrough share exactly one thing, moving software-ecosystem migration cost off the user's side.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-agent-cpu/en-fig4-delivery-spectrum-v2.png" alt="The delivery-mode spectrum from IP licensing to reference systems, three players placed" loading="lazy" decoding="async" width="2550" height="1608" srcset="/media/articles/hotchips-2026-agent-cpu/image.locsic-cc4937792c950938-640.webp 640w, /media/articles/hotchips-2026-agent-cpu/image.locsic-cc4937792c950938-960.webp 960w, /media/articles/hotchips-2026-agent-cpu/image.locsic-cc4937792c950938-1440.webp 1440w, /media/articles/hotchips-2026-agent-cpu/en-fig4-delivery-spectrum-v2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>The delivery-mode spectrum from IP licensing to reference systems, three players placed</figcaption></figure>
+<h2 id="article-section-6">Five. Summary and Judgments</h2>
+<p>Five server CPUs face the same agent workload. The serial bottleneck makes them rebuild the front end, the memory power budget makes them re-allocate power, advanced-node area makes them re-price packaging, and the ecosystem barrier makes them redraw delivery boundaries. With this, all four directions from the overview are complete. The key specs and question placements of the six chips are summarized below.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-agent-cpu/en-fig5-spec-sheet-v2.png" alt="Six CPUs at a glance: placements, key specs, and the four-question map" loading="lazy" decoding="async" width="2700" height="1568" srcset="/media/articles/hotchips-2026-agent-cpu/image.locsic-15a884bbe0715427-640.webp 640w, /media/articles/hotchips-2026-agent-cpu/image.locsic-15a884bbe0715427-960.webp 960w, /media/articles/hotchips-2026-agent-cpu/image.locsic-15a884bbe0715427-1440.webp 1440w, /media/articles/hotchips-2026-agent-cpu/en-fig5-spec-sheet-v2.png 2700w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Six CPUs at a glance: placements, key specs, and the four-question map</figcaption></figure>
+<p>Judgment one: agent workloads re-diverge CPU microarchitecture, wide versus fast, but only Vera is designed end to end for agents, from microarchitecture to security boundary; the rest are partial answers. Verification points: Arm AGI's actual deployment announcements and the first shipment figures once Vera CPUs are sold standalone, the same events that verify the Intel piece's triangle judgment; the microarchitecture-specific points are IBM's dual-ISA rollout pace and whether second-generation products continue the divergence.</p>
+<p>Judgment two: the memory power budget transfer will become the design language of AI-factory servers within one to two generations. SOCAMM2 presses full-load memory power to the 30-40W class, and the freed hundred-odd watts flow straight back to compute. Verification point: whether the next-generation Xeon and AGI's follow-on SoC (roadmap committed, no timeline given) follow the LPDDR route.</p>
+<p>Judgment three: packaging layering will move from engineering practice to industry discipline. MONAKA's "advanced-node area under 30%" is the only explicitly stated official figure this year, and Diamond Rapids' 3D stacking walks the same road; AGI's all-advanced-node is the ready counter-example and its own verification point — if its second generation is forced into layering, the discipline holds. Verification point: node-area ratios of chips announced in 2027.</p>
+<p>The four questions are answered, and the CPU is back at the table. What comes next is each vendor's second-generation parts. We will keep watching four things: the AGI deployment announcement, Vera CPU shipment figures, whether IBM's dual ISA reaches the LinuxONE line, and the final specs of Monaka-X and FugakuNEXT (FugakuNEXT slated to run around 2030).</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/hotchips-2026-agent-cpu/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/hotchips-2026-agent-cpu/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026&quot;, Locsic, 2026-08-30, https://locsic.com/thinking/hotchips-2026-agent-cpu/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026&quot;, Locsic, 2026-08-30, https://locsic.com/thinking/hotchips-2026-agent-cpu/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 min read</span></span>
+                <strong>Agent-Written Inference Engines Beat SGLang</strong>
+                <em>An inference engine written by an AI agent out-earned SGLang in a test run by the paper&#039;s authors. Each agent got twelve hours to write an engine from scratch for a 320-billion-parameter model, serve the same replayed coding traffic as SGLang, and be scored by simulated income per GPU-hour. Two of the eleven engines came out ahead, the best earning about forty percent more, and six earned nothing. Neither winner decoded faster than SGLang; the edge came from how requests were queued and admitted. The question the paper set out to answer is how far an agent can take this kind of systems engineering on its own.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/scaleup-network-design-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-07-31">2026-07-31</time><span>66 min read</span></span>
+                <strong>NVLink&#039;s Moat: The Battle for Open Scale-Up Interconnect</strong>
+                <em>In a 72-GPU MoE model, every token-routing all-to-all step waits on the slowest hop. Microsecond latency is catastrophic; sub-microsecond is the cure. As clusters scale from 8 to 8,192 GPUs, the network transforms from a data pipe into a shared-memory backplane. This article dissects why GPUs need interconnects, the seven walls of the Scale-Up plane, the five pillars of memory semantics, NVLink&#039;s decade of decisions, the starting points of five open camps (UALink/SUE/EthLink/Huawei), why technical divergence follows business logic, and how architects decide domain size and TCO.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ai-supply-chain-physical-bottlenecks/">
+                <span class="related-card-meta"><time datetime="2026-08-06">2026-08-06</time><span>40 min read</span></span>
+                <strong>Physical Constraints in the AI Supply Chain: Four Bottlenecks and the Reshaping Landscape</strong>
+                <em>AI investment commitments are not the same as delivered capacity. This analysis separates qualified CoWoS packages, HBM bit supply, energized power and domestic substitution, explaining which measurements reveal a real bottleneck and which comparisons overstate one.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/nvidia-q2fy27-hotchips-verification/"><span>Newer</span><strong>2026Q2 NVIDIA Earnings: From Selling Chips to Selling AI Factories</strong></a><a href="/thinking/hotchips-2026-ai-factory-network/"><span>Older</span><strong>Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Intro</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>One. The Serial Bottleneck: Two Ways to Rebuild the Front End for Agents</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Two. The Memory Power Budget: Power Moves from Memory to Compute</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Three. Packaging: Three Ways to Spend Advanced-Node Area</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Four. Delivery and the Ecosystem Wall: From Selling Chips to Selling Reference Systems</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Five. Summary and Judgments</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-29</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

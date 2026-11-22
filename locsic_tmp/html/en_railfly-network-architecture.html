@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference — Locsic</title>
+  <meta name="description" content="Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference — Locsic" />
+  <meta property="og:description" content="Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/railfly-network-architecture/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="ZCube" />
+  <meta property="article:tag" content="RailFly" />
+  <meta property="article:tag" content="Topology" />
+  <meta property="article:tag" content="DataCenter" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference — Locsic" />
+  <meta name="twitter:description" content="Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/railfly-network-architecture/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/railfly-network-architecture/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/railfly-network-architecture/"},"headline":"RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference","description":"Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement…","image":["https://locsic.com/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig2-zcube-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig3-rail-only-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig4-railfly-v3.png","https://locsic.com/media/articles/railfly-network-architecture/fig5-comparison-v3.png"],"inLanguage":"en","keywords":"AI, Networking, GPU, Inference, ZCube, RailFly, Topology, DataCenter, AI Infrastructure Rebuild, Infrastructure, Supernode, Rubin","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://z.ai/blog/zcube"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/railfly-network-architecture/","datePublished":"2026-05-25T11:27:10.938Z","dateModified":"2026-05-25T22:51:53.106Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference","item":"https://locsic.com/thinking/railfly-network-architecture/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/railfly-network-architecture/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/railfly-network-architecture/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/railfly-network-architecture/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference</h1>
+        <p class="detail-summary js-detail-summary">Using ZCube as a baseline, we analyze the core value and limitations of network topologies for PD disaggregated inference, derive P:D ratios and placement strategies, and propose RailFly — a pragmatic topology family covering mixed training+inference workloads, and its pure-inference evolution PDX-Fabric.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>Thinking</span><span>35 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="f2b84faf3102ef46be8546d5e01a9f15d0ae63ecda1e9be144d371bda730c083"><blockquote>
+<p>As inference replaces training as the primary battlefield for AI infrastructure, GPU cluster network topology needs to be rethought from scratch.</p>
+</blockquote>
+<h2 id="article-section-1">1. Why Network Topology Suddenly Matters</h2>
+<p>As large model clusters evolve from thousands to tens of thousands of GPUs, raw GPU compute is no longer the sole bottleneck. The network links connecting that compute now directly determine a cluster's effective throughput.</p>
+<p>Two landmark events occurred almost simultaneously:</p>
+<ul>
+<li><strong>May 5, 2026</strong>: OpenAI, together with NVIDIA, AMD, Intel, Microsoft, and Broadcom, released the MRC (Multipath Reliable Connection) protocol — solving the network communication bottleneck for ultra-large-scale GPU clusters at the transport protocol layer.</li>
+<li><strong>May 21, 2026</strong>: Zhipu AI, together with Tsinghua University and Yuxun Network, announced the ZCube networking architecture deployed in the GLM-5.1 production cluster — solving the same problem at the topology architecture layer.</li>
+</ul>
+<p>These represent two complementary technical paths: <strong>protocol-layer optimization (MRC) and architecture-layer restructuring (ZCube)</strong>.</p>
+<p>This article uses ZCube as a baseline, analyzes its core value and limitations, derives P:D ratios and placement strategies for PD disaggregated inference, and then proposes <strong>RailFly</strong> — a pragmatic topology family covering mixed training+inference workloads, and its pure-inference evolution <strong>PDX-Fabric</strong>.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig1-roft-clos-v3.png" alt="ROFT/Clos Traditional Topology" loading="lazy" decoding="async" width="2134" height="1242" srcset="/media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-eb9a72b8cfaa8263-1440.webp 1440w, /media/articles/railfly-network-architecture/fig1-roft-clos-v3.png 2134w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ROFT/Clos Traditional Topology</figcaption></figure>
+<h3 id="article-section-2">ROFT's Design Assumptions Are Breaking Down</h3>
+<p>Current mainstream GPU cluster networking is based on ROFT (Rail-Optimized Fat-Tree): GPUs are grouped by rank into rails, with same-rank GPUs connecting to the same switch. DP/PP communication during training completes in 1 hop within a rail. The design assumption is that same-rank GPUs communicate the most, so traffic naturally aligns with rails.</p>
+<p>Prefill-Decode disaggregated inference breaks this assumption. KV Cache is transmitted cross-node from Prefill nodes to Decode nodes, and this traffic exhibits three characteristics:</p>
+<ol>
+<li><strong>Strong source-destination asymmetry:</strong> The KV Cache transfer load across different GPUs can differ by orders of magnitude.</li>
+<li><strong>Dynamic variation:</strong> Which P nodes pair with which D nodes is determined in real-time by the scheduler and is not predictable.</li>
+<li><strong>Burstiness:</strong> Long-context requests generate large KV Cache transfers with high instantaneous bandwidth demands.</li>
+</ol>
+<p>ROFT's rail mapping fails under this traffic pattern — traffic gets concentrated onto a few switches and links, triggering PFC backpressure, creating a structural problem of "abundant total bandwidth, frequent local congestion."</p>
+<h2 id="article-section-3">2. ZCube's Core Value and Limitations</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig2-zcube-v3.png" alt="ZCube Bipartite Graph Topology" loading="lazy" decoding="async" width="2040" height="1600" srcset="/media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-19835d29437a4d3d-1440.webp 1440w, /media/articles/railfly-network-architecture/fig2-zcube-v3.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ZCube Bipartite Graph Topology</figcaption></figure>
+<h3 id="article-section-4">Architecture Design</h3>
+<p>ZCube completely breaks away from Clos hierarchical thinking, restructuring the network around <strong>fully flat bipartite graph interconnection</strong>:</p>
+<ol>
+<li>Eliminate the Spine layer. All switches are divided into odd-numbered and even-numbered groups.</li>
+<li>Each GPU's Port 1 connects to one odd switch, Port 2 connects to one even switch.</li>
+<li>A complete bipartite graph interconnection is formed between the odd and even groups.</li>
+</ol>
+<p>All GPUs in the network are reachable within 2 hops. The routing goal is to have GPU pairs traverse unique/deterministic preferred paths, reducing the local hotspots and PFC backpressure caused by ECMP or static rail mapping.</p>
+<h3 id="article-section-5">Production Validation Data</h3>
+<p>The thousand-GPU production cluster for GLM-5.1 coding inference was migrated from ROFT to ZCube, with GPU hardware, software stack, and application unchanged:</p>
+<ul>
+<li>Switch and optical module CapEx <strong>reduced by ~33%</strong></li>
+<li>Average GPU inference throughput <strong>+15%</strong></li>
+<li>TTFT P99 <strong>reduced by 40.6%</strong></li>
+</ul>
+<p>The original paper also conducted a 32-GPU bandwidth ablation: increasing NIC available bandwidth from 100Gbps to 200Gbps improved throughput by ~19% and reduced TTFT by ~22%. This shows the bottleneck isn't purely GPU compute — it's KV Cache transfer and network hotspots under PD disaggregation that affect effective throughput.</p>
+<p><strong>Network cost-performance rough calculation:</strong> Network hardware cost becomes 0.67×, throughput becomes 1.15×, network hardware/throughput cost ≈ 0.67/1.15 ≈ 0.58, meaning network-layer cost-performance improves by ~70%.</p>
+<h3 id="article-section-6">Three Core Advantages</h3>
+<p><strong>First, it disperses PD traffic's source/destination/scale asymmetry.</strong> The bipartite graph + dual-port single-rail/multi-rail access distributes dynamic P→D KV Cache traffic more evenly than Clos/ROFT.</p>
+<p><strong>Second, deterministic routing eliminates structural congestion.</strong> The topology itself doesn't assume any specific traffic pattern, eliminating topology-induced congestion hotspots at the root.</p>
+<p><strong>Third, gains come from reducing structural congestion, not adding GPUs.</strong> "Effective throughput per unit of network CapEx" improves significantly.</p>
+<h3 id="article-section-7">Four Practical Limitations</h3>
+<p><strong>1. Physical topology restructuring, not a software patch.</strong> The original paper explicitly states that Clos-era cabling, IP addressing, routing policies, and switch configurations cannot be reused directly — they require redesign and automated validation.</p>
+<p><strong>2. It solves "avoidable congestion," not last-hop incast.</strong> When multiple Prefill nodes simultaneously push KV to the same Decode group, you still need scheduling, congestion control, and traffic shaping.</p>
+<p><strong>3. Full bipartite graph imposes high requirements on cabling and port counts.</strong> At larger scales, it increasingly depends on high-radix switches, breakout, automated cabling validation, and topology-aware scheduling.</p>
+<p><strong>4. Training scenarios lose rank locality.</strong> Same-rank GPUs no longer connect to the same switch, so DP/PP communication during training goes from 1 hop to 2 hops.</p>
+<h2 id="article-section-8">3. GLM-5.1's Inference Service Unit and KV Cache Bottleneck</h2>
+<p>Before discussing topology choices, we need to understand where the bottleneck actually is.</p>
+<p>GLM-5.1 official specs: 744B-A40B, available in BF16 and FP8 versions; official vLLM/SGLang examples use <code>--tensor-parallel-size 8</code>, so an 8-GPU node/TP group is the minimal complete inference unit in practice.</p>
+<p>Official parameters: maximum context 200K, maximum output 128K; input $1.4/MTok, output $4.4/MTok, output/input price ratio ~3.14. Price doesn't equal true cost, but it's a usable proxy: the serving cost/resource pressure per generated token is roughly 3× that per input token.</p>
+<h3 id="article-section-9">KV Cache Per-Token Estimation</h3>
+<p>Using the public config, a rough estimate for GLM-5.1's MLA/DSA-style KV latent cache stored in BF16:</p>
+<pre><code>78 × (512 + 64) × 2 ≈ 89,856 Bytes/token
+</code></pre>
+<p>78 is the number of layers, 512 is kv_lora_rank, 64 is qk_rope_head_dim, 2 is BF16 bytes. If actual KV Cache uses FP8 quantization, this roughly halves.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Prompt Length</th>
+<th>P→D Total KV/Request</th>
+<th>Per-Card Share at TP=8</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>32K</td>
+<td>~2.94 GB</td>
+<td>~370 MB</td>
+</tr>
+<tr>
+<td>128K</td>
+<td>~11.5 GB</td>
+<td>~1.4 GB</td>
+</tr>
+<tr>
+<td>200K</td>
+<td>~18.2 GB</td>
+<td>~2.3 GB</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>This is the fundamental reason topology optimizations can affect TTFT P99:</strong> each inference request generates hundreds of MB to several GB of cross-node transfers, and the network topology determines whether these transfers are evenly distributed or concentrated on a few hotspot links.</p>
+<h2 id="article-section-10">4. PD Disaggregation P:D Ratio Estimation</h2>
+<p>Without real token distribution data, the ratio can only be an engineering estimate, not a definitive answer. But we can start with a first-order formula:</p>
+<pre><code>P/D ≈ (Ī_eff) / (3.14 × Ō) × h
+</code></pre>
+<p>Where Ī_eff is the average input tokens missing the cache, Ō is the average generated tokens (including reasoning, tool-call JSON, final answer), 3.14 comes from the official output/input price ratio, and h is the TTFT/SLO headroom (recommended 1.1–1.2 under ZCube, higher under ROFT).</p>
+<p>With context caching:</p>
+<pre><code>Ī_eff = Ī × [(1-H) + H × 0.26/1.4]
+</code></pre>
+<p>H is the cache hit ratio, 0.26/1.4 comes from the official cached input/input price ratio. When coding agents heavily reuse context, the P pool becomes noticeably lighter, and the ratio shifts from Prefill-heavy toward closer to 1:1 or even Decode-heavy.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Workload Profile</th>
+<th>Assumed Average Tokens</th>
+<th>Formula-Estimated P:D</th>
+<th>Recommended Starting Config</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Deep thinking / long output</td>
+<td>16K in / 8K out</td>
+<td>0.64:1</td>
+<td>1:1, or 2:3</td>
+</tr>
+<tr>
+<td>Typical coding agent</td>
+<td>24K in / 6K out</td>
+<td>1.27:1</td>
+<td>3:2</td>
+</tr>
+<tr>
+<td>Repo-heavy long context</td>
+<td>32K in / 4K out</td>
+<td>2.55:1</td>
+<td>2:1–5:2</td>
+</tr>
+<tr>
+<td>32K/6K with 40% cache hit</td>
+<td>effective input ≈21.6K</td>
+<td>1.15:1</td>
+<td>4:3–3:2</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Default recommendation: start with P:D ≈ 3:2.</strong> If production shows long output/reasoning tokens, lower to 1:1; for repo ingest, heavy long-context, short-output scenarios, raise to 2:1.</p>
+<p>ZCube's 15% throughput improvement doesn't directly change the P:D formula, but it lets you reduce network congestion headroom and run closer to the theoretical ratio.</p>
+<h3 id="article-section-11">The D Pool Isn't Just About Compute — KV Memory Matters Too</h3>
+<p>Don't size the P/D ratio based solely on prefill/decode FLOPs. Another critical responsibility of Decode nodes: long-term retention of active sessions' KV cache.</p>
+<p>D pool size should be the maximum of three values:</p>
+<pre><code>N_D = max(N_D_decode_compute, N_D_KV_memory, N_D_KV_ingress)
+</code></pre>
+<p>If your workload includes many 64K, 100K, 200K context sessions, even if token compute models suggest more P, the D pool still can't be too small. Otherwise D-side gets bottlenecked on KV cache memory — P nodes idle, D nodes have full VRAM, requests can't be admitted, TTFT jitters.</p>
+<p>Engineering recommendations:</p>
+<ul>
+<li>Short output, long prompt: can go 5:3, even close to 2:1</li>
+<li>General coding: ~3:2</li>
+<li>Long reasoning / multi-turn agent: 1:1 to 4:3</li>
+<li>Ultra-long context with high concurrency: prioritize D memory, even at the cost of fewer P</li>
+</ul>
+<h2 id="article-section-12">5. ZCube Cell Scale Design</h2>
+<p>ZCube formula from the original paper: total GPU count n, each switch connects k GPUs, total switches 2n/k, complete bipartite graph between the two groups; each switch has approximately k + n/k logical ports. Port utilization is optimal when k ≈ n/k ≈ √n.</p>
+<p>With 8-GPU nodes, starting P:D ≈ 3:2:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>ZCube Cell Scale</th>
+<th>8-GPU Nodes</th>
+<th>Balanced k</th>
+<th>Logical Ports/Switch</th>
+<th>Switches</th>
+<th>Recommended P/D Node Config</th>
+<th>Equivalent ROFT GPU Throughput</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1024 GPU</td>
+<td>128</td>
+<td>32</td>
+<td>64</td>
+<td>64</td>
+<td>80P / 48D</td>
+<td>~1178</td>
+</tr>
+<tr>
+<td>4096 GPU</td>
+<td>512</td>
+<td>64</td>
+<td>128</td>
+<td>128</td>
+<td>320P / 192D</td>
+<td>~4710</td>
+</tr>
+<tr>
+<td>16,384 GPU</td>
+<td>2048</td>
+<td>128</td>
+<td>256</td>
+<td>256</td>
+<td>1280P / 768D</td>
+<td>~18,842</td>
+</tr>
+</tbody>
+</table></div>
+<p>"Equivalent ROFT GPU throughput" calculated at +15%. Conversely, to achieve the same throughput as an ROFT cluster, ZCube needs approximately N_roft/1.15 GPUs.</p>
+<h3 id="article-section-13">The 16,384 Port Problem</h3>
+<p>The original paper states that 51.2T, 128×400G switches can support 16,384 400Gbps NICs. Per the port formula, 16,384 corresponds to 256 logical ports per switch. A more practical engineering interpretation is that 400G NICs are split into 2×200G logical ports, with switches calculated at 256×200G breakout. If you insist on every logical port being full 400G with only 128 logical ports per switch, the clean single-plane scale is <strong>4096 GPUs</strong>; 16K requires multi-plane or higher-radix switches.</p>
+<h2 id="article-section-14">6. Intra-Cell P/D Placement: Even Distribution, No Physical Partitioning</h2>
+<p>The point of ZCube is to disperse the dynamic, asymmetric KV cache transfers under PD disaggregation. The core intra-cell strategy: <strong>don't artificially create a high-traffic cut from a P zone to a D zone.</strong></p>
+<p><strong>Wrong approach:</strong></p>
+<pre><code>Rack/Zone A: all Prefill
+Rack/Zone B: all Decode
+</code></pre>
+<p>This would compress all KV cache transfers onto a few A→B links, directly undermining ZCube's design intent.</p>
+<p><strong>Correct approach:</strong> Every local topology segment contains both P and D, and P/D density along each odd/even switch dimension is close to the global ratio.</p>
+<h3 id="article-section-15">Affinity Tile Partitioning</h3>
+<p>Using 1024 GPUs / 128 nodes as an example, general 3:2 configuration:</p>
+<ul>
+<li>25 tiles, each tile = 3P + 2D</li>
+<li>3 flex nodes distributed evenly across topology</li>
+<li>Total: 75P + 50D + 3 flex</li>
+</ul>
+<p>Tiles are not physically contiguous rows of machines — they're evenly hashed across ZCube's two switch dimensions. The goal is for every switch to see a P/D port count close to the global ratio.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Tile Composition</th>
+<th>Tile Count</th>
+<th>Flex</th>
+<th>Use Case</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>General 3:2</td>
+<td>3P + 2D</td>
+<td>25</td>
+<td>3</td>
+<td>General coding agent</td>
+</tr>
+<tr>
+<td>P-heavy 5:3</td>
+<td>5P + 3D</td>
+<td>16</td>
+<td>0</td>
+<td>Long input, short output</td>
+</tr>
+<tr>
+<td>Balanced 1:1</td>
+<td>4P + 4D</td>
+<td>16</td>
+<td>0</td>
+<td>Long reasoning, multi-turn agent</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-16">Flex Pool Elasticity</h3>
+<p>The 3 flex nodes dynamically switch roles based on real-time load:</p>
+<ul>
+<li>Long prompt peak: convert to P</li>
+<li>Long output / D cache peak: convert to D</li>
+<li>On failure: assume the failed node's role</li>
+</ul>
+<h3 id="article-section-17">When to Change P/D Ratio vs. When to Change Pairing Strategy</h3>
+<p><strong>Signals to add P:</strong> Prefill queue P95/P99 high, P GPU utilization high and D low, KV transfer not congested, D memory sufficient, TTFT mainly bottlenecked on prefill wait.</p>
+<p><strong>Signals to add D:</strong> Decode queue high, D KV memory near limit, active session admission failures, output token backlog high, P nodes frequently waiting for D lease.</p>
+<p><strong>Signals that you should change pairing/routing, NOT the ratio:</strong> Both P and D GPUs are underutilized, but KV transfer P99 is high, certain inter-switch edges are hot, certain D ingress is overloaded, TTFT has sporadic long tails. This means the problem is in pairing and routing, not quantity — optimize scheduling first, don't add machines first.</p>
+<h2 id="article-section-18">7. P/D Pairing: Affinity Groups + Dynamic Selection, Not Fixed Binding</h2>
+<h3 id="article-section-19">Don't Use Fixed P-D Pairs</h3>
+<p>Fixed binding (P1 always paired with D1) is simple but has three problems: one slow D drags down its bound P; long and short prompts can't dynamically stagger; D-side KV memory easily fragments — locally full, globally empty.</p>
+<p>A better approach is <strong>affinity tile + dynamic selection</strong>:</p>
+<pre><code>Tile-17:
+  P: P17-0, P17-1, P17-2
+  D: D17-0, D17-1
+
+P candidate D priority:
+  primary:   same tile D
+  secondary: adjacent topology tile D
+  tertiary:  any D in same cell
+  last:      cross-cell overflow
+</code></pre>
+<h3 id="article-section-20">New Sessions vs. Existing Sessions: Different Pairing Directions</h3>
+<p><strong>New sessions: joint P/D selection.</strong> No historical KV exists. First estimate prompt tokens / output tokens / KV bytes, then jointly select a (p,d) pair:</p>
+<pre><code>score(p,d) = α·Qp + β·Qd + γ·Tkv(p,d) + δ·Hpath(p,d) + ε·Md − ζ·Acache
+</code></pre>
+<p>Select the (p,d) with the lowest score.</p>
+<p><strong>Existing sessions: D sticky, P reverse-selected.</strong> A multi-turn agent or coding session already has KV cache on a particular D — don't casually switch Ds, or you'd need to migrate historical KV at high cost. Existing sessions prioritize continuing on D_home, selecting a P that's topologically close to D_home for incremental prefill, transmitting only delta KV.</p>
+<p>This is critical for coding agents — they're often multi-turn long-context, not one-shot prompts.</p>
+<h3 id="article-section-21">KV Transfer Credit: Lease First, Then Send KV</h3>
+<p>The most dangerous scenario in PD disaggregation: multiple Prefills complete simultaneously, the scheduler finds an idle D, and multiple Ps send GB-scale KV to the same D at once — D ingress, last hop, D NIC, D KV allocator all overload, TTFT P99 jitters.</p>
+<p>Solution: <strong>D-side maintains KV ingress credits.</strong> Only when both D and path have credit can P start sending KV. Recommend each D concurrently receive 2–4 large KV streams; long prompts must reserve path credit in advance, short prompts can go best-effort.</p>
+<h3 id="article-section-22">Leveraging ZCube's Dual Paths for Load-Aware Routing</h3>
+<p>Within a ZCube cell, each node has two topology coordinates: P = (A_p, B_p), D = (A_d, B_d). P to D typically has two two-hop paths:</p>
+<pre><code>path 1: P → A_p → B_d → D
+path 2: P → B_p → A_d → D
+</code></pre>
+<p>The scheduler doesn't just check if D is free — it also checks which path is less loaded. Fine-grained per-packet ECMP is not recommended (KV transfers are typically large; out-of-order delivery hurts RDMA/TCP efficiency). Instead, split by TP rank or route at the request level. For example, with an 8-GPU TP group: rank 0,2,4,6 take path1, rank 1,3,5,7 take path2.</p>
+<h3 id="article-section-23">TP Rank Consistency</h3>
+<p>For large model inference like GLM-5.1 where both P and D use TP=8, enforce Prefill TP rank i → Decode TP rank i. Don't do P rank i → D rank j — unless you explicitly plan a KV reshape, this adds an all-to-all or KV reordering that directly negates ZCube's network benefits.</p>
+<h2 id="article-section-24">8. RailFly: A Pragmatic Choice for Mixed Training+Inference Workloads</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig3-rail-only-v3.png" alt="Rail-Only Topology" loading="lazy" decoding="async" width="2501" height="1062" srcset="/media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-5e90141bb90a8dd7-1440.webp 1440w, /media/articles/railfly-network-architecture/fig3-rail-only-v3.png 2501w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Rail-Only Topology</figcaption></figure>
+<h3 id="article-section-25">Design Motivation</h3>
+<p>Rail-Only (MIT CSAIL + Meta, 2023) has a core insight: in LLM training, 99%+ of cross-node communication occurs between same-rank GPUs, and the Spine is idle most of the time — it can be removed. Training-optimal (same rank in 1 hop), extremely low cost (38–77% cheaper than Clos). But it's basically unusable for PD disaggregated inference: cross-rail GPU software forwarding has unstable latency, P99 degrades severely.</p>
+<p>The problem: <strong>P→D KV Cache flow is not stable same-rail communication — it's dynamic, asymmetric, with high source-destination variation.</strong> Pure Rail-only relies more on NVLink/HB domain forwarding, easily shifting TTFT tail latency elsewhere.</p>
+<p>RailFly's approach: <strong>starting from Rail-Only, gain cross-rail hardware forwarding capability with minimal changes.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig4-railfly-v3.png" alt="RailFly Topology" loading="lazy" decoding="async" width="2040" height="1600" srcset="/media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-1c99e523968dedf7-1440.webp 1440w, /media/articles/railfly-network-architecture/fig4-railfly-v3.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RailFly Topology</figcaption></figure>
+<h3 id="article-section-26">Architecture Definition</h3>
+<ol>
+<li>K rails, each served by one switch. Same-rank GPUs connect to the same rail switch (Rail-Only rule unchanged).</li>
+<li>The K switches are fully interconnected (28 links when K=8).</li>
+<li>GPU port allocation unchanged — zero modification.</li>
+</ol>
+<p><strong>Core property: inter-group links are fixed at 28, not growing with cluster scale.</strong></p>
+<h3 id="article-section-27">Scale and Oversubscription Ratio</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Configuration</th>
+<th>Ports per Rail</th>
+<th>Total GPUs</th>
+<th>Inter-Group Links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>8× fixed 51.2T</td>
+<td>121</td>
+<td>968</td>
+<td>28</td>
+</tr>
+<tr>
+<td>8× modular Arista 7800R3</td>
+<td>569</td>
+<td>4,552</td>
+<td>28</td>
+</tr>
+<tr>
+<td>8× modular H3C S12500R</td>
+<td>761</td>
+<td>6,088</td>
+<td>28</td>
+</tr>
+</tbody>
+</table></div>
+<p>Compared to ZCube's scaling complexity:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>GPUs</th>
+<th>RailFly Inter-Group Links</th>
+<th>ZCube Bipartite Links</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1,000</td>
+<td>28</td>
+<td>15,876</td>
+</tr>
+<tr>
+<td>4,000</td>
+<td>28</td>
+<td>250,000</td>
+</tr>
+<tr>
+<td>8,000</td>
+<td>28</td>
+<td>1,000,000</td>
+</tr>
+</tbody>
+</table></div>
+<p>Oversubscription ratio = downlink GPU bandwidth / uplink inter-group bandwidth. High oversubscription doesn't mean congestion — if a rail-aware scheduler achieves 90% PD pairing within rail, only 10% crosses rails, and 10:1 oversubscription is sufficient. <strong>The oversubscription ratio is not a pure network parameter — it's a joint optimization problem of the network and the scheduler.</strong></p>
+<p>With the same 128 switches, RailFly uses 1 port per GPU, 5.5% for interconnection, connecting ~15,488 GPUs; ZCube uses 2 ports per GPU, 50% for interconnection, capping at 4,096 GPUs. <strong>Under equal hardware budgets, RailFly connects ~3.8× more GPUs.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/railfly-network-architecture/fig5-comparison-v3.png" alt="Topology Comparison" loading="lazy" decoding="async" width="2682" height="979" srcset="/media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-640.webp 640w, /media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-960.webp 960w, /media/articles/railfly-network-architecture/image.locsic-0d2449591aa1dc77-1440.webp 1440w, /media/articles/railfly-network-architecture/fig5-comparison-v3.png 2682w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Topology Comparison</figcaption></figure>
+<h2 id="article-section-28">9. From Rail-Only to Hybrid ZRail / Sparse-ZCube</h2>
+<p>Adding switch direct connections to Rail-only gradually turns it into ZCube or Sparse-ZCube, not traditional Rail-only. A better approach is PD-aware Hybrid ZRail:</p>
+<p><strong>1. Intra-cell ZCube/full-bipartite:</strong> Within a 1024–4096 GPU cell, a complete bipartite graph ensures any P→D is 2 hops, paths are deterministic, and load is dispersed.</p>
+<p><strong>2. Inter-cell sparse expander/dragonfly-like direct connections:</strong> Beyond 4K, no need for global full-bipartite. Scheduling keeps P and D in the same cell whenever possible; cross-cell only for overflow.</p>
+<p><strong>3. Dual-rail QoS isolation:</strong> One rail handles traditional rail/local collective traffic; the other handles ZCube/expander traffic, with QoS isolation between KV transfer, control, and collective.</p>
+<p><strong>4. Topology-aware scheduling:</strong> Decode selection considers not just GPU idleness, but also P-switch-to-D-switch edge load, D pool queue depth, and last-hop incast.</p>
+<p><strong>5. Sparse direct-connect degree d determined by traffic:</strong> Port budget R = k + d; full ZCube is d = S. When PD traffic has locality, using d &lt;&lt; S for an expander may be more cost-efficient.</p>
+<p><strong>Decision criterion:</strong> For maximum robustness, random P→D, multi-tenant mixed workloads, use ZCube/full-bipartite. When you can control P/D placement, cache locality is high, and business traces are stable, use Sparse-ZCube / Hybrid ZRail. Pure Rail-only is not recommended as the primary network for PD disaggregated inference.</p>
+<h2 id="article-section-29">10. RailFly's Pure-Inference Evolution: PDX-Fabric</h2>
+<p>ZCube is an excellent static topology. But PD inference isn't purely arbitrary traffic — it has four characteristics that a stronger architecture can exploit:</p>
+<ol>
+<li>P→D KV flows are large, and their size can be estimated when prefill begins;</li>
+<li>D is the state residency point — multi-turn sessions should generally stick to the same D or D group;</li>
+<li>Warm prefix / repo cache has clear locality;</li>
+<li>D-side is prone to ingress incast, not uniform all-to-all.</li>
+</ol>
+<p>So a stronger architecture shouldn't just ask "how many hops between any two points" — it should ask:</p>
+<ul>
+<li>Can large KV flows reserve congestion-free paths?</li>
+<li>Is D-side ingress oversubscribed?</li>
+<li>Can cache-hit requests avoid cross-cell KV migration?</li>
+<li>Can the scheduler determine D before prefill starts and pre-provision the path?</li>
+</ul>
+<p>PDX-Fabric is RailFly's evolution for pure-inference scenarios: retaining standard Ethernet switches as the base, adding a sparse expander foundation + KV Fast Lane + Cache/Home logical plane to achieve stronger P99 TTFT and D-side incast control than ZCube — without introducing OCS or dedicated hardware.</p>
+<h3 id="article-section-30">Three-Layer Capability</h3>
+<pre><code> ┌─────────────────────────────┐
+ │   Global PD Scheduler       │
+ │   P/D load + KV size + cache│
+ └──────────────┬──────────────┘
+                │
+ ┌──────────────┼──────────────────────┐
+ │              │                      │
+┌───────▼────────┐ ┌────────▼────────┐ ┌────────▼────────┐
+│ Base Fabric    │ │ KV Fast Lane    │ │ Cache/Home Plane│
+ │ sparse expander│ │ priority queues │ │ logical policy  │
+ │ control/small  │ │ scheduled KV    │ │ session locality│
+ └───────┬────────┘ └────────┬────────┘ └────────┬────────┘
+        │                   │                   │
+     P tiles / D tiles   P leaf ↔ D leaf    D island / cache
+</code></pre>
+<p><strong>Base Fabric (Sparse-ZCube / Expander):</strong> Handles control plane, small KV, failure fallback, and general RDMA. Doesn't pursue a complete bipartite graph. Each switch uses k GPU downlinks + d electrical packet expander links + q dedicated KV fast lane links.</p>
+<p><strong>KV Fast Lane (Pure Ethernet QoS + Dedicated Links):</strong> Handles GB-scale P→D KV cache migration. No OCS — instead uses dedicated Ethernet links + priority queues + scheduler reservation to achieve congestion-free transfer for large KV flows. Each switch reserves 8–12 high-priority links exclusively for KV bursts, physically isolated or strictly QoS-isolated from the base fabric's expander links. The scheduler pre-reserves D ingress credits and link bandwidth quotas based on KV size before prefill begins.</p>
+<p><strong>Cache/Home Logical Plane:</strong> Keeps long sessions, warm prefixes, and shared repo cache within the same D island whenever possible. Warm sessions preferentially return to their original D island; only cold long prompts use the global KV fast lane.</p>
+<h3 id="article-section-31">Why PDX-Fabric Outperforms ZCube</h3>
+<p><strong>Better P99 TTFT.</strong> ZCube reduces the probability of topology-induced congestion; PDX-Fabric further reduces queuing and contention for large KV flows. The scheduler knows approximate KV size before prefill begins and pre-reserves D buffer, D ingress, and link bandwidth quotas.</p>
+<p><strong>Better D-side incast handling.</strong> PDX-Fabric can design the D side asymmetrically — D-bearing switches have more inter-switch links, higher ingress credits, and more dedicated KV fast lane links. This better matches the real traffic characteristics of PD disaggregation.</p>
+<p><strong>Better scalability beyond 16K.</strong> ZCube's full bipartite graph requires 256 logical ports per switch at 16K. PDX-Fabric's expander degree d ≈ 8–16, KV fast lane q ≈ 8–24, approximately constant or slowly growing as scale increases. The tradeoff is dependence on the scheduler and traffic locality.</p>
+<p><strong>Better for cache-heavy coding agents.</strong> ZCube optimizes "transmit more smoothly"; PDX-Fabric also optimizes "transmit less, transmit closer, transmit only deltas." For multi-turn coding sessions, the same session stays on the same D group, the same repo cache stays on the same cache island, and Prefill reverse-selects a P close to D/cache.</p>
+<h3 id="article-section-32">1024 GPU Cell Deployment</h3>
+<p>Using the base configuration of 128 8-GPU nodes, 75P/50D/3 flex, 25 3P+2D affinity tiles:</p>
+<pre><code>64 Ethernet switches
+Each switch:
+  32 GPU/NIC downlinks
+  8 expander inter-switch links (base fabric)
+  8–12 KV fast lane dedicated links (QoS isolated)
+
+ZCube comparison:  32 downlink + 32 inter-switch = 64
+PDX-Fabric:        32 downlink + 8 expander + 8–12 KV fast lane = 48–52
+</code></pre>
+<p>Request scheduling flow:</p>
+<ol>
+<li><strong>Warm session:</strong> D-first, prefer D_home, select a P close to and idle near D_home, transmit only delta KV</li>
+<li><strong>Cold long prompt:</strong> P/D joint select, reserve D ingress credit, reserve KV fast lane bandwidth quota, P pushes KV to D in write mode</li>
+<li><strong>Short prompt:</strong> Use base expander fabric, don't occupy KV fast lane</li>
+</ol>
+<p>Core principle: <strong>large KV takes reserved KV fast lanes, small KV uses base expander, warm KV avoids long-distance transfer, D ingress must have credit.</strong></p>
+<h3 id="article-section-33">Simplified Variant: D-centric Asymmetric Expander</h3>
+<p>If you don't want the complexity of KV fast lane + QoS isolation, a simpler pure Ethernet approach is possible:</p>
+<ol>
+<li>Eliminate spine; inter-switch connections form a high-quality expander rather than a full bipartite graph</li>
+<li>D-bearing switches have higher inter-switch degree than P-bearing switches</li>
+<li>D nodes have more uplinks / higher credits</li>
+<li>P/D placement is strictly cache-aware and tile-aware</li>
+</ol>
+<pre><code>Normal P switch:  32 downlink + 8 expander links
+D-heavy switch:  24–28 downlink + 12–16 expander links
+</code></pre>
+<p>Fewer static inter-switch links than ZCube, better cross-rail P→D support than Rail-only, better Decode ingress accommodation than a plain expander. But if P→D is completely random with low cache locality, stability is weaker than ZCube. Suitable for cost-sensitive scenarios where the scheduler is controllable.</p>
+<h2 id="article-section-34">11. Positioning of Three Pure Ethernet Architectures</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Architecture</th>
+<th>Best For</th>
+<th>Advantage over ZCube</th>
+<th>Main Risk</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ZCube</td>
+<td>General-purpose, random P→D</td>
+<td>Simple, stable, strong static topology</td>
+<td>Doesn't exploit cache locality; large KV and small traffic share links</td>
+</tr>
+<tr>
+<td>RailFly</td>
+<td>Mixed training+inference, 10K+ scale</td>
+<td>Inter-group complexity doesn't grow; 3.8× GPU capacity under equal hardware</td>
+<td>Cross-rail bandwidth depends on scheduler pairing quality</td>
+</tr>
+<tr>
+<td>PDX-Fabric (RailFly pure-inference evolution)</td>
+<td>Long context, GB-scale KV, multi-turn agent</td>
+<td>Better P99 TTFT, D incast, 16K+ scalability</td>
+<td>Complex control plane; QoS isolation requires switch support</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-35">12. Scenario Recommendations and Deployment Guide</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Recommended Architecture</th>
+<th>Reason</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Pure PD disaggregated inference (thousand-GPU scale)</td>
+<td>ZCube cell</td>
+<td>Best load balancing, +15% throughput</td>
+</tr>
+<tr>
+<td>Pure training</td>
+<td>Rail-Only</td>
+<td>Rail locality is key</td>
+</tr>
+<tr>
+<td>Mixed training + inference</td>
+<td>RailFly</td>
+<td>Balances both, simple scaling</td>
+</tr>
+<tr>
+<td>10K+ GPU mixed workloads</td>
+<td>RailFly + Hybrid ZRail</td>
+<td>Inter-group complexity doesn't grow with scale</td>
+</tr>
+<tr>
+<td>Long KV + multi-turn agent + controllable scheduling</td>
+<td>PDX-Fabric</td>
+<td>Large KV uses KV fast lane, cache-aware minimizes KV migration</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-36">Three-Tier Deployment Recommendation</h3>
+<p><strong>Tier 1, thousand-GPU production validation:</strong> 1024 GPUs, 128 8-card nodes, ZCube cell, 75P/50D/3 flex, 25 affinity tiles. The most stable starting point.</p>
+<p><strong>Tier 2, scaled production:</strong> 4096 GPUs, 512 8-card nodes, single cell or 4×1024-GPU cells, default 320P/192D. For 16K GPUs, recommend splitting into 4×4096 cells.</p>
+<p><strong>Tier 3, next-generation dedicated inference cluster:</strong> PDX-Fabric = Sparse expander + Ethernet KV fast lane + cache-aware D island + D-centric endpoint oversubscription. All based on standard Ethernet switches, suited for long-context coding agent GB-scale KV scenarios.</p>
+<h3 id="article-section-37">One-Line Summary</h3>
+<p><strong>ZCube is "better static Ethernet"; a pure-Ethernet PD inference network stronger than ZCube should be "sparse expander base + KV fast lane dedicated links + cache-aware scheduling" — all on standard Ethernet switches, no OCS or scale-up hardware. RailFly finds the pragmatic sweet spot for mixed training+inference workloads in this spectrum: fixed 28 inter-group links, cross-rail hardware forwarding, 3.8× GPU capacity under equal hardware budgets.</strong></p>
+<hr />
+<h2 id="article-section-38">References</h2>
+<ol>
+<li>Yan, Z., et al. <em>From ATOP to ZCube.</em> ACM SIGCOMM 2025.</li>
+<li>Ghobadi, M., et al. <em>Rail-only: A Low-Cost High-Performance Network for Training LLMs with Trillion Parameters.</em> arXiv:2307.12169, 2023.</li>
+<li>Araujo, J., et al. <em>Resilient AI Supercomputer Networking using MRC and SRv6.</em> OpenAI, 2026.</li>
+<li>Zhipu AI Tech Blog. <em>Next-Generation Large Model Inference Network Architecture: How ZCube Effectively Resolves Network Bottlenecks.</em> <a href="http://z.ai/blog/zcube" target="_blank" rel="noopener noreferrer">z.ai/blog/zcube</a></li>
+<li>Wang, Z., et al. <em>Opus: An Elastic, Reconfigurable Optical Interconnect for Compute Pods.</em> NSDI 2026.</li>
+<li>Together AI. <em>Chunked Prefill-Decode Disaggregation for Long-Context Serving.</em> 2026.</li>
+<li>FlowKV: Global KV Cache Management for Disaggregated LLM Serving. 2026.</li>
+</ol>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/railfly-network-architecture/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/railfly-network-architecture/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/railfly-network-architecture/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/railfly-network-architecture/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/railfly-network-topology/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>30 min read</span></span>
+                <strong>Starting from ZCube: Network Topology Design for PD Disaggregated Inference</strong>
+                <em>As inference replaces training as the primary battlefield for AI infrastructure, GPU cluster network topology needs to be rethought from scratch. Starting from ZCube, this article analyzes network bottlenecks in PD disaggregated inference, derives P:D ratios and placement strategies, and proposes the RailFly topology family and its pure-inference evolution, Rail-Fabric.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/from-clos-to-zcube-topology-evolution/">
+                <span class="related-card-meta"><time datetime="2026-06-02">2026-06-02</time><span>52 min read</span></span>
+                <strong>From CLOS to ZCube: Network Topology Evolution for AI Computing Clusters</strong>
+                <em>From Charles Clos&#039;s non-blocking telephone switching network in 1953 to ByteDance&#039;s SIGCOMM 2025 Best Paper ZCube — topology design has evolved from expert intuition to automated search. ZCube&#039;s asymmetric architecture eliminates 60% of switches at 16K GPU scale while boosting training speed by 5%, and Zhipu AI&#039;s production deployment proves it works beyond training.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ai-datacenter-network-evolution/">
+                <span class="related-card-meta"><time datetime="2026-05-26">2026-05-26</time><span>31 min read</span></span>
+                <strong>Two Revolutions, One Network: The Co-Evolution of AI Training Cluster Topology and Protocol</strong>
+                <em>AI training networks at 100K GPU scale are undergoing simultaneous paradigm shifts on two axes: physical-layer topology (ZCube&#039;s asymmetric design cuts 60% of switches) and logical-layer protocol (MRC pushes intelligence from switches to NICs). The real story is that these two revolutions are mutually dependent — they must be co-designed. This overview builds a dual-axis framework, covering RoCEv2→MRC→UET protocol evolution, Clos→Rail→ZCube→OCS topology innovation, chip/vendor/cloud landscapes, and a scale-by-scenario decision framework.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-supernode-evolution-nvl72-to-nvl576/">
+                <span class="related-card-meta"><time datetime="2026-05-20">2026-05-20</time><span>90 min read</span></span>
+                <strong>NVIDIA Supernode Evolution: From NVL72 to NVL576 — The Leap from Copper Cables to Photonics</strong>
+                <em>The 5,000 copper cables of NVL72 were abandoned within two years: Rubin Ultra’s NVL576 replaces the copper spine with a 78-layer PCB orthogonal backplane, restructuring form factor, interconnect topology, chip architecture, thermal design, and software stack at once. This piece follows the supernode’s evolution to explain why NVIDIA killed Rubin CPX, skipped NVL144 — and why the “30× inference improvement” is actually conservative.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/kadc2026-ascend-supernode-architecture/"><span>Newer</span><strong>Ascend Supernode Architecture Leap: From Training-First to Agent-First</strong></a><a href="/thinking/code-execution-prediction-rl-reasoning/"><span>Older</span><strong>Code World Modeling: The Dark Thread Behind AI Reasoning Training</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Networking</span><span class="tag">GPU</span><span class="tag">Inference</span><span class="tag">ZCube</span><span class="tag">RailFly</span><span class="tag">Topology</span><span class="tag">DataCenter</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Why Network Topology Suddenly Matters</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>ROFT&#039;s Design Assumptions Are Breaking Down</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. ZCube&#039;s Core Value and Limitations</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Architecture Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Production Validation Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Three Core Advantages</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Four Practical Limitations</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>3. GLM-5.1&#039;s Inference Service Unit and KV Cache Bottleneck</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>KV Cache Per-Token Estimation</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>4. PD Disaggregation P:D Ratio Estimation</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>The D Pool Isn&#039;t Just About Compute — KV Memory Matters Too</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>5. ZCube Cell Scale Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>The 16,384 Port Problem</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>6. Intra-Cell P/D Placement: Even Distribution, No Physical Partitioning</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Affinity Tile Partitioning</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Flex Pool Elasticity</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>When to Change P/D Ratio vs. When to Change Pairing Strategy</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>7. P/D Pairing: Affinity Groups + Dynamic Selection, Not Fixed Binding</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Don&#039;t Use Fixed P-D Pairs</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>New Sessions vs. Existing Sessions: Different Pairing Directions</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>KV Transfer Credit: Lease First, Then Send KV</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Leveraging ZCube&#039;s Dual Paths for Load-Aware Routing</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>TP Rank Consistency</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>8. RailFly: A Pragmatic Choice for Mixed Training+Inference Workloads</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Design Motivation</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Architecture Definition</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Scale and Oversubscription Ratio</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>9. From Rail-Only to Hybrid ZRail / Sparse-ZCube</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>10. RailFly&#039;s Pure-Inference Evolution: PDX-Fabric</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Three-Layer Capability</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Why PDX-Fabric Outperforms ZCube</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>1024 GPU Cell Deployment</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>Simplified Variant: D-centric Asymmetric Expander</span></a><a class="detail-toc-link depth-h2" href="#article-section-34" data-detail-toc-link="article-section-34"><span>11. Positioning of Three Pure Ethernet Architectures</span></a><a class="detail-toc-link depth-h2" href="#article-section-35" data-detail-toc-link="article-section-35"><span>12. Scenario Recommendations and Deployment Guide</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>Three-Tier Deployment Recommendation</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>One-Line Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-38" data-detail-toc-link="article-section-38"><span>References</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-25</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>MaaS Inference Tech Stack: How Six Levers Cut Cost by 96% — Locsic</title>
+  <meta name="description" content="Technical dissection of DeepSeek&#039;s 96% per-token cost reduction. Six levers, inference engine comparison, and frontier directions." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="MaaS Inference Tech Stack: How Six Levers Cut Cost by 96% — Locsic" />
+  <meta property="og:description" content="Technical dissection of DeepSeek&#039;s 96% per-token cost reduction. Six levers, inference engine comparison, and frontier directions." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/maas-inference-tech-stack/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/maas-inference-tech-stack/fig3-tech-levers.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="MaaS" />
+  <meta property="article:tag" content="推理优化" />
+  <meta property="article:tag" content="vLLM" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="AI基础设施" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="MaaS Inference Tech Stack: How Six Levers Cut Cost by 96% — Locsic" />
+  <meta name="twitter:description" content="Technical dissection of DeepSeek&#039;s 96% per-token cost reduction. Six levers, inference engine comparison, and frontier directions." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/maas-inference-tech-stack/fig3-tech-levers.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/maas-inference-tech-stack/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/maas-inference-tech-stack/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/maas-inference-tech-stack/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/maas-inference-tech-stack/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/maas-inference-tech-stack/"},"headline":"MaaS Inference Tech Stack: How Six Levers Cut Cost by 96%","description":"Technical dissection of DeepSeek's 96% per-token cost reduction. Six levers, inference engine comparison, and frontier directions.","image":["https://locsic.com/media/articles/maas-inference-tech-stack/fig3-tech-levers.png"],"inLanguage":"en","keywords":"MaaS, 推理优化, vLLM, DeepSeek, AI基础设施, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://302.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/maas-inference-tech-stack/","datePublished":"2026-06-16T14:41:31.211Z","dateModified":"2026-06-16T14:41:31.211Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"MaaS Inference Tech Stack: How Six Levers Cut Cost by 96%","item":"https://locsic.com/thinking/maas-inference-tech-stack/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/maas-inference-tech-stack/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/maas-inference-tech-stack/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/maas-inference-tech-stack/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">MaaS Inference Tech Stack: How Six Levers Cut Cost by 96%</h1>
+        <p class="detail-summary js-detail-summary">Technical dissection of DeepSeek&#039;s 96% per-token cost reduction. Six levers, inference engine comparison, and frontier directions.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-16</span><span>Thinking</span><span>24 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="e57ab8f3f5c1889e75d5420728400d3c74d16e0a537fa1f9b90666c5b79faf24"><blockquote>
+<p>This is the companion piece to "The Token Distribution Era," focusing on the technical optimization stack of MaaS services. For market analysis and business anatomy, see the main article.</p>
+</blockquote>
+<p>DeepSeek reduced per-token inference cost from the industry baseline of $0.12 to approximately $0.005, a 96% reduction. This isn't the achievement of any single breakthrough but the compounding result of six independent technical levers. This article dissects each lever's principles, effects, trade-offs, and how they combine into a complete inference optimization stack.</p>
+<h2 id="article-section-1">1. Evaluation Framework: Effectiveness, Efficiency, Experience</h2>
+<p>Before discussing MaaS technical optimization, let's define the evaluation dimensions.</p>
+<p>Effectiveness: the model's ability to complete user tasks. This is the hard threshold. Current flagship models have narrowed considerably: based on composite assessments across LMSYS Chatbot Arena (human-preference ELO ratings), MMLU (Massive Multitask Language Understanding), HumanEval (code generation), and other major benchmarks, Claude 4.5, GPT-5.5, Gemini 2.5 Pro, and DeepSeek V4 have a comprehensive gap of just 5-10% on general tasks. But the gap varies significantly by dimension: text summarization may differ by only 2-3%, math reasoning and code generation by 10-15%, and long-context understanding (LongBench, RULER) shows more scattered results. Effectiveness is no longer the sole dimension determining winners, but being in the top 20% is the entry ticket.</p>
+<p>Efficiency: output per unit cost. Three sub-metrics: throughput (tokens per second), time to first token (TTFT, how long the user waits for the first output token), and per-token cost (dollars per million tokens). Efficiency is the primary battleground in current MaaS competition, and the subject of this article.</p>
+<p>Experience: API stability (SLA, jitter rate), documentation completeness, SDK usability, billing transparency, and failover speed. This dimension is often underestimated but has enormous impact on developer retention. OpenRouter's investment in unified API format, real-time model status panels, and automatic failover is key to its sustained growth to 8 million users. Volcano Engine's Coding Plan experience (IDE plugin integration, streaming output, long context windows) is also significantly better than calling raw APIs directly.</p>
+<p>Priority order: Effectiveness &gt; Efficiency &gt; Experience. Top-20% effectiveness is the hard gate, top-5% efficiency is the main battlefield, and continuous experience optimization is the retention key.</p>
+<h2 id="article-section-2">2. Six Levers of Inference Optimization</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/maas-inference-tech-stack/fig3-tech-levers.png" alt="Six Levers of Tech Optimization Stack" loading="lazy" decoding="async" width="3300" height="2717" srcset="/media/articles/maas-inference-tech-stack/image.locsic-494b6e02db9352b5-640.webp 640w, /media/articles/maas-inference-tech-stack/image.locsic-494b6e02db9352b5-960.webp 960w, /media/articles/maas-inference-tech-stack/image.locsic-494b6e02db9352b5-1440.webp 1440w, /media/articles/maas-inference-tech-stack/fig3-tech-levers.png 3300w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Six Levers of Tech Optimization Stack</figcaption></figure>
+<h3 id="article-section-3">Lever 1: MoE Dynamic Routing</h3>
+<p>Principle. MoE (Mixture of Experts) is a conditional computation architecture. Traditional dense models run all parameters during every inference, while MoE splits the model into multiple "expert" sub-networks. A router (gating network) dynamically selects which experts to activate based on the current input.</p>
+<p>DeepSeek V3's architecture uses 256 routing experts + 1 shared expert, with total parameters of 671B (670 billion). Each inference activates only 8 routing experts plus 1 shared expert, engaging approximately 37B parameters. Computation drops to 5.5% of the dense model. From the user's perspective, this delivers the knowledge capacity of a 671B model at the computational cost of a 37B model.</p>
+<p>Key design: Shared Expert. DeepSeek V3's shared expert is a full-scale expert that is always activated, handling general semantic understanding. Routing experts handle specialized capabilities (code, math, multilingual, etc.). This design solves a real problem in pure-routing MoE: some experts are selected frequently (hot experts) while others are barely used (cold experts), causing load imbalance. The shared expert absorbs general computation, making routing expert loads more uniform.</p>
+<p>Key design: Load Balancing Loss. MoE training requires an auxiliary loss function to encourage the router to distribute tokens evenly across experts. Without this, the router collapses to selecting only a few experts. DeepSeek V3 uses a no-auxiliary-loss load balancing strategy (bias-based routing), dynamically adjusting routing bias terms to achieve balance, avoiding the interference that auxiliary loss imposes on main-task gradients.</p>
+<p>Effect. Compared to a dense model with equivalent total parameters, MoE reduces inference computation to 5.5%. This equates to approximately 18x throughput improvement on the same hardware. This is the single largest effect among the six levers.</p>
+<p>Trade-off. MoE cannot be retrofitted onto existing dense models. It must be used from the pre-training stage, with specialized design for training configuration, data mix, and routing strategy. MoE training is also more challenging: inter-expert communication overhead is high (requiring All-to-All communication), demanding specific network topologies; training stability is harder to control (router collapse, expert deadlock). Additionally, MoE models still require full parameter loading into memory (all 671B parameters), even though computation is reduced. This means MoE inference requires large memory configurations and is a heavy consumer of HBM (High Bandwidth Memory).</p>
+<p>Who uses it. DeepSeek V3/V4 (256+1 experts), Mixtral 8x22B (8 experts), Qwen-MoE series, Switch Transformer (Google, one of the earliest large-scale MoE models). GPT-4 is also reported to use MoE architecture (not officially confirmed).</p>
+<h3 id="article-section-4">Lever 2: Attention Sparsification</h3>
+<p>Principle. The Transformer's self-attention mechanism computes attention weights between every token and every other token in the sequence. For a sequence of length N, the attention matrix is N×N, with computational complexity growing quadratically. For a 128K-context model, this means computing 128,000 × 128,000 = 16.4 billion attention pairs per inference.</p>
+<p>The core insight of sparsification: not all attention pairs are meaningful. Analyzing attention weight distributions reveals that most weights concentrate on a few tokens (local attention), while long-range attention weights are small but cover a wide area. Dynamically skipping low-contribution attention computation during inference can drastically reduce compute.</p>
+<p>Methods. DeepSpeed and vLLM have implemented different forms of attention sparsification. One typical approach is entropy-based pruning: computing the attention distribution entropy for each attention head. Heads with low entropy (concentrated distribution) are kept; heads with high entropy (uniform distribution, low information) are disabled. Different implementations use different thresholds, with industry experience values in the 0.8-0.9 range (normalized entropy).</p>
+<p>Another approach is Local-Global Separation: splitting attention into a local window (only attending to the nearest 1024 tokens) and global sampling (sparsely sampling tokens from the full sequence), skipping most mid-range attention. Longformer and Big Bird adopted this strategy.</p>
+<p>Effect. Based on engineering practice experience, attention sparsification can reduce attention computation by approximately 60%, with overall inference speed improvement of 30-40%. Precision loss is about 0.3% (on MMLU and similar benchmarks), acceptable for most application scenarios.</p>
+<p>Trade-off. Requires CUDA kernel-level rewriting of the inference engine. Standard FlashAttention kernels don't support sparse mode, requiring custom Triton or CUDA kernels. This area is still rapidly evolving, without a mature standard solution like PagedAttention. Sparsification effectiveness varies significantly by task: good for long-text summarization, nearly ineffective for short dialogue.</p>
+<p>Who uses it. DeepSeek's self-developed inference engine has attention sparsification built in. vLLM and SGLang have different implementations in experimental branches. Commercial MaaS services generally don't disclose whether they use this technique, but performance data suggests that top-tier providers' inference engines have similar optimizations.</p>
+<h3 id="article-section-5">Lever 3: KV Cache Memory Management</h3>
+<p>The Problem. KV Cache is the most memory-hungry component in LLM inference. During autoregressive generation, each token stores a pair of Key-Value vectors for subsequent tokens' attention computation. For a 70B model with 80 layers and hidden dimension 8192, a single token's KV Cache is approximately 2.6MB (FP16). A 4K-context request needs about 10GB; a 128K long-context request needs about 340GB.</p>
+<p>Traditional memory allocation (pre-allocating contiguous maximum-length space for each request) has two serious problems. First, internal fragmentation: requests typically use far less than the maximum length, wasting pre-allocated space. Second, external fragmentation: frequent creation and release of differently-sized cache blocks fragment memory space, causing new requests to wait even when total free memory is sufficient, because no contiguous block is large enough.</p>
+<p>PagedAttention (vLLM). Borrowing from operating system virtual memory paging, KV Cache is split into fixed-size "pages" (blocks), each storing KV vectors for a fixed number of tokens. A request's KV Cache doesn't need to be physically contiguous; page tables map to scattered physical blocks. Fragmentation drops from 60%+ to under 4%.</p>
+<p>More importantly, PagedAttention enables flexible memory sharing. Different requests with the same prompt (e.g., multiple beam search candidates) can share the same KV Cache pages, only copying new pages when outputs diverge. In parallel sampling (generating multiple answers at once), memory usage can be reduced by 55%.</p>
+<p>RadixAttention (SGLang). Building on paged management, this introduces a Radix Tree structure to manage and reuse prefixes. Multiple requests sharing the same prefix (system prompt, few-shot examples, tool descriptions) share the same path in the radix tree, creating new branches only where content diverges. Combined with LRU (Least Recently Used) cache eviction, high-frequency prefix cache hit rates can reach 80%+.</p>
+<p>Effect. KV Cache management has the highest engineering maturity among all six levers. PagedAttention boosted vLLM throughput 3-5x over HuggingFace Transformers (across different load patterns). RadixAttention adds another 2-3x in scenarios with heavy prefix reuse (e.g., Agent workflows).</p>
+<p>Trade-off. Page table management has approximately 4% extra CPU overhead. Radix tree maintenance and querying add latency overhead in high-concurrency scenarios. But these costs are far smaller than the gains.</p>
+<p>Who uses it. vLLM (PagedAttention), SGLang (RadixAttention), TensorRT-LLM (NVIDIA's own KV Cache management), DeepSeek's self-developed engine. Volcano Engine and Alibaba Cloud Bailian's inference services are built on vLLM or its derivatives.</p>
+<h3 id="article-section-6">Lever 4: Quantization</h3>
+<p>Principle. Large model weights are stored by default in FP16 (16-bit floating point). Quantization compresses weights from high to low precision: INT8 (8-bit integer) or INT4 (4-bit integer). A 70B model requires approximately 140GB in FP16, 70GB in INT8, and only 35GB in INT4. Memory usage halves to quarter, and inference speed increases correspondingly (GPU INT8/INT4 compute throughput is far higher than FP16).</p>
+<p>Mainstream Approach Comparison.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Method</th>
+<th>Principle</th>
+<th>Advantage</th>
+<th>Disadvantage</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPTQ</td>
+<td>Layer-wise quantization based on second-order information</td>
+<td>Good precision, supports group-wise quantization</td>
+<td>Requires calibration dataset, time-consuming</td>
+</tr>
+<tr>
+<td>AWQ</td>
+<td>Activation-aware weight quantization</td>
+<td>Protects weight channels sensitive to activations, good precision</td>
+<td>Requires small amount of calibration data</td>
+</tr>
+<tr>
+<td>SmoothQuant</td>
+<td>"Smooths" activation outliers into weights</td>
+<td>Excellent INT8 precision, supports W8A8 (both weights and activations quantized)</td>
+<td>INT4 performance is mediocre</td>
+</tr>
+<tr>
+<td>GGUF (llama.cpp)</td>
+<td>Quantization format for CPU/edge</td>
+<td>Low deployment barrier, runs on CPU</td>
+<td>GPU inference speed inferior to other methods</td>
+</tr>
+</tbody>
+</table></div>
+<p>DeepSeek's Approach. DeepSeek V3 ships directly with an INT4 quantized version. Original FP16 weights are approximately 1.3TB (671B parameters), reduced to approximately 340GB after INT4 quantization. This is the key optimization that makes a 671B model runnable on reasonable hardware configurations. DeepSeek's quantization scheme combines group-wise quantization (independent quantization per 128 weights) with FP8 activations (activation values in 8-bit floating point rather than integer), achieving a good balance between precision and speed.</p>
+<p>Effect. INT8 quantization typically loses 1-2% precision (MMLU benchmark), INT4 loses 2-3%. For inference speed, INT8 is approximately 2x faster than FP16, INT4 approximately 3-4x faster (limited by the number of low-precision compute units on the GPU).</p>
+<p>Trade-off. Quantization is irreversible lossy compression. While precision loss is small, it can amplify in extreme scenarios (long-chain reasoning, code generation edge cases, math competition problems). Quantized models also need re-evaluation; precision cannot be assumed unchanged.</p>
+<h3 id="article-section-7">Lever 5: PD Disaggregation (Prefill-Decode Separation)</h3>
+<p>Principle. LLM inference has two stages with fundamentally different computational characteristics:</p>
+<p>Prefill stage: understanding the input prompt, performing massive matrix multiplications, generating KV Cache. This is compute-bound; GPU compute units are fully loaded but memory utilization is low. For 4000 input tokens, Prefill might complete in 200ms.</p>
+<p>Decode stage: generating output tokens one at a time, each requiring a full read of the KV Cache for attention computation. This is memory-bound; GPU compute units are mostly idle but HBM bandwidth is saturated. For 500 output tokens, Decode might take 5-10 seconds.</p>
+<p>The traditional approach runs Prefill and Decode on the same GPU pool. The problem is that the two stages' resource utilization is complementary but cannot be simultaneously satisfied: during Prefill, memory bandwidth is idle; during Decode, compute is idle. The GPU spends half its time waiting.</p>
+<p><strong>PD Disaggregation</strong> schedules the two stages onto different hardware pools. The Prefill pool uses compute-strong GPUs (e.g., H200, high FP16 throughput), while the Decode pool uses memory-bandwidth-heavy GPUs (e.g., H100 NVL, large HBM bandwidth), or even cheaper hardware (L40S or CPU/FPGA) for low-priority Decode requests. The two pools scale independently, each maintaining high utilization.</p>
+<p>Engineering Challenge. PD disaggregation introduces cross-node communication overhead: KV Cache generated during Prefill must be transferred to Decode nodes. A 4K-context request's KV Cache is approximately 10GB; with RDMA/InfiniBand, latency is about 5-10ms; with Ethernet, it could be 50-100ms. Whether this latency is acceptable depends on the scenario: significant impact for TTFT-sensitive scenarios (real-time chat), negligible for throughput-priority scenarios (batch processing).</p>
+<p>The scheduling system is also far more complex than unified scheduling. It needs to predict Prefill completion time, evaluate Decode pool load, and determine request routing. Mooncake (Moonshot AI/Kimi), Splitwise (Microsoft Research), and DistServe are all explorations in this direction.</p>
+<p>Effect. Resource utilization improves 30-40%. In Kimi's practice, PD disaggregation reduced TTFT for long-context requests (128K+) by 60% while increasing overall throughput by 40%.</p>
+<p>Trade-off. Requires heterogeneous hardware pools and high-bandwidth network interconnects. The scheduling system has high development and maintenance costs. Cross-node KV Cache transfer is sensitive to network latency.</p>
+<p>Who uses it. DeepSeek (self-developed scheduling system), Kimi/Moonshot (Mooncake system), Volcano Engine (partial PD disaggregation), Alibaba Cloud (PD disaggregation in experiments).</p>
+<h3 id="article-section-8">Lever 6: Continuous Batching</h3>
+<p>Principle. GPU compute efficiency depends heavily on batch size. At batch size 1, GPU utilization might be only 20-30%; at batch size 32, it can reach 70-85%. MaaS services need to process large numbers of user requests simultaneously; packing these requests into a batch for parallel computation is the fundamental way to improve efficiency.</p>
+<p>Traditional static batching accumulates requests into a batch before computing together. The problem: the first request to finish in a batch must wait for the slowest request to complete before returning, so response latency is dragged down by the slowest request.</p>
+<p>Continuous Batching (also called In-flight Batching or Iteration-level Batching) solves this. It schedules at the token level: at each Decode iteration step, it checks whether new requests can join the current batch and whether completed requests can exit. Requests don't need to wait for a full batch to start, nor do they wait for other requests to finish before returning.</p>
+<p>Effect. GPU utilization increases from 20-30% (single request) to 70-85% (multi-request continuous batching). Throughput improves 3-4x. This is the lowest engineering cost among all six levers: no model changes, no heterogeneous hardware, just requires the inference engine to support token-level scheduling.</p>
+<p>Trade-off. Almost none. Continuous batching is a standard feature of modern inference engines. The only consideration is QoS (Quality of Service): when high-priority and low-priority requests are mixed in the same batch, scheduling policies must ensure that high-priority request latency isn't affected by low-priority requests.</p>
+<p>Who uses it. All modern inference engines support it: vLLM, SGLang, TensorRT-LLM, DeepSeek's self-developed engine.</p>
+<h2 id="article-section-9">3. Inference Engine Comparison</h2>
+<p>The six levers don't operate independently; they need to be integrated into an inference engine that coordinates their work. Current mainstream inference engines:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Engine</th>
+<th>Developer</th>
+<th>Characteristics</th>
+<th>Main Users</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>vLLM</td>
+<td>UC Berkeley / Community</td>
+<td>Native PagedAttention, widest ecosystem, easy deployment</td>
+<td>SiliconFlow, <a href="http://302.AI" target="_blank" rel="noopener noreferrer">302.AI</a>, many small/medium MaaS</td>
+</tr>
+<tr>
+<td>SGLang</td>
+<td>LMSYS / Community</td>
+<td>RadixAttention + structured generation, strong for Agent scenarios</td>
+<td>DeepSeek API (partial), research institutions</td>
+</tr>
+<tr>
+<td>TensorRT-LLM</td>
+<td>NVIDIA</td>
+<td>Deep CUDA optimization, fastest on NVIDIA hardware</td>
+<td>Large enterprises, cloud providers (Baidu, Tencent)</td>
+</tr>
+<tr>
+<td>DeepSeek Inference Engine</td>
+<td>DeepSeek</td>
+<td>Self-developed full-stack, all six levers built-in, industry benchmark</td>
+<td>DeepSeek's own services</td>
+</tr>
+<tr>
+<td>Mooncake</td>
+<td>Moonshot AI</td>
+<td>PD disaggregation specialist, long-context optimization</td>
+<td>Kimi</td>
+</tr>
+<tr>
+<td>LMDeploy</td>
+<td>OpenMMLab/Shanghai AI Lab</td>
+<td>Domestic open-source, Ascend-compatible</td>
+<td>Some Ascend ecosystem users</td>
+</tr>
+</tbody>
+</table></div>
+<p>A noteworthy trend is "convergent evolution" among inference engines. vLLM is adding SGLang's prefix caching capabilities, while SGLang is borrowing vLLM's continuous batching implementation. TensorRT-LLM has hardware-level advantages on NVIDIA GPUs (directly calling CUTLASS kernels) but poor cross-hardware compatibility. DeepSeek's self-developed engine leads in performance but is not open-source, preventing other providers from using it directly.</p>
+<p>Engine choice has enormous impact on MaaS services. Volcano Engine's core inference engine relies on vLLM and SGLang, with engineering depth limited by open-source community iteration speed. DeepSeek's self-developed engine is the key moat enabling its $0.005/token pricing. SiliconFlow needs to adapt across multiple engines (different models may require different engines), creating high engineering complexity.</p>
+<h2 id="article-section-10">4. Compounding Effects and Marginal Returns</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Lever</th>
+<th>Standalone Cost Reduction</th>
+<th>Combined Contribution</th>
+<th>Maturity</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MoE Dynamic Routing</td>
+<td>~95% (computation)</td>
+<td>Largest single contribution</td>
+<td>Production-mature</td>
+</tr>
+<tr>
+<td>Attention Sparsification</td>
+<td>~60% (attention compute)</td>
+<td>Medium, scenario-dependent</td>
+<td>Experimental to production</td>
+</tr>
+<tr>
+<td>KV Cache Management</td>
+<td>Throughput 3-5x</td>
+<td>Large, engineering must-do</td>
+<td>Production standard</td>
+</tr>
+<tr>
+<td>Quantization</td>
+<td>Memory 50-75%</td>
+<td>Large, lowers hardware barrier</td>
+<td>Production-mature</td>
+</tr>
+<tr>
+<td>PD Disaggregation</td>
+<td>Utilization +30-40%</td>
+<td>Medium, requires heterogeneous hardware</td>
+<td>Top-tier providers using</td>
+</tr>
+<tr>
+<td>Continuous Batching</td>
+<td>Utilization +50-60%</td>
+<td>Foundational, must-do</td>
+<td>Production standard</td>
+</tr>
+</tbody>
+</table></div>
+<p>Six levers combined: DeepSeek V3/R1 series per-token cost from industry baseline $0.12 to approximately $0.005, a 96% reduction (source: DeepSeek V3 technical report). With only one lever (e.g., only quantization), costs drop 30-50%. Two levers combined (quantization + KV Cache management) achieve 70-80%. Truly breakthrough cost reduction requires four or more levers working in concert.</p>
+<p>But the levers have interaction effects; they're not simple multiplication. MoE reduces computation but increases memory requirements (all expert parameters must be loaded). Quantization reduces memory, potentially affecting PD disaggregation's KV Cache transfer strategy. Attention sparsification has different effects on different MoE experts. These interactions mean the inference engine needs global joint optimization, not per-lever independent tuning.</p>
+<p>The Jevons Paradox applies here again. Technology compressed costs by 96%, but total token consumption grew over a thousandfold. The industry's total computing expenditure didn't decrease; it increased. ByteDance's 2025 computing bill of 30+ billion yuan is the evidence. This means the ceiling for inference optimization isn't "cost going to zero" but rather "every optimization unlocks new demand that the Jevons Paradox absorbs, requiring continued optimization."</p>
+<h2 id="article-section-11">5. Frontier Directions</h2>
+<p>Inference optimization continues to evolve rapidly. Several directions worth watching:</p>
+<p>Speculative Decoding. A small model (draft model) quickly generates several candidate tokens, then a large model (target model) verifies them in parallel. If the small model's guesses are correct, it's equivalent to producing large-model output at small-model cost. Llama 3 and DeepSeek are both exploring this direction. Measured throughput improvement of 2-3x, but requires finding a draft model whose distribution matches the target model.</p>
+<p>FP8 Inference. FP8 (8-bit floating point) sits between FP16 and INT8, with minimal precision loss but speeds approaching INT8. NVIDIA H100/H200 natively supports FP8 computation. TensorRT-LLM and vLLM are both adding FP8 support. This could become the standard configuration for next-generation inference engines.</p>
+<p>Multi-tier Caching. Layering KV Cache storage across HBM, DRAM, and SSD, with LRU eviction policies migrating between tiers. For ultra-long context (128K-1M) scenarios, a single GPU's HBM cannot hold the complete KV Cache. Multi-tier caching makes long-context inference feasible. The Mooncake system has done deep exploration in this direction.</p>
+<p>Compiler Optimization. AI compilers (TorchInductor, TensorRT, OpenAI Triton) can perform global computation graph optimization: operator fusion (combining multiple small operators into one large kernel), memory reuse, automatic mixed precision. Deep integration between inference engines and compilers is the next optimization frontier. DeepSeek's self-developed engine reportedly makes heavy use of Triton custom kernels rather than relying on framework-provided CUDA kernels.</p>
+<p>On-device Inference. As model quantization and small models (7B-14B) improve, more inference can happen on-device (phones, PCs, edge devices). Apple Neural Engine, Qualcomm AI Engine, and Intel AI PC are all pushing this direction. On-device inference latency (&lt;10ms) is far superior to cloud (50-200ms), but model capability is limited. Edge-cloud collaboration (simple tasks on-device, complex tasks in cloud) is the long-term direction.</p>
+<hr />
+<p><strong>Disclaimer:</strong> This article is based on publicly available information, with technical data primarily referencing the DeepSeek V3 technical report (arXiv:2412.19437), vLLM paper (PagedAttention, SIGGRAPH 2023), SGLang paper (RadixAttention, ICML 2024), Mooncake technical report, Longformer/Big Bird papers, and official documentation and GitHub repositories of various inference engines. Cost data represents engineering estimates; actual values vary significantly based on deployment conditions. This is not investment advice. Data as of June 2026.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/maas-inference-tech-stack/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/maas-inference-tech-stack/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;MaaS Inference Tech Stack: How Six Levers Cut Cost by 96%&quot;, Locsic, 2026-06-16, https://locsic.com/thinking/maas-inference-tech-stack/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;MaaS Inference Tech Stack: How Six Levers Cut Cost by 96%&quot;, Locsic, 2026-06-16, https://locsic.com/thinking/maas-inference-tech-stack/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/maas-token-distribution-business/">
+                <span class="related-card-meta"><time datetime="2026-06-16">2026-06-16</time><span>27 min read</span></span>
+                <strong>The Token Distribution Era: MaaS Service Models and Business Anatomy</strong>
+                <em>China&#039;s MaaS break-even line is 5-7 yuan/million tokens, with mainstream pricing below cost. How do four service models coexist? Three competitive paths each have distinct advantages and ceilings.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 min read</span></span>
+                <strong>SGLang Summit: The Technical Roadmap and Future of Inference Engines</strong>
+                <em>The first SGLang Summit disclosed a concrete technical roadmap: v1.0 bets the engine&#039;s architectural center on agent workloads — multi-type state and histories that outgrow GPU memory push the engine&#039;s core capability from throughput to state management, with hierarchical caching as the answer: median TTFT down 60% in a multi-turn benchmark, and iFlytek&#039;s production cache hit rate up from 30% to 95%. One engine stack now spans four computing platforms, RL weight-update pauses drop from 53 to 7.2 seconds, and most merged PRs are already AI-produced. The competition has changed axes: state, heterogeneity, and AI-written engines.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 min read</span></span>
+                <strong>Agent-Written Inference Engines Beat SGLang</strong>
+                <em>An inference engine written by an AI agent out-earned SGLang in a test run by the paper&#039;s authors. Each agent got twelve hours to write an engine from scratch for a 320-billion-parameter model, serve the same replayed coding traffic as SGLang, and be scored by simulated income per GPU-hour. Two of the eleven engines came out ahead, the best earning about forty percent more, and six earned nothing. Neither winner decoded faster than SGLang; the edge came from how requests were queued and admitted. The question the paper set out to answer is how far an agent can take this kind of systems engineering on its own.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/deepinfer-architecture-performance-economics-production/">
+                <span class="related-card-meta"><time datetime="2026-10-23">2026-10-23</time><span>90 min read</span></span>
+                <strong>DeepInfer Deep Dive: How DeepSeek Designs Model, Cache, and Scheduling into a Token Factory</strong>
+                <em>From DeepSeek&#039;s open-source code and technical report: how CED, CSA2, SWA bounded replay, Wide-EP, DSpark, and async scheduling fit together; what the performance and inference-economics claims hold; and the extension interfaces, validation gates, and selection advice for production.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/spacex-cursor-acquisition/"><span>Newer</span><strong>No Independent Future for Tool Companies Without Their Own Models? SpaceX&#039;s $60B Cursor Acquisition and the Endgame of AI Coding</strong></a><a href="/thinking/maas-token-distribution-business/"><span>Older</span><strong>The Token Distribution Era: MaaS Service Models and Business Anatomy</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">MaaS</span><span class="tag">推理优化</span><span class="tag">vLLM</span><span class="tag">DeepSeek</span><span class="tag">AI基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Evaluation Framework: Effectiveness, Efficiency, Experience</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Six Levers of Inference Optimization</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Lever 1: MoE Dynamic Routing</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Lever 2: Attention Sparsification</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Lever 3: KV Cache Memory Management</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Lever 4: Quantization</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Lever 5: PD Disaggregation (Prefill-Decode Separation)</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Lever 6: Continuous Batching</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>3. Inference Engine Comparison</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>4. Compounding Effects and Marginal Returns</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>5. Frontier Directions</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-16</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

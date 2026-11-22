@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows — Locsic</title>
+  <meta name="description" content="From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows — Locsic" />
+  <meta property="og:description" content="From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/chia-agentic-chip-design/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/chia-agentic-chip-design/en-fig1-three-routes.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="chip-design" />
+  <meta property="article:tag" content="EDA" />
+  <meta property="article:tag" content="RFIC" />
+  <meta property="article:tag" content="AI Reshapes Work" />
+  <meta property="article:tag" content="Agent" />
+  <meta property="article:tag" content="ResearchStudio" />
+  <meta property="article:tag" content="Loop Engineering" />
+  <meta property="article:tag" content="Workflows" />
+  <meta property="article:tag" content="Publishing" />
+  <meta property="article:tag" content="Operations" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows — Locsic" />
+  <meta name="twitter:description" content="From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/chia-agentic-chip-design/en-fig1-three-routes.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/chia-agentic-chip-design/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/chia-agentic-chip-design/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/chia-agentic-chip-design/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/chia-agentic-chip-design/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/chia-agentic-chip-design/"},"headline":"When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows","description":"From Berkeley's CHIA framework to Princeton's AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously.","image":["https://locsic.com/media/articles/chia-agentic-chip-design/en-fig1-three-routes.png","https://locsic.com/media/articles/chia-agentic-chip-design/en-fig2-chia-loop.png"],"inLanguage":"en","keywords":"AI, chip-design, EDA, RFIC, AI Reshapes Work, Agent, ResearchStudio, Loop Engineering, Workflows, Publishing, Operations, AI Infrastructure Rebuild","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Reshapes Work","url":"https://locsic.com/observe/ai-reshapes-work/"},{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://synopsys.ai/","http://dso.ai/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/chia-agentic-chip-design/","datePublished":"2026-06-30T02:55:07.981Z","dateModified":"2026-06-30T06:44:28.127Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows","item":"https://locsic.com/thinking/chia-agentic-chip-design/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/chia-agentic-chip-design/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/chia-agentic-chip-design/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/chia-agentic-chip-design/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows</h1>
+        <p class="detail-summary js-detail-summary">From Berkeley&#039;s CHIA framework to Princeton&#039;s AI-RFIC breakthrough — AI is breaching both digital and analog chip design simultaneously. Architects don&#039;t write RTL; architects design loops</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-30</span><span>Thinking</span><span>13 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-reshapes-work/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Reshapes Work</strong>
+    </a><a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="related">
+      <span>Related</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="784aecaa7ca0ac06a69dabef9c37e18adbb88183bce5a6ca0f1d3ce5a03ee6d8"><hr />
+<p>OpenAI's Jalapeño inference chip went from design to tape-out in 9 months (per OpenAI's official announcement). Broadcom typically takes 12–18 months to deliver a custom ASIC for a client. These numbers are already "miracle speed" by industry standards. But a cluster of changes now underway in the semiconductor industry suggests that the next phase may measure design cycles in weeks, not months.</p>
+<p>The signals come from three directions: commercial EDA vendors embedding AI into their products, AI companies using their own models to accelerate in-house chip development, and academia releasing open-source frameworks that turn the entire design flow into an agent-driven process. The latest example of the third is UC Berkeley ADEPT Lab's CHIA framework.</p>
+<h2 id="article-section-1">The AI-ification of Chip Design: Three Routes</h2>
+<p>Before diving into CHIA, you need the full picture of AI in chip design. Three parallel routes are advancing simultaneously:</p>
+<h3 id="article-section-2">Route 1: EDA Vendors Embed AI</h3>
+<p>Synopsys's <a href="http://Synopsys.ai" target="_blank" rel="noopener noreferrer">Synopsys.ai</a> platform claims 30% productivity improvement and 5× development cycle acceleration across the full chip lifecycle (vendor-reported figures). Its core product, <a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a>, uses AI to search the PPA (power-performance-area) optimization space. Cadence's Cerebrus automatically runs Innovus flows in parallel, using AI to tune parameters for PPA optimization; the company says some customers have achieved up to 10× productivity gains on RTL and verification tasks (vendor-reported best-case figures). At ICCAD 2025 in late 2025, Cadence formally introduced the concept of "agentic AI-driven chip design" and a vision of L5 autonomous IC design.</p>
+<p>This is incremental enhancement of an existing workflow. AI helps with parameter search, placement and routing optimization, timing closure, and test-case generation — but humans stay in the loop for critical decisions. The toolchain hasn't changed; the way of working is changing. Google DeepMind's AlphaChip is another example: using AI for floorplanning optimization, compressing weeks of expert physical design work into hours. It's a special case of Route 1 — applying AI at the physical design stage rather than the front-end design stage.</p>
+<h3 id="article-section-3">Route 2: AI Companies Design Their Own Chips</h3>
+<p>OpenAI's Jalapeño (jointly with Broadcom, 9 months design-to-tape-out), Google's TPU, Amazon's Trainium, Meta's MTIA. For these companies, AI capability is itself a chip design tool — OpenAI has stated explicitly that "development was accelerated with assistance from its own models." But which stages were accelerated, and by how much — no public data exists.</p>
+<h3 id="article-section-4">Route 3: Agentic Chip Design</h3>
+<p>This is the direction CHIA represents. Not AI assisting humans in design, but AI driving the design loop itself. The human shifts from "executor" to "quality gatekeeper" and "goal definer."</p>
+<p>The three routes are not mutually exclusive. Synopsys and Cadence are extending Route 1's copilot capabilities toward Route 3's agentic direction. CHIA, from the academic side, provides a fully open-source, composable framework that lets any researcher experiment with Route 3.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/chia-agentic-chip-design/en-fig1-three-routes.png" alt="Three Routes of AI in Chip Design" loading="lazy" decoding="async" width="2550" height="2075" srcset="/media/articles/chia-agentic-chip-design/image.locsic-7633eb3597228c48-640.webp 640w, /media/articles/chia-agentic-chip-design/image.locsic-7633eb3597228c48-960.webp 960w, /media/articles/chia-agentic-chip-design/image.locsic-7633eb3597228c48-1440.webp 1440w, /media/articles/chia-agentic-chip-design/en-fig1-three-routes.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three Routes of AI in Chip Design</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/chia-agentic-chip-design/en-fig2-chia-loop.png" alt="CHIA Loop Architecture" loading="lazy" decoding="async" width="2550" height="1905" srcset="/media/articles/chia-agentic-chip-design/image.locsic-08b40312e0ca23f6-640.webp 640w, /media/articles/chia-agentic-chip-design/image.locsic-08b40312e0ca23f6-960.webp 960w, /media/articles/chia-agentic-chip-design/image.locsic-08b40312e0ca23f6-1440.webp 1440w, /media/articles/chia-agentic-chip-design/en-fig2-chia-loop.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>CHIA Loop Architecture</figcaption></figure>
+<h2 id="article-section-5">CHIA's Core Abstraction: The Loop as Design Flow</h2>
+<p>CHIA stands for "Co-designing Hardware/software with Intelligent Agents." The author team consists of core Berkeley ADEPT members: Yakun Sophia Shao, Borivoje Nikolić, Christopher Fletcher, Sagar Karandikar — the same people who built Chipyard, FireSim, and gem5, the infrastructure that much of the RISC-V research community runs on.</p>
+<p>CHIA's core abstraction is called the CHIA Loop: a directed cyclic graph whose nodes are chip design tools (Chipyard, gem5, FireSim), commercial CAD abstraction layers (Hammer), evolutionary search agents (AlphaEvolve, AdaEvolve), and LLMs. The framework orchestrates data flow and control flow between these nodes, providing fault tolerance, profiling, and distributed execution.</p>
+<p>The elegance of the abstraction lies in this: it doesn't prescribe how you design a chip — it prescribes how you orchestrate a design flow. A single CHIA Loop can express any AI-driven design pattern — single-shot LLM generation, evolutionary search, multi-agent collaboration, human-in-the-loop.</p>
+<p>This solves the most frustrating problem in AI chip design research today: every lab writes its own glue scripts to cobble together various tools, producing results that are neither reproducible nor scalable. CHIA's positioning is analogous to PyTorch for deep learning — not the most intelligent AI, but the infrastructure that enables others to rapidly experiment and reproduce results.</p>
+<h2 id="article-section-6">Five Case Studies: From Understanding to Creation</h2>
+<p>The paper uses five case studies to demonstrate that agents within a CHIA Loop can produce production-grade RTL — validated against over 25 trillion SPEC CPU2006 instructions (equivalent to a BOOM processor running the full SPEC CPU2006 benchmark suite over 200 times, an order of magnitude deeper than typical industrial verification coverage), meeting frequency and area constraints on both open-source and commercial process libraries.</p>
+<p>The five cases form a progression, each addressing a long-standing pain point in chip design:</p>
+<ol>
+<li><strong>Understanding existing RTL</strong>: An agent automatically generates a gem5 simulator model from BOOM processor RTL source code, solving the classic pain point of RTL-simulator desynchronization — a problem that typically costs an engineer two weeks of manual alignment every time the RTL changes.</li>
+<li><strong>Modifying RTL</strong>: An agent implements new microarchitectural features in the BOOM out-of-order superscalar RISC-V processor, passing full SPEC CPU2006 validation while improving frequency and area. The difficulty: inserting a new feature into tens of thousands of lines of RTL where one wrong line crashes the entire pipeline, and SPEC must pass or you start over. The agent pulled it off.</li>
+<li><strong>Optimizing performance</strong>: An agent analyzes IPC (instructions per cycle) bottlenecks, identifies critical paths, and reasons across microarchitectural levels to generate optimization proposals. This is effectively asking an agent to act as a performance architect — not just finding hotspots in a profile report, but understanding why each hotspot exists and which layers to fix across.</li>
+<li><strong>Discovering new combinations</strong>: Based on AlphaEvolve's evolutionary search, the agent parallel-explores the architectural design space within the CHIA framework and reproduces a 2025 state-of-the-art cache replacement policy. A note: "new" here means new combinations within a known design space, not paradigm-level breakthroughs.</li>
+<li><strong>Integrating into collaboration</strong>: An agent autonomously handles GitHub issues for the CIRCT compiler project, understands the compiler IR infrastructure, makes correct modifications, and submits them in a way acceptable to maintainers. This step validates not technical capability, but collaborative capability — whether an agent's patches can be accepted by a human community.</li>
+</ol>
+<p>The ordering of these five cases is not arbitrary — from understanding to modification, from modification to optimization, from optimization to discovery, from discovery to collaboration. Each step demands a higher degree of autonomy than the last.</p>
+<h2 id="article-section-7">How Far Has Commercial AI-EDA Already Gone?</h2>
+<p>CHIA is an academic framework, but commercial EDA vendors aren't waiting. Synopsys and Cadence have already deployed AI capabilities in their products, and they have customer data.</p>
+<p><strong><a href="http://Synopsys.ai" target="_blank" rel="noopener noreferrer">Synopsys.ai</a></strong>'s product portfolio spans digital design (<a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a> for implementation search optimization), verification (automated test generation, regression analysis, root-cause identification), and test (optimized test pattern generation). In 2026, a strategic partnership with NVIDIA brought GPU acceleration to engineering compute. The vendor's claimed numbers are "30% productivity improvement across the full lifecycle" and "5× development cycle acceleration." These figures come from the vendor and should be read as marketing claims, but the direction is clear: AI is no longer just a copilot for writing Verilog — it's entering the full engineering workflow.</p>
+<p><strong>Cadence</strong> formally introduced the L5 autonomous IC design concept at ICCAD 2025. Cerebrus handles digital implementation optimization; Verisium handles verification. Cadence's collaboration with NVIDIA has expanded into agentic AI and digital twins. Semiconductor Engineering convened an industry discussion with Cadence, Synopsys, Siemens EDA, Baya Systems, and ChipAgents. The consensus: everyone is talking about an agentic workflow that spans spec → RTL → verification → physical design → sign-off, not single-point copilots.</p>
+<p><strong>The key difference between CHIA and commercial tools</strong>: Synopsys and Cadence's AI capabilities are embedded within their own closed-source toolchains. Customers can only use them through vendor-provided interfaces. CHIA is fully open-source, based on the RISC-V ecosystem (BOOM + Chipyard + CIRCT). Researchers can freely modify any part of the pipeline. This means CHIA is better suited for frontier exploration — letting an agent freely modify the instruction set to explore trade-offs — while commercial tools are better suited for incremental optimization in production environments.</p>
+<p>This dividing line may blur within 2–3 years. If Synopsys and Cadence open more APIs for external agent invocation, or if CHIA's academic results get commercialized, the two routes will converge.</p>
+<h2 id="article-section-8">The China Perspective: A Window for Domestic EDA</h2>
+<p>China's trajectory in AI-driven chip design is out of sync with the global one, but it has its own window.</p>
+<p>An Orient Securities research report dated June 29, 2026, notes that domestic EDA has established relatively clear breakthrough paths in mature nodes, analog full-flow, manufacturing-side EDA, device modeling, yield analysis, and digital verification. Advanced-node full-flow tools remain dominated by Synopsys, Cadence, and Siemens EDA, and are unlikely to be fully replaced in the short term.</p>
+<p>For China's domestic EDA, AI isn't a shortcut to leapfrogging, but it is a new value layer. Orient Securities' assessment: once AI enters EDA, it won't simply replace traditional tools. Instead, through automated test-case generation, PPA search, fault localization, and multi-round optimization, it drives higher tool invocation frequency and compute consumption, reinforcing platform stickiness. This implies that EDA's business model will migrate from "selling tool licenses" to "selling AI optimization services."</p>
+<p>For domestic chip designers like HiSilicon and UNISOC, open-source frameworks like CHIA offer an additional value: against the backdrop of US export controls restricting access to advanced commercial EDA tools, an agentic design framework built on the RISC-V open-source ecosystem provides a technical pathway that does not depend on Synopsys or Cadence. This pathway currently remains at the academic stage, but its strategic reserve value is already apparent.</p>
+<h2 id="article-section-9">The Sober Boundaries</h2>
+<p>CHIA is not magic. Several boundary conditions need to be stated clearly:</p>
+<p><strong>Functional verification ≠ physical verification.</strong> The RTL produced by agents passed 25 trillion SPEC instruction functional verification, but functional correctness does not equal post-tape-out viability. Power integrity, signal integrity, thermal distribution, manufacturing variation — these physical sign-off stages (final checks confirming that a chip meets foundry acceptance standards across power, timing, manufacturing variation, and other physical dimensions before tape-out) still require traditional EDA tools and human engineering judgment. CHIA currently covers the front end of design (RTL level), not the back end (physical design level).</p>
+<p><strong>Evolutionary search ≠ architectural breakthrough.</strong> Evolutionary algorithms excel at local optimization along the Pareto frontier of known architectural spaces. But if the next breakthrough requires leaping outside the current search space — say, from traditional cache hierarchies to near-memory computing — agents cannot "invent" new paradigms on their own. They excel at making trade-offs within known frameworks, not at paradigm restructuring. Case Study 4's "new combinations" recombine cache replacement policy parameters within a known design space, not invent a new cache architecture paradigm.</p>
+<p><strong>Academic framework ≠ production line.</strong> CHIA will soon be open-sourced, but between an academic framework and a TSMC production line lies a vast amount of engineering work: deep integration with commercial PDKs, alignment with foundry process parameters, and the full complexity of physical design. The paper itself acknowledges that the case studies are not exhaustive demonstrations.</p>
+<h2 id="article-section-10">Where CHIA Doesn't Reach: AI Is Designing Radio Chips That Humans Couldn't Even Imagine</h2>
+<p>CHIA's current boundary stops at the RTL level of digital chips. But that doesn't mean the boundary of AI chip design stops there. In a domain CHIA hasn't touched — analog and RF chip design — something even more radical is unfolding.</p>
+<p>On June 24, 2026, Princeton University EE associate professor Kaushik Sengupta published a comprehensive retrospective in IEEE Spectrum, "AI Is Designing Radio Chips That Humans Couldn't Even Imagine," summarizing three years of work: AI designing RF integrated circuits (RFICs) from scratch, without any human templates, producing layouts that look like QR codes but outperform state-of-the-art handcrafted designs.</p>
+<p><strong>Why RF design is harder to automate than digital RTL.</strong> Digital chip design flows are highly standardized — RTL to gate-level netlist to physical layout, each step with mature algorithmic tools. RF design is fundamentally different: it's an engineering contest spanning multiple physical domains. Maxwell's equations govern EM field interactions with active and passive devices across spatial and temporal scales. Thermodynamics dictates heat generation and dissipation. Thermo-mechanical principles determine packaging reliability under temperature swings. Incorporating all physical constraints simultaneously creates a design space that is nearly impossible to manage. Every decision triggers cascading effects — push one corner down, and multiple others pop up.</p>
+<p>This is why, for decades, the semiconductor industry has held a consensus: "Digital design is science; RF design is art" — a "dark art" demanding years of experience to master. A veteran RF designer can spend years and tens to hundreds of millions of dollars to complete a single new chip. If any step fails to meet spec — impedance mismatch, thermal density, a passive structure deviating from design — it's back to the beginning.</p>
+<p><strong>How AI designs RF chips without templates.</strong> Sengupta's team uses a two-phase approach. Phase one: a reinforcement learning framework. The agent explores circuit architecture, topology, device parameters, and even EM interface characteristics from scratch — using zero human-provided circuit templates. Training is analogous to AlphaGo Zero playing against itself rather than learning from human games. Training takes days to a week; once trained, the agent generates a complete new circuit design in minutes. Phase two: a CNN-based AI simulator replaces traditional electromagnetic solvers. Conventional EM simulation software solves Maxwell's equations from scratch — a single iteration can take tens of minutes to hours. The CNN simulator predicts S-parameters directly from structural images, bypassing the underlying physics computation entirely, dropping simulation time from tens of minutes to single-digit milliseconds. The two phases linked together form an end-to-end AI RF chip designer.</p>
+<p><strong>How radical are the results.</strong> In 2023, the team published a proof-of-concept — a power amplifier for the 30–100 GHz range (covering 5G mmWave and radar bands). The final design achieved the best combination of bandwidth, output power, and efficiency for silicon-based PAs at the time. In 2024, the team demonstrated the method extends to multi-port ICs: traditionally, 16 S-parameters for a 4-port design required days to weeks of simulation; the AI method completes it in minutes. And the most striking finding: <strong>there is no evidence that human-designed templates are optimal for modern design goals.</strong> AI-generated layouts bear no resemblance to conventional RFIC symmetric geometries — they look more like pixelated QR codes or random patterns — yet the physical prototypes repeatedly outperformed state-of-the-art designs at the time.</p>
+<p><strong>What this signal means for chip design.</strong> If CHIA proves that digital RTL can shift from manual authoring to agent-driven generation, Princeton's RFIC research proves something else: even the domain considered the least automatable corner of chip design — the "dark art" of analog/RF — has already been breached by AI. And not through incremental optimization, but through generation from scratch.</p>
+<p>Taken together, these two events point to a larger assessment: <strong>AI chip design isn't penetrating one domain at a time — it's breaking through at both the digital and analog ends simultaneously.</strong> This isn't "EDA tools getting smarter." It's "the abstraction level of chip design shifting from RTL/circuit-level to intent-level" — whether CHIA's "human defines goals, agent finds RTL implementation," or Princeton's "human provides S-parameters, AI generates EM structures," the paradigm is the same: the designer moves from executor to goal-definer and verifier.</p>
+<p>Of course, Princeton's method has its own boundaries. AI can produce erroneous circuit designs that still require human validation — just as CHIA's "functional verification ≠ physical verification" reminds us, this is not a zero-human system. Sengupta himself notes that data volume remains the bottleneck: without an "ImageNet moment" of large-scale training data, AI RF design's generalization capability remains limited. But this doesn't change the fundamental fact: if even the "dark art" can be automated, there is no corner of chip design AI cannot reach.</p>
+<h2 id="article-section-11">The Industrial Implications of Compressed Design Cycles</h2>
+<p>If agentic chip design becomes practical within 2–3 years, several assessments are worth making early:</p>
+<p><strong>The custom chip barrier drops.</strong> Broadcom's AI custom chip business generated approximately $20 billion in FY2025 revenue (per Broadcom's financial reports). Its core value proposition is "we customize ASICs for you." If agents automate most of the customization work, the barrier drops from "hire 200 ASIC engineers" to "deploy an agentic design flow + pay the compute bill." Broadcom's client relationships and process expertise won't vanish, but the cost-structure advantage underpinning a $20 billion business will compress — customizing an AI chip no longer requires customizing two hundred people.</p>
+<p><strong>A structural tailwind for RISC-V, and the redefinition of the architect's role.</strong> These are two related shifts. All five of CHIA's case studies are built on RISC-V — open-source ISA and modular design are a natural fit for agent-driven design exploration; agents can freely modify the instruction set to explore trade-offs, whereas x86 and ARM's closed ISAs constrain the exploration space. Meanwhile, over the past decade, chip design's abstraction level has steadily risen: from transistor to gate-level to RTL to HLS. CHIA lifts abstraction to the "intent level": describe performance goals, and agents find implementation paths. CHIA's paper shows that an agent can complete a full case study end-to-end in hours, while the same work in a traditional design flow typically takes weeks. The most sought-after chip designers of the next decade won't be the best Verilog writers — they'll be the best at using agents to explore architectural space.</p>
+<p>From a talent structure perspective, Synopsys's "30% productivity improvement" implies that a 50-person chip design team might shrink to 35 under AI — but the reduction isn't uniform. It cuts 15 junior RTL engineers while adding 1–2 architect-level agent orchestrators. The pyramid base shrinks; the apex becomes taller.</p>
+<hr />
+<p><strong>Architects don't write RTL. Architects design loops.</strong> When design loops can run in parallel across hundreds of machines, and agents can produce complete RTL validated against 25 trillion instructions in hours — how should the chip architect's skill stack be rewritten?</p>
+<p>Synopsys and Cadence are already selling the incremental answer: "30% productivity improvement" — same teams, more output, no fundamental rethinking required. CHIA points to a more radical answer — commercial EDA pursues incremental optimization; open-source academic frameworks pursue radical restructuring. Which one reaches the production line first depends on how far agents can go in physical design and sign-off over the next two years. But whether gradual or radical, the direction is the same: the bottleneck in chip design capability is shifting from "how many people" to "how many good loops you've designed."</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/chia-agentic-chip-design/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/chia-agentic-chip-design/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows&quot;, Locsic, 2026-06-30, https://locsic.com/thinking/chia-agentic-chip-design/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows&quot;, Locsic, 2026-06-30, https://locsic.com/thinking/chia-agentic-chip-design/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/intelligent-org-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-11-20">2026-11-20</time><span>18 min read</span></span>
+                <strong>Anatomy of the Intelligent Organization: Form, Collaboration, Mechanisms, and Architecture</strong>
+                <em>At Baidu World 2026, Robin Li called the next act of AI the intelligent organization. His reasoning: companies have replaced the electric motor without redesigning the factory. The claim has an economic-history basis: electrification&#039;s productivity dividend took roughly forty years to arrive, and what it waited for was the rearranged factory. But in every dimension the speech covered only the generative side and left out acceptance. Fill that side in, and the intelligent organization is four layers and three roles: Builder, Seller, and the Steward the speech never named, the acceptor who answers for machine work. It also needs four subsystems: measurement and incentives, memory, acceptance, and access and safety. Execution goes to machines; acceptance and accountability stay with people. How fast an organization evolves depends on its acceptance capacity.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/researchstudio-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>52 min read</span></span>
+                <strong>Inside Microsoft&#039;s ResearchStudio: Can AI Automate the First and Last Mile of Research?</strong>
+                <em>An engineering manifesto on skill engineering, a deep teardown of Microsoft Research&#039;s AI research system, and an epistemological question about how expertise is transmitted.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/anthropic-loop-guide/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>22 min read</span></span>
+                <strong>Decoding Anthropic&#039;s Loop Engineering Guide: Four Loop Types and Their Boundaries</strong>
+                <em>Full analysis of Anthropic&#039;s official Loop Engineering guide. Four loop types, SKILL.md verification encoding, seven token levers, four code quality principles.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/glm53-post-training-scaling/">
+                <span class="related-card-meta"><time datetime="2026-08-15">2026-08-15</time><span>30 min read</span></span>
+                <strong>A Generational Upgrade Without a New Engine: GLM-5.3 and the Second Half of Post-Training</strong>
+                <em>GLM-5.3 ships on the exact same 743B base as GLM-5.2, with every gain from post-training: Terminal-Bench up six-fold, coding near Fable 5, CyberGym past Mythos 5 as the best open-weight score. We break down the environment factory mechanism (research/judge agents building environments autonomously), the economics of base reuse (vs DeepSeek V4-Flash&#039;s 284B beating a 1.6T preview), and the blind spots independent testing exposed — leaps within environment coverage, stagnation outside it.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/corning-glassbridge-cpo-coupling/"><span>Newer</span><strong>Corning GlassBridge: Fiber-to-PIC Coupling and the Limits of CPO Manufacturing Claims</strong></a><a href="/thinking/tokenmaxxing-economics/"><span>Older</span><strong>When Tokens Stop Being Costs and Start Being Capital: The Economics of Tokenmaxxing 2.0</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">chip-design</span><span class="tag">EDA</span><span class="tag">RFIC</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>The AI-ification of Chip Design: Three Routes</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Route 1: EDA Vendors Embed AI</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Route 2: AI Companies Design Their Own Chips</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Route 3: Agentic Chip Design</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>CHIA&#039;s Core Abstraction: The Loop as Design Flow</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Five Case Studies: From Understanding to Creation</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>How Far Has Commercial AI-EDA Already Gone?</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>The China Perspective: A Window for Domestic EDA</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>The Sober Boundaries</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Where CHIA Doesn&#039;t Reach: AI Is Designing Radio Chips That Humans Couldn&#039;t Even Imagine</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>The Industrial Implications of Compressed Design Cycles</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-30</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

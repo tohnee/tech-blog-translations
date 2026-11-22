@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Code World Modeling: The Dark Thread Behind AI Reasoning Training — Locsic</title>
+  <meta name="description" content="Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Code World Modeling: The Dark Thread Behind AI Reasoning Training — Locsic" />
+  <meta property="og:description" content="Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Reasoning" />
+  <meta property="article:tag" content="Code Generation" />
+  <meta property="article:tag" content="RL Training" />
+  <meta property="article:tag" content="Process Supervision" />
+  <meta property="article:tag" content="The Future of Software" />
+  <meta property="article:tag" content="Software" />
+  <meta property="article:tag" content="Developer Tools" />
+  <meta property="article:tag" content="AI Coding" />
+  <meta property="article:tag" content="Work Surface" />
+  <meta property="article:tag" content="Verification" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Code World Modeling: The Dark Thread Behind AI Reasoning Training — Locsic" />
+  <meta name="twitter:description" content="Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/code-execution-prediction-rl-reasoning/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/code-execution-prediction-rl-reasoning/"},"headline":"Code World Modeling: The Dark Thread Behind AI Reasoning Training","description":"Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process…","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, Reasoning, Code Generation, RL Training, Process Supervision, The Future of Software, Software, Developer Tools, AI Coding, Work Surface, Verification, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"The Future of Software","url":"https://locsic.com/observe/future-of-software/"}],"citation":["https://mp.weixin.qq.com/s/z4m0Z3ulKUViYYPaQtY-yg"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/code-execution-prediction-rl-reasoning/","datePublished":"2026-05-25T11:08:15.465Z","dateModified":"2026-05-25T11:08:15.465Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Code World Modeling: The Dark Thread Behind AI Reasoning Training","item":"https://locsic.com/thinking/code-execution-prediction-rl-reasoning/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/code-execution-prediction-rl-reasoning/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/code-execution-prediction-rl-reasoning/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/code-execution-prediction-rl-reasoning/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Code World Modeling: The Dark Thread Behind AI Reasoning Training</h1>
+        <p class="detail-summary js-detail-summary">Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process supervision, where code execution prediction becomes a universal reasoning pre-training ground — and the first path to intelligence improvement that doesn&#039;t depend on human data.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-05-25</span><span>Thinking</span><span>22 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/future-of-software/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>The Future of Software</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="149a473ff0c1085858c1bceb6d34d38e75c84d9f981c9a1e9632012723d9e23c"><h2 id="article-section-1">Code World Modeling: The Dark Thread Behind AI Reasoning Training</h2>
+<p>Tracing a secret hinted at by an Anthropic researcher, we followed six papers to uncover a training paradigm bigger than expected: verifier-grounded process supervision, where code execution prediction becomes a universal reasoning pre-training ground — and the first path to intelligence improvement that doesn't depend on human data.</p>
+<blockquote>
+<p>Two people, one thread, six papers, and a truth bigger than anyone guessed.</p>
+</blockquote>
+<hr />
+<h2 id="article-section-2">The Crime Scene</h2>
+<p>March 2026, Silicon Valley. Zhang Xiaojun interviews Yao Shunyu.</p>
+<p>His resume reads like fiction — undergraduate physics at Tsinghua, a Stanford PhD in theoretical physics, nine years studying non-Hermitian systems and quantum black holes. The year he graduated, he made a decision that left his peers stunned: walk away from nine years of physics and dive headfirst into AI. Over the next two years, he trained models at Anthropic and Google DeepMind, contributing to Claude 3.7, 4, 4.5 and Gemini 3.</p>
+<p>Four hours of conversation. Partway through, Zhang asked a seemingly simple question:</p>
+<p><strong>Why is Claude necessarily better at coding than GPT-4?</strong></p>
+<p>Yao's response was intriguing. It wasn't that he didn't want to answer — it was that saying it would give something away. His phrasing was precise:</p>
+<blockquote>
+<p>There is a reason. It's a purely technical reason. But I genuinely can't tell whether it was stumbled upon randomly at first or was intentional — whether it emerged bottom-up and then became top-down strategy.</p>
+</blockquote>
+<p>Three key phrases. <strong>Purely technical reason. Emerged bottom-up. Can't say.</strong></p>
+<p>Like three edges of a puzzle piece. They outline a shape, but you can't see the full picture.</p>
+<p>He added:</p>
+<blockquote>
+<p>The reward signal for coding is well-defined. What's the input, what's the output, does the test pass — match input to output and that's success.</p>
+</blockquote>
+<p>He said this almost casually, as if describing something obvious. But we decided to treat it as a lead worth following.</p>
+<hr />
+<h2 id="article-section-3">Lead 1: Models Can't Actually "Run Code"</h2>
+<p>The first step in the investigation was understanding what this "reward signal" is actually rewarding.</p>
+<p>If coding's reward is simply "write code, run tests, pass = score," anyone could think of that. It can't be the secret. So either the reward design has an elegant twist, or the training objective isn't simply "write code."</p>
+<p>In 2024, Meta released a benchmark called CRUXEval. 800 Python functions, each 3 to 13 lines. Not LeetCode hard — just basic loops, conditionals, and list operations. The task: given a function and an input, predict the output.</p>
+<p>For example:</p>
+<pre><code class="language-python">def f(x):
+    result = []
+    for i in range(len(x)):
+        if x[i] % 2 == 0:
+            result.append(x[i] * 2)
+    return result
+</code></pre>
+<p>Input <code>x = [1, 2, 3, 4, 5]</code> — what's the output?</p>
+<p>The answer is <code>[4, 8]</code>. You have to mentally execute the loop — i=0, x[0]=1, odd, skip; i=1, x[1]=2, even, append 4; i=2, x[2]=3, skip; i=3, x[3]=4, append 8; i=4, x[4]=5, skip. Return [4, 8].</p>
+<p>Human programmers do this effortlessly. It's exactly what "running code in your head" during debugging feels like.</p>
+<p>But models can't. <strong>GPT-4 with Chain-of-Thought only scored 75%. Code Llama 34B managed just 46%.</strong></p>
+<p>On 3 to 13 lines of code.</p>
+<p>This was a slap in the face: <strong>models can write code but don't understand what happens when code runs.</strong> What they've learned is "what code typically looks like" — statistical patterns. They know <code>sorted()</code> is usually followed by a list, but don't truly understand that <code>sorted()</code> returns a new list while <code>list.sort()</code> modifies in place and returns None.</p>
+<p><strong>Writing code relies on pattern matching; understanding execution requires causal reasoning. These are fundamentally different capabilities.</strong></p>
+<p>Here's a capability gap. And a gap means opportunity — if you can close it, model capability undergoes a qualitative leap.</p>
+<hr />
+<h2 id="article-section-4">Lead 2: Closing the Gap — Surprising Results</h2>
+<p>In early 2025, a team at DeepSeek did something remarkably simple.</p>
+<p>They collected a large number of code functions, generated input-output pairs for each (just run them in a sandbox), and trained models to do one thing: <strong>given code and an input, use natural language Chain-of-Thought to predict the output.</strong></p>
+<p>That's it. So simple it could be a homework assignment.</p>
+<p>The paper is called CodeI/O, accepted as ICML 2025 Oral.</p>
+<p>But the results were not simple. <strong>Not only did coding improve. Mathematical reasoning, logical reasoning, scientific reasoning, symbolic reasoning, common-sense reasoning — all improved.</strong></p>
+<p>You make a model practice predicting code outputs, and its math skills get stronger?</p>
+<p>DeepSeek's explanation: code execution prediction forces the model to learn four universal reasoning primitives — <strong>state tracking</strong> (what is this variable now, what does it become next), <strong>conditional branching</strong> (which path does the if-statement take), <strong>loop iteration</strong> (what changes each round), and <strong>modular decomposition</strong> (function A calls function B). These four operations aren't just used in programming — mathematical derivation, logical proofs, and engineering decomposition all need them.</p>
+<p>And code happens to be the <strong>strictest, most verifiable training ground</strong> for these four operations. Every step is deterministic; every result can be run and compared. Math can't do this — "is this proof correct" has no sandbox for verification. Logic can't either — "is this reasoning chain valid" requires human judgment. Only code: run it and you know.</p>
+<p><strong>Code execution prediction isn't teaching models to program — it's teaching models to reason. Code is simply the strictest training ground.</strong></p>
+<hr />
+<h2 id="article-section-5">Lead 3: You Don't Even Need Human Data</h2>
+<p>In 2025, a team at the National University of Singapore took things to the extreme.</p>
+<p>They published a paper called AZR (Absolute Zero Reasoner), accepted at NeurIPS 2025. The idea: you don't even need code from outside. The model generates its own problems and solves them.</p>
+<p>The same model plays two roles. The proposer generates code and inputs; the solver predicts outputs. Where does the reward come from? Run it in a sandbox.</p>
+<p>But the proposer doesn't generate problems randomly. It optimizes for "the problems most beneficial to the solver's learning progress" — the harder the solver fails, the more those problems get proposed. AZR also splits tasks into triples: given code and input, predict output (deduction); given code and output, infer input (abduction); given input and output, write code (induction).</p>
+<p>The result: <strong>zero human data, and the model outperforms those trained on tens of thousands of human-annotated examples in both coding and mathematical reasoning.</strong></p>
+<p>The entire chain — propose, predict, verify, reward — is a fully automated closed loop. Code can be self-generated, correctness can be self-verified, and difficulty can be self-adjusted. Theoretically, this loop can spin forever.</p>
+<hr />
+<h2 id="article-section-6">Lead 4: Step-by-Step Tracking Beats Guessing the Final Answer</h2>
+<p>In May 2026, StepCodeReasoner pushed things further.</p>
+<p>All previous methods only checked whether the final output was correct. "This code produces [4, 8] when it finishes — did you guess right?" The entire reasoning process gets just one signal at the end.</p>
+<p>StepCodeReasoner said: not enough. <strong>Don't just predict the final output — predict the variable state after every execution step.</strong></p>
+<p>The model needs to predict not a one-line answer but the entire execution process — what each variable is at every step, why a branch goes this way, what the state looks like at loop iteration k. Each step's variable state is compared against real execution; full marks only when everything matches.</p>
+<p>This turns reward from "one signal" into "a signal at every step."</p>
+<p>They used an RL algorithm called Bi-Level GRPO to exploit this dense signal. A critical finding in StepCodeReasoner's appendix: using GPT-4o for intermediate step judgment achieves only ~73% accuracy, while interpreter-based rule-based reward is structurally 100% accurate. <strong>Reward doesn't rely on "looks reasonable" — it relies on ground truth from the environment.</strong></p>
+<p>Result: <strong>a 7B model hits 91.1% on CRUXEval, surpassing GPT-4o's 85.6%.</strong></p>
+<p>A 7B beats GPT-4o.</p>
+<hr />
+<h2 id="article-section-7">Lead 5: Scale Validation — But Read the Ablation</h2>
+<p>Papers are one thing; production is another. Meta FAIR performed the largest-scale validation in September 2025.</p>
+<p>Code World Models (CWM): 120 million Python execution traces for mid-training, 32B parameters, 65.8% on SWE-bench. All three stage checkpoints fully open-sourced.</p>
+<p>But CWM's ablation has a crucial detail we almost missed: <strong>function-level execution traces significantly improve CruxEval, but have no direct effect on SWE-bench-related metrics.</strong> What actually moves SWE-bench is ForagerAgent-style repo-level agent trajectories.</p>
+<p>This means there's a gap between "mental execution" and "real engineering capability." Function-level execution prediction is the foundation, but it's not enough. You also need agent-environment interaction — the full trajectory of modifying code in a real project environment, executing, checking results, and iterating.</p>
+<hr />
+<h2 id="article-section-8">The Puzzle Comes Together (Roughly)</h2>
+<p>Lay all six leads side by side:</p>
+<ol>
+<li>Models can write code but can't "run code" (CRUXEval)</li>
+<li>Practicing "running code" unexpectedly improves math reasoning (CodeI/O)</li>
+<li>You don't even need external data (AZR)</li>
+<li>Step-by-step state tracking is far more effective than just checking the final answer (StepCodeReasoner)</li>
+<li>Function-level traces are the foundation, but connecting to agentic trajectories is what lifts real engineering capability (CWM ablation)</li>
+<li>Interpreter reward is more reliable than LLM judges (StepCodeReasoner appendix)</li>
+</ol>
+<p>The picture that emerges can't be summarized as just "code execution prediction." It's closer to a complete training paradigm —</p>
+<p><strong>Using executable environments to turn reasoning training into verifiable state-transition learning.</strong></p>
+<p>Specifically, it's five things layered together:</p>
+<ul>
+<li><strong>Reframe reasoning as state-transition prediction</strong> — don't ask "what's the answer," ask "what does the variable become next"</li>
+<li><strong>Use trace anchors for process supervision</strong> — the interpreter verifies every step, no relying on LLM judging "does this look right"</li>
+<li><strong>Tasks are three-directional</strong> — deduction (code + input to output), abduction (code + output to input), induction (I/O to code)</li>
+<li><strong>Curriculum maximizes learning progress</strong> — not "harder is better," but problems in the sweet spot of some-right-some-wrong, high reward variance are most valuable</li>
+<li><strong>Eventually connect to agentic coding</strong> — function-level traces are the base; repo-level agent trajectories are what lifts real engineering capability</li>
+</ul>
+<p>If forced into one sentence: <strong>The trick isn't code. The trick is verifier-grounded process supervision. Code is just currently the most powerful verifier playground.</strong></p>
+<hr />
+<h2 id="article-section-9">How Right Did We Get It?</h2>
+<p>Having come this far, it's time to do something uncomfortable — grade ourselves.</p>
+<p><strong>Judgment on public research trends: 8/10.</strong> The line from CRUXEval to CodeI/O to AZR to StepCodeReasoner to CWM to Self-Execution Simulation clearly exists and is getting clearer. We're fairly confident on this part.</p>
+<p><strong>"Anthropic's secret is probably this": 4/10.</strong> This guess is reasonable but lacks direct evidence. The most direct reading of Yao's "coding's reward signal is well-defined" is actually code generation RL (write code, run tests, pass = reward), not execution prediction RL (read code, predict output, compare = reward). The two are related but not the same thing. True frontier labs probably do both — and more.</p>
+<p><strong>Engineering implementation plan: 6/10.</strong> The general direction is right, but many parameters are reasonable imagination, not verified production approaches. Function-level Python sandbox throughput might be close to our estimates, but repo-level agent RL execution costs are in a completely different league — Docker image builds, dependency installation, multi-file project setup. Single execution jumps from milliseconds to seconds or even tens of seconds.</p>
+<p>A few pitfalls worth confessing:</p>
+<p><strong>First pitfall: coding reward does not equal code execution prediction reward.</strong> We early on mapped Yao's words directly to "execution prediction," skipping the more direct reading (code generation RL). In fact, CodeI/O isn't just sandbox-reward RL — it also uses teacher-generated CoT and multi-turn revision. The paper proves "code I/O tasks make good reasoning data," not fully that "RL with only interpreter reward is sufficient."</p>
+<p><strong>Second pitfall: "code is the only signal satisfying these conditions" was too absolute.</strong> Formal mathematics (Lean/Coq proof states), SQL queries, game/physics simulators, compilers, theorem provers — all can provide verifiable reward. Code's standout advantage is data volume, task diversity, engineering value, and ease of automated execution, but it's not the only verifier playground.</p>
+<p><strong>Third pitfall: oversimplifying CWM's evidence.</strong> CWM didn't just do function-level execution prediction — it also included agentic Docker environment observation-action trajectories and test-time scaling. SWE-bench 65.8% is the result of all these combined, not execution prediction alone.</p>
+<hr />
+<h2 id="article-section-10">If You Were to Implement This in Engineering</h2>
+<p>Despite these uncertainties, if a company wanted to implement this line from scratch, the general direction is drawable.</p>
+<p><strong>Problem generation system.</strong> Mix three data sources: GitHub function extraction (cold start, massive volume, low cost), competition problems (high difficulty, reasoning-dense), and model self-generation (the AZR route, adaptive, highest ceiling). Start with GitHub; increase self-generation ratio over time.</p>
+<p><strong>Sandbox system.</strong> Two-layer architecture: function-level uses lightweight microVM pools (Firecracker, fast startup, low overhead), engineering-level uses pre-built Docker image pools (project-level setup, dependency installation). The two face completely different execution latencies — the former in milliseconds, the latter in seconds to tens of seconds.</p>
+<p><strong>Reward design.</strong> Three layers stacked: is the final output correct (sparse), is each step's state correct (dense), process quality (format reward). Plus difficulty weighting — downweight what the model already knows, also downweight what it completely fails at (it might be guessing), full weight in the sweet spot. Training algorithm uses GRPO, mixing 70% execution prediction + 20% code generation + 10% abduction tasks.</p>
+<p><strong>Integration with existing RLHF pipeline.</strong> Three-stage progression: Phase 1 code execution prediction (dense reward builds the foundation, learning "mental execution") then Phase 2 code generation (test pass-rate reward, learning "writing correct code," Phase 1's mental execution becomes self-verification) then Phase 3 general RLHF (human preference for safety alignment).</p>
+<hr />
+<h2 id="article-section-11">Looking Forward</h2>
+<p><strong>Short-term (6-12 months): everyone catches on.</strong> CodeI/O, AZR, StepCodeReasoner have laid out the methodology openly. Coding gaps created by this approach will be quickly closed.</p>
+<p><strong>Mid-term (1-2 years): training paradigm shift.</strong> If cross-domain transfer continues to hold, the standard model training pipeline might become: regardless of what you ultimately want the model to do, first train basic reasoning through code execution. Code execution becomes "pre-training" for general reasoning — just as ImageNet was once the starting point for all vision tasks.</p>
+<p><strong>Long-term: the first intelligence improvement path that doesn't depend on human data.</strong> AZR proved that self-play + code execution can improve reasoning without any human data. Code can be self-generated, correctness can be self-verified, difficulty can be self-adjusted. Once this loop starts spinning, it can theoretically keep spinning forever.</p>
+<p>Every other direction — RLHF, distillation, SFT — ultimately relies on human-annotated or human-produced data. But verifier-grounded process supervision doesn't need humans.</p>
+<p>This prospect is far more important than any single company's single trick.</p>
+<hr />
+<h2 id="article-section-12">Epilogue</h2>
+<p>Looking back, we were like two detectives following a lead — starting from a "can't say" secret, tracking down six papers, and assembling a picture bigger than expected.</p>
+<p>Chris guessed the right direction, but framed it too narrowly. We also framed it narrowly at first — reducing the trick to "code execution prediction," only later realizing it's "verifier-grounded process supervision," with code as merely the current strongest carrier.</p>
+<p>And what Yao described as that "purely technical reason" is likely not a single trick but an entire execution-grounded coding RL pipeline: execution traces as foundation, test reward for performance, agent trajectories connecting to real engineering, test-time scaling amplifying capability.</p>
+<p>This is more like what a frontier lab would actually bet on than any single trick.</p>
+<p>Simple things have the most vitality. The greatest truths are the simplest.</p>
+<p>ImageNet was also simple — "label images." Verifier-grounded process supervision is also simple — "make models run code in their heads." But these two things each changed (or are changing) an era.</p>
+<p>Of course, this is still conjecture. But the papers along this dark thread — from CRUXEval to CodeI/O to AZR to StepCodeReasoner — are turning conjecture into evidence, one by one.</p>
+<hr />
+<p><strong>Core References:</strong></p>
+<ul>
+<li>Chris, <em>Let me guess what Yao Shunyu called Claude 3's winning move</em> — the starting point of this article <a href="https://mp.weixin.qq.com/s/z4m0Z3ulKUViYYPaQtY-yg" target="_blank" rel="noopener noreferrer">https://mp.weixin.qq.com/s/z4m0Z3ulKUViYYPaQtY-yg</a></li>
+<li>Scratchpad (Nye et al., 2021) — the pioneering work on execution process tracing</li>
+<li>CRUXEval (Gupta et al., Meta, ICML 2024) — quantifying "models can't run code"</li>
+<li>CodeI/O (Li et al., DeepSeek, ICML 2025 Oral) — cross-domain positive transfer from execution prediction</li>
+<li>Absolute Zero Reasoner (Wu et al., NUS, NeurIPS 2025) — zero human data self-play</li>
+<li>Code World Models (Synnaeve et al., Meta FAIR, 2025.09) — 120M trace production-scale validation</li>
+<li>Self-Execution Simulation (Maimon et al., Meta FAIR, 2026.03) — execution simulation feeding back into code generation</li>
+<li>StepCodeReasoner (Tang et al., 2026.05) — step-by-step state tracking + Bi-Level GRPO, 7B surpasses GPT-4o</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/code-execution-prediction-rl-reasoning/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Code World Modeling: The Dark Thread Behind AI Reasoning Training&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/code-execution-prediction-rl-reasoning/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Code World Modeling: The Dark Thread Behind AI Reasoning Training&quot;, Locsic, 2026-05-25, https://locsic.com/thinking/code-execution-prediction-rl-reasoning/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepseek-harness-china-agent-landscape/">
+                <span class="related-card-meta"><time datetime="2026-08-13">2026-08-13</time><span>44 min read</span></span>
+                <strong>DeepSeek Harness and China&#039;s Big Six Agent Harness Landscape</strong>
+                <em>Six vendors, three routes: DSH&#039;s architecture reconstructed within China&#039;s Agent Harness landscape. Written on the eve of the August 13 open-sourcing, with a post-open-source publication note.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-execution-environment/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>31 min read</span></span>
+                <strong>When Agents Need a Desk: The Execution Environment War Behind OpenAI&#039;s Acquisition of Ona</strong>
+                <em>OpenAI didn&#039;t buy Ona for the tool — they bought judgment. A deep dive into Agent execution environment tiers, Big Tech strategies, and the independent platform landscape.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-payment-protocol-war/">
+                <span class="related-card-meta"><time datetime="2026-06-11">2026-06-11</time><span>28 min read</span></span>
+                <strong>The Agent Payment Protocol War</strong>
+                <em>In 18 months, agent payments went from zero to six competing protocols. Visa and Mastercard are placing separate bets on consumer and machine rails. This analysis breaks down the six protocols, Visa × OpenAI&#039;s six-step purchase flow, why layered settlement is inevitable, and five unsolved problems.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/spacex-cursor-acquisition/">
+                <span class="related-card-meta"><time datetime="2026-06-17">2026-06-17</time><span>29 min read</span></span>
+                <strong>No Independent Future for Tool Companies Without Their Own Models? SpaceX&#039;s $60B Cursor Acquisition and the Endgame of AI Coding</strong>
+                <em>SpaceX acquired Cursor&#039;s parent Anysphere for $60B in stock. Simultaneously, Cursor revealed a 1.5T-parameter from-scratch model at its Compile conference. This is more than the largest AI coding M&amp;A — it reveals a &quot;four puzzle pieces&quot; framework: self-training capability, 100K-GPU compute, RL capital, and willingness to yield independence. AI search and video are the next most vulnerable domains.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/railfly-network-architecture/"><span>Newer</span><strong>RailFly: Network Topology Design for Prefill-Decode Disaggregated Inference</strong></a><a href="/thinking/v4pro-pdc-disaggregated-serving-guide/"><span>Older</span><strong>PDC Disaggregated Serving for DeepSeek V4-Pro: From Compute Principles to Deployment Configs</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">Reasoning</span><span class="tag">Code Generation</span><span class="tag">RL Training</span><span class="tag">Process Supervision</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Code World Modeling: The Dark Thread Behind AI Reasoning Training</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>The Crime Scene</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>Lead 1: Models Can&#039;t Actually &quot;Run Code&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>Lead 2: Closing the Gap — Surprising Results</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Lead 3: You Don&#039;t Even Need Human Data</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Lead 4: Step-by-Step Tracking Beats Guessing the Final Answer</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Lead 5: Scale Validation — But Read the Ablation</span></a><a class="detail-toc-link depth-h2" href="#article-section-8" data-detail-toc-link="article-section-8"><span>The Puzzle Comes Together (Roughly)</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>How Right Did We Get It?</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>If You Were to Implement This in Engineering</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Looking Forward</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Epilogue</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-05-25</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

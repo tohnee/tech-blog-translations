@@ -257,6 +257,12 @@ def main() -> None:
             "guide": None, "readme": "aiecs-articles-zh/README.md",
             "note": "2026-11-17 建库：大会演讲字幕转写+全译（yt-dlp 代理拉字幕/音频，自动字幕修正 ASR 错词）",
         },
+        {
+            "name": "Locsic 观点（AI infra 双语博客）", "site": "locsic.com",
+            "en": "locsic-articles", "zh": "locsic-articles-zh",
+            "guide": None, "readme": "locsic-articles-zh/README.md",
+            "note": "2026-11-21 建库：193 篇双语全量（EN 原文层 + 官方中文层直收录）；抓取须强制解析 EdgeOne 正常边缘 IP（--resolve / Host 头直连）",
+        },
     ]
 
     rows = ["| 来源 | 原文站点 | 英文存档 | 中文翻译 | 篇数 | 索引 |",

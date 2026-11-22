@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证 — Locsic</title>
+  <meta name="description" content="AI 基建的瓶颈叙事正从算力迁到搬运。Marvell 带去 AI Infra Summit 的是三条产品线、一笔 32.5 亿美元的 Celestial AI 收购、一段与 NVIDIA Vera 打通的 CXL 互操作，和一张 97.7% 与采购业绩对赌的 Google 认股权证。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证 — Locsic" />
+  <meta property="og:description" content="AI 基建的瓶颈叙事正从算力迁到搬运。Marvell 带去 AI Infra Summit 的是三条产品线、一笔 32.5 亿美元的 Celestial AI 收购、一段与 NVIDIA Vera 打通的 CXL 互操作，和一张 97.7% 与采购业绩对赌的 Google 认股权证。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/marvell-xpu-interconnect/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/marvell-xpu-interconnect/cover-site-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="光互联" />
+  <meta property="article:tag" content="Marvell" />
+  <meta property="article:tag" content="CXL" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证 — Locsic" />
+  <meta name="twitter:description" content="AI 基建的瓶颈叙事正从算力迁到搬运。Marvell 带去 AI Infra Summit 的是三条产品线、一笔 32.5 亿美元的 Celestial AI 收购、一段与 NVIDIA Vera 打通的 CXL 互操作，和一张 97.7% 与采购业绩对赌的 Google 认股权证。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/marvell-xpu-interconnect/cover-site-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/marvell-xpu-interconnect/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/marvell-xpu-interconnect/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/marvell-xpu-interconnect/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/marvell-xpu-interconnect/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/marvell-xpu-interconnect/"},"headline":"Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证","description":"AI 基建的瓶颈叙事正从算力迁到搬运。Marvell 带去 AI Infra Summit 的是三条产品线、一笔 32.5 亿美元的 Celestial AI 收购、一段与 NVIDIA Vera 打通的 CXL 互操作，和一张 97.7% 与采购业绩对赌的 Google 认股权证。","image":["https://locsic.com/media/articles/marvell-xpu-interconnect/cover-site-v2.png","https://locsic.com/media/articles/marvell-xpu-interconnect/fig3-timeline-v2.png","https://locsic.com/media/articles/marvell-xpu-interconnect/fig1-lines-v2.png","https://locsic.com/media/articles/marvell-xpu-interconnect/fig4-memory-fabric-v2.png","https://locsic.com/media/articles/marvell-xpu-interconnect/fig2-warrant.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, 光互联, Marvell, CXL, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/marvell-xpu-interconnect/","datePublished":"2026-09-13T04:02:24.382Z","dateModified":"2026-09-13T05:58:26.728Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证","item":"https://locsic.com/zh/thinking/marvell-xpu-interconnect/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/marvell-xpu-interconnect/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/marvell-xpu-interconnect/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/marvell-xpu-interconnect/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证</h1>
+        <p class="detail-summary js-detail-summary">AI 基建的瓶颈叙事正从算力迁到搬运。Marvell 带去 AI Infra Summit 的是三条产品线、一笔 32.5 亿美元的 Celestial AI 收购、一段与 NVIDIA Vera 打通的 CXL 互操作，和一张 97.7% 与采购业绩对赌的 Google 认股权证。本文拆开这个棋局：互联如何从配套变成目录，内存战争的战场如何移到机架间，以及对赌为何正在替代承诺成为 AI 资本的语法。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-09-13</span><span>思考</span><span>35 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="4638d9b753cda4fc0c521503d26a00d7323a79b99b2b1c177357175974111b05"><figure class="detail-cover"><img src="/media/articles/marvell-xpu-interconnect/cover-site-v2.png" alt="Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/marvell-xpu-interconnect/image.locsic-8147ef4e605c2063-640.webp 640w, /media/articles/marvell-xpu-interconnect/image.locsic-8147ef4e605c2063-960.webp 960w, /media/articles/marvell-xpu-interconnect/image.locsic-8147ef4e605c2063-1440.webp 1440w, /media/articles/marvell-xpu-interconnect/cover-site-v2.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><p>9 月 15 日在圣克拉拉开幕的 AI Infra Summit 上，Marvell 的主题演讲人叫 Dave Lazovsky。这个姓名值得停半秒：他是光互联创业公司 Celestial AI 的创始人和 CEO，去年 12 月公司宣布被 Marvell 收购、今年 2 月完成交割，如今他执掌 Marvell 整个数据网络事业部，以执行副总裁身份登台讲「AI Inference at Scale」。一家老牌芯片公司把收购来的创始人推上主题演讲台，通常只说明一件事：那笔收购就是公司战略本身。</p>
+<p>这就是本文要拆的棋局。Marvell 正在试图把「XPU 之间的一切」，即计算单元与计算单元之间、内存与计算之间、机架与机架之间的每一次数据搬运，变成自己的收入报表。棋盘上有三条产品线、一笔 32.5 亿美元的收购、一张最多 122 亿美元的认股权证，而瓶颈迁移的行业大势给全部落子定了向。</p>
+<h2 id="article-section-1">1. 瓶颈三次迁移：从买算力到买搬运</h2>
+<p>过去三年，AI 基建叙事的重心移动了三次。</p>
+<p>2023 年是算力军备。供应链的每个环节都在为「单位空间内的算力密度」定价，拿到卡就是拿到一切，网络与内存还只是机房配套。2024 年轮到组网。单机柜装不下模型，scale-up 与 scale-out 分层成为数据中心的新语法：机柜内靠高速域互联载着加速器跑，机柜间靠以太织成集群，网络从配套升格为架构主变量。2025 年内存墙成为共识，KV cache 与 HBM 的容量缺口把「每 bit 成本」推上议程。到 2026 年，三条曲线叠加出第四个瓶颈：数据在计算、内存、存储之间的搬运本身。</p>
+<p>搬运成为瓶颈的机理并不抽象。加速器越堆越多，单卡利用率却越来越取决于喂数据的速度：权重同步、梯度聚合、跨卡通信、内存换页，每一项都在制造「算力在等数据」的空转。Meta 那张最大的 F16 fabric 单集群要 5,664 台交换机；十万卡级集群的光链路以十万计；马斯克口径下 Colossus 二代的目标直接写到百万卡量级。基数一大，空转的绝对成本就成了报表问题：买回来的 FLOPs 在等网络，等来的就是负投资回报。</p>
+<p>推理把这个账算得更细。训练的通信模式相对规整，梯度同步集中在步末；推理的流量却碎片化：prefill 与 decode 两段的时延敏感度不同，KV cache 在实例间迁移、复用、驱逐，批量拼车随时拆散重编。同一张卡在训练集群里也许能容忍九成利用率，到了推理集群，利用率的天花板直接由数据搬运的尾延迟决定。光模块在集群成本里的占比已爬到两位数（业界口径），而这个数字此前属于机房配套科目。互联厂商的口径因此统一转向三个商业词：利用率、token 效率、投资回报。三个词说的是同一件事：算力的边际投入，开始由搬运能力决定。</p>
+<p>Marvell 在 Summit 前夕的新闻稿把这步迁移说得很直白：在计算、内存和存储之间高效移动数据的能力，已经与计算本身同等重要；互联现在位于 AI 基建性能的中心，塑造带宽、延迟、功耗，并最终决定大规模部署 AI 的经济学。这句话若出自创业公司，可以当叙事看；出自一家在光 DSP 与以太网交换上有存量份额的公司，就是战斗檄文。</p>
+<p>一个旁证来自参展商名单。这届 Summit 的展位图上，NVIDIA、Broadcom、Marvell 之外，站着 Lightmatter、Ayar Labs、Ciena、Credo、Micron、d-Matrix，光互联与内存搬运公司几乎包场。当一场「AI 基建峰会」的主角名单里互联厂商占了大半，「搬运是下一个战场」就已经从分析师判断变成了参展预算。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/marvell-xpu-interconnect/fig3-timeline-v2.png" alt="瓶颈三年迁移：算力、组网、内存、搬运的行业叙事与 Marvell 落子" loading="lazy" decoding="async" width="1844" height="844" srcset="/media/articles/marvell-xpu-interconnect/image.locsic-b600ab4bda12689f-640.webp 640w, /media/articles/marvell-xpu-interconnect/image.locsic-b600ab4bda12689f-960.webp 960w, /media/articles/marvell-xpu-interconnect/image.locsic-b600ab4bda12689f-1440.webp 1440w, /media/articles/marvell-xpu-interconnect/fig3-timeline-v2.png 1844w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>瓶颈三年迁移：算力、组网、内存、搬运的行业叙事与 Marvell 落子</figcaption></figure>
+<h2 id="article-section-2">2. 三条产品线与一笔收购：把每一米搬运做成目录</h2>
+<p>Marvell 官宣的 Summit 展品六件套，恰好归成三条线，每条线对应数据搬运的一个环节。</p>
+<p>第一条线管搬运，覆盖数据流动的每一米距离。机柜内，是 256 lane 的 PCIe 6.0 交换，把更多加速器和设备连进同一套 scale-up 系统。PCIe 交换与 retimer 这个细分市场长期由 Marvell、Astera Labs 与 Broadcom 三分，AI 机柜把它从服务器配件做成了主战场。集群内，是 Teralynx T100，102 Tbps 的以太网交换芯片：上一代 Teralynx 10 停在 51.2T 档（2024 年量产），这一代把带宽直接翻倍到百 T 级，对齐 Broadcom Tomahawk 6 的最高档，面向大规模 AI 网络的带宽与效率。更长距离上，是 Marvell 的光模块 DSP 家族与电中继：PAM4 DSP 市场长期由 Marvell 与 Broadcom 两家分食，相干与相干精简版本覆盖园区间与跨城连接；存储访问也归并进同一条线，DPU 与以太网交换提供跨网 NVMe 访问，PCIe 6.0 NVMe SSD 控制器面向下一代企业与 AI 存储。这套组合明示了三个作战距离：scale-up、scale-out、scale-across，机柜内、集群内、园区间，一米不落。</p>
+<p>还有一个细节值得记：Marvell 去年 12 月的收购新闻稿里同样出现了 UALink，正文写明多机架 fabric 需要专用交换与协议，数据中心事业部总裁的引语里直接说「我们的 UALink scale-up 交换路线图」。在 NVIDIA 用 NVLink 筑墙、AMD 牵头业界另立 UALink 标准的分裂局里，Marvell 两边下注。这不奇怪，它卖的是搬运本身，不站协议的队；无论哪套标准胜出，物理层与交换层的生意都归它。也要看清对面站着谁：三条线的另一端几乎都站着同一位宿敌 Broadcom，Tomahawk 6 对 Teralynx，PAM4 DSP 两家分食，Google TPU 主设计伙伴的座位也还在它手里。</p>
+<p>第二条线管内存 fabric，其中最重要的一件是买来的。Photonic Fabric 用光互联做跨机架的内存共享，把内存池的距离约束往外推；CXL 产品族覆盖内存扩展、压缩、池化和近存加速，官方口径的落点是减少 AI 数据集在 XPU 之间的搬运、加速大规模向量数据库。注意这个措辞：内存产品的卖点同样落在「搬运」上。搬不动的是成本，搬得动的才是内存。</p>
+<p>第三条线管观测。RELIANT 互联遥测平台提供光链路与电链路健康度的实时可见性，监测对象是物理层健康指标，目标是缩短部署时间和故障后的平均修复时间。这条线最少人注意，也最诚实：链路以十万计时，互联的失效与降质天天都在发生，看得见链路才是运维前提。Meta 用 RDMATracer 的十几个 eBPF 探针去补内核盲区，做的是同一件事：可观测性的战线正从主机深入到链路，谁先做出互联层的听诊器，谁就多一条产品黏性。</p>
+<p>内存 fabric 这条线的来历值得单独讲，因为它是整个棋局里最贵的一手棋。2025 年 12 月 2 日，Marvell 宣布收购 Celestial AI：现金加股票，交易价值 32.5 亿美元，外媒口径含业绩条款最高至 55 亿美元，2026 年 2 月完成交割。这家公司 2020 年创立，创始人是两位产业老兵：Lazovsky 在应用材料管过十亿美元级的设备业务，此前创办的 Intermolecular 走到上市；联创 Preet Virk 出身 Mindspeed 与 Macom 的通信芯片一线。公司原名 Inorganic Intelligence，五年里融资超过 5 亿美元（2022 年 2 月 5,600 万，2023 年 7 月 1 亿，2024 年 3 月 1.75 亿，2025 年 3 月 2.5 亿，BlackRock 参投最后一轮），核心资产就是 Photonic Fabric：以光为介质的多芯片互联架构。它的基础构件叫 OMIB，光学多芯片互连桥，宣称做到任意裸片上任意点到另一裸片任意点的光学直连；往上用 PFLink 与 CXL 把内存解耦出主机边界。Marvell 给出的财务预期很克制：2028 财年第四季度做到 5 亿美元年化收入，非 GAAP 盈利增厚落在 2028 财年下半年。CEO Matt Murphy 的说法是，scale-up 正在成为 AI 基建的下一个前沿，这笔收购扩展了 Marvell 在 scale-up 互联上的可及市场，加速交付业界最完整的连接平台。</p>
+<p>把收购和展台放在一起看，结构就清楚了。Marvell 的存量强项在 scale-out（以太网交换、光 DSP）与定制 ASIC，scale-up 与内存 fabric 是缺口。Celestial AI 补的正是这个缺口，而且带来的不只是专利和产品，还有创始团队：Lazovsky 执掌数据网络事业部，Virk 出任光 fabric 事业部 SVP，CTO Philip Winterbottom 同行入职。展品清单里那条「跨机架内存共享」的演示，本质是收购资产的第一次公开整合亮相。将站上主题演讲台的，正是被收购公司的创始人，说的就是这个。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/marvell-xpu-interconnect/fig1-lines-v2.png" alt="XPU 之间的每一米都有产品位：Marvell 的三条线与三个作战距离，Celestial AI 收购补位内存 fabric" loading="lazy" decoding="async" width="1844" height="1012" srcset="/media/articles/marvell-xpu-interconnect/image.locsic-ade508199bd896ad-640.webp 640w, /media/articles/marvell-xpu-interconnect/image.locsic-ade508199bd896ad-960.webp 960w, /media/articles/marvell-xpu-interconnect/image.locsic-ade508199bd896ad-1440.webp 1440w, /media/articles/marvell-xpu-interconnect/fig1-lines-v2.png 1844w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>XPU 之间的每一米都有产品位：Marvell 的三条线与三个作战距离，Celestial AI 收购补位内存 fabric</figcaption></figure>
+<h2 id="article-section-3">3. CXL 借 Vera 复活：内存战争的战场移到机架间</h2>
+<p>三条线里最值得单独展开的是内存 fabric，因为 9 月 9 日刚落下一个关键事实。</p>
+<p>9 月 9 日，Marvell 宣布 Structera X，它的 CXL 内存扩展控制器，与 NVIDIA Vera CPU 平台完成互操作。博客原话值得引用：内存已经成为现代 AI 基建的定义性约束，「DRAM 永远不够」；而一台 CXL 内存扩展器的价值，取决于它能运行在多宽的平台谱系上。</p>
+<p>CXL 这个协议过去两年的处境，是行业里标准的「正确但早到」。2021 年前后它被寄望为服务器内存解耦的通用答案；随后经历 CPU 侧支持迟缓、生态碎片化、延迟税争议，唱衰声一度成为主流。协议本身的路线其实一直在走：1.1 时代做设备挂载，2.0 时代带来交换，3.0 时代补上池化与内存语义，纸面能力早就齐了；卡住的一直是平台与软件。解耦的账本来不难算，扩展 DRAM 的每 GB 成本比 HBM 低数倍，难的是没有主流 CPU 平台的正式支持，再好的扩展控制器也只能在小众整机里打转。Marvell 现在拿出的验证矩阵是对这段历史的回答：CPU 侧覆盖 Intel Xeon、AMD EPYC，现在加上 NVIDIA Vera；内存侧覆盖 Micron、Samsung、SK hynix 三大家。产品族三层齐备：Structera X 管扩展，Structera A 管近存加速，Structera S 用 CXL 交换做机架级池化。规格有据可查：Structera S 30260 提供 260 lane PCIe 6.0/CXL 3.x、16 至 32 台主机、48TB 共享池、4TB/s 带宽、往返延迟低于 460 纳秒，本季度送样；Photonic Fabric 的官方口径是 50 米距离、32TB 温 KV cache、2 到 3 倍 token 吞吐。</p>
+<p>Vera 这一格尤其关键。它是 NVIDIA 为 Rubin 世代配的 Arm CPU，Vera Rubin 平台承担着 NVLink 域之后的主力推理场景。NVIDIA 让第三方 CXL 控制器接入自家 CPU，等于在自家生态里给内存解耦开了正式户口。判断在这里：CXL 的价值从来不只取决于协议效率，更取决于它跑在谁的平台上。生态墙一旦为自家利益开了门，就很难再为别人关上；而 Marvell 宣布的这格互操作，是进入 NVIDIA 生态的一个既成入口。</p>
+<p>NVIDIA 的动机也不难理解。单机柜 HBM 池的边际成本越来越高，而在它不造 DRAM 的前提下，把内存解耦放到 CPU 侧协同是最划算的扩容路径：推理负载的 KV cache 与向量索引天然适合分层放置，热数据留在 HBM，温数据下到 CXL 池，冷数据落到 NVMe。对 Marvell，这一格的价值在于同时盘活两侧资产：CXL 控制器有了最大的平台背书，Photonic Fabric 有了进 NVIDIA 机柜的接口叙事。</p>
+<p>内存墙的攻坚战此前集中在芯片内部，四条路线分别是 HBM 提容量、3D 堆叠提密度、分层内存提带宽、压缩提利用率。Structera 与 Photonic Fabric 打开的是第五条：用解耦换容量，用光换距离，把内存池从一台服务器私有的资产，变成一个机架群共享的资源。芯片内的战争由三大存储厂和封装工艺决定，格局已定；机架间的战争刚刚开局。也要说清硬币的另一面：池化内存的故障域从单机扩大到机架群，一台 CXL 交换机失效能冻结一整排服务器的温数据访问，运维模型与软件栈不成熟之前，超大规模玩家不会轻易把核心负载押上去。Marvell 靠收购拿到先手入场券，但入场券与胜局之间隔着生态执行，这不是一笔收购能买来的。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/marvell-xpu-interconnect/fig4-memory-fabric-v2.png" alt="内存分层与 fabric：热在 HBM，温在 CXL 池，机架间共享靠光" loading="lazy" decoding="async" width="1844" height="804" srcset="/media/articles/marvell-xpu-interconnect/image.locsic-b8e02acaa18f10bb-640.webp 640w, /media/articles/marvell-xpu-interconnect/image.locsic-b8e02acaa18f10bb-960.webp 960w, /media/articles/marvell-xpu-interconnect/image.locsic-b8e02acaa18f10bb-1440.webp 1440w, /media/articles/marvell-xpu-interconnect/fig4-memory-fabric-v2.png 1844w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>内存分层与 fabric：热在 HBM，温在 CXL 池，机架间共享靠光</figcaption></figure>
+<h2 id="article-section-4">4. Google 的对赌结构：240 档解锁，每档 5 亿美元</h2>
+<p>产品目录之外，这笔账还有金融面。8 月 19 日 Marvell 向 SEC 提交的 8-K，把七月底签订的一纸协议变成公开信息，结构值得逐条读。</p>
+<p>7 月 29 日，Marvell 与 Google 签订商业协议，范围覆盖围绕 Google TPU 生态的一组定制芯片项目：AI 推理加速器、存储控制器、网络接口控制器、内存接口控制器、近存计算。8 月 18 日，Marvell 向 Google 发行认股权证：最多 58,970,907 股，行权价 206.58 美元，全额行使约 122 亿美元，期限七年，到 2033 年 8 月。</p>
+<p>关键在解锁结构。全部认股股份里，只有约 2.3%（136 万股）按时间解锁，分四个季度；其余 <strong>97.7% 与采购业绩挂钩</strong>。从 2027 财年第三季度到 2033 财年结束，Google 每采购 5 亿美元解锁一档，共 240 档。做一次除法：240 档乘 5 亿美元，全额解锁需要累计 1,200 亿美元的定制芯片采购，年均约 190 亿美元。作为参照，Marvell 过去一个完整财年的总营收约 82 亿美元，去年定制芯片收入约 15 亿美元——年均 190 亿的解锁门槛，约为这条业务线去年收入的 12 倍。这份权证要求一条业务线在六年出头的解锁窗口内长到今天整个公司的两倍以上。</p>
+<p>拿三种节奏推演一遍，结构的不对称就看得很清楚。若 Google 年采购 100 亿美元，累计约 650 亿，含时间股解锁约五成出头；若要全额解锁，年均约 190 亿的采购必须一年不落；若采购放缓到每年 50 亿，2033 年到期时大部分档位作废，Marvell 拿到的只有管道与叙事，Google 分文未付。三档情景里，两档对 Marvell 不利，只有满档情景兑现新闻稿里的一切。</p>
+<p>对 Google 一侧，账同样算得精。每解锁一档对应约 24 万股；若届时 Marvell 股价显著高于行权价，每一档行权权就是一笔净收益。相当于给采购行为装了一个自我强化的补贴器：买得越多，收入叙事越强，股价越强，解锁的权证越值钱。采购、持股、生态绑定三件事被一份文件拧在一起。</p>
+<p>所以这份文件的性质要说准：订单会写明最低采购量，这份文件没有。披露范围是围绕 TPU 生态的配套项目，Broadcom 仍然是 TPU 本体的主设计伙伴，十余年的合作底盘没有被这份文件动摇，被撬动的是增量份额。它是一张双向对赌：Google 用采购换股权上行，Marvell 用股东稀释换管道黏性。空头还有一条更细的账：按会计准则，这类权证作为交易价格的抵减处理，Google 每一笔触发解锁的采购，其收入都会先被权证公允价值摊掉一块。金融工程会反噬一部分它所要放大的收入。</p>
+<p>把镜头拉远一格，这个结构的同族样本本周又添一张：Nvidia 洽谈以锚定投资人身份进入 Anthropic 的 IPO，后者寻求约 2 万亿美元估值。样本目前还只有两张，但语法已经清楚：这两笔交易没有写采购承诺，也没有开支票，发的都是与股权上行挂钩的安排——结构不同，语法同族，新签订合作的默认形态正从义务滑向对赌。供应商融资在电信设备时代有过一整轮兴衰，这一轮的差别是筹码从债务换成了股权上行。</p>
+<p>市场先按多头逻辑定价：消息当日 Marvell 盘中涨幅一度超过 14%（收盘涨近一成），Broadcom 跌逾 5%，JPMorgan 给出增持评级。真正的裁决日在日历上：10 月 6 日 Investor Day，市场画出的那条线：180 亿美元 FY28 年化收入（分析师口径），要接受路径检验；2027 财年第三季度，第一档业绩解锁是否触发。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/marvell-xpu-interconnect/fig2-warrant.png" alt="Google warrant 结构图：97.7% 的股份押在采购业绩上，与 Marvell 现有营收的量级对比" loading="lazy" decoding="async" width="1844" height="912" srcset="/media/articles/marvell-xpu-interconnect/image.locsic-1ca06b3c8d21a4f5-640.webp 640w, /media/articles/marvell-xpu-interconnect/image.locsic-1ca06b3c8d21a4f5-960.webp 960w, /media/articles/marvell-xpu-interconnect/image.locsic-1ca06b3c8d21a4f5-1440.webp 1440w, /media/articles/marvell-xpu-interconnect/fig2-warrant.png 1844w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Google warrant 结构图：97.7% 的股份押在采购业绩上，与 Marvell 现有营收的量级对比</figcaption></figure>
+<h2 id="article-section-5">5. 总结与判断</h2>
+<p>这篇写于 AI Infra Summit 开幕前夜。Marvell 带去圣克拉拉的是一份覆盖搬运、内存、观测三条线的产品清单，一段与 NVIDIA Vera 打通的 CXL 互操作，一笔 32.5 亿美元买来的光互联资产，和一张 97.7% 与业绩对赌的认股权证。三个判断：</p>
+<p><strong>第一，互联从配套变成了目录</strong>。当一家公司能把 scale-up、scale-out、scale-across 全距离的搬运，加上内存 fabric 与链路遥测，排成一份可采购的清单，瓶颈迁移就从分析师叙事落成了采购单结构。买算力的人开始单独编制搬运预算，这个品类的天花板由集群规模决定，目前看不到头。</p>
+<p><strong>第二，CXL 需要 NVIDIA，现在它有了</strong>。Vera 互操作把内存解耦从一条被唱衰两年的协议变成进入 NVIDIA 生态的既成入口。内存战争的战场从芯片内部扩展到机架之间，后一条战线尚无霸主；Marvell 靠收购 Celestial AI 拿到先手入场券，但入场券与胜局之间隔着生态执行，最长的日历锚点是权证期的七年；最大的反例是超大规模自建——Meta 用自研 ASIC 把同一件事做了出来，Marvell 的赌注是：大多数玩家仍会买目录，自建 fabric 只属于少数玩家。</p>
+<p><strong>第三，对赌正在替代承诺，成为 AI 资本的语法</strong>。Google 的权证 97.7% 挂在采购业绩上，Nvidia 锚投 Anthropic 把资本也做成了股权挂钩。两端共同点是：确定性退出了交易，出售的只有上行空间。这类结构会让好消息放大、坏消息沉默，历次解锁披露将成为未来几个财年观测 Google 定制芯片份额的暗线。</p>
+<p>后继关注五件事，都在日历上：AI Infra Summit 三天，Lazovsky 的 "AI Inference at Scale" 主题演讲是否给出推理集群的互联新口径；10 月 6 日 Investor Day 的 FY28 年化收入路径分解；2027 财年第三季度 warrant 首档解锁是否触发；Broadcom 在 Google 定制盘里的份额是否开始松动；以及 NVIDIA 侧对 Vera 互操作是否给出官方确认。五件事都可验证，届时回头对照本文的三个判断。</p>
+<hr />
+<p><strong>声明：</strong> 本文基于 Marvell 官方新闻稿与博客（2026-09-09 Summit 展品与 Structera X–Vera 互操作、2025-12-02 Celestial AI 收购公告）、Google 认股权证 8-K（SEC 0001193125-26-356217，2026-08-19）及 CNBC、Tom's Hardware、Seeking Alpha 等公开报道撰写。不构成投资建议。文中数据截至 2026 年 9 月 12 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/marvell-xpu-interconnect/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/marvell-xpu-interconnect/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证》，Locsic，2026-09-13，https://locsic.com/zh/thinking/marvell-xpu-interconnect/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Marvell 押注 XPU 之间的一切：光互联、内存 fabric 与一张 97.7% 对赌的认股权证》，Locsic，2026-09-13，https://locsic.com/zh/thinking/marvell-xpu-interconnect/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/ocp-2026-kv-cache-pooling/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>49 分钟阅读</span></span>
+                <strong>OCP 2026 KV 缓存池化进入验证：收益取决于复用与搬运成本</strong>
+                <em>截至 2026 年 10 月 17 日</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-inference-engines/">
+                <span class="related-card-meta"><time datetime="2026-11-16">2026-11-16</time><span>41 分钟阅读</span></span>
+                <strong>Agent 写的推理引擎打赢了 SGLang</strong>
+                <em>AI Agent 写的推理引擎，在一场测试里挣得比 SGLang 多。每个 Agent 有十二个小时，从零写一个服务 3200 亿参数模型的引擎，和 SGLang 接同样的真实编程流量，按每 GPU 时模拟收入计分。十一个引擎里两个胜出，最好的多挣四成，六个没有收入。两个赢家的解码速度都没超过 SGLang，收入优势来自请求排队和准入。论文想知道，推理引擎这样的系统工程，AI 能独立做到什么程度。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ascend-960-npo-superpod/">
+                <span class="related-card-meta"><time datetime="2026-09-17">2026-09-17</time><span>31 分钟阅读</span></span>
+                <strong>昇腾 960：制程不动，算力翻倍</strong>
+                <em>制程停在 N+2 的前提下，昇腾 960 把算力翻倍押在系统侧三层杠杆：单卡 chiplet 封装与自研 HBM，超节点 4096 卡引入 NPO 光引擎替代 4.8 万颗光模块，集群把通信圈进 2 微秒时延域。与 2027 年的 Rubin Ultra 错开半代竞争，国产推理成本曲线开始与 GPU 市价脱钩。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/anthropic-ipo-circular-ledger/"><span>上一篇</span><strong>九千亿美元的循环账本：Anthropic 上市落定</strong></a><a href="/zh/thinking/matryoshka-meta-dcn-compiler/"><span>下一篇</span><strong>从设计图到十万卡：Meta 网络编译器 Matryoshka</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">光互联</span><span class="tag">Marvell</span><span class="tag">CXL</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. 瓶颈三次迁移：从买算力到买搬运</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. 三条产品线与一笔收购：把每一米搬运做成目录</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. CXL 借 Vera 复活：内存战争的战场移到机架间</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. Google 的对赌结构：240 档解锁，每档 5 亿美元</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>5. 总结与判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-13</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

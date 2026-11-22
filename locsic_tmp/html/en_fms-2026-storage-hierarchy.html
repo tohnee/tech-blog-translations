@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>FMS 2026: The Storage Hierarchy Is Being Networked — Locsic</title>
+  <meta name="description" content="AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="FMS 2026: The Storage Hierarchy Is Being Networked — Locsic" />
+  <meta property="og:description" content="AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/fms-2026-storage-hierarchy/en-fig1-spectrum.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="存储" />
+  <meta property="article:tag" content="HBM" />
+  <meta property="article:tag" content="CXL" />
+  <meta property="article:tag" content="FMS" />
+  <meta property="article:tag" content="HBF" />
+  <meta property="article:tag" content="ICMSP" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="FMS 2026: The Storage Hierarchy Is Being Networked — Locsic" />
+  <meta name="twitter:description" content="AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/fms-2026-storage-hierarchy/en-fig1-spectrum.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/fms-2026-storage-hierarchy/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/fms-2026-storage-hierarchy/"},"headline":"FMS 2026: The Storage Hierarchy Is Being Networked","description":"AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network.","image":["https://locsic.com/media/articles/fms-2026-storage-hierarchy/en-fig1-spectrum.png"],"inLanguage":"en","keywords":"存储, HBM, CXL, FMS, HBF, ICMSP, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/fms-2026-storage-hierarchy/","datePublished":"2026-08-11T06:50:08.595Z","dateModified":"2026-08-11T06:50:08.595Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"FMS 2026: The Storage Hierarchy Is Being Networked","item":"https://locsic.com/thinking/fms-2026-storage-hierarchy/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/fms-2026-storage-hierarchy/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/fms-2026-storage-hierarchy/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/fms-2026-storage-hierarchy/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">FMS 2026: The Storage Hierarchy Is Being Networked</h1>
+        <p class="detail-summary js-detail-summary">AI is transforming the storage hierarchy from discrete layers into a shared, schedulable resource network. FMS 2026 analyzed across three dimensions: bus technology (UCIe/CXL 3.2/SCADA), storage media (spectrum from HBM4E to QLC SSD, with HBF filling a blank price-performance zone), and protocol evolution (cuFile/ICMSP/FDP, GPU taking over storage scheduling). Samsung closed integration vs OCP open standard vs NVIDIA platform play. CXL faces structural headwinds for large-scale deployment.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-11</span><span>Thinking</span><span>62 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="a4a40fe53703900e2475317af2da4f4e908892415b3490055a58b363dd0b8d94"><p>August 4–6, 2026. Santa Clara. The 20th edition of Flash Memory Summit.</p>
+<p>The conference is now called Future of Memory &amp; Storage. 3,500 attendees, 1,500 organizations, 350 speakers, 100 exhibitors. The rebrand isn't cosmetic — it's an industry admission that the old taxonomy no longer holds. When a single conference covers HBM vertical stacking, NAND doing TSV interconnect, SSDs accessed directly by GPUs, and CXL enabling memory to flow across servers, "Flash Memory Summit" is no longer an accurate name.</p>
+<p>But the rename is surface. The real signal from FMS 2026 is a collective redefinition of storage architecture. Over the past year, multiple vendors independently began describing a storage architecture that departs from the traditional hierarchical model. SK Hynix and Sandisk's new HBF (High Bandwidth Flash) standard inserts a new media layer between HBM and SSD. Samsung describes its CXL memory modules with an "open PCIe/CXL fabric architecture." NVIDIA combines cuFile and SCADA into a GPU-to-SSD direct access channel. These signals converge on one trend: <strong>storage architecture is undergoing two simultaneous shifts — new media layers are being added (HBF/zHBM), but the hard boundaries between layers are dissolving (CXL lets memory flow across servers, ICMSP gives SSDs memory semantics, SCADA lets GPUs bypass the CPU to access storage directly).</strong></p>
+<p>Understanding this shift requires three dimensions: bus technology (what connects things), storage media (what nodes exist on the network), and protocol evolution (who controls scheduling).</p>
+<h2 id="article-section-1">I. Cracks in the Hierarchical Model</h2>
+<p>The old storage hierarchy is linear: GPU registers → L2 cache → HBM → DDR → SSD. Each layer has clear bandwidth and latency boundaries, and data moves between them. This model has held since the 1980s and fits a CPU-centric computing architecture.</p>
+<p>AI inference broke it. Not by squeezing upward one layer at a time, but by tearing it apart from three directions simultaneously:</p>
+<p><strong>Direction one: Memory islands get bridged.</strong> Traditional server memory is bound to CPU memory channels and DIMM slots. In an 8-GPU server, the 2TB of DRAM is split across two CPU sockets, with NUMA cross-socket access latency doubling. When AI inference needs 500GB+ of KV Cache space, the problem isn't total capacity — it's that "the memory you need is on the wrong node." CXL (Compute Express Link, a cache-coherent interconnect built on the PCIe physical layer) liberates memory from the motherboard into a pooled resource. At FMS 2026, three CXL controllers were on display simultaneously — Samsung CMM-D, Marvell Structera, and Montage Technology MXC — the supply chain is approaching deployable status.</p>
+<p><strong>Direction two: SSDs are no longer "block devices."</strong> When NVIDIA's ICMSP (Inference Context Memory Storage Platform) defines SSDs as "first-class memory nodes for KV Cache," the SSD's role shifts from "file container" to "memory extension addressable by the GPU." Kioxia's GP1 delivers 10 million IOPS with 512-byte granularity access — these are not block-device performance characteristics. They are memory characteristics.</p>
+<p><strong>Direction three: New interconnects enter storage.</strong> The HBF standard adopted UCIe (Universal Chiplet Interconnect Express) as its interface to the processor — NAND storage stacks can now hang directly on the processor's in-package interface, just like HBM. UCIe isn't the only option; the HBF Alliance chose it for its industry consensus base. Samsung's zHBM takes its own wafer-bonding route, and NVIDIA's GPU-Direct SSD uses PCIe. The interfaces are diverging, but the direction is unanimous: storage media is moving closer to the compute unit.</p>
+<p>Three directions combined: memory can be pooled (CXL), SSDs can be used as memory (ICMSP), and storage media can connect directly into the package (UCIe / zHBM). The hard boundaries of the hierarchical model are dissolving — data movement between media is no longer "overflow when the upper layer is full," but rather a scheduler selecting the optimal node based on latency budget and cost constraints. Meanwhile, new media layers (HBF, zHBM) are still being added, making the spectrum denser. The hierarchical model cannot describe this structure.</p>
+<p>Micron provided an anchor data point during FMS: the share of memory (including HBM + DRAM + NAND) as a percentage of AI server system value has grown from roughly 10% three decades ago to nearly 50% today.<sup class="footnote-ref"><a href="#fn1" id="fnref1" rel="noopener noreferrer">[1]</a></sup> WSTS's spring 2026 forecast projected the global semiconductor market at $1.51 trillion, up 90% year-over-year, with memory chips growing 249.5%; the August Q2 update revised the full-year forecast upward to $1.655 trillion, up 108% year-over-year, with memory chip growth further revised to 302%.<sup class="footnote-ref"><a href="#fn2" id="fnref2" rel="noopener noreferrer">[2]</a></sup> The three major manufacturers have essentially locked in their 2027 DRAM and HBM capacity with strategic customers, with NAND allocations expected to be finalized by August.<sup class="footnote-ref"><a href="#fn3" id="fnref3" rel="noopener noreferrer">[3]</a></sup> The official FMS agenda featured a session titled "The Memory Supercycle 2026–2028."</p>
+<p>When memory accounts for half of system cost, when storage chips grow 302% year-over-year, this industry is no longer a supporting actor to GPUs. It is redefining its own architecture.</p>
+<h2 id="article-section-2">II. Bus Technology: How Things Connect Is Being Rewritten</h2>
+<p>The physical foundation of networked storage is bus technology. At FMS 2026, interconnect technology across three layers underwent a generational leap simultaneously.</p>
+<h3 id="article-section-3">In-Package: Storage Media Connects Directly to the Processor</h3>
+<p>HBF connects to the processor via the UCIe interface. This is the first time storage has connected to a processor through a standardized in-package interface — previously, NAND always sat at the other end of the PCIe bus, behind a host controller.</p>
+<p>UCIe's significance lies in standardizing physical connections between chiplets: die from different manufacturers can achieve plug-and-play through a unified interface, much like USB standardized device interfaces. HBF chose UCIe because it already has industry consensus; in principle, HBM, storage stacks, and accelerator die could all hang off the same interface ecosystem. But this isn't the only path — Samsung's zHBM uses wafer-bonding technology to vertically stack above the accelerator, taking the 3D integration route. Both paths shorten the distance from storage media to compute unit, but via different technologies.</p>
+<h3 id="article-section-4">In-Server: CXL 3.2 Moves from "Attached Memory" to "Multi-Host Sharing"</h3>
+<p>The first version of CXL solved memory expansion — giving servers more DRAM. By CXL 3.2, the core capability has become multi-host shared memory pools.</p>
+<p>CXL supply chain status at FMS 2026:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Product</th>
+<th>Key Specs</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Samsung</td>
+<td>CMM-D MD310</td>
+<td>CXL 3.2 / PCIe 6.0 / 256GB / 72 GB/s / EDSFF E3.S</td>
+</tr>
+<tr>
+<td>Marvell</td>
+<td>Structera series</td>
+<td>Sub-microsecond access latency, multi-host dynamic memory pool sharing</td>
+</tr>
+<tr>
+<td>Montage Technology</td>
+<td>MXC CXL 3.2 Controller</td>
+<td>Trial production stage, targeting CXL Type 3 memory expansion</td>
+</tr>
+</tbody>
+</table></div>
+<p>CXL's core value in AI scenarios is solving the "stranded memory" problem. Traditional server memory is bound to CPU channels and DIMM slots, provisioned for peak configuration. The result: some nodes are memory-starved while others sit idle. DDR5 16Gb DRAM contract prices rose from $4.80 in May 2025 to $37.50 in May 2026 — a 681% increase in one year. 256GB DDR5 server memory modules broke past ¥50,000. When memory is this expensive, leaving it idle is waste; pooling it is imperative.</p>
+<p>CXL memory pools let multiple CPU nodes share a set of DRAM resources — KV Cache in AI inference is the target scenario vendors repeatedly emphasize: hot data on HBM, warm data on CXL memory pools, cold data on SSDs. CXL makes this tiered data flow possible without provisioning every node with peak-configured memory.</p>
+<h3 id="article-section-5">System-Level: GPU Manages Storage Queues Directly</h3>
+<p>NVIDIA launched the SCADA (Scaled, Accelerated Data Access) architecture at FMS 2026 and open-sourced the cuFile API. This is a power transfer in system-level interconnect.</p>
+<p>In the traditional model, GPU reads must go through CPU scheduling — the CPU initiates NVMe I/O requests, reads from SSD into host memory, then copies across PCIe to GPU memory. This path turns the CPU into a bottleneck when handling the massive volume of 512-byte micro-requests generated by AI inference: microsecond-level latencies compound, and I/O resources exhaust first.</p>
+<p>SCADA lets the GPU issue storage I/O requests via cuFile, with a BlueField-4 DPU handling actual NVMe queue management — the GPU sends requests, BF4 executes, and the CPU never participates in data movement. Measured results: in data analytics workloads, SCADA achieves 5.3× the speed of CPU-triggered mode, with hardware costs reduced by up to 21.7× according to Chinese media reports.<sup class="footnote-ref"><a href="#fn4" id="fnref4" rel="noopener noreferrer">[4]</a></sup> In Micron's reference design shown at FMS (note: this was a concept demonstration at the FMS booth using H100 GPUs, distinct from the Vera Rubin / BF4 production architecture discussed below), 3 H100 GPUs drove 44 PCIe Gen6 SSDs, achieving 230 million random read IOPS and 118 GB/s storage throughput per server. The CPU responsible for scheduling was nearly idle throughout.<sup class="footnote-ref"><a href="#fn4" id="fnref4:1" rel="noopener noreferrer">[4:1]</a></sup></p>
+<p>The hardware vehicle is NVIDIA's STX architecture system based on the Vera BlueField-4 storage processor, planned for commercial availability in the second half of 2026.</p>
+<p>Three bus technologies, one conclusion: <strong>the GPU is taking over storage scheduling control from the CPU.</strong> UCIe/zHBM lets in-package storage connect directly to the processor. CXL lets memory pools exist independently of the CPU. SCADA lets the GPU bypass the CPU to manage SSDs directly. The CPU has gone from "the mandatory path for all data movement" to "an optional co-processor."</p>
+<h2 id="article-section-6">III. Storage Media: Different Price Tiers on the Network</h2>
+<p>With the connection foundation in place, the next question is: what media nodes exist in the system? FMS 2026's answer — more than ever before, and the boundaries between them are blurring.</p>
+<h3 id="article-section-7">HBM4/HBM4E: The Highest-Bandwidth In-Package Node</h3>
+<p>HBM is the lowest-latency, highest-bandwidth, highest-cost-per-capacity medium.</p>
+<p>Samsung revealed its full roadmap at FMS 2026: HBM4 based on 1c DRAM process + 4nm base die, with 36GB per stack, 2048 I/O, and bandwidth reaching 3300 GB/s; HBM4E pushes further — 64GB per stack, 16-layer stacking, 4 TB/s bandwidth, 16 Gbps pin speed (20%+ faster than HBM4), with samples already delivered to customers.<sup class="footnote-ref"><a href="#fn5" id="fnref5" rel="noopener noreferrer">[5]</a></sup> HBM5 has also entered the roadmap.</p>
+<h3 id="article-section-8">HBF: A New Category Between HBM and SSD</h3>
+<p>HBF (High Bandwidth Flash) is the most significant new category announcement at FMS 2026.</p>
+<p><strong>What HBF is:</strong> NAND flash chips vertically stacked using TSV (Through-Silicon Via) process, connected to the processor via UCIe interface. The physical form factor resembles HBM (vertical stacking + standardized package interface), but the storage medium is NAND, not DRAM.</p>
+<p><strong>Key specs:</strong> Two capacity configurations — 8-layer and 16-layer stacking, up to 512GB. Three bandwidth grades — Grade 1 at ~0.4 TB/s, Grade 2 at ~1.2 TB/s, Grade 3 at ~3.0 TB/s.</p>
+<p>NAND's inherent access latency is roughly an order of magnitude higher than DRAM. HBF's bandwidth advantage comes from extreme parallelism — a massive number of NAND channels working simultaneously through TSVs, trading throughput for latency. This makes HBF suited for bandwidth-sensitive but latency-tolerant scenarios (like the warm data tier of KV Cache), not for latency-critical hot data paths.</p>
+<p><strong>Why it matters:</strong> HBF occupies a price-performance zone that was previously empty (pricing below is based on industry estimates; HBF is not yet in mass production). HBM4 costs approximately $20–40/GB at 36–48GB capacity; QLC SSD costs approximately $0.05–0.10/GB at 100+TB capacity. HBF is estimated to land at $2–8/GB with 256–512GB capacity (HBF is not yet in mass production; pricing is speculative) — 5–10× cheaper than HBM, two orders of magnitude faster than SSD. The UCIe interface means it can hang directly inside the GPU package without going through the PCIe bus.</p>
+<p>The HBF standard was published by OCP (Open Compute Project) as an open industry standard, not a proprietary one. The HBF Alliance already counts Google and Tenstorrent as members. SK Hynix plans to deliver Grade 1 products in the second half of 2027.</p>
+<h3 id="article-section-9">zHBM: Samsung's 3D Integration Route</h3>
+<p>Samsung exhibited a zHBM concept model at FMS 2026. Unlike traditional HBM placed alongside AI accelerators, zHBM uses advanced wafer-bonding technology to vertically stack HBM directly on top of the AI accelerator. According to Samsung, the system is expected to deliver 8× the performance of HBM5, with memory density increased by over 10×, energy efficiency improved by 3×, and thermal resistance reduced by more than 50%.</p>
+<p>zNAND-O is Samsung's solution for edge AI — using TSV process to vertically stack NAND (4-layer/8-layer), combining high spatial efficiency, low latency, and I/O performance. Mass production timeline to be determined.</p>
+<p>Samsung's roadmap logic is clear: as the industry's only IDM (Integrated Device Manufacturer) with simultaneous command of DRAM, NAND, wafer foundry, and advanced packaging, zHBM + zNAND-O + V10 + HBM4E + LPDDR5X-PIM (processing-in-memory) + enterprise SSDs constitute an end-to-end closed solution.</p>
+<h3 id="article-section-10">CXL Memory Pools: Solving Stranded Memory</h3>
+<p>CXL memory pools are "shared DRAM nodes." They don't belong to any single server — they're allocated to multiple hosts on demand. Samsung's CMM-D MD310 supports CXL 3.2 and PCIe Gen6, providing 256GB capacity, 72 GB/s bandwidth, in EDSFF E3.S form factor. Marvell's Structera goes further — delivering shared memory pools with sub-microsecond access latency and tens-of-TB-scale capacity through CXL switches.</p>
+<h3 id="article-section-11">GPU-Direct SSD: SSDs Become Memory Nodes</h3>
+<p>Kioxia's GP1 won Best of Show at FMS 2026. The GP1 is a PCIe 6.0 NVMe SSD optimized for direct GPU access: 10 million IOPS, 512-byte access granularity, 50 DWPD (per vendor announcement).<sup class="footnote-ref"><a href="#fn6" id="fnref6" rel="noopener noreferrer">[6]</a></sup></p>
+<p>NVIDIA's ICMSP provides the architectural framework for SSDs like the GP1. ICMSP defines a "Layer G3.5" — an Ethernet-connected flash layer optimized for KV Cache, serving as the AI Pod's long-term memory. A Vera Rubin SuperPod's BF4 rack contains 16 2U storage chassis, each with 4 BlueField-4 storage units, totaling 64 BF4s + 9,600TB of NVMe SSDs. The BlueField-4 DPU accelerates KV I/O and control plane, providing RDMA connectivity via Spectrum-X Ethernet and NVMe-oF protocol.</p>
+<p>ICMSP's core innovation is a specialized FTL (Flash Translation Layer) software running on the BlueField-4 storage controller that translates KV Cache memory addressing into storage-based addressing — issuing standard NVMe commands downstream while exposing a KV Cache addressing interface upstream. This means the SSD hardware itself needs no customization; the intelligence lives in the DPU layer: it knows which data belongs to the same attention head, which data belongs to the same prefix cache namespace — 512-byte granularity access, data organized by attention head, lifecycle managed by prefix cache namespace.</p>
+<p>Results: first-token response time (TTFT) for multi-turn Agent inference reduced by 82.7%, system physical memory savings of 67%.<sup class="footnote-ref"><a href="#fn4" id="fnref4:2" rel="noopener noreferrer">[4:2]</a></sup></p>
+<h3 id="article-section-12">NAND Media Iteration: The Physical Foundation of the Capacity Tier</h3>
+<p>At the bottom of the fabric is high-capacity, low-cost storage media. The NAND flash layer-count race continues, but the key change isn't in the numbers — it's in how they're manufactured.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Vendor</th>
+<th>Generation</th>
+<th>Layers</th>
+<th>Architecture Highlights</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Samsung</td>
+<td>V10 BV-NAND</td>
+<td>400+</td>
+<td>Bonding V-NAND: memory cells and peripheral circuits manufactured on separate wafers then vertically bonded, bypassing single-wafer stacking limits, density +58%</td>
+</tr>
+<tr>
+<td>SK Hynix</td>
+<td>V10 4D NAND</td>
+<td>375</td>
+<td>First public display of physical wafers, 2.5× performance per watt improvement, enterprise SSD mass production in early 2027</td>
+</tr>
+<tr>
+<td>Kioxia/Sandisk</td>
+<td>BiCS10</td>
+<td>332 active</td>
+<td>CBA (CMOS directly bonded to array), 37 Gb/mm² areal density, QLC</td>
+</tr>
+</tbody>
+</table></div>
+<p>Bonding V-NAND / CBA represents a generational manufacturing leap — no longer relying on endless stacking on a single wafer, but manufacturing separately and bonding together. This mirrors the logic of CoWoS / FOPLP in advanced packaging: when a single technology path approaches physical limits, use integration to go around them.</p>
+<h3 id="article-section-13">Media Landscape: Not a Hierarchy, a Spectrum</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/fms-2026-storage-hierarchy/en-fig1-spectrum.png" alt="Storage media spectrum: from HBM to QLC SSD" loading="lazy" decoding="async" width="2550" height="1435" srcset="/media/articles/fms-2026-storage-hierarchy/image.locsic-b262316b9982d42a-640.webp 640w, /media/articles/fms-2026-storage-hierarchy/image.locsic-b262316b9982d42a-960.webp 960w, /media/articles/fms-2026-storage-hierarchy/image.locsic-b262316b9982d42a-1440.webp 1440w, /media/articles/fms-2026-storage-hierarchy/en-fig1-spectrum.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Storage media spectrum: from HBM to QLC SSD</figcaption></figure>
+<p>Viewing these media together:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Medium</th>
+<th>Interface</th>
+<th>Bandwidth</th>
+<th>Capacity</th>
+<th>$/GB</th>
+<th>Latency</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM4E</td>
+<td>In-package</td>
+<td>4 TB/s</td>
+<td>64GB</td>
+<td>$30–50</td>
+<td>~100ns</td>
+</tr>
+<tr>
+<td>HBM4</td>
+<td>In-package</td>
+<td>3300 GB/s</td>
+<td>36–48GB</td>
+<td>$20–40</td>
+<td>~150ns</td>
+</tr>
+<tr>
+<td>HBF Grade 3</td>
+<td>UCIe</td>
+<td>3.0 TB/s</td>
+<td>512GB</td>
+<td>$4–8 (est.)</td>
+<td>~low μs</td>
+</tr>
+<tr>
+<td>HBF Grade 1</td>
+<td>UCIe</td>
+<td>0.4 TB/s</td>
+<td>256GB</td>
+<td>$2–4 (est.)</td>
+<td>~several μs</td>
+</tr>
+<tr>
+<td>CXL Memory Pool</td>
+<td>CXL 3.2</td>
+<td>72 GB/s</td>
+<td>256GB×N</td>
+<td>$3–6 (DDR5 + controller premium)</td>
+<td>sub-μs</td>
+</tr>
+<tr>
+<td>GPU-Direct SSD</td>
+<td>PCIe 6.0 + SCADA</td>
+<td>10M+ IOPS</td>
+<td>TB-scale</td>
+<td>$0.5–2</td>
+<td>~10μs</td>
+</tr>
+<tr>
+<td>QLC SSD</td>
+<td>PCIe 6.0</td>
+<td>GB/s-class</td>
+<td>100+ TB</td>
+<td>$0.05–0.10</td>
+<td>~100μs</td>
+</tr>
+</tbody>
+</table></div>
+<p>Latency spans from nanoseconds to hundreds of microseconds. Pricing spans three orders of magnitude, from $50/GB to $0.05/GB. The relationship between media is not "overflow from the upper layer to the next" — it's "the scheduler selects the optimal node based on latency budget and cost constraints." HBF fills the $2–8/GB zone that previously didn't exist, adding a new point on this spectrum.</p>
+<h2 id="article-section-14">IV. Protocol Evolution: Who Controls the Scheduling Interface</h2>
+<p>Physical connections and media nodes are in place. But who decides which medium a piece of data lives on? Who controls data movement? This is the protocol layer's contest.</p>
+<p>FMS 2026 exposed three protocol lines intersecting.</p>
+<h3 id="article-section-15">cuFile + SCADA: GPU Takes Over Storage Scheduling</h3>
+<p>NVIDIA open-sourcing the cuFile API and launching the SCADA architecture is fundamentally about moving storage scheduling control from the OS kernel to the GPU side.</p>
+<p>Traditional storage stack: application → system call → VFS → file system → block device layer → NVMe driver → SSD. This chain was designed around the assumption that the CPU drives I/O. SCADA truncates it: GPU → cuFile → SCADA → NVMe queue → SSD. The CPU is not in the path.</p>
+<p>This isn't just performance optimization — it's an architectural power transfer. When the GPU manages NVMe queues directly, traditional file system semantics (open/read/write/close) are no longer the only data access method. The GPU can use more primitive interfaces to address storage locations directly — for KV Cache, a scenario that "doesn't need filenames, only key-value addressing," this strips away an unnecessary layer of abstraction.</p>
+<p>NVIDIA simultaneously brought in Google, Intel, and Meta as founding maintainers, rallying 40+ storage vendors into the Storage-Next initiative. The core question: when the GPU replaces the CPU as the primary storage access initiator, how should SSDs adapt? The focus is optimizing 512-byte sector read/write performance — traditional SSD minimum management units (physical pages) have reached 8–16KB, while a single KV Cache access may be only 512 bytes. This means one effective 512-byte read moves 16–32KB of physical data, with read amplification exceeding 30×. Intel has joined the open-source organization and participates in code maintenance. cuFile and SCADA have been elevated from NVIDIA proprietary technology to industry-wide standards.</p>
+<h3 id="article-section-16">ICMSP: SSDs Gain Memory Semantics</h3>
+<p>If cuFile/SCADA changed how GPUs access SSDs, ICMSP changed how SSDs understand data.</p>
+<p>A traditional SSD's FTL manages LBA (Logical Block Addressing) to physical page mapping. It neither knows nor cares what data sits in those blocks. ICMSP's specialized FTL brings KV Cache semantics into the storage layer: it knows which data belongs to the same attention head, which data belongs to the same prefix cache namespace, which data can be safely evicted.</p>
+<p>This means the SSD transitions from "general-purpose block device" to "inference-dedicated memory node." Data organization shifts from "block sequences" to "KV tables + lifecycle tags." Addressing granularity shifts from 4KB to 512 bytes. Access patterns shift from "file reads/writes" to "memory addressing."</p>
+<h3 id="article-section-17">NVMe FDP: Industry-Standard Data Placement</h3>
+<p>While NVIDIA pushes cuFile/SCADA, standards bodies (the NVMe Working Group) are advancing FDP (Flexible Data Placement). FDP lets the host explicitly tag data placement and attributes — checkpoint data written to the SLC layer as burst buffer, hot data to the TLC layer for high-performance access, cold data sinks to the QLC layer.</p>
+<p>FDP and cuFile operate at different layers — cuFile defines how the GPU initiates storage access; FDP defines how the SSD arranges data placement. They're complementary, not competitive. The real contest is this: NVIDIA wants cuFile to become the de facto standard for GPU-to-storage access (like CUDA for computing), while standards bodies want storage interfaces to remain vendor-neutral.</p>
+<h3 id="article-section-18">Core Judgment: Whoever Controls the Scheduling Interface Defines the Rules</h3>
+<p>The competition across three protocol lines points to one judgment: <strong>the center of value in storage architecture is shifting from the media layer (media is replaceable) to the scheduling layer (scheduling determines who has the most influence).</strong></p>
+<p>NVIDIA understands this. Its strategy: cuFile defines the GPU→SSD access standard, ICMSP defines KV Cache management semantics inside the SSD, the Storage-Next initiative defines industry specifications for next-generation storage devices. Three lines combined — NVIDIA is attempting to become the de facto standard-setter for the storage scheduling layer.</p>
+<p>This is exactly the same strategy it executes in the compute layer with CUDA while observing UALink from the sidelines. Whoever controls the scheduling interface defines the rules — this judgment still holds.</p>
+<h2 id="article-section-19">V. Industry Fork: Three Routes in Contention</h2>
+<p>Assembling the signals, FMS 2026 reveals an industry-level fork: vendors have fundamental disagreements about the path to build storage architecture.</p>
+<h3 id="article-section-20">Samsung: The Closed Integration Route</h3>
+<p>Samsung simultaneously commands DRAM, NAND, wafer foundry, and advanced packaging — the industry's only IDM. Its route is end-to-end closed: zHBM (vertically stacked HBM) + zNAND-O (TSV NAND stacking) + V10 BV-NAND + HBM4E + LPDDR5X-PIM + enterprise SSDs, forming a proprietary full stack.</p>
+<p>Strength: can deliver integrations no one else can (zHBM performance at 8× HBM5, density over 10×).
+Weakness: closed routes historically lose to open coalitions. zHBM is planned for 2029 mass production, 12–18 months behind HBF.</p>
+<h3 id="article-section-21">OCP / HBF Alliance: The Open Standards Route</h3>
+<p>Led by SK Hynix + Sandisk, published by OCP, with Google and Tenstorrent joining. The HBF standard went from inception to publication in 6 months — this is the speed advantage of open alliances.</p>
+<p>Route logic: don't pursue proprietary integration; define open standards for multi-vendor participation. HBF uses a UCIe universal interface, NAND as the medium, OCP for ecosystem. Specs are conservative (Grade 1 tops out at 0.4 TB/s), but standardization-driven ecosystem momentum could overtake proprietary approaches over time.</p>
+<h3 id="article-section-22">NVIDIA: The Platform Coordination Route</h3>
+<p>NVIDIA doesn't manufacture media (no HBM, no NAND), but it defines the scheduling rules. cuFile + SCADA + ICMSP + Storage-Next initiative — NVIDIA's position in the storage scheduling layer mirrors its position in the compute layer with CUDA: no hardware, just rules.</p>
+<p>Kioxia's GP1 featured in an NVIDIA keynote slot — a signal. The GPU-Direct SSD + ICMSP combination gives NVIDIA a complete vertical integration narrative from compute to storage. But it lacks DRAM capacity, lacks NAND capacity, and depends on partners.</p>
+<h3 id="article-section-23">Mirroring the Compute Industry</h3>
+<p>Samsung's closed integration ≈ Apple's vertical integration; OCP/HBF open standards ≈ the UALink coalition; NVIDIA's platform coordination = NVIDIA's own compute-layer strategy — control the scheduling interface, stay out of media manufacturing.</p>
+<p>NVIDIA's storage strategy is more complex — it's hedging both sides simultaneously. cuFile/ICMSP is NVIDIA's own storage interface moat, with no direct relationship to the HBF Alliance. This means NVIDIA plays two roles in storage architecture: "rule-maker" (cuFile defining the GPU-SSD interface standard) and "ecosystem participant" (remaining independent outside the HBF Alliance).</p>
+<p>On the China supply chain front, the FMS 2026 floor plan covered the full chain: YMTC (NAND IDM), DapuStor/Memblaze/Longsys (enterprise SSDs), InnoGrit/YEESTOR/Silicon Motion (SSD controllers), Montage Technology (CXL 3.2 controller trial production), ScaleFlux (computational storage + Gen6 + CXL across three lines), GigaDevice (storage chips). ByteDance appearing in the speaker list signals that Chinese CSPs are no longer just buyers — they're beginning to participate in storage technology direction discussions.</p>
+<h2 id="article-section-24">VI. NAND, Interfaces, and Checkpoint Engineering</h2>
+<p>The following signals are directionally important but represent incremental upgrades — consolidated here.</p>
+<p><strong>PCIe Gen6 SSD mass production begins.</strong> Kioxia CM10, ScaleFlux FC6116, and Kioxia GP1 are all Gen6 products. Controller competition accelerates: Marvell Bravera SC6, Silicon Motion MonTitan SM8466, and Phison PS5303-X3 all offer PCIe 6.0 solutions, with rated sequential reads reaching 28 GB/s (Marvell Bravera SC6, Silicon Motion SM8466). Gen7 has entered the agenda (CDFP X16 cables, PCIe L0p power analysis).</p>
+<p><strong>QLC Enterprise SSDs + Checkpoint Tiering.</strong> Kioxia displayed the LC9 245.76TB QLC NVMe SSD. Micron's 6600 ION reaches 245TB per drive; DapuStor's R6060 appeared at FMS 2026 in an E2 form factor at 512TB (up from the previous E3.L/E1.L maximum of 245TB). AI data centers need massive capacity for checkpoints, vector databases, and cold data — QLC is no longer just a "cheap consumer drive" label. After single-drive capacity breaks past 245TB, high-performance SSD controller power exceeds 45W, and onboard cold-plate liquid cooling in EDSFF (E1.S/E3.S) form factors has shifted from optional to industry standard.</p>
+<p>The checkpoint scenario has produced a standard engineering pattern for SLC + QLC heterogeneous tiering:</p>
+<ul>
+<li><strong>Burst Phase</strong>: When a checkpoint triggers, data writes at full speed to the SLC layer (or pSLC region within the SSD), letting GPUs quickly unfreeze and resume computation</li>
+<li><strong>Destaging Phase</strong>: After GPUs resume training, background processes destage SLC data to the QLC layer via large-block sequential writes, with write amplification approaching 1.0, maximizing QLC endurance</li>
+<li><strong>Recovery Phase</strong>: During failure recovery, checkpoints are read from the QLC layer — QLC read performance approaches TLC, enabling fast recovery</li>
+</ul>
+<p>GPUs are too expensive — every additional minute of write time means thousands of GPUs burning electricity for nothing. SLC+QLC tiering has gone from "optional optimization" to "mandatory practice" at 10,000-GPU clusters.</p>
+<h2 id="article-section-25">VII. Predictions</h2>
+<h3 id="article-section-26">Prediction 1: HBF Reaches Market Before zHBM</h3>
+<p>SK Hynix will deliver HBF Grade 1 products (8-layer stacking, ~0.4 TB/s, 256GB) in the second half of 2027, 12–18 months ahead of Samsung's zHBM mass production in 2029. The first-mover advantage of an open standard will attract more vendors to join the HBF Alliance. Validation window: Q3 2027.</p>
+<h3 id="article-section-27">Prediction 2: GPU-Direct SSD + ICMSP Enters NVIDIA Reference Designs in 2027</h3>
+<p>Kioxia GP1's NVIDIA keynote slot is a signal. ICMSP has already reduced TTFT by 82.7% — if NVIDIA includes GPU-Direct SSD as an optional memory expansion layer in its 2027 roadmap and builds ICMSP into the default inference framework, the architecture goes from "Kioxia + Solidigm exclusive" to "industry standard." Validation window: GTC 2027.</p>
+<h3 id="article-section-28">Prediction 3: CXL Memory Pools Face Structural Headwinds for Large-Scale Deployment</h3>
+<p>The CXL supply chain at FMS 2026 appears approaching deployment readiness — controllers in trial production, switch chips in mass production, memory modules in system validation. But from "supply chain ready" to "hyperscale CSP deploying CXL in production for AI workloads," several structural issues remain unanswered.</p>
+<p>First, CPU vendor willingness. CXL liberates memory from CPU control into pooled resources, which weakens CPU platform lock-in. Intel and AMD have been half-hearted about CXL memory pooling — they support the protocol but aren't actively driving the ecosystem.</p>
+<p>Second, software stack immaturity. OS support for CXL memory pool hot-plug, NUMA affinity, and page migration is still early. Large-scale production deployment requires deep kernel-level adaptation — it's not plug-and-play.</p>
+<p>Third, NVIDIA doesn't push CXL. NVIDIA pushes ICMSP/SCADA (GPU manages storage directly), not CXL (CPU manages remote memory). In AI inference workloads, the GPU-direct-to-storage path is more dominant. CXL's sweet spot may be in traditional databases and virtualization, not AI inference.</p>
+<p>A more pragmatic assessment: CXL memory pools may enter small-scale production validation in 2027 (a few CSPs for non-AI workloads), but "hyperscale CSPs大规模 using CXL for AI inference" still lacks sufficient structural drivers. Validation window: whether any CSP publishes CXL memory pool production data on AI workloads by end of 2027 — if not, it means this path is slower than the industry expects.</p>
+<h3 id="article-section-29">Open Questions</h3>
+<ul>
+<li><strong>HBF Alliance expansion</strong>: Will NVIDIA, AMD, or Meta join? If NVIDIA joins, HBF's ecosystem momentum hits a phase transition. But NVIDIA may choose not to join — preserving cuFile independence aligns better with its platform strategy than joining any storage standards coalition</li>
+<li><strong>Scheduling software contest</strong>: The hardware exists, but OS and inference framework auto-tiering capabilities haven't caught up. NVIDIA's cuFile + ICMSP is racing to fill this position. Standards bodies (SNIA/NVMe) are also pushing data placement standards like NVMe FDP. Two lines competing: NVIDIA wants a closed platform; industry standards want open abstraction. This mirrors the CUDA vs. SYCL/OpenCL competitive structure exactly</li>
+</ul>
+<h2 id="article-section-30">Related Reading</h2>
+<ul>
+<li><a href="/thinking/kv-cache-scheduling-7-percent/" rel="noopener noreferrer">Inference Economics Part 3: KV Cache Scheduling Engineering</a> discusses "what to do after compressing to 7%" — FMS 2026 delivers the hardware-layer answer: CXL memory pools and GPU-Direct SSDs for tiered management, with NVIDIA ICMSP turning SSDs into first-class KV Cache memory nodes</li>
+<li><a href="/thinking/storage-supercycle-ramageddon/" rel="noopener noreferrer">Storage Supercycle: RAMageddon</a> predicted AI inference would rewrite the storage hierarchy — FMS 2026 confirmed this judgment with the HBF standard and networked storage architecture. Storage chip growth revised from the spring forecast's 249.5% to 302%</li>
+<li><a href="/thinking/inference-pricing-physics-floor/" rel="noopener noreferrer">Inference Economics Part 1: Inference Pricing Teardown</a> reverse-engineers inference pricing from physical cost — Micron's "memory is 50% of system value" means the primary variable in inference cost is shifting from GPU compute to memory and storage bandwidth</li>
+<li><a href="/thinking/agent-storage-paradigm/" rel="noopener noreferrer">Agent Storage Paradigm: Three Years of FMS Wind Shifts</a> predicted KV Cache would become a cross-tier storage object and that Agents would generate random IOPS pressure — FMS 2026 validated both predictions directly with the GP1 (10 million IOPS, 512-byte granularity) and ICMSP</li>
+</ul>
+<p>FMS changed its name. When a conference's very name can no longer contain what it discusses, the industry isn't going through a product cycle — it's undergoing an architecture rewrite. And the core of this rewrite is that the storage hierarchy is becoming a network — shareable, schedulable, and fundamentally different from the linear ladder we've lived with for forty years.</p>
+<hr />
+<p><strong>Disclosure:</strong> This article is based on the FMS 2026 official agenda and public coverage, Samsung/SK Hynix/Kioxia/Micron/NVIDIA official press releases and product pages, WSTS 2026 spring forecast and Q2 update, and the HBF specification document published by OCP. This is not investment advice. Data herein is current as of August 9, 2026.</p>
+<hr class="footnotes-sep" />
+<section class="footnotes">
+<ol class="footnotes-list">
+<li id="fn1" class="footnote-item"><p>Deutsche Bank research note following FMS 2026 meeting with Micron management (2026-08-06), citing Jeremy Werner, Senior Vice President of Data Center. <a href="#fnref1" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn2" class="footnote-item"><p>WSTS (World Semiconductor Trade Statistics) spring 2026 forecast (June 2026); the August Q2 update revised the full-year forecast to $1.655 trillion, with memory chip growth further revised to 302%. <a href="#fnref2" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn3" class="footnote-item"><p>Eastmoney report dated 2026-08-04 citing supply chain sources. <a href="#fnref3" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn4" class="footnote-item"><p>NVIDIA/Solidigm/AIC joint announcement; figures are vendor-published results awaiting independent benchmark verification. ICMSP architecture details and the 82.7%/67% figures are from the FMS 2026 technical presentation slides; SCADA performance data is from the NVIDIA FMS 2026 keynote. No independent benchmark had been published as of writing. <a href="#fnref4" class="footnote-backref" rel="noopener noreferrer">↩︎</a> <a href="#fnref4:1" class="footnote-backref" rel="noopener noreferrer">↩︎</a> <a href="#fnref4:2" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn5" class="footnote-item"><p>Samsung's official product page lists HBM4E specs (64GB/16H/4 TB/s/16 Gbps); sample shipment month not specified. Tonghuashun Finance reported on 2026-08-07 that SK Hynix delivered 12-layer HBM4E samples to customers in June. <a href="#fnref5" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+<li id="fn6" class="footnote-item"><p>The GP1's 50 DWPD figure comes from vendor materials distributed during FMS 2026; Kioxia's official award press release does not list this parameter. <a href="#fnref6" class="footnote-backref" rel="noopener noreferrer">↩︎</a></p>
+</li>
+</ol>
+</section>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/fms-2026-storage-hierarchy/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/fms-2026-storage-hierarchy/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;FMS 2026: The Storage Hierarchy Is Being Networked&quot;, Locsic, 2026-08-11, https://locsic.com/thinking/fms-2026-storage-hierarchy/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;FMS 2026: The Storage Hierarchy Is Being Networked&quot;, Locsic, 2026-08-11, https://locsic.com/thinking/fms-2026-storage-hierarchy/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-storage-paradigm-reassessment/">
+                <span class="related-card-meta"><time datetime="2026-08-11">2026-08-11</time><span>53 min read</span></span>
+                <strong>Agent Storage Paradigm Reassessment: After FMS 2026, Projections Became Products</strong>
+                <em>About a month later, the four-stage framework is validated and revised with FMS 2026 products. Stages 3 and 4 happen simultaneously. Bus dimension deep-dive: three new paths from CPU-dominated to GPU+DPU-dominated. ICMSP/Mooncake/DualPath as parallel routes. NAND physics chain from 512B writes to WAF degradation.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/agent-storage-paradigm/">
+                <span class="related-card-meta"><time datetime="2026-07-17">2026-07-17</time><span>23 min read</span></span>
+                <strong>When Storage Becomes Agent Working Memory: Three Years of FMS Trend Migration and Technology Roadmap</strong>
+                <em>Agent storage paradigm analysis: KV Cache cross-tiering, Agent random IOPS pressure, four-stage evolution framework. FMS 2026 has validated core predictions; framework revised.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/storage-supercycle-ramageddon/">
+                <span class="related-card-meta"><time datetime="2026-06-12">2026-06-12</time><span>4 min read</span></span>
+                <strong>RAMageddon: The Memory Famine and Storage Supercycle in AI Data Centers</strong>
+                <em>AI inference will rewrite the storage hierarchy. HBM margins exceed GPUs, NAND has the most elasticity, China&#039;s memory gap. FMS 2026 has validated the storage hierarchy rewrite thesis.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/agent-storage-paradigm-reassessment/"><span>Newer</span><strong>Agent Storage Paradigm Reassessment: After FMS 2026, Projections Became Products</strong></a><a href="/thinking/harness-self-evolution/"><span>Older</span><strong>Can a Harness Evolve Itself?</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">存储</span><span class="tag">HBM</span><span class="tag">CXL</span><span class="tag">FMS</span><span class="tag">HBF</span><span class="tag">ICMSP</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>I. Cracks in the Hierarchical Model</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>II. Bus Technology: How Things Connect Is Being Rewritten</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>In-Package: Storage Media Connects Directly to the Processor</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>In-Server: CXL 3.2 Moves from &quot;Attached Memory&quot; to &quot;Multi-Host Sharing&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>System-Level: GPU Manages Storage Queues Directly</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>III. Storage Media: Different Price Tiers on the Network</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>HBM4/HBM4E: The Highest-Bandwidth In-Package Node</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>HBF: A New Category Between HBM and SSD</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>zHBM: Samsung&#039;s 3D Integration Route</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>CXL Memory Pools: Solving Stranded Memory</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>GPU-Direct SSD: SSDs Become Memory Nodes</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>NAND Media Iteration: The Physical Foundation of the Capacity Tier</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Media Landscape: Not a Hierarchy, a Spectrum</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>IV. Protocol Evolution: Who Controls the Scheduling Interface</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>cuFile + SCADA: GPU Takes Over Storage Scheduling</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>ICMSP: SSDs Gain Memory Semantics</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>NVMe FDP: Industry-Standard Data Placement</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Core Judgment: Whoever Controls the Scheduling Interface Defines the Rules</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>V. Industry Fork: Three Routes in Contention</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Samsung: The Closed Integration Route</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>OCP / HBF Alliance: The Open Standards Route</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>NVIDIA: The Platform Coordination Route</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Mirroring the Compute Industry</span></a><a class="detail-toc-link depth-h2" href="#article-section-24" data-detail-toc-link="article-section-24"><span>VI. NAND, Interfaces, and Checkpoint Engineering</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>VII. Predictions</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Prediction 1: HBF Reaches Market Before zHBM</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Prediction 2: GPU-Direct SSD + ICMSP Enters NVIDIA Reference Designs in 2027</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Prediction 3: CXL Memory Pools Face Structural Headwinds for Large-Scale Deployment</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Open Questions</span></a><a class="detail-toc-link depth-h2" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Related Reading</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

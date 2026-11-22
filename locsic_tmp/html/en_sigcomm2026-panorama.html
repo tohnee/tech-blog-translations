@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure — Locsic</title>
+  <meta name="description" content="A session-by-session count of 110 SIGCOMM 2026 papers: AI-workload papers at 27%, three of nine workshops directly on AI interconnects." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure — Locsic" />
+  <meta property="og:description" content="A session-by-session count of 110 SIGCOMM 2026 papers: AI-workload papers at 27%, three of nine workshops directly on AI interconnects." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/sigcomm2026-panorama/en-p0-fig1-session-map-v2.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="SIGCOMM" />
+  <meta property="article:tag" content="AI infrastructure" />
+  <meta property="article:tag" content="networking" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure — Locsic" />
+  <meta name="twitter:description" content="A session-by-session count of 110 SIGCOMM 2026 papers: AI-workload papers at 27%, three of nine workshops directly on AI interconnects." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/sigcomm2026-panorama/en-p0-fig1-session-map-v2.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/sigcomm2026-panorama/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/sigcomm2026-panorama/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/sigcomm2026-panorama/"},"headline":"SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure","description":"A session-by-session count of 110 SIGCOMM 2026 papers: AI-workload papers at 27%, three of nine workshops directly on AI interconnects.","image":["https://locsic.com/media/articles/sigcomm2026-panorama/en-p0-fig1-session-map-v2.png","https://locsic.com/media/articles/sigcomm2026-panorama/en-p0-fig2-series-map-v2.png"],"inLanguage":"en","keywords":"SIGCOMM, AI infrastructure, networking, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Inference, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/sigcomm2026-panorama/","datePublished":"2026-08-22T15:53:56.137Z","dateModified":"2026-11-19T00:56:56.839Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure","item":"https://locsic.com/thinking/sigcomm2026-panorama/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/sigcomm2026-panorama/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/sigcomm2026-panorama/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/sigcomm2026-panorama/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure</h1>
+        <p class="detail-summary js-detail-summary">A session-by-session count of 110 SIGCOMM 2026 papers: AI-workload papers at 27%, three of nine workshops directly on AI interconnects. Five threads, five structural judgments, and a 2026-2028 research-agenda projection. The overview of a six-part series.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-22</span><span>Thinking</span><span>19 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="401dddf454093ef43088b3fd993c4ca0714f48ef300f5fe09174e97ed2337167"><h2 id="article-section-1">1. The Shape of the Conference</h2>
+<p>The 40th ACM SIGCOMM (the homepage reads "40th edition of the conference series"; archived), August 17–21, 2026, Colorado Convention Center, Denver.</p>
+<p>The structural numbers first. The official accepted list carries <strong>110</strong> main-track papers (public reports say 109; the official count wins). Classified by the 24 sessions of the detailed program:</p>
+<ul>
+<li><strong>AI-workload papers</strong> (LLM Inference &amp; Serving, Collective Communication, In-Network Aggregation for ML, AI Datacenter Networks, Scheduling for ML Training, Scale-Up Fabrics, Optical &amp; Photonic Fabrics — plus Artic, which sits in the Learning-Based session but whose subject is AI-load traffic) — <strong>30 papers, 27%</strong> (counted session by session; see provenance note at the end)</li>
+<li><strong>AI4Net papers</strong> (Learning-Based &amp; Data-Driven, Diagnosis &amp; Root-Cause, parts of WAN Configuration) — <strong>10</strong></li>
+<li><strong>Classical areas</strong> (verification, measurement, wireless/cellular/satellite, security, congestion control, etc.) — <strong>70</strong> — though a good fraction of these have had their problem statements rewritten by AI workloads (30+10+70=110)</li>
+</ul>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-panorama/en-p0-fig1-session-map-v2.png" alt="Topic map of the 110 SIGCOMM 2026 papers: 24 sessions colored by three-way classification; AI-workload papers (30) exceed a quarter of the main track with a lopsided distribution" loading="lazy" decoding="async" width="2120" height="1535" srcset="/media/articles/sigcomm2026-panorama/image.locsic-a170dd9ff8a29652-640.webp 640w, /media/articles/sigcomm2026-panorama/image.locsic-a170dd9ff8a29652-960.webp 960w, /media/articles/sigcomm2026-panorama/image.locsic-a170dd9ff8a29652-1440.webp 1440w, /media/articles/sigcomm2026-panorama/en-p0-fig1-session-map-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Topic map of the 110 SIGCOMM 2026 papers: 24 sessions colored by three-way classification; AI-workload papers (30) exceed a quarter of the main track with a lopsided distribution</figcaption></figure>
+<p>Conference statistics (via the "HPC Networking" WeChat account's synthesis of the official site and business-meeting material; direction credible, exact figures held with reservation): 513 submissions (+11.3% YoY), 109–110 accepted (109/513 = 21.2%), 577 registrants; Chinese authors 55.7% of submitting authors (1,682); mainland-China institutions 59 papers by that account's count (53.6% against the official 110 — different denominators, do not divide across them), with Tsinghua 17, Alibaba 12, PKU 11 as the top three submitters (that account's tally).</p>
+<p>The workshop structure is a stronger signal than the main track: of nine workshops, <strong>three are directly about AI interconnects</strong> — MemNetAI (memory-semantic networking), MOSAIC (memory-system-interconnect co-design), NAIC (networks for AI computing) — plus HotOptics on optical technologies. That "memory-semantic networking" exists as a workshop theme says the direction has moved from inchoate ideas to institutionalization — a five-year signal.</p>
+<p>Awards (provenance tiers: the first two verified against the official program page; lifetime award and keynote verified against official keynote/overview pages; Test-of-Time and networking-system award winners have no official page yet and rest on public reports):</p>
+<ul>
+<li><strong>Best Paper</strong>: λλ: A Programming Language for Silicon Photonics (Cornell)</li>
+<li><strong>Best Student Paper</strong>: Presto: A Match-Action TCP Stack for the Terabit Era (UW + MPI-SWS)</li>
+<li>Lifetime Achievement + keynote: Walter Willinger (pioneer of Internet traffic measurement and modeling; Northwestern University and University of Oregon), "All Models Are Wrong — Some Are Useful, Some Are Harmful"</li>
+<li>Test of Time: the 2014 buffer-based and 2015 control-theoretic ABR papers (public-report provenance)</li>
+<li>Networking Systems Award: Google Jupiter (public-report provenance)</li>
+</ul>
+<p>Two best papers, one "optical" and one "electrical," one building a language and one rebuilding a protocol stack. The combined message: <strong>the next leap in network performance is gated at the abstraction layer, not bandwidth.</strong> Piece 4 develops this.</p>
+<h2 id="article-section-2">2. Five Threads: This Year's Coordinate System</h2>
+<p>From the 110 papers we read out five threads, each mapped to one deep-dive piece:</p>
+<p><strong>Thread 1: KV cache becomes a network citizen.</strong> After PD disaggregation, KV cache turned from GPU-internal state into explicit network payload. The tighter the bandwidth and the longer the context, the more KV transfer dominates — in measured long-context loads, communication reaches 82%-90% of total JCT. Three sessions, six papers, five layers (policy/encoding/architecture/in-network-compute/traffic semantics), from runtime-native compression policy all the way to attention aggregation inside switches. This is the opening of "state movement" as a new traffic category. (Piece 1, published the same day.)</p>
+<p><strong>Thread 2: Collectives become a runtime.</strong> Three forces break the static-algorithm era: MoE/expert parallelism explodes communication patterns; superpod + DCN dual planes make topologies heterogeneous; multi-tenancy makes fairness a first-class concern. ~15 papers (OptCCL's optimal synthesis, Theseus' hot-swappable scheduling, UBEP's re-architected EP library for Huawei superpods, EPIC's Ethernet in-network-collectives protocol, MonkeyTree/LEVELLER on fairness...) converge on collectives evolving from "pick an algorithm at compile time" to "a runtime system." (Piece 2)</p>
+<p><strong>Thread 3: Scale-up becomes the main battleground.</strong> Intra-rack fabrics, supernodes, chiplets, wafer-scale networks are re-running the 2015–2020 research history of scale-out: measurement first (FabricPerf reverse-engineers NIC-less fabrics through GPU kernel profiling; PingPoint profiles chiplet networks), then topology (Huawei's Balanced Sparse Tree), then dataplanes (Elastic QP), then scheduling (TurboBus PCIe pooling, Harvest optical-switch scheduling). The density of measurement papers says the field is young — the toolchain isn't fixed yet. This is scale-up's "2016." (Piece 3)</p>
+<p><strong>Thread 4: Photonics gets a software stack.</strong> The device story (CPO/OCS commercialization) is told; the software story begins: λλ encodes photonic physics in a linear type system (light cannot be copied → every value used exactly once) and rejects unrealizable circuits at compile time — a P4 for photons; Opus rethinks the rail abstraction optically; Harvest synthesizes reconfiguration schedules. Language/topology/scheduling all covered in one year: the "P4 moment" for optics is being staged. (Piece 4)</p>
+<p><strong>Thread 5: Terabit-era host stacks.</strong> As single ports head to 1.6Tbps, per-packet kernel processing becomes the wall at hundreds of millions of packets per second. Presto brings match-action to the transport layer (first full TCP state machine on an RMT pipeline); Flow.ZIP compresses headers; PacketExpress exploits large MTUs; Capybara migrates TCP connections in microseconds; SMC-R contributes four years of Alibaba production lessons. Four routes: programmable / bypass / compress / re-semantics. (Piece 5)</p>
+<p>The five threads are not parallel "hot topics" but one structure: Threads 1 and 2 solve <strong>the movement problem of AI workloads</strong> (state and operators), Threads 3 and 4 the <strong>physical substrate of movement</strong> (intra-domain interconnect and optics), Thread 5 the <strong>endpoint's ability to absorb it</strong>. Together, a complete cross-section of the AI-era networking stack.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/sigcomm2026-panorama/en-p0-fig2-series-map-v2.png" alt="Navigation map of five threads and six series pieces, with a research-stage timeline (mature / in progress / coming)" loading="lazy" decoding="async" width="2120" height="1955" srcset="/media/articles/sigcomm2026-panorama/image.locsic-31644518e1b04dd4-640.webp 640w, /media/articles/sigcomm2026-panorama/image.locsic-31644518e1b04dd4-960.webp 960w, /media/articles/sigcomm2026-panorama/image.locsic-31644518e1b04dd4-1440.webp 1440w, /media/articles/sigcomm2026-panorama/en-p0-fig2-series-map-v2.png 2120w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Navigation map of five threads and six series pieces, with a research-stage timeline (mature / in progress / coming)</figcaption></figure>
+<h2 id="article-section-3">3. Structural Judgments</h2>
+<p><strong>Judgment 1: China's presence is structural, and takes the form of production-system experience.</strong></p>
+<p>More telling than the counts is the form. Of Alibaba's papers (12 by the WeChat tally), roughly half are production-system papers: Nimitz→NetPila's decade-long container-network evolution, SMC-R's transparent TCP replacement lessons, AliYANG configuration management, Anytest root-causing hardware-transport anomalies, verifying non-deterministic convergence on the global production WAN, Spillway (with Zhejiang U). Tencent×Tsinghua's Pegasus (bare-metal AI cloud networking), DistDPU, and ByteDance's Gryphon (multi-Petabit multi-tenant gateway) follow the same pattern. <strong>Scale itself has become a source of research problems</strong> — not a catch-up narrative, just the normal scientific cycle where large deployments generate large problems.</p>
+<p>Note the first authors, though: nearly all from universities — Alibaba-track first authors from Nanjing/Jilin/Sun Yat-sen, Tencent-track from Tsinghua/Fudan/CAS. The joint pipeline (NJU–Alibaba, THU–Tencent, PKU–ByteDance) is fully mature: companies supply systems and data, universities supply methods and labor. That division is stable, and it matters for how one reads "Chinese corporate research capability."</p>
+<p><strong>Judgment 2: NVIDIA and AMD have zero papers; the power to ask networking questions is migrating to hyperscale users.</strong></p>
+<p>Not one of the 110 papers lists NVIDIA or AMD as an author affiliation (verified by searching the official accepted list). Chip vendors have long been quiet at academic venues, but zero presence this year is still a signal — when Meta presents the communication stack for 100K+ GPUs, Google presents its next-generation backbone (GGN) and congestion signaling (CSIG, from the Cardwell/Vahdat team), and Microsoft puts Azure SDN policy evaluation on SmartNICs (ROE), <strong>"those who use the network" are displacing "those who sell it" as the ones posing the research questions.</strong> Consistent with our Tomahawk 6 analysis. NVIDIA's NVLink/NVSwitch appear inside Meta's paper as the deployment environment, not in NVIDIA's own — the ecosystem incumbent doesn't need to publish, which is precisely how agenda-setting power changes hands.</p>
+<p><strong>Judgment 3: AI4Net converges on four main forms, all in the operations domain.</strong></p>
+<p>Learning-based papers did not land on the data-plane/control-plane critical path; they cluster in root-cause analysis (AIDA), configuration management (AliYANG), simulation (Nüwa), and reproducibility (RepLLM) — with EMA-style learned system adaptation alongside. This echoes the keynote's warning: Willinger named a VPN-traffic CNN with F1≈1.0 that was learning dataset artifacts (shortcut learning) — "understanding how the training data was generated matters more than model complexity." This year's dedicated session (RS18) holds five papers; AI4Net-related work overall runs about 10. The realistic landing zone is far more conservative than the marketing: <strong>prove it in offline analysis and operations before talking about the data plane.</strong></p>
+<p><strong>Judgment 4: The classical areas all survive, but their problem statements are being rewritten by AI workloads.</strong></p>
+<p>In the verification session (RS2, five papers by our count), the objects being verified have shifted from BGP to in-network-computing programs and firewall elasticity specs; in congestion control, Google's CSIG redesigns datacenter congestion signaling and Odin handles all-to-all traffic; in RDMA, PSN-PATH studies multipath RDMA over lossy networks. The classical toolbox is intact, but nearly every tool has a new owner. Not "AI squeezing out the classics" — the classics evolving, as SDN rewrote forwarding questions around 2015.</p>
+<p><strong>Judgment 5: Memory-semantic networking is institutionalizing — the strongest structural signal for the next five years.</strong></p>
+<p>The existence of MemNetAI + MOSAIC, four papers in the Scale-Up session, and KVServe/DualPath redrawing the storage-compute network boundary all point one way: <strong>when memory (KV cache, parameters, activations) becomes the network's first-class citizen, every layer of the stack gets redesigned for memory semantics</strong> — transports that understand page granularity, schedulers that understand affinity, hardware that speaks load/store rather than packet. Beyond CXL, a network-native memory-disaggregation route is institutionalizing in academia. Its industrial counterpart is the UALink/UnifiedBus/Ultra Ethernet contest — Piece 3 develops the comparison.</p>
+<h2 id="article-section-4">4. Projections for the 2026–2028 Research Agenda</h2>
+<p>On a timeline:</p>
+<ul>
+<li><strong>Mature (this year is the harvest):</strong> PD-disaggregated KV transfer optimization; collective algorithm selection. Dense but with diminishing marginal novelty; submission volume should peak in 2027.</li>
+<li><strong>In progress (2026–2027 window):</strong> scale-up measurement and dataplanes; runtime-ized KV compression; communication-library elasticity (Connex/UCCL lineage); RTC adaptation for MLLM traffic.</li>
+<li><strong>Coming (2027–2028 agenda):</strong> the language layer of photonic software stacks (λλ is the opener); transport layers for wafer-scale networks; a protocol family for memory-semantic networks; agentic loads at scale (network profiles of 100+-turn agents).</li>
+</ul>
+<p>One contrarian projection: <strong>the share of pure AI4Net papers will fall over the next two editions</strong> — the easy ground (ops RCA, configuration) is taken, and interpretability/correctness on the data path remains unsolved; Willinger's warning will be cited repeatedly. Conversely, <strong>Net4AI will expand from "networks for AI" to "networks for memory semantics"</strong> — a larger pool.</p>
+<p>For Chinese teams: the window for production-experience papers remains open (Alibaba's 12 prove the route), but the next five years' contest is in scale-up and photonic software stacks — Huawei (Balanced Sparse Tree, UBEP), Tsinghua×Tencent (Pegasus), Fudan+China Telecom (Scale-up PIFO) have already placed their positions.</p>
+<hr />
+<p><strong>Provenance note (session self-count):</strong> the 30/10/70 classification above is counted session by session from the official detailed program (including RS7 Wireless, Backscatter &amp; Sensing, four papers, added after round-one review); boundary papers are classified by primary problem (TurboBus sits in Session 1 but belongs to the scale-up thread; Artic to AI-load traffic). The Special Session counts two papers plus one Rising Star talk. A per-session tally is archived in the series' working files.</p>
+<p><strong>Disclosure:</strong> The 30/10/70 classification is counted session by session from the official detailed program (tally archived in the series working files). Best Paper, Best Student Paper, the lifetime award, and the keynote were verified against official pages (archived); Test-of-Time and networking-system award winners have no official page yet and rest on public reports (tiered as noted). Conference statistics come from a WeChat-account synthesis of official material — direction credible, exact figures held with reservation. Not investment advice. Data as of August 22, 2026.</p>
+<p><em>Piece 0 of the SIGCOMM 2026 close-reading series, published together with Piece 1, "KV Cache Becomes a Network Citizen." Upcoming: collectives as a runtime, the scale-up battleground, the photonic software stack, and Terabit-era host stacks.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/sigcomm2026-panorama/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/sigcomm2026-panorama/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure&quot;, Locsic, 2026-08-22, https://locsic.com/thinking/sigcomm2026-panorama/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;SIGCOMM 2026 Close Reading: The Networking Community Moves Its Coordinate System onto AI Infrastructure&quot;, Locsic, 2026-08-22, https://locsic.com/thinking/sigcomm2026-panorama/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/odcc-2026-summer-overview/">
+                <span class="related-card-meta"><time datetime="2026-07-04">2026-07-04</time><span>19 min read</span></span>
+                <strong>The Infrastructure Generation Gap: AI Data Centers at ODCC 2026</strong>
+                <em>In eight years, power density has increased 15-25x. Six technology directions—power, cooling, UEC, scale-up, in-network computing, token economics, NPO—coupled and evolving simultaneously. China is becoming a standards setter in power and cooling, but gaps remain in core networking standards.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 min read</span></span>
+                <strong>Broadcom Tomahawk 6 vs NVIDIA Spectrum-6: From Switch ASIC to AI Fabric</strong>
+                <em>Broadcom Tomahawk 6 and NVIDIA Spectrum-6 each switch 102.4 Tb/s per ASIC. NVIDIA’s four-ASIC SN6800 reaches 409.6 Tb/s across 512 Ethernet ports. The comparison follows the data path through NICs, optics and the rack.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 min read</span></span>
+                <strong>OCP 2026 Panorama: AI Infrastructure’s System Boundaries and Industry Opportunities</strong>
+                <em>A panorama of OCP Global Summit 2026: the system boundary expands from chips to facilities and the grid, while openness diverges across racks, networking, power, liquid cooling, memory, and security. Ten chapters unpack the maturity boundaries of public signals; an appendix summarizes key items and their limits.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/ocp-2026-open-networks/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>35 min read</span></span>
+                <strong>OCP 2026: Open Networks Deepen — From Switch-Chip Adaptation to Endpoint Co-Design and Platform Management</strong>
+                <em>From switch-chip adaptation to endpoint co-design and platform management</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/sigcomm2026-kv-cache-network-citizen/"><span>Newer</span><strong>KV Cache Becomes a Network Citizen: How SIGCOMM 2026 Rewired LLM Inference as a Networking Problem</strong></a><a href="/thinking/subq-three-month-audit/"><span>Older</span><strong>The SubQ Three-Month Audit: The Technology Is Real, the Narrative Ran Ahead</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">SIGCOMM</span><span class="tag">AI infrastructure</span><span class="tag">networking</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. The Shape of the Conference</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Five Threads: This Year&#039;s Coordinate System</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. Structural Judgments</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. Projections for the 2026–2028 Research Agenda</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-11-19</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

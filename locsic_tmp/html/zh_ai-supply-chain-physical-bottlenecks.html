@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>AI 供应链的物理约束：四重瓶颈与格局重塑 — Locsic</title>
+  <meta name="description" content="AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。 $8870 亿砸下去：AI 供应链能吃下这个量吗 TrendForce 2026 年 8 月 3 日预测 ：九大 CSP 2026…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="AI 供应链的物理约束：四重瓶颈与格局重塑 — Locsic" />
+  <meta property="og:description" content="AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。 $8870 亿砸下去：AI 供应链能吃下这个量吗 TrendForce 2026 年 8 月 3 日预测 ：九大 CSP 2026…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ai-supply-chain-physical-bottlenecks/fig4-china.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="供应链" />
+  <meta property="article:tag" content="半导体" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="AI 供应链的物理约束：四重瓶颈与格局重塑 — Locsic" />
+  <meta name="twitter:description" content="AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。 $8870 亿砸下去：AI 供应链能吃下这个量吗 TrendForce 2026 年 8 月 3 日预测 ：九大 CSP 2026…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ai-supply-chain-physical-bottlenecks/fig4-china.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ai-supply-chain-physical-bottlenecks/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ai-supply-chain-physical-bottlenecks/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/"},"headline":"AI 供应链的物理约束：四重瓶颈与格局重塑","description":"AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。 $8870 亿砸下去：AI 供应链能吃下这个量吗 TrendForce 2026 年 8 月 3 日预测 ：九大 CSP 2026…","image":["https://locsic.com/media/articles/ai-supply-chain-physical-bottlenecks/fig4-china.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, 供应链, 半导体, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://www.trendforce.com.tw/presscenter/news/20260803-13159.html","https://www.tsmc.com/english/dedicatedFoundry/services/advanced-packaging","https://micron.gcs-web.com/static-files/a531c7f0-fca2-48f3-8f24-79c945aaa2d2","https://www.ercot.com/services/rq/large-load-integration"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/","datePublished":"2026-08-06T00:55:24.869Z","dateModified":"2026-10-18T00:18:35.846Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"AI 供应链的物理约束：四重瓶颈与格局重塑","item":"https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ai-supply-chain-physical-bottlenecks/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ai-supply-chain-physical-bottlenecks/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">AI 供应链的物理约束：四重瓶颈与格局重塑</h1>
+        <p class="detail-summary js-detail-summary">AI 投资承诺不等于实际交付。从合格 CoWoS 封装、HBM 比特供给、可通电容量到国产替代，拆解供应链瓶颈及其计量边界：哪些指标反映真实约束，哪些比较会夸大缺口。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-06</span><span>思考</span><span>40 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="e56959a4505e50e44e24ab1bb7a9d22289bd8c1e9406273aded2c79c3d9a4e4e"><h2 id="article-section-1">$8870 亿砸下去：AI 供应链能吃下这个量吗</h2>
+<p><a href="https://www.trendforce.com.tw/presscenter/news/20260803-13159.html" target="_blank" rel="noopener noreferrer">TrendForce 2026 年 8 月 3 日预测</a>：九大 CSP 2026 年总资本支出将超过 8,867 亿美元，同比增长约 90%；2027 年约 1.3 万亿美元。这是云服务商的总资本支出，不是半导体收入，也不是芯片订单数量，不能用它与全球芯片销售额的比例衡量实物供给缺口。</p>
+<p>所有人都盯着"AI 能不能回本"。Palantir Q2 营收 +93%、Snap DAU +5%，盘后双涨。分析师说"AI 收入首次覆盖折旧"。但资本市场问的是 P&amp;L 问题。物理层有一个更冷酷的问题：即便这些钱全部落实为订单，供应链能不能按期交付。</p>
+<p>不能一概而论。更有价值的问题是：具体项目的关键路径，究竟卡在合格封装、内存、通电，还是可用的替代方案上？</p>
+<p>投资预算与物理交付的单位、周期都不同。宣布资本支出，不等于封装完成验证、HBM 比特实际可用或变电站已经通电。这是项目交付风险，不能直接推导为“所有产能线性增长、所有支出指数增长”。</p>
+<p>这个 gap 就是 AI 产业最大的系统性风险。下面的四堵墙，每一堵都在说同一件事：钱推不动的部分，才是真正决定格局的部分。</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>约束</th>
+<th>应观察的交付指标</th>
+<th>容易忽略的条件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CoWoS 与替代封装</td>
+<td>按产品划分的合格成品封装数量</td>
+<td>封装面积、工艺、良率、产品组合</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>通过客户验证的比特容量</td>
+<td>晶圆消耗、堆叠与资格认证</td>
+</tr>
+<tr>
+<td>电力</td>
+<td>可交付 MW 与通电日期</td>
+<td>接入资格、局部网络、设备交期</td>
+</tr>
+<tr>
+<td>国产替代</td>
+<td>能运行目标负载的系统</td>
+<td>软件迁移、内存和运维验证</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>口径说明：</strong> 本文主体是 2026 年 8 月的分析，10 月 18 日补充来源与计量修正。预测和产业链估算不等于实际产出。旧版投资缺口、晶圆产出和 HBM 示意图混用了口径，已撤下正文引用，原图文件保留归档。</p>
+<h2 id="article-section-2">一、CoWoS：一个正在自我加速的瓶颈</h2>
+<p>先看表面数据。台积电 CoWoS 月产能：2022 年 1 万片 → 2026 年底 14 万片 → 2027 年预计 20 万片。五年翻 20 倍。同期需求从 2024 年约 138 万片（晶圆口径）涨到 2027 年约 269 万片（摩根士丹利预测）。看起来供需在赛跑。</p>
+<p>这些估算本身不能证明成品供给是否跟上需求，月产能与年需求需要先统一口径。</p>
+<h3 id="article-section-3">度量衡陷阱</h3>
+<p>“晶圆”可能指逻辑芯片制造、中介层或封装晶圆当量，这些不能互换。<a href="https://www.tsmc.com/english/dedicatedFoundry/services/advanced-packaging" target="_blank" rel="noopener noreferrer">台积电的先进封装说明</a>将 CoWoS 放在异构集成体系中。客户最终需要的是合格成品封装，逻辑 die 的切割数量不能直接代表封装产出。</p>
+<p>旧版把 CoWoS 晶圆产能与假设的 H100/B200 单晶圆颗数相乘，得出“有效产出下降 23%”，混淆了制造环节，不能证明实际产出，现已撤回。合理换算需要同一产能口径下的封装面积、工艺、良率与产品组合。更大的封装可能消化新增产能，但不等于总成品产出下降。</p>
+<h3 id="article-section-4">死循环</h3>
+<p>"芯片为什么必须变大"这个问题，答案是一条已经走到底的单 die 缩放路径。</p>
+<p>制程从 5nm 到 3nm 到 2nm，晶体管密度提升的曲线在变平。每一代制程的研发成本翻倍（2nm 约 300 亿美元），但密度提升从 1.7x（7→5nm）降到 1.15x（3→2nm）。单 die 在先进制程下能容纳的晶体管数量还在涨，但涨幅收窄，成本暴涨。</p>
+<p>出路是 multi-die 合封。把多个计算 die + HBM 堆叠在同一块中介层上，用先进封装替代制程缩放来完成规模扩展。B200 是两个 die 合封。据产业链分析，Rubin Ultra 计划四颗计算 die 合封，封装面积推到光罩极限的 7.5-8 倍。</p>
+<p>这里的风险是：集成规模增大提高封装要求，新增产能可能被更复杂的产品消化，并推动客户寻找替代供应商。总产出上升还是下降，取决于扩产、良率与产品组合，不能仅由 die 面积推导。</p>
+<p>循环停止的条件只有两个：要么制程缩放重新加速（2nm 以下的 GAA / 2D 材料还需要至少 3-5 年），要么封装范式切换（从硅中介层到面板级，即 CoPoS）。</p>
+<h3 id="article-section-5">CoPoS 能解吗</h3>
+<p>台积电自己的答案是 CoPoS（Chip-on-Panel-on-Substrate），把圆形硅晶圆换成方形玻璃面板，材料利用率从不到 70% 跳到 90%+。嘉义 AP8 中试线已开建，目标 2028-2029 量产。</p>
+<p>CoPoS 要过三关。</p>
+<p>第一关是翘曲控制。玻璃的热膨胀系数（约 3.0 ppm/K）跟硅（2.6 ppm/K）接近，比有机基板（16 ppm/K）好得多——这是玻璃的核心优势。但玻璃面板在高温键合工艺下的翘曲行为跟硅完全不同，现有的 CoWoS 工艺设备几乎要全部重新设计。台积电在 CoWoS 上积累了十年的工艺数据，在 CoPoS 上是零。</p>
+<p>第二关是 TGV（Through-Glass Via，玻璃通孔）。硅中介层的 TSV（硅通孔）工艺已经成熟到 1μm 直径。玻璃通孔目前做到 10μm 都有挑战，而下一代 AI 芯片需要的互连密度要求至少 5μm。激光钻孔和等离子体刻蚀两条路线都还在实验室阶段。</p>
+<p>第三关是良率。CoWoS-L 良率 98%，这是十年迭代的成果。CoPoS 的初始良率大概率在 50-60% 区间。假设 60% 良率，一个 8 倍光罩面积的面板级封装，单颗成本可能是 CoWoS-L 的 1.5-2 倍——即使材料利用率更高。良率爬坡至少需要 2-3 年，量产到 90%+ 至少要到 2030-2031。</p>
+<p>所以 CoPoS 是正确的方向，但在 2028 年之前它帮不上忙。2026-2027 的 CoWoS 缺口，只能靠现有框架内的替代方案来填。</p>
+<h3 id="article-section-6">替代已经发生</h3>
+<p>SemiAnalysis 2026 年 7 月报告指出，Google 下一代 TPU"Humufish"将采用 Intel EMIB-T 封装，而非台积电 CoWoS。如果属实，这是 CoWoS 自 2012 年以来第一次被超大规模客户的旗舰 AI 芯片跳过。郭明錤的分析补充了一个重要限定：EMIB-T 验证良率约 90%，距量产所需的 98% 仍有差距，Google 同时还在向台积电询价 Humufish 主计算芯片的流片成本——方案并未完全锁定。Intel 在 IEEE ECTC 2026 上展示的 EMIB-T 参数——25μm bump pitch、120×120mm 封装、9x 光罩面积——已不逊于 CoWoS-L。成本结构更低：EMIB 不需要整片硅中介层，只用局部硅桥（LSI）连接 die 之间的高速信号，其余走有机基板，材料成本比 CoWoS 低 30-40%。</p>
+<p>据报道，英伟达下一代 Feynman GPU 也将采用 CoWoS + EMIB 双源策略。AMD 的下一代 MI 系列在评估 EMIB。行业分析师普遍估计 CoWoS 供需缺口在 15-20% 区间，预计持续到 2028 年。</p>
+<p>如果对约 269 万片晶圆当量应用 15-20% 的缺口假设，算术结果是约 40-54 万片晶圆当量。这只是条件测算，不是已经证实的短缺，更不能直接换算成缺少多少颗 B200。运营上应问的是：哪些供应商能在客户要求的时间内完成更多合格封装的验证与交付。</p>
+<h2 id="article-section-7">二、HBM：从市场定价到配给制</h2>
+<p>HBM 的问题比 CoWoS 更深层。CoWoS 是产能瓶颈，可以靠投资扩产和替代技术逐步缓解。HBM 是资源瓶颈——它消耗的 DRAM 晶圆产能，在物理上无法无限扩张。</p>
+<h3 id="article-section-8">HBM 的晶圆取舍</h3>
+<p><a href="https://micron.gcs-web.com/static-files/a531c7f0-fca2-48f3-8f24-79c945aaa2d2" target="_blank" rel="noopener noreferrer">美光 FY2024 第三季度演示材料第 9 页</a>的口径是：在相同技术节点、交付相同比特容量时，HBM3E 所需晶圆量约为 DDR5 的三倍。这是特定代际的容量比较，不是“一颗 HBM 替代三颗 DDR5”的普遍规律。旧版逐层良率连乘只是示例假设，不是实测量产良率，现已撤回。</p>
+<p>DigiTimes 7 月报告揭示了一个更广的锁定效应：到 2027 年，全球约 50% 的 DRAM 总产能将通过 LTA 锁定给一级客户——不只是 HBM，还包括大客户通过长协锁定的服务器 DDR5 和其他专用 DRAM。2026 年 HBM 已占全球 DRAM 晶圆产能约 23%（TrendForce 数据），随着三大厂将更多产线转向 HBM，这个比例预计持续攀升。对小型买家来说，可流通的通用 DRAM 供给正在急剧收缩——手机厂商、PC OEM、汽车电子供应商，都开始跟 AI 公司抢同一块晶圆产能。</p>
+<p>结果：HBM4 价格从约 $2/Gb 涨到 $4-5/Gb（DigiTimes 2026 年 7 月报告）。但涨价的传导远不止 HBM 本身。三大存储厂把越来越多 DRAM 产线转向 HBM，通用 DRAM 供给收缩，DDR5 价格从 2025 年底持续上行，2026 年涨幅约 30-40%。手机、PC、汽车电子的内存采购成本跟着涨。机会成本应按比特容量与晶圆投片量评估，而不是按“一颗换三颗”计算；实际价格传导还取决于扩产和 AI 之外的需求。</p>
+<h3 id="article-section-9">配给制经济</h3>
+<p>SK 海力士 7 月 29 日宣布与 10 家大客户签订 3-5 年长期供货协议（LTA）。三星和美光跟进。三家合计覆盖了全球 HBM 产能的 95% 以上。</p>
+<p>LTA 体系改变了 HBM 的定价机制。传统半导体周期：价格上涨 → 产能扩张 → 供给过剩 → 价格下跌。LTA 打破了这个循环——大客户锁量锁价 3-5 年，产能扩张被预分配，剩余可流通的 HBM 产能极少。这已经不是市场定价了。这是配给制。</p>
+<p>配给的优先级由英伟达决定。英伟达的 HBM 采购量占全球 60%+，它的 LTA 供应商（主要是 SK 海力士）拿走了最优质的产能。AMD、Google、AWS 自研芯片团队分到第二梯队。再往下，中小芯片公司和企业级 AI 团队发现：有钱也买不到 HBM。</p>
+<p>这种结构有一个二阶效应：HBM 的可获得性正在成为 AI 行业的进入壁垒。新进入者即使有芯片设计能力，没有 HBM 也无法量产。2027 年之后，没有 LTA 的 AI 芯片公司可能会发现自己设计的芯片找不到内存来跑。</p>
+<p>旧 HBM 图也采用了芯片颗数及示例良率的简化口径，因此不再引用；评估晶圆分配时，应使用上文的比特容量口径。</p>
+<h3 id="article-section-10">需求还在加速</h3>
+<p>Rubin GPU 搭载 288-384GB HBM4（据美国银行报告）。Rubin Ultra V300 配备 576GB HBM4e（美国银行测算）。B200 是 192GB。两代之间约 3 倍跃升——单颗芯片的 HBM 需求在涨，真正的问题是规模。</p>
+<p>量级感受：Rubin Ultra 单 GPU 576GB HBM4e。假设 2027 年英伟达出货数百万颗 Rubin 系 GPU，按每颗平均 400GB 计算，总需求达数亿 GB。三大存储厂目前的 HBM 专线年产能加总能否覆盖这个量级，是 2027 年最大的悬念之一。</p>
+<p>这还只是英伟达一家。加上 AMD、Google TPU、AWS Trainium、中国 CSP 自研芯片，2027 年 HBM 需求大概率超出三家存储厂的总产能。</p>
+<h2 id="article-section-11">三、电网：最长的关键路径</h2>
+<h3 id="article-section-12">负荷曲线问题</h3>
+<p>并网申请不等于已通电负荷。<a href="https://www.ercot.com/services/rq/large-load-integration" target="_blank" rel="noopener noreferrer">ERCOT 大负荷接入文档</a>明确了 Batch Zero 的资格、材料与核验流程。应观察的是多少负荷通过核验、在哪里接入、何时可以获得供电。</p>
+<p><strong>来源更正：</strong> 本次未能用带日期的一手材料证实旧版“474GW 申请、90% 为数据中心、8 月 3 日全面冻结”的组合说法，撤回这些数字与事件断言，不再作为已核实的 ERCOT 数据引用。</p>
+<p>数据中心可能具有较高负荷率，但不等于每个设施每一秒都在峰值运行。任务安排、利用率与约定的可中断能力都会影响负荷。规划应核查同时需求、局部输电能力、可用发电容量与灵活性，不能对所有项目套用零多样性和同一个备用比例。</p>
+<p>旧版还存在单位比较错误：474GW 等于 0.474TW，约为 1.3TW 的 36.5%，并非超过它。这项算术更正不代表认可上述数字为当前预测。全国名义装机不等于得州某个接入点可获得的富余可靠供电容量，排队总量也不能单独证明“物理上不可能”。</p>
+<h3 id="article-section-13">隐藏瓶颈：变压器</h3>
+<p>即使电网审批通过，数据中心还面临一个更隐蔽的瓶颈：变压器。</p>
+<p>大型数据中心需要 500MVA 级变压器将电网高压（345kV/500kV）降到配电电压。行业研究数据显示，大型电力变压器（LPT）交付周期从 2019 年约 30-40 周延长到 2024-2026 年的 120-200 周以上（约 2.3-3.8 年）。能制造 500MVA+ 级变压器的厂商全球屈指可数——日立能源（原 ABB 电网）、西门子能源、三菱重工、HD 现代电气、GE Vernova、特变电工等少数厂商瓜分了绝大部分产能。新建一座大型变压器工厂投资约 5-10 亿美元、建设周期 3 年，产能扩张几乎跟不上需求。</p>
+<p>输电电缆、开关柜、断路器同步紧张。一种说法：美国新建一座大型数据中心，从变压器下单到通电，如果变压器还没下单，直接加 4 年。</p>
+<h3 id="article-section-14">能源解法的时间表</h3>
+<p>SMR（小型模块化反应堆）是最被讨论的方案。Valar Atomics 刚拿到 10 亿美元 B 轮（Sequoia 领投，60 亿估值），Ward 250 反应堆于 6 月 18 日实现零功率临界。但 Valar 走的是 DOE 测试通道，距离 NRC 商用许可至少 3-5 年。更现实的估计：美国第一个为数据中心供电的商用 SMR 上线时间不早于 2030 年。</p>
+<p>天然气燃气轮机是目前最快的增量发电方案。GE Vernova 的重型燃气轮机产能已售罄至 2028 年（William Blair 分析），Siemens Energy 的订单排到了 2029 年。每台 500MW 级燃机的交货周期 2-3 年。</p>
+<p>BESS（电池储能）可以解决峰谷调节，但对 24/7 恒定高功率负荷帮助有限。数据中心需要的是基荷电力，不是峰值调节。</p>
+<p>所有能源方案的规模化交付时间线都在 2028-2030 年。在那之前，电网审批 + 变压器交货构成了 AI 算力扩张的物理天花板。这个天花板比 CoWoS 和 HBM 更硬——芯片产能可以靠投资追上来，电网基础设施需要土地审批、环境评估、社区听证、设备交货，每一步都有不可压缩的物理时间。</p>
+<h2 id="article-section-15">四、中国：在赌一个窗口</h2>
+<p>前三堵墙的数据已经充分说明了一个事实：2026-2028 年，AI 供应链的物理交付能力远低于需求。这个 gap 对所有人都是风险，对中国却有一个特殊含义——如果 gap 足够长，第二梯队就有时间追上来。</p>
+<p>中国在三个维度上同时下注。</p>
+<h3 id="article-section-16">封装：赌 CoPoS 代际切换</h3>
+<p>2026 上半年，中国封测行业合计投资承诺约 400 亿元：长电科技 78 亿（上海临港 AI 封测）、甬矽电子 103 亿（宁波三期）、盛合晶微据行业报道约 100 亿（临港三维集成）、通富微电 42.2 亿（定增封测）、华天科技 30 亿（南京二期）。OSAT 龙头利润增速 63%-337%，背后是全球先进封装需求溢出——CoWoS 满产后，替代订单流向中国。</p>
+<p>但中国 OSAT 在 CoWoS 时代是追随者，良率和工艺数据积累跟台积电差了一个时代。赌的是 CoPoS 这条新赛道能抹平差距。</p>
+<p>燧原科技 + 先封科技在 WAIC 2026 发布了国内首款 CoPoS 玻璃基板封装样品。京东方的玻璃基封装载板试验线 2026H1 已通线。这是一个真实的切入点——玻璃基板的材料加工（切割、研磨、镀膜）跟硅完全不同，台积电在硅中介层上十年的工艺积累无法直接迁移。中国的精密制造能力（玻璃加工、激光钻孔、面板级光刻）在 CoPoS 赛道上有一定基础。</p>
+<p>但前面说的 CoPoS 三关（翘曲控制、TGV 精度、良率爬坡）一个都绕不过去。中国目前的 CoPoS 样品是实验室级，从样品到量产再到良率达标，乐观估计需要 4-5 年。如果 2028 年 CoPoS 开始量产出货，中国 OSAT 能拿到一部分中低端 AI 芯片封装订单。高端计算 die 的合封（需要最高互连密度和最低缺陷率）大概率还是留在台积电/Intel。</p>
+<h3 id="article-section-17">存储：长鑫的天花板</h3>
+<p>长鑫科技 7 月 27 日上市，收盘市值 3.28 万亿元，登顶 A 股市值榜首。2026 Q1 营收 508 亿（+719%），归母净利 247.62 亿（+1,688%）。月产能冲刺 35 万片晶圆（美光约 37.5 万片），差距已很小。SemiAnalysis 6 月报告指出长鑫产能接近美光（350K vs 385K wspm），预测到 2028 年长鑫全球产能份额达 17%。</p>
+<p>长鑫吃到了两个红利。第一，三大厂转 HBM 导致通用 DRAM 空窗，DDR5/LPDDR5X 量价齐升。第二，国内 AI 服务器需求爆发，国产替代采购意愿强烈。这两个红利是真实的，但都是周期性的。HBM 产能一旦在 2028-2029 年大幅释放（三大厂扩产 + 可能的技术路线变化），通用 DRAM 的供需会重新平衡，长鑫的价格优势收窄。</p>
+<p>长鑫的 HBM 布局是真正的战略短板。目标 2026 年底产 HBM3/3E。Counterpoint Research 分析：缺 EUV 光刻机，长鑫达到同等 HBM 产出需多耗 30% 晶圆。在 HBM 已经消耗 3 倍 DRAM 产能的基础上，额外 30% 让长鑫的 HBM 单位成本远高于三大厂。</p>
+<p>短期内长鑫的 HBM 会走国产替代采购——国内 CSP 和芯片公司因为买不到 SK 海力士的 HBM，不得不接受长鑫的高成本产品。这是一个有保护的市场，但也是一个规模有限的市场。长鑫的 HBM 无法进入全球第一梯队竞争。</p>
+<p>结论：长鑫在通用 DRAM 上站稳了脚跟（有量），在 HBM 上有布局但被 EUV 卡死（无质）。当三大厂将越来越多 DRAM 产能转向 HBM 时，长鑫作为通用 DRAM 供应商的战略价值远超其商业利润——它让中国市场有了存储安全垫。但 HBM 自主这条线，目前看不到突破的路径。</p>
+<h3 id="article-section-18">算电协同：用制度换时间</h3>
+<p>这一条是中国独有的结构性优势。</p>
+<p>广东 2026 上半年 309 家数据中心用电 59.74 亿千瓦时（+21.15%），韶关增速 409%。广东电网自 2022 年已投资 7.4 亿元配套电网，建成 3 座 110kV+ 变电站。配套降本使区域算力用电均价同比下降 32.2%。</p>
+<p>更有意思的是虚拟电厂。广东落地国内首单大型数据中心 VPP 现货交易：韶关/广州/湛江三大集群接入省级虚拟电厂平台，分钟级"算随电调"。数据中心的算力负荷被当作可调度资源——用电低谷时多跑推理任务，高峰期把非紧急的训练任务延后。智算中心从纯消费者变成了电网的调峰参与者。</p>
+<p>南网能源 VPP 聚合规模超 50 万千瓦。中国电信在青海建了 100% 清洁能源零碳数据中心，在宁夏搞绿电直供。政策层面要求枢纽节点新建数据中心绿电占比 80%+，刚性倒逼算电协同落地。</p>
+<p>比较应落在项目执行上，不能再以已撤回的得州排队说法为依据。数据中心选址与电网规划协同可能减少错配，但要证明全国性的交付优势，仍需同口径的项目通电日期、成本与可靠性数据。</p>
+<p>这个制度差异在交付总周期上形成了真实落差。美国数据中心从选址到通电 3-7 年（审批排队 + 变压器交货）。中国算力集群从选址到通电 18-24 个月（电网配套同步建设 + 绿电直供）。当芯片迭代周期是 18 个月时，这个时间差意味着中国可以在同一代芯片周期内完成数据中心从规划到投产，美国则可能跨两代。</p>
+<p>算电协同解决不了芯片和 HBM 的问题。但在 AI 基础设施的总交付周期里，电网是比芯片更长的关键路径。中国在这条路径上节省的 2-4 年，是真实的竞争优势。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ai-supply-chain-physical-bottlenecks/fig4-china.png" alt="中国 AI 供应链&quot;两有一缺&quot;：封装有机会、算电协同有制度红利、HBM 是天花板" loading="lazy" decoding="async" width="2500" height="2058" srcset="/media/articles/ai-supply-chain-physical-bottlenecks/image.locsic-f479dd54c74ba7ef-640.webp 640w, /media/articles/ai-supply-chain-physical-bottlenecks/image.locsic-f479dd54c74ba7ef-960.webp 960w, /media/articles/ai-supply-chain-physical-bottlenecks/image.locsic-f479dd54c74ba7ef-1440.webp 1440w, /media/articles/ai-supply-chain-physical-bottlenecks/fig4-china.png 2500w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>中国 AI 供应链"两有一缺"：封装有机会、算电协同有制度红利、HBM 是天花板</figcaption></figure>
+<h3 id="article-section-19">三条线串起来</h3>
+<p>把三个维度放在一起，中国的策略是一个系统性的赌注：物理瓶颈期够长，长到让第二梯队有时间追上。</p>
+<p>封装侧赌 CoPoS 代际切换，4-5 年内可能拿到中端订单。电力侧用制度差异换 2-4 年交付时间优势。HBM 是唯一解不开的结——EUV 管制看不到松动迹象，长鑫的 HBM 只能走国产替代的封闭循环。</p>
+<p>"两有一缺"。有封装能力（正在追赶）、有电力调度优势（制度红利），缺 HBM 自主（技术管制）。这个格局比一年前好了不少，但 HBM 这个硬伤可能决定上限——没有自主 HBM，中国的 AI 芯片只能跑推理，高端训练受制于人。</p>
+<h2 id="article-section-20">五、四堵墙背后的一条线</h2>
+<p>把四堵墙叠在一起看，信号很清楚。</p>
+<p>共同风险是承诺与合格交付之间的错位：封装扩产公告不是成品 GPU，内存长协不是已经通过客户验证的 HBM，并网申请不是已通电站点。先分别核对交付指标，再讨论系统层面的缺口。</p>
+<p>两条曲线的 gap 就是 AI 产业的系统性风险。gap 越大，瓶颈环节的议价权越强。台积电对 CoWoS 产能的分配权、SK 海力士对 HBM LTA 的分配权、ERCOT 对电网接入的审批权——这些"守门人"事实上拥有了决定谁能跑 AI 工作负载的权力。</p>
+<p>gap 也在重塑竞争格局。Google 转投 EMIB、英伟达双源、中国 OSAT 订单流入——都是在 gap 压力下的被动调整。这些调整的累积效应是：台积电 CoWoS 的垄断地位在松动，HBM 三巨头的定价权在增强，电网基础设施成为新的稀缺资源。</p>
+<p>对投资者：关注瓶颈环节的上游（CoWoS 设备供应商、HBM 测试/键合设备、大型变压器制造商），而非下游集成商。瓶颈越紧，上游越值钱。</p>
+<p>对中国观察者：算电协同是真实优势，封装是机会窗口，HBM 是天花板。未来两年中国的 AI 基础设施建设速度会显著快于美国，但芯片层的短板会限制这个速度优势转化为算力优势的上限。</p>
+<h2 id="article-section-21">六、三个可验证预测</h2>
+<p><strong>预测一</strong>：2027 年至少一家头部 CSP 公开宣布将旗舰 AI 芯片转向 Intel EMIB 或中国 OSAT 方案。CoWoS 供需缺口维持在 10-15%，20% 缺口的填补只能来自替代供应商。</p>
+<p><strong>预测二</strong>：2027 年 HBM 长协覆盖率达到 80%+，出现活跃的 HBM 二级市场交易（转售 LTA 配额或成品模组）。长鑫的 HBM3 产能进入国产替代采购循环，但全球市占率低于 5%。</p>
+<p><strong>预测三</strong>：2027 年底前，中国至少一个省级电网实现 GW 级数据中心负荷常态化参与电力现货交易。广东或宁夏最可能率先达标，VPP 聚合规模突破 200 万千瓦。</p>
+<hr />
+<p><strong>原研究书目（2026 年 8 月）</strong>：TrendForce 集邦咨询（2026-08-03 CSP capex / AI 服务器出货预测 / 2026-02 HBM 占 DRAM 晶圆比例 23%）、DigiTimes（2026-07-10 HBM4 价格 $2→$4-5/Gb / 2027 年 50% DRAM 产能 LTA 锁定）、摩根士丹利（2027 年 CoWoS 需求约 269 万片 / 产能预测 20 万片/月）、SemiAnalysis（2026-07 Google Humufish EMIB-T 报告 / 2026-06 长鑫产能接近美光）、IEEE ECTC 2026（Intel EMIB-T：25μm bump pitch / 120×120mm / 9x reticle / 成本低 40%）、美国银行（Rubin GPU 288-384GB HBM4 / Rubin Ultra V300 576GB HBM4e）、Counterpoint Research（长鑫缺 EUV 需多耗 30% 晶圆）、J.P. Morgan（CoWoS 供需缺口约 20%）、郭明錤分析（EMIB-T 验证良率约 90% vs 量产需 98%）、南方电网广东电网 / 央广网（2026-07-22 广东 309 家数据中心用电 59.74 亿千瓦时 / 韶关 +409% / VPP 算随电调）、财联社（2026-08-02 虚拟电厂 AI 智能体 / 2026-07-29 SK 海力士 10 家 LTA）、Bloomberg（2026-08-04 Valar Atomics $10 亿 B 轮 / $60 亿估值 / Ward 250 临界）/ CNBC（Palantir Q2 $19.4 亿 +93% / Snap Q2）、William Blair（GE Vernova 燃机售罄至 2028）/ 行业报告（Siemens Energy 燃机排至 2029）、行业研究 / IEA 报告引用（大型电力变压器交货 120-200 周）、21 世纪经济报道 / 证券时报 / 界面新闻（封测投资：长电 78 亿 / 甬矽 103 亿 / 通富 42.2 亿 / 行业总计约 400 亿）、长鑫科技 IPO 招股书及 2026 中报（Q1 营收 508 亿 +719% / 净利 247.62 亿 +1688% / 月产能 35 万片）。本文不构成投资建议。原研究资料截至 2026 年 8 月 4 日。这是保留的原研究书目，不表示十月份已独立复核其中每一项预测及第三方数字；本次修正段落中的一手链接仅支持所注明的具体更正。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《AI 供应链的物理约束：四重瓶颈与格局重塑》，Locsic，2026-08-06，https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《AI 供应链的物理约束：四重瓶颈与格局重塑》，Locsic，2026-08-06，https://locsic.com/zh/thinking/ai-supply-chain-physical-bottlenecks/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/tau-scaling-v2-production-evidence/">
+                <span class="related-card-meta"><time datetime="2026-07-03">2026-07-03</time><span>73 分钟阅读</span></span>
+                <strong>韬定律 V2：从理论框架到生产级验证</strong>
+                <em>何庭波韬定律论文 V2 版深度精读。381 颗量产芯片、麒麟 2026 LogicFolding 完整实测数据、AI 系统三层 τ 缩减架构（UB + Hi-ONE + 3D Folding）首次公开。附业界最前沿对比分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/capex-derivation-anatomy/">
+                <span class="related-card-meta"><time datetime="2026-07-15">2026-07-15</time><span>27 分钟阅读</span></span>
+                <strong>硅光产业链的三年重构：器件卡位、路线分叉与供需变量</strong>
+                <em>AI数据中心的光互联需求正在从可插拔向NPO/CPO跃迁。产业链上谁在卡口、谁有机会、供需缺口在哪里？本文从器件技术分析出发，拆解硅光产业链的未来三年。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/semiconductor-crash-memory-forecast/">
+                <span class="related-card-meta"><time datetime="2026-07-14">2026-07-14</time><span>68 分钟阅读</span></span>
+                <strong>当最佳业绩遇上最大跌幅：半导体股暴跌的结构性解剖与存储市场预测</strong>
+                <em>SK Hynix 暴跌15.37%创历史纪录，$1.3万亿市值蒸发。从ADR套利、基金流出、韩国杠杆ETF、涨价减速到宏观冲击五个维度解剖半导体股暴跌的结构性原因，并汇总六家主流机构的存储市场量化预测。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/inference-engine-consolidation/">
+                <span class="related-card-meta"><time datetime="2026-11-18">2026-11-18</time><span>55 分钟阅读</span></span>
+                <strong>SGLang 峰会：推理引擎的技术路线与未来</strong>
+                <em>首届 SGLang 峰会披露了清晰的技术路线：v1.0 把架构重心押在 agent 负载——多类状态与超显存的长历史把引擎核心能力从吞吐推向状态管理，分层缓存给出解法，多轮基准中位 TTFT 降60%，讯飞生产环境缓存命中率 30% 提到 95%。同一引擎栈覆盖四类计算平台，RL 权重更新暂停 53 秒压到 7.2 秒，多数合并 PR 已由 AI 产出。引擎竞争换了轴：状态、异构与 AI 写引擎。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/google-ai-leadership-shakeup/"><span>上一篇</span><strong>Google AI 大地震：当研究领袖退场，工程交付上位</strong></a><a href="/zh/thinking/scaleup-network-design-deep-dive/"><span>下一篇</span><strong>NVLink 的护城河与裂缝：Scale-Up 互联的开放之战</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">供应链</span><span class="tag">半导体</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>$8870 亿砸下去：AI 供应链能吃下这个量吗</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、CoWoS：一个正在自我加速的瓶颈</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>度量衡陷阱</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>死循环</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>CoPoS 能解吗</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>替代已经发生</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>二、HBM：从市场定价到配给制</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>HBM 的晶圆取舍</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>配给制经济</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>需求还在加速</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、电网：最长的关键路径</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>负荷曲线问题</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>隐藏瓶颈：变压器</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>能源解法的时间表</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>四、中国：在赌一个窗口</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>封装：赌 CoPoS 代际切换</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>存储：长鑫的天花板</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>算电协同：用制度换时间</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>三条线串起来</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>五、四堵墙背后的一条线</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>六、三个可验证预测</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

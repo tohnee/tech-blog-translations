@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale — Locsic</title>
+  <meta name="description" content="Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale — Locsic" />
+  <meta property="og:description" content="Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hotchips-2026-ai-factory-network/en-fig1-five-planes.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="芯片" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale — Locsic" />
+  <meta name="twitter:description" content="Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hotchips-2026-ai-factory-network/en-fig1-five-planes.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/hotchips-2026-ai-factory-network/"},"headline":"Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale","description":"Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails.","image":["https://locsic.com/media/articles/hotchips-2026-ai-factory-network/en-fig1-five-planes.png","https://locsic.com/media/articles/hotchips-2026-ai-factory-network/en-fig2-scale-jump-v2.png","https://locsic.com/media/articles/hotchips-2026-ai-factory-network/en-fig3-three-talks.png"],"inLanguage":"en","keywords":"AI 基础设施, 芯片, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/hotchips-2026-ai-factory-network/","datePublished":"2026-08-27T15:08:41.389Z","dateModified":"2026-08-29T12:59:19.353Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale","item":"https://locsic.com/thinking/hotchips-2026-ai-factory-network/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/hotchips-2026-ai-factory-network/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hotchips-2026-ai-factory-network/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hotchips-2026-ai-factory-network/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale</h1>
+        <p class="detail-summary js-detail-summary">Spectrum-X multi-plane splits the AI factory network into five dedicated planes, scaling 64× to 512K GPUs via 8 planes by 4 rails. CPO reaches volume production: 4× fewer lasers, 5× lower power, 10× better MTBI. Thor Ultra&#039;s MRC++ (eRoCE) data path is now public, with 8-plane packet spray and programmable congestion control. Three judgments: traffic layering determines network layering, CPO production is the watershed, the network becomes an OS.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-27</span><span>Thinking</span><span>25 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="7fd0ca537ee122fe3fae2776719843114b98e5c9baf6a424f44c6d83500b4711"><blockquote>
+<p>Hot Chips 2026 specialist · AI factory networking</p>
+</blockquote>
+<p>Day 2's networking agenda held three talks: NVIDIA's Spectrum-X multi-plane and BlueField-4, and Broadcom's Thor Ultra. Individually, product launches; on one timeline, a change in kind: the network stops being a tool that connects compute and becomes the AI factory's core infrastructure and operating system. Open interconnects are the second united front of Hot Chips 2026. This piece uses the five networks as its organizing frame: NVIDIA's answer first, then every other networking announcement of the conference placed by position: optics on scale-out, the factory OS on scale-in, Broadcom's NIC on the open side.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/en-fig1-five-planes.png" alt="Five networks for the AI factory: which traffic each plane serves" loading="lazy" decoding="async" width="2550" height="1068" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-adcbd469307ac6c2-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-adcbd469307ac6c2-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-adcbd469307ac6c2-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/en-fig1-five-planes.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Five networks for the AI factory: which traffic each plane serves</figcaption></figure>
+<h2 id="article-section-1">1. Spectrum-X Multi-Plane: Five Dedicated Networks</h2>
+<p>NVIDIA's network design for the AI factory is five dedicated networks. Why five? An AI factory carries at least five classes of traffic: tensor-parallel communication between chips, training synchronization across racks, data and model movement across campuses, a node's IO in and out of the factory, and agents' context and KV access. Their latency sensitivities differ by orders of magnitude, their bandwidth profiles are distinct, and their failure-isolation requirements conflict. A single general-purpose fabric serving all five must arbitrate priority through a scheduler, and arbitration cost diverges with scale. Five networks replace arbitration with topology: each traffic class gets its own plane, its own hardware, its own failure domain.</p>
+<p><strong>Scale-up (chip-to-chip): NVLink.</strong> Tensor and pipeline parallelism demand terabyte-scale bandwidth at microsecond latency; Ethernet cannot deliver that today, so this plane stays on NVLink. The NVL72 rack forms a single 72-GPU domain from spine and switch trays. On openness, NVLink Fusion brings third-party XPUs into the same domain, at 3.6Tb/s per XPU and 72 per domain. This plane's requirements are the most extreme: bandwidth first, everything else yields.</p>
+<p><strong>Scale-out (cluster east-west): Spectrum-X Ethernet.</strong> Training gradients and data pipelines flow between racks. Carrying them is purpose-built Ethernet: 102.4T switches and 1.6T SuperNICs, adaptive routing and congestion control redesigned for AI traffic, officially 1.6× RDMA bandwidth and 3× lower jitter. Multi-plane lives on this layer, 8 planes by 4 rails. The measurements support the design: DeepSeek V3 training runs 1.9× faster than on OTS Ethernet in a multi-job environment, and NCCL operations in Nemotron Ultra pretraining run up to 14× faster.</p>
+<p><strong>Scale-across (between campuses): Spectrum-XGS.</strong> Multi-factory, multi-campus interconnection demands distance awareness: load balancing and congestion control that can cope with long links, scaling across cities, states, and continents, with the goal of minimizing cross-datacenter latency. The product is Spectrum-XGS with ConnectX-9 at 800G, officially 1.9× multi-site performance.</p>
+<p><strong>Scale-in (the node side): BlueField-4 DPU.</strong> Newly announced this year, this plane answers how a node enters the factory: the scale-in data path lands directly on BlueField-4, with the DPU carrying the node's IO orchestration, security, and telemetry. Officially, its quantified position is 18× AI-factory services bandwidth, 10× packet rate, 3× lower latency. It is the plane closest to compute — the host's first hop.</p>
+<p><strong>AI context (context traffic): the Vera BlueField-4 storage processor.</strong> The other new plane this year, serving the memory and context access of agentic workloads: KV footprints are large, reads dominate, sharing crosses nodes, and the traffic couples naturally with storage. NVIDIA chose the storage-side BlueField-4 to serve it close to the data, as its own plane, officially 2× storage acceleration. Agent workloads are written into network topology by name for the first time.</p>
+<p>The division of labor is shown in fig1. The cost is equally clear: five operations stacks, five procurement paths, five failure domains. The payoff shows at 512K-GPU scale, where a general fabric's scheduling cost keeps rising while physical separation's isolation benefit grows in the same direction. The official cost figures give three numbers: 1.7× fewer scale-out switches than a multi-tier single-rail topology; when one plane fails the rest keep 90% of bandwidth, with fault detection at 2.68ms and recovery at 100ms, for 1.6× factory goodput. The 64× scale increase is where all of it leads: 512K Rubin GPUs organized as 8 planes by 4 rails, 1.6T of scale-out per GPU, 100T switches built from 512×200G ports, pushing addressable scale from 8K to 512K (fig2). Physical separation brings not just isolation but a failure domain that converges.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/en-fig2-scale-jump-v2.png" alt="From 8K to 512K: a 64× scale increase" loading="lazy" decoding="async" width="2550" height="943" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-a93fa57f9cda0c56-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-a93fa57f9cda0c56-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-a93fa57f9cda0c56-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/en-fig2-scale-jump-v2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>From 8K to 512K: a 64× scale increase</figcaption></figure>
+<h2 id="article-section-2">2. Optics on scale-out: CPO Volume Production</h2>
+<p>Optical interconnect sits on the switching layer of the scale-out plane — the first. The larger the factory, the more optical modules, and the economics of the optical layer set the scale-out cost curve. CPO went from demo to volume production at this conference: micro-ring modulators in mass production on a 3D-stacked silicon photonics engine (TSMC's COUPE process), with detachable fiber connectors entering the product form. Our earlier corning-glassbridge and cpo-vs-npo pieces compared routes — glass bridge versus silicon-photonics NPO coupling; this conference delivered production economics: micro-ring volume resolves the yield and cost curve, and 4× fewer lasers, 5× lower power, and 10× better MTBI change deployment economics directly.</p>
+<p>Production lands in Spectrum-X's CPO switch modules, so the economics hit the switching layer. Four companies stand in the chain: TSMC, SPIL, Lumentum, and Foxconn. The talk itself gives the scale reference: optics in an AI factory draw roughly 10% of compute power, so every watt CPO saves is amplified on the factory's total power budget.</p>
+<h2 id="article-section-3">3. The Carrier of scale-in: BlueField-4 and the Factory OS</h2>
+<p>The second is the scale-in plane. BlueField-4 carries this network, but the chip's role goes beyond the data path. Its release name states its position: "BlueField-4 Spectrum-X scale-in network" — NIC and network plane ship together, and the scale-in data path lands on this chip. It is one of the seven chips of the Vera Rubin system, with Astra's 7Tb/s aggregation carrying its throughput. ServeTheHome's on-site comment deserves full quotation: "a completely different class of device from Thor Ultra." Between an 800GbE NIC and a factory OS lies an order-of-magnitude difference in system positioning.</p>
+<p>The change in positioning follows a familiar thread: our June MRC analysis set the thesis of pushing intelligence from the switch to the NIC, and this year the line advances two steps. At the protocol layer, MRC evolves into MRC++, its data path now public. At the positioning layer, the DPU's positioning shifts from "offloader taking auxiliary tasks off the CPU" to "AI factory operating system," holding the factory's data-plane and IO orchestration rights.</p>
+<p>Where orchestration sits, NVIDIA's own decomposition of agentic workloads gives the first-hand answer: prompt and orchestration on the CPU, context/observe/reason/act on the LLM, memory spanning CPU, DPU, CUDA, LLM, and network, security on CPU and DPU. Control-plane orchestration stays with the host; data-plane and IO orchestration go to the NIC. This corroborates the boundary drawn in the Intel piece: the network side's "factory OS" means the data plane, the Intel side's "orchestration layer" means the control plane; the two lines meet at the rack and each manages its side.</p>
+<h2 id="article-section-4">4. The Open Side: Thor Ultra on the scale-out NIC</h2>
+<p>The only non-NVIDIA announcement comes from Broadcom. Thor Ultra is positioned on the NIC side of the scale-out plane: the same plane, the open end of the ecosystem. Its backdrop is the Broadcom-OpenAI 10GW collaboration: self-designed accelerators with Ethernet networking, ramping from H2 2026 through 2029, the source of the 100,000+ chip single-cluster claim. In product lineage, it extends the route Tomahawk Ultra opened in July 2025, moving from switch silicon to the NIC.</p>
+<p>The genuinely new material is MRC++'s data path, officially defined as enhanced RoCE (eRoCE). Its four capability groups each answer a pain point of the prior generation. The prior generation had no multipathing; eRoCE splits flows by per-QP/per-packet header entropy, with ECMP/E-ECMP/DLB on the switch side and packet spray across up to 8 planes on the NIC side. The prior generation's Go-Back-N retransmission wasted bandwidth; eRoCE moves to SACK/NACK selective retransmission with path-quality probes. RDMA responses may be placed out of order while Sends and Atomics deliver in order, with bitmap reordering at the receiver. Congestion control takes receiver-credit RCCC as the baseline, with P4-like engines carrying programmable algorithms — hard-to-tune becomes programmable. Two eights are worth setting side by side: MRC++ sprays across up to 8 planes, and Spectrum-X multi-plane runs exactly 8 planes. The alignment of NIC and switch on the same topology is the most direct evidence that multi-plane is reaching the open ecosystem beyond NVIDIA's own.</p>
+<p>This 5nm NIC chip of 2.4 billion transistors draws 40-42W (50-55W for the board without optics) and provides PCIe Gen6 x16, 8×100G SerDes, and 64K+ queue pairs. Initial figures come from a Gen5 GPU platform (2 nodes, 8 GPUs each, 16×400G): all_gather at 381.9 GB/s, all_reduce at 383.9, reduce_scatter at 380.2, all above 96% of line rate; TCP at 791 Gbps unidirectional, RDMA writes at 781 Gbps. A direct comparison with ConnectX-8 is still missing, but the data path has moved from unpublished to published. Broadcom's own positioning: "QoS and virtualization enabling XPU/CPU as a service." The NIC layer's endpoint is compute as a service.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-ai-factory-network/en-fig3-three-talks.png" alt="Three networking talks, positioned: NIC, DPU, and multi-plane switching" loading="lazy" decoding="async" width="2550" height="1090" srcset="/media/articles/hotchips-2026-ai-factory-network/image.locsic-f9d46c67c5fd3e9b-640.webp 640w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-f9d46c67c5fd3e9b-960.webp 960w, /media/articles/hotchips-2026-ai-factory-network/image.locsic-f9d46c67c5fd3e9b-1440.webp 1440w, /media/articles/hotchips-2026-ai-factory-network/en-fig3-three-talks.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Three networking talks, positioned: NIC, DPU, and multi-plane switching</figcaption></figure>
+<h2 id="article-section-5">5. Summary and Judgments</h2>
+<p>Put the three talks back into the five-network frame and the picture is clear. NVIDIA shipped the whole frame itself: multi-plane switching, volume-production optics, the factory OS on the node side. Broadcom's Thor Ultra lands on the scale-out NIC, aligning to the 8-plane topology with MRC++. The one plane without an open-side announcement is scale-up: in this conference's networking agenda it remains NVLink's own domain, but the challenger has already appeared elsewhere: Microsoft's Ethernet-plus-ATL push, covered in our cloud-silicon piece, targets exactly that plane. How a 512K-GPU factory gets connected: the answer is filling in, piece by piece.</p>
+<p><strong>Judgment one: traffic layering determines network layering, and the cost and benefit of five networks flip with scale.</strong> Five networks mean five operations stacks, five procurement paths, five failure domains; the fragmentation critique carries weight. But a general fabric's scheduling cost rises with scale, and at 512K GPUs the isolation benefit of physical separation starts to outweigh five operations stacks. The 1.7× switch savings and the 90% bandwidth kept on failure are the quantitative evidence for that flip.</p>
+<p><strong>Judgment two: CPO volume production is the optical-interconnect watershed.</strong> The line from demo to deployment is production metrics. Optics already draw roughly 10% of compute power, and the power curve together with the cost curve sets how fast optics penetrates from the switch side toward the host side.</p>
+<p><strong>Judgment three: the network becomes an OS; BlueField-4's repositioning is a system-level signal.</strong> A share of orchestration rights is moving from host CPUs and switches to the NIC, and network devices are beginning to define how the factory runs. The network's move from connecting tool to core infrastructure ends as an operating system.</p>
+<p><strong>What to watch</strong>: a direct Thor Ultra vs ConnectX-8 comparison; MRC++ multi-plane measured at hyperscale; the CPO cost and power curves; scale-in and AI-context deployment materials; the 10GW ramp cadence in H2 2026.</p>
+<p><strong>Forward commitment</strong>: when MRC++ multi-plane is measured at scale and the CPO cost curve updates, we will come back and check the results.</p>
+<p><em>Data as of 2026-08-28. Facts from Hot Chips 2026 vendor presentation materials and on-site coverage (ServeTheHome and others); single-source and transcribed figures are marked in the text.</em></p>
+<blockquote>
+<p>Further reading: <a href="/thinking/hotchips-2026-overview/" rel="noopener noreferrer">Hot Chips 2026 Overview</a> · <a href="/thinking/hotchips-2026-memory-wall/" rel="noopener noreferrer">Four Routes Against the Memory Wall</a> · <a href="/thinking/hotchips-2026-intel-cpu-return/" rel="noopener noreferrer">Intel's Triple Launch</a> · <a href="/thinking/hotchips-2026-hyperscaler-silicon/" rel="noopener noreferrer">Cloud Silicon Generation Two</a></p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/hotchips-2026-ai-factory-network/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/hotchips-2026-ai-factory-network/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale&quot;, Locsic, 2026-08-27, https://locsic.com/thinking/hotchips-2026-ai-factory-network/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Five Networks for the AI Factory: Spectrum-X Multi-Plane and the 512K-GPU Scale&quot;, Locsic, 2026-08-27, https://locsic.com/thinking/hotchips-2026-ai-factory-network/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/hotchips-2026-overview/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>32 min read</span></span>
+                <strong>Hot Chips 2026 Overview: Per-Token Economics Is Forcing Decode Specialization</strong>
+                <em>Twenty-seven talks across two days, collected into one map and inventoried by four directions: the CPU orchestration layer, the memory wall, five accelerator routes on decode specialization, and AI factory networking. Two through-lines, per-token economics and decode specialization, converge on one conclusion: the era of stacking FLOPS for training is over; the inference era runs on memory bandwidth, data movement, and heterogeneous division of labor. Four judgments, four testable predictions.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hotchips-2026-hyperscaler-silicon/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>14 min read</span></span>
+                <strong>Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split</strong>
+                <em>Three clouds all brought second-generation custom silicon: MTIA 400&#039;s dual mandate (with MTIA 300, the first DLRM training chip, now measured), MAIA 200 carrying GPT-5.2 on SDLA software-defined dataflow (its ATL transport influencing Ultra Ethernet standards), TPU v8 split into training and inference (Boardfly: 1,152 chips, at most 7 hops; CAE cutting on-chip latency 5×), with Cerebras CS-4 as control. Three judgments: inflection mechanism, dual-supplier main judgment, TCO pending.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/hotchips-2026-memory-wall/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>29 min read</span></span>
+                <strong>Four Routes Against the Memory Wall: Hot Chips 2026 Delivers the Answer from the Silicon Side</strong>
+                <em>Micron sizes the wall with four bills: about 90% of package area to memory, roughly 3x the wafers for equal capacity, and 17% of training interruptions tied to HBM. Samsung wagers on 3D stacking while SK hynix deepens 2.5D, two routes converging at the HBM5 node. d-Matrix&#039;s 0.37 pJ/bit measurement shifts the yardstick from capacity to movement energy, and PIM plus CXL move compute into memory. Three judgments and six checkpoints from the silicon side.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-q2fy27-hotchips-verification/">
+                <span class="related-card-meta"><time datetime="2026-08-31">2026-08-31</time><span>48 min read</span></span>
+                <strong>2026Q2 NVIDIA Earnings: From Selling Chips to Selling AI Factories</strong>
+                <em>Revenue of $96.2B, guidance above $100B for the first time. The evidence that NVIDIA is converting &quot;selling chips&quot; into &quot;selling AI factories&quot; is now complete. Four layers: buyers spreading beyond hyperscalers (ACIE at $40B, +138% YoY); the five-network blueprint from Hot Chips turning into revenue (Spectrum-X 2.6x, BlueField-4, the AI context plane); capital deployment (the installment payments behind the $20B Groq deal, roughly $50B invested in frontier AI labs, a $500B third-party capital platform); and a network-by-network sizing of the five networks, plus predictions for networking and the Rubin ramp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/hotchips-2026-agent-cpu/"><span>Newer</span><strong>Agents Pull the CPU Back to the Table: Four Questions from Hot Chips 2026</strong></a><a href="/thinking/hotchips-2026-hyperscaler-silicon/"><span>Older</span><strong>Hyperscaler Silicon, Generation Two: Three Routes to the Training–Inference Split</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">芯片</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>1. Spectrum-X Multi-Plane: Five Dedicated Networks</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>2. Optics on scale-out: CPO Volume Production</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>3. The Carrier of scale-in: BlueField-4 and the Factory OS</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>4. The Open Side: Thor Ultra on the scale-out NIC</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>5. Summary and Judgments</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-29</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

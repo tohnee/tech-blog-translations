@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证 — Locsic</title>
+  <meta name="description" content="2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证 — Locsic" />
+  <meta property="og:description" content="2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/ocp-2026-tahan-esun/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/ocp-2026-tahan-esun/cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="OCP" />
+  <meta property="article:tag" content="Ethernet" />
+  <meta property="article:tag" content="Scale-Up" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证 — Locsic" />
+  <meta name="twitter:description" content="2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/ocp-2026-tahan-esun/cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/ocp-2026-tahan-esun/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/ocp-2026-tahan-esun/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/ocp-2026-tahan-esun/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/ocp-2026-tahan-esun/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/ocp-2026-tahan-esun/"},"headline":"OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证","description":"2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。","image":["https://locsic.com/media/articles/ocp-2026-tahan-esun/cover-site.png","https://locsic.com/media/articles/ocp-2026-tahan-esun/fig1-tahan-official-design.jpg","https://locsic.com/media/articles/ocp-2026-tahan-esun/fig2-nextgen-mtia-blade.jpg","https://locsic.com/media/articles/ocp-2026-tahan-esun/fig3-product-spec-timeline.png","https://locsic.com/media/articles/ocp-2026-tahan-esun/fig4-esun-fabric-scope.png"],"inLanguage":"zh-CN","keywords":"OCP, Ethernet, Scale-Up, Networking, AI Infrastructure, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"citation":["https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/","https://www.opencompute.org/index.php/blog/the-ocp-esun-10-specification-has-been-released","https://www.opencompute.org/documents/ocp-esun-network-operator-requirements-base-specification-rev-1-0-final-pdf","https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/","https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/ocp-2026-tahan-esun/","datePublished":"2026-10-18T02:08:13.071Z","dateModified":"2026-10-18T02:08:13.071Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证","item":"https://locsic.com/zh/thinking/ocp-2026-tahan-esun/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/ocp-2026-tahan-esun/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/ocp-2026-tahan-esun/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/ocp-2026-tahan-esun/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证</h1>
+        <p class="detail-summary js-detail-summary">2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。它们让以太网进入加速器紧耦合互联的路线更加具体，但还没有合并为一套已经采用ESUN、可任意混搭加速器的产品。[1]</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-18</span><span>思考</span><span>34 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="20a0b9ae534a4a20decc1fd7254d89815af1eb3234bd183f27fe922bfcfc1ff0"><figure class="detail-cover"><img src="/media/articles/ocp-2026-tahan-esun/cover-site.png" alt="OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证：主站封面" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/ocp-2026-tahan-esun/image.locsic-a3eb60c21a6a2938-640.webp 640w, /media/articles/ocp-2026-tahan-esun/image.locsic-a3eb60c21a6a2938-960.webp 960w, /media/articles/ocp-2026-tahan-esun/image.locsic-a3eb60c21a6a2938-1440.webp 1440w, /media/articles/ocp-2026-tahan-esun/cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">OCP2026｜Tahan与ESUN</h2>
+<p>以太网Scale-up产品先行，开放互通仍待验证</p>
+<p>2026年OCP大会上，开放Scale-up有三项不同性质的进展：Tahan正在出货，服务Meta MTIA 300系统；下一代72加速器机架进入公开预览；ESUN在年内发布1.0基础规范之后，继续推进后续版本。它们让以太网进入加速器紧耦合互联的路线更加具体，但还没有合并为一套已经采用ESUN、可任意混搭加速器的产品。[1]</p>
+<p>这一区别决定了本届发布应该怎样读。Tahan回答以太网今天能怎样进入一个具体加速器系统；72加速器方案回答下一代交换芯片怎样扩大机架规模；ESUN回答不同实现能够共同依照什么网络要求建设。对规划超节点的CTO，值得关注的是三者开始接近，而不是把最先进的规范、最大的机架和当前产品的交付状态拼成一张不存在的规格表。</p>
+<h2 id="article-section-2">Tahan以现有传输服务Meta MTIA</h2>
+<p>Tahan使用Broadcom Tomahawk 5交换芯片，四台交换机连接16个MTIA 300加速器，形成非阻塞互联。Meta将其状态表述为“shipping today”，本文据此使用“正在出货”，并限定在其服务Meta加速器的产品语境中。这个表述说明产品已经进入出货阶段，不代表某项交付全部完成，也不证明它已经面向所有客户普遍商售。芯片容量与接口配置的详细口径见文末技术说明。[1]</p>
+<p>Tahan没有先等待一套全新的端到端协议栈。它复用现有RoCE传输及配套的路由、流控和流量管理机制，并由FBOSS管理。这是把已有以太网工程基础延伸进Scale-up的路线：先围绕自有加速器建立确定的系统边界，再逐步优化协议开销和网络行为。它可以复用已有技术资产，却不意味着把一台普通数据中心交换机插进GPU机架，就能获得同样的结果。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-tahan-esun/fig1-tahan-official-design.jpg" alt="图 1  Tahan官方设计图" loading="lazy" decoding="async" width="1986" height="1204" srcset="/media/articles/ocp-2026-tahan-esun/image.locsic-de6fb1ee1806b3db-640.webp 640w, /media/articles/ocp-2026-tahan-esun/image.locsic-de6fb1ee1806b3db-960.webp 960w, /media/articles/ocp-2026-tahan-esun/image.locsic-de6fb1ee1806b3db-1440.webp 1440w, /media/articles/ocp-2026-tahan-esun/fig1-tahan-official-design.jpg 1986w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 1  Tahan官方设计图。产品正在出货并服务Meta MTIA，现行方案采用RoCE传输。来源：Meta，2026年10月12日。[1]</figcaption></figure>
+<p>对于自研加速器团队，这条路线有现实吸引力。交换芯片、网络操作系统和运维工具不必全部从零建立，硬件团队可以把更多工程资源放在端点、背板与通信软件上。对于采购第三方加速器的企业，则必须看到另一面：Tahan与MTIA的配合证明了一套具体实现成立，尚不能替任意两家加速器的互操作背书。网络开放与计算平台可替换，是两个需要分别完成的产品目标。</p>
+<p>这也是Tahan相对过去“以太网能否进入Scale-up”讨论的变化。争论不再只有交换时延是否足够低，而开始涉及一个产品实际采用什么传输、如何接入加速器、哪些管理能力可沿用。相比抽象地宣称开放互联会降低成本，当前更扎实的证据是：专用计算端点能够围绕通用交换技术建立可交付系统。它能降低哪部分依赖、增加哪部分集成工作，仍要按系统边界拆开计算。</p>
+<h2 id="article-section-3">72加速器预览展示的是下一步密度而非当前配置</h2>
+<p>Meta同时预览下一代Scale-up刀片：采用102.4T Tomahawk6C芯片，八个刀片连接一柜72个加速器。这里值得先关注的是机架尺度的改变。芯片容量提高，为扩大本地通信域提供了硬件条件；能否把这些条件变成模型收益，还取决于端点能力和通信方式。具体端口组合不等同于芯片全部容量，计算口径另列于技术说明。[1]</p>
+<p>从16个加速器系统到72个加速器机架，变化不只是规模数字。更多设备可以被放入低时延通信域，模型切分与集合通信因而拥有不同的选择空间；与此同时，背板、线缆、供电和散热需要支持更密集的连接。一柜放得下，不代表每种模型都适合把全部设备放进同一个高频同步组。通信域扩大带来的收益，取决于模型中哪些通信能够从外部网络迁入本地，以及新增并行度是否抵得上同步开销。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-tahan-esun/fig2-nextgen-mtia-blade.jpg" alt="图 2  下一代MTIA Scale-up刀片预览" loading="lazy" decoding="async" width="1424" height="1816" srcset="/media/articles/ocp-2026-tahan-esun/image.locsic-cc453c8a18b2a267-640.webp 640w, /media/articles/ocp-2026-tahan-esun/image.locsic-cc453c8a18b2a267-960.webp 960w, /media/articles/ocp-2026-tahan-esun/fig2-nextgen-mtia-blade.jpg 1424w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 2  下一代MTIA Scale-up刀片预览。72加速器机架与未来采用ESUN的代际仍须分开阅读。来源：Meta，2026年10月12日。[1]</figcaption></figure>
+<p>最容易被忽略的时态也在这里。Meta正文明确说，未来一代Scale-up刀片计划采用ESUN数据平面。虽然同页图注把新刀片与ESUN联系得很紧，报道仍应以正文对代际的限定为准。当前Tahan、下一代72加速器方案与未来ESUN实现，是一条演进路径，不是同一产品已经同时具备的能力。公开材料尚不足以给出所有环节的量产时间、客户可采购配置及软件适配清单。</p>
+<p>这一代际顺序透露出一种产品方法：硬件扩容可以先进行，协议与开放接口随后在产品代际中收敛。这样做有利于不被规范进度锁住，但也会增加版本管理要求。系统商必须说清当前接口支持哪些模式，未来能力需要换芯片、换板还是只更新软件。采购方若把路线图当成免费升级承诺，开放生态反而可能留下新的锁定成本。</p>
+<h2 id="article-section-4">ESUN把网络必须交付的能力写成共同要求</h2>
+<p>ESUN 1.0并非2026年10月大会才诞生。OCP在3月10日发布公告，规范生效日期为2月9日。它提供的是面向运营者需求的基础规范，重点围绕Fabric，即加速器报文穿越的网络。Meta在大会期间称ESUN 1.1接近完成，方向包括交换机配置档和帧间隙缩减；截至本文资料时间，不能将它写成已经正式发布。[2][3]</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-tahan-esun/fig3-product-spec-timeline.png" alt="图 3  产品与规范的进度对照" loading="lazy" decoding="async" width="1800" height="1080" srcset="/media/articles/ocp-2026-tahan-esun/image.locsic-922eacd7b05c17ce-640.webp 640w, /media/articles/ocp-2026-tahan-esun/image.locsic-922eacd7b05c17ce-960.webp 960w, /media/articles/ocp-2026-tahan-esun/image.locsic-922eacd7b05c17ce-1440.webp 1440w, /media/articles/ocp-2026-tahan-esun/fig3-product-spec-timeline.png 1800w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 3  产品与规范的进度对照。产品与规范分别推进。Tahan正在出货、72加速器机架为预览；ESUN 1.0已发布，1.1尚在推进。作者据Meta与OCP资料整理，截至2026年10月17日。[1][2][3]</figcaption></figure>
+<p>基础规范的意义，是把“适合Scale-up的以太网”拆成可以实现和测试的要求，包括减小报文固定开销，以及让拥塞控制和局部恢复具有明确规则。大消息容易摊薄固定开销，细粒度消息却会把每一次处理和等待放大为计算依赖。因此，优化小消息是在减少分布式计算中反复出现的停顿，而不仅是提高链路利用率。具体报头与流控机制见技术说明。[3]</p>
+<p>更紧凑的报头不能直接换算为模型加速比。完整报文仍有其他字段、公共链路开销和物理传输成本，端点还要完成提交、地址访问与通知。一个模型若主要受计算或显存带宽限制，减小网络报头未必改变整体瓶颈；另一个模型可能只在少量同步阶段对它敏感。规范给出了降低成本的机制，产品必须证明这些成本在自己的真实负载中占多大比例。</p>
+<p>这些网络要求还帮助供应商说明责任边界：什么由交换Fabric保证，什么需要端点配合，什么必须交给作业恢复。若把所有能力压缩成一句“无损网络”，产品之间的差异反而会被遮住。</p>
+<p>过去用一句“支持无损以太网”描述互联能力，往往不足以比较不同产品。现在需要进一步问：哪些能力是必选，哪些可选；两端能力不同时如何工作；可选机制关闭后性能和恢复怎样变化。标准化的价值，首先是让这些问题拥有共同的描述方式，而不是保证所有厂商在相同负载下得到相同结果。</p>
+<h2 id="article-section-5">Fabric开放之后端点和软件仍决定系统边界</h2>
+<p>ESUN没有试图统一所有加速器的执行模型。报文到达端口，与计算核可以安全使用远端数据之间，还隔着内存访问、DMA、完成通知和执行流约定。远端写入在什么时候算完成，通知与数据如何排序，原子操作支持什么范围，异常发生后由谁重试，都是端点与软件必须明确的接口。网络可以为这些操作提供通路，却不能替加速器规定全部语义。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/ocp-2026-tahan-esun/fig4-esun-fabric-scope.png" alt="图 4  ESUN的Fabric范围" loading="lazy" decoding="async" width="1142" height="527" srcset="/media/articles/ocp-2026-tahan-esun/image.locsic-61b1297e367f03fe-640.webp 640w, /media/articles/ocp-2026-tahan-esun/image.locsic-61b1297e367f03fe-960.webp 960w, /media/articles/ocp-2026-tahan-esun/fig4-esun-fabric-scope.png 1142w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>图 4  ESUN的Fabric范围。网络接口开放保留了加速器实现空间，并不统一端点语义。来源：Meta，2026年10月12日。[1]</figcaption></figure>
+<p>这一区分对异构产品尤其重要。两块加速器都能接入同一种交换Fabric，只能证明物理与网络连接拥有共同基础。若它们对完成、排序、地址保护或错误处理的理解不同，上层作业仍不能直接把它们看成一个统一执行域。因此，开放Scale-up短期内更可能先降低网络供应选择的障碍，再逐步扩大端点与软件的互操作范围。后一个判断是对产业路径的分析，不能被表述为任何组织已经承诺的产品结果。</p>
+<p>UEC在10月12日发布的UE Specification 1.1，是相关但不同的工作。它增加了面向Scale-up的优化，并与OCP协调后续ESUN及端点工作；它不是ESUN 1.1的另一种称呼。把UE 1.1已发布写成ESUN 1.1已完成，会把两个标准组织、不同工作范围和不同进度混在一起。本文关注ESUN的Fabric边界，UE传输、拥塞信号与可编程接口的具体变化放在网络系统专题讨论。[4]</p>
+<p>软件还决定新增硬件规模是否真正有用。集合通信库需要把通信组、消息尺寸和并行策略映射到拓扑上。小消息可能主要受通信阶段数影响，大消息则更依赖有效带宽；专家交换还会面对目的端不均衡。硬件接口相同，并不保证一个只针对旧系统优化的集合算法会自然适合72加速器机架。网络拓扑、rank放置与模型切分，需要作为同一份产品配置验证。</p>
+<p>这种协同不应只靠给应用堆积大量人工参数。更可持续的方式，是让运行时知道带宽层级、共享瓶颈和可用路径，在硬件变化后调整通信映射，同时维持稳定的应用语义。NCCL等集合库本身仍有严格的参与条件，例如rank之间的数据数量和类型必须匹配；网络更开放并不会消除这些要求。[5] 供应选择增多，必须伴随可维护的软件适配，才可能成为长期收益。</p>
+<h2 id="article-section-6">下一轮竞争在于谁能交出完整的开放系统</h2>
+<p>Tahan与ESUN共同推动的趋势，是把Scale-up从一项通常随加速器整体采购的能力，逐步拆成端点、交换Fabric和软件可以分别审视的工程对象。这有机会扩大交换芯片与系统供应商的参与空间，也让自研加速器拥有更多系统设计选择。但拆开接口并不减少全部工作量，其中一部分集成、验证和生命周期责任会转移到平台建设者手中。</p>
+<p>系统选型因此需要先固定当前可交付版本。对正在出货的产品，关注真实端点、软件和拓扑组合；对预览，关注接口冻结、样机验证与升级条件；对规范，关注实现覆盖和互操作证据。三者分别建立证据之后，再比较目标负载的有效吞吐、尾延迟、功耗及故障恢复，才能避免用未来的最高能力替当前产品估值。</p>
+<p>验证也要从链路进入作业。点到点测试能说明基本路径，集合通信能揭示并发和拓扑影响，真实模型才能说明计算与通信能否重叠。测试时还应加入路径降速、端点退出和混合版本，以观察开放接口在不完全健康的环境中是否仍然可用。这里需要的不是无止境增加测试项，而是找到每个产品承诺对应的证据，尤其是扩大通信域后新增的风险。</p>
+<p>Scale-up域越大，维护和故障对作业的影响也可能越大。一次链路退化可能只是降低带宽，一次端点重置却可能迫使整个通信组恢复；它们不能共用“恢复连通用了多久”这一指标。平台要比较的是在相同工作负载和可靠性目标下，扩大本地域节省了多少通信成本，又增加了多少恢复、冗余和升级成本。</p>
+<p>OCP 2026给出的结论已经比“以太网也能做Scale-up”更具体：当前有Tahan这样基于成熟传输的产品，有面向更大机架的硬件预览，也有开始定义共同Fabric要求的ESUN。下一步值得追踪的是这些线索何时在同一套可交付系统中汇合，以及端点与软件是否提供足够的可移植性。开放Scale-up的竞争力，最终要由产品代际之间持续可用的接口和可重复的应用收益来证明。</p>
+<h2 id="article-section-7">技术说明</h2>
+<h3 id="article-section-8">Tahan的芯片与端口口径</h3>
+<p>Tahan采用51.2 Tbps Tomahawk 5芯片。Meta正文给出64×800G总容量，其中一半通过背板服务加速器；官方图注中的32×800G不能被解释为芯片只有一半容量。四台交换机连接16个MTIA 300，是特定系统配置，不能据此推断任意加速器都能直接接入。[1]</p>
+<p>当前传输组合为RoCE、路由式IPv6、PFC以及针对AI调整的QoS，由FBOSS管理。它没有被官方正文描述为已经采用ESUN数据平面的生产系统。“shipping today”在本文中只记为正在出货，不扩写成普遍商售或全部交付完成。[1]</p>
+<h3 id="article-section-9">下一代刀片的接口配置</h3>
+<p>预览刀片采用102.4T Tomahawk6C芯片，接口方案为216×400G，八个刀片连接一柜72个加速器。216×400G为86.4 Tbps，并不是102.4T芯片的全部容量。芯片容量、接口带宽之和、单加速器注入能力与作业可用带宽是不同指标，不能互相替代。[1]</p>
+<p>Meta正文将采用ESUN数据平面的方案放在未来代际；同页图注的简写不能覆盖这个时态限定。公开材料没有给出全部环节的量产时间、客户可采购配置或软件升级条件。[1]</p>
+<h3 id="article-section-10">报头 流控与恢复机制</h3>
+<p>ESUN 1.0的EH报头为4字节，保留拥塞反馈、流量区分、负载分担及逐跳生存期等所需信息。这个长度不包括完整报文的全部公共开销，也不能直接换算成应用加速比。[3]</p>
+<p>流控要求同样具有具体边界。规范以PFC作为基线，并区分端点与交换机对基于信用的流控CBFC、链路级重试LLR的支持要求。三种机制解决的问题不同：暂停控制缓冲接近边界时的发送，信用机制按接收能力安排注入，链路重试缩短局部误码的恢复路径。它们并不创造额外带宽，也不会自动消除长期拥塞，更不能替代设备故障之后的端到端恢复。[3]</p>
+<p>“支持无损以太网”不足以完成互操作判断。还应记录必选与可选能力、端点和交换机的支持差异、协商与回退路径，以及关闭可选机制之后的性能和恢复行为。链路恢复与设备重置后的作业恢复分别测试，才能确认每项机制实际承担的责任。</p>
+<h2 id="article-section-11">来源与口径</h2>
+<p>资料截至2026年10月17日。产品代际、标准版本与交付状态按官方正文区分；机制影响、供应链判断和验证建议为作者分析，不是厂商性能承诺。未把预览、规范发布或开放接口等同于跨厂商整机互操作完成。</p>
+<p>[1] Meta，OCP Summit 2026 Powering AI with Open Innovations in Scale-Up Scale-Out and Scale-Across Networks，2026年10月12日<br />
+<a href="https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/" target="_blank" rel="noopener noreferrer">https://engineering.fb.com/2026/10/12/open-source/ocp-summit-2026-powering-ai-with-open-innovations-in-scale-up-scale-out-and-scale-across-networks/</a>
+[2] OCP，The OCP ESUN 1.0 Specification Has Been Released，2026年3月10日<br />
+<a href="https://www.opencompute.org/index.php/blog/the-ocp-esun-10-specification-has-been-released" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/index.php/blog/the-ocp-esun-10-specification-has-been-released</a>
+[3] OCP，ESUN Network Operator Requirements Base Specification Rev 1.0，2026年2月9日生效，第5—7节<br />
+<a href="https://www.opencompute.org/documents/ocp-esun-network-operator-requirements-base-specification-rev-1-0-final-pdf" target="_blank" rel="noopener noreferrer">https://www.opencompute.org/documents/ocp-esun-network-operator-requirements-base-specification-rev-1-0-final-pdf</a>
+[4] Ultra Ethernet Consortium，Ultra Ethernet Consortium Releases Specification 1.1 Advancing AI and HPC Networking，2026年10月12日<br />
+<a href="https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/" target="_blank" rel="noopener noreferrer">https://ultraethernet.org/ultra-ethernet-consortium-releases-specification-1-1-advancing-ai-and-hpc-networking/</a>
+[5] NVIDIA，NCCL Collective Operations，官方软件文档，2026年10月17日查阅<br />
+<a href="https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html" target="_blank" rel="noopener noreferrer">https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/collectives.html</a></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/ocp-2026-tahan-esun/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/ocp-2026-tahan-esun/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-tahan-esun/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《OCP 2026 Tahan 与 ESUN：以太网 Scale-up 产品先行，开放互通仍待验证》，Locsic，2026-10-18，https://locsic.com/zh/thinking/ocp-2026-tahan-esun/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-panorama/">
+                <span class="related-card-meta"><time datetime="2026-10-16">2026-10-16</time><span>87 分钟阅读</span></span>
+                <strong>OCP 2026 全景分析：AI 基础设施的系统边界与产业机会</strong>
+                <em>OCP Global Summit 2026 全景分析：系统边界从芯片扩大到设施与电网，开放程度在机架、网络、供电、液冷、内存与安全各层分化。10 章拆解公开信号的成熟度边界，附录汇总重点对象与使用边界。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 分钟阅读</span></span>
+                <strong>网络成为背板：Arista 把以太网打进机架</strong>
+                <em>10 月 7 日 Arista 发布 scale-up 架构 SU-144：单跳最多 144 个、跨机架 1024 个加速器，用以太网做背板、配套液冷机架参考设计。两层选择：协议上，ESUN 以 4 字节头和链路级可靠改造以太网，同内存语义的 UALink、NVLink 竞争；芯片上不自研，7060XE7 采用博通 Tomahawk 6。scale-up 的收入兑现，仍取决于开放阵营的实际部署。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-open-networks/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>35 分钟阅读</span></span>
+                <strong>OCP 2026 AI 网络开放继续深入：从交换芯片适配扩展到端点协同与平台管理</strong>
+                <em>开放网络过去的一项重要进展，是让同一套软件适配不同交换芯片。OCP 2026把这条路线推进了两步：主机端点开始更深地参与网络流量分配，交换机的平台管理也开始寻求共同接口。带宽提高仍然重要，但本届更值得追踪的问题是，硬件选择增加之后，哪些协同和管理工作也能随之复用。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/ocp-2026-ai-factory-power/"><span>上一篇</span><strong>OCP 2026 AI 工厂供电标准化：供电设计必须衔接扰动响应与服务恢复</strong></a><a href="/zh/thinking/ocp-2026-kv-cache-pooling/"><span>下一篇</span><strong>OCP 2026 KV 缓存池化进入验证：收益取决于复用与搬运成本</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">OCP</span><span class="tag">Ethernet</span><span class="tag">Scale-Up</span><span class="tag">Networking</span><span class="tag">AI Infrastructure</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>OCP2026｜Tahan与ESUN</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Tahan以现有传输服务Meta MTIA</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>72加速器预览展示的是下一步密度而非当前配置</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>ESUN把网络必须交付的能力写成共同要求</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Fabric开放之后端点和软件仍决定系统边界</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>下一轮竞争在于谁能交出完整的开放系统</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>技术说明</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Tahan的芯片与端口口径</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>下一代刀片的接口配置</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>报头 流控与恢复机制</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>来源与口径</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-10-18</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

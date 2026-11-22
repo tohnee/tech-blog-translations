@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>KV Cache Scheduling Engineering: After Compressing to 7% — Locsic</title>
+  <meta name="description" content="V4 Flash CSA+HCA architecture-level hot-cold tiering, strategy benchmarks, end-to-end 8×H100 case study, delta encoding outlook." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="KV Cache Scheduling Engineering: After Compressing to 7% — Locsic" />
+  <meta property="og:description" content="V4 Flash CSA+HCA architecture-level hot-cold tiering, strategy benchmarks, end-to-end 8×H100 case study, delta encoding outlook." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/kv-cache-scheduling-7-percent/en-fig3-csa-hca-scheduling.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI推理" />
+  <meta property="article:tag" content="KV Cache" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="KV Cache Scheduling Engineering: After Compressing to 7% — Locsic" />
+  <meta name="twitter:description" content="V4 Flash CSA+HCA architecture-level hot-cold tiering, strategy benchmarks, end-to-end 8×H100 case study, delta encoding outlook." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/kv-cache-scheduling-7-percent/en-fig3-csa-hca-scheduling.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/kv-cache-scheduling-7-percent/"},"headline":"KV Cache Scheduling Engineering: After Compressing to 7%","description":"V4 Flash CSA+HCA architecture-level hot-cold tiering, strategy benchmarks, end-to-end 8×H100 case study, delta encoding outlook.","image":["https://locsic.com/media/articles/kv-cache-scheduling-7-percent/en-fig3-csa-hca-scheduling.png"],"inLanguage":"en","keywords":"AI推理, KV Cache, DeepSeek, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/kv-cache-scheduling-7-percent/","datePublished":"2026-08-08T09:00:34.126Z","dateModified":"2026-08-11T02:00:47.912Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"KV Cache Scheduling Engineering: After Compressing to 7%","item":"https://locsic.com/thinking/kv-cache-scheduling-7-percent/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/kv-cache-scheduling-7-percent/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/kv-cache-scheduling-7-percent/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/kv-cache-scheduling-7-percent/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">KV Cache Scheduling Engineering: After Compressing to 7%</h1>
+        <p class="detail-summary js-detail-summary">V4 Flash CSA+HCA architecture-level hot-cold tiering, strategy benchmarks, end-to-end 8×H100 case study, delta encoding outlook. FMS 2026 hardware validation added.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-08</span><span>Thinking</span><span>90 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="c25a6c17eeca45bad3be2863a987272141b18d59ccf6659008e9297dc9284ce7"><h2 id="article-section-1">KV Cache Hot-Cold Scheduling: When V4 Compresses Cache to 7%, How Does the Scheduling Problem Change?</h2>
+<blockquote>
+<p><strong>Inference Economics Trilogy</strong> · DeepSeek V4 Flash outputs at ¥2/M tokens, Claude Sonnet 5 at ¥107/M. The 53× gap isn't subsidy—it's physics. This series reverse-engineers a token's physical cost from pricing through architecture to scheduling.</p>
+</blockquote>
+<blockquote>
+<p>Compiled: 2026-08-08
+Positioning: Engineering deep-dive of the LLM Memory Architecture Evolution series
+Dependencies: memory/llm-memory-architecture-evolution.md + inference pricing physics floor analysis
+Anchor Models: DeepSeek V4 Flash / V4 Pro (CSA+HCA Hybrid Attention, 2026-04 technical report)</p>
+</blockquote>
+<h2 id="article-section-2">Introduction: One Table Shows What V4 Changed</h2>
+<p>In the V3 era, the core contradiction of KV cache management was "doesn't fit"—the 671B-parameter MoE model already consumed most of HBM, and the remaining space had to be carefully budgeted. V4's CSA+HCA hybrid attention compressed KV cache to 7% (Flash) and 10% (Pro) of V3.2, an order-of-magnitude change that fundamentally transformed the nature of the scheduling problem.</p>
+<p>First, the parameter table:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>V3 (MLA)</th>
+<th>V3.2 (Optimized MLA)</th>
+<th>V4 Flash (CSA+HCA)</th>
+<th>V4 Pro (CSA+HCA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Total Parameters</td>
+<td>671B</td>
+<td>~700B</td>
+<td>284B</td>
+<td>1.6T</td>
+</tr>
+<tr>
+<td>Active Parameters</td>
+<td>37B</td>
+<td>~40B</td>
+<td>13B</td>
+<td>49B</td>
+</tr>
+<tr>
+<td>Attention Mechanism</td>
+<td>MLA</td>
+<td>Optimized MLA</td>
+<td>CSA+HCA Hybrid</td>
+<td>CSA+HCA Hybrid</td>
+</tr>
+<tr>
+<td>KV Cache / Token (FP8)</td>
+<td>~31 KB</td>
+<td>~90 bytes (back-calculated from V4 report ratios; absolute value pending verification)</td>
+<td>~6.3 bytes (7% of V3.2)</td>
+<td>~9 bytes (10% of V3.2)</td>
+</tr>
+<tr>
+<td>Per Request (4K context)</td>
+<td>~121 MB</td>
+<td>~350 KB</td>
+<td>~25 KB</td>
+<td>~36 KB</td>
+</tr>
+<tr>
+<td>100 Concurrent × 3.2K tokens</td>
+<td>~9.9 GB</td>
+<td>~28.8 MB</td>
+<td>~2.0 MB</td>
+<td>~2.9 MB</td>
+</tr>
+<tr>
+<td>Pricing ($/Mtoken)</td>
+<td>$9–10</td>
+<td>—</td>
+<td>¥2 (Flash)</td>
+<td>$0.87 (Pro)</td>
+</tr>
+</tbody>
+</table></div>
+<p>One striking number: running 100 concurrent requests on V4 Flash, each averaging 3,200 tokens of context, the total KV cache is <strong>only 2 MB</strong>. This is not a typo—2 MB, not even a rounding error against HBM.</p>
+<p>This means the center of gravity for KV cache hot-cold scheduling has shifted from "doesn't fit" to "moves fast enough." The problem hasn't disappeared, but it has transformed.</p>
+<h2 id="article-section-3">I. Problem Redefinition</h2>
+<p>KV cache management is not simply "offload when it doesn't fit." It is an online scheduling problem with multiple constraints. But in the V4 era, the constraints are fundamentally different from V3.</p>
+<p><strong>Three simultaneous physical processes:</strong></p>
+<ol>
+<li><strong>Decode Step:</strong> Each token generated requires reading the entire KV cache (attention computation) + reading active weights</li>
+<li><strong>KV Growth:</strong> Each token generated adds a few bytes to KV cache—but on V4 Flash, only ~6.3 bytes/token, totaling ~25 KB for 4K context</li>
+<li><strong>Request Lifecycle:</strong> Request arrives → prefill (KV cache generated in one shot) → decode (KV cache grows incrementally) → complete (KV cache can be discarded or cached for reuse)</li>
+</ol>
+<p><strong>Scheduling Constraints: V4 Era vs V3 Era:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Constraint</th>
+<th>V3 Era</th>
+<th>V4 Era</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HBM Capacity</td>
+<td>80GB, 50–90% consumed by weights; KV cache fights for remaining space</td>
+<td>80GB; V4 Flash active weights only ~13 GB/GPU; ~67 GB remaining; KV cache only ~2 MB</td>
+</tr>
+<tr>
+<td>HBM Bandwidth</td>
+<td>Weight reads and KV cache reads compete for same bandwidth</td>
+<td>KV cache read bandwidth negligible; bottleneck shifts to MoE expert loading</td>
+</tr>
+<tr>
+<td>Latency Budget</td>
+<td>Interactive ~50ms; KV cache page-in can be bottleneck</td>
+<td>Interactive ~50ms; KV cache page-in negligible</td>
+</tr>
+<tr>
+<td>Real Bottleneck</td>
+<td>KV cache capacity + prefill compute</td>
+<td>Prefill compute savings + MoE expert loading bandwidth + PCIe bandwidth (in PD-decoupled)</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>The core problem has transformed:</strong> Given N concurrent requests, KV cache capacity is no longer a constraint on V4. The real questions are: ① How to maximize prefix sharing to reduce redundant prefill computation (KV cache is nearly free, but prefill compute cost hasn't decreased); ② How CSA's sparse selection patterns affect KV cache reads (most KV cache entries are never read during attention computation); ③ How to schedule KV cache transfers between GPUs in a PD-decoupled architecture.</p>
+<h2 id="article-section-4">II. What Determines Hot vs Cold? Attention's Access Patterns</h2>
+<p>The principles in this section hold for both V3 and V4—attention access patterns determine hotness, regardless of model architecture. But V4's CSA+HCA architecture performs hot-cold tiering at the hardware level, which is a fundamental difference (detailed in Chapter VI).</p>
+<p>CPU cache hotness is determined by temporal and spatial locality. KV cache hotness is determined by <strong>attention access patterns</strong>—a fundamental difference.</p>
+<h3 id="article-section-5">Finding 1: Attention Sink</h3>
+<p>Liu et al. (2023) discovered that transformer attention has an "anchor effect": <strong>the first few tokens and the last few tokens receive disproportionately high attention scores</strong>, regardless of what the subsequent query is.</p>
+<p>This means there are natural hot spots in KV cache:</p>
+<ul>
+<li><strong>First ~64 tokens (attention sink):</strong> Almost all subsequent queries attend to these → always hot</li>
+<li><strong>Recent window (e.g., last 128 tokens):</strong> Recency bias, high probability of being attended to → hot</li>
+<li><strong>Middle segment:</strong> Attention is mostly dispersed and sparse → cold candidate</li>
+</ul>
+<p>Engineering implication: the middle segment of KV cache is a safe zone for offloading. As long as sink tokens and the recent window are retained, the accuracy loss in attention computation is usually acceptable.</p>
+<h3 id="article-section-6">Finding 2: Prefix Sharing</h3>
+<p>In production environments, a large proportion of requests share prefixes:</p>
+<ul>
+<li>System prompts (shared by all requests, several thousand tokens)</li>
+<li>Few-shot examples (shared by requests from the same application)</li>
+<li>Document/code context (shared across turns in the same session)</li>
+</ul>
+<p>DeepSeek's measured data (DualPath paper): in API serving, approximately 30–40% of prefill computation can be eliminated through prefix reuse. In Agent multi-turn scenarios, this ratio reaches <strong>98.7%</strong>.</p>
+<p>This means: <strong>shared prefix KV cache is the highest-value hot data</strong>—computed once, reused many times. On V4, while the KV cache itself is tiny, the FLOP cost of prefill hasn't decreased (13B active parameters × 2 × prefix_length). The value of prefix sharing has therefore <strong>relatively increased</strong>.</p>
+<h3 id="article-section-7">Finding 3: Semantic Importance Fluctuation</h3>
+<p>Not all middle tokens are cold. Certain tokens become important under specific queries:</p>
+<ul>
+<li>Entity names, numbers, keywords</li>
+<li>Field labels in structured data</li>
+<li>Function signatures in code</li>
+</ul>
+<p>But semantic importance is query-dependent—cannot be predetermined which tokens will become hot. This is a fundamental difference from CPU caches: <strong>the determining factor for hotness is not historical access patterns, but future query content.</strong></p>
+<h3 id="article-section-8">Hot-Cold Tiering Model (V4 Perspective)</h3>
+<p>Synthesizing the three findings, KV cache hotness can be modeled as:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Tier</th>
+<th>Position</th>
+<th>Proportion (4K context)</th>
+<th>Attention Probability</th>
+<th>V4 Flash Storage Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>P0 Permanent Hot</strong></td>
+<td>Attention sink (first ~64 tokens) + system prompt prefix</td>
+<td>~5–10%</td>
+<td>&gt;90%</td>
+<td>Resident in HBM (~1.6 KB, negligible)</td>
+</tr>
+<tr>
+<td><strong>P1 Recent Hot</strong></td>
+<td>Recent window (e.g., 128–256 tokens)</td>
+<td>~5–10%</td>
+<td>High (recency)</td>
+<td>HBM, sliding window</td>
+</tr>
+<tr>
+<td><strong>P2 Warm</strong></td>
+<td>Non-sink portion of shared prefix</td>
+<td>~20–40%</td>
+<td>Medium (high when prefix reused)</td>
+<td>HBM (easily fits on V4)</td>
+</tr>
+<tr>
+<td><strong>P3 Cold</strong></td>
+<td>KV entries skipped by CSA sparse selection</td>
+<td>~40–60%</td>
+<td>Very low (architectural-level skip by CSA)</td>
+<td>Can be offloaded, but unnecessary on V4</td>
+</tr>
+<tr>
+<td><strong>P4 Discardable</strong></td>
+<td>Completed requests with no reuse value</td>
+<td>—</td>
+<td>0</td>
+<td>Discard</td>
+</tr>
+</tbody>
+</table></div>
+<p>On V4 Flash, the full KV cache for 4K context is only ~25 KB. Even if P3 cold segment is 60%, that's only ~15 KB—offloading it to DRAM saves space not worth the page-in latency overhead. <strong>In the V4 era, the significance of hot-cold tiering shifts from "saving space" to "reducing bandwidth contention" and "guiding prefix reuse."</strong></p>
+<h2 id="article-section-9">III. Design Space of Existing Systems</h2>
+<h3 id="article-section-10">vLLM PagedAttention: Virtual Memory Model</h3>
+<p><strong>Core Design:</strong> Borrowing from OS virtual memory, KV cache is split into fixed-size blocks (typically 16 tokens/block), with a block table managing logical-to-physical mapping.</p>
+<ul>
+<li><strong>Advantages:</strong> Eliminates fragmentation, block-level allocation/reclamation, supports non-contiguous physical storage</li>
+<li><strong>Hot-Cold Handling:</strong> P0/P1 in HBM; P3 can be evicted—but original PagedAttention has no DRAM/SSD tiers; eviction means discarding</li>
+<li><strong>Prefix Sharing:</strong> Implemented through RadixAttention extension (later SGLang's contribution)</li>
+<li><strong>Limitation:</strong> Fixed block granularity (16 tokens); for hot spots like attention sink (only a few tokens), there's internal fragmentation</li>
+<li><strong>V4 Adaptation:</strong> On V4 Flash, a 16-token block is only ~101 bytes; PagedAttention's block table metadata may be larger than the data itself. Need to increase block size to 256–512 tokens, or align with CSA blocks</li>
+</ul>
+<h3 id="article-section-11">SGLang RadixAttention: Prefix Tree Reuse</h3>
+<p><strong>Core Design:</strong> Organizes all active requests' KV cache into a Radix Tree by prefix. Requests with identical prefixes share the same KV blocks.</p>
+<ul>
+<li><strong>Advantages:</strong> Automatically discovers prefix sharing without manual system prompt annotation</li>
+<li><strong>Hot-Cold Handling:</strong> Prefix tree nodes managed by reference count. High-ref-count nodes stay in HBM; low-ref-count nodes can be downgraded</li>
+<li><strong>Limitation:</strong> Prefix matching is exact—"nearly identical but not quite" prefixes cannot be reused</li>
+<li><strong>V4 Adaptation:</strong> On V4, RadixAttention's value is not in saving HBM space (KV cache is already tiny) but in <strong>saving prefill compute</strong>. Each shared prefix node means a group of requests doesn't need to re-run prefill</li>
+</ul>
+<h3 id="article-section-12">DeepSeek's Practice: Three-Tier Storage + Prefix Caching (V4 Production Environment)</h3>
+<p>DeepSeek V4's production environment already runs a complete three-tier storage architecture. The DualPath paper (2026-02) confirms this design on a 660B production model.</p>
+<p><strong>Tier Architecture:</strong></p>
+<pre><code>HBM (80GB)     ← Active requests' KV cache + P0/P1 hot spots (V4 Flash KV only ~2 MB)
+  ↕ PCIe Gen5 (64 GB/s)
+DRAM (1–2TB)   ← Prefix cache pool + cross-request KV reuse
+  ↕ NVMe Gen5 (7–14 GB/s)
+SSD (4–8TB)    ← Cross-session persistent cache + Agent long-chain history
+</code></pre>
+<p><strong>Design Changes in the V4 Era:</strong></p>
+<ol>
+<li><strong>HBM Tier's Role Changed:</strong> In the V3 era, HBM was scarce—KV cache and weights competed for the same space. V4 Flash's KV cache is only ~2 MB; HBM's KV budget is virtually unlimited—the first tier alone suffices</li>
+<li><strong>DRAM/SSD Tier's New Role:</strong> No longer "KV cache overflow zone" but "prefix reuse pool." The value is not in saving HBM but in reducing prefill computation</li>
+<li><strong>PD-Decoupled Architecture:</strong> Prefill nodes (P nodes) and Decode nodes (D nodes) are separated; KV cache must be transferred over the network from P to D. V4's tiny KV cache makes this transfer nearly free—6.3 bytes/token × 3,200 tokens = 20 KB/request; 100 requests = only 2 MB; at PCIe 64 GB/s, 0.03ms to transfer</li>
+<li><strong>Asynchronous page-in</strong> still exists, but the main reason shifts from "HBM can't fit" to "KV cache needs cross-node transfer in PD-decoupled architecture"</li>
+</ol>
+<h2 id="article-section-13">IV. Scheduling Strategy Design</h2>
+<h3 id="article-section-14">Problem Formalization</h3>
+<p>Scheduling decisions at each decode step:</p>
+<p><strong>Inputs:</strong></p>
+<ul>
+<li>Current HBM remaining space S_hbm (usually not a constraint on V4 Flash)</li>
+<li>KV cache state of all active requests (which tier they're on)</li>
+<li>Each request's attention pattern history (CSA layer sparse selection records)</li>
+<li>Prefix tree state (how many requests share each prefix)</li>
+</ul>
+<p><strong>Outputs:</strong></p>
+<ul>
+<li>List of blocks to page-in to HBM this step (on V4, mainly in PD-decoupled architecture)</li>
+<li>List of blocks to evict from HBM to DRAM this step (rare on V4)</li>
+<li>Prefix cache update strategy</li>
+</ul>
+<p><strong>Objectives (V4 Era Priority Reordering):</strong></p>
+<ol>
+<li><strong>Maximize prefix cache hit rate</strong> (reduce prefill compute—top priority)</li>
+<li><strong>Minimize KV cache transfer latency in PD-decoupled architecture</strong> (cross-node bandwidth contention)</li>
+<li><strong>Minimize decode latency</strong> (CSA layer sparse KV read pattern optimization)</li>
+<li><s>Minimize HBM footprint</s> (no longer a constraint)</li>
+</ol>
+<h3 id="article-section-15">Strategy 1: Tiered LRU + Attention Sink Exemption</h3>
+<p>The most basic strategy. Each tier maintains an LRU queue, but P0 (attention sink) is never evicted.</p>
+<ul>
+<li><strong>HBM Queue:</strong> P0 (permanent) → P1 (recent window sliding with decode) → P2 (by LRU)</li>
+<li><strong>DRAM Queue:</strong> P2/P3 evicted from HBM, by LRU</li>
+<li><strong>SSD Queue:</strong> Evicted from DRAM, by reference count (prefix reuse value)</li>
+</ul>
+<p><strong>V4 Adaptation:</strong> On V4 Flash, LRU's role is greatly reduced. HBM has ~67 GB available (after subtracting 13B active weights' ~13 GB), while total KV cache is only ~2 MB. The LRU queue never fills—eviction never triggers. This strategy degenerates into "all KV in HBM."</p>
+<p><strong>Advantages:</strong> Simple, predictable, low overhead.
+<strong>Disadvantages:</strong> LRU assumes "recently accessed will be accessed again"—not entirely true for KV cache. But on V4, this drawback is irrelevant since there's no eviction pressure.</p>
+<h3 id="article-section-16">Strategy 2: Attention Score-Driven Prefetch</h3>
+<p>Leveraging information from attention computation itself.</p>
+<p><strong>Core Observation:</strong> At each decode step, attention scores already tell you which historical tokens are being attended to. Blocks with high attention scores can be marked "hot," and low ones "cold."</p>
+<p><strong>V4 Adaptation:</strong> On V4, the CSA layer does something similar at the architecture level—only retaining top-k compressed KV entries. Strategy 2's role shifts from "scheduling optimization" to "software intervention on CSA's selection strategy"—if the inference engine can capture CSA's selection patterns, it can prefetch more precisely.</p>
+<p><strong>Advantages:</strong> Precisely reflects actual access patterns.
+<strong>Disadvantages:</strong></p>
+<ul>
+<li>Additional compute overhead (statistics + decision-making)</li>
+<li>CSA's selection is determined by model weights, not runtime attention scores—limited intervention space</li>
+<li>HCA's dense attention doesn't need prefetch optimization</li>
+</ul>
+<h3 id="article-section-17">Strategy 3: Prefix Tree + Reference Counting</h3>
+<p>Specifically for P2 (shared prefix) management. <strong>This is the highest-ROI strategy in the V4 era.</strong></p>
+<p><strong>Design:</strong></p>
+<ol>
+<li>Maintain a Radix Tree where each node represents a KV cache block sequence</li>
+<li>Each node has a reference count ref_count (how many active requests are using this prefix)</li>
+<li>Nodes with ref_count &gt; 0 always stay in HBM (on V4, nearly all nodes fit—the space is not an issue)</li>
+<li>Nodes with ref_count = 0 but with reuse history go to DRAM (prefix cache)</li>
+<li>When DRAM is full, evict to SSD based on "last used time + historical hit rate" composite score</li>
+</ol>
+<p><strong>Key Optimization—Adaptive Prefix Granularity:</strong></p>
+<ul>
+<li>Prefix tree branch granularity is not fixed. For highly shared prefixes like system prompts, use coarse granularity (hundreds of tokens per node) to reduce management overhead</li>
+<li>For multi-turn conversation context, use fine granularity (tens of tokens) to improve hit rates</li>
+</ul>
+<p><strong>Core Value on V4:</strong> V4 Flash's prefill compute is 2 × 13B = 26 GFLOP/token. A 1,500-token system prompt reused 99 times saves 1,500 × 26 GFLOP × 99 = 3.86 PFLOP of prefill FLOP—equivalent to saving ~0.24s of compute at 16 PFLOP/s. Meanwhile, storing these prefixes' KV cache costs only 1,500 × 6.3 bytes = 9.5 KB—storage cost is negligible, compute savings are enormous. <strong>Prefix Tree on V4 is purely a "compute saver."</strong></p>
+<h3 id="article-section-18">Strategy 4: Speculative Prefetch</h3>
+<p><strong>Core Idea:</strong> Don't wait for the decode step to discover a block is needed before paging it in—predict ahead.</p>
+<p><strong>Signal Sources:</strong></p>
+<ol>
+<li><strong>Request prompt structure:</strong> In multi-turn dialogue, the next turn will most likely attend to the previous turn's response → preemptively pull the previous turn's KV cache from DRAM back to HBM</li>
+<li><strong>CSA selection pattern history:</strong> CSA's top-k selection has some pattern stability; if certain KV entries have been consistently selected over the past N steps, prefetch them</li>
+<li><strong>Intra-batch correlation:</strong> Similar requests within the same batch can inform each other's CSA selection patterns</li>
+</ol>
+<p><strong>Implementation:</strong> Execute page-in asynchronously during decode gaps (while GPU is doing matrix multiplication). A 16-token block of KV cache on V4 Flash ≈ 101 bytes. PCIe Gen5 at 64 GB/s can transfer 101 bytes in <strong>0.001ms</strong>—completely hidden within the 10–15ms decode compute time.</p>
+<p><strong>Quantification:</strong> V4 Flash's blocks are so small that Speculative Prefetch's engineering value on V4 primarily manifests in <strong>PD-decoupled architecture</strong>—after Prefill nodes compute KV cache, they need to transfer KV to Decode nodes. Predicting which requests will be routed to which D node and transferring ahead of time is what truly eliminates latency.</p>
+<h2 id="article-section-19">V. Strategy Comparison Benchmarks: What the Data Tells Us</h2>
+<p>The four strategies described above are four quadrants of the design space. But the question engineers actually need to answer is: how has their relative value changed in the V4 era?</p>
+<h3 id="article-section-20">5.1 Public Data Points</h3>
+<p>Three sources of production-grade or paper-grade data:</p>
+<p><strong>DeepSeek DualPath (2026-02 paper, 660B production model, V4 production environment validation)</strong></p>
+<ul>
+<li>Workload: Agentic multi-turn dialogue, average 157 interaction turns</li>
+<li>Average context length: 32,700 tokens</li>
+<li>New tokens per turn: only 429 (all else reusable)</li>
+<li><strong>KV-Cache hit rate: 98.7%</strong> ((32700−429)/32700)</li>
+<li>Cache-Compute Ratio: 22 GB/PFLOP</li>
+<li>After dual-path loading (Storage-to-Decode + Storage-to-Prefill): throughput improvement <strong>1.87×/1.96×</strong></li>
+<li>Core bottleneck: not compute, but storage I/O bandwidth—PE-side NIC saturated, DE-side NIC idle</li>
+<li><strong>V4 Adaptation Reading:</strong> DualPath's core finding is even more extreme on V4—KV cache is smaller, but prefill compute savings value is higher. Bottleneck shifts further from "storage I/O bandwidth" to "network bandwidth" (in PD-decoupled)</li>
+</ul>
+<p><strong>SGLang RadixAttention Paper and Production Measurements (various workloads)</strong></p>
+<ul>
+<li>RadixAttention improves cache hit rates by <strong>3–5×</strong> compared to no-prefix-cache baseline</li>
+<li>Speedup by scenario (measured by TTFT):</li>
+</ul>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Traditional KV Cache</th>
+<th>RadixAttention</th>
+<th>Speedup</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Multi-turn dialogue</td>
+<td>1.0×</td>
+<td>3.2×</td>
+<td>+220%</td>
+</tr>
+<tr>
+<td>Batch prompt engineering</td>
+<td>1.0×</td>
+<td>4.8×</td>
+<td>+380%</td>
+</tr>
+<tr>
+<td>Code generation</td>
+<td>1.0×</td>
+<td>2.7×</td>
+<td>+170%</td>
+</tr>
+<tr>
+<td>Document summarization</td>
+<td>1.0×</td>
+<td>5.1×</td>
+<td>+410%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>vLLM PagedAttention Paper</strong></p>
+<ul>
+<li>Block-level management eliminates internal/external fragmentation; memory utilization improved from ~60% (contiguous allocation) to ~95%+</li>
+<li>But original PagedAttention has no DRAM/SSD tiers—eviction means discarding, no cross-tier scheduling</li>
+<li>Prefix cache was added later as an extension (vLLM Automatic Prefix Caching); hit rate depends on workload prefix repetition</li>
+<li><strong>V4 Adaptation Note:</strong> PagedAttention's block-level management faces a granularity problem on V4—a 16-token block is only ~101 bytes; block table metadata overhead is disproportionately high. Block size needs redesign</li>
+</ul>
+<h3 id="article-section-21">5.2 Four-Strategy Horizontal Comparison (V4 Perspective)</h3>
+<p>Synthesizing the above data and engineering inference, the four scheduling strategies ranked by value in the V4 era:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th style="text-align:center">Strategy 1<br />
+LRU + Sink</th>
+<th style="text-align:center">Strategy 2<br />
+Attn Score</th>
+<th style="text-align:center">Strategy 3<br />
+Prefix Tree</th>
+<th style="text-align:center">Strategy 4<br />
+Speculative</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Core Value on V4</strong></td>
+<td style="text-align:center">Degraded (no evict pressure)</td>
+<td style="text-align:center">CSA pattern analysis</td>
+<td style="text-align:center"><strong>Prefill compute savings (highest ROI)</strong></td>
+<td style="text-align:center">PD-decoupled transfer optimization</td>
+</tr>
+<tr>
+<td><strong>Prefix Hit Rate</strong></td>
+<td style="text-align:center">Low</td>
+<td style="text-align:center">Medium</td>
+<td style="text-align:center"><strong>High (3–5× improvement)</strong></td>
+<td style="text-align:center">High (with prediction)</td>
+</tr>
+<tr>
+<td><strong>Non-shared Segment Optimization</strong></td>
+<td style="text-align:center">None (no evict need)</td>
+<td style="text-align:center">Low (CSA handles it)</td>
+<td style="text-align:center">None</td>
+<td style="text-align:center">Low</td>
+</tr>
+<tr>
+<td><strong>Scheduling Overhead</strong></td>
+<td style="text-align:center">~0%</td>
+<td style="text-align:center">2–5%</td>
+<td style="text-align:center">1–3%</td>
+<td style="text-align:center">3–8%</td>
+</tr>
+<tr>
+<td><strong>Latency Improvement</strong></td>
+<td style="text-align:center">None</td>
+<td style="text-align:center">Marginal</td>
+<td style="text-align:center"><strong>TTFT -60~70%</strong></td>
+<td style="text-align:center">PD-decoupled latency -30~50%</td>
+</tr>
+<tr>
+<td><strong>Suitable Workload</strong></td>
+<td style="text-align:center">Simple deployment</td>
+<td style="text-align:center">Research / long context</td>
+<td style="text-align:center"><strong>API serving, multi-turn dialogue</strong></td>
+<td style="text-align:center">PD-decoupled, Agent</td>
+</tr>
+<tr>
+<td><strong>Implementation Complexity</strong></td>
+<td style="text-align:center">★☆☆</td>
+<td style="text-align:center">★★★☆</td>
+<td style="text-align:center">★★☆</td>
+<td style="text-align:center">★★★★</td>
+</tr>
+<tr>
+<td><strong>V4 Production Validation</strong></td>
+<td style="text-align:center">Baseline</td>
+<td style="text-align:center">Research stage</td>
+<td style="text-align:center">SGLang production deployment</td>
+<td style="text-align:center">DualPath validated</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-22">5.3 Key Judgments</h3>
+<p>The data reveals three V4-era engineering conclusions:</p>
+<p><strong>Judgment 1: Prefix sharing value increases (not decreases) on V4.</strong> In the V3 era, prefix sharing saved HBM space + saved prefill compute—both values coexisted. In the V4 era, HBM space is no longer scarce, but prefill compute cost hasn't decreased—every prefill saved equals 26 GFLOP/token saved (V4 Flash). <strong>Prefix Tree shifts from "space optimizer" to "pure compute optimizer."</strong></p>
+<p><strong>Judgment 2: Attention Score-driven scheduling value shrinks dramatically on V4.</strong> The CSA layer performs "sparse selection" at the architecture level—most KV entries are never read during attention computation. Software-level attention score statistics have limited incremental value on top of CSA. The only valuable scenario is analyzing CSA's selection patterns for prefetch decisions in PD-decoupled architecture.</p>
+<p><strong>Judgment 3: Speculative Prefetch shifts from "local page-in" to "cross-node KV transfer."</strong> V4 Flash's KV cache is too small (~2 MB); local HBM↔DRAM page-in has zero pressure. But in PD-decoupled architecture, P nodes need to transfer KV to D nodes after prefill—predicting routing and pre-transferring is the real battleground for Speculative Prefetch in the V4 era.</p>
+<p><strong>Recommended Combined Strategy (V4 Era):</strong> Strategy 3 (Prefix Tree) as the core—highest ROI optimization. Strategy 1 (LRU) degenerates to default fallback, no special investment needed. Strategy 2 (Attention Score) has research value only for CSA pattern analysis. Strategy 4 (Speculative Prefetch) is a key optimization in PD-decoupled deployments. DeepSeek's DualPath framework is essentially the combination of Strategy 3 + Strategy 4.</p>
+<h2 id="article-section-23">VI. Compound Impact of CSA+HCA on Scheduling Strategy</h2>
+<p>V4's CSA (Compressed Sparse Attention) and HCA (Heavy Compression Attention) don't just compress KV cache—they redefine the meaning of "hot vs cold" at the architecture level.</p>
+<h3 id="article-section-24">Four Generations of Attention Mechanism Comparison</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Standard MHA</th>
+<th>V3 MLA</th>
+<th>V3.2 Optimized MLA</th>
+<th>V4 Flash (CSA+HCA)</th>
+<th>V4 Pro (CSA+HCA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Per-token KV cache</td>
+<td>~320 KB</td>
+<td>~31 KB (FP8)</td>
+<td>~90 bytes (FP8)</td>
+<td>~6.3 bytes (FP8)</td>
+<td>~9 bytes (FP8)</td>
+</tr>
+</tbody>
+</table></div>
+<blockquote>
+<p><strong>Standard MHA assumption:</strong> The ~320 KB above corresponds to ~100B parameter model, 96 layers, 64 heads, 128 head_dim, FP16.
+| Per Request (4K context) | ~1.3 GB | ~121 MB | ~350 KB | ~25 KB | ~36 KB |
+| HBM Concurrent Requests (80GB minus weights) | 7–8 | 27–28 | ~10K | ~1.3M | ~900K |
+| 16-token Block Size | 5.1 KB | 496 bytes | 1.4 KB | 101 bytes | 144 bytes |
+| HBM→DRAM page-in latency/block | 0.08ms | 0.007ms | 0.02ms | 0.002ms | 0.002ms |</p>
+</blockquote>
+<p><strong>KV Cache Shrinking Cascade:</strong> Standard MHA → V3 MLA is ~10× compression (compressing latent dimensions). V3 MLA → V3.2 optimized is further ~340× compression (presumably more aggressive latent dimensions + sharing mechanisms). V3.2 → V4 Flash is another ~14× compression (CSA sparse selection + HCA block-level compression). From MHA to V4 Flash, the total compression ratio reaches <strong>~50,000×</strong>.</p>
+<h3 id="article-section-25">CSA's Additional Impact on Scheduling: Architecture-Level Hot-Cold Tiering</h3>
+<p>CSA's core mechanism is: before attention computation, it uses a learnable compression network to perform top-k selection on the KV sequence, retaining only high-information KV entries for attention. This means:</p>
+<p><strong>Most KV cache entries are never read during attention computation.</strong> Not "rarely read"—but architecturally, deterministically skipped. CSA-layer KV cache naturally splits into two tiers:</p>
+<ul>
+<li><strong>Selected entries (hot):</strong> CSA's top-k selection results, attended to in the current step</li>
+<li><strong>Unselected entries (cold):</strong> Not attended to in the current step, but future queries may select them</li>
+</ul>
+<p>This is <strong>far more aggressive</strong> than V3's approach of using LRU or attention scores for hot-cold tiering. V3's MLA has all KV entries participating in attention; hot-cold tiering is a software-level scheduling decision. V4's CSA determines at the architecture level which KV entries are read; the software only decides "where to put the unread entries."</p>
+<p><strong>Engineering Implication:</strong> On V4 Flash, CSA-layer cold KV entries can be aggressively offloaded—but in practice, no offload is needed because the entire KV cache (including cold entries) is only ~2 MB. The architecture-level hot-cold tiering is more about <strong>information value</strong>—the scheduler can leverage CSA's selection patterns to optimize prefix cache eviction: if certain KV entries haven't been selected by CSA in the past N steps, their reuse value is indeed low and they can be downgraded from the prefix tree.</p>
+<h3 id="article-section-26">HCA's Impact on Scheduling: Dense Attention Layers Cannot Be Offloaded</h3>
+<p>In contrast to CSA, HCA (Heavy Compression Attention) performs intra-block standard attention—all KV entries participate in computation. This means:</p>
+<ul>
+<li><strong>HCA-layer KV cache cannot be offloaded:</strong> All entries may be attended to; there's no CSA-style architectural skip</li>
+<li><strong>HCA-layer KV cache is "all hot":</strong> Regardless of query, all tokens in the block are read</li>
+</ul>
+<p>CSA+HCA hybrid architecture therefore creates a <strong>natural dual-layer hot-cold structure:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer Type</th>
+<th>KV Characteristic</th>
+<th>Hot-Cold Status</th>
+<th>Scheduling Strategy</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSA Layer</td>
+<td>Sparse selection; most KV not read</td>
+<td>Architecture-level hot-cold tiering</td>
+<td>Aggressively evict low-selection-rate KV</td>
+</tr>
+<tr>
+<td>HCA Layer</td>
+<td>Dense attention; all KV read</td>
+<td>All hot</td>
+<td>Always in HBM (zero pressure on V4)</td>
+</tr>
+</tbody>
+</table></div>
+<p>This dual-layer structure is V4-exclusive. V3's MLA has all homogeneous layers; hot-cold tiering relies entirely on software. V4's CSA+HCA provides hot-cold labels at the hardware level; the software scheduler only needs to optimize prefix reuse and PD-decoupled transfers on top.</p>
+<h3 id="article-section-27">Engineering Trade-off: Rethinking Block Size</h3>
+<p>V4 Flash's per-token KV cache is only ~6.3 bytes. If沿用 V3-era 16-token blocks:</p>
+<ul>
+<li>Per block size: 16 × 6.3 = <strong>101 bytes</strong></li>
+<li>Block table entry (logical address + physical address + status flags): ~16–24 bytes</li>
+<li><strong>Metadata overhead: 16–24%</strong></li>
+</ul>
+<p>This means nearly 1/4 of overhead for block management. V4 needs <strong>significantly larger block sizes:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Block Size</th>
+<th>KV Data per Block</th>
+<th>Metadata Overhead</th>
+<th>Suitable Scenario</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>16 token</td>
+<td>101 bytes</td>
+<td>~20%</td>
+<td>Not recommended</td>
+</tr>
+<tr>
+<td>64 token</td>
+<td>403 bytes</td>
+<td>~5%</td>
+<td>Fine-grained scheduling</td>
+</tr>
+<tr>
+<td>256 token</td>
+<td>1.6 KB</td>
+<td>~1.2%</td>
+<td><strong>Recommended default</strong></td>
+</tr>
+<tr>
+<td>1024 token</td>
+<td>6.5 KB</td>
+<td>~0.3%</td>
+<td>Coarse-grained prefix</td>
+</tr>
+</tbody>
+</table></div>
+<p>Recommended V4 Flash default: <strong>256-token block.</strong> Metadata overhead drops to ~1.2% while maintaining sufficient scheduling granularity.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/kv-cache-scheduling-7-percent/en-fig3-csa-hca-scheduling.png" alt="V4 CSA+HCA Scheduling Strategy Comparison" loading="lazy" decoding="async" width="2250" height="2038" srcset="/media/articles/kv-cache-scheduling-7-percent/image.locsic-0368045ec9e2d2e1-640.webp 640w, /media/articles/kv-cache-scheduling-7-percent/image.locsic-0368045ec9e2d2e1-960.webp 960w, /media/articles/kv-cache-scheduling-7-percent/image.locsic-0368045ec9e2d2e1-1440.webp 1440w, /media/articles/kv-cache-scheduling-7-percent/en-fig3-csa-hca-scheduling.png 2250w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>V4 CSA+HCA Scheduling Strategy Comparison</figcaption></figure>
+<h2 id="article-section-28">VII. Engineering Challenges</h2>
+<h3 id="article-section-29">Challenge 1: KV Cache Transfer in PD-Decoupled Architecture</h3>
+<p>In the V4 era, KV cache capacity is no longer a bottleneck, but <strong>Prefill-Decode separation architecture</strong> introduces a new scheduling dimension.</p>
+<p>PD-decoupled core flow:</p>
+<ol>
+<li>P node completes prefill, generates KV cache</li>
+<li>KV cache transfers from P node to D node</li>
+<li>D node begins decode</li>
+</ol>
+<p><strong>V4 Flash Transfer Cost:</strong></p>
+<ul>
+<li>Per-request KV cache: 3,200 tokens × 6.3 bytes = 20.2 KB</li>
+<li>100 concurrent requests: 2.02 MB</li>
+<li>PCIe Gen5 64 GB/s: transfer time 0.03ms (negligible)</li>
+<li>10G network 10 GB/s: transfer time 0.2ms (still negligible)</li>
+</ul>
+<p>This is a <strong>5,000× improvement</strong> over V3 (100 concurrent × 3,200 × 31 KB = 9.9 GB; PCIe transfer 0.15s). PD-decoupled architecture on V4 has virtually zero latency penalty.</p>
+<p><strong>But the real bottleneck is network bandwidth contention.</strong> If MoE expert parameters are simultaneously transferring between GPUs, KV cache transfer competes with expert loading for the same PCIe/NVLink bandwidth. V4 Flash's 284B total parameters are distributed across 8 GPUs; each decode step needs to load routed experts—expert loading bandwidth can be <strong>thousands of times</strong> greater than KV cache transfer.</p>
+<h3 id="article-section-30">Challenge 2: Block Merging and Compression</h3>
+<p>When a request completes, its KV cache may be released or downgraded. But if another request shares part of its prefix, the block needs <strong>splitting</strong>: shared portion retained, unique portion released.</p>
+<p>Radix Tree naturally supports this via node split/merge. On V4, the special consideration is that blocks are so small (256-token block = only 1.6 KB) that merge/split operation overhead is relatively high. It's recommended that V4's Radix Tree use <strong>larger node granularity</strong> (e.g., 512–1024 tokens) to reduce operation frequency.</p>
+<h3 id="article-section-31">Challenge 3: Cross-GPU KV Cache Distribution</h3>
+<p>During multi-GPU tensor parallelism, KV cache is scattered across different GPUs. V4 Flash's CSA+HCA layers have different distribution strategies across GPUs:</p>
+<ul>
+<li>CSA layer's top-k selection results require allreduce synchronization</li>
+<li>HCA layer's intra-block attention is computed in parts across different GPUs</li>
+<li>But KV cache is so small (per GPU possibly only ~0.25 MB) that cross-GPU synchronization overhead dominates over data transfer</li>
+</ul>
+<p>Scheduling decisions need to coordinate across multiple GPUs:</p>
+<ul>
+<li>Same request's KV cache should be on the same GPU (avoiding cross-GPU reads)</li>
+<li>Prefix-shared blocks only need one copy on one GPU</li>
+<li><strong>V4's New Challenge:</strong> CSA's top-k selection is determined by model weights, not runtime scheduling—the scheduler can only optimize prefix and PD decisions "below" CSA's choices</li>
+</ul>
+<h3 id="article-section-32">Challenge 4: Precision Loss</h3>
+<p>Offloading KV cache from HBM to DRAM/SSD itself causes no precision loss (bit-exact). V4 Flash's FP8 KV cache is already 8-bit quantized; further quantization to INT4 yields limited benefit:</p>
+<ul>
+<li>V4 Flash FP8: 6.3 bytes/token (current production state)</li>
+<li>Theoretical INT4: 3.15 bytes/token (3–5% precision loss)</li>
+<li><strong>Absolute savings:</strong> 3.15 bytes/token × 3,200 × 100 = 1 MB</li>
+</ul>
+<p>Saving 1 MB of HBM is not worth 3–5% precision loss. <strong>In the V4 era, KV cache quantization is essentially unnecessary</strong>—the cache is already too small. Tiered quantization (P0 FP8 / P3 INT4) also yields insignificant benefits, since the P3 segment's entire KV cache may be only ~1 MB.</p>
+<h2 id="article-section-33">VIII. End-to-End Case Study: 8×H100 Running V4 Flash MoE</h2>
+<p>The qualitative analysis in previous sections needs a "fully computed case" for validation. Let's walk through a concrete deployment scenario end to end.</p>
+<h3 id="article-section-34">8.1 Scenario Setup</h3>
+<p><strong>Hardware: 8×H100 80GB Server</strong></p>
+<ul>
+<li>Total HBM: 640 GB</li>
+<li>Per-GPU Bandwidth: 3.35 TB/s</li>
+<li>8-GPU Aggregate Compute (FP8): ~16 PFLOP/s</li>
+<li>PCIe Gen5: 64 GB/s</li>
+<li>DRAM: 1 TB</li>
+<li>NVMe SSD: 8 TB</li>
+</ul>
+<p><strong>Model: DeepSeek V4 Flash MoE</strong></p>
+<ul>
+<li>Total Parameters: 284B</li>
+<li>Active Parameters per Token: 13B</li>
+<li>Attention Mechanism: CSA+HCA Hybrid</li>
+<li>KV Cache per Token (FP8): <strong>~6.3 bytes</strong> (7% of V3.2 MLA)</li>
+<li>Per-Token Inference FLOP: 2 × 13B = 26 GFLOP</li>
+<li>Native Context Length: 1M tokens</li>
+</ul>
+<p><strong>Weight Deployment:</strong> 284B FP8 ≈ 284 GB, distributed across 8 H100s. Each GPU handles ~35.5 GB of weights. Active parameters 13B spread across 8 GPUs ≈ 1.6 GB/GPU (shared layers + routed experts), but the active expert weights loaded per step are larger. Conservative estimate: ~13 GB active per GPU (including MoE routing all-to-all communication buffers); remaining <strong>~67 GB/GPU available for KV cache and other buffers</strong>.</p>
+<p><strong>KV Cache Budget:</strong> 640 GB − 284 GB (weights) = <strong>356 GB</strong>. But actual KV cache needed is only ~2 MB (see below); HBM space is absolutely not a constraint.</p>
+<h3 id="article-section-35">8.2 Workload</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Type</th>
+<th>Requests</th>
+<th>Context Length</th>
+<th>Proportion</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Long Context (Agent multi-turn)</td>
+<td>20</td>
+<td>8,000 tokens</td>
+<td>20%</td>
+</tr>
+<tr>
+<td>Short Context (single-turn QA)</td>
+<td>80</td>
+<td>2,000 tokens</td>
+<td>80%</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>100</strong></td>
+<td>Average 3,200 tokens</td>
+<td></td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Shared Prefixes:</strong></p>
+<ul>
+<li>System Prompt: 1,500 tokens (shared by all 100 requests)</li>
+<li>Few-shot Examples: 500 tokens (shared within each group of 20 requests; 5 groups total)</li>
+</ul>
+<h3 id="article-section-36">8.3 Strategy A: LRU + No Prefix Sharing</h3>
+<p>Each request independently computes full prefill.</p>
+<p><strong>Prefill Computation:</strong></p>
+<ul>
+<li>Total prefill tokens: 20 × 8,000 + 80 × 2,000 = <strong>320,000 tokens</strong></li>
+<li>Per-token prefill FLOP: 2 × 13B = 26 GFLOP</li>
+<li>Total prefill FLOP: 320,000 × 26 GFLOP = <strong>8.32 PFLOP</strong></li>
+<li>At 16 PFLOP/s aggregate compute: 8.32 / 16 = <strong>0.52s</strong> (theoretical)</li>
+<li>Actual with MoE expert loading overhead (284B total params distributed across GPUs; each step loads routed experts): approximately <strong>0.7–0.9s</strong></li>
+</ul>
+<p><strong>KV Cache Footprint:</strong></p>
+<ul>
+<li>Per-token FP8: 6.3 bytes</li>
+<li>Per request (average 3,200 tokens): 3,200 × 6.3 = <strong>20.2 KB</strong></li>
+<li>100 requests total: 100 × 20.2 KB = <strong>2.02 MB</strong></li>
+</ul>
+<p>KV cache occupies only <strong>0.0006%</strong> of the 356 GB budget. V4 Flash's KV cache is virtually nonexistent on 8×H100. <strong>The bottleneck is entirely prefill computation and MoE expert loading bandwidth.</strong></p>
+<p><strong>Effective Batch Size:</strong> 100 requests can all run in parallel during decode; batch size = 100. In fact, since KV cache barely consumes space, the actual batch size ceiling depends on how many active weight copies can fit in HBM—theoretically supporting thousands of concurrent requests.</p>
+<h3 id="article-section-37">8.4 Strategy C: Prefix Tree + Reference Counting</h3>
+<p>Using Radix Tree to manage shared prefixes.</p>
+<p><strong>Prefill Compute Saved by Prefix Reuse:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Shared Prefix</th>
+<th>Token Count</th>
+<th>Reuse Count</th>
+<th>Prefill Tokens Saved</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>System Prompt (global)</td>
+<td>1,500</td>
+<td>99 (first request computes; rest reuse)</td>
+<td>148,500</td>
+</tr>
+<tr>
+<td>Few-shot (5 groups × 20 requests)</td>
+<td>500</td>
+<td>19×5 = 95 (first per group computes; other 19 reuse)</td>
+<td>47,500</td>
+</tr>
+<tr>
+<td><strong>Total Saved</strong></td>
+<td>—</td>
+<td>—</td>
+<td><strong>196,000 tokens</strong></td>
+</tr>
+</tbody>
+</table></div>
+<ul>
+<li>Actual prefill tokens needed: 320,000 − 196,000 = <strong>124,000 tokens</strong></li>
+<li>Prefill FLOP: 124,000 × 26 GFLOP = <strong>3.22 PFLOP</strong></li>
+<li>Prefill time: 3.22 / 16 ≈ <strong>0.20s</strong> (61% shorter than Strategy A's 0.52s)</li>
+<li>Actual with MoE overhead: approximately <strong>0.3–0.4s</strong></li>
+</ul>
+<p><strong>TTFT (Time to First Token) Comparison:</strong></p>
+<ul>
+<li>Strategy A: New request waits for full prefill. 2K context TTFT ≈ 2,000 × 26 GFLOP / (16 PFLOP/s / 100) ≈ 3.25ms (100-way parallel). But actual TTFT ~<strong>30–60ms</strong> due to intra-batch contention for MoE expert loading bandwidth.</li>
+<li>Strategy C: 80% of system prompt + few-shot can be read directly from cache; actual prefill only computes the user-unique portion (~500 tokens for short requests). TTFT drops to <strong>10–20ms</strong>, <strong>a 60–70% reduction</strong>.</li>
+</ul>
+<p><strong>Prefix Cache Storage Cost:</strong></p>
+<ul>
+<li>System Prompt KV cache: 1,500 × 6.3 bytes = <strong>9.5 KB</strong></li>
+<li>5 groups Few-shot KV cache: 5 × 500 × 6.3 bytes = <strong>15.8 KB</strong></li>
+<li>Total: <strong>25.3 KB</strong></li>
+<li>HBM occupied: negligible</li>
+</ul>
+<h3 id="article-section-38">8.5 Economics: $/Mtoken</h3>
+<p>Estimated using 8×H100 server hourly rental cost (cloud market price approximately <strong>$12/hr/GPU</strong>; 8 GPUs = <strong>$96/hr</strong>):</p>
+<p><strong>Decode Cost (same for both strategies):</strong></p>
+<ul>
+<li>13B active parameters; per-token decode FLOP ≈ 2 × 13B = 26 GFLOP</li>
+<li>Batch size 100; each step generates 100 tokens</li>
+<li>Per-step decode time: 26 GFLOP × 100 / 16 PFLOP/s = 0.16ms (theoretical)</li>
+<li>Actual decode speed (including MoE expert loading, CSA selection overhead): approximately <strong>50–70 tokens/s/request</strong> (note: the ~200 tok/s from Article 1 is the decode-only theoretical value; 50–70 here is the end-to-end value including prefill contention + MoE all-to-all + actual scheduling; the 3–4× gap comes from production system non-ideal factors)</li>
+<li>100 concurrent × 60 tokens/s = 6,000 tokens/s aggregate throughput</li>
+<li>Hourly generation: 6,000 × 3,600 = 21.6M tokens</li>
+<li>Decode cost: $96 / 21.6M = <strong>$4.4/Mtoken</strong></li>
+</ul>
+<p><strong>Prefill Cost (main difference between strategies):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Strategy A (No Sharing)</th>
+<th>Strategy C (Prefix Tree)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill tokens per request</td>
+<td>Full (average 3,200)</td>
+<td>Deduplicated (average 1,615)</td>
+</tr>
+<tr>
+<td>Prefill request rounds per hour</td>
+<td>~3,600s / (0.8s + decode_time) ≈ 2,500 rounds</td>
+<td>~3,600s / (0.45s + decode_time) ≈ 3,800 rounds</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Combined $/Mtoken:</strong></p>
+<ul>
+<li>Strategy A: approximately <strong>$6–7/Mtoken</strong> (prefill + decode mixed)</li>
+<li>Strategy C: approximately <strong>$4.5–5.5/Mtoken</strong></li>
+<li>Difference of approximately <strong>20–25%</strong>—Prefix sharing ROI remains significant. This estimate is conservative, not accounting for indirect decode-side benefits from tighter batch scheduling after prefix hits</li>
+</ul>
+<p><strong>Benchmarking against V4 Flash official pricing:</strong> ¥2/Mtoken (approximately $0.28/Mtoken). Our 8×H100 deployment cost is far higher than the official price—indicating that DeepSeek achieves significantly lower unit costs than an H100 cluster through Ascend 950PR hardware cost advantages (unit price approximately 1/3.6 of H200) + larger cluster scale + more aggressive PD separation. H100 deployment of V4 Flash is not competitive—but the case study reveals the cost structure.</p>
+<h3 id="article-section-39">8.6 Case Summary</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th>Strategy A (LRU)</th>
+<th>Strategy C (Prefix Tree)</th>
+<th>Difference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Prefill tokens</td>
+<td>320K</td>
+<td>124K</td>
+<td>−61%</td>
+</tr>
+<tr>
+<td>TTFT (short request)</td>
+<td>30–60ms</td>
+<td>10–20ms</td>
+<td>−60~70%</td>
+</tr>
+<tr>
+<td>Effective Batch Size</td>
+<td>100 (scalable to thousands)</td>
+<td>100 (scalable to thousands)</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>KV Cache Footprint</td>
+<td><strong>2.0 MB</strong></td>
+<td><strong>2.0 MB</strong> + 25 KB tree</td>
+<td><strong>Negligible</strong></td>
+</tr>
+<tr>
+<td>Combined $/Mtoken</td>
+<td>$6–7</td>
+<td>$4.5–5.5</td>
+<td>−20~25%</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Core Finding: V4 Flash's KV cache is so small it is no longer a bottleneck in any sense—100 concurrent requests use only 2 MB, not even a rounding error against HBM. The real battlefield has shifted to three places:</strong></p>
+<ol>
+<li><strong>Prefill compute savings:</strong> Prefix sharing is the highest-ROI optimization. Every prefill saved equals 26 GFLOP/token saved. KV cache is free to store, but prefill computation hasn't gotten a cent cheaper.</li>
+<li><strong>MoE expert loading bandwidth:</strong> 284B total parameters distributed across 8 GPUs; each decode step needs to load routed experts. This is the primary source of V4 Flash inference latency.</li>
+<li><strong>PCIe bandwidth in PD-decoupled architecture:</strong> Expert parameter transfer between P nodes and D nodes (not KV cache transfer—the latter is negligible)</li>
+</ol>
+<p>This is consistent with the DualPath paper's conclusion—at 98.7% hit rate, the inference bottleneck has shifted from "compute" to "storage I/O bandwidth." On V4 Flash, it has further shifted to "MoE expert loading bandwidth."</p>
+<h2 id="article-section-40">IX. Design Decision Matrix</h2>
+<p>Summarizing the above analysis into a V4-era design decision framework:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Design Dimension</th>
+<th>Option A</th>
+<th>Option B</th>
+<th>Option C</th>
+<th>V4 Recommended</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Block Size</td>
+<td>64 token</td>
+<td>256 token</td>
+<td>1024 token</td>
+<td><strong>B</strong> (256-token; balances granularity and metadata overhead)</td>
+</tr>
+<tr>
+<td>Hot-Cold Determination</td>
+<td>LRU + sink exemption</td>
+<td>CSA pattern analysis</td>
+<td>Hybrid</td>
+<td><strong>B/C</strong> (leverages CSA architectural info)</td>
+</tr>
+<tr>
+<td>Prefix Management</td>
+<td>Radix Tree + ref counting</td>
+<td>Hash table + manual annotation</td>
+<td>None (no reuse)</td>
+<td><strong>A</strong> (core optimization method)</td>
+</tr>
+<tr>
+<td>Quantization Strategy</td>
+<td>All FP8</td>
+<td>Tiered quantization</td>
+<td>INT4</td>
+<td><strong>A</strong> (tiered quantization benefit negligible on V4)</td>
+</tr>
+<tr>
+<td>SSD Cache</td>
+<td>Cross-session persistence</td>
+<td>Current session only</td>
+<td>None</td>
+<td>B/C (KV too small; SSD mainly stores prefix mapping tables)</td>
+</tr>
+<tr>
+<td>Prefetch Strategy</td>
+<td>None</td>
+<td>CSA pattern prediction</td>
+<td>PD-decoupled pre-transfer</td>
+<td><strong>C</strong> (highest value in PD-decoupled)</td>
+</tr>
+<tr>
+<td>Concurrency Scale</td>
+<td>~100 requests</td>
+<td>~1,000 requests</td>
+<td>~10,000 requests</td>
+<td><strong>B/C</strong> (KV not limiting; MoE bandwidth limiting)</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-41">X. Open Questions</h2>
+<ol>
+<li>
+<p><strong>Predictability of CSA Selection Patterns:</strong> CSA's top-k selection is determined by model weights and is deterministic for given inputs. If we could offline-analyze CSA's selection patterns (which KV entries are high-frequency selected), it could guide prefix cache eviction strategy. But this requires instrumentation deep into model internals, which current inference frameworks (vLLM, SGLang) don't support.</p>
+</li>
+<li>
+<p><strong>Joint MoE × KV Cache Scheduling:</strong> In V4 Flash, each decode step activates 13B parameters (routed experts). The activated experts' parameters and corresponding layers' KV cache are "simultaneously hot"—the two could be jointly scheduled. But on V4, KV cache is so small that joint scheduling's value mainly lies in <strong>bandwidth allocation between expert parameter preloading and KV cache reads</strong>.</p>
+</li>
+<li>
+<p><strong>Optimal Routing in PD-Decoupled Architecture:</strong> After P node completes prefill, it needs to transfer KV cache to D node. V4 Flash's KV cache is tiny (20 KB/request); the transfer itself is not the issue. But choosing which D node—considering D node's MoE expert distribution and current load—is a meaningful scheduling problem.</p>
+</li>
+<li>
+<p><strong>New Bottlenecks at Ultra-Long Context (1M tokens):</strong> Although V4 Flash's KV cache is only 6.3 bytes/token, at 1M tokens the total KV cache = 6.3 MB—still not large. The real challenge is CSA's selection precision degradation at 1M length, and HCA's inter-block summary information loss at ultra-long sequences. This is an architecture-level problem, not something scheduling can solve.</p>
+</li>
+</ol>
+<h2 id="article-section-42">XI. KV Cache Delta Encoding: An Orthogonal Optimization Above CSA+HCA</h2>
+<p>The most worth-elaborating technical direction among the open questions is <strong>KV cache delta encoding</strong>. If feasible, it could further compress KV cache on top of CSA+HCA.</p>
+<p>But first, an honest acknowledgment of a V4-era awkwardness: <strong>CSA+HCA has already compressed KV cache to extremely low levels; delta encoding's marginal benefit may be diminishing.</strong></p>
+<h3 id="article-section-43">11.1 The Problem</h3>
+<p>All current KV cache management strategies—whether LRU, Attention Score, or Prefix Tree—are built on the same assumption: <strong>each token's KV vector is independent, complete, and incompressible</strong>. Quantization schemes (FP8→INT4→TurboQuant's polar compression) compromise on precision but don't change the "store independently per-token" paradigm.</p>
+<p>CSA+HCA changed part of this paradigm—CSA does sparse selection at the architecture level, HCA does block-level compression. But the selected retained KV entries are still stored as independent, complete vectors. Delta encoding targets exactly this part.</p>
+<h3 id="article-section-44">11.2 Technical Principle: Inter-Frame Prediction Analogy</h3>
+<p>Video compression has a mature paradigm—<strong>Inter-frame Prediction</strong>:</p>
+<ul>
+<li><strong>I-frame (keyframe):</strong> Stored completely</li>
+<li><strong>P-frame (predictive frame):</strong> Only stores motion vectors + residuals relative to the previous frame</li>
+<li><strong>B-frame (bidirectional predictive frame):</strong> Interpolates using both preceding and following frames</li>
+</ul>
+<p>In natural language sequences, <strong>semantically contiguous token segments</strong> (e.g., consecutive words in a sentence, consecutive lines in code) typically have highly similar KV vectors. If we treat each token's complete KV as an "I-frame," then:</p>
+<ul>
+<li><strong>KV Delta:</strong> Store only ΔKV_t = KV_t − KV_{t-1} (residual)</li>
+<li><strong>KV P-Frame:</strong> For semantically contiguous segments, store only one "keyframe" + increments for subsequent tokens</li>
+<li><strong>KV B-Frame:</strong> For middle segments, interpolate using surrounding keyframes</li>
+</ul>
+<h3 id="article-section-45">11.3 Theoretical Benefit Estimation (Based on V4 Flash)</h3>
+<p>Under V4 Flash CSA+HCA FP8, per-token KV cache is approximately 6.3 bytes. If delta encoding can compress contiguous segment increments to 1/4 of original size (analogous to H.264 P-frame compression ratio):</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Storage Mode</th>
+<th>Per-Token Size</th>
+<th>Per Request (4K context)</th>
+<th>Compression Ratio (vs CSA+HCA)</th>
+<th>Compression Ratio (vs Standard MHA)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CSA+HCA original (I-frame)</td>
+<td>6.3 bytes</td>
+<td>25 KB</td>
+<td>1×</td>
+<td>~50,000×</td>
+</tr>
+<tr>
+<td>CSA+HCA + Delta (I+P mixed, 1:10)</td>
+<td>~1.2 bytes avg</td>
+<td>4.8 KB</td>
+<td><strong>5.25×</strong></td>
+<td>~262,000×</td>
+</tr>
+<tr>
+<td>CSA+HCA + Extreme Delta (+ B-frame interpolation)</td>
+<td>~0.5 bytes avg</td>
+<td>2.0 KB</td>
+<td><strong>12.6×</strong></td>
+<td>~630,000×</td>
+</tr>
+</tbody>
+</table></div>
+<p>Comparison with current mainstream compression schemes on V4 Flash:</p>
+<ul>
+<li>CSA+HCA itself (vs standard MHA): ~50,000× compression</li>
+<li>INT4 quantization (vs FP8): 2× compression (3–5% precision loss)</li>
+<li>TurboQuant (Google, 2026-03): 6× compression (zero precision loss)</li>
+<li><strong>Delta encoding (theoretical, stacked on CSA+HCA): additional 5–13× compression</strong></li>
+</ul>
+<h3 id="article-section-46">11.4 Diminishing Marginal Returns Assessment</h3>
+<p>Here we must make an honest judgment.</p>
+<p>In the V3 era (MLA FP8 ~31 KB/token), delta encoding's theoretical benefit was 6–12× compression—from 31 KB to 2.5–5 KB. Absolute savings of 26–28 KB/token; for 100 concurrent requests, 8–9 GB of HBM. Significant.</p>
+<p>In the V4 Flash era (CSA+HCA FP8 ~6.3 bytes/token), delta encoding's theoretical benefit is similarly 5–13× compression—from 6.3 bytes to 0.5–1.2 bytes. But absolute savings are only 5–6 bytes/token; for 100 concurrent requests, only 1.6–1.9 MB. <strong>Saving 1.6 MB on 640 GB of HBM is essentially zero.</strong></p>
+<p><strong>Delta encoding's value on V4 lies not in saving storage space, but potentially in:</strong></p>
+<ol>
+<li><strong>Reducing KV cache transfer volume in PD-decoupled architecture:</strong> While V4 Flash's KV cache is already small (2 MB/100 requests), at very large scale (10,000+ concurrent × long context), PD-decoupled network bandwidth may still become a bottleneck. Delta encoding could reduce transfer volume by another order of magnitude.</li>
+<li><strong>Reducing HBM bandwidth contention:</strong> While KV cache footprint is small, each decode step reads the entire KV. V4 Flash: 3,200 tokens × 6.3 bytes = 20 KB/request/step; 100 concurrent = 2 MB/step. After delta encoding: ~0.4 MB/step—reducing HBM bandwidth usage, freeing bandwidth for MoE expert loading.</li>
+<li><strong>Ultra-long context scenarios:</strong> 1M tokens × 6.3 bytes = 6.3 MB/request. 100 × 1M-context requests = 630 MB—starting to matter. Delta encoding could reduce this to ~120 MB, saving 510 MB HBM. In extreme long-context scenarios, delta encoding still has value.</li>
+</ol>
+<h3 id="article-section-47">11.5 Current Research State</h3>
+<p>As of mid-2026, delta encoding applied to standard Transformer KV cache remains in early exploration, but adjacent fields offer important clues:</p>
+<p><strong>Clue 1: SJTU dLLM-Cache (2025)</strong>
+Shanghai Jiao Tong University's EPIC Lab proposed dLLM-Cache for diffusion-based language models (dLLMs), with a highly similar core idea—<strong>identify features that change minimally between adjacent denoising steps and only update the parts that change significantly</strong>. Measured on LLaDA, Dream, and similar models: up to <strong>9.1× inference speedup</strong> with zero precision loss. This proves that "inter-step KV redundancy" is exploitable in non-autoregressive models.</p>
+<p><strong>Clue 2: Mamba/RWKV's Implicit Delta</strong>
+State space models (Mamba, RWKV) naturally use recurrent state updates—implicitly storing only "deltas." TTT-Linear (Stanford, 2024) defines the hidden state itself as a learnable model, essentially an extreme form of delta compression. These architectures prove that "not storing complete historical KV, only compressed state" is feasible in principle.</p>
+<p><strong>Clue 3: Attention Score Sparsity Research</strong>
+H2O, PyramidKV, and related works show that in long contexts, attention scores are highly concentrated on a small number of tokens—95%+ of KV vectors contribute below the noise threshold to final attention output. This indirectly proves that a large number of KV vectors are "compressible redundancy." <strong>CSA leverages this at the architecture level—its top-k selection is essentially H2O's idea固化 solidified into model weights.</strong></p>
+<p><strong>Clue 4: FlashMemory-DeepSeek-V4 Paper (2026)</strong>
+DeepSeek published the FlashMemory paper alongside V4, describing the production KV cache management framework. The paper confirms CSA+HCA's KV cache compression ratios and presents end-to-end latency data on Ascend 950PR hardware. This is the public literature closest to V4 production data.</p>
+<p><strong>Gap:</strong> Applying delta encoding directly to standard Transformer's autoregressive KV cache, on top of CSA+HCA architecture—there is currently no published scheme. This is a clear research gap, but its commercial value at conventional context lengths (&lt;32K) may be limited.</p>
+<h3 id="article-section-48">11.6 If Feasible, What It Means (V4 Perspective)</h3>
+<p><strong>Impact on Inference Economics:</strong></p>
+<p>Using V4 Flash as example (8×H100 deployment, 100 concurrent, average 3,200 tokens):</p>
+<ul>
+<li>Current CSA+HCA FP8 KV cache: ~2 MB (negligible)</li>
+<li>After delta encoding (assuming 5× compression): ~0.4 MB (even more negligible)</li>
+<li>The 1.6 MB of HBM saved has no practical significance</li>
+</ul>
+<p>But in 1M ultra-long context scenarios:</p>
+<ul>
+<li>Current CSA+HCA FP8 KV cache (100 concurrent × 1M tokens): 630 MB</li>
+<li>After delta encoding: ~126 MB</li>
+<li>The 504 MB saved <strong>is meaningful</strong>—frees up HBM for MoE experts</li>
+</ul>
+<p><strong>Impact on Architecture Evolution:</strong></p>
+<p>If delta encoding can achieve 5–13× compression on top of CSA+HCA, then 1M-token ultra-long context KV cache cost drops from ~6 MB/request to ~0.5–1.2 MB/request. This significantly reduces the <strong>bandwidth cost</strong> (not storage cost) of ultra-long context inference—less KV data to read per decode step, alleviating HBM bandwidth contention.</p>
+<p><strong>Impact on Scheduling Strategy:</strong></p>
+<p>Delta encoding changes the hot-cold tiering framework. When KV cache is encoded as "I-frame + P-frame sequence":</p>
+<ul>
+<li>I-frames are naturally P0 (must be resident in HBM)</li>
+<li>P-frames are naturally P2/P3 (tiny footprint, negligible transfer cost)</li>
+<li>PD-decoupled KV transfer volume further reduced</li>
+</ul>
+<p>But on V4 Flash, this improvement's absolute value is too small to be perceptible in conventional scenarios.</p>
+<p><strong>Original Judgment:</strong></p>
+<blockquote>
+<p>Delta encoding was an underappreciated direction in the V3 era; in the V4 era, it faces the awkwardness of diminishing marginal returns.</p>
+<p>CSA+HCA has already done aggressive KV compression at the architecture level—sparse selection + block-level compression + conditional memory. Delta encoding compresses further on top of an already tiny base; absolute gains are limited. But delta encoding and CSA+HCA are <strong>orthogonal</strong>—they act on different dimensions (CSA on "which KV is read"; delta encoding on "how read KV is encoded"). In ultra-long context (&gt;128K) scenarios, the value of orthogonal stacking still exists.</p>
+<p>A direction more worth watching is <strong>offline analysis of CSA selection patterns</strong>—if CSA's top-k selection patterns under different inputs can be modeled, it would be possible to predict which KV entries will be selected without running the model. This has more engineering value than delta encoding, because it directly informs prefix cache eviction strategy and PD-decoupled routing decisions.</p>
+<p>Delta encoding is not the silver bullet for the V4 era. The real V4-era battleground is MoE expert loading bandwidth, PD-decoupled routing optimization, and maximizing prefill compute reuse.</p>
+</blockquote>
+<blockquote>
+<p><strong>Follow-up validation (2026-08-11):</strong> The "after compressing to 7%" question discussed in this article received a hardware-layer answer at FMS 2026 — NVIDIA's ICMSP turns SSD into a formal memory node for KV Cache, with CXL memory pools and GPU-Direct SSD enabling tiered management. See <a href="/thinking/fms-2026-storage-hierarchy/" rel="noopener noreferrer">"FMS 2026: The Storage Hierarchy Is Growing a New Layer"</a>.</p>
+</blockquote>
+<h2 id="article-section-49">References</h2>
+<ul>
+<li>DeepSeek V4 Technical Report (2026-04) — V4 Flash (284B/13B) and V4 Pro (1.6T/49B) architecture, CSA+HCA hybrid attention, KV Cache reduced to 7%/10% of V3.2</li>
+<li>FlashMemory-DeepSeek-V4 Paper (2026) — V4 production KV cache management framework, CSA+HCA end-to-end latency data</li>
+<li>Liu et al. "Lost in the Middle: How Language Models Use Long Contexts" (attention sink phenomenon)</li>
+<li>vLLM / PagedAttention Paper (Kwon et al., 2023) — Block-level virtual memory management, memory utilization ~60%→95%+</li>
+<li>SGLang / RadixAttention Paper (Zheng et al., 2023) — Prefix tree reuse, cache hit rate improvement 3–5×</li>
+<li>DeepSeek V3 Technical Report (2024) — MLA design, 671B MoE / 37B activation, FP8 (historical baseline)</li>
+<li>DeepSeek DualPath Paper (2026-02) — 660B production model, KV-Cache hit rate 98.7%, throughput improvement 1.87×/1.96× (V4 production validation)</li>
+<li>TurboQuant (Google, 2026-03) — Polar quantization + JL transform, 6× compression zero loss</li>
+<li>dLLM-Cache (SJTU EPIC Lab, 2025) — Diffusion language model KV cache reuse, 9.1× speedup</li>
+<li>TTT-Linear (Stanford, 2024) — Learnable hidden state, linear-complexity long context</li>
+<li>H2O, PyramidKV — Attention Score sparsity, KV pruning</li>
+<li>FlashAttention (Dao et al.) — Source of KV continuity constraints</li>
+<li>Jie Tang et al. LLM Memory Survey (2026-08) — Architecture-level memory classification framework</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/kv-cache-scheduling-7-percent/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/kv-cache-scheduling-7-percent/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;KV Cache Scheduling Engineering: After Compressing to 7%&quot;, Locsic, 2026-08-08, https://locsic.com/thinking/kv-cache-scheduling-7-percent/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;KV Cache Scheduling Engineering: After Compressing to 7%&quot;, Locsic, 2026-08-08, https://locsic.com/thinking/kv-cache-scheduling-7-percent/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/deepinfer-architecture-performance-economics-production/">
+                <span class="related-card-meta"><time datetime="2026-10-23">2026-10-23</time><span>90 min read</span></span>
+                <strong>DeepInfer Deep Dive: How DeepSeek Designs Model, Cache, and Scheduling into a Token Factory</strong>
+                <em>From DeepSeek&#039;s open-source code and technical report: how CED, CSA2, SWA bounded replay, Wide-EP, DSpark, and async scheduling fit together; what the performance and inference-economics claims hold; and the extension interfaces, validation gates, and selection advice for production.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/inference-pricing-physics-floor/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>38 min read</span></span>
+                <strong>Inference Pricing Teardown: The Physical Cost of a Token</strong>
+                <em>Reverse-engineering inference pricing from V4 Flash/Pro dual-model pricing, 70%/83% margin cross-validation. FMS 2026 data added — memory at 50% of system value.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 min read</span></span>
+                <strong>The Tyranny of Memory: How KV Cache Is Reshaping Every Layer of AI Inference</strong>
+                <em>In the 1M-context era, KV Cache is the defining bottleneck of inference cost.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/memory-architecture-efficiency-limit/">
+                <span class="related-card-meta"><time datetime="2026-08-08">2026-08-08</time><span>50 min read</span></span>
+                <strong>The Efficiency Limit of Model Memory: From MLA to CSA+HCA</strong>
+                <em>First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/harness-self-evolution/"><span>Newer</span><strong>Can a Harness Evolve Itself?</strong></a><a href="/thinking/memory-architecture-efficiency-limit/"><span>Older</span><strong>The Efficiency Limit of Model Memory: From MLA to CSA+HCA</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI推理</span><span class="tag">KV Cache</span><span class="tag">DeepSeek</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>KV Cache Hot-Cold Scheduling: When V4 Compresses Cache to 7%, How Does the Scheduling Problem Change?</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Introduction: One Table Shows What V4 Changed</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>I. Problem Redefinition</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>II. What Determines Hot vs Cold? Attention&#039;s Access Patterns</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Finding 1: Attention Sink</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Finding 2: Prefix Sharing</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>Finding 3: Semantic Importance Fluctuation</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Hot-Cold Tiering Model (V4 Perspective)</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>III. Design Space of Existing Systems</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>vLLM PagedAttention: Virtual Memory Model</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>SGLang RadixAttention: Prefix Tree Reuse</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>DeepSeek&#039;s Practice: Three-Tier Storage + Prefix Caching (V4 Production Environment)</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>IV. Scheduling Strategy Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Problem Formalization</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Strategy 1: Tiered LRU + Attention Sink Exemption</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Strategy 2: Attention Score-Driven Prefetch</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Strategy 3: Prefix Tree + Reference Counting</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Strategy 4: Speculative Prefetch</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>V. Strategy Comparison Benchmarks: What the Data Tells Us</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>5.1 Public Data Points</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>5.2 Four-Strategy Horizontal Comparison (V4 Perspective)</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5.3 Key Judgments</span></a><a class="detail-toc-link depth-h2" href="#article-section-23" data-detail-toc-link="article-section-23"><span>VI. Compound Impact of CSA+HCA on Scheduling Strategy</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Four Generations of Attention Mechanism Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>CSA&#039;s Additional Impact on Scheduling: Architecture-Level Hot-Cold Tiering</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>HCA&#039;s Impact on Scheduling: Dense Attention Layers Cannot Be Offloaded</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Engineering Trade-off: Rethinking Block Size</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>VII. Engineering Challenges</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>Challenge 1: KV Cache Transfer in PD-Decoupled Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Challenge 2: Block Merging and Compression</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Challenge 3: Cross-GPU KV Cache Distribution</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>Challenge 4: Precision Loss</span></a><a class="detail-toc-link depth-h2" href="#article-section-33" data-detail-toc-link="article-section-33"><span>VIII. End-to-End Case Study: 8×H100 Running V4 Flash MoE</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>8.1 Scenario Setup</span></a><a class="detail-toc-link depth-h3" href="#article-section-35" data-detail-toc-link="article-section-35"><span>8.2 Workload</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>8.3 Strategy A: LRU + No Prefix Sharing</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>8.4 Strategy C: Prefix Tree + Reference Counting</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>8.5 Economics: $/Mtoken</span></a><a class="detail-toc-link depth-h3" href="#article-section-39" data-detail-toc-link="article-section-39"><span>8.6 Case Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-40" data-detail-toc-link="article-section-40"><span>IX. Design Decision Matrix</span></a><a class="detail-toc-link depth-h2" href="#article-section-41" data-detail-toc-link="article-section-41"><span>X. Open Questions</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>XI. KV Cache Delta Encoding: An Orthogonal Optimization Above CSA+HCA</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>11.1 The Problem</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>11.2 Technical Principle: Inter-Frame Prediction Analogy</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>11.3 Theoretical Benefit Estimation (Based on V4 Flash)</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>11.4 Diminishing Marginal Returns Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>11.5 Current Research State</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>11.6 If Feasible, What It Means (V4 Perspective)</span></a><a class="detail-toc-link depth-h2" href="#article-section-49" data-detail-toc-link="article-section-49"><span>References</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-11</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

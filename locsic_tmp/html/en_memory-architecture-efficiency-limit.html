@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>The Efficiency Limit of Model Memory: From MLA to CSA+HCA — Locsic</title>
+  <meta name="description" content="First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production." />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="The Efficiency Limit of Model Memory: From MLA to CSA+HCA — Locsic" />
+  <meta property="og:description" content="First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production." />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/memory-architecture-efficiency-limit/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/memory-architecture-efficiency-limit/fig2-memory-maturity.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="inference" />
+  <meta property="article:tag" content="KV cache" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="The Efficiency Limit of Model Memory: From MLA to CSA+HCA — Locsic" />
+  <meta name="twitter:description" content="First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production." />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/memory-architecture-efficiency-limit/fig2-memory-maturity.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/memory-architecture-efficiency-limit/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/memory-architecture-efficiency-limit/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/memory-architecture-efficiency-limit/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/memory-architecture-efficiency-limit/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/memory-architecture-efficiency-limit/"},"headline":"The Efficiency Limit of Model Memory: From MLA to CSA+HCA","description":"First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production.","image":["https://locsic.com/media/articles/memory-architecture-efficiency-limit/fig2-memory-maturity.png"],"inLanguage":"en","keywords":"AI, infrastructure, DeepSeek, inference, KV cache, AI Infrastructure Rebuild, Supernode, Rubin, UnifiedBus, CPO, Networking, Datacenter","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["https://arxiv.org/abs/2607.25380","http://kimi.com/blog/kimi-k3"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/memory-architecture-efficiency-limit/","datePublished":"2026-08-08T09:00:26.596Z","dateModified":"2026-08-08T10:15:27.260Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"The Efficiency Limit of Model Memory: From MLA to CSA+HCA","item":"https://locsic.com/thinking/memory-architecture-efficiency-limit/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/memory-architecture-efficiency-limit/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/memory-architecture-efficiency-limit/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/memory-architecture-efficiency-limit/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">The Efficiency Limit of Model Memory: From MLA to CSA+HCA</h1>
+        <p class="detail-summary js-detail-summary">First understand Tang et al. three-axis taxonomy, then test against production reality. V4 abandons MLA, KDA and Gated DeltaNet reach production.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-08</span><span>Thinking</span><span>50 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="a415ffca8663191376a99af46f92393065a763dfb0a94648c3d008c9b76a2056"><h2 id="article-section-1">The Evolution of LLM Memory Architecture: What V4's Choices Reveal About the Next Decade of Model Memory</h2>
+<blockquote>
+<p><strong>The Economics of Inference Trilogy</strong> · DeepSeek V4 Flash output costs ¥2/M tokens, Claude Sonnet 5 output costs ¥107/M. The 53× gap is not a subsidy—it's physics. This series traces from pricing back to architectural choices to engineering scheduling, dissecting what actually determines the physical cost of a token.</p>
+</blockquote>
+<p>The DeepSeek V4 technical report (55 pages) discloses two key choices along the "memory" dimension:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Memory-Related Metric</th>
+<th>V4-Flash</th>
+<th>V4-Pro</th>
+<th>V3.2 (Previous Gen)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Activated Parameters (MoE sparse activation)</td>
+<td>13B</td>
+<td>49B</td>
+<td>37B</td>
+</tr>
+<tr>
+<td>Attention Mechanism</td>
+<td>CSA + HCA hybrid</td>
+<td>CSA + HCA hybrid</td>
+<td>MLA</td>
+</tr>
+<tr>
+<td>FLOPs per Token</td>
+<td><strong>10%</strong> of V3.2</td>
+<td><strong>27%</strong> of V3.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>KV Cache Size</td>
+<td><strong>7%</strong> of V3.2</td>
+<td><strong>10%</strong> of V3.2</td>
+<td>100%</td>
+</tr>
+<tr>
+<td>Context Window</td>
+<td>1M</td>
+<td>1M</td>
+<td>128K</td>
+</tr>
+</tbody>
+</table></div>
+<p>These numbers are not isolated engineering metrics—they are the physical expression of "how a model remembers." <strong>V4's two models made very different choices along the memory architecture evolution curve, and their pricing (Flash ¥2/M, Pro ¥6/M) precisely tracks the physical cost of those choices.</strong></p>
+<p>The methodology of this article: <strong>first, accurately understand</strong> the three-axis classification framework and main conclusions proposed by Zhoubian, Zhang, Kharlamov &amp; Tang in <em>Memory for Large Language Models</em> (arXiv:2607.25380, submitted 2026-07-28, 20 pages, 4 figures), <strong>then test the framework's predictive power against real-world production data</strong>—V4 abandoning MLA for CSA+HCA, Kimi K3's KDA in production deployment, Qwen3-Next's Gated DeltaNet in production deployment. The goal is not to apply a taxonomy mechanically, but to see where the paper's theoretical framework aligns with and where it is surpassed by the production realities of late 2026.</p>
+<h2 id="article-section-2">I. The Paper's Framework: Three-Axis Classification and Main Conclusions</h2>
+<h3 id="article-section-3">1.1 A Faithful Reading of the Three-Axis Coordinate System</h3>
+<p>The core contribution of Zhoubian, Zhang, Kharlamov &amp; Tang (2026) in <em>Memory for Large Language Models</em> is the establishment of a comparable three-axis coordinate system within the chaotic "memory" literature, along with a formalization of four core memory operation mechanisms—write, route, state transition, and merge granularity.</p>
+<p><strong>The three axes:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>Values</th>
+<th>Question Addressed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Representation</td>
+<td>Implicit vs. Explicit</td>
+<td>What is stored? Is there an independent read/write interface?</td>
+</tr>
+<tr>
+<td>Update Dynamics</td>
+<td>Offline vs. Online</td>
+<td>When is it updated? During training or inference?</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td>Short-term vs. Long-term</td>
+<td>How long can information influence? Single inference or cross-session?</td>
+</tr>
+</tbody>
+</table></div>
+<p>The paper further analyzes hybrid memory architectures (designs spanning multiple cells), system-level efficiency trade-offs (computational/storage costs of different memory types), and multi-dimensional evaluation methods. The paper's implicit judgment is that current mainstream LLMs cluster in the "implicit / offline / short-term" cell, but the evolutionary trend points toward migration to "explicit / online / long-term"—the paper outlines multiple possible migration paths.</p>
+<h3 id="article-section-4">1.2 Testing the Framework with Production Data</h3>
+<p><strong>V4's position in the framework:</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Axis</th>
+<th>V4 Flash/Pro Position</th>
+<th>Explanation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Representation</td>
+<td><strong>Implicit</strong></td>
+<td>KV cache + MoE parameter routing; no independent memory interface</td>
+</tr>
+<tr>
+<td>Update Dynamics</td>
+<td><strong>Offline</strong></td>
+<td>Parameters written during training; read-only during inference</td>
+</tr>
+<tr>
+<td>Persistence</td>
+<td><strong>Short-term</strong></td>
+<td>KV cache discarded after request; parameters persist but not in the "memory" semantic sense</td>
+</tr>
+</tbody>
+</table></div>
+<p>Both V4 models fall in "implicit / offline / short-term"—consistent with the paper's assessment of mainstream frontier models. Claude, GPT, Qwen, and others occupy the same cell. V4's innovation is not "jumping to a new cell," but pushing efficiency to the extreme within this cell.</p>
+<p><strong>But production reality is already challenging the boundaries of the paper's framework:</strong></p>
+<ol>
+<li>
+<p><strong>V4's abandonment of MLA is a major architectural pivot the paper did not cover.</strong> MLA (Multi-head Latent Attention) was the core KV compression scheme of DeepSeek V2–V3, an efficiency optimization within the "implicit / offline / short-term" cell. V4 completely replacing MLA with CSA+HCA (see Section II) means one compression approach was falsified while hierarchical compression + sparse selection prevailed—a bifurcation that occurred only around the time of the paper's publication.</p>
+</li>
+<li>
+<p><strong>Linear attention hybrid architectures have crossed the production threshold—the paper may underestimate the velocity of this path.</strong> Kimi K3's KDA (2026-07) and Qwen3-Next's Gated DeltaNet (2025-09) are both in production-grade deployment (see Section VI), whereas the paper treats hybrid architectures more as a "trend."</p>
+</li>
+<li>
+<p><strong>DeepSeek's conservatism toward "migration" exceeds the paper's expectations.</strong> The paper outlines multiple migration paths, but V4 skips even the closest-to-production Titans-style inference-time updates entirely—Engram (explicit / online / long-term) is deferred to V5. The fact that DeepSeek, the most aggressive architectural innovator, chooses to "exhaust the existing paradigm" suggests that the engineering barriers to migration are greater than theoretical analysis indicates.</p>
+</li>
+</ol>
+<h2 id="article-section-5">II. V4's Three Axes of Improvement Within Implicit Memory</h2>
+<p>Within the "implicit / offline / short-term" cell, V4 does three things, each with direct impact on pricing:</p>
+<h3 id="article-section-6">2.1 MoE Sparse Activation: Conditional Memory in Parameter Space</h3>
+<p>MoE is essentially conditional memory in parameter space—each expert is a persistent parameterized memory block, and the router performs "context-dependent addressing."</p>
+<p><strong>V4's choices:</strong></p>
+<ul>
+<li>Flash: 284B total parameters, 13B activated per token (4.6%)</li>
+<li>Pro: 1.6T total parameters, 49B activated per token (3.1%)</li>
+<li>Pro has higher sparsity (3.1% vs. 4.6%), meaning a larger knowledge reserve while keeping per-token inference cost manageable</li>
+</ul>
+<p>V4's MoE fine-tuning: the affinity score activation function is changed to Sqrt(Softplus(·)), and the first few dense FFN layers are replaced with Hash routing. These are engineering optimizations that do not alter the memory paradigm.</p>
+<p><strong>Impact on pricing:</strong> Flash 13B activation → single-request decode at 257.7 tok/s (H100); Pro 49B activation → 68.4 tok/s. The pricing ratio of 3× tracks the activated parameter ratio of 3.75×.</p>
+<h3 id="article-section-7">2.2 CSA + HCA Hybrid Attention: Hierarchical Compression of KV Cache</h3>
+<p>This is V4's core innovation in memory architecture. Not "a different way of remembering," but <strong>hierarchical compression of the same memory mechanism (KV cache)</strong>.</p>
+<p><strong>An architectural decision worth emphasizing: V4 abandoned MLA.</strong> From V2 through V3, DeepSeek continuously used MLA (Multi-head Latent Attention) as its attention compression scheme—MLA achieves several-fold efficiency gains by compressing KV through low-rank projection and was one of V2/V3's core technologies. V4 completely replaces MLA with a hybrid CSA+HCA+MQA architecture. This is a major architectural pivot. UCLA PhD Yifeng Liu stated explicitly in a LatePost interview (2026-05): "V4 abandoned the MLA used from V2 through V3." This means DeepSeek concluded that MLA's compression potential had reached its ceiling, and that hierarchical compression + sparse selection (CSA+HCA) is the next step.</p>
+<p><strong>CSA (Compressed Sparse Attention)—fine-grained local dependencies:</strong></p>
+<ul>
+<li>CSA first compresses every m tokens' KV into 1 entry (the technical report does not disclose the exact value of m; based on compression ratios, m ≈ 8–16), then uses Lightning Indexer for top-k sparse selection</li>
+<li>Lightning Indexer generates index queries in a low-rank manner, selecting top-k compressed KV entries</li>
+<li>Shared KV-MQA further reduces computational cost</li>
+<li>Handles the lower layer—preserving fine-grained local dependencies</li>
+</ul>
+<p><strong>HCA (Heavily Compressed Attention)—aggressive long-range compression:</strong></p>
+<ul>
+<li>Every m' (m' ≫ m) tokens compressed into 1 entry</li>
+<li>Maintains dense attention (no sparse selection)</li>
+<li>Handles the upper layer—heavily compressing distant context</li>
+</ul>
+<p><strong>The two layers interleaved</strong> compress KV cache to 7% (Flash) / 10% (Pro) of V3.2. Note that Flash's compression is more aggressive—7% vs. 10%—because Flash's CSA parameter m is smaller and HCA's compression ratio is larger.</p>
+<p><strong>Why do Flash and Pro have different KV compression ratios?</strong> Because the two models are independently pretrained—they are not in a distillation relationship. Flash's design goal is "extreme inference efficiency" (suited for high-concurrency API), while Pro's is "extreme inference quality" (suited for complex reasoning). The KV compression difference is a direct manifestation of the quality-cost trade-off.</p>
+<h3 id="article-section-8">2.3 MTP (Multi-Token Prediction): Accelerator for Speculative Sampling</h3>
+<p>MTP is not itself a memory mechanism—it is a V3-era engineering design that predicts multiple tokens during training and is used for speculative sampling at deployment. But its effect (1.8× speedup) directly impacts aggregate throughput and thus the pricing floor.</p>
+<h2 id="article-section-9">III. The Paths V4 Didn't Choose: Memory Directions Explicitly Abandoned</h2>
+<p><strong>Understanding what V4 chose is important; understanding what it didn't choose is equally important.</strong></p>
+<h3 id="article-section-10">Engram (Conditional Memory Module): Deferred to V5</h3>
+<p>In January 2026, DeepSeek jointly published the Engram paper with Peking University—hash-addressed sparse memory slots that explicitly separate memory sparsity from expert sparsity. But the technical report explicitly states Engram did not make it into V4; it is named in "future directions."</p>
+<p><strong>Why wasn't it included?</strong> Three possible engineering reasons:</p>
+<ol>
+<li>Engram's "in-model lookup" overlaps functionally with RAG's "external retrieval," and the latter is more engineering-mature</li>
+<li>The hash-addressed new component adds training and inference complexity; the 55-page V4 report already contains enough architectural changes</li>
+<li>It has not been validated at 1.6T scale—the Engram paper's experiments are far smaller than Pro</li>
+</ol>
+<p><strong>Implications for V5:</strong> If Engram enters production in V5, it will be the first mainstream frontier model to break the "implicit / offline" framework—transitioning from "read-only memory" to "writable memory." This is a paradigm leap, not an incremental optimization.</p>
+<h3 id="article-section-11">Titans / TTT: Not Even Mentioned</h3>
+<p>Inference-time memory updates (Titans' "surprise-driven gradient updates," TTT-E2E's "end-to-end optimization at test time") are entirely absent from the V4 report. This is not an omission—it is a deliberate exclusion.</p>
+<p><strong>Why?</strong> Inference-time parameter writes directly conflict with the core optimizations of modern inference systems:</p>
+<ul>
+<li>Different requests within a batch need to update different parameters → batching efficiency collapses</li>
+<li>Update computation is unpredictable → unstable latency</li>
+<li>Long-term stability unknown → production risk</li>
+</ul>
+<p><strong>Judgment:</strong> In the foreseeable future (2027–2028), inference-time memory updates will not enter mainstream frontier APIs. DeepSeek, the most aggressive efficiency optimizer, didn't choose this path, indicating that the engineering barriers are far greater than academic papers suggest.</p>
+<h3 id="article-section-12">Recurrent State Memory (Mamba/RWKV): An Alternative Path, Not a Fusion Path</h3>
+<p>V4 does not employ any recurrent state layers. Pure attention + MoE sparsification is V4's choice. Kimi K3's KDA (Kimi Delta Attention, a hybrid linear attention mechanism—combining linear attention with the Delta rule to achieve 12.5× KV cache compression and 6.3× decoding speedup) takes another path—mixing linear state compression with attention. KDA has entered production-grade deployment in Kimi K3 (2.8T parameters, released 2026-07-16).</p>
+<p>These two paths are not mutually exclusive—AI21's Jamba is already exploring a three-layer MoE + Attention + Mamba hybrid. But DeepSeek chose to "push attention to the extreme" on V4 rather than "hybridize two memory paradigms."</p>
+<h2 id="article-section-13">IV. The Three-Layer Memory System: V4's Specific Position</h2>
+<p>Mapping the paper's three-axis classification onto V4's actual deployment:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Implementation in V4</th>
+<th>Lifespan</th>
+<th>Update Method</th>
+<th>Physical Medium</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Architecture-level</strong> (within model)</td>
+<td>CSA + HCA compressed KV cache; MoE 13B/49B activation routing</td>
+<td>Single inference ~ session</td>
+<td>Forward pass (read-only)</td>
+<td>HBM</td>
+</tr>
+<tr>
+<td><strong>Infrastructure-level</strong> (inference system)</td>
+<td>DualPath dual-route loading + 3FS distributed file system + three-tier storage scheduling</td>
+<td>Minutes ~ hours</td>
+<td>Scheduler-managed</td>
+<td>HBM → DRAM → SSD</td>
+</tr>
+<tr>
+<td><strong>Agent-level</strong> (application layer)</td>
+<td>DeepSeek Harness native framework + OpenAI Responses API compatibility</td>
+<td>Hours ~ permanent</td>
+<td>Engineering pipeline orchestration</td>
+<td>SSD → object storage</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Signal path across the three layers (using V4 Flash as example):</strong></p>
+<ol>
+<li>Architecture-level: CSA+HCA compresses KV cache to 7% of V3.2 → only ~25 KB KV cache per request (4K context)</li>
+<li>Infrastructure-level: minimal KV cache → HBM accommodates more concurrent requests → batch ceiling rises significantly</li>
+<li>Higher batch ceiling → aggregate throughput ~36,000 tok/s/GPU (batch=100, including MTP)</li>
+<li>Throughput determines pricing floor → Flash ¥2/M maintains 83% gross margin at batch ~80 (per OpenCode CEO)</li>
+<li>Agent-level: Harness framework generates many repeated prefixes (system prompts, tool definitions) → 95%+ KV cache hit rate (DualPath paper Agent scenario: 98.7% measured) → further reducing physical cost</li>
+</ol>
+<p><strong>Core insight: The three layers are not independently designed—V4's architectural choice (CSA+HCA) directly determines the infrastructure-level scheduling strategy, which in turn directly determines pricing.</strong> This causal chain is the analytical foundation of the companion article "The Physical Floor of Inference Pricing."</p>
+<h2 id="article-section-14">V. Evolutionary Trend Assessment</h2>
+<h3 id="article-section-15">Trend 1: The V4 Path—"Pushing Implicit Memory to the Extreme"—Has 2–3 Years of Runway</h3>
+<p>V4 Flash's KV cache is already compressed to 7% of V3.2. Remaining technical headroom for further compression:</p>
+<ul>
+<li>More aggressive CSA sparse selection (currently top-k; future may be top-1 or dynamic k)</li>
+<li>Larger HCA compression ratios (currently m' ≫ m; future m' may reach hundreds)</li>
+<li>The FlashMemory-DeepSeek-V4 paper (2026-06) has already demonstrated the possibility of further compressing KV cache by 10×—Lookahead Sparse Attention</li>
+</ul>
+<p>MoE sparse activation still has room: Flash's 4.6% activation ratio is already very low, but moving toward finer-grained expert partitioning (V3 uses 256-select-8; future could be 1024-select-4) can further reduce activated parameters.</p>
+<p><strong>Judgment: The "implicit / offline / short-term" cell has not reached its efficiency ceiling. Next-generation models do not need to switch memory paradigms—they just need to keep compressing within this cell.</strong></p>
+<h3 id="article-section-16">Trend 2: The Implicit→Explicit Migration Is Accelerating, But Not Through V4</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Era</th>
+<th>Memory Type</th>
+<th>Representative</th>
+<th>Position</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2017–2023</td>
+<td>Implicit (attention KV cache)</td>
+<td>Standard Transformer</td>
+<td>← V3 is here</td>
+</tr>
+<tr>
+<td>2024–2026</td>
+<td>Implicit compression → extreme compression (MLA+MoE → CSA+HCA)</td>
+<td>DeepSeek V3 → V4 Flash/Pro</td>
+<td>← V3 to V4 evolution</td>
+</tr>
+<tr>
+<td>2026</td>
+<td>Explicit parameterization (inference-time updates)</td>
+<td>Titans, TTT</td>
+<td>← V4 explicitly avoids</td>
+</tr>
+<tr>
+<td>2027+</td>
+<td>Explicit lookup + multi-timescale?</td>
+<td>Engram in V5?</td>
+<td>← V4 defers to the future</td>
+</tr>
+</tbody>
+</table></div>
+<p>V4's position is clear: <strong>the apex stage of implicit memory</strong>. It is the most efficient model on this path—but also a signal that the path is nearing its end. With 7% KV cache and 4.6% activation ratio, there is limited room left.</p>
+<h3 id="article-section-17">Trend 3: Convergence of Architecture-Level and Infrastructure-Level—V4 Is the First Example</h3>
+<p>Currently, the two layers are designed independently. V4 is the first system to tightly couple them:</p>
+<ul>
+<li>Architecture-level: CSA+HCA compression makes KV cache so small that three-tier storage scheduling is nearly frictionless</li>
+<li>Infrastructure-level: DualPath dual-route loading + 3FS file system are specifically optimized for this minimal KV cache</li>
+<li>The synergy: 98.7% KV cache hit rate, batch 80+, 83% gross margin</li>
+</ul>
+<p><strong>Next-generation trend: model architects will design CSA/HCA parameters directly considering "the PCIe Gen5 transfer latency of compressed KV blocks"—this is already implicit in V4's design and will become explicit next generation.</strong></p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/memory-architecture-efficiency-limit/fig2-memory-maturity.png" alt="V4 Memory Architecture Maturity Assessment" loading="lazy" decoding="async" width="2250" height="2011" srcset="/media/articles/memory-architecture-efficiency-limit/image.locsic-ff49fd48c9fd85fc-640.webp 640w, /media/articles/memory-architecture-efficiency-limit/image.locsic-ff49fd48c9fd85fc-960.webp 960w, /media/articles/memory-architecture-efficiency-limit/image.locsic-ff49fd48c9fd85fc-1440.webp 1440w, /media/articles/memory-architecture-efficiency-limit/fig2-memory-maturity.png 2250w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>V4 Memory Architecture Maturity Assessment</figcaption></figure>
+<h2 id="article-section-18">VI. Maturity Assessment: What's Already in Your Model, What's Still on Paper</h2>
+<h3 id="article-section-19">In Production</h3>
+<p>These technologies matured and entered production systems during 2024–2026. The engineering value of MoE sparse activation and attention compression has been independently validated by multiple teams, and inference engine ecosystem support (vLLM, SGLang) is in place. Beyond DeepSeek V4's CSA+HCA, Kimi K3's KDA and Qwen3-Next's Gated DeltaNet have also entered production-grade deployment in 2026-07 and 2025-09 respectively—linear attention hybrid architectures are no longer paper proposals.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Role in V4</th>
+<th>Other Adopters</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>MoE Sparse Activation</strong></td>
+<td>Flash 284B/13B, Pro 1.6T/49B</td>
+<td>Qwen3-MoE, Mixtral, Kimi K3</td>
+</tr>
+<tr>
+<td><strong>CSA + HCA Hybrid Attention</strong></td>
+<td>V4 exclusive, KV cache compressed to 7–10%</td>
+<td>No third-party adoption yet (technical report open-sourced 4 months ago)</td>
+</tr>
+<tr>
+<td><strong>MLA (Multi-head Latent Attention)</strong></td>
+<td>V2–V3 attention compression scheme, <strong>V4 abandoned</strong> and switched to CSA+HCA</td>
+<td>DeepSeek V2/V3, Kimi Moonlight (Moonshot AI)</td>
+</tr>
+<tr>
+<td><strong>KDA (Kimi Delta Attention)</strong></td>
+<td>Not adopted in V4</td>
+<td>Kimi K3 (2.8T parameters, released 2026-07-16), 12.5× KV cache compression, 6.3× decoding speedup</td>
+</tr>
+<tr>
+<td><strong>Gated DeltaNet</strong></td>
+<td>Not adopted in V4</td>
+<td>Qwen3-Next-80B-A3B (released 2025-09-12), 75% of layers use Gated DeltaNet + Gated Attention hybrid</td>
+</tr>
+<tr>
+<td><strong>Three-Tier KV Cache Scheduling</strong></td>
+<td>DualPath paper confirms production deployment</td>
+<td>DeepSeek exclusive</td>
+</tr>
+<tr>
+<td><strong>PagedAttention</strong></td>
+<td>Inference engine foundation</td>
+<td>vLLM (industry standard)</td>
+</tr>
+<tr>
+<td><strong>RadixAttention</strong></td>
+<td>Prefix cache</td>
+<td>SGLang</td>
+</tr>
+<tr>
+<td><strong>MTP Speculative Sampling</strong></td>
+<td>1.8× speedup</td>
+<td>Standard since DeepSeek V3</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>In one sentence:</strong> When you call the V4 Flash or Pro API today, this combination of technologies is running. They are the physical foundation of ¥2/M and ¥6/M pricing.</p>
+<h3 id="article-section-20">Engineering Validation Stage (available implementations, not yet widely commercialized)</h3>
+<p>With KDA (Kimi K3) and Gated DeltaNet (Qwen3-Next) entering production-grade deployment in 2025–2026, linear attention hybrid architectures have crossed the research-to-production threshold. The remaining technical barriers in this stage are primarily in inference framework adaptation and company-level uncertainty.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Current Status</th>
+<th>Estimated Production Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Mamba-Transformer Hybrid Architecture</strong></td>
+<td>AI21's Jamba is commercialized but the company's future is uncertain: Nvidia considered acquiring AI21 for $2–3 billion in 2025-12 but the deal fell through; the $300M Series D was never officially closed; Nebius (an Nvidia-backed AI cloud provider) is in acquisition talks. The Jamba architecture (MoE + Attention + Mamba three-layer hybrid) remains the most important commercial sample of linear attention hybrid architectures, but its future depends on whether AI21 can remain independent</td>
+<td>Depends on AI21 ownership outcome</td>
+</tr>
+<tr>
+<td><strong>FlashMemory LSA (Lookahead Sparse Attention)</strong></td>
+<td>Paper-validated (further compresses KV cache by 10× on V4 architecture)</td>
+<td>2027</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-21">Laboratory Stage (12–24+ months from production)</h3>
+<p>These technologies are furthest from production. The core barriers are fundamental conflicts with current inference system assumptions—inference-time memory updates (Titans/TTT) break batching efficiency, Engram's large-scale training stability is unverified, and Nested Learning requires distributed training infrastructure overhauls. Their path to production (2027–2028) depends on whether these engineering barriers can be resolved through independent system-level innovations.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Technology</th>
+<th>Current Status</th>
+<th>Why V4 Didn't Choose It</th>
+<th>Estimated Production Entry</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Titans (Inference-Time Memory Updates)</strong></td>
+<td>Paper + prototype</td>
+<td>Conflicts with batching/throughput</td>
+<td>2027–2028</td>
+</tr>
+<tr>
+<td><strong>Engram (Conditional Memory)</strong></td>
+<td>2026-01 paper</td>
+<td>Scale unverified; overlaps with RAG</td>
+<td>2027–2028 (possibly V5)</td>
+</tr>
+<tr>
+<td><strong>Nested Learning</strong></td>
+<td>Conceptual framework</td>
+<td>Distributed training infrastructure doesn't support it</td>
+<td>Uncertain</td>
+</tr>
+<tr>
+<td><strong>Mamba-3 (Complex-valued MIMO)</strong></td>
+<td>2026 paper</td>
+<td>Complex arithmetic GPU efficiency loss</td>
+<td>H2 2027</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="article-section-22">VII. Anchor Predictions: Five Falsifiable Forecasts</h2>
+<h3 id="article-section-23">Prediction 1: V4's CSA+HCA approach will be followed by at least 2 other vendors within 12 months</h3>
+<p><strong>Underlying logic:</strong> CSA+HCA compresses KV cache to 7–10%, fundamentally altering inference economics. The technical report has been open-sourced for 4 months, providing sufficient time for reproduction. This efficiency gain is so large that vendors who don't follow will fall behind by an order of magnitude in pricing.</p>
+<p><strong>Falsification condition:</strong> By August 8, 2027, if fewer than 2 frontier models from vendors other than DeepSeek adopt similar hierarchical compressed attention (CSA or equivalent), this prediction is wrong.</p>
+<h3 id="article-section-24">Prediction 2: Engram enters production in V5 (or next-generation DeepSeek) with &gt;60% probability</h3>
+<p><strong>Underlying logic:</strong> DeepSeek explicitly lists Engram under "future directions" in the V4 report—this is not a generic literature citation but a product planning signal from their own research pipeline. The problem Engram solves (decoupling static knowledge from dynamic reasoning) becomes more urgent as context windows expand from 128K to 1M.</p>
+<p><strong>Falsification condition:</strong> Engram does not appear in the DeepSeek V5 model architecture. If V5 launches in 2027 without Engram, the probability should be revised down.</p>
+<h3 id="article-section-25">Prediction 3: Titans/TTT-style inference-time memory updates will not enter any mainstream frontier API before 2028</h3>
+<p><strong>Underlying logic:</strong> DeepSeek is the most aggressive architectural innovator (CSA+HCA, Muon optimizer, mHC all shipped in V4), yet it completely skips inference-time updates. This indicates that engineering barriers are far greater than academic papers suggest—inference-time parameter writes directly conflict with three core requirements: batching efficiency, deterministic latency, and long-term stability.</p>
+<p><strong>Falsification condition:</strong> Any mainstream API deploys inference-time parameter updates in production before June 30, 2028.</p>
+<h3 id="article-section-26">Prediction 4: Flash's architectural path (&lt;15B activation + extreme KV compression + high batch) will become the default form factor for "API-class models"</h3>
+<p><strong>Underlying logic:</strong> V4 Flash's official release, after post-training optimization, surpassed V4-Pro preview—proving that the 13B activation + post-training path can achieve flagship-level capability in Agent/Coding scenarios. If the capability gap can be bridged by post-training, there is no reason to deploy a heavier model for API scenarios.</p>
+<p><strong>Falsification condition:</strong> By end of 2027, if ≥3 of the top 5 APIs (by revenue) use models with &gt;50B activated parameters, this prediction is wrong.</p>
+<h3 id="article-section-27">Prediction 5: The first frontier-class model with input price ≤ $0.10/M tokens will necessarily combine MoE sparse activation + CSA/HCA-level KV compression + three-tier KV storage</h3>
+<p><strong>Underlying logic:</strong> V4 Flash has already compressed KV cache to 7% and reduced activated parameters to 13B. One step further (the 10× compression demonstrated by the FlashMemory paper) + finer-grained MoE + mature three-tier storage → physical cost floor reaches $0.05–0.08/M. Dense architectures physically cannot reach this price point.</p>
+<p><strong>Falsification condition:</strong> Any vendor achieves frontier quality + input price ≤ $0.10/M tokens using a dense architecture.</p>
+<h2 id="article-section-28">References</h2>
+<ul>
+<li>DeepSeek V4 Technical Report (2026-04, <em>Towards Highly Efficient Million-Token Context Intelligence</em>, 55 pages)</li>
+<li>Sining Zhoubian, Dan Zhang, Evgeny Kharlamov, Jie Tang. <em>Memory for Large Language Models</em>. arXiv:2607.25380, submitted 2026-07-28 (20 pages, 4 figures). Jie Tang: Tsinghua University; Kharlamov: Bosch AI. <a href="https://arxiv.org/abs/2607.25380" target="_blank" rel="noopener noreferrer">https://arxiv.org/abs/2607.25380</a></li>
+<li>DeepSeek DualPath Paper (2026-02, joint with Tsinghua University and Peking University)</li>
+<li>DeepSeek Engram Paper (2026-01, joint with Peking University)</li>
+<li>FlashMemory-DeepSeek-V4 Paper (2026-06)</li>
+<li>Kimi K3 Technical Blog (<a href="http://kimi.com/blog/kimi-k3" target="_blank" rel="noopener noreferrer">kimi.com/blog/kimi-k3</a>, 2026-07-16) — source for KDA production deployment data</li>
+<li>Qwen3-Next-80B-A3B Release (Alibaba Cloud Tongyi Team, 2025-09-12) — source for Gated DeltaNet production deployment data</li>
+<li>LatePost interview with UCLA PhD Yifeng Liu (2026-05) — V4's abandonment of MLA architectural decision</li>
+<li>AI21 Labs Acquisition Coverage: Calcalist / Globes / The Information (2026-01~04) — Nvidia acquisition fell through, Nebius in talks</li>
+<li>Titans: Learning to Memorize at Test Time</li>
+<li>vLLM PagedAttention Paper (Kwon et al., 2023)</li>
+<li>SGLang RadixAttention Paper (Zheng et al., 2023)</li>
+</ul>
+<hr />
+<p><em>Disclaimer: V4 architecture data is from the technical report (open-sourced 2026-04). Flash/Pro pricing is from the DeepSeek official website (2026-08-08). Maturity assessment is based on publicly available papers and technical reports and does not constitute investment advice. Data current as of August 8, 2026.</em></p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/memory-architecture-efficiency-limit/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/memory-architecture-efficiency-limit/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;The Efficiency Limit of Model Memory: From MLA to CSA+HCA&quot;, Locsic, 2026-08-08, https://locsic.com/thinking/memory-architecture-efficiency-limit/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;The Efficiency Limit of Model Memory: From MLA to CSA+HCA&quot;, Locsic, 2026-08-08, https://locsic.com/thinking/memory-architecture-efficiency-limit/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/kv-cache-deep-dive/">
+                <span class="related-card-meta"><time datetime="2026-06-15">2026-06-15</time><span>50 min read</span></span>
+                <strong>The Tyranny of Memory: How KV Cache Is Reshaping Every Layer of AI Inference</strong>
+                <em>In the 1M-context era, KV Cache is the defining bottleneck of inference cost.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-storage-tier-revolution/">
+                <span class="related-card-meta"><time datetime="2026-06-14">2026-06-14</time><span>35 min read</span></span>
+                <strong>When SSD Becomes Memory: How AI Inference Is Rewriting the Storage Hierarchy</strong>
+                <em>Three facts, sitting side by side in the first half of 2026, create a tension too sharp to ignore.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/kv-cache-infrastructure-layer/">
+                <span class="related-card-meta"><time datetime="2026-07-12">2026-07-12</time><span>86 min read</span></span>
+                <strong>KV Cache as Infrastructure: When the Cache Layer Decouples from the Inference Engine</strong>
+                <em>Reasoning system design from workload physics. Six cluster challenges, post-CXL hardware reasoning, AFD bandwidth economics, KV Memory Node architecture.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/glm-inference-infrastructure/">
+                <span class="related-card-meta"><time datetime="2026-09-19">2026-09-19</time><span>27 min read</span></span>
+                <strong>The Model Optimizes the System, the System Runs the Model: Building GLM&#039;s Frontier Inference on 100,000 Domestic Accelerators</strong>
+                <em>All production inference for GLM-5.3-Flash runs on more than 100,000 domestic AI accelerators. A teardown of the foundation, feedback engineering, and engineering loop that took it from first run to full traffic in under two weeks—and how 3× efficiency became 1/40 the price.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/kv-cache-scheduling-7-percent/"><span>Newer</span><strong>KV Cache Scheduling Engineering: After Compressing to 7%</strong></a><a href="/thinking/inference-pricing-physics-floor/"><span>Older</span><strong>Inference Pricing Teardown: The Physical Cost of a Token</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">DeepSeek</span><span class="tag">inference</span><span class="tag">KV cache</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>The Evolution of LLM Memory Architecture: What V4&#039;s Choices Reveal About the Next Decade of Model Memory</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>I. The Paper&#039;s Framework: Three-Axis Classification and Main Conclusions</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 A Faithful Reading of the Three-Axis Coordinate System</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 Testing the Framework with Production Data</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>II. V4&#039;s Three Axes of Improvement Within Implicit Memory</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2.1 MoE Sparse Activation: Conditional Memory in Parameter Space</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2.2 CSA + HCA Hybrid Attention: Hierarchical Compression of KV Cache</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.3 MTP (Multi-Token Prediction): Accelerator for Speculative Sampling</span></a><a class="detail-toc-link depth-h2" href="#article-section-9" data-detail-toc-link="article-section-9"><span>III. The Paths V4 Didn&#039;t Choose: Memory Directions Explicitly Abandoned</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>Engram (Conditional Memory Module): Deferred to V5</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>Titans / TTT: Not Even Mentioned</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>Recurrent State Memory (Mamba/RWKV): An Alternative Path, Not a Fusion Path</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>IV. The Three-Layer Memory System: V4&#039;s Specific Position</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>V. Evolutionary Trend Assessment</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Trend 1: The V4 Path—&quot;Pushing Implicit Memory to the Extreme&quot;—Has 2–3 Years of Runway</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Trend 2: The Implicit→Explicit Migration Is Accelerating, But Not Through V4</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Trend 3: Convergence of Architecture-Level and Infrastructure-Level—V4 Is the First Example</span></a><a class="detail-toc-link depth-h2" href="#article-section-18" data-detail-toc-link="article-section-18"><span>VI. Maturity Assessment: What&#039;s Already in Your Model, What&#039;s Still on Paper</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>In Production</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Engineering Validation Stage (available implementations, not yet widely commercialized)</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Laboratory Stage (12–24+ months from production)</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>VII. Anchor Predictions: Five Falsifiable Forecasts</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Prediction 1: V4&#039;s CSA+HCA approach will be followed by at least 2 other vendors within 12 months</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Prediction 2: Engram enters production in V5 (or next-generation DeepSeek) with &gt;60% probability</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Prediction 3: Titans/TTT-style inference-time memory updates will not enter any mainstream frontier API before 2028</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Prediction 4: Flash&#039;s architectural path (&lt;15B activation + extreme KV compression + high batch) will become the default form factor for &quot;API-class models&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Prediction 5: The first frontier-class model with input price ≤ $0.10/M tokens will necessarily combine MoE sparse activation + CSA/HCA-level KV compression + three-tier KV storage</span></a><a class="detail-toc-link depth-h2" href="#article-section-28" data-detail-toc-link="article-section-28"><span>References</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-08-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

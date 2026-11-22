@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心 — Locsic</title>
+  <meta name="description" content="黄仁勋在 GTC Taipei 发布了 RTX Spark——33 年技术积累浓缩成一颗芯片，正式宣告 PC 进入 agent 时代。Vera Rubin 全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU……这不是一场产品发布会，是一份基础设施公司的战略宣言。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心 — Locsic" />
+  <meta property="og:description" content="黄仁勋在 GTC Taipei 发布了 RTX Spark——33 年技术积累浓缩成一颗芯片，正式宣告 PC 进入 agent 时代。Vera Rubin 全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU……这不是一场产品发布会，是一份基础设施公司的战略宣言。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="NVIDIA" />
+  <meta property="article:tag" content="Computex 2026" />
+  <meta property="article:tag" content="ARM PC" />
+  <meta property="article:tag" content="AI Infrastructure" />
+  <meta property="article:tag" content="RTX Spark" />
+  <meta property="article:tag" content="Vera Rubin" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心 — Locsic" />
+  <meta name="twitter:description" content="黄仁勋在 GTC Taipei 发布了 RTX Spark——33 年技术积累浓缩成一颗芯片，正式宣告 PC 进入 agent 时代。Vera Rubin 全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU……这不是一场产品发布会，是一份基础设施公司的战略宣言。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/computex-2026-nvidia-reinvents-pc/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/"},"headline":"PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心","description":"黄仁勋在 GTC Taipei 发布了 RTX Spark——33 年技术积累浓缩成一颗芯片，正式宣告 PC 进入 agent 时代。Vera Rubin 全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU……这不是一场产品发布会，是一份基础设施公司的战略宣言。","image":["https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png","https://locsic.com/media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png"],"inLanguage":"zh-CN","keywords":"NVIDIA, Computex 2026, ARM PC, AI Infrastructure, RTX Spark, Vera Rubin, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/","datePublished":"2026-06-01T06:40:02.396Z","dateModified":"2026-06-01T07:45:25.043Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心","item":"https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/computex-2026-nvidia-reinvents-pc/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/computex-2026-nvidia-reinvents-pc/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心</h1>
+        <p class="detail-summary js-detail-summary">黄仁勋在 GTC Taipei 发布了 RTX Spark——33 年技术积累浓缩成一颗芯片，正式宣告 PC 进入 agent 时代。Vera Rubin 全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU……这不是一场产品发布会，是一份基础设施公司的战略宣言。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-01</span><span>思考</span><span>24 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="bd385128bfdcfd2644036d2c589bcdf10c5dc8ca0308e4367364b77cc5db2ae9"><h2 id="article-section-1">一颗芯片，33 年</h2>
+<p>2026 年 6 月 1 日，台北南港展览馆旁的音乐中心。黄仁勋站在台上，身后的屏幕显示一颗芯片的截面图。</p>
+<blockquote>
+<p>"Everything we've learned over 33 years, distilled into one chip."</p>
+</blockquote>
+<p>这颗芯片叫 <strong>RTX Spark</strong>。它不是一块新 GPU——它是 NVIDIA 第一颗面向 Windows 笔记本的完整 SoC：20 核 ARM CPU（与 MediaTek 联合设计）+ 6,144 核心 Blackwell RTX GPU + 最高 128GB 统一内存 + 1 PetaFLOP FP4 AI 算力。</p>
+<p>但 RTX Spark 只是这场 Keynote 的消费端故事。两小时里，黄仁勋还宣布了：Vera Rubin 数据中心平台全面量产、DSX 开源 AI 工厂框架、88 核 Vera CPU、550B 参数开源模型 Nemotron 3 Ultra、开放物理 AI 模型 Cosmos 3……</p>
+<p>如果把所有发布串起来看，一个清晰的叙事浮出水面：<strong>NVIDIA 不再只是 GPU 公司。它在构建从数据中心到 PC 到机器人的全栈 AI 基础设施。</strong></p>
+<p>这篇文章试图回答三个问题：RTX Spark 到底意味着什么？Vera Rubin + DSX 为什么不只是"新一代 GPU"？这些发布对产业格局有什么影响？</p>
+<hr />
+<h2 id="article-section-2">RTX Spark：不只是 ARM 笔记本芯片</h2>
+<h3 id="article-section-3">正式规格</h3>
+<p>NVIDIA 在 Keynote 后发布了官方新闻稿，规格如下：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>RTX Spark（完整版）</th>
+<th>N1 标准版</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPU</td>
+<td>Blackwell RTX, 6,144 CUDA 核心 + 第五代 Tensor Core</td>
+<td>2,048-2,560 CUDA 核心</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>20 核 NVIDIA Grace CPU（MediaTek 联合设计）</td>
+<td>10-12 核 (7+3 / 8+4)</td>
+</tr>
+<tr>
+<td>互联</td>
+<td>NVLink-C2C chip-to-chip</td>
+<td>NVLink-C2C</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>最高 128GB 统一内存</td>
+<td>最高 64GB LPDDR5X</td>
+</tr>
+<tr>
+<td>内存带宽</td>
+<td>600 GB/s</td>
+<td>—</td>
+</tr>
+<tr>
+<td>AI 性能</td>
+<td><strong>1 PFLOP FP4</strong></td>
+<td>—</td>
+</tr>
+<tr>
+<td>TDP</td>
+<td>45-80W</td>
+<td>18-45W</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png" alt="RTX Spark 规格：RTX Spark 超级芯片 vs N1 标准版，核心参数对比" loading="lazy" decoding="async" width="2040" height="1152" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-c655276ea6af7cf6-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig1-rtx-spark-specs.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark 规格：RTX Spark 超级芯片 vs N1 标准版，核心参数对比</figcaption></figure>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png" alt="RTX Spark 超级芯片架构：Grace CPU + Blackwell RTX GPU 通过 NVLink-C2C 互联，共享统一内存" loading="lazy" decoding="async" width="2040" height="1146" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-cf75a89525ccc528-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig7-rtx-spark-architecture.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark 超级芯片架构：Grace CPU + Blackwell RTX GPU 通过 NVLink-C2C 互联，共享统一内存</figcaption></figure>
+<p>需要关注的几个数字：</p>
+<p><strong>600 GB/s 内存带宽。</strong> 之前的泄露数据是 273 GB/s，实际翻了一倍多。作为参照：Apple M4 Max 的统一内存带宽是 546 GB/s，RTX Spark 已经超过了它。对 AI 推理来说，内存带宽是瓶颈——模型参数要搬到计算单元面前才能运算，带宽直接决定推理速度。</p>
+<p><strong>128GB 统一内存。</strong> 这意味着一台 14mm 厚、3 磅重的笔记本可以本地运行一个 120B 参数的模型（FP16 约 240GB，但 FP4/INT4 量化后可以塞进 128GB）。CUDA 生态、TensorRT、NVIDIA 的全套 AI 软件栈都带进了 Windows 笔记本——这不是 ARM PC 的第一次尝试，但这是 CUDA 生态第一次完整地进入 Windows 笔记本。</p>
+<p><strong>1 PFLOP FP4。</strong> 一台笔记本的 AI 算力达到 1 PetaFLOP。两年前，这需要一台桌面工作站。</p>
+<h3 id="article-section-4">七家 OEM 同时站台</h3>
+<p>Keynote 上出现了罕见的阵容——七家 PC 厂商同时站台确认首发：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>厂商</th>
+<th>确认产品</th>
+<th>发言人</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Dell</td>
+<td>XPS 16 Creator Edition</td>
+<td>Michael Dell</td>
+</tr>
+<tr>
+<td>HP</td>
+<td>OmniBook（"最薄的 RTX Spark 笔记本之一"）</td>
+<td>Bruce Broussard（临时 CEO）</td>
+</tr>
+<tr>
+<td>Lenovo</td>
+<td>未公布具体型号</td>
+<td>Yuanqing Yang（CEO）</td>
+</tr>
+<tr>
+<td>Microsoft</td>
+<td>Surface Laptop Ultra</td>
+<td>Brett Ostrum</td>
+</tr>
+<tr>
+<td>ASUS</td>
+<td>未公布具体型号</td>
+<td>Jonney Shih（董事长）</td>
+</tr>
+<tr>
+<td>MSI</td>
+<td>未公布具体型号</td>
+<td>Jeans Huang（CEO）</td>
+</tr>
+<tr>
+<td>Acer / GIGABYTE</td>
+<td>第一批之后推出</td>
+<td>—</td>
+</tr>
+</tbody>
+</table></div>
+<p>Microsoft 的参与尤其值得注意。Surface Laptop Ultra 意味着微软不只是提供了 Windows on ARM 的系统支持，而是亲自下场做硬件——这和当年的 Surface Pro 推动触屏笔记本的逻辑类似。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png" alt="RTX Spark 首发产品矩阵：7 家 OEM 的已确认产品和定位" loading="lazy" decoding="async" width="2040" height="1356" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-1660c0f70ae0f930-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig2-rtx-spark-launch.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>RTX Spark 首发产品矩阵：7 家 OEM 的已确认产品和定位</figcaption></figure>
+<h3 id="article-section-5">不是"又一个 ARM 笔记本芯片"</h3>
+<p>过去十年，ARM 笔记本有几次不太成功的尝试：Qualcomm 的 Windows on ARM、Samsung 的 Exynos 笔记本、Apple 的 M 系列（成功但封闭）。</p>
+<p>RTX Spark 的不同之处在于它不是在"替代 x86"——它是在创造一个 x86 根本无法覆盖的新品类：<strong>AI 原生 PC</strong>。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png" alt="ARM PC 价格带覆盖：从 $300 入门到 $20,000+ 工作站，NVIDIA 覆盖中高端" loading="lazy" decoding="async" width="2040" height="1090" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d05cd28e34bc5c29-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig8-arm-pc-price-spectrum.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>ARM PC 价格带覆盖：从 $300 入门到 $20,000+ 工作站，NVIDIA 覆盖中高端</figcaption></figure>
+<p>黄仁勋在台上的定位很明确：</p>
+<blockquote>
+<p>"For forty years, you launched apps. Click. Type. With RTX Spark and Microsoft Windows, you ask — and the PC does the work."</p>
+</blockquote>
+<p>翻译成技术语言：传统 PC 的交互模式是"人驱动软件"，RTX Spark 要做的是"agent 驱动工作流"。128GB 统一内存 + CUDA + 本地 AI 推理能力的组合，让 PC 从"运行应用的终端"变成"运行 agent 的节点"。</p>
+<p>这个定位能不能成立，取决于两件事：</p>
+<p><strong>第一，ARM 上的游戏和创作软件兼容性。</strong> NVIDIA 在 Keynote 上宣布 XBOX、NetEase、Remedy 已签约支持 RTX Spark 的游戏生态。具体兼容方案（原生移植还是转译层）没有公布。这是最大的风险点——如果 AAA 游戏不能流畅运行，RTX Spark 就只是一个"AI 开发者的专用本"，成不了主流。</p>
+<p><strong>第二，定价。</strong> NVIDIA 没有公布芯片价格。128GB 统一内存 + Blackwell GPU 的 BOM 成本不会低。如果 OEM 把 RTX Spark 笔记本定在 $2,000+，它就和大部分消费者无缘了。</p>
+<hr />
+<h2 id="article-section-6">Vera Rubin 全面量产：AI 工厂的"第二台发动机"</h2>
+<p>如果说 RTX Spark 是消费端的故事，Vera Rubin 就是这场 Keynote 的工业基础。</p>
+<h3 id="article-section-7">供应链规模翻倍</h3>
+<p>黄仁勋宣布 Vera Rubin 进入全面量产，供应链规模是 Grace Blackwell 的<strong>两倍</strong>。覆盖 350+ 工厂、30 个国家、150 家台湾合作伙伴。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png" alt="Vera Rubin vs Grace Blackwell 供应链规模对比" loading="lazy" decoding="async" width="2040" height="1062" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-b4520e2a0af57ac5-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig3-vera-rubin-scale.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vera Rubin vs Grace Blackwell 供应链规模对比</figcaption></figure>
+<p>"两倍"这个数字需要仔细解读。它不只是说芯片出货量翻倍——而是整个供应链的产能、组件种类、合作伙伴数量都翻了一倍。Grace Blackwell 已经是半导体史上最大规模的芯片生产项目之一，Vera Rubin 在此基础上再翻一倍，意味着：</p>
+<ul>
+<li>HBM4 的需求量将再次超过供应能力（HBM3E 目前就已经供不应求）</li>
+<li>800G 光模块的采购量会从数百万只级别上升到千万只级别</li>
+<li>台积电的 CoWoS-L 封装产能需要继续扩张</li>
+<li>液冷基础设施的需求从数据中心级别上升到园区级别</li>
+</ul>
+<h3 id="article-section-8">Vera CPU：为 Agent 设计的处理器</h3>
+<p>Keynote 上单独公布了 Vera CPU 的规格：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>Vera CPU</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>核心数</td>
+<td>88 核</td>
+</tr>
+<tr>
+<td>内存带宽</td>
+<td>1.2 TB/s LPDDR5X</td>
+</tr>
+<tr>
+<td>片上互联</td>
+<td>3.6 TB/s，无 chiplet 边界</td>
+</tr>
+<tr>
+<td>每时钟指令数</td>
+<td>10 条</td>
+</tr>
+</tbody>
+</table></div>
+<p>黄仁勋的原话：</p>
+<blockquote>
+<p>"We created CPUs for humans in the past... There will be billions of agents, and these agents are going to be using the CPUs with very little patience."</p>
+</blockquote>
+<p>这是一个有意思的定位：Vera 不是要和 AMD EPYC 或 Intel Xeon 竞争通用服务器 CPU 市场。它是为 AI agent 工作负载专门设计的——高内存带宽（1.2 TB/s）、低延迟片上互联（3.6 TB/s，monolithic 无 chiplet）、高 IPC。这些特性在传统服务器 CPU 里不是首要设计目标，但对 agent 密集的推理和编排工作负载至关重要。</p>
+<h3 id="article-section-9">五机架统一平台</h3>
+<p>Vera Rubin 的部署形态是五机架平台：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>功能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Vera Rubin NVL72</td>
+<td>GPU 计算（72 GPU per rack）</td>
+</tr>
+<tr>
+<td>Vera CPU</td>
+<td>Agent 编排和推理</td>
+</tr>
+<tr>
+<td>Groq 3 LPX</td>
+<td>推理加速</td>
+</tr>
+<tr>
+<td>Spectrum-6 SPX Ethernet</td>
+<td>网络</td>
+</tr>
+<tr>
+<td>BlueField-4 STX</td>
+<td>安全和多租户</td>
+</tr>
+</tbody>
+</table></div>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png" alt="Vera Rubin 五机架平台架构" loading="lazy" decoding="async" width="2040" height="1504" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-51ff8ae82803f6f3-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig4-vera-rubin-platform.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Vera Rubin 五机架平台架构</figcaption></figure>
+<p>这个"五机架"组合值得关注的是 <strong>Spectrum-X Ethernet Photonics</strong>——全球首款基于 co-packaged optics (CPO) 的交换机。CPO 把光学收发器直接封装在交换机芯片旁边，省掉了传统 pluggable transceiver 的光电转换损耗。NVIDIA 声称 CPO 方案相比传统方案有 5x 功耗效率提升。</p>
+<p>这意味着 AI 工厂的网络正在从"铜缆 + pluggable 光模块"向"硅光集成"迁移。对光模块厂商来说，这是一个需要警惕的结构性变化。</p>
+<hr />
+<h2 id="article-section-10">DSX：开源 AI 工厂操作系统</h2>
+<p>Vera Rubin 是硬件，DSX 是软件。两者合在一起才是完整的 AI 工厂方案。</p>
+<h3 id="article-section-11">四个组件</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>组件</th>
+<th>功能</th>
+<th>类比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>DSX MaxLPS</td>
+<td>45°C 液冷 + 机架技术，同功耗多塞 40% GPU</td>
+<td>数据中心的"空间优化"</td>
+</tr>
+<tr>
+<td>DSX OS</td>
+<td>开源模块化 AI 工厂运营软件</td>
+<td>数据中心的"操作系统"</td>
+</tr>
+<tr>
+<td>DSX Sim</td>
+<td>高保真工厂仿真（Cadence/Dassault/PTC/Siemens 合作）</td>
+<td>数据中心的"数字孪生"</td>
+</tr>
+<tr>
+<td>DSX Flex</td>
+<td>电网响应式功耗调节</td>
+<td>数据中心的"智能电表"</td>
+</tr>
+</tbody>
+</table></div>
+<p>DSX OS 的"开源"是一个精明的策略。NVIDIA 不只是在卖硬件，它在定义 AI 工厂的运营标准。如果 DSX OS 成为事实标准，NVIDIA 就不只是芯片供应商，而是 AI 基础设施的平台方——类似 Red Hat 在 Linux 生态中的角色。</p>
+<h3 id="article-section-12">"Compute is Revenue"</h3>
+<p>黄仁勋在 Keynote 上反复强调一个逻辑：</p>
+<blockquote>
+<p>"If you have 1 gigawatt of power, then throughput per watt is revenue. Choosing the wrong architecture just because the chips are cheaper doesn't make sense."</p>
+</blockquote>
+<blockquote>
+<p>"The more you buy, the more you make."</p>
+</blockquote>
+<p>这两句话背后的逻辑是：在 AI 工厂里，GPU 不是成本中心，而是收入中心。每个 GPU 每小时能产生的 AI 推理 token 数直接对应收入。所以，选更贵但吞吐量更高的架构（Vera Rubin），比选更便宜但吞吐量低的架构更划算。</p>
+<p>这个逻辑在推理（Inference）场景下是成立的——推理可以按 token 计费。但在训练场景下是否成立？训练是一次性投入，产出是模型权重，不能按 token 卖。这个论点可能在训练市场上遇到挑战。</p>
+<hr />
+<h2 id="article-section-13">DGX Station for Windows：桌边的万亿参数</h2>
+<p>Keynote 展示的 RTX Spark 产品矩阵中，最高端是 DGX Station for Windows：</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png" alt="DGX Station for Windows 规格详解：桌边 AI 超级计算机" loading="lazy" decoding="async" width="2040" height="1392" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-be11d6cdce2ef756-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig9-dgx-station-specs.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>DGX Station for Windows 规格详解：桌边 AI 超级计算机</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>参数</th>
+<th>规格</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>芯片</td>
+<td>GB300 Grace Blackwell Ultra Desktop Superchip</td>
+</tr>
+<tr>
+<td>CPU</td>
+<td>72 核 Grace CPU</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>Blackwell Ultra GPU</td>
+</tr>
+<tr>
+<td>内存</td>
+<td>最高 748GB coherent memory</td>
+</tr>
+<tr>
+<td>AI 性能</td>
+<td>20 PFLOP FP4</td>
+</tr>
+<tr>
+<td>网络</td>
+<td>ConnectX-8 SuperNIC, 800Gb/s</td>
+</tr>
+<tr>
+<td>能力</td>
+<td>本地运行万亿参数模型</td>
+</tr>
+</tbody>
+</table></div>
+<p>748GB 内存、20 PFLOP 算力、800Gbps 网络——这不是工作站，这是一台放在桌边的 AI 超级计算机。支持 Windows + WSL，意味着开发者可以在 Windows 环境下使用 Linux AI 工具链。</p>
+<p>定价没有公布，但考虑到 GB300 + 748GB 内存 + ConnectX-8 的 BOM，价格很可能在 $15,000-25,000 区间。目标客户是企业 AI 团队和研究机构。</p>
+<hr />
+<h2 id="article-section-14">其他发布：从模型到机器人</h2>
+<h3 id="article-section-15">Nemotron 3 Ultra：550B 开源 MoE</h3>
+<p>NVIDIA 发布了 Nemotron 3 Ultra——550B 参数的 mixture-of-experts 模型。核心卖点是对标当前领先的开放模型有 <strong>5x 推理加速</strong> 和约 30% 更低运行成本。</p>
+<p>后训练适配了主流 agent 平台：Hermes Agent、LangChain Deep Agents、OpenClaw、OpenHands、OpenCode。CrowdStrike 和 Palantir 已首批采用。</p>
+<p>6 月 4 日通过 Hugging Face、ModelScope、OpenRouter 发布。</p>
+<h3 id="article-section-16">Cosmos 3：开放物理 AI 基础模型</h3>
+<p>基于 mixture-of-transformers 架构的物理 AI omnimodel，原生支持 text、image、video、ambient sound、action 多模态。在多个物理 AI benchmark 上排名第一。</p>
+<p>三个版本：Cosmos 3 Super（最高精度）、Nano（实时推理）、Edge（边缘端）。</p>
+<h3 id="article-section-17">Isaac GR00T：开放人形机器人参考设计</h3>
+<p>基于 Jetson Thor 平台的完整开源人形机器人参考设计。这是 NVIDIA 第一次提供机器人硬件的完整开源方案。</p>
+<h3 id="article-section-18">Agent Toolkit + CUDA-X Agent Skills</h3>
+<p>黄仁勋定义了 agentic computing pattern：</p>
+<blockquote>
+<p>"An agent that is a model, wrapped in a harness that uses tools with skills and runs in a runtime."</p>
+</blockquote>
+<p>CUDA-X 库（cuDF、cuOpt、AI-Q、NeMo、PhysicsNeMo、CUDA-Q）被包装成 agent skills，在 Claude Code plugin marketplace 和 Hermes Skills Hub 上线。Cadence 联合 NVIDIA 的芯片验证 agent 声称 <strong>40x 验证加速</strong>。</p>
+<hr />
+<h2 id="article-section-19">产业格局：NVIDIA 的三个身份</h2>
+<p>如果把所有发布放在一起看，NVIDIA 在这场 Keynote 上同时扮演了三个角色：</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png" alt="NVIDIA 的三个身份：消费端（RTX Spark）、数据中心（Vera Rubin + DSX）、平台生态（模型 + 工具链）" loading="lazy" decoding="async" width="2040" height="1146" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-70a3d93dcc89894e-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig5-nvidia-three-identities.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>NVIDIA 的三个身份：消费端（RTX Spark）、数据中心（Vera Rubin + DSX）、平台生态（模型 + 工具链）</figcaption></figure>
+<p><strong>第一，消费芯片公司。</strong> RTX Spark 让 NVIDIA 第一次直接进入 PC 处理器市场。不是卖 GPU 给 PC 厂商，而是卖完整的 SoC。这改变了 NVIDIA 和 Intel/AMD/Qualcomm 的关系——以前是合作伙伴（NVIDIA 卖独立 GPU，Intel 卖 CPU），现在是直接竞争对手。</p>
+<p><strong>第二，AI 工厂基础设施公司。</strong> Vera Rubin + DSX + Spectrum-X + BlueField，NVIDIA 提供的不只是 GPU，而是整个 AI 工厂的全栈方案。从芯片到网络到液冷到操作系统到仿真软件。这和传统数据中心供应商（Dell、HPE、Lenovo）的关系也变了——它们从 NVIDIA 的客户变成了 NVIDIA 方案的集成商。</p>
+<p><strong>第三，AI 平台生态公司。</strong> Nemotron 3 Ultra、Cosmos 3、Agent Toolkit、CUDA-X Agent Skills——NVIDIA 在构建自己的 AI 生态。模型是开源的，工具链是开放的，但最优体验永远在 NVIDIA 硬件上。这是一个"开放的封闭"策略。</p>
+<h3 id="article-section-20">对竞争格局的影响</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>公司</th>
+<th>受影响程度</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Intel</td>
+<td>🔴 高</td>
+<td>RTX Spark 直接竞争消费端 CPU；Vera CPU 竞争数据中心 CPU；Arc G3 在掌机品类首次有方案但规模远不如 NVIDIA</td>
+</tr>
+<tr>
+<td>AMD</td>
+<td>🟠 中高</td>
+<td>Zen 6 要到 2027 年才上市，2026 年 NVIDIA 的 ARM PC 方案将占据一整年的窗口期；数据中心 GPU（MI400）需要在下半年证明自己</td>
+</tr>
+<tr>
+<td>Qualcomm</td>
+<td>🟡 中</td>
+<td>Snapdragon C 覆盖 $300 低端，和 RTX Spark 不直接竞争；但 ARM PC 市场的定义权可能从 Qualcomm 转向 NVIDIA</td>
+</tr>
+<tr>
+<td>Apple</td>
+<td>🟡 中</td>
+<td>M 系列在 ARM 笔记本有先发优势，但 CUDA 生态是 Apple Silicon 没有的。AI 开发者和创作者是争夺焦点</td>
+</tr>
+<tr>
+<td>中国 GPU 厂商</td>
+<td>🔴 高</td>
+<td>Vera Rubin 全面量产 + DSX 标准化，拉大了 AI 基础设施的代差</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-21">Computex 2026 其他看点</h2>
+<h3 id="article-section-22">Intel Arc G3：掌机有了专用硅</h3>
+<p>Intel 发布了 Arc G3 系列，第一次为掌机做了专用芯片：</p>
+<ul>
+<li>Arc G3 Extreme：14 核 Panther Lake + 12 Xe3 核心 + 50 TOPS NPU，Intel 18A 工艺</li>
+<li>标准版 Arc G3：10 Xe3 核心，性能低 10-20%</li>
+<li>首发设备：Acer Predator Atlas 8、MSI Claw 8 EX AI+</li>
+</ul>
+<p>Intel 18A 是 Intel 最先进的工艺节点。Arc G3 是第一款在 Intel 18A 上制造的消费级游戏芯片。如果这颗芯片的良率和性能达标，对 Intel Foundry 拓展外部客户有信号意义。</p>
+<h3 id="article-section-23">AMD：保守的一年</h3>
+<p>AMD 今年 Computex 的节奏偏保守。Zen 6 "Medusa Point" 已在 Geekbench 出现（10C/20T, 32MB L3），但上市要等 2027 年。今年是 Zen 5 刷新 + Gorgon Halo 移动端过渡。</p>
+<p>Biostar 预告了 next-gen AMD 主板，暗示 Zen 6 桌面平台可能比移动更早。iGPU 继续用 RDNA 3.5 而非 RDNA 4，可能暗示 RDNA 5 在 2027 年随 Zen 6 统一推出。</p>
+<h3 id="article-section-24">DDR6 + CAMM2</h3>
+<p>JEDEC 确认 CAMM2 将成为桌面 PC 新标准。DDR6 起步 8.8 Gbps，最高 17.6 Gbps。MSI 在本届 Computex 展出全球首款 CAMM2 DDR5 桌面主板。</p>
+<p>32GB LPDDR6 CAMM2 估价约 $500——成本是大规模采用的障碍。但方向已经确定：DIMM 时代正在走向终结。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png" alt="Computex 2026 各厂商关键发布对比" loading="lazy" decoding="async" width="2040" height="1534" srcset="/media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-640.webp 640w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-960.webp 960w, /media/articles/computex-2026-nvidia-reinvents-pc/image.locsic-d06f6bc2d3304bc3-1440.webp 1440w, /media/articles/computex-2026-nvidia-reinvents-pc/fig6-computex-vendor-comparison.png 2040w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Computex 2026 各厂商关键发布对比</figcaption></figure>
+<hr />
+<h2 id="article-section-25">判断</h2>
+<h3 id="article-section-26">NVIDIA 的 RTX Spark 能不能成？</h3>
+<p><strong>大概率能成，但不会一帆风顺。</strong></p>
+<p>有利的因素：</p>
+<ul>
+<li>CUDA 生态是杀手级优势。AI 开发者、创作者、研究人员没有替代选择——AMD ROCm 和 Intel oneAPI 在生态成熟度上差了好几年</li>
+<li>Microsoft + 7 家 OEM 的联合站台提供了足够的启动势能</li>
+<li>128GB 统一内存 + 1 PFLOP 在笔记本形态里没有竞争对手</li>
+</ul>
+<p>风险点：</p>
+<ul>
+<li>ARM 上的游戏兼容性。如果 AAA 游戏不能流畅运行，RTX Spark 就被限制在"AI 专业本"的小众市场</li>
+<li>定价。Blackwell GPU + 128GB 统一内存的 BOM 不低</li>
+<li>ARM PC 已经有过多次"这次不一样"的失败先例（Windows RT、Qualcomm 8cx）</li>
+</ul>
+<h3 id="article-section-27">Vera Rubin 对供应链意味着什么？</h3>
+<p>Vera Rubin 全面量产意味着 2026-2027 年的供应链瓶颈将更严重。HBM4、800G 光模块、CoWoS-L 封装、液冷基础设施的供需缺口会进一步扩大。对相关供应链公司来说，问题是产能能不能跟上，而不是需求够不够。</p>
+<h3 id="article-section-28">AI 基础设施的竞争进入"全栈"阶段</h3>
+<p>以前买 GPU 插到服务器里就行。现在 NVIDIA 卖的是完整的 AI 工厂——芯片、网络、液冷、操作系统、仿真、模型。竞争对手如果不能提供同等完整的方案，就只能做组件供应商。</p>
+<p>这对 Dell、HPE、Lenovo 等传统服务器厂商意味着角色转变：从"设计服务器"变成"集成 NVIDIA 方案"。利润空间会被压缩。</p>
+<h3 id="article-section-29">下一个观察节点</h3>
+<ul>
+<li><strong>Microsoft Build（6 月 2-3 日）</strong>：Windows agent 开发细节，RTX Spark 的软件支持</li>
+<li><strong>2026 Fall</strong>：RTX Spark 笔记本发售，首批 benchmark 和游戏兼容性测试</li>
+<li><strong>2026 Q3-Q4</strong>：Vera Rubin 首批量产发货，实际性能数据</li>
+<li><strong>2027 Q1-Q2</strong>：AMD Zen 6 上市，ARM PC 竞争格局更清晰</li>
+</ul>
+<hr />
+<p><strong>声明：</strong> 本文基于 NVIDIA GTC Taipei Keynote（2026 年 6 月 1 日）官方新闻稿及发布会内容，结合 The Verge、Tom's Hardware、XDA Developers、HotHardware、TechRadar、STORDIS、ServeTheHome 等媒体报道进行交叉验证后撰写。不构成投资建议。文中数据截至 2026 年 6 月 1 日。</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心》，Locsic，2026-06-01，https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《PC 被重新发明：Computex 2026 与 NVIDIA 的基础设施野心》，Locsic，2026-06-01，https://locsic.com/zh/thinking/computex-2026-nvidia-reinvents-pc/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/broadcom-th6-vs-nvidia-networking-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>22 分钟阅读</span></span>
+                <strong>博通 Tomahawk 6 vs NVIDIA 网络芯片：从硅片到 AI 工厂的全栈对标</strong>
+                <em>从交换芯片到光封装，从 Scale-Up 互连到整机柜交付，从标准组织到客户阵营——一次覆盖 Broadcom TH6 与 NVIDIA Spectrum-X 的全栈对标分析。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/amd-helios-supernode-analysis/">
+                <span class="related-card-meta"><time datetime="2026-07-29">2026-07-29</time><span>48 分钟阅读</span></span>
+                <strong>AMD Helios 超节点拆解：用以太网做 Scale-Up，能不能撼动 NVLink 的城墙？</strong>
+                <em>AMD 用 Helios 机架级 AI 平台第一次在超节点尺度上正面叫板 NVIDIA。72 颗 MI455X、UALoE 以太网 scale-up、Anthropic 2GW 大单。UALoE、EthLink、NVLink 三条 scale-up 协议路线的深度对比。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/lingqu-kernel-layer-analysis/">
+                <span class="related-card-meta"><time datetime="2026-06-08">2026-06-08</time><span>34 分钟阅读</span></span>
+                <strong>让 Linux 理解超节点：灵衢内核层的技术解剖</strong>
+                <em>灵衢（UnifiedBus）超节点选择在 Linux 内核里植入系统性改动：独立总线类型、跨节点地址翻译、统一内存管理、URMA 通信原语。本文逐模块解剖内核层，对比 NVIDIA 的拼接路线，反推 32 条功能需求规格。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/agent-native-storage-architecture/">
+                <span class="related-card-meta"><time datetime="2026-07-21">2026-07-21</time><span>52 分钟阅读</span></span>
+                <strong>当 AI Agent 重新发明文件系统：从&quot;一切皆文件&quot;到&quot;一切皆上下文&quot;</strong>
+                <em>Agent 的工作模式正在改写存储架构的底层假设。从 POSIX 文件系统到认知文件系统，从 KV Cache 到 Agent 状态管理层，四条技术路线、SSD 控制器变革、NVIDIA 存储野心——一篇全景式深度拆解。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/mrc-protocol-when-nic-becomes-the-brain/"><span>上一篇</span><strong>从 RoCE 到 MRC:AI 集群传输协议与芯片重构</strong></a><a href="/zh/thinking/analog-chip-800v-datacenter-power-revolution/"><span>下一篇</span><strong>270亿美元的暗线：AI数据中心配电革命与模拟芯片新格局</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">NVIDIA</span><span class="tag">Computex 2026</span><span class="tag">ARM PC</span><span class="tag">AI Infrastructure</span><span class="tag">RTX Spark</span><span class="tag">Vera Rubin</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>一颗芯片，33 年</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>RTX Spark：不只是 ARM 笔记本芯片</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>正式规格</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>七家 OEM 同时站台</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>不是&quot;又一个 ARM 笔记本芯片&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Vera Rubin 全面量产：AI 工厂的&quot;第二台发动机&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>供应链规模翻倍</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>Vera CPU：为 Agent 设计的处理器</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>五机架统一平台</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>DSX：开源 AI 工厂操作系统</span></a><a class="detail-toc-link depth-h3" href="#article-section-11" data-detail-toc-link="article-section-11"><span>四个组件</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>&quot;Compute is Revenue&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>DGX Station for Windows：桌边的万亿参数</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>其他发布：从模型到机器人</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>Nemotron 3 Ultra：550B 开源 MoE</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Cosmos 3：开放物理 AI 基础模型</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Isaac GR00T：开放人形机器人参考设计</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Agent Toolkit + CUDA-X Agent Skills</span></a><a class="detail-toc-link depth-h2" href="#article-section-19" data-detail-toc-link="article-section-19"><span>产业格局：NVIDIA 的三个身份</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>对竞争格局的影响</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Computex 2026 其他看点</span></a><a class="detail-toc-link depth-h3" href="#article-section-22" data-detail-toc-link="article-section-22"><span>Intel Arc G3：掌机有了专用硅</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>AMD：保守的一年</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>DDR6 + CAMM2</span></a><a class="detail-toc-link depth-h2" href="#article-section-25" data-detail-toc-link="article-section-25"><span>判断</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>NVIDIA 的 RTX Spark 能不能成？</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Vera Rubin 对供应链意味着什么？</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>AI 基础设施的竞争进入&quot;全栈&quot;阶段</span></a><a class="detail-toc-link depth-h3" href="#article-section-29" data-detail-toc-link="article-section-29"><span>下一个观察节点</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-06-01</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

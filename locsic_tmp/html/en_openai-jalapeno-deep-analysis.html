@@ -1,0 +1,1478 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart — Locsic</title>
+  <meta name="description" content="# Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI&#039;s first…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart — Locsic" />
+  <meta property="og:description" content="# Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI&#039;s first…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig1-supply-chain.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="chip" />
+  <meta property="article:tag" content="OpenAI" />
+  <meta property="article:tag" content="GPU" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="China" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart — Locsic" />
+  <meta name="twitter:description" content="# Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI&#039;s first…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig1-supply-chain.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/openai-jalapeno-deep-analysis/"},"headline":"Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart","description":"# Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI's first…","image":["https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig1-supply-chain.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig2-systolic-vs-gpu.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig5-moe-systolic.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig3-perf-per-watt.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig4-ai-eda-flow.png","https://locsic.com/media/articles/openai-jalapeno-deep-analysis/en-fig6-china-vendors.png"],"inLanguage":"en","keywords":"AI, chip, OpenAI, GPU, infrastructure, China, AI Infrastructure Rebuild, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["http://dso.ai/","http://problem.it/","http://openai.an/","http://limitation.no/"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/openai-jalapeno-deep-analysis/","datePublished":"2026-06-27T05:09:54.329Z","dateModified":"2026-06-28T00:20:30.765Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart","item":"https://locsic.com/thinking/openai-jalapeno-deep-analysis/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/openai-jalapeno-deep-analysis/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/openai-jalapeno-deep-analysis/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/openai-jalapeno-deep-analysis/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart</h1>
+        <p class="detail-summary js-detail-summary"># Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI&#039;s first in-hous</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-27</span><span>Thinking</span><span>90 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="af834e63fd877e1860378169cd052b16a318268bc2d5aed9dc0d1a42704d7ff4"><p>On June 24, 2026, OpenAI and Broadcom jointly released Jalapeño, OpenAI's first in-house AI inference chip. From architecture to tape-out in just <strong>9 months</strong>, with inference costs projected to drop ~<strong>50%</strong> and performance matching NVIDIA Blackwell and Google TPU. First deployment by end of 2026, scaling to 10GW of compute capacity by 2029. This is not just a chip. It is the moment OpenAI pivots from "AI company" to "<strong>AI full-stack company</strong>", and the moment the AI industry's supply chain logic starts to be rewritten.</p>
+<hr />
+<h2 id="article-section-1">Introduction: Three and a Half Years from ChatGPT to Jalapeño</h2>
+<p>Rewind to November 30, 2022—the day ChatGPT launched. Back then, OpenAI was still a "model company." Its compute lived in NVIDIA GPU clusters inside Microsoft Azure, and the trained models were exposed to the world through the OpenAI API. Nobody imagined that the same company would, three and a half years later, stand in a Broadcom office in Silicon Valley and receive a wafer it designed itself from Hock Tan's hands.</p>
+<p>But the story of Jalapeño isn't "an AI company suddenly gained chip-making ability." It's the final landing of a series of decisions:</p>
+<ul>
+<li>End of 2023: Richard Ho (a core engineer from Google's Cloud TPU team) joined OpenAI and began building a chip team</li>
+<li>Mid-2024: OpenAI and Broadcom started secret joint development (the "pre-phase" of the 18-month cycle)</li>
+<li>October 2025: The partnership was publicly disclosed—tens of billions of dollars, 10GW deployment target</li>
+<li>June 24, 2026: Jalapeño officially released; engineering samples already running GPT-5.3-Codex-Spark</li>
+</ul>
+<p>The chip's name, Jalapeño (Mexican pepper), continues Google's TPU tradition of naming chips after snacks (Boardwalk, Bristlecone, Trillium), with OpenAI's signature "seemingly casual, actually precise" branding. The naming style makes it impossible to take as seriously as "B100" or "MI300X," but its strategic significance far exceeds what the name conveys.</p>
+<p>This article will dissect Jalapeño's:</p>
+<ol>
+<li>Designers . Google TPU soul + 40-person minimalist team + Broadcom's ASIC engineering power</li>
+<li>Manufacturing . TSMC 3nm + Broadcom silicon implementation + Celestica system integration</li>
+<li>Positioning . Why "inference-only, not training" is the only commercially correct choice</li>
+<li>Architecture and Specifications . Systolic array, HBM, Arm CPU, Tomahawk interconnect</li>
+<li>Process &amp; Compute. vs Google TPU v7/v8 and Blackwell compute, efficiency, HBM</li>
+<li>Physical Analysis. 3nm, Die Size, transistor count, packaging, thermal, memory</li>
+<li>Software Adaptation. Vertical integration advantages and ecosystem lock-in costs</li>
+<li>Horizontal Comparison. vs NVIDIA / Google TPU / AWS / Microsoft</li>
+<li>China Vendor Panorama. Alibaba, ByteDance, DeepSeek, Zhipu</li>
+<li>Conclusion. The next form of an AI company</li>
+</ol>
+<hr />
+<h2 id="article-section-2">1. Designers: The Soul Out of Google TPU</h2>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig1-supply-chain.png" alt="Jalapeño full-stack collaboration chain: OpenAI / Broadcom / TSMC / Celestica" loading="lazy" decoding="async" width="1280" height="666" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-5fd8f4b939eaeb76-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-5fd8f4b939eaeb76-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig1-supply-chain.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Jalapeño full-stack collaboration chain: OpenAI / Broadcom / TSMC / Celestica</figcaption></figure>
+<h3 id="article-section-3">The Core Engineer: Richard Ho</h3>
+<p>The soul of Jalapeño is OpenAI's hardware project lead, Richard Ho. He previously spent nearly nine years at Google, where he was a core architect on the Cloud TPU project, leading multiple TPU generations from concept to mass production.</p>
+<p>Richard Ho's key background:</p>
+<ul>
+<li>2014–2023: Google TPU team, designer of systolic array architecture, memory hierarchy, on-chip network, and other critical modules</li>
+<li>Witnessed the full evolution from TPU v1 (2016) to TPU v7 Ironwood (2025)</li>
+<li>Has the most direct engineering understanding of why the ASIC route works, why Tomahawk-class interconnect is necessary, why HBM selection is so critical</li>
+</ul>
+<p>End of 2023, Sam Altman began aggressively recruiting from Google's TPU team. Richard Ho joined OpenAI during this period and led the formation of the Jalapeño team.</p>
+<p>The signal from this personnel flow is extremely clear: OpenAI knew the ASIC route was viable, but needed people who had already learned all the lessons from TPU.not explorers starting from scratch. Richard Ho knows which pitfalls to avoid.</p>
+<h3 id="article-section-4">The OpenAI Chip Team: 40 People, Minimalist Architecture</h3>
+<p>At the time of release, OpenAI's chip team numbered approximately 40 people. To put this in context:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Team</th>
+<th>Size</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño team</td>
+<td>~40 people</td>
+<td>Architecture design</td>
+</tr>
+<tr>
+<td>Google TPU team</td>
+<td>Thousands</td>
+<td>Includes compiler, software, verification</td>
+</tr>
+<tr>
+<td>NVIDIA GPU design team</td>
+<td>Tens of thousands</td>
+<td>Spans multiple product lines</td>
+</tr>
+<tr>
+<td>Apple Silicon team</td>
+<td>Thousands</td>
+<td>Includes SoC, GPU, Neural Engine</td>
+</tr>
+</tbody>
+</table></div>
+<p>Why can 40 people build a chip?</p>
+<p>Because OpenAI's 40 people do only one thing—architecture definition and algorithm-hardware co-design. All RTL-to-GDS (from synthesizable code to physical layout) silicon implementation is handled by Broadcom's hundreds-strong team. This "OpenAI defines 'what to do', Broadcom implements 'how to do it'" division of labor is the most efficient chip-making model in the current AI chip industry.</p>
+<h3 id="article-section-5">Broadcom: The Real Silicon Implementation Power</h3>
+<p>Broadcom is the true giant of ASIC design services:</p>
+<ul>
+<li>Existing clients: Google, Amazon, Meta, ByteDance, Anthropic</li>
+<li>AI ASIC design capability: From Tomahawk networking chips to TPU physical implementation.all Broadcom</li>
+<li>October 2025: Strategic partnership signed with OpenAI, 10GW deployment target</li>
+<li>CEO Hock Tan personally oversaw: At the launch event, he personally handed the first wafers to Sam Altman</li>
+</ul>
+<p>Broadcom's role is not just "foundry" but an extension of OpenAI's chip team. Everything from RTL, verification, synthesis, place-and-route, timing sign-off, to Tomahawk network chip integration is handled by Broadcom.</p>
+<h3 id="article-section-6">Celestica</h3>
+<p>The Canadian electronics manufacturing services provider handles board, rack, and server system industrialization. Celestica's role is underestimated—going from a chip to a deployable server requires power management, thermal design, PCIe interfaces, chassis structure, and a lot more engineering. Celestica is the critical bridge from "successful tape-out" to "data center ready" for OpenAI.</p>
+<hr />
+<h2 id="article-section-7">2. Manufacturing: TSMC 3nm + Broadcom Silicon Implementation</h2>
+<p>Jalapeño's manufacturing division is a typical AI-era ASIC collaboration network:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Link</th>
+<th>Owner</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Architecture design</td>
+<td>OpenAI</td>
+<td>Blank-slate design, built from zero around LLM inference</td>
+</tr>
+<tr>
+<td>Silicon implementation (RTL-to-GDS)</td>
+<td>Broadcom</td>
+<td>Physical design, timing sign-off, DFT</td>
+</tr>
+<tr>
+<td>Wafer foundry</td>
+<td>TSMC</td>
+<td>3nm (N3) advanced process</td>
+</tr>
+<tr>
+<td>Network interconnect</td>
+<td>Broadcom</td>
+<td>Tomahawk networking chips (rack/cluster interconnect)</td>
+</tr>
+<tr>
+<td>Board/rack</td>
+<td>Celestica</td>
+<td>Industrialization from chip to server system</td>
+</tr>
+<tr>
+<td>HBM supply</td>
+<td>SK Hynix / Samsung</td>
+<td>High-bandwidth memory (presumed HBM3E or HBM4)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-8">What TSMC 3nm Really Means</h3>
+<p>The industry needs to be honest about what "3nm" means. TSMC N3's actual physical gate length no longer shrinks; "3nm" is mostly a marketing name. But there are some objectively comparable numbers:</p>
+<ul>
+<li>TSMC N3 vs N5: logic density +60-70%, same-frequency power -25-30%</li>
+<li>N3 capacity at TSMC is extremely tight.Apple, AMD, NVIDIA, MediaTek, and Broadcom clients are all fighting for it</li>
+<li>TSMC has notified 5-10% price increases for 3-5nm customers</li>
+</ul>
+<p>For OpenAI, getting a tape-out slot on N3 is itself a hidden resource brought by Broadcom's long-term customer relationships.</p>
+<h3 id="article-section-9">9 Months to Tape-Out: "The Fastest ASIC Development Cycle in History" (OpenAI's Claim)</h3>
+<p>Jalapeño took only 9 months from architecture design to tape-out. OpenAI claims this is "the fastest ASIC development cycle in the history of high-performance advanced semiconductors." Comparisons:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Comparable</th>
+<th>Development Cycle</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño</td>
+<td>9 months (architecture to tape-out)</td>
+</tr>
+<tr>
+<td>Google TPU v1</td>
+<td>~15 months (start to deployment)</td>
+</tr>
+<tr>
+<td>Google TPU v2-v4</td>
+<td>12-18 months/generation</td>
+</tr>
+<tr>
+<td>AWS Trainium v1 → v2</td>
+<td>~24 months</td>
+</tr>
+<tr>
+<td>Apple M-series</td>
+<td>24-36 months</td>
+</tr>
+<tr>
+<td>Traditional chip company comparable projects</td>
+<td>24-36 months</td>
+</tr>
+</tbody>
+</table></div>
+<p>⚠️ Analysts on Zhihu point out that "9 months" may be counted from some intermediate node. OpenAI and Broadcom's joint development actually started in mid-2024 (described by media at the time as "18 months of secret R&amp;D"), and actual architecture exploration may have begun earlier. Compressing "18 months" into "9 months" is a PR choice, but even so, it's extremely fast.</p>
+<h3 id="article-section-10">The Real Substance Behind "9 Months"</h3>
+<p>Breaking down the time savings:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Time-saving Source</th>
+<th>Estimated Contribution</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>18 months of pre-architecture exploration and Broadcom collaboration groundwork</td>
+<td>3-4 months saved (counted into "formal R&amp;D")</td>
+</tr>
+<tr>
+<td>AI-accelerated PPA optimization (<a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a> / Cerebrus-class tools)</td>
+<td>2-3 months saved</td>
+</tr>
+<tr>
+<td>Broadcom IP reuse (Tomahawk, SerDes, HBM PHY)</td>
+<td>2-3 months saved</td>
+</tr>
+<tr>
+<td>AI-accelerated verification, thermal simulation, sign-off</td>
+<td>1-2 months saved</td>
+</tr>
+<tr>
+<td>Traditional circuit design and tape-out prep</td>
+<td>2-3 months (still required)</td>
+</tr>
+</tbody>
+</table></div>
+<p>OpenAI didn't perform a miracle.they used every available tool in the industry to the extreme, plus Broadcom's ASIC engineering reuse, to compress the timeline to 9 months.</p>
+<hr />
+<h2 id="article-section-11">3. Positioning: Inference ASIC, Not Training Chip</h2>
+<h3 id="article-section-12">"Intelligence Processor"—OpenAI's Name for Its Own Chip</h3>
+<p>This is not marketing language; it defines the essential difference from a GPU.</p>
+<p>Jalapeño does not do training, only inference.</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Training</th>
+<th>Inference</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Purpose</td>
+<td>Make the model learn</td>
+<td>Make the model answer questions</td>
+</tr>
+<tr>
+<td>Characteristics</td>
+<td>One-time, high precision, crazy compute</td>
+<td>Continuous operation, latency-sensitive, cost-king</td>
+</tr>
+<tr>
+<td>Cost nature</td>
+<td>Capital expenditure (CAPEX)</td>
+<td>Operating expenditure (OPEX)</td>
+</tr>
+<tr>
+<td>OpenAI 2025 H1 inference spend</td>
+<td>.</td>
+<td>$5.02 billion</td>
+</tr>
+<tr>
+<td>Industry estimate of inference share</td>
+<td>.</td>
+<td>Inference ~60-70% of total AI operating cost (industry-standard estimate)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-13">Why 2026 Is the Right Time</h3>
+<p>Launching an inference chip in 2023 would have been too risky.the model architecture was iterating rapidly (from pure Transformer to MoE to hybrid architectures), and an ASIC could be obsolete by the time it shipped. By 2026, Transformer + MoE has become the dominant paradigm, architecture has stabilized, and the commercial risk of custom ASICs has dropped to an acceptable range.</p>
+<p>Three strategic considerations:</p>
+<ol>
+<li>Technology maturity window: Model architecture is stable; the ASIC won't fall behind</li>
+<li>Commercial pressure tipping point: Inference costs crossed a critical threshold in 2025; a cost-reduction solution is needed</li>
+<li>Supply chain diversification "floor": Break free from single dependence on NVIDIA</li>
+</ol>
+<h3 id="article-section-14">Business Logic: Breaking NVIDIA Dependence</h3>
+<p>OpenAI compute infrastructure history:</p>
+<ul>
+<li>2023–2024: ~20,000 H100 (GPT-4 training + inference)</li>
+<li>2025: H200 + Grace Hopper (GPT-5 training)</li>
+<li>2026: B200/GB200 (multimodal model training)</li>
+</ul>
+<p>Cost structure: In 2025, OpenAI's total spending was $34 billion, revenue $13 billion, net loss $20.9 billion. H1 inference spend was $5.02 billion (annualized ~$10B), accounting for ~30% of total spending (OpenAI's own figures). The industry-standard estimate is that inference is 60-70% of total AI operating cost.the gap between the two calibers is whether "AI operating cost" includes training or not. CFO Sarah Friar has warned: if revenue growth doesn't keep up with data center contract expansion, compute costs could soar to $85 billion by 2028.</p>
+<p>Jalapeño targets directly the most frequent and most expensive segment.inference. If Hock Tan's "50% cost reduction" claim holds, it means:</p>
+<ul>
+<li>Per-token cost halved → ChatGPT free user service capacity doubles</li>
+<li>Same budget serves more users → directly affects OpenAI's break-even point</li>
+<li>Same conditions free up budget for training (still buying NVIDIA GPUs) → overall compute expansion accelerates</li>
+</ul>
+<hr />
+<h2 id="article-section-15">4. Architecture and Specifications: Systolic Array, HBM, Arm CPU, Tomahawk Interconnect</h2>
+<h3 id="article-section-16">Core Architecture: Systolic Array</h3>
+<p>The <strong>Systolic Array</strong> is the AI accelerator architecture pioneered by Google's TPU v1 (2016). The name comes from cardiac systole—data flows regularly between processing elements (PEs) like blood, with each PE repeatedly doing the same thing (typically multiply-accumulate).</p>
+<p>OpenAI's choice of systolic array is doubling down on a paradigm already validated by Google, not adventurously experimenting.</p>
+<h3 id="article-section-17">Benefits of Systolic Array for Dense Model Inference</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig2-systolic-vs-gpu.png" alt="Systolic array vs GPU data flow: 70-90% vs 30-40% utilization" loading="lazy" decoding="async" width="1280" height="669" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-b07b78f6df85859b-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-b07b78f6df85859b-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig2-systolic-vs-gpu.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Systolic array vs GPU data flow: 70-90% vs 30-40% utilization</figcaption></figure>
+<p>Dense models (like Llama-3-70B style) have all parameters participating in computation during every inference.</p>
+<ol>
+<li>Data Movement Minimization</li>
+</ol>
+<ul>
+<li>Traditional GPU: each CUDA core requires independent register read/write</li>
+<li>Systolic array: weights flow in from the left, "passing" through the array without "re-reading," only interacting with HBM at the boundary</li>
+<li>Less data movement = direct power savings = improved performance per watt</li>
+</ul>
+<ol start="2">
+<li>Extreme Compute Density</li>
+</ol>
+<ul>
+<li>A 128×128 systolic array = 16,384 MAC units, all working simultaneously</li>
+<li>Doesn't need very high frequency, but completes ~3.3 trillion INT8 ops/sec</li>
+<li>Perfect for the Transformer "matrix multiply → matrix multiply → matrix multiply" pattern</li>
+</ul>
+<ol start="3">
+<li>Regular Data Flow</li>
+</ol>
+<ul>
+<li>Batch size and sequence length are relatively stable during inference</li>
+<li>Doesn't need the GPU's flexibility to "run any computation pattern"</li>
+<li>Hardware utilization can stay stable at 70-90% (far above GPU's 30-40%)</li>
+</ul>
+<h3 id="article-section-18">Systolic Array for MoE: Matches and Conflicts</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig5-moe-systolic.png" alt="MoE inference on systolic array: routing → sub-array allocation → matmul → KV share" loading="lazy" decoding="async" width="1280" height="1036" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-5812631c3a2cdf76-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-5812631c3a2cdf76-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig5-moe-systolic.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>MoE inference on systolic array: routing → sub-array allocation → matmul → KV share</figcaption></figure>
+<p>OpenAI's GPT-4 / GPT-5 / GPT-5.3 are all based on the MoE architecture. MoE has two key features:</p>
+<ul>
+<li>Sparse activation: 1.8 trillion total parameters, but only 2% (~36 billion) activated per token</li>
+<li>Expert routing: Router dynamically selects Top-K experts for each token (typical K=2~8)</li>
+</ul>
+<h4>Matches</h4>
+<ol>
+<li>Local Matrix Multiplication Still Dominates Compute</li>
+</ol>
+<ul>
+<li>Even with MoE, the FFN computation inside activated experts is still huge matrix multiplication</li>
+<li>DeepSeek-R1's activated expert FFN: ~50B params × batch × seq_len</li>
+<li>This part is fully suited to systolic array's high-density matrix multiplication</li>
+</ul>
+<ol start="2">
+<li>Intra-Expert Computation Is Regular</li>
+</ol>
+<ul>
+<li>Once the Router decides which experts to activate, the subsequent matrix multiply path is determined</li>
+<li>Software/hardware can "pre-warm" the corresponding systolic array regions in advance</li>
+<li>This predictability + local regularity is the sweet spot for systolic arrays</li>
+</ul>
+<ol start="3">
+<li>KV Cache Reuse Friendly</li>
+</ol>
+<ul>
+<li>In MoE inference, the attention layer's KV Cache is shared across all experts</li>
+<li>The systolic array data flow model is well-suited to "weight resident, KV data flow" attention computation</li>
+</ul>
+<h4>Conflicts</h4>
+<ol>
+<li>Dynamic Expert Routing</li>
+</ol>
+<ul>
+<li>Different tokens go to different experts → array utilization may fluctuate wildly</li>
+<li>If K=2, perhaps only 25% of the array is busy</li>
+<li>Response: Hardware reserves "expert broadcast bus" so array sections can load different expert weights; or token sorting for batch scheduling</li>
+</ul>
+<ol start="2">
+<li>Increased Communication Overhead</li>
+</ol>
+<ul>
+<li>MoE's "Expert Parallelism" inherently requires cross-card communication</li>
+<li>After routing, the activated experts may be on different chips</li>
+<li>This is why OpenAI must use Broadcom Tomahawk (high-speed interconnect) for large-scale clusters</li>
+</ul>
+<ol start="3">
+<li>Load Imbalance</li>
+</ol>
+<ul>
+<li>Router probability distribution may cause certain experts to be selected more often</li>
+<li>Requires "hard truncation + re-routing" mechanisms</li>
+<li>Systolic arrays are sensitive to this imbalance because the PE array is physically fixed</li>
+</ul>
+<h3 id="article-section-19">Inferred Jalapeño Response Strategy</h3>
+<p>Although no ISA documentation is public, from OpenAI's emphasis on "designed from zero for LLM inference" we can infer:</p>
+<ul>
+<li>Array scale may not be a single oversized array, but multiple medium-scale systolic arrays (e.g., 8-16 sub-arrays of 64×64)</li>
+<li>Can flexibly assign experts to different sub-arrays based on routing results</li>
+<li>Tomahawk network chips support large-scale expert parallelism, extending "hardware sparsity" to "cluster sparsity"</li>
+</ul>
+<h3 id="article-section-20">Confirmed Technical Details</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th>Estimated/Confirmed</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>TSMC N3</td>
+</tr>
+<tr>
+<td>Core architecture</td>
+<td>Systolic Array</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>HBM3E or HBM4 (estimated 80-144GB)</td>
+</tr>
+<tr>
+<td>Task scheduling CPU</td>
+<td>Arm custom design</td>
+</tr>
+<tr>
+<td>Network interconnect</td>
+<td>Broadcom Tomahawk series switches</td>
+</tr>
+<tr>
+<td>Theoretical compute (est.)</td>
+<td>~10-13 PFLOPS (INT8/FP8)</td>
+</tr>
+<tr>
+<td>Per-token energy</td>
+<td>~30% lower than Blackwell</td>
+</tr>
+<tr>
+<td>Inference cost reduction</td>
+<td>~50% (Hock Tan)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-21">Four Optimization Dimensions (Richard Ho)</h3>
+<p>OpenAI's hardware lead emphasized Jalapeño has comprehensive optimization across four dimensions:</p>
+<ol>
+<li>Kernel . Hardware-level hardcoding for LLM core operators (matrix multiply, attention)</li>
+<li>Memory Movement . Reducing data shuttling between HBM and compute units</li>
+<li>Network . Tomahawk enables low-latency interconnect for large-scale clusters</li>
+<li>Service Model . Co-optimization for online inference batching, KV Cache residency, etc.</li>
+</ol>
+<p>These four optimizations let the chip's real-world utilization approach theoretical peak, unlike GPUs that have "high peak, low utilization (30-40%)."</p>
+<hr />
+<h2 id="article-section-22">5. Process and Compute Estimation: vs Google TPU v7/v8</h2>
+<h3 id="article-section-23">Process Estimation Basics</h3>
+<p>TSMC N3 vs N5: logic density +60-70%, same-frequency power -25-30%. This is an objective benchmark, applicable to all N3 customers.</p>
+<h3 id="article-section-24">Google TPU Known Key Data</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Release</th>
+<th>Process</th>
+<th>FP8 Compute/Chip</th>
+<th>HBM</th>
+<th>Cluster Scale</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>TPU v6 Trillium</td>
+<td>2024.5</td>
+<td>5nm</td>
+<td>~1 PFLOPS</td>
+<td>32GB</td>
+<td>256 cards</td>
+<td>4.7x v5e performance</td>
+</tr>
+<tr>
+<td>TPU v7 Ironwood</td>
+<td>2025.11</td>
+<td>TSMC 3nm</td>
+<td>4.6 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>9,216 cards (42.5 EFLOPS)</td>
+<td>100% liquid cooling, ~980W</td>
+</tr>
+<tr>
+<td>TPU 8t "Sunfish"</td>
+<td>Released 2026.4</td>
+<td>Est. 3nm</td>
+<td>Est. ~12 PFLOPS</td>
+<td>Est. 192GB+</td>
+<td>Same</td>
+<td>Training-only, Broadcom design</td>
+</tr>
+<tr>
+<td>TPU 8i "Zebrafish"</td>
+<td>Released 2026.4</td>
+<td>Est. 3nm</td>
+<td>Est. 3-4 PFLOPS</td>
+<td>384MB SRAM×3</td>
+<td>Same</td>
+<td>Inference-only, MediaTek design</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-25">Jalapeño Compute Estimation</h3>
+<p>OpenAI didn't disclose die size, HBM count, or transistor count. But there are public clues:</p>
+<ul>
+<li>Process: TSMC N3 (same generation as TPU v7 Ironwood)</li>
+<li>Network: Broadcom Tomahawk</li>
+<li>Hock Tan claims "performance comparable to Blackwell"</li>
+</ul>
+<p>Using TPU v7 Ironwood's 4.6 PFLOPS as baseline.NVIDIA Blackwell B200 in FP8 is 20 PFLOPS, but that's a dual-die, 208 billion transistors, 1600mm² die size, 1200W TDP monster.</p>
+<p>Jalapeño's compute estimate must be done in two steps.</p>
+<p>(a) FP8 peak compute estimate (direct Blackwell comparison):</p>
+<ul>
+<li>Reason 1: ASIC architecture is more efficient than GPU; same transistor budget yields more equivalent compute</li>
+<li>Reason 2: Hock Tan says "comparable to Blackwell".this refers to effective throughput (see b), not direct FP8 peak comparison</li>
+<li>Reason 3: Lei Tech's "10 PFLOPS" speculation falls in a reasonable range</li>
+<li>Reason 4: With FP4/FP6 quantization, could reach 20+ PFLOPS (approaching Blackwell Ultra's FP4 15 PFLOPS)</li>
+<li>FP8 peak compute estimate: 8-13 PFLOPS</li>
+</ul>
+<p>(b) Effective inference throughput comparison (what Hock Tan actually said):</p>
+<ul>
+<li>ASIC achieves 70-90% utilization on LLM inference workloads; GPUs typically 30-40%</li>
+<li>For the same "FP8 peak compute", ASIC's effective throughput can be 2x that of a GPU</li>
+<li>Hock Tan's "comparable to Blackwell" refers to this effective throughput, not peak FP8 equivalence</li>
+<li>Note: Hock Tan's original quote's specific context is not cited in public reporting.this interpretation is my reasonable inference</li>
+</ul>
+<h3 id="article-section-26">Direct Compute Comparison (Estimated)</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig3-perf-per-watt.png" alt="Performance vs efficiency per watt scatter: Jalapeño sits in inference efficiency sweet spot" loading="lazy" decoding="async" width="1280" height="933" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-ac48aa0f16f90490-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-ac48aa0f16f90490-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig3-perf-per-watt.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Performance vs efficiency per watt scatter: Jalapeño sits in inference efficiency sweet spot</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Chip</th>
+<th>Process</th>
+<th>FP8 Compute</th>
+<th>Memory</th>
+<th>Single-Card Power</th>
+<th>Interconnect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI Jalapeño (est.)</td>
+<td>TSMC 3nm</td>
+<td>~10-13 PFLOPS</td>
+<td>80-144GB HBM3E/4</td>
+<td>300-500W (est.)</td>
+<td>Broadcom Tomahawk</td>
+</tr>
+<tr>
+<td>Google TPU v7 Ironwood</td>
+<td>TSMC 3nm</td>
+<td>4.6 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>~980W</td>
+<td>OCS Jupiter 32Tbps</td>
+</tr>
+<tr>
+<td>Google TPU 8i (inference)</td>
+<td>Est. 3nm</td>
+<td>Est. 3-4 PFLOPS</td>
+<td>1.15GB on-chip SRAM (main HBM undisclosed)</td>
+<td>Est. 600W</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>Google TPU 8t (training)</td>
+<td>Est. 3nm</td>
+<td>Est. 12 PFLOPS</td>
+<td>Est. 192GB+ HBM3E</td>
+<td>Est. 980W</td>
+<td>Same</td>
+</tr>
+<tr>
+<td>NVIDIA B200</td>
+<td>TSMC 4NP</td>
+<td>20 PFLOPS</td>
+<td>192GB HBM3E</td>
+<td>1200W</td>
+<td>NVLink 5.0 1.8TB/s</td>
+</tr>
+<tr>
+<td>NVIDIA GB300</td>
+<td>TSMC 4NP</td>
+<td>~7-8 PFLOPS (FP8 est.) / 15 PFLOPS FP4</td>
+<td>288GB HBM3E</td>
+<td>~1400W</td>
+<td>NVLink 5.0</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-27">Key Observations</h3>
+<ol>
+<li>Jalapeño Single-Card Compute May Exceed TPU v7 Ironwood
+If the estimate is correct (10-13 PFLOPS FP8), Jalapeño's single-card compute is 2-3x Ironwood's. But ASIC vs ASIC needs a discount—TPU also has to accommodate VPU (vector processing unit) and other general-purpose parts, with die area not entirely systolic array.</li>
+<li>HBM Is Jalapeño's Potential Weakness</li>
+</ol>
+<p>TPU Ironwood has 192GB HBM3E, 7.4 TB/s bandwidth. If Jalapeño has 80-144GB, 3-4 TB/s bandwidth:</p>
+<ul>
+<li>Large model inference (70B-200B parameters) requires HBM to hold weights + KV Cache</li>
+<li>144GB just fits 70B FP16 weights (140GB), with little KV space</li>
+<li>This means Jalapeño must combine with model sharding or quantization to serve large models</li>
+<li>Speculation: Jalapeño serves GPT-5.3-style mixed-precision + MoE expert-sharded models, with single cards holding only partial experts</li>
+</ul>
+<ol start="3">
+<li>Single-Card Power Is Jalapeño's Clear Advantage</li>
+</ol>
+<ul>
+<li>ASIC energy efficiency is 2-3x GPU.this is industry consensus</li>
+<li>300-500W TDP allows simpler cooling (air cooling or light liquid cooling)</li>
+<li>This is likely the main source of Jalapeño's 50% inference cost reduction.not just cheaper chips, but also electricity savings</li>
+</ul>
+<ol start="4">
+<li>Cluster Scalability Is Jalapeño's Open Question</li>
+</ol>
+<p>TPU Ironwood clusters support 9,216 cards, 42.5 EFLOPS aggregate compute. How far can Jalapeño's Tomahawk network scale? OpenAI hasn't disclosed, but the 10GW data center target implies needing millions of cards.</p>
+<h3 id="article-section-28">Performance Per Watt: The Real Battle</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>OpenAI Jalapeño</th>
+<th>Google TPU v7 Ironwood</th>
+<th>NVIDIA B200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Single-card FP8 compute</td>
+<td>~10-13 PFLOPS</td>
+<td>4.6 PFLOPS</td>
+<td>20 PFLOPS</td>
+</tr>
+<tr>
+<td>Single-card power</td>
+<td>300-500W</td>
+<td>980W</td>
+<td>1200W</td>
+</tr>
+<tr>
+<td>FP8 compute per watt (TFLOPS/W)</td>
+<td>~29</td>
+<td>~4.7</td>
+<td>~17</td>
+</tr>
+<tr>
+<td>Inference cost (relative)</td>
+<td>50%</td>
+<td>44% TCO advantage</td>
+<td>Baseline</td>
+</tr>
+</tbody>
+</table></div>
+<p>If Jalapeño truly achieves ~29 TFLOPS/W (theoretical range 20-43 TFLOPS/W, depending on actual power and compute), it will be the most energy-efficient AI accelerator in history. But this is single-card paper numbers; real "watts per useful throughput" in actual inference workloads will be discounted.</p>
+<hr />
+<h2 id="article-section-29">6. Physical Chip Analysis: 3nm, Die Size, Transistor Count</h2>
+<h3 id="article-section-30">Die Size and Transistor Count</h3>
+<p>Although OpenAI hasn't released die photos or detailed physical dimensions, combining known parameters we can infer:</p>
+<ul>
+<li>Process: TSMC N3 (same generation as Apple M4)</li>
+<li>Transistor count: Not disclosed. Considering 3nm density and small team design capability, estimated at 50-150 billion transistors (NVIDIA Blackwell B200 is ~208 billion, dual-die)</li>
+<li>Die size estimate: ~600-900mm² (single die, much smaller than B200's 1600mm²)</li>
+<li>Packaging: Speculated to use CoWoS-S or CoWoS-L advanced packaging, with HBM and compute die connected through silicon interposer</li>
+</ul>
+<h3 id="article-section-31">Thermal Design</h3>
+<p>Combined with 3nm process energy efficiency and ASIC architecture's low power characteristics:</p>
+<ul>
+<li>Estimated TDP: 300-500W (far below Blackwell's 1200W)</li>
+<li>Cooling solution: Possibly air cooling + partial liquid cooling, or full liquid cooling</li>
+<li>This means OpenAI's data center cooling costs may be only 1/2-1/3 of Blackwell clusters</li>
+</ul>
+<h3 id="article-section-32">HBM and Memory Hierarchy</h3>
+<ul>
+<li>HBM3E (estimated 6-8 stacks)</li>
+<li>Total capacity estimate: 80-144GB</li>
+<li>Bandwidth estimate: 3-4 TB/s</li>
+</ul>
+<p>Critical Physical Bottleneck: HBM accounts for 30-40% of AI ASIC total cost. Hock Tan has publicly stated that HBM squeezes Broadcom's custom AI chip margins below those of other product lines like network switches.</p>
+<h3 id="article-section-33">"AI Designs AI Chips" . The Real Substance</h3>
+<p>OpenAI's public narrative is "GPT models participated in chip design".but this is PR framing that needs to be split into two levels:</p>
+<ul>
+<li>✅ Reality: AI participated in logic circuit routing optimization, thermal performance management, power prediction and other EDA steps. These tasks traditionally require weeks of engineering team iteration; AI can complete them in hours</li>
+<li>❌ Misleading framing: This doesn't mean "AI designed the chip." The most critical front-end architecture definition (systolic array choice, memory hierarchy design, ISA definition) is still done by Richard Ho's team</li>
+</ul>
+<h3 id="article-section-34">Industry Progress on AI-Assisted Chip Design</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig4-ai-eda-flow.png" alt="AI-assisted chip design 9-month tape-out flow: human + AI division" loading="lazy" decoding="async" width="1280" height="889" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-77ef177382353ad2-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-77ef177382353ad2-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig4-ai-eda-flow.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>AI-assisted chip design 9-month tape-out flow: human + AI division</figcaption></figure>
+<p>This part is very clear by 2026.AI-assisted chip design is not OpenAI's invention but a paradigm shift the entire EDA industry has been undergoing for the past two years:</p>
+<ol>
+<li>Synopsys <a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a> (Design Space Optimization AI)</li>
+</ol>
+<ul>
+<li>Released 2020, industry's earliest AI-assisted EDA tool</li>
+<li>Uses reinforcement learning to search PPA optimum in chip synthesis and place-and-route</li>
+<li>Has helped Samsung, Renesas, NVIDIA complete hundreds of tape-outs</li>
+<li>Measured: Compared to manual work, compresses engineering time from weeks to hours, achieves 10-20% additional optimization in power, performance, area</li>
+</ul>
+<ol start="2">
+<li>Cadence Cerebrus</li>
+</ol>
+<ul>
+<li>Released 2022, competing with <a href="http://DSO.ai" target="_blank" rel="noopener noreferrer">DSO.ai</a></li>
+<li>Automatically parallel-runs Innovus physical implementation flow, AI adjusts parameters</li>
+<li>Key data: As of June 2026, adopted by over 2,000 chip tape-outs
+<ul>
+<li>Compute efficiency +~4x</li>
+<li>Turnaround time -~2x</li>
+<li>PPA improvement +~15%</li>
+</ul>
+</li>
+</ul>
+<ol start="3">
+<li>Cadence ChipStack (Released 2026, industry's first L5 autonomous chip design AI Agent)</li>
+</ol>
+<ul>
+<li>Released June 2026, world's first "virtual IC design engineer"</li>
+<li>EDA autonomy classification (analogous to autonomous driving L1-L5):
+<ul>
+<li>L1-L3: AI as tool assistance (current state)</li>
+<li>L4: AI can understand goals, autonomously call tools</li>
+<li>L5: AI can independently complete RTL generation, verification planning, formal verification, debugging, convergence</li>
+</ul>
+</li>
+<li>Cadence's "Mental Model" addresses LLM hallucination problems in chip design</li>
+</ul>
+<ol start="4">
+<li>Siemens Celus + Cadence Allegro X AI</li>
+</ol>
+<ul>
+<li>Focus on PCB-level design</li>
+<li>AI automatically generates schematic drafts, place-and-route drafts</li>
+</ul>
+<ol start="5">
+<li>China EDA Progress</li>
+</ol>
+<ul>
+<li>Shanghai Peifeng Tunan Semiconductor (headquarters moved to Zhangjiang in 2026)</li>
+<li>Empyrean Technology, Primarius Technologies (listed companies) accelerating AI-native EDA</li>
+</ul>
+<p>Conclusion: The "real substance" of OpenAI's 9-month tape-out is "3-4 months of pre-architecture exploration by the OpenAI + Broadcom team + 2-3 months of AI-accelerated PPA optimization + 2-3 months of Broadcom IP reuse + 1-2 months of AI-accelerated verification and thermal simulation".not "AI designed the chip from start to finish."</p>
+<hr />
+<h2 id="article-section-35">7. Software Adaptation: Vertical Integration Advantages and Ecosystem Lock-in Costs</h2>
+<h3 id="article-section-36">Advantage: OpenAI Is Making a Chip for Itself</h3>
+<p>Jalapeño's biggest software advantage is no ecosystem migration <a href="http://problem.it" target="_blank" rel="noopener noreferrer">problem.it</a> doesn't need to sell externally, only adapt to OpenAI's own models:</p>
+<ul>
+<li>Model adaptation range: Verified with GPT-5.3, Codex, Spark</li>
+<li>Forward compatibility with model iterations: Richard Ho states "it will adapt well to all future versions of LLMs"</li>
+<li>Inference framework: OpenAI's own inference stack (likely Triton-based open-source compiler or proprietary engine)</li>
+<li>MRC protocol groundwork: In 2025-2026, OpenAI introduced MRC (Multi-Path Reliable Connection) protocol at the model layer, working with AMD, Broadcom, Intel, NVIDIA, Microsoft on multi-chip high-speed communication optimization</li>
+</ul>
+<h3 id="article-section-37">The Gap with NVIDIA's Ecosystem</h3>
+<p>NVIDIA's CUDA moat is not just the programming language, but:</p>
+<ul>
+<li>500+ optimized libraries (cuBLAS, cuDNN, TensorRT, TensorRT-LLM)</li>
+<li>Millions of developer ecosystem</li>
+<li>Complete training → inference → deployment toolchain</li>
+</ul>
+<p>In contrast, Jalapeño's software stack is a vertical stack customized for <a href="http://OpenAI.an" target="_blank" rel="noopener noreferrer">OpenAI.an</a> advantage (extreme optimization) and a disadvantage (not general-purpose, cannot capture external ecosystem dividends).</p>
+<h3 id="article-section-38">The Real Bet on Software Adaptation</h3>
+<p>Jalapeño doesn't need global developers writing CUDA code, but it must solve:</p>
+<ul>
+<li>Toolchain for migrating models from H100 to Jalapeño</li>
+<li>Inference optimization (quantization, KV Cache reuse, continuous batching)</li>
+<li>Integration with OpenAI's existing inference infrastructure</li>
+<li>Cluster scheduling (Tomahawk interconnect low-latency routing)</li>
+</ul>
+<p>This is Jalapeño's real risk.the hardware tape-outped on time, but can the software be polished before large-scale deployment by end of 2026? Historically, hardware delivery is easy; software ecosystem maturity takes 2-3 years.</p>
+<hr />
+<h2 id="article-section-39">8. Horizontal Comparison: AI ASIC Battlefield</h2>
+<h3 id="article-section-40">Flagship ASIC Specifications Comparison</h3>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>OpenAI Jalapeño</th>
+<th>Google TPU 8i</th>
+<th>Google TPU 8t</th>
+<th>AWS Trainium3</th>
+<th>AWS Inferentia2</th>
+<th>NVIDIA B200</th>
+<th>Microsoft Maia 200</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positioning</td>
+<td>Inference ASIC</td>
+<td>Inference ASIC</td>
+<td>Training ASIC</td>
+<td>Training ASIC</td>
+<td>Inference ASIC</td>
+<td>General GPU</td>
+<td>General inference</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>TSMC 3nm</td>
+<td>Est. 3nm</td>
+<td>Est. 3nm</td>
+<td>TSMC 3nm</td>
+<td>5nm</td>
+<td>TSMC 4NP</td>
+<td>Est. 5nm</td>
+</tr>
+<tr>
+<td>Compute (est./conf.)</td>
+<td>~10-13 PFLOPS</td>
+<td>~3-4 PFLOPS</td>
+<td>~12 PFLOPS</td>
+<td>~2.5 PFLOPS/card (source "2.52 EFLOPS" likely PFLOPS, per 144-chip cluster arithmetic)</td>
+<td>Lower</td>
+<td>20 PFLOPS</td>
+<td>Lower</td>
+</tr>
+<tr>
+<td>Memory</td>
+<td>HBM3E/4 (80-144GB)</td>
+<td>1.15GB on-chip SRAM (main HBM undisclosed)</td>
+<td>Est. 192GB+ HBM3E</td>
+<td>144GB HBM3E</td>
+<td>Lower</td>
+<td>192GB HBM3E</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Interconnect</td>
+<td>Tomahawk</td>
+<td>OCS Jupiter 32Tbps</td>
+<td>Same</td>
+<td>Custom</td>
+<td>Custom</td>
+<td>NVLink 5.0 (~1.8TB/s)</td>
+<td>Est. Ethernet</td>
+</tr>
+<tr>
+<td>Power</td>
+<td>300-500W</td>
+<td>Est. 600W</td>
+<td>Est. 980W</td>
+<td>Higher</td>
+<td>Lower</td>
+<td>~1200W</td>
+<td>Higher</td>
+</tr>
+<tr>
+<td>Cost advantage</td>
+<td>~50% vs GPU</td>
+<td>60-70% vs GPU</td>
+<td>40-50% vs GPU</td>
+<td>~50% vs H100</td>
+<td>~80% vs H100</td>
+<td>Baseline</td>
+<td>Est. 30%</td>
+</tr>
+<tr>
+<td>Availability</td>
+<td>OpenAI internal only</td>
+<td>External sales</td>
+<td>External sales</td>
+<td>AWS cloud</td>
+<td>AWS cloud</td>
+<td>Industry-wide</td>
+<td>Azure internal</td>
+</tr>
+<tr>
+<td>Training capability</td>
+<td>❌</td>
+<td>❌</td>
+<td>✅ Primary</td>
+<td>✅ Primary</td>
+<td>❌</td>
+<td>✅</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Developer ecosystem</td>
+<td>None (proprietary)</td>
+<td>Open (JAX/XLA)</td>
+<td>Open</td>
+<td>Neuron SDK</td>
+<td>Neuron SDK</td>
+<td>CUDA ecosystem</td>
+<td>Est. closed</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-41">Key Judgments</h3>
+<ol>
+<li>Google TPU: Most Mature ASIC Paradigm</li>
+</ol>
+<p>Google has accumulated 10 years of ASIC experience since TPU v1 (2016). TPU 8i (inference) / 8t (training) correspond to OpenAI's current path and future direction.</p>
+<p>Key differences:</p>
+<ul>
+<li>Ecosystem openness: In 2026, Google announced external sales of TPU, partnering with Blackstone to establish a $25 billion AI cloud computing company</li>
+<li>Software maturity: JAX + XLA compiler + TensorFlow deep coupling</li>
+<li>Cluster capability: TPU v7 single Pod 4,096 cards, v7 Ironwood cluster can reach 9,216 cards, 42.5 EFLOPS</li>
+<li>Power cost: TPU v7 single-chip 980W</li>
+<li>Inference cost advantage: TCO 44% lower than GB200</li>
+</ul>
+<ol start="2">
+<li>AWS Trainium: Largest-Scale ASIC Deployment on Cloud</li>
+</ol>
+<ul>
+<li>Trainium3 FP8 compute est. ~2.5 PFLOPS/card (source "2.52 EFLOPS" likely PFLOPS, per 144-chip cluster arithmetic), 144GB HBM3e</li>
+<li>Trainium3 vs Trainium2: performance +30-40%, power -40%</li>
+<li>AWS's biggest advantage: bundled with cloud services, developers don't buy chips, they rent</li>
+<li>Disadvantage: High Neuron SDK migration cost; Cohere/Stability AI report Trainium1/2 underperforming H100 in some scenarios</li>
+</ul>
+<ol start="3">
+<li>Microsoft Maia 200: Most Underrated Competitor</li>
+</ol>
+<p>Maia 200 released early 2026, two-plus years after Maia 100. Microsoft's special position:</p>
+<ul>
+<li>Simultaneously OpenAI's largest investor</li>
+<li>Azure also massively deploying NVIDIA GPUs</li>
+<li>Dual identity: both chip player and OpenAI's compute supplier</li>
+</ul>
+<ol start="4">
+<li>NVIDIA Blackwell: Defensive Posture, but Ample Ammunition</li>
+</ol>
+<ul>
+<li>MLPerf 6.0 training: all 7 categories #1</li>
+<li>GB300 NVL72 vs GB200: training speed +1.6x</li>
+<li>Single-chip power 1200W, next-gen Rubin estimated 2300W</li>
+<li>Biggest moat: CUDA ecosystem + full-stack software (TensorRT-LLM, NeMo, Megatron)</li>
+<li>8,192-GPU cluster has verified DeepSeek-V3 671B training</li>
+</ul>
+<ol start="5">
+<li>OpenAI Jalapeño's Unique Positioning</li>
+</ol>
+<p>Jalapeño is the only vertical ASIC in the table that from day one serves only one model family (GPT) and one workload (LLM inference). This is its biggest advantage.extreme vertical.and its biggest <a href="http://limitation.no" target="_blank" rel="noopener noreferrer">limitation.no</a> external sales, unable to amortize R&amp;D costs.</p>
+<hr />
+<h2 id="article-section-42">9. Chinese Vendor Self-Developed Chip Panorama</h2>
+<p>China's AI chip battlefield in 2026 shows three parallel paths: "national team + internet giants + model companies."</p>
+<h3 id="article-section-43">1. Alibaba Pingtouge: The Only "Full-Stack Self-Development" Aligned with OpenAI's Path</h3>
+<p>Latest release: Zhenwu M890 (May 20, 2026, at Apsara Conference)</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Spec</th>
+<th>Zhenwu 810E (2024)</th>
+<th>Zhenwu M890 (May 2026)</th>
+<th>Zhenwu V900 (2027Q3 roadmap)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Process</td>
+<td>Undisclosed</td>
+<td>Est. 5nm</td>
+<td>Est. 3nm</td>
+</tr>
+<tr>
+<td>HBM</td>
+<td>96GB HBM2e</td>
+<td>144GB HBM</td>
+<td>216GB</td>
+</tr>
+<tr>
+<td>Inter-chip interconnect</td>
+<td>700 GB/s</td>
+<td>800 GB/s</td>
+<td>1200 GB/s</td>
+</tr>
+<tr>
+<td>Relative performance</td>
+<td>1x (baseline)</td>
+<td>3x</td>
+<td>9x</td>
+</tr>
+<tr>
+<td>Use case</td>
+<td>Train-inference integrated</td>
+<td>Train-inference integrated + Agent optimized</td>
+<td>Train-inference integrated</td>
+</tr>
+</tbody>
+</table></div>
+<p>Key Facts:</p>
+<ul>
+<li>Manufacturing: SMIC</li>
+<li>Cumulative shipments: 560,000 chips (as of May 2026)</li>
+<li>Financial industry deployment exceeded 100,000 cards, covering 150+ institutions</li>
+<li>Self-developed ICN Switch 1.0 interconnect chip, can build 64-128 card super-nodes</li>
+<li>Bundled with Alibaba Xuantie RISC-V CPU, Yitian Arm server, Zhenyue SSD controller, Panmai SmartNIC</li>
+<li>Roadmap: "One generation per year" iteration (same as OpenAI's plan)</li>
+</ul>
+<p>Comparison with OpenAI's Path:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>OpenAI Jalapeño</th>
+<th>Alibaba Pingtouge Zhenwu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Positioning</td>
+<td>Pure inference</td>
+<td>Train-inference integrated</td>
+</tr>
+<tr>
+<td>External sales</td>
+<td>❌ OpenAI internal only</td>
+<td>✅ Alibaba Cloud + enterprise customers</td>
+</tr>
+<tr>
+<td>Foundry</td>
+<td>TSMC 3nm</td>
+<td>SMIC (est. 5nm)</td>
+</tr>
+<tr>
+<td>Ecosystem</td>
+<td>Proprietary (self-use only)</td>
+<td>Pingtouge + Alibaba Cloud</td>
+</tr>
+<tr>
+<td>Process gap</td>
+<td>3nm (leading)</td>
+<td>Est. 5nm (one generation behind)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-44">2. ByteDance: Tiered Domestic Compute Procurement</h3>
+<p>ByteDance's approach completely splits its chip supply chain into training and inference:</p>
+<p><strong>Training (Large-Scale Model Pretraining):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Supplier</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Huawei Ascend</td>
+<td>✅ Confirmed</td>
+<td>Primary training supplier. 2026 plan: ~200,000–250,000 Ascend 910c + 950 chips, equivalent to over RMB 40 billion in server orders (Yicai, Aiqicha cross-verified)</td>
+</tr>
+<tr>
+<td>Cambricon (Siyuan Series)</td>
+<td>⚠️ Industry consensus as supplier; officially denied</td>
+<td>Widely reported as one of ByteDance's top two suppliers. But Cambricon denied to Yicai on June 18, calling circulating "MLU580/690 supply memos" fabricated. Neither party has publicly confirmed a procurement relationship</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Inference (High-Concurrency Online Serving):</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Supplier</th>
+<th>Status</th>
+<th>Notes</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iluvatar CoreX Zhikai Series</td>
+<td>🔄 Under negotiation</td>
+<td>June 2026 Reuters/Yicai reports: negotiating ≥50,000 Zhikai inference GPUs (7nm) for Doubao inference. If closed, Iluvatar becomes ByteDance's third domestic GPU supplier. Zhikai average unit ~RMB 12,000/chip (Huatai Securities)</td>
+</tr>
+<tr>
+<td>Kunlunxin</td>
+<td>🔄 Under consideration</td>
+<td>Reuters June 15 reports ByteDance "also considering" Kunlunxin chips; no quantity or confirmation. Tencent is already a Kunlunxin client (TechWeb June 18)</td>
+</tr>
+</tbody>
+</table></div>
+<p>ByteDance's Compute Bill:</p>
+<ul>
+<li>2026 AI infrastructure capex: ~RMB 200 billion (Reuters/Bloomberg; upper range up to 700 billion under different accounting)</li>
+<li>Doubao MAU 345–368 million, daily Token calls 120 trillion</li>
+<li>Chip procurement budget ~RMB 85 billion, over half allocated to domestic chips</li>
+<li>ByteDance 2025 net profit shrank over 70% YoY (IFRS basis, includes non-cash items such as preferred share and option cost changes. Douyin Group VP Li Liang responded April 20: "Excluding these factors, overall revenue and profit still grew")</li>
+</ul>
+<h3 id="article-section-45">3. DeepSeek: Model + Domestic Chip Closed Loop (Not the OpenAI Path)</h3>
+<p>Latest milestone: DeepSeek V4 Pro (April 2026)</p>
+<ul>
+<li>Total parameters: 1.6 trillion (MoE)</li>
+<li>Actually activated: ~5-8%</li>
+<li>World's first trillion-parameter large model with full-stack adaptation to Huawei Ascend chips</li>
+<li>Inference speed reaches 35x of the initial Ascend migration baseline (DeepSeek's claim, comparison baseline is the early Ascend port version, not H100 or other model comparisons)</li>
+</ul>
+<p>DeepSeek's Distinctiveness:</p>
+<p>DeepSeek doesn't self-develop chips, but lets models perfectly adapt to domestic chips. This route is smarter than self-developing chips:</p>
+<ul>
+<li>The model company directly controls the full training-inference stack</li>
+<li>Holds the choice of "which operators to ASIC hardcode, which to use general compute"</li>
+<li>Collaborates with Huawei Ascend, Cambricon, Hygon, Moore Threads, MetaX, etc.</li>
+</ul>
+<p>DeepSeek V4 on Huawei Ascend key data:</p>
+<ul>
+<li>Through PTX operator layer rewrite + communication layer optimization</li>
+<li>API pricing is only 1/10 of OpenAI</li>
+</ul>
+<p>Valuation:</p>
+<ul>
+<li>June 2026: completed first external financing round of 50 billion yuan (~$7.4 billion)</li>
+<li>Post-money valuation over $50 billion (soared from $10 billion to $50 billion in two months)</li>
+<li>National Big Fund led investment, Tencent, Alibaba, CATL, JD, NetEase followed</li>
+<li>Founder Liang Wenfeng personally invested 20 billion yuan</li>
+</ul>
+<h3 id="article-section-46">4. Zhipu AI: Deep Adaptation with Domestic Chip Clusters</h3>
+<p>Latest action: GLM-5 + Full Domestic Chip Adaptation (Feb 2026)</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Domestic Chip</th>
+<th>Adapted</th>
+<th>Performance</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Huawei Ascend</td>
+<td>✅</td>
+<td>First implementation of W4A8 mixed-precision quantization, single Atlas 800TA3 machine matches H100 dual-card</td>
+</tr>
+<tr>
+<td>Moore Threads</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Cambricon</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Kunlunxin</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>MetaX</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Enflame</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+<tr>
+<td>Hygon</td>
+<td>✅</td>
+<td>-</td>
+</tr>
+</tbody>
+</table></div>
+<p>Zhipu's Special Contribution:</p>
+<ul>
+<li>First implementation of W4A8 quantization (weights 4-bit, activations 8-bit) on Ascend.this is an industry breakthrough</li>
+<li>In long-sequence, low-latency scenarios, deployment cost reduced 50%</li>
+<li>Zhipu itself doesn't self-develop chips, but as the "model layer," it promotes "model-chip" co-design</li>
+</ul>
+<h3 id="article-section-47">5. Overall Domestic Chip Landscape</h3>
+<p>Domestic AI chip shipments (IDC 2025 stats, includes NVIDIA China shipments + Huawei/Alibaba partial self-use estimates):</p>
+<ul>
+<li>China AI accelerator annual shipments: 4 million cards</li>
+<li>Domestic combined: 1.65 million cards, market share 41%</li>
+<li>Morgan Stanley predicts 2030 domestic share 76%</li>
+<li>Note: 1.65M domestic includes Huawei self-use Ascend + Alibaba self-use Zhenwu; excluding self-use, pure commercial shipments are ~1.2M</li>
+</ul>
+<p>9 Domestic AI Chips Receiving National Security Certification Level I (May 26, 2026):</p>
+<ul>
+<li>Huawei HiSilicon Ascend</li>
+<li>Hygon DCU</li>
+<li>Biren Technology</li>
+<li>Vimicro Technology (Starlight Smart 5)</li>
+<li>Pingtouge (Zhenwu series)</li>
+<li>Enflame Technology</li>
+<li>Moore Threads</li>
+<li>MetaX</li>
+<li>Kunlunxin</li>
+</ul>
+<h3 id="article-section-48">6. ByteDance vs Alibaba vs DeepSeek vs Zhipu: Path Comparison</h3>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/openai-jalapeno-deep-analysis/en-fig6-china-vendors.png" alt="China's four AI chip vendor paths: self-dev / procurement / model self-adapt / ecosystem adapt" loading="lazy" decoding="async" width="1280" height="1050" srcset="/media/articles/openai-jalapeno-deep-analysis/image.locsic-999346b3020fad68-640.webp 640w, /media/articles/openai-jalapeno-deep-analysis/image.locsic-999346b3020fad68-960.webp 960w, /media/articles/openai-jalapeno-deep-analysis/en-fig6-china-vendors.png 1280w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>China's four AI chip vendor paths: self-dev / procurement / model self-adapt / ecosystem adapt</figcaption></figure>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>ByteDance</th>
+<th>Alibaba</th>
+<th>DeepSeek</th>
+<th>Zhipu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Self-developed chip</td>
+<td>❌ (rumors only)</td>
+<td>✅ Zhenwu series (2 generations)</td>
+<td>❌</td>
+<td>❌</td>
+</tr>
+<tr>
+<td>Main strategy</td>
+<td>Procurement + integration</td>
+<td>Full-stack self-development</td>
+<td>Model adapts to domestic</td>
+<td>Model adapts to domestic</td>
+</tr>
+<tr>
+<td>Process</td>
+<td>Mixed process nodes</td>
+<td>Est. 5nm</td>
+<td>Domestic</td>
+<td>Domestic</td>
+</tr>
+<tr>
+<td>Train-inference integrated</td>
+<td>✅ (buy GPU)</td>
+<td>✅ Zhenwu</td>
+<td>✅ Ascend</td>
+<td>✅ Ascend etc.</td>
+</tr>
+<tr>
+<td>Direct OpenAI equivalent</td>
+<td>Not directly</td>
+<td>Full-stack path similar</td>
+<td>Model path similar</td>
+<td>Model path similar</td>
+</tr>
+<tr>
+<td>OpenAI Jalapeño equivalent degree</td>
+<td>Low</td>
+<td>Medium (path similar, process behind)</td>
+<td>High (path complementary)</td>
+<td>High (path complementary)</td>
+</tr>
+<tr>
+<td>Current compute scale (different calibers)</td>
+<td>Tiered training/inference procurement</td>
+<td>560K cumulative shipments</td>
+<td>Est. 10K cards</td>
+<td>Est. 1K-10K cards</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="article-section-49">7. Three Routes' Methodological Differences</h3>
+<p>Abstracting from the four domestic strategies, three completely different methodologies emerge:</p>
+<p>Route A: Self-Developed Chips (Alibaba Pingtouge)</p>
+<ul>
+<li>Closest to OpenAI's path</li>
+<li>Advantages: Long-term cost control, technology autonomy</li>
+<li>Disadvantages: Long R&amp;D cycle, one generation behind at start, ecosystem building difficult</li>
+</ul>
+<p>Route B: Models Adapt to Domestic Chips (DeepSeek, Zhipu)</p>
+<ul>
+<li>Don't touch hardware, let models adapt actively</li>
+<li>Advantages: Short path, high flexibility, not locked to single supplier</li>
+<li>Disadvantages: Depends on domestic chip performance ceiling, training side still needs breakthrough</li>
+</ul>
+<p>Route C: Tiered Training/Inference Procurement + Limited Self-Development (ByteDance)</p>
+<ul>
+<li>Training: Ascend/Cambricon; inference: expanding to Iluvatar CoreX and other domestic GPUs; small-scale self-development</li>
+<li>Advantages: Rapid scaling, supplier diversification, doesn't disperse energy</li>
+<li>Disadvantages: Multi-supplier management complexity, long-term cost constrained by domestic chip capacity</li>
+</ul>
+<p>Key Judgments:</p>
+<ol>
+<li>Alibaba Pingtouge is the only domestic player comparable to OpenAI's full-stack self-development path.but still one process generation behind</li>
+<li>DeepSeek + Zhipu represent the "model layer descent" path.more realistic than hard chip-making, rapidly forming "domestic model × domestic chip" ecological closed loop</li>
+<li>ByteDance follows a tiered procurement path — Ascend for training (confirmed), Iluvatar CoreX and other domestic GPUs for inference. Also maintains limited self-development</li>
+<li>Core contradiction of the domestic battlefield: Training side still depends on NVIDIA H100/H200, inference side is being replaced by domestic chips</li>
+<li>OpenAI Jalapeño's "extreme vertical integration of software and hardware" play.only Alibaba Pingtouge is attempting domestically, but shipment scale, customer diversity, and technology maturity are still an order of magnitude behind</li>
+</ol>
+<hr />
+<h2 id="article-section-50">10. Conclusion: The Next Form of an AI Company Is an "AI Full-Stack Company"</h2>
+<h3 id="article-section-51">Jalapeño's Coordinates in Industry History</h3>
+<p>Looking at Jalapeño in historical context, the question "do AI companies need self-developed chips?" has traced a clear curve over the past three years:</p>
+<ul>
+<li>2023: OpenAI, like most AI labs, only cared about models. Compute was a procurement target.</li>
+<li>2024: Compute prices and supply began to bother model companies. Anthropic and Meta internally began discussing the feasibility of self-developed chips.</li>
+<li>2025: Google began selling TPU externally, turning "self-developed chips" into a commercial product.</li>
+<li>June 2026: OpenAI closed this loop with Jalapeño. The first AI lab with a valuation over $100B took the field personally.</li>
+</ul>
+<p>This is not an endpoint. It is one coordinate point on the timeline.</p>
+<h3 id="article-section-52">Five Hard Metrics for Jalapeño's Success</h3>
+<p>To assess whether an inference ASIC truly "works," five observable hard metrics over the next 18 months:</p>
+<ol>
+<li>First deployment timing: Does OpenAI actually launch by end of 2026, and can scale reach GW level</li>
+<li>Energy efficiency delivery: Is Hock Tan's "50% inference cost reduction" verified in 2027 financial reports</li>
+<li>Software ecosystem maturity: Is native PyTorch / Triton support for Jalapeño demo-level only, or has it entered daily training pipelines</li>
+<li>HBM and capacity: Can HBM4 and TSMC N3 capacity stably supply OpenAI's 10GW roadmap in 2027-2028</li>
+<li>Second-generation iteration pace: Can OpenAI's promised "one generation per year" be delivered.if no second-generation by 2028, the self-developed chip project becomes a capital arbitrage rather than technological evolution</li>
+</ol>
+<h3 id="article-section-53">Two Observations on Industry Evolution</h3>
+<p>Observation One: Self-developed chips have shifted from "differentiated advantage" to "infrastructure necessity." Google TPU's 10-year accumulation, AWS Trainium's 3 generations, Microsoft Maia, Meta MTIA, now OpenAI Jalapeño.the major AI companies have all entered. Those still on the sidelines (like Anthropic) will be constrained by supply security and cost structure.</p>
+<p>Observation Two: Model-chip coupling will go deeper. Jalapeño, as a "designed only for GPT series" vertical ASIC, essentially bets that OpenAI's model architecture will remain in the Transformer + MoE paradigm. If Transformer is replaced by a new architecture (e.g., Mamba / SSM class), all of Jalapeño's optimizations become obsolete instantly. This is OpenAI's self-developed path's biggest hidden bet.a bet on their own model architecture stability.</p>
+<h3 id="article-section-54">Indirect Significance for the Chinese AI Industry</h3>
+<p>Jalapeño is a stress test case. It proves "AI companies can build chips" is engineering-feasible, but at a high cost for small companies: 40-person core team + Broadcom's hundreds-strong team + hundreds of millions in tape-out costs.</p>
+<p>China's most realistic response is not to imitate this path (except Alibaba Pingtouge), but the opposite: let domestic chips adapt to mainstream models, rather than let models adapt to a single chip. DeepSeek V4 + Ascend, Zhipu GLM-5 + domestic chips are walking this path. This is China's realistic answer to export controls.</p>
+<h3 id="article-section-55">Summary</h3>
+<p>OpenAI made Jalapeño in 9 months. Treating it as a defining moment when an AI company challenges NVIDIA is an overreach; treating it as the latest coordinate point in the "model + self-developed chip" full-stack paradigm is closer to the truth.</p>
+<p>The real value of this Mexican pepper Jalapeño is not in its compute numbers, but in confirming a trend: the competitive unit of the AI industry is upgrading from a single model to the entire stack of model + chip + data center + interconnect + scheduling. Once this upgrade completes, the reshaping of industry structure will not be subject to any single company's will.</p>
+<h2 id="article-section-56">Appendix A: Key Timeline</h2>
+<ul>
+<li>End of 2023: Richard Ho joins OpenAI, forms chip team</li>
+<li>Mid-2024: OpenAI and Broadcom begin secret joint development</li>
+<li>October 2025: Partnership publicly disclosed, 10GW deployment target</li>
+<li>June 24, 2026: Jalapeño officially released</li>
+<li>End of 2026: First deployment online</li>
+<li>2027: Scaled deployment</li>
+<li>First half of 2028: Full deployment, 1-3GW single cluster</li>
+<li>2028: Next-generation Jalapeño released</li>
+<li>2029: 10GW compute cluster completed</li>
+</ul>
+<h2 id="article-section-57">Appendix B: Glossary</h2>
+<ul>
+<li>ASIC (Application-Specific Integrated Circuit): A chip customized for a specific use case</li>
+<li>HBM (High Bandwidth Memory): 3D-stacked DRAM</li>
+<li>MoE (Mixture of Experts): A model architecture with large total parameters but only a fraction activated per token</li>
+<li>PFLOPS / EFLOPS: PetaFLOPS / ExaFLOPS (10^15 / 10^18 floating-point operations per second)</li>
+<li>Systolic Array: Data flows regularly through processing elements like blood</li>
+<li>TDP (Thermal Design Power): Determines cooling requirements</li>
+<li>Tape-out: Submitting chip layout data to the foundry for manufacturing</li>
+<li>W4A8: Mixed precision with 4-bit weights and 8-bit activations</li>
+</ul>
+<h2 id="article-section-58">Appendix C: References</h2>
+<ul>
+<li>OpenAI official announcement (June 24, 2026)</li>
+<li>Reuters / CNBC / The Verge reporting</li>
+<li>Broadcom official press release</li>
+<li>Google Cloud Next 2026 TPU v8 announcement</li>
+<li>Cadence Cerebrus / ChipStack official product pages</li>
+<li>IT Home / Yicai / Cailian Press / TMTPost / Huxiu / 36Kr reporting</li>
+<li>SemiAnalysis deep analysis</li>
+<li>Zhihu columns</li>
+<li>IDC 2025 China AI accelerator shipment data</li>
+<li>Financial Times OpenAI audited financial documents</li>
+</ul>
+<blockquote>
+<p>Disclaimer: This article was finalized on June 27, 2026. All estimated figures are marked with "estimated," "inferred," or "*" in the text. Unpublished specifications are subject to OpenAI / Broadcom future technical reports.</p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/openai-jalapeno-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/openai-jalapeno-deep-analysis/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart&quot;, Locsic, 2026-06-27, https://locsic.com/thinking/openai-jalapeno-deep-analysis/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Inside Jalapeño: What Happens When an AI Company Builds Its Own Heart&quot;, Locsic, 2026-06-27, https://locsic.com/thinking/openai-jalapeno-deep-analysis/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/china-ai-market-2026/">
+                <span class="related-card-meta"><time datetime="2026-07-09">2026-07-09</time><span>56 min read</span></span>
+                <strong>China’s AI Infrastructure Market in 2026: Chips, Servers and Interconnects</strong>
+                <em>China spent $13.0 billion on AI servers and storage in Q2 2026, according to IDC. The market map follows accelerator suppliers, server revenue and the interconnects that determine how clusters scale.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/co-design-100x-ai-efficiency/">
+                <span class="related-card-meta"><time datetime="2026-07-05">2026-07-05</time><span>59 min read</span></span>
+                <strong>Where the 100x Comes From: Decomposing the Three-Layer Multiplication of AI Hardware-Software Co-Design</strong>
+                <em>SemiAnalysis founder Dylan Patel&#039;s 100x framework: AI efficiency gains come from the multiplicative effect of co-designing model architecture, kernel optimization, and chip design.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/nvidia-q1-fy2027-earnings-deep-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-21">2026-05-21</time><span>40 min read</span></span>
+                <strong>NVIDIA Q1 FY2027 Earnings Deep Analysis: Technical Signals and Strategic Games Behind $81.6B</strong>
+                <em>Agentic AI demand has gone parabolic, but NVIDIA faces a triple squeeze: customers becoming competitors, China revenue dropping to zero, and LPU repositioned as niche. Data Center $75.2B (Networking YoY +199%), Vera Rubin supply-constrained, Vera CPU opens $200B market, LPU downgraded to niche, Q2 guidance $91B excluding China.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 min read</span></span>
+                <strong>Corning GlassBridge: Fiber-to-PIC Coupling and the Limits of CPO Manufacturing Claims</strong>
+                <em>What GlassBridge changes at the fiber-to-PIC interface, how coupling loss affects laser power, and what detachable assembly does not prove. Manufacturer specifications, calculations and production milestones are separated so the engineering claims can be checked.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/export-controls-eroding-cxmt-glm5/"><span>Newer</span><strong>Two Cracks in the Export Control Wall: Apple Courts CXMT, GLM-5.2 Rivals Mythos</strong></a><a href="/thinking/lineshine-supplement-tnp/"><span>Older</span><strong>LineShine Addendum: New Details Confirmed by The Next Platform&#039;s Deep Dive</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">chip</span><span class="tag">OpenAI</span><span class="tag">GPU</span><span class="tag">infrastructure</span><span class="tag">China</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Introduction: Three and a Half Years from ChatGPT to Jalapeño</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. Designers: The Soul Out of Google TPU</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>The Core Engineer: Richard Ho</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>The OpenAI Chip Team: 40 People, Minimalist Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>Broadcom: The Real Silicon Implementation Power</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>Celestica</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>2. Manufacturing: TSMC 3nm + Broadcom Silicon Implementation</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>What TSMC 3nm Really Means</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>9 Months to Tape-Out: &quot;The Fastest ASIC Development Cycle in History&quot; (OpenAI&#039;s Claim)</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>The Real Substance Behind &quot;9 Months&quot;</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>3. Positioning: Inference ASIC, Not Training Chip</span></a><a class="detail-toc-link depth-h3" href="#article-section-12" data-detail-toc-link="article-section-12"><span>&quot;Intelligence Processor&quot;—OpenAI&#039;s Name for Its Own Chip</span></a><a class="detail-toc-link depth-h3" href="#article-section-13" data-detail-toc-link="article-section-13"><span>Why 2026 Is the Right Time</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>Business Logic: Breaking NVIDIA Dependence</span></a><a class="detail-toc-link depth-h2" href="#article-section-15" data-detail-toc-link="article-section-15"><span>4. Architecture and Specifications: Systolic Array, HBM, Arm CPU, Tomahawk Interconnect</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>Core Architecture: Systolic Array</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>Benefits of Systolic Array for Dense Model Inference</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>Systolic Array for MoE: Matches and Conflicts</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>Inferred Jalapeño Response Strategy</span></a><a class="detail-toc-link depth-h3" href="#article-section-20" data-detail-toc-link="article-section-20"><span>Confirmed Technical Details</span></a><a class="detail-toc-link depth-h3" href="#article-section-21" data-detail-toc-link="article-section-21"><span>Four Optimization Dimensions (Richard Ho)</span></a><a class="detail-toc-link depth-h2" href="#article-section-22" data-detail-toc-link="article-section-22"><span>5. Process and Compute Estimation: vs Google TPU v7/v8</span></a><a class="detail-toc-link depth-h3" href="#article-section-23" data-detail-toc-link="article-section-23"><span>Process Estimation Basics</span></a><a class="detail-toc-link depth-h3" href="#article-section-24" data-detail-toc-link="article-section-24"><span>Google TPU Known Key Data</span></a><a class="detail-toc-link depth-h3" href="#article-section-25" data-detail-toc-link="article-section-25"><span>Jalapeño Compute Estimation</span></a><a class="detail-toc-link depth-h3" href="#article-section-26" data-detail-toc-link="article-section-26"><span>Direct Compute Comparison (Estimated)</span></a><a class="detail-toc-link depth-h3" href="#article-section-27" data-detail-toc-link="article-section-27"><span>Key Observations</span></a><a class="detail-toc-link depth-h3" href="#article-section-28" data-detail-toc-link="article-section-28"><span>Performance Per Watt: The Real Battle</span></a><a class="detail-toc-link depth-h2" href="#article-section-29" data-detail-toc-link="article-section-29"><span>6. Physical Chip Analysis: 3nm, Die Size, Transistor Count</span></a><a class="detail-toc-link depth-h3" href="#article-section-30" data-detail-toc-link="article-section-30"><span>Die Size and Transistor Count</span></a><a class="detail-toc-link depth-h3" href="#article-section-31" data-detail-toc-link="article-section-31"><span>Thermal Design</span></a><a class="detail-toc-link depth-h3" href="#article-section-32" data-detail-toc-link="article-section-32"><span>HBM and Memory Hierarchy</span></a><a class="detail-toc-link depth-h3" href="#article-section-33" data-detail-toc-link="article-section-33"><span>&quot;AI Designs AI Chips&quot; . The Real Substance</span></a><a class="detail-toc-link depth-h3" href="#article-section-34" data-detail-toc-link="article-section-34"><span>Industry Progress on AI-Assisted Chip Design</span></a><a class="detail-toc-link depth-h2" href="#article-section-35" data-detail-toc-link="article-section-35"><span>7. Software Adaptation: Vertical Integration Advantages and Ecosystem Lock-in Costs</span></a><a class="detail-toc-link depth-h3" href="#article-section-36" data-detail-toc-link="article-section-36"><span>Advantage: OpenAI Is Making a Chip for Itself</span></a><a class="detail-toc-link depth-h3" href="#article-section-37" data-detail-toc-link="article-section-37"><span>The Gap with NVIDIA&#039;s Ecosystem</span></a><a class="detail-toc-link depth-h3" href="#article-section-38" data-detail-toc-link="article-section-38"><span>The Real Bet on Software Adaptation</span></a><a class="detail-toc-link depth-h2" href="#article-section-39" data-detail-toc-link="article-section-39"><span>8. Horizontal Comparison: AI ASIC Battlefield</span></a><a class="detail-toc-link depth-h3" href="#article-section-40" data-detail-toc-link="article-section-40"><span>Flagship ASIC Specifications Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-41" data-detail-toc-link="article-section-41"><span>Key Judgments</span></a><a class="detail-toc-link depth-h2" href="#article-section-42" data-detail-toc-link="article-section-42"><span>9. Chinese Vendor Self-Developed Chip Panorama</span></a><a class="detail-toc-link depth-h3" href="#article-section-43" data-detail-toc-link="article-section-43"><span>1. Alibaba Pingtouge: The Only &quot;Full-Stack Self-Development&quot; Aligned with OpenAI&#039;s Path</span></a><a class="detail-toc-link depth-h3" href="#article-section-44" data-detail-toc-link="article-section-44"><span>2. ByteDance: Tiered Domestic Compute Procurement</span></a><a class="detail-toc-link depth-h3" href="#article-section-45" data-detail-toc-link="article-section-45"><span>3. DeepSeek: Model + Domestic Chip Closed Loop (Not the OpenAI Path)</span></a><a class="detail-toc-link depth-h3" href="#article-section-46" data-detail-toc-link="article-section-46"><span>4. Zhipu AI: Deep Adaptation with Domestic Chip Clusters</span></a><a class="detail-toc-link depth-h3" href="#article-section-47" data-detail-toc-link="article-section-47"><span>5. Overall Domestic Chip Landscape</span></a><a class="detail-toc-link depth-h3" href="#article-section-48" data-detail-toc-link="article-section-48"><span>6. ByteDance vs Alibaba vs DeepSeek vs Zhipu: Path Comparison</span></a><a class="detail-toc-link depth-h3" href="#article-section-49" data-detail-toc-link="article-section-49"><span>7. Three Routes&#039; Methodological Differences</span></a><a class="detail-toc-link depth-h2" href="#article-section-50" data-detail-toc-link="article-section-50"><span>10. Conclusion: The Next Form of an AI Company Is an &quot;AI Full-Stack Company&quot;</span></a><a class="detail-toc-link depth-h3" href="#article-section-51" data-detail-toc-link="article-section-51"><span>Jalapeño&#039;s Coordinates in Industry History</span></a><a class="detail-toc-link depth-h3" href="#article-section-52" data-detail-toc-link="article-section-52"><span>Five Hard Metrics for Jalapeño&#039;s Success</span></a><a class="detail-toc-link depth-h3" href="#article-section-53" data-detail-toc-link="article-section-53"><span>Two Observations on Industry Evolution</span></a><a class="detail-toc-link depth-h3" href="#article-section-54" data-detail-toc-link="article-section-54"><span>Indirect Significance for the Chinese AI Industry</span></a><a class="detail-toc-link depth-h3" href="#article-section-55" data-detail-toc-link="article-section-55"><span>Summary</span></a><a class="detail-toc-link depth-h2" href="#article-section-56" data-detail-toc-link="article-section-56"><span>Appendix A: Key Timeline</span></a><a class="detail-toc-link depth-h2" href="#article-section-57" data-detail-toc-link="article-section-57"><span>Appendix B: Glossary</span></a><a class="detail-toc-link depth-h2" href="#article-section-58" data-detail-toc-link="article-section-58"><span>Appendix C: References</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-06-28</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

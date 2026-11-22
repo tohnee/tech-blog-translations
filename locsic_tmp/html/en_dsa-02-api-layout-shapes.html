@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Same API, Why Can’t It Be Dropped In Directly? — Locsic</title>
+  <meta name="description" content="API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Same API, Why Can’t It Be Dropped In Directly? — Locsic" />
+  <meta property="og:description" content="API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/dsa-02-api-layout-shapes/en-cover-site.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="DeepSeek" />
+  <meta property="article:tag" content="昇腾" />
+  <meta property="article:tag" content="开源" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Same API, Why Can’t It Be Dropped In Directly? — Locsic" />
+  <meta name="twitter:description" content="API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed…" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/dsa-02-api-layout-shapes/en-cover-site.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/dsa-02-api-layout-shapes/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/dsa-02-api-layout-shapes/"},"headline":"Same API, Why Can’t It Be Dropped In Directly?","description":"API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed…","image":["https://locsic.com/media/articles/dsa-02-api-layout-shapes/en-cover-site.png","https://locsic.com/media/articles/dsa-02-api-layout-shapes/en-fig1-swap-cost.png","https://locsic.com/media/articles/dsa-02-api-layout-shapes/en-fig2-shape.png"],"inLanguage":"en","keywords":"DeepSeek, 昇腾, 开源, AI 基础设施, AI Infrastructure Rebuild, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"citation":["https://github.com/deepseek-ai/DeepGEMM-Ascend"],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/dsa-02-api-layout-shapes/","datePublished":"2026-10-08T09:30:31.356Z","dateModified":"2026-10-08T15:25:54.253Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"Same API, Why Can’t It Be Dropped In Directly?","item":"https://locsic.com/thinking/dsa-02-api-layout-shapes/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/dsa-02-api-layout-shapes/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/dsa-02-api-layout-shapes/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/dsa-02-api-layout-shapes/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">Same API, Why Can’t It Be Dropped In Directly?</h1>
+        <p class="detail-summary js-detail-summary">API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the three must be assessed separately. On Ascend, UE8M0 scaling factors are packed pairwise into int16, so mathematically equivalent computation needs a different in-memory arrangement. Under the same N and K, M=128 and M=4096 reach 549 and 861 TFLOPS. This piece also constructs a counterexample: kernel time down 30%, the whole segment 5% slower; evaluation should compare what can be handed downstream directly.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-10-08</span><span>Thinking</span><span>29 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="530e0b198d369bd3d8477e0f6aa6766846e00491fd9910f7a9f6e46c475bd605"><figure class="detail-cover"><img src="/media/articles/dsa-02-api-layout-shapes/en-cover-site.png" alt="Same API, Why Can’t It Be Dropped In Directly?" loading="lazy" width="3200" height="1280" decoding="async" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-feedb27d4b6d6e3c-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-feedb27d4b6d6e3c-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-feedb27d4b6d6e3c-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/en-cover-site.png 3200w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /></figure><h2 id="article-section-1">Through DeepGEMM: data layouts, matrix shapes, and performance boundaries</h2>
+<blockquote>
+<p><strong>Abstract</strong>: API compatibility reduces the rework at the calling layer. Integration cost is decided by data layout; performance gain by real matrix shapes; the three must be assessed separately. On Ascend, UE8M0 scaling factors are packed pairwise into int16, so mathematically equivalent computation must be stored differently in memory. Under the same N and K, M=128 and M=4096 reach 549 and 861 TFLOPS respectively. This piece also constructs a counterexample: kernel time down 30%, the whole segment 5% slower. Evaluation should compare what can be handed downstream directly.</p>
+</blockquote>
+<p>The previous part concluded: migration is rearranging the relations among computation, data, and resources. This part goes one level down with a single question: when a matrix-multiplication library claims “API compatibility,” where does the real cost of replacement sit? Answering it means following the interface all the way down: how data is arranged in memory, what shape matrices enter the kernel with, and what the kernel does to keep the hardware fully loaded.</p>
+<p>“API compatibility” has value, but which layer is compatible must be settled first. Identical function names and parameter positions mean calling code may survive. They do not guarantee that the tensor’s internal data arrangement, quantization scaling factors, or execution cost are also identical. DeepGEMM-Ascend happens to be an example that carries this all the way through.</p>
+<hr />
+<h3 id="article-section-2">1. Which Layer Is Compatible: How Scaling Factors Are Laid Out in Memory</h3>
+<p>DeepGEMM-Ascend’s README states that the scaling-factor format on Ascend differs from the NVIDIA version: every two UE8M0 factors along K are packed into one int16, stored MN-major for best hardware efficiency, and the repository provides a layout-conversion tool (<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>).</p>
+<p><strong>Notation first.</strong> This piece writes matrix multiplication as A(M×K) × B(K×N) = C(M×N):</p>
+<ul>
+<li><strong>M, N</strong> are the rows and columns of the output C. Scaling factors are organized along MN: A’s factors by row, B’s by column.</li>
+<li><strong>K</strong> is the contraction dimension summed over after multiplication. One scaling factor per 32 K elements.</li>
+<li><strong>UE8M0</strong> is a factor format storing only the 8-bit exponent. “Packed pairwise” means two adjacent 8-bit factors along K share one 16-bit word.</li>
+</ul>
+<p><strong>“MN-major” does not mean “contiguous along K”; it is the opposite.</strong> Take A’s factors (B is analogous, with the axis swapped to N): let MN=2 (rows a and b), K=128, one factor per 32 K elements; each row has four factors a0…a3 and b0…b3. Packed pairwise, each row keeps two int16s in a 2×2 layout, MN-axis stride 1, K-pair-axis stride 2:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th></th>
+<th>K pair 0 (k0–63)</th>
+<th>K pair 1 (k64–127)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>row a</td>
+<td>(a0, a1)</td>
+<td>(a2, a3)</td>
+</tr>
+<tr>
+<td>row b</td>
+<td>(b0, b1)</td>
+<td>(b2, b3)</td>
+</tr>
+</tbody>
+</table></div>
+<p>The in-memory order is (a0,a1), (b0,b1), (a2,a3), (b2,b3). That is, the factor pairs of both rows at the same K position sit adjacent. Reading one row along K, say row a from (a0,a1) to (a2,a3), every next pair skips over the intervening pairs of other rows; adjacent K pairs of the same row are not contiguous in memory. This is exactly the reverse of “each row’s own factor pairs stored contiguously.” One mathematical object, two storage orders, each suiting kernels that read in a different order.</p>
+<p><strong>So a real new step appears beneath interface compatibility.</strong> The layout produced upstream by the quantization operator may not match the layout the kernel requires. But conversion does not happen every time: the layout tool first checks whether the existing layout already satisfies the requirement, and reuses it directly if so. When the conversion happens decides where the cost is booked:</p>
+<ul>
+<li><strong>Fixed weights</strong> convert once at load time, booked as startup cost;</li>
+<li><strong>Per-layer activations</strong>, if they need conversion, book into every request’s running time.</li>
+</ul>
+<p>The repository’s <code>transform_sf_into_required_layout</code> tool hands exactly this cost decision to the user.</p>
+<p><strong>A purely hypothetical swap example</strong> can be constructed to show the trap in evaluation:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Item</th>
+<th style="text-align:right">Original</th>
+<th style="text-align:right">New</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GEMM itself</td>
+<td style="text-align:right">100 µs</td>
+<td style="text-align:right">70 µs</td>
+</tr>
+<tr>
+<td>New layout conversion</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">20 µs</td>
+</tr>
+<tr>
+<td>New synchronization</td>
+<td style="text-align:right">0</td>
+<td style="text-align:right">15 µs</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td style="text-align:right"><strong>100 µs</strong></td>
+<td style="text-align:right"><strong>105 µs</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>The new GEMM itself is 30% faster, but with conversion and synchronization counted in, this segment is 5% slower. This does not mean the kernel optimization is worthless; it means the evaluation target was wrong: <strong>compare what can be handed downstream directly, not the intermediate matrix multiplication alone.</strong> The table is this piece’s constructed counterexample, not any measurement; its purpose is to put “which bills remain after compatibility” on the table.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-02-api-layout-shapes/en-fig1-swap-cost.png" alt="Figure 1 The real cost of compatibility: the new GEMM is 30% faster, but with layout conversion and synchronization counted in, the segment is 5% slower (constructed counterexample)" loading="lazy" decoding="async" width="2550" height="1058" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-4dc3113c44505d2f-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-4dc3113c44505d2f-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-4dc3113c44505d2f-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/en-fig1-swap-cost.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 1 The real cost of compatibility: the new GEMM is 30% faster, but with layout conversion and synchronization counted in, the segment is 5% slower (constructed counterexample)</figcaption></figure>
+<hr />
+<h3 id="article-section-3">2. Matrix Shape: From Formula to a Real Computation</h3>
+<p>DeepGEMM-Ascend’s public FP8 inference benchmarks cover seven (N, K) shapes and two M tiers. Conditions: Ascend 950DT, CANN 9.2.0, cold L2, timed with bench_msprof (<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>). Take the N=7168, K=16384 tier:</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th style="text-align:right">M</th>
+<th style="text-align:right">Latency</th>
+<th style="text-align:right">Compute</th>
+<th style="text-align:right">Memory bandwidth</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align:right">128</td>
+<td style="text-align:right">54.8 µs</td>
+<td style="text-align:right">549 TFLOPS</td>
+<td style="text-align:right">2456 GB/s</td>
+</tr>
+<tr>
+<td style="text-align:right">4096</td>
+<td style="text-align:right">1117.6 µs</td>
+<td style="text-align:right">861 TFLOPS</td>
+<td style="text-align:right">186 GB/s</td>
+</tr>
+</tbody>
+</table></div>
+<p>Two intuitions fail on this table:</p>
+<ul>
+<li>The second row is not less efficient because it takes longer; it processes a bigger matrix.</li>
+<li>Nor can every request get 861 TFLOPS just because that row is higher. The rows are different shapes; what shapes actually appear in service is decided by batching and routing.</li>
+</ul>
+<p>The most informative column is memory bandwidth: 2456 GB/s at M=128, only 186 GB/s at M=4096. That is not regression; the shape changed the ratio between computation and data movement.</p>
+<p><strong>An ideal model makes this computable.</strong> Assumptions and formulas first, for C(M×N) = A(M×K) × B(K×N):</p>
+<ul>
+<li>computation is about F = 2MNK;</li>
+<li>assume each input element is read once and each output written once, FP8 inputs at 1 byte, BF16 output at 2 bytes: minimum data D = MK×1 + KN×1 + MN×2;</li>
+<li>ideal arithmetic intensity I = F/D.</li>
+</ul>
+<p><strong>Substituting M=128:</strong> F ≈ 3.01 × 10¹⁰ FLOP, D ≈ 121.4 MB, I ≈ 248 FLOP/byte. Weight B’s KN bytes are spread over only 128 rows; each byte moved supports about 250 operations. By this model, saturating the official 865 TFLOPS ceiling at this shape would need about 3.5 TB/s of sustained bandwidth.</p>
+<p><strong>Substituting M=4096:</strong> D ≈ 243.3 MB, I ≈ 3954 FLOP/byte. The same weights spread over 4096 rows; saturating compute needs only about 0.22 TB/s. The official measurement is 861 TFLOPS, 99.5% of the 865 TFLOPS hardware ceiling.</p>
+<p>The gap between the two rows is thereby explained: larger M amortizes weight reads.</p>
+<p><strong>One reading restriction remains.</strong> To judge which resource the M=128 tier is actually bound by, the table’s 2456 GB/s cannot be used directly: it shares its origin with throughput, the official statistics dividing tensor bytes by the same duration, so it cannot serve as an independent bandwidth ceiling. A related caution: dividing this piece’s D by the official latencies yields deviations in both directions: about 2215 GB/s versus 2456 at M=128, and about 218 versus 186 at M=4096. The official byte accounting (whether scaling factors are counted, which output precision) does not fully match this piece’s D assumptions, and the README does not publish the details; the official GB/s is used only as a same-origin statistic, the model D only to explain shape trends, and the two are not interchanged. Where a performance number comes from and what a bottleneck judgment is based on are two different things.</p>
+<p>This is also why “near peak” must always be asked about together with shape. Given any TFLOPS figure, first check its M, then check how M distributes in your own service, to know which band you can land in. When comparing benchmarks, also check the conditions implicit in the table:</p>
+<ul>
+<li><strong>data type</strong>: tables split FP4×FP4, FP8×FP4, FP8×FP8, and BF16;</li>
+<li><strong>cache state</strong>: cold L2;</li>
+<li><strong>tool and software versions</strong>.</li>
+</ul>
+<p>With a warm cache or a different precision, the same shape’s bandwidth and throughput both move.</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/dsa-02-api-layout-shapes/en-fig2-shape.png" alt="Figure 2 Arithmetic intensity, M=128 versus M=4096: the same weight B read once, feeding 128 versus 4096 rows, throughput 549 versus 861 TFLOPS (official data)" loading="lazy" decoding="async" width="2550" height="1023" srcset="/media/articles/dsa-02-api-layout-shapes/image.locsic-9ab1a2dc1f3feab5-640.webp 640w, /media/articles/dsa-02-api-layout-shapes/image.locsic-9ab1a2dc1f3feab5-960.webp 960w, /media/articles/dsa-02-api-layout-shapes/image.locsic-9ab1a2dc1f3feab5-1440.webp 1440w, /media/articles/dsa-02-api-layout-shapes/en-fig2-shape.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Figure 2 Arithmetic intensity, M=128 versus M=4096: the same weight B read once, feeding 128 versus 4096 rows, throughput 549 versus 861 TFLOPS (official data)</figcaption></figure>
+<hr />
+<h3 id="article-section-4">3. Grouped Matrix Multiplication: After Routing, Shape Follows Distribution</h3>
+<p>In the MoE setting, the shape problem is amplified. Let a batch hold 1024 tokens; each token picks k experts by routing and sends one copy to each chosen expert. The expert side then receives token-count × k input rows in total, and the rows expert i receives are its m_i.</p>
+<p>Describing expert computation as a distribution (m_1, m_2, …, m_E) carries more information than “1024 tokens total.” E is the expert count; under top-k routing Σm_i = token total × k (the equality assumes no token is dropped or truncated by capacity). Two batches with equal totals may concentrate rows on a few experts or spread them evenly across all.</p>
+<p><strong>Grouped matrix multiplication (M-grouped GEMM) exists for exactly this input</strong>: each expert’s input matrix is one group, and multiple groups merge into one kernel call. The official benchmark table gives two tiers with large average rows per group:</p>
+<ul>
+<li>4 groups, 8192 rows per group on average;</li>
+<li>8 groups, 4096 rows per group on average.</li>
+</ul>
+<p>These two tiers reach 818–862 TFLOPS compute with only 98–180 GB/s of memory bandwidth. Weight reads are fully amortized by large row counts; the top tier approaches the 865 TFLOPS compute ceiling.</p>
+<p>Read the table strictly by its header. The README states “M per group” is the average number of tokens received per group. So:</p>
+<ul>
+<li>large average rows are the benchmark configuration’s choice, not the real routing distribution;</li>
+<li>the average also hides imbalance between groups;</li>
+<li>small, fragmented m_i push the shape toward the low-arithmetic-intensity end.</li>
+</ul>
+<p>To judge which resource a given distribution is actually bound by, first estimate computation and movement with Section 2’s model and the real row counts, then check against independent resource limits and measured data. The in-table GB/s shares its origin with throughput and cannot serve as independent bandwidth evidence. The busiest expert’s m_i and the waiting structure are analyzed separately with Part 3’s method.</p>
+<p><strong>Distribution also ties into alignment.</strong> DeepEP’s dispatch carries an <code>expert_alignment</code> parameter whose README comment says it must “match the grouped GEMM’s token alignment.” DeepGEMM provides tools for group-level M/K alignment under contiguous layouts, alongside the theoretical minimum. The routing output distribution, the communication-side padding alignment, and the kernel’s grouped shape are three contracts on one execution path.</p>
+<p>A fragmented row distribution both lowers arithmetic intensity and pushes more groups below the alignment granularity, adding padding; whether it adds, and how much, is computed from actual rows and the alignment granularity. Low arithmetic intensity and heavy padding often come from the same fragmented distribution.</p>
+<hr />
+<h3 id="article-section-5">4. One Level Further Down: The MAD Abstraction and Kernel Pipelines</h3>
+<p>The last layer of “why replacement cannot just rename functions” is the kernel implementation itself. The README positions the library as “a lightweight abstraction over Ascend MAD (matrix multiply-add) primitives,” hiding fractal layouts, alignment constraints, address calculation, and low-level parameters to keep GEMM kernels concise, while “making extensive use of sparse data loading and coroutine-based pipelining” to approach hardware limits (<a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">DeepGEMM README</a>).</p>
+<p>Each of the three statements corresponds to something concrete:</p>
+<ul>
+<li><strong>Fractal layout</strong> is the data organization Ascend’s matrix unit requires. Upper-layer code reads matrices by rows and columns; the hardware consumes fractal blocks. The re-shuffling in between is another instance of “mathematically equivalent, different in memory,” like Section 1’s scaling factors, only this time done by the library beneath the interface.</li>
+<li><strong>Sparse data loading</strong> (the README’s wording) is a named optimization direction whose public description does not expand the implementation. Part 4 shows the complete form of “move only the selected data” in an attention kernel; whether the two use the same technique is not asserted here.</li>
+<li><strong>Coroutine pipelining</strong> means the kernel internally organizes movement and computation into interleaveable stages; software pipelining schedules which stage waits for data and which produces results. It is the same idea as Part 3’s dispatch/combine overlap at the stream level, applied at a different granularity.</li>
+</ul>
+<p>The abstraction hides this complexity inside the library, with two consequences: kernel authors write less and tune more precisely; users do not see the layout re-shuffling and more easily mistake “same API” for “same execution model.”</p>
+<p>The surrounding tools are therefore worth reading as an adaptation checklist:</p>
+<ul>
+<li>layout conversion: settles Section 1’s bill;</li>
+<li><code>set_num_sms</code>: caps the AI Cores available to the kernel (the official term is AI cores; the name reuses NVIDIA’s SM);</li>
+<li>determinism switch: the README does not document its mechanism;</li>
+<li>cross-validation tests against aclnn reference implementations, for the corresponding GEMM interfaces; coverage per the test code, expanded in Part 5.</li>
+</ul>
+<p>So, <strong>API compatibility reduces calling-layer rework; data layout decides integration cost; real matrix shapes decide performance gain; the kernel abstraction decides what “compatible” really means.</strong> Assess the four separately, and only then does the replacement decision have a basis.</p>
+<p>The next part leaves the single-machine view and walks one expert-parallel round trip end to end: how tokens are dispatched, how buffers are reused, where the waiting hides.</p>
+<hr />
+<p><strong>Sources and computation notes</strong>: This piece is based on DeepGEMM-Ascend’s public repository, fact-checked as of October 7, 2026, with a pinned copy kept. Scaling-factor formats, surrounding tools, the MAD abstraction wording, and the benchmark tables come from the <a href="https://github.com/deepseek-ai/DeepGEMM-Ascend" target="_blank" rel="noopener noreferrer">official README</a>, official results under Ascend 950DT, CANN 9.2.0, cold L2, bench_msprof. Section 1’s layout example parameters and memory order follow the official tests’ actual stride checks on outputs (commit 8491bbb4); “check first whether a layout can be reused” follows csrc/apis/layout.hpp. Section 1’s swap counterexample (100/70/20/15 µs) is constructed by this piece. Section 2’s D, I, and the sustained bandwidths needed to saturate 865 TFLOPS (about 3.5/0.22 TB/s) are this piece’s computation under FP8 inputs, BF16 outputs, and single read/write per element; the official GB/s byte accounting does not fully match this piece’s D (both deviation directions noted in the text) and is not used as an independent bandwidth ceiling. <code>expert_alignment</code> “matching the grouped GEMM’s token alignment” is from a DeepEP README comment. No hardware measurements were made. This is Part 2 of the DeepSeek Ascend open-source series.</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/dsa-02-api-layout-shapes/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/dsa-02-api-layout-shapes/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;Same API, Why Can’t It Be Dropped In Directly?&quot;, Locsic, 2026-10-08, https://locsic.com/thinking/dsa-02-api-layout-shapes/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;Same API, Why Can’t It Be Dropped In Directly?&quot;, Locsic, 2026-10-08, https://locsic.com/thinking/dsa-02-api-layout-shapes/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/dsa-01-what-migrating-means/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>37 min read</span></span>
+                <strong>What Is DeepSeek Actually Migrating?</strong>
+                <em>If you understand migration as “load the weights, run generation,” you cannot explain why this open-source batch exists. One inference batches first, then computes layer by layer: within each layer, the indexer picks context positions and sparse attention reads KV by the index; then routing, dispatch, grouped GEMM, and combine complete the expert computation; beyond API compatibility, the scaling-factor arrangement, in-kernel pipelines, and synchronization still need Ascend-specific adaptation. This piece settles the two ledgers (37B activated per token, 671B resident service-wide) and draws the reuse/redo boundary.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-03-moe-communication/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>25 min read</span></span>
+                <strong>Why Does MoE Get Stuck on Communication?</strong>
+                <em>Measuring MoE communication by GB/s alone is not enough; four things must be tested separately: bandwidth, declining monotonically across the official five tiers from EP8 to EP128; padding, with alignment padding in this piece’s constructed example tripling processed slots; load, where a synchronous stage’s duration is set by the last device to finish; and overlap, whose gains depend on dependency structure and resource contention, measured by putting device streams, communication streams, and host-side issue/wait on one timeline.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-06-throughput-vs-cost/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>27 min read</span></span>
+                <strong>Throughput Up 20%, Why Might Cost Rise?</strong>
+                <em>The unit of performance comparison is not tokens per second per device, but effective work per unit of cost under the same business constraints. Kernel throughput is not service capacity: at one configuration, tokens 64 → 256 move MegaMoE from 266 to 659 TFLOPS. In this piece’s constructed example, the option 20% cheaper in resources with 20% higher raw throughput costs about 5.6% more per unit of effective output, with the break-even line near a 63.3% compliant share; one-time investment and recurring maintenance enter the payback period.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/dsa-04-flashmla-supply-line/">
+                <span class="related-card-meta"><time datetime="2026-10-08">2026-10-08</time><span>31 min read</span></span>
+                <strong>Why Is FlashMLA Fast?</strong>
+                <em>FlashMLA’s official 410/360 TFLOPS are sparse attention results measured under their own declared workload conditions. Behind them sit three kinds of arrangement: compute less, sparse selection reducing the attention items per query; move less, on-chip tiling and accumulation cutting intermediate round trips, where the online softmax state lives; pack tighter, the execution pipeline (64-head grouping, 1C2V, the UB-transfer supply line) deciding how fast the work completes. Each has its conditions; after the input shape changes, performance cannot be inferred from peak utilization.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/dsa-03-moe-communication/"><span>Newer</span><strong>Why Does MoE Get Stuck on Communication?</strong></a><a href="/thinking/dsa-01-what-migrating-means/"><span>Older</span><strong>What Is DeepSeek Actually Migrating?</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">DeepSeek</span><span class="tag">昇腾</span><span class="tag">开源</span><span class="tag">AI 基础设施</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Through DeepGEMM: data layouts, matrix shapes, and performance boundaries</span></a><a class="detail-toc-link depth-h3" href="#article-section-2" data-detail-toc-link="article-section-2"><span>1. Which Layer Is Compatible: How Scaling Factors Are Laid Out in Memory</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>2. Matrix Shape: From Formula to a Real Computation</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>3. Grouped Matrix Multiplication: After Routing, Shape Follows Distribution</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>4. One Level Further Down: The MAD Abstraction and Kernel Pipelines</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-10-08</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

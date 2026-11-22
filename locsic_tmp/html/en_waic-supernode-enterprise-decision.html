@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design — Locsic</title>
+  <meta name="description" content="Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your…" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design — Locsic" />
+  <meta property="og:description" content="Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your…" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/thinking/waic-supernode-enterprise-decision/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="infrastructure" />
+  <meta property="article:tag" content="supernode" />
+  <meta property="article:tag" content="huawei" />
+  <meta property="article:tag" content="h3c" />
+  <meta property="article:tag" content="dawning" />
+  <meta property="article:tag" content="waic" />
+  <meta property="article:tag" content="scale-up" />
+  <meta property="article:tag" content="AI Infrastructure Rebuild" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design — Locsic" />
+  <meta name="twitter:description" content="Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your…" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/thinking/waic-supernode-enterprise-decision/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/waic-supernode-enterprise-decision/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/waic-supernode-enterprise-decision/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/waic-supernode-enterprise-decision/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/thinking/waic-supernode-enterprise-decision/"},"headline":"WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design","description":"Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your…","image":["https://locsic.com/og-default.png"],"inLanguage":"en","keywords":"AI, infrastructure, supernode, huawei, h3c, dawning, waic, scale-up, AI Infrastructure Rebuild, Rubin, UnifiedBus, CPO","articleSection":"Thinking","about":[{"@type":"Thing","name":"AI Infrastructure Rebuild","url":"https://locsic.com/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/thinking/waic-supernode-enterprise-decision/","datePublished":"2026-07-22T10:22:18.681Z","dateModified":"2026-07-22T11:14:09.302Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://locsic.com/"},{"@type":"ListItem","position":2,"name":"Thinking","item":"https://locsic.com/thinking/"},{"@type":"ListItem","position":3,"name":"WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design","item":"https://locsic.com/thinking/waic-supernode-enterprise-decision/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/thinking/waic-supernode-enterprise-decision/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/observe/" data-i18n="nav.observe">Observe</a>
+            <a class="active" href="/thinking/" data-i18n="nav.thinking">Thinking</a>
+            <a href="/work/" data-i18n="nav.work">Work</a>
+            <a href="/method/" data-i18n="nav.method">Method</a>
+            <a href="/contact/" data-i18n="nav.contact">Contact</a>
+            <a href="/admin/" data-i18n="nav.admin">Console</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/waic-supernode-enterprise-decision/" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/waic-supernode-enterprise-decision/" class="active" aria-current="page" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/thinking/">← Thinking</a>
+        <span class="eyebrow js-detail-section">Thinking</span>
+        <h1 class="detail-title js-detail-title">WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design</h1>
+        <p class="detail-summary js-detail-summary">Whether an enterprise should purchase a supernode depends on four things: whether your primary model is limited by communication bottlenecks, whether your data center can support hundred-kilowatt racks, whether your software team can absorb platform migration, and whether the system can maintain high effective utilization over three years.</p>
+        <div class="detail-meta js-detail-meta"><span>2026-07-22</span><span>Thinking</span><span>45 min read</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="Observe topics">
+    <span class="detail-observe-heading">Observe topics</span>
+    <a href="/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>Primary</span>
+      <strong>AI Infrastructure Rebuild</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="en" data-publication-version="f868528d47e820165a73ff0e26ef460c0940258a509adececbd4384a6d087aa6"><h2 id="article-section-1">Using NVIDIA Kyber NVL144 as a Benchmark to Reevaluate Huawei, H3C, and Dawning's Scale-Up Roadmaps</h2>
+<blockquote>
+<p>Whether an enterprise should purchase a supernode does not depend on whether a vendor can pack 1,024 cards into one system. It depends on four things: whether your primary model is already limited by communication bottlenecks, whether your existing data center can support hundred-kilowatt racks, whether your software team can absorb a platform migration, and whether the system can maintain sufficiently high effective utilization over the next three years.</p>
+<p>This article does not rank vendors by card count or peak FLOPS. Instead, it analyzes which system layers each vendor controls, where they have transferred engineering complexity, and whether those choices are likely to reduce the effective cost per token under real training and inference workloads.</p>
+</blockquote>
+<h2 id="article-section-2">Introduction: The Supernode Solves Not "Not Enough Cards" but Inefficient Coordination of Compute</h2>
+<p>The most noteworthy change at WAIC 2026 was not the number of new domestic AI chips, but the fact that almost every major compute vendor shifted their product demo focus from individual cards and servers to supernodes. Huawei publicly demonstrated its 1,024-card Atlas 950 SuperPoD for the first time; ZTE partnered with Biren, M-Cloud, Enflame, and others to launch the OEX supernode; Biren showed a 1,024-card NPO optical interconnect solution; and Baidu, Alibaba Cloud, and others presented 64, 128, 256, and even thousand-card-class systems.</p>
+<p>This shift is driven by the fact that large-model workloads have changed the boundaries of the computer itself. Traditional 8-GPU servers are organized around the CPU and PCIe. But in scenarios involving tensor parallelism, large-scale MoE, long-context inference, and Prefill/Decode disaggregation, GPUs or NPUs need to frequently exchange activations, gradients, token routing results, and KV Caches within very short time windows. At this point, the network is no longer an external facility connecting computers — it becomes part of the computer's internal structure.</p>
+<p>The purpose of a supernode is to place more accelerators into a single Scale-Up (纵向扩展) domain with low latency, high bandwidth, and direct memory access between peers. The key question is not "how many cards are connected" but how many endpoints truly share a single low-latency communication domain; whether endpoints can use Load/Store, atomic operations, and a unified address space; and what happens when a single card, switch board, or optical link fails.</p>
+<p>This article analyzes five technical dimensions, applies an L1-L4 maturity framework, provides enterprise decision guidance, and includes a concrete POC checklist. Complete Chinese version available at <a href="http://locsic.com" target="_blank" rel="noopener noreferrer">locsic.com</a>.</p>
+<hr />
+<h2 id="article-section-3">I. Route Survey: Three Supernode Approaches</h2>
+<p>Three distinct routes can be observed: full-stack synergy (NVIDIA, Huawei), open Fabric &amp; systems engineering (H3C, Dawning, ZTE OEX), and chip vendor upstream move (Biren, M-Cloud, Enflame, Moore Threads). Each makes different assumptions about industry division of labor and places complexity in different locations. The full analysis of each route is covered in the Chinese version.</p>
+<hr />
+<h2 id="article-section-4">II. Five Technical Dimensions</h2>
+<h3 id="article-section-5">1. Scale-Up Interconnect</h3>
+<p>Under MoE workloads, every token may be dynamically routed to different experts, presenting the network with bursty, skewed, unpredictable All-to-All traffic. Traditional per-flow hash-based ECMP struggles with such micro-bursts, so cell-level spray (信元级喷洒), multi-path flow control, in-network computing, and topology-aware scheduling are entering the Scale-Up switching layer.</p>
+<p><strong>NVIDIA:</strong> Vera Rubin NVL72 is the realistic baseline — 72 Rubin GPUs, 36 Vera CPUs, 3.6TB/s NVLink per GPU, 260TB/s NVLink 6 switching, 20.7TB HBM4. NVIDIA's deepest moat is not these numbers but the fact that GPU ports, NVSwitch, topology, NCCL, runtime, and model frameworks are co-designed.</p>
+<p><strong>Huawei:</strong> CloudMatrix 384 (384 NPU + 192 CPU, UnifiedBus) is the starting point. Atlas 950 SuperPoD demonstrated 1,024 cards with 1 EFLOPS FP8, 256TB unified memory, 3μs RTT. 750+ CloudMatrix 384 units deployed. Full 8,192-card configuration planned for Q4 2026.</p>
+<p><strong>H3C:</strong> G-Link has evolved from protocol to chip and Fabric architecture across five layers: S80000 product, SUE protocol, GLink for 1,024-card, GT-Link endpoint chips, and GT-Fabric Scale-Up switching (144×112G lanes, ~300ns latency, supporting 8-8,192 card topologies).</p>
+<p><strong>Dawning:</strong> scaleX640 (640 cards, immersion cooling, 30-day stability test) demonstrates high-density systems engineering. scaleX40 (40 cards, 16U, 19-inch) addresses existing data centers.</p>
+<h3 id="article-section-6">2. Electrical and Mechanical Engineering</h3>
+<p><strong>NVIDIA</strong> encapsulates complexity in the factory, leaving tray-level interfaces for the field. <strong>Huawei</strong> uses orthogonal electrical connection for short distances and inter-cabinet optical for longer ones. <strong>H3C</strong> emphasizes standard modules, blind-mate, factory pre-integration, and 800V HVDC. <strong>Dawning</strong> offers both extreme density (scaleX640) and standard box form (scaleX40).</p>
+<h3 id="article-section-7">3. Thermal Engineering</h3>
+<p>Thermal evaluation cannot stop at PUE. A system with PUE 1.05 but 50% GPU utilization may have higher per-token energy cost than one with PUE 1.15 and 80% utilization. Enterprises should test kWh per effective token, not just PUE.</p>
+<h3 id="article-section-8">4. System Architecture</h3>
+<p>Huawei's 950PR (128GB, 1.6TB/s, Prefill-optimized) and 950DT (144GB, 4TB/s, 2TB/s interconnect, Decode-optimized) represent chip-level phase specialization. The risk is that PR and DT resource ratios cannot be flexibly swapped as workload patterns change.</p>
+<h3 id="article-section-9">5. Software Ecosystem</h3>
+<p>Huawei's CANN community has 67 projects, &gt;12M lines of open-source code, and 3,500 monthly active developers. H3C's software task is ensuring diverse hardware does not become multiple isolated systems. Dawning's strengths are in HPC long-duration job management.</p>
+<hr />
+<h2 id="article-section-10">III. Maturity Assessment (L1-L4)</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Level</th>
+<th>Evidence Required</th>
+<th>Enterprise Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>L1: Architecture/Prototype</td>
+<td>Protocol, chip, roadmap, demo unit</td>
+<td>Track and research only</td>
+</tr>
+<tr>
+<td>L2: Engineering Product</td>
+<td>Full rack, cooling, software, system test</td>
+<td>Enter POC</td>
+</tr>
+<tr>
+<td>L3: Repeatable Commercial</td>
+<td>Multi-customer, multi-batch, fault data</td>
+<td>Core production candidate</td>
+</tr>
+<tr>
+<td>L4: Token Economy</td>
+<td>Auditable SLA, Goodput, cost data</td>
+<td>Proven economics</td>
+</tr>
+</tbody>
+</table></div>
+<p>Key assessments: NVIDIA GB200/GB300 NVL72 at L3; Vera Rubin NVL72 at L2-L3; Kyber NVL144 at L1; Huawei CloudMatrix 384 at L3; Atlas 950 1,024-card at L2-L3; 8,192-card full config at L1-L2; H3C S80000 32/64 at L2; G-Link/1,024-card at L1-L2; Dawning scaleX640 at L1-L2; scaleX40 at L2 candidate.</p>
+<hr />
+<h2 id="article-section-11">IV. Scale Stratification</h2>
+<ul>
+<li><strong>32–64 cards:</strong> Enterprise basic unit for RAG, LoRA, moderate inference</li>
+<li><strong>72–144 cards:</strong> Commercial main battlefield — significant Scale-Up benefits without uncontrollable fault domains</li>
+<li><strong>256–1,024 cards:</strong> Head models and core compute — conditional, requires proof of communication bottleneck</li>
+<li><strong>Above 1,024 cards:</strong> Tiered Scale-Up and multi-cabinet optical interconnect</li>
+</ul>
+<hr />
+<h2 id="article-section-12">V. Enterprise Decision Framework</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>Situation</th>
+<th>Recommended Start</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI demand volatile, load varying</td>
+<td>Public cloud or short-term rental</td>
+</tr>
+<tr>
+<td>Stable inference, data sovereignty</td>
+<td>Private mid-scale supernode</td>
+</tr>
+<tr>
+<td>Sustained large-scale training</td>
+<td>Build high-density Scale-Up system</td>
+</tr>
+<tr>
+<td>XPU route undetermined</td>
+<td>Open platform POC</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="article-section-13">VI. Procurement POC Checklist</h2>
+<p>Required tests include: Time-to-Train, Token/s, TTFT, TPOT, P95/P99 latency; AllReduce/All-to-All bisection bandwidth and hot spot traffic; total rack input power and kWh per effective token; 7-day/30-day Goodput and job completion rate; fault injection for single card, switch board, link, optical module, CDU, and storage; Checkpoint and recovery time; model adaptation person-weeks and missing operators; reuse ratio of cabinets, networking, and software when switching XPU brands.</p>
+<p>Test results should feed into:</p>
+<pre><code>Effective token cost = (3-year depreciation + facility modification + power/cooling + software licensing + operations labor + fault/replay losses + migration/exit costs) / (effective tokens meeting SLA)
+</code></pre>
+<hr />
+<h2 id="article-section-14">VII. Conclusion</h2>
+<p><strong>NVIDIA</strong> has the lowest delivery risk for CUDA-based, high-utilization workloads but requires accepting vendor lock-in and premium pricing.</p>
+<p><strong>Huawei</strong> is the closest domestic vendor to a complete operable system, covering chip, interconnect, software, server, and cloud. Its main challenge is keeping diverse models running at high utilization with low migration cost.</p>
+<p><strong>H3C</strong> offers the largest potential upside through lifecycle optionality — the ability to reuse cabinets, cooling, switching, and operations platforms when changing XPU generations.</p>
+<p><strong>Dawning</strong> has unique value for HPC, AI4S, and high-density systems engineering.</p>
+<p><strong>Enterprises should not pay for the largest card count announced at a launch event. They should pay for verifiable Goodput, controllable migration costs, maintainable electrical/mechanical systems, and clear upgrade paths.</strong></p>
+<hr />
+<p><em>Data cutoff: July 22, 2026. Not investment advice. Full Chinese version available.</em></p>
+<p>[14 sources: NVIDIA Developer Blog ×3, arXiv CloudMatrix-Infer, Huawei Official ×2, H3C ×3, ZGC Group, Changsha Evening News, UALink 1.0, CXL Consortium, NVIDIA Blog]</p>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="Source &amp; License">
+              <header>
+                <h2>Source &amp; License</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · attribution / non-commercial / no derivatives</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>Canonical</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/thinking/waic-supernode-enterprise-decision/" data-copy-label="Click to copy" data-copied-label="Copied">https://locsic.com/thinking/waic-supernode-enterprise-decision/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>Suggested citation</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee, &quot;WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design&quot;, Locsic, 2026-07-22, https://locsic.com/thinking/waic-supernode-enterprise-decision/" data-copy-label="Click to copy" data-copied-label="Copied">Phoenix Lee, &quot;WAIC Revisited: Engineering Choices, Technology Delivery, and Enterprise Decisions in Supernode Design&quot;, Locsic, 2026-07-22, https://locsic.com/thinking/waic-supernode-enterprise-decision/</button></dd>
+                </div>
+                <div>
+                  <dt>License</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · credit required · no commercial use or derivatives</a></dd>
+                </div>
+                <div>
+                  <dt>Follow</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="Related articles">
+              <div class="related-block">
+                <h2>Keep reading</h2>
+                <div class="related-list"><a class="related-card" href="/thinking/arista-scale-up-ethernet/">
+                <span class="related-card-meta"><time datetime="2026-10-09">2026-10-09</time><span>72 min read</span></span>
+                <strong>The Network Becomes the Backplane: Arista Takes Ethernet Into the Rack</strong>
+                <em>On October 7, Arista announced the SU-144 scale-up architecture: a single-hop domain of up to 144 accelerators, extendable to 1,024 across racks, using Ethernet as the backplane — alongside a liquid-cooled rack reference design. Two choices define the release. On protocol, ESUN reshapes Ethernet with a 4-byte header and link-level reliability, competing with memory-semantic UALink and proprietary NVLink. On silicon, Arista builds no switch chips of its own; the 7060XE7 line runs Broadcom Tomahawk 6. Whether scale-up revenue materializes still depends on real deployments by the open camp.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/waic-2026-observation/">
+                <span class="related-card-meta"><time datetime="2026-07-18">2026-07-18</time><span>90 min read</span></span>
+                <strong>WAIC 2026 Field Notes: Year One of Supernodes, Training on Domestic Silicon, and the Third Path</strong>
+                <em>A live examination of China&#039;s AI industry after three years of gear-shifting. Four deep dives: supernode economics, domestic chip training crossing 0-to-1, Oriental Chip&#039;s third path bypassing process nodes, and embodied intelligence&#039;s 8-hour standard.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/lingqu-unifiedbus-protocol-analysis/">
+                <span class="related-card-meta"><time datetime="2026-05-30">2026-05-30</time><span>90 min read</span></span>
+                <strong>Deep Analysis of the Lingqu Protocol</strong>
+                <em>What Huawei Lingqu UnifiedBus does, how its protocol stack connects compute and memory, and where it differs from NVLink, UALink and Ethernet. A reading guide separates architecture, product roadmaps and measured performance, with a path to the UnifiedBus 2.1 follow-up.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/thinking/corning-glassbridge-cpo-coupling/">
+                <span class="related-card-meta"><time datetime="2026-06-30">2026-06-30</time><span>36 min read</span></span>
+                <strong>Corning GlassBridge: Fiber-to-PIC Coupling and the Limits of CPO Manufacturing Claims</strong>
+                <em>What GlassBridge changes at the fiber-to-PIC interface, how coupling loss affects laser power, and what detachable assembly does not prove. Manufacturer specifications, calculations and production milestones are separated so the engineering claims can be checked.</em>
+                <span class="related-card-action">Read essay<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="Browse by publication date"><a href="/thinking/alphabet-q2-capex-paradox/"><span>Newer</span><strong>When Alphabet Burns $5.9B in a Quarter: The AI Infrastructure Capex Paradox</strong></a><a href="/thinking/agent-native-storage-architecture/"><span>Older</span><strong>When AI Agents Reinvent the File System: From &quot;Everything Is a File&quot; to &quot;Everything Is Context&quot;</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/thinking/">← Back to Thinking</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">Article Notes</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI</span><span class="tag">infrastructure</span><span class="tag">supernode</span><span class="tag">huawei</span><span class="tag">h3c</span><span class="tag">dawning</span><span class="tag">waic</span><span class="tag">scale-up</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="Article outline"><span class="detail-toc-label">Outline</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>Using NVIDIA Kyber NVL144 as a Benchmark to Reevaluate Huawei, H3C, and Dawning&#039;s Scale-Up Roadmaps</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>Introduction: The Supernode Solves Not &quot;Not Enough Cards&quot; but Inefficient Coordination of Compute</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>I. Route Survey: Three Supernode Approaches</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>II. Five Technical Dimensions</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1. Scale-Up Interconnect</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>2. Electrical and Mechanical Engineering</span></a><a class="detail-toc-link depth-h3" href="#article-section-7" data-detail-toc-link="article-section-7"><span>3. Thermal Engineering</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>4. System Architecture</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>5. Software Ecosystem</span></a><a class="detail-toc-link depth-h2" href="#article-section-10" data-detail-toc-link="article-section-10"><span>III. Maturity Assessment (L1-L4)</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>IV. Scale Stratification</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>V. Enterprise Decision Framework</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>VI. Procurement POC Checklist</span></a><a class="detail-toc-link depth-h2" href="#article-section-14" data-detail-toc-link="article-section-14"><span>VII. Conclusion</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">Updated</span>
+                <strong class="js-detail-updated">2026-07-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/updates/" data-site-updates-footer data-i18n="updates.title">Site updates</a><a href="/privacy/" data-privacy-footer>Privacy</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

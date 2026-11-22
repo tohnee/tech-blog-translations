@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装 — Locsic</title>
+  <meta name="description" content="Intel 三场演讲构成一条完整的部署成本逻辑链：Diamond Rapids 用 Foveros Direct 3D 做机架编排、Crescent Island 绕开 HBM 用 480GB LPDDR5X 做纯推理、Wildcat Lake 把 UCIe 开放封装带进客户端。三条判断与五项跟踪点。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装 — Locsic" />
+  <meta property="og:description" content="Intel 三场演讲构成一条完整的部署成本逻辑链：Diamond Rapids 用 Foveros Direct 3D 做机架编排、Crescent Island 绕开 HBM 用 480GB LPDDR5X 做纯推理、Wildcat Lake 把 UCIe 开放封装带进客户端。三条判断与五项跟踪点。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/" />
+  <meta property="og:image" content="https://locsic.com/media/articles/hotchips-2026-intel-cpu-return/fig1-three-layer.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="AI 基础设施" />
+  <meta property="article:tag" content="芯片" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta property="article:tag" content="UnifiedBus" />
+  <meta property="article:tag" content="CPO" />
+  <meta property="article:tag" content="Networking" />
+  <meta property="article:tag" content="Inference" />
+  <meta property="article:tag" content="Datacenter" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装 — Locsic" />
+  <meta name="twitter:description" content="Intel 三场演讲构成一条完整的部署成本逻辑链：Diamond Rapids 用 Foveros Direct 3D 做机架编排、Crescent Island 绕开 HBM 用 480GB LPDDR5X 做纯推理、Wildcat Lake 把 UCIe 开放封装带进客户端。三条判断与五项跟踪点。" />
+  <meta name="twitter:image" content="https://locsic.com/media/articles/hotchips-2026-intel-cpu-return/fig1-three-layer.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/hotchips-2026-intel-cpu-return/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/hotchips-2026-intel-cpu-return/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/"},"headline":"Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装","description":"Intel 三场演讲构成一条完整的部署成本逻辑链：Diamond Rapids 用 Foveros Direct 3D 做机架编排、Crescent Island 绕开 HBM 用 480GB LPDDR5X 做纯推理、Wildcat Lake 把 UCIe 开放封装带进客户端。三条判断与五项跟踪点。","image":["https://locsic.com/media/articles/hotchips-2026-intel-cpu-return/fig1-three-layer.png","https://locsic.com/media/articles/hotchips-2026-intel-cpu-return/fig2-crescent-specs.png","https://locsic.com/media/articles/hotchips-2026-intel-cpu-return/fig3-cpu-triangle-v2.png"],"inLanguage":"zh-CN","keywords":"AI 基础设施, 芯片, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin, UnifiedBus, CPO, Networking, Inference, Datacenter","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/","datePublished":"2026-08-27T15:08:29.404Z","dateModified":"2026-08-30T02:40:58.995Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装","item":"https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/hotchips-2026-intel-cpu-return/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/hotchips-2026-intel-cpu-return/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装</h1>
+        <p class="detail-summary js-detail-summary">Intel 三场演讲构成一条完整的部署成本逻辑链：Diamond Rapids 用 Foveros Direct 3D 做机架编排、Crescent Island 绕开 HBM 用 480GB LPDDR5X 做纯推理、Wildcat Lake 把 UCIe 开放封装带进客户端。三条判断与五项跟踪点。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-08-27</span><span>思考</span><span>23 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="e528156d390d40c819547d0a341ddc4701b080905a723733635d0d0a42dcfe42"><h2 id="article-section-1">引子</h2>
+<p>Intel 在本届连发三场：Diamond Rapids 面向机架，Crescent Island 面向推理，Wildcat Lake 面向边缘，官方叙事称之为 rack-to-edge。单看是三场产品发布，合起来是一条完整的部署成本逻辑链：制程自己造，封装标准开放，推理卡绕开 HBM——每一环都在压缩把算力装进现有机房的成本。我们称之为部署成本主线，逐节检验它在哪里成立、在哪里受阻。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-intel-cpu-return/fig1-three-layer.png" alt="Intel 三连发定位：机架→推理→边缘三层，部署成本主线贯穿" loading="lazy" decoding="async" width="2550" height="1145" srcset="/media/articles/hotchips-2026-intel-cpu-return/image.locsic-7359e12243bd078c-640.webp 640w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-7359e12243bd078c-960.webp 960w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-7359e12243bd078c-1440.webp 1440w, /media/articles/hotchips-2026-intel-cpu-return/fig1-three-layer.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Intel 三连发定位：机架→推理→边缘三层，部署成本主线贯穿</figcaption></figure>
+<h2 id="article-section-2">一、Diamond Rapids：机架编排层的封装工程</h2>
+<p>这颗机架级 Xeon 的工程重心在封装。Foveros Direct 3D 把 die 间互连推进到直接键合：凸块换成亚微米级键合 pad，单位面积的 die-to-die 带宽提高一个数量级。Diamond Rapids 用它做物理分区，计算 die 与缓存/IO die 分别按合适的工艺制造，再垂直合成 256 核、1.28GB LLC 的一颗处理器。</p>
+<p>UCIe-S 是分量更重的一步。UCIe 标准体系里面向先进封装内高密度互连的规格层，此前主要随加速器芯粒生态推进；进入 Xeon 主线，意味着 Intel 开始把主 CPU 的 die 间接口从私有协议转向开放标准。两个后果：第三方芯粒理论上获得进入 Intel 主 CPU 封装的接口通路（愿景层）；Intel 自身的组合变成先进封装工艺私有、互连协议开放，与 §三 客户端一节构成互证。</p>
+<p>控制面的增强服务于机架编排。APX 把通用寄存器数量翻倍，面向高核密度服务器的指令吞吐；AMX 增强让张量计算直接在 CPU 上完成。256 核、大 LLC 与 16 内存通道服务的负载是 agent runtime 编排、批处理与 tokenizer、KV-cache 调度的前置逻辑，这类负载以核数与内存容量为主要消耗，AMX 免去其中张量部分跨 PCIe 的往返。</p>
+<p>18A-P 自产是主线的前置变量：官方口径低压频率 +~30%（futurumgroup 转述），已进入量产。Diamond 的成本优势全部系于 18A 产能与良率，这是部署成本主线从口号变报价单的第一道闸门。</p>
+<h2 id="article-section-3">二、Crescent Island：一张推理卡的面积与功耗取舍</h2>
+<p>面积经济学的核心是 XMX 阵列的深度。阵列加深到十六层，权重在阵列内逐拍流动、逐级复用，阵列越深，每字节搬运服务越多次乘加，单位算力的能耗与面积越低；代价是填充与排空周期占比上升，批次不足时效率塌陷。十六层这个数字本身就在声明负载假设：高批次、规律的自回归解码流。只有以推理为唯一使命的 GPU，才承受得起这样的阵列深度。</p>
+<p>功能的删减同样指向推理。3D 图形与光线追踪硬件全部删除，释放的晶体管转投 XMX 密度与 LPDDR5X 容量（32MB 统一 L2 为单源；品牌卡 160GB、ODM 最多 480GB），数值格式从 FP4/MXFP4 覆盖到 FP64。这组交换成立的前提，是推理市场不再要求这颗芯片承担图形渲染职能。</p>
+<p>内存介质是这张卡的全部赌注。HBM 供给紧张、价格上行（内存墙篇对此有详细拆解），Crescent 用 LPDDR5X 绕开：容量纸面 480GB，高于 Rubin 的 288GB 与 MI455X 的 432GB（见 fig2）；代价是 LPDDR5X 带宽显著低于 HBM。官方设计目标明确指向 tokens per watt 与 agentic 负载。agentic 负载 KV 足迹大、重算成本高，容量在这里换吞吐；decode 阶段带宽受限的部分，则依靠 KV-cache-aware routing 与 prefill 优化在软件层弥补。</p>
+<p>部署侧的改动最平淡，却是「用部署成本定价」最直接的字面兑现。350W 风冷 PCIe Gen5 x16，标准机架直接上架，液冷改造零开销；vLLM、SGLang、llm-d 原生支持外加 NVIDIA Dynamo 路径，接入现役推理栈的工程成本与卡一起计价。对照组就在本届：MAIA 200 的 TDP 预算写到 750W（云自研篇），把供电与散热压力留给系统层；Crescent 把它们约束在卡级可承受范围内，两条路线在功耗数字上分野。</p>
+<p>与云自研篇对照：谷歌用训推分兵为负载形状造芯片（8i 堆带宽与 SRAM），Intel 用内存经济学造芯片（LPDDR5X 堆容量）。两条路线的分歧在 decode 到底缺带宽还是缺容量，答案很可能因负载而异。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-intel-cpu-return/fig2-crescent-specs.png" alt="Crescent Island 推理卡三轴对比：与 Rubin、MI455X 的容量/功耗/散热形态" loading="lazy" decoding="async" width="2550" height="1175" srcset="/media/articles/hotchips-2026-intel-cpu-return/image.locsic-35b38958bcb575d5-640.webp 640w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-35b38958bcb575d5-960.webp 960w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-35b38958bcb575d5-1440.webp 1440w, /media/articles/hotchips-2026-intel-cpu-return/fig2-crescent-specs.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>Crescent Island 推理卡三轴对比：与 Rubin、MI455X 的容量/功耗/散热形态</figcaption></figure>
+<h2 id="article-section-4">三、Wildcat Lake：开放封装进客户端</h2>
+<p>Wildcat Lake 是一颗客户端 SoC，看点在基板：低成本有机封装，未采用 Foveros 类堆叠，die 间走 UCIe chiplet。UCIe 的适用范围由此拓宽，开放芯粒互连既能在先进封装内提供高带宽（§一 的 UCIe-S），也能在低成本的传统基板上服务成本敏感设计。标准覆盖封装成本谱系的两端，第三方芯粒生态才有存在的物理基础。</p>
+<p>首个落点选客户端，理由在出货量：客户端是开放标准最快的规模化验证场。right-size IP（ServeTheHome 现场口径）是同一逻辑的体现，按负载裁剪 IP 规模，以标准互连连回主 die，成本低于整颗单 die 重新设计。负载侧，端侧 Agentic AI 的本地小模型加云端大模型路由对成本极度敏感，正好需要这样的芯片。核心配置 2P+4E、NPU 17 TOPS（单源转述口径）。</p>
+<p>UCIe 由此同时贯穿数据中心与客户端，Intel 手中这把差异化武器越过了单点试点的量级。</p>
+<h2 id="article-section-5">四、CPU 群像：AGI、Vera、MONAKA</h2>
+<p>Arm AGI 最值得分析的是良率设计：140 核硬件、按 die harvesting 预留 4 核、交付 136 核；TSMC 3nm 双 chiplet 将单片大 die 的良率风险分散，冗余核吸收切割损耗。这套设计方法来自 GPU 与移动 SoC，第一次出现在通用服务器 CPU 上。聚合内存吞吐 &gt;800GB/s、约每核 6GB/s（6×136≈816，与聚合吞吐口径吻合），「每机架可用线程数」进入官方卖点。TDP 300W；官方机架参考为 8,160 核（36kW 机架，1U 双节点/2U 双路两种机型）。</p>
+<p>Vera 的增量只在节奏：已随 Vera Rubin 全面量产，CPU 单卖重启（GTC Taipei 5/31 发布语境）把 NVIDIA 变成同时销售 CPU 的系统公司，这正是 cpu-comes-back 一文的主论点。MONAKA 以 green AI data center 为主题，现场未公布超出既有规格的新信息。</p>
+<p>一处概念边界需要说明：Intel 侧的「编排层」指控制面，agent runtime 与负载调度落在 CPU；数据面与 IO 编排（网络篇 BlueField 的「工厂 OS」）属于另一条线。NVIDIA 对 agentic 负载的官方分解给了一手印证：Prompt 与编排落在 CPU，记忆跨 CPU/DPU/CUDA/LLM/网络，安全落在 CPU/DPU。两条线在机架层交汇，概念上各守一侧。</p>
+<figure class="markdown-media markdown-media-image"><img src="/media/articles/hotchips-2026-intel-cpu-return/fig3-cpu-triangle-v2.png" alt="服务器 CPU 三角：x86/NVIDIA/Arm 的成本逻辑与部署证据" loading="lazy" decoding="async" width="2550" height="1063" srcset="/media/articles/hotchips-2026-intel-cpu-return/image.locsic-7398f4532d6e436c-640.webp 640w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-7398f4532d6e436c-960.webp 960w, /media/articles/hotchips-2026-intel-cpu-return/image.locsic-7398f4532d6e436c-1440.webp 1440w, /media/articles/hotchips-2026-intel-cpu-return/fig3-cpu-triangle-v2.png 2550w" sizes="(max-width: 820px) calc(100vw - 40px), (max-width: 1200px) 65vw, 900px" /><figcaption>服务器 CPU 三角：x86/NVIDIA/Arm 的成本逻辑与部署证据</figcaption></figure>
+<h2 id="article-section-6">五、RISC-V 侧记</h2>
+<p>Tutorial 日四场 RISC-V 演讲，三项进展值得记录：CUDA on RISC-V 首次公开演示，NVIDIA 将自身软件栈的边界延伸到开放指令集；RVA23 profile 收敛 scalar 扩展的碎片化；NVLink Fusion 已有 ≥3 款第三方处理器在实验室。相对 x86 与 Arm 两条既成路线，开放生态的第三条路在本届有了首批工程坐标。</p>
+<h2 id="article-section-7">六、总结与判断</h2>
+<p>三场加一组群像，合起来是一份部署成本路线图：制程、封装、内存介质、散热形态，Intel 对每一层的成本结构做了重新组合。</p>
+<p><strong>判断一：部署成本是 Intel 三件产品的共同计价轴。</strong> 350W 风冷省去液冷改造，LPDDR5X 绕开 HBM 涨价，UCIe 开放降低芯粒互连生态成本，18A 自产锁定制程成本，四个动作对准同一个变量：把算力装进现有机房的单位成本。三场演讲的官方设计目标都指向 tokens per watt；目标函数改变，算力军备原有的计分方式随之失效。</p>
+<p><strong>判断二：UCIe 开放封装是 Intel 手里最特殊的差异化武器。</strong> 工艺层（Foveros Direct 3D）保持私有，互连层（UCIe/UCIe-S）开放：这个组合既守住制造端利润层，又把生态拉到 Intel 参与定义的接口标准上。Xeon 主线与客户端首落是两端证据；第三方芯粒是否出现，是这条判断的验证条件。</p>
+<p><strong>判断三：服务器 CPU 从 x86 双寡头走向三角，三家各有验证条件。</strong> x86 角，成本弹性来自自产制程，验证看 2026H2 送样客户名单与 2027 定价，18A 产能良率是闸门。NVIDIA 角，部署证据最扎实，已随 Vera Rubin 全面量产，竞争力来自异构系统认证与软件栈绑定，单卖重启后第一份服务器 CPU 出货口径是观察点。Arm 角，部署证据最薄弱，整机芯片首次落地，机会在每机架线程密度对机架空间的摊销，第一个验证节点是实际部署公告。最可能的验证顺序：Vera（已量产）→ Intel（2027 定价）→ Arm（部署公告）。</p>
+<p><strong>后续关注点</strong>：① 2026H2 Crescent 送样后第三方 tokens-per-watt 实测；② 2027 Crescent 上市定价；③ Intel 季报的 18A 产能良率口径；④ Wildcat 上市后第三方 UCIe 芯粒出现与否；⑤ AGI 部署公告与 Vera 单卖出货口径。</p>
+<p><strong>前瞻承诺</strong>：Crescent 送样实测与 2027 定价两个节点，我们回来验证。</p>
+<hr />
+<p><em>数据截止 2026-08-29。技术参数来自 Intel 官方新闻稿、Hot Chips 2026 现场报道与各厂商演讲材料（ServeTheHome 等）；单源与转述口径已在文中标注。</em></p>
+<blockquote>
+<p>延伸阅读：<a href="/zh/thinking/hotchips-2026-overview/" rel="noopener noreferrer">Hot Chips 2026 总览</a> · <a href="/zh/thinking/hotchips-2026-memory-wall/" rel="noopener noreferrer">内存墙四路进攻</a> · <a href="/zh/thinking/hotchips-2026-hyperscaler-silicon/" rel="noopener noreferrer">云自研芯片第二代</a> · <a href="/zh/thinking/hotchips-2026-ai-factory-network/" rel="noopener noreferrer">AI 工厂五张网</a> · <a href="/zh/thinking/cpu-comes-back-agent-inference/" rel="noopener noreferrer">当 CPU 超级周期遇上 Agent</a></p>
+</blockquote>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装》，Locsic，2026-08-27，https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《Intel 三连发：18A 全自研、350W 风冷推理、UCIe 开放封装》，Locsic，2026-08-27，https://locsic.com/zh/thinking/hotchips-2026-intel-cpu-return/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/hotchips-2026-overview/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>32 分钟阅读</span></span>
+                <strong>Hot Chips 2026 总览：每 token 经济学逼出 decode 专门化</strong>
+                <em>两天 27 场议程收进一张地图，按四个方向盘点：CPU 编排层、内存墙、AI 加速器五条路线、AI 工厂网络。每 token 经济学与 decode 专门化两条主线指向同一结论：训练堆 FLOPS 的时代结束，推理时代的架构变量是内存带宽、数据搬运、异构分工。四条判断，四条可检验的预测。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/hotchips-2026-hyperscaler-silicon/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>14 分钟阅读</span></span>
+                <strong>云自研芯片第二代：训推分兵的三条路线</strong>
+                <em>三家云都拿出了第二代自研芯片：MTIA 400 双使命（含 MTIA 300 首颗训练芯片的实测坐标）、MAIA 200 以 SDLA 软件定义数据流承载 GPT-5.2（传输层 ATL 影响 Ultra Ethernet 标准）、TPU v8 训推拆两颗（Boardfly 1,152 芯片最多 7 跳、CAE 片上延迟降 5×），Cerebras CS-4 作对照组。三条判断：产业转折机制、双供应商主判断、TCO 待验最大变数。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/hotchips-2026-memory-wall/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>29 分钟阅读</span></span>
+                <strong>内存墙四路进攻：Hot Chips 2026 交出的硅片侧答卷</strong>
+                <em>美光四张账单测度这面墙：约 90% 封装面积用于存储、同容量晶圆消耗约三倍、约 17% 训练中断与 HBM 故障相关。三星押注 3D 直叠，SK 海力士深挖 2.5D，两条路线在 HBM5 节点正面相遇；d-Matrix 以 0.37 pJ/bit 实测将标尺从容量转向搬运能耗；LPDDR5X-PIM 与 CXL 把算力移入内存。四路进攻的硅片侧答卷：三条判断与六项跟踪点。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/hotchips-2026-ai-factory-network/">
+                <span class="related-card-meta"><time datetime="2026-08-27">2026-08-27</time><span>25 分钟阅读</span></span>
+                <strong>AI 工厂五张网：Spectrum-X 多平面与 512K GPU 尺度</strong>
+                <em>Spectrum-X 多平面把 AI 工厂网络拆成五张专用网，规模以 8 平面×4 rail 扩展 64 倍到 512K GPU。CPO 量产落地：激光器数量减 4×、功耗降 5×、MTBI 升 10×。Thor Ultra 的 MRC++（eRoCE）数据通路本届公布：8 平面 packet spray 与可编程拥塞控制。三条判断：负载分层决定网络分层、CPO 量产分水岭、网络 OS 化。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/hotchips-2026-hyperscaler-silicon/"><span>上一篇</span><strong>云自研芯片第二代：训推分兵的三条路线</strong></a><a href="/zh/thinking/hotchips-2026-memory-wall/"><span>下一篇</span><strong>内存墙四路进攻：Hot Chips 2026 交出的硅片侧答卷</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">AI 基础设施</span><span class="tag">芯片</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>引子</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、Diamond Rapids：机架编排层的封装工程</span></a><a class="detail-toc-link depth-h2" href="#article-section-3" data-detail-toc-link="article-section-3"><span>二、Crescent Island：一张推理卡的面积与功耗取舍</span></a><a class="detail-toc-link depth-h2" href="#article-section-4" data-detail-toc-link="article-section-4"><span>三、Wildcat Lake：开放封装进客户端</span></a><a class="detail-toc-link depth-h2" href="#article-section-5" data-detail-toc-link="article-section-5"><span>四、CPU 群像：AGI、Vera、MONAKA</span></a><a class="detail-toc-link depth-h2" href="#article-section-6" data-detail-toc-link="article-section-6"><span>五、RISC-V 侧记</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>六、总结与判断</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-08-30</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>

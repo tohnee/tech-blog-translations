@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="applicable-device" content="pc,mobile" />
+  <title>灵晟补遗：Next Platform 深度拆解确认的新细节 — Locsic</title>
+  <meta name="description" content="灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。" />
+  <meta name="robots" content="max-image-preview:large" />
+  <meta property="og:title" content="灵晟补遗：Next Platform 深度拆解确认的新细节 — Locsic" />
+  <meta property="og:description" content="灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。" />
+  <meta property="og:type" content="article" />
+  <meta property="og:url" content="https://locsic.com/zh/thinking/lineshine-supplement-tnp/" />
+  <meta property="og:image" content="https://locsic.com/og-default.png" />
+  <meta property="og:site_name" content="Locsic" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="article:tag" content="LineShine" />
+  <meta property="article:tag" content="HPC" />
+  <meta property="article:tag" content="TOP500" />
+  <meta property="article:tag" content="supercomputer" />
+  <meta property="article:tag" content="CPU" />
+  <meta property="article:tag" content="LX2" />
+  <meta property="article:tag" content="SME" />
+  <meta property="article:tag" content="AI 基础设施重构" />
+  <meta property="article:tag" content="AI" />
+  <meta property="article:tag" content="Infrastructure" />
+  <meta property="article:tag" content="Supernode" />
+  <meta property="article:tag" content="Rubin" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="灵晟补遗：Next Platform 深度拆解确认的新细节 — Locsic" />
+  <meta name="twitter:description" content="灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。" />
+  <meta name="twitter:image" content="https://locsic.com/og-default.png" />
+  <meta name="theme-color" content="#fafaf8" />
+  <link rel="canonical" href="https://locsic.com/zh/thinking/lineshine-supplement-tnp/" />
+  <link rel="alternate" hreflang="en" href="https://locsic.com/thinking/lineshine-supplement-tnp/" />
+  <link rel="alternate" hreflang="zh-CN" href="https://locsic.com/zh/thinking/lineshine-supplement-tnp/" />
+  <link rel="alternate" hreflang="x-default" href="https://locsic.com/thinking/lineshine-supplement-tnp/" />
+  <link rel="icon" href="/logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="/logo.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+  <link rel="alternate" type="application/atom+xml" title="Locsic Thinking" href="/feed.xml" />
+  <link rel="stylesheet" href="/assets/public.css?v=20261122-major-revisions" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","mainEntityOfPage":{"@type":"WebPage","@id":"https://locsic.com/zh/thinking/lineshine-supplement-tnp/"},"headline":"灵晟补遗：Next Platform 深度拆解确认的新细节","description":"灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。","image":["https://locsic.com/og-default.png"],"inLanguage":"zh-CN","keywords":"LineShine, HPC, TOP500, supercomputer, CPU, LX2, SME, AI 基础设施重构, AI, Infrastructure, Supernode, Rubin","articleSection":"思考","about":[{"@type":"Thing","name":"AI 基础设施重构","url":"https://locsic.com/zh/observe/ai-infrastructure-rebuild/"}],"isPartOf":{"@id":"https://locsic.com/#website"},"license":"https://creativecommons.org/licenses/by-nc-nd/4.0/","copyrightHolder":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"copyrightYear":2026,"url":"https://locsic.com/zh/thinking/lineshine-supplement-tnp/","datePublished":"2026-06-26T05:51:35.359Z","dateModified":"2026-09-22T07:35:04.013Z","author":{"@type":"Person","@id":"https://locsic.com/#phoenix-lee","name":"Phoenix Lee","url":"https://locsic.com/contact/","sameAs":["https://www.linkedin.com/in/locsic"]},"publisher":{"@type":"Organization","@id":"https://locsic.com/#locsic","name":"Locsic","url":"https://locsic.com","logo":{"@type":"ImageObject","url":"https://locsic.com/logo.png"},"founder":{"@id":"https://locsic.com/#phoenix-lee"}}}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首页","item":"https://locsic.com/zh/"},{"@type":"ListItem","position":2,"name":"观点","item":"https://locsic.com/zh/thinking/"},{"@type":"ListItem","position":3,"name":"灵晟补遗：Next Platform 深度拆解确认的新细节","item":"https://locsic.com/zh/thinking/lineshine-supplement-tnp/"}]}</script>
+  
+<script src="/assets/atrium/public.js?v=atrium-20261109-paper" defer></script><link rel="stylesheet" href="/assets/atrium/public.css?v=atrium-20261109-paper"></head>
+<body data-page="article">
+  <div class="page" id="top">
+    <div class="browser-bar" aria-hidden="true">
+      <div class="traffic"><span></span><span></span><span></span></div>
+      <div class="url">locsic.com/zh/thinking/lineshine-supplement-tnp/</div>
+    </div>
+
+    <main class="site">
+      <header class="nav">
+        <a class="brand" href="/zh/"><img class="brand-mark atrium-brand-mark" src="/assets/atrium/nav-mark-64.webp" alt="Locsic" srcset="/assets/atrium/nav-mark-64.webp 1x, /assets/atrium/nav-mark-112.webp 2x, /assets/atrium/nav-mark-160.webp 3x" width="64" height="64"><span class="brand-text">locsic.com</span></a>
+        <div class="nav-right">
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="/zh/observe/" data-i18n="nav.observe">观察</a>
+            <a class="active" href="/zh/thinking/" data-i18n="nav.thinking">观点</a>
+            <a href="/work/" data-i18n="nav.work">作品</a>
+            <a href="/method/" data-i18n="nav.method">方法</a>
+            <a href="/contact/" data-i18n="nav.contact">联系</a>
+            <a href="/admin/" data-i18n="nav.admin">控制台</a>
+          </nav>
+          <div class="lang-switch" aria-label="Language switch">
+            <a href="/zh/thinking/lineshine-supplement-tnp/" class="active" aria-current="page" data-lang="zh" hreflang="zh-CN">CN</a>
+            <a href="/thinking/lineshine-supplement-tnp/" data-lang="en" hreflang="en">EN</a>
+          </div>
+        </div>
+      </header>
+
+      <section class="detail-hero">
+        <a class="detail-back" href="/zh/thinking/">← 返回观点</a>
+        <span class="eyebrow js-detail-section">思考</span>
+        <h1 class="detail-title js-detail-title">灵晟补遗：Next Platform 深度拆解确认的新细节</h1>
+        <p class="detail-summary js-detail-summary">灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。</p>
+        <div class="detail-meta js-detail-meta"><span>2026-06-26</span><span>思考</span><span>28 分钟阅读</span></div>
+        
+        <p class="detail-byline"><a href="/contact/" rel="author">Phoenix Lee</a> <span aria-hidden="true">/</span> <a href="/zh/">Locsic.com</a></p>
+        <nav class="detail-observe-topics" aria-label="观察归属">
+    <span class="detail-observe-heading">观察归属</span>
+    <a href="/zh/observe/ai-infrastructure-rebuild/" data-observe-relation="primary">
+      <span>主主题</span>
+      <strong>AI 基础设施重构</strong>
+    </a>
+  </nav>
+      </section>
+
+      <section class="section">
+        <div class="detail-layout">
+          <article class="detail-article prose">
+            <div class="js-article-body" data-server-rendered="true" data-article-language="zh" data-publication-version="baaf779b35cc9aad3257f241f1d5011dbf9c87e52f9b7a4f088113ed80ff8194"><h2 id="article-section-1">灵晟补遗：Next Platform 深度拆解确认的新细节</h2>
+<p>灵晟超算的补充篇：The Next Platform 的深度拆解与 HACI 2026 演讲幻灯片带来一批新细节——LX2 由 NSC 深圳与华为联合设计、SVE2 与 SME 矩阵单元的真实来源，以及一批对原文的确认与更正。</p>
+<p><strong>这篇文章是《灵晟超算登顶 TOP500》的补充修正。</strong> 2026 年 6 月 25 日，The Next Platform 联合创始人 Timothy Prickett Morgan 发表了灵晟系统的深度拆解文章，引用了 NSC 深圳在 HACI 2026 上的演讲幻灯片（由系统主架构师卢宇彤主讲）和一篇 NSC 深圳 4 月发表的 AI 论文中的技术参数。结合这些新资料，对原文做以下确认和修正。</p>
+<hr />
+<h2 id="article-section-2">一、架构确认与修正</h2>
+<h3 id="article-section-3">1.1 LX2 设计方：NSC 深圳 + 华为海思</h3>
+<p>原文未明确 LX2 的设计方。TNP 确认：<strong>LX2 由 NSC 深圳与华为（推测为海思半导体部门）联合设计。</strong> SVE2 单元是从 ARM Neoverse IP block copy 而来，SME 矩阵单元则是华为的定制实现。</p>
+<h3 id="article-section-4">1.2 工艺节点：SMIC 7nm N+3</h3>
+<p>原文推算 SMIC 7nm，TNP 进一步确认为 <strong>SMIC 7nm N+3 改良版工艺</strong>。TNP 的推理链：1.55 GHz 远低于 SMIC 7nm 可以达到的 3 GHz——降频是为了在核心速度和内存速度之间取得平衡，同时压低功耗曲线。690W TDP 已经偏高，再不降频就更难散热。</p>
+<p>这个推理与我们原文的 chiplet 面积推算互补——不是因为做不大，而是为了能效甜点主动降频，靠规模弥补单核性能。</p>
+<h3 id="article-section-5">1.3 Chiplet 结构与良率</h3>
+<p>幻灯片确认了 <strong>2 chiplet 的 chiplet 设计</strong>。更关键的是 TNP 从 die shot 推算出了 die 上的原始核心数：</p>
+<ul>
+<li>每 chiplet 有 <strong>48 个核心块</strong>，每块含 <strong>4 个核</strong> → 每 chiplet 192 个原始核</li>
+<li>每 socket 384 个原始核，<strong>实际暴露 304 个核 → 良率 79.2%</strong></li>
+<li>这与 TNP 说的"SMIC 7nm 预期良率范围一致"</li>
+</ul>
+<p>这个发现比我们原文的纯面积推算更精确——我们当时推断了 chiplet 方案，但没有原始核心数和良率的具体数字。</p>
+<h3 id="article-section-6">1.4 CPU 数量修正</h3>
+<p><strong>原文说"47,000 颗 CPU"，需要修正。</strong> 实际有两个数字：</p>
+<ul>
+<li>NSC 深圳论文中描述的配置：<strong>20,480 节点 × 2 socket = 40,960 颗 LX2</strong></li>
+<li>HPL 跑分时使用的配置额外增加了 2,200 节点：<strong>22,680 节点 × 2 socket = 45,360 颗 LX2，13,789,440 核</strong></li>
+</ul>
+<p>HPL 跑分用的是更大的配置（比论文配置多了约 10% 的节点），这与 TNP 说的"中国可以随时继续扩展"一致。</p>
+<hr />
+<h2 id="article-section-7">二、内存系统修正</h2>
+<h3 id="article-section-8">2.1 HBM 容量：64 GB per socket，不是 32 GB</h3>
+<p><strong>这是最重要的修正。</strong> 原文说"每 CPU 集成 32 GB HBM（4 TB/s）"，这个数字来自 NSC 深圳论文中对"每芯片"的描述。TNP 指出论文表述有歧义——<strong>实际是每 chiplet 32 GB + 4 TB/s，每 socket 合计 64 GB + 8 TB/s。</strong></p>
+<p>幻灯片上的 "HBM 4 TB/s" 对应的是单 chiplet 数据。每 chiplet 的 4 个 24 核 block 各分配一个 HBM stack。</p>
+<p>TNP 推测这是 <strong>HBM2E 的略微增强版本</strong>。</p>
+<h3 id="article-section-9">2.2 DRAM：3D 堆叠 LPDDR5X，不是普通 DDR5</h3>
+<p>原文只说"DDR5"。TNP 提供了更精确的信息：</p>
+<ul>
+<li><strong>256 GB LPDDR5X per socket</strong>（不是 DDR5），推测来自长鑫存储（CXMT）2025 年底展示的 10.7 GHz LPDDR5X</li>
+<li>采用 <strong>wafer-to-wafer 3D 堆叠</strong>——定制 DRAM die 与逻辑 wafer 堆叠，减少功耗和面积</li>
+<li>幻灯片明确写了 "Customized DRAM dies reduce power and area; wafer-to-wafer 3D stacking combines DRAM and logic wafers"</li>
+<li><strong>8 个 NUMA 域</strong>跨两个 chiplet 组织这些 DRAM（原文我们推算了两级 NUMA，实际是 8 个域）</li>
+<li>SDMA 引擎自动管理 HBM ↔ DRAM 数据搬运</li>
+</ul>
+<h3 id="article-section-10">2.3 HBM 可编程模式</h3>
+<p>幻灯片确认 HBM 支持 <strong>Cache 模式</strong>和 <strong>Flat 模式</strong>两种可编程选择：</p>
+<ul>
+<li>Cache 模式：开箱即用的带宽优化</li>
+<li>Flat 模式：深度用户手动调优</li>
+</ul>
+<hr />
+<h2 id="article-section-11">三、系统层级确认</h2>
+<p>TNP 从幻灯片中整理出了完整的物理拓扑，原文没有覆盖到这一层：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>层级</th>
+<th>配置</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Node</strong></td>
+<td>2-socket LX2</td>
+<td>基础计算单元</td>
+</tr>
+<tr>
+<td><strong>Blade</strong></td>
+<td>8 node</td>
+<td>PCIe 5.0 互联 blade 内节点</td>
+</tr>
+<tr>
+<td><strong>Frame</strong></td>
+<td>16 blade = 128 node = 256 CPU</td>
+<td>交换机互联 blade，30.87 PFLOPS FP64</td>
+</tr>
+<tr>
+<td><strong>Cabinet</strong></td>
+<td>2 frame</td>
+<td>一个机柜两个 frame</td>
+</tr>
+<tr>
+<td><strong>全系统（论文）</strong></td>
+<td>160 frame</td>
+<td>20,480 node / 40,960 CPU</td>
+</tr>
+<tr>
+<td><strong>全系统（HPL）</strong></td>
+<td>~177 frame</td>
+<td>22,680 node / 45,360 CPU</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frame 内部用 PCIe 5.0 交换机互联（TNP 称为"便宜的互联方式"），Frame 之间走灵启（LingQi）网络。</p>
+<hr />
+<h2 id="article-section-12">四、网络：灵启的完整细节</h2>
+<p>原文推测灵启可能基于 InfiniBand 变体。TNP 和幻灯片提供了完整的拓扑细节：</p>
+<ul>
+<li><strong>4 层 fat-tree 拓扑</strong>（L1–L4），只有 L4 用光纤，L1–L3 全部铜缆</li>
+<li><strong>184 个计算 frame</strong>（compute frame）+ <strong>32 个网络 frame</strong>（network frame）</li>
+<li>L1 层：每计算 frame 有 <strong>16 个 L1 交换/计算 blade</strong></li>
+<li>L2 层：每计算 frame 有 <strong>8 个 L2 交换 blade</strong></li>
+<li>L3 层：每网络 frame 有 <strong>16 个 L3 交换 blade</strong></li>
+<li>L4 层：每网络 frame 有 <strong>6 个 L4 交换 blade</strong></li>
+<li>全系统：<strong>22,000+ 节点，200,000 端口</strong></li>
+<li>全系统对分带宽：<strong>≥ 3.5 Pbps</strong>（petabits per second）</li>
+<li>单跳延迟：<strong>1.07 μs</strong></li>
+<li>每节点带宽：<strong>1.6 Tb/s</strong>（2 × 400 Gb/s，NIC 集成在 LX2 die 内）</li>
+</ul>
+<p><strong>可靠性设计：</strong></p>
+<ul>
+<li>信用制流控（credit-based flow control），无损通信</li>
+<li>双平面网络 + 多轨通信（dual-plane + multi-rail）</li>
+<li>链路级、芯片级、机柜级三层冗余</li>
+<li>硬件支持遥测（telemetry），<strong>秒级数据采集和主动推送</strong></li>
+</ul>
+<p>幻灯片还显示了一颗交换机 ASIC 的芯片照片，尺寸不小，暗示灵启交换机是定制硅而非商用芯片。</p>
+<p>TNP 认为单跳延迟 1.07 μs"听起来更像以太网而非 InfiniBand"，但也可能是 InfiniBand 实现。配合 credit-based 流控和无损通信，灵启的核心设计目标显然是面向 HPC 和 AI 训练的确定性低延迟网络——不是通用数据中心以太网。</p>
+<hr />
+<h2 id="article-section-13">五、性能与功耗新数据</h2>
+<h3 id="article-section-14">5.1 HPL 效率</h3>
+<p>原文没有讨论。TNP 计算：<strong>HPL 计算效率 = 80.35%</strong>（2.198 EFLOPS / 2.74 EFLOPS 峰值）。这个数字相当高——对比：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>HPL 效率</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>K（富士通）</td>
+<td>93%（历史最高）</td>
+</tr>
+<tr>
+<td>Fugaku</td>
+<td>82.3%</td>
+</tr>
+<tr>
+<td><strong>灵晟</strong></td>
+<td><strong>80.35%</strong></td>
+</tr>
+</tbody>
+</table></div>
+<p>TNP 评价："相当他妈的好"（pretty damned good），并归因于"把大算力与健康的核心数融合在一起，而不是分开"。</p>
+<h3 id="article-section-15">5.2 TDP 与系统功耗</h3>
+<ul>
+<li><strong>每 LX2：690W</strong></li>
+<li><strong>全系统：42.2 MW</strong>（远高于美国三大 E 级系统的 &lt; 30 MW）</li>
+</ul>
+<p>TNP 对此的评价是：额外的功耗换来了更低的计算复杂度——没有 offload 模型、统一 HBM + DRAM 地址空间、没有 GPU 软件栈的成本。</p>
+<h3 id="article-section-16">5.3 每核性能确认</h3>
+<p>幻灯片确认了原文引用的峰值数字：</p>
+<ul>
+<li>FP64：60.3 TFLOPS per LX2 → 约 198 GFLOPS/核</li>
+<li>SVE2 + SME 混合提供 FP64/32/16/INT8 全覆盖</li>
+</ul>
+<h3 id="article-section-17">5.4 SME + SVE 软件栈性能实证</h3>
+<p>HACI 2026 的另一张幻灯片「SME-Enabled, HBM-Aware Matrix Acceleration」提供了 LX2 上 SME/SVE 软件优化的实测数据，并引用了三篇已发表论文。原文分析了 SME 的微架构，但没有覆盖这些优化技术的实际收益。</p>
+<p><strong>SME 矩阵化效率：</strong> 通过将 HPC 和 AI 工作负载中不同形态的矩阵运算统一映射到 SME——包括 stencil 中的 multi-row-update matmul、GEMM 中的 square-tile matmul、Transformer 中的 tall-and-skinny matmul（QKᵀ 和 SV）——<strong>高效矩阵化将 SME 利用率提升了 40% 以上。</strong></p>
+<p><strong>SVE + SME 交错调度：</strong> SVE 在 SME 不擅长的场景中互补——stencil 中的单行更新（single-row-update）、GEMM 的边界处理、Transformer 的 online softmax。交错调度 SME 和 SVE 的指令流，<strong>IPC 提升最高 1.59×。</strong> 这与我们原文对 D2AR 论文中 asymmetric SME-GEMM 调度策略的分析一致——SME 和 SVE 不是对等混合，而是以 SME 为主、SVE 在 SME pipeline 间隙做辅助。</p>
+<p><strong>内存感知的数据布局：</strong></p>
+<ul>
+<li>HBM 缓冲池预分配 → <strong>内存占用减少 3.9 GB</strong></li>
+<li>分块（blocking）保持工作 tile 常驻缓存 + 打包（packing）将 tile 重组为 SME 友好布局 + 预取（prefetching）非连续数据 → <strong>缓存命中率提升最高 28%</strong></li>
+</ul>
+<p><strong>实测加速比：</strong></p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>工作负载</th>
+<th>加速比</th>
+<th>对比基线</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Stencil</td>
+<td><strong>最高 4.1×</strong></td>
+<td>编译器自动向量化</td>
+<td>HStencil (SC'25)</td>
+</tr>
+<tr>
+<td>GEMM</td>
+<td><strong>1.11–1.75×</strong></td>
+<td>厂商数学库</td>
+<td>KirbyMM (DATE'26 Best Paper)</td>
+</tr>
+<tr>
+<td>Attention</td>
+<td><strong>平均 13.62×</strong></td>
+<td>SOTA 实现</td>
+<td>SMEAtten (Euro-Par'26)</td>
+</tr>
+</tbody>
+</table></div>
+<p>三篇论文分别为：<strong>HStencil（SC'25）</strong>、<strong>KirbyMM（DATE'26 最佳论文）</strong>、<strong>SMEAtten（Euro-Par'26）</strong>。这些数据证实了原文的一个核心判断：在 CPU 上集成 SME 不是"聊胜于无"的附加功能——配合软件栈的深度优化，它可以在特定负载上产生数倍的加速比。其中 Attention 的 13.62× 尤其值得关注，因为这说明纯 CPU 在 Transformer 推理上有可能找到 GPU 之外的竞争力路径。</p>
+<h3 id="article-section-18">5.5 大模型推理实测：DeepSeek 578 TPS</h3>
+<p>HACI 2026 的系统总览幻灯片还披露了一个关键的推理实测数据：</p>
+<ul>
+<li><strong>单颗 LX2 的 DeepSeek Decode 吞吐量达到 578 TPS</strong>（tokens per second）</li>
+<li>综合吞吐量达到"双……"（幻灯片此处被遮挡，但结合上下文推断是双位数或双倍级别的总吞吐）</li>
+<li>正在推进 <strong>Qwen 等主流及国产大模型</strong>的规模化训练和推理部署</li>
+</ul>
+<p>578 TPS 这个数字放在 CPU 语境下非常值得注意。作为参考，一台 NVIDIA H100 在类似 Decode 负载下的典型吞吐约 2,000–4,000 TPS（受 batch size 和模型大小影响很大），但 H100 的单卡功耗约 700W——与 LX2 的 690W 几乎一样。578 TPS vs 2,000–4,000 TPS 意味着 GPU 仍有 3–7 倍的优势，但考虑到这是<strong>同构 CPU 架构 + 第一代 SME + 没有 GPU 软件栈</strong>的前提，这个数字并不低。</p>
+<p>对于 Agentic AI 推理（原文第六章的核心论点）——低延迟、小 batch、长序列、稀疏计算——CPU 的统一内存 + SME + SVE 组合完全有可能在 TCO（总拥有成本）上找到竞争力。</p>
+<h3 id="article-section-19">5.6 配套系统：一个异构设施</h3>
+<p>同一张幻灯片还披露了灵晟所在的深超二期不仅仅是纯 CPU 集群——它是一个综合性算力设施：</p>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>系统</th>
+<th>配置</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>灵晟主系统</td>
+<td>ARMv9 LX2 纯 CPU</td>
+<td>HPC + AI 训推</td>
+</tr>
+<tr>
+<td>工业计算系统</td>
+<td>1,580 台 X86 刀片（101,120 核），10+ PFLOPS，200 PB 存储</td>
+<td>工业仿真、传统 HPC</td>
+</tr>
+<tr>
+<td>先导验证系统</td>
+<td>100 台鲲鹏服务器（12,800 核）</td>
+<td>生态适配和验证</td>
+</tr>
+<tr>
+<td>四路/八路服务器</td>
+<td>16 台四路 + 4 台八路（共 3,328 核）</td>
+<td>大内存计算</td>
+</tr>
+</tbody>
+</table></div>
+<p>另外，灵晟的软件生态兼容 <strong>400+ 主流超算软件</strong>，工具链包含编译器、调试器和性能调优工具。</p>
+<hr />
+<h2 id="article-section-20">六、另一台系统：CNIS</h2>
+<p>TNP 文章中还提到了同一篇 NSC 深圳论文中描述的另一台 E 级系统——<strong>中国新一代智能超算（CNIS）</strong>，这是一台 CPU+GPU 异构系统：</p>
+<ul>
+<li>5,632 节点</li>
+<li>每节点 2 颗 64 核 CPU + 8 颗 GPU</li>
+<li>GPU 峰值：32.7 TFLOPS FP64 / 65.5 TFLOPS FP32 / 470 TFLOPS FP16</li>
+<li>GPU 内存：64 GB HBM，1.8 TB/s 带宽</li>
+<li>互联：类 InfiniBand RDMA 网络，3 层 Clos 双平面拓扑，每节点 4 × 400 Gb/s</li>
+</ul>
+<p>原文没有提到 CNIS。TNP 推测 GPU "来源不明但应该是国产"。</p>
+<hr />
+<h2 id="article-section-21">七、更正汇总</h2>
+<div class="markdown-table-wrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>原文</th>
+<th>修正为</th>
+<th>来源</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LX2 设计方</td>
+<td>未明确</td>
+<td>NSC 深圳 + 华为海思</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>工艺</td>
+<td>SMIC 7nm（推测）</td>
+<td>SMIC 7nm N+3（确认）</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>CPU 数量</td>
+<td>~47,000</td>
+<td>40,960（论文）/ 45,360（HPL）</td>
+<td>TNP / 芯智讯</td>
+</tr>
+<tr>
+<td>HBM 容量</td>
+<td>32 GB per socket</td>
+<td>64 GB per socket（2 × 32 GB chiplet）</td>
+<td>TNP / 幻灯片</td>
+</tr>
+<tr>
+<td>HBM 带宽</td>
+<td>4 TB/s</td>
+<td>8 TB/s per socket（2 × 4 TB/s chiplet）</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>DRAM 类型</td>
+<td>DDR5</td>
+<td>LPDDR5X，wafer-to-wafer 3D 堆叠</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>DRAM 容量</td>
+<td>未明确</td>
+<td>256 GB per socket</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>chiplet 原始核数</td>
+<td>未提及</td>
+<td>192 核/chiplet，304 活跃（79.2% 良率）</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>LX2 TDP</td>
+<td>未提及</td>
+<td>690W</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>全系统功耗</td>
+<td>未提及</td>
+<td>42.2 MW</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>HPL 效率</td>
+<td>未提及</td>
+<td>80.35%</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>片上 NIC</td>
+<td>未提及</td>
+<td>800 Gbps</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>灵启单跳延迟</td>
+<td>未提及</td>
+<td>1.07 μs</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>NUMA 域数</td>
+<td>两级推测</td>
+<td>8 域（确认）</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>CNIS 系统</td>
+<td>未提及</td>
+<td>5,632 节点 CPU+GPU 异构</td>
+<td>TNP</td>
+</tr>
+<tr>
+<td>DeepSeek 推理</td>
+<td>未提及</td>
+<td>578 TPS per LX2 Decode</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>灵启端口规模</td>
+<td>未提及</td>
+<td>200,000 端口</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>灵启流控机制</td>
+<td>未提及</td>
+<td>信用制（credit-based）无损</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>遥测</td>
+<td>未提及</td>
+<td>硬件支持，秒级采集主动推送</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>软件生态</td>
+<td>未提及</td>
+<td>400+ 兼容软件，编译器/调试器/调优工具完整</td>
+<td>幻灯片</td>
+</tr>
+<tr>
+<td>配套系统</td>
+<td>未提及</td>
+<td>X86 工业系统 + 鲲鹏验证集群</td>
+<td>幻灯片</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<p><strong>资料来源：</strong></p>
+<ul>
+<li>Timothy Prickett Morgan, "A Deep Dive On China's 'LineShine' All-CPU, Exaflops-Class Supercomputer", The Next Platform, 2026-06-25</li>
+<li>HACI 2026 灵晟演讲幻灯片（由 Torsten Hoefler / Tadashi Ogawa 公开发布）</li>
+<li>NSC 深圳, "Breaking the Training Barrier of Billion-Parameter Universal Machine Learning Interatomic Potentials", arXiv, 2026-04-17</li>
+<li>芯智讯, "2.198EFlops！时隔 8 年，中国超算重回全球第一！", 2026-06-24</li>
+</ul>
+</div>
+            <aside class="detail-provenance js-article-provenance" aria-label="出处与许可">
+              <header>
+                <h2>出处与许可</h2>
+                <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 署名 / 非商业 / 禁止演绎</a>
+              </header>
+              <dl>
+                <div class="copy-row">
+                  <dt>原文链接</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="https://locsic.com/zh/thinking/lineshine-supplement-tnp/" data-copy-label="点击复制" data-copied-label="已复制">https://locsic.com/zh/thinking/lineshine-supplement-tnp/</button></dd>
+                </div>
+                <div class="copy-row">
+                  <dt>推荐引用</dt>
+                  <dd><button type="button" class="detail-provenance-copy" data-copy-value="Phoenix Lee，《灵晟补遗：Next Platform 深度拆解确认的新细节》，Locsic，2026-06-26，https://locsic.com/zh/thinking/lineshine-supplement-tnp/" data-copy-label="点击复制" data-copied-label="已复制">Phoenix Lee，《灵晟补遗：Next Platform 深度拆解确认的新细节》，Locsic，2026-06-26，https://locsic.com/zh/thinking/lineshine-supplement-tnp/</button></dd>
+                </div>
+                <div>
+                  <dt>许可协议</dt>
+                  <dd><a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0 · 转载请注明作者与原文链接 · 不得商业使用或改写</a></dd>
+                </div>
+                <div>
+                  <dt>持续订阅</dt>
+                  <dd><a class="detail-provenance-feed link-arrow" href="/feed.xml"><span>Thinking RSS</span><span aria-hidden="true">→</span></a></dd>
+                </div>
+              </dl>
+            </aside>
+            <section class="detail-related" id="related-reading" aria-label="相关文章">
+              <div class="related-block">
+                <h2>延伸阅读</h2>
+                <div class="related-list"><a class="related-card" href="/zh/thinking/lineshine-cpu-only-exascale/">
+                <span class="related-card-meta"><time datetime="2026-06-24">2026-06-24</time><span>90 分钟阅读</span></span>
+                <strong>灵晟超算登顶 TOP500：2 EFLOPS 全国产纯 CPU 架构路线还有希望吗（6/29 更新）</strong>
+                <em>ISC 2026 确认灵晟 HPCG 双冠，HPCG 22 PFLOPS 全球第一。Top 500 前十名历史首次零变动。64GB HBM 全文统一。Chips and Cheese 数据补充。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/isc2026-ai4s-validation-gap/">
+                <span class="related-card-meta"><time datetime="2026-06-25">2026-06-25</time><span>58 分钟阅读</span></span>
+                <strong>从 ISC 2026 到 AI4S：HPC 正从&quot;峰值算力机器&quot;变成&quot;科学验证引擎&quot;</strong>
+                <em>**声明：** 本文依据截至北京时间 2026 年 6 月 25 日公开的 ISC 2026 议程、演讲摘要、六月 TOP500 榜单、NVIDIA 官方博客、Nature 及同行评议期刊论文、FDA 公开文件等来源撰写。不构成投资建议。文中数据截至 2026 年 6 月 25 日。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/cpu-comes-back-agent-inference/">
+                <span class="related-card-meta"><time datetime="2026-05-28">2026-05-28</time><span>18 分钟阅读</span></span>
+                <strong>CPU回来了：AI推理时代服务器处理器格局重写</strong>
+                <em>NVIDIA Vera、AMD Venice、英特尔至强 6 三条路线竞速。GPU:CPU 配比从 8:1 向 1:1 演进。新增国内 CPU 四条路线全景分析（x86/ARM/自主/RISC-V）、整机厂商格局、份额与趋势判断。</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a><a class="related-card" href="/zh/thinking/ocp-2026-helion-vera-cpu/">
+                <span class="related-card-meta"><time datetime="2026-10-18">2026-10-18</time><span>40 分钟阅读</span></span>
+                <strong>OCP 2026 Helion 与 Vera CPU 机架：Agent 执行与模型推理应分别规划容量</strong>
+                <em>截至 2026 年 10 月 17 日</em>
+                <span class="related-card-action">阅读全文<span aria-hidden="true">→</span></span>
+              </a></div>
+              </div>
+              <nav class="detail-prevnext" aria-label="按发布时间浏览"><a href="/zh/thinking/openai-jalapeno-deep-analysis/"><span>上一篇</span><strong>Jalapeño 拆解：当 AI 公司开始造自己的心脏</strong></a><a href="/zh/thinking/isc2026-ai4s-validation-gap/"><span>下一篇</span><strong>从 ISC 2026 到 AI4S：HPC 正从&quot;峰值算力机器&quot;变成&quot;科学验证引擎&quot;</strong></a></nav>
+            </section>
+            <nav class="detail-footer-nav">
+              <a class="detail-return js-detail-bottom-back" href="/zh/thinking/">← 返回观点列表</a>
+            </nav>
+          </article>
+          <div class="detail-aside-shell">
+            <aside class="detail-aside card">
+              <h2 class="aside-title js-detail-aside-title">文章信息</h2>
+              <div class="tag-list js-detail-tags"><span class="tag">LineShine</span><span class="tag">HPC</span><span class="tag">TOP500</span><span class="tag">supercomputer</span><span class="tag">CPU</span><span class="tag">LX2</span><span class="tag">SME</span></div>
+              <div class="detail-toc js-detail-toc visible" data-server-rendered="true" aria-label="文章目录"><span class="detail-toc-label">目录</span><a class="detail-toc-link depth-h2" href="#article-section-1" data-detail-toc-link="article-section-1"><span>灵晟补遗：Next Platform 深度拆解确认的新细节</span></a><a class="detail-toc-link depth-h2" href="#article-section-2" data-detail-toc-link="article-section-2"><span>一、架构确认与修正</span></a><a class="detail-toc-link depth-h3" href="#article-section-3" data-detail-toc-link="article-section-3"><span>1.1 LX2 设计方：NSC 深圳 + 华为海思</span></a><a class="detail-toc-link depth-h3" href="#article-section-4" data-detail-toc-link="article-section-4"><span>1.2 工艺节点：SMIC 7nm N+3</span></a><a class="detail-toc-link depth-h3" href="#article-section-5" data-detail-toc-link="article-section-5"><span>1.3 Chiplet 结构与良率</span></a><a class="detail-toc-link depth-h3" href="#article-section-6" data-detail-toc-link="article-section-6"><span>1.4 CPU 数量修正</span></a><a class="detail-toc-link depth-h2" href="#article-section-7" data-detail-toc-link="article-section-7"><span>二、内存系统修正</span></a><a class="detail-toc-link depth-h3" href="#article-section-8" data-detail-toc-link="article-section-8"><span>2.1 HBM 容量：64 GB per socket，不是 32 GB</span></a><a class="detail-toc-link depth-h3" href="#article-section-9" data-detail-toc-link="article-section-9"><span>2.2 DRAM：3D 堆叠 LPDDR5X，不是普通 DDR5</span></a><a class="detail-toc-link depth-h3" href="#article-section-10" data-detail-toc-link="article-section-10"><span>2.3 HBM 可编程模式</span></a><a class="detail-toc-link depth-h2" href="#article-section-11" data-detail-toc-link="article-section-11"><span>三、系统层级确认</span></a><a class="detail-toc-link depth-h2" href="#article-section-12" data-detail-toc-link="article-section-12"><span>四、网络：灵启的完整细节</span></a><a class="detail-toc-link depth-h2" href="#article-section-13" data-detail-toc-link="article-section-13"><span>五、性能与功耗新数据</span></a><a class="detail-toc-link depth-h3" href="#article-section-14" data-detail-toc-link="article-section-14"><span>5.1 HPL 效率</span></a><a class="detail-toc-link depth-h3" href="#article-section-15" data-detail-toc-link="article-section-15"><span>5.2 TDP 与系统功耗</span></a><a class="detail-toc-link depth-h3" href="#article-section-16" data-detail-toc-link="article-section-16"><span>5.3 每核性能确认</span></a><a class="detail-toc-link depth-h3" href="#article-section-17" data-detail-toc-link="article-section-17"><span>5.4 SME + SVE 软件栈性能实证</span></a><a class="detail-toc-link depth-h3" href="#article-section-18" data-detail-toc-link="article-section-18"><span>5.5 大模型推理实测：DeepSeek 578 TPS</span></a><a class="detail-toc-link depth-h3" href="#article-section-19" data-detail-toc-link="article-section-19"><span>5.6 配套系统：一个异构设施</span></a><a class="detail-toc-link depth-h2" href="#article-section-20" data-detail-toc-link="article-section-20"><span>六、另一台系统：CNIS</span></a><a class="detail-toc-link depth-h2" href="#article-section-21" data-detail-toc-link="article-section-21"><span>七、更正汇总</span></a></div>
+              <div class="detail-note">
+                <span class="detail-label js-detail-updated-label">更新日期</span>
+                <strong class="js-detail-updated">2026-09-22</strong>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </section>
+      <footer class="footer" id="contact">
+        
+        <div class="footer-bottom"><span class="footer-legal" data-footer-legal>© 2026 Phoenix Lee · <a href="https://creativecommons.org/licenses/by-nc-nd/4.0/deed.zh" target="_blank" rel="noopener noreferrer">CC BY-NC-ND 4.0</a> · <a href="https://beian.miit.gov.cn/" target="_blank" rel="noopener noreferrer">京ICP备2026027931号</a></span><span data-i18n="footer.tagline">Judgment first. Outcomes as the pull.</span><a href="/zh/updates/" data-site-updates-footer data-i18n="updates.title">站点更新</a><a href="/zh/privacy/" data-privacy-footer>隐私说明</a><a href="#top" data-i18n="footer.back">Back to top ↑</a></div>
+      </footer>
+    </main>
+  </div>
+
+  <script src="/assets/site.js?v=20261122-major-revisions"></script>
+</body>
+</html>
