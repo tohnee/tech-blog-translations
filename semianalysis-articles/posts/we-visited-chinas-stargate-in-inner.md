@@ -3,7 +3,7 @@ title: "We Visited China’s Stargate in Inner Mongolia "
 subtitle: "A wind-powered 800MW campus, 120MW built within a year, a 5MW SST-native 800V DC pilot and a cooling design without central chillers "
 date: 2026-11-07
 source: https://newsletter.semianalysis.com/p/we-visited-chinas-stargate-in-inner
-crawled: 2026-11-16
+crawled: 2026-09-15
 authors: ["Everlyn Tan", "Jeremie Eliahou Ontiveros", "Xiaopeng Laoban", "Dylan Patel"]
 tags: ["Datacenter", "AI Infrastructure"]
 audience: only_paid

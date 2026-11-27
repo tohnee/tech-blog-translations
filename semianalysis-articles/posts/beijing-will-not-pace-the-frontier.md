@@ -3,7 +3,7 @@ title: "Beijing Will Not Pace the Frontier: China’s Speed-First AI Safety Regi
 date: 2026-10-08
 source: https://newsletter.semianalysis.com/p/beijing-will-not-pace-the-frontier
 crawled: 2026-09-15
-authors: ["Mark Chen", "Doug", "Dylan Patel"]
+authors: ["Mark Chen", "Doug", "Dylan Patel", "Lynn Shen"]
 tags: []
 audience: only_paid
 paywalled: true

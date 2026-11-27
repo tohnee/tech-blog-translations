@@ -3,7 +3,7 @@ title: "The Iron(wood) Throne: Google's TPU Stakes Its Claim on Inference"
 subtitle: "Viable Alternative of CUDA Moat, NVIDIA Working Nights & Weekends, Jensen’s Counter Submission, Kimi K3, Meta Muse Spark Open, GLM5.3, TorchTPU, SGLang, vLLM, llm-d, Ray"
 date: 2026-11-05
 source: https://newsletter.semianalysis.com/p/tpu-strikes-the-king
-crawled: 2026-11-16
+crawled: 2026-09-15
 authors: ["Bryan Shan", "Alec Ibarra", "Cam Quilici", "Kimbo Chen", "Wenyao Gao", "Dylan Patel", "Myron Xie"]
 tags: []
 audience: only_paid

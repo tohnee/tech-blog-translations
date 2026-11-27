@@ -3,7 +3,7 @@ title: "GDPx: Measuring Frontier Model Capabilities Across the Most Valuable Dom
 subtitle: "A comprehensive benchmark spanning RSI, hardware design, cyber, bio, finance, legal, quant trading, chip design, software engineering, materials science, and alignment"
 date: 2026-11-02
 source: https://newsletter.semianalysis.com/p/gdpx-measuring-frontier-model-capabilities
-crawled: 2026-11-16
+crawled: 2026-09-15
 authors: ["Max Kan", "Andrew Megalaa", "Dylan Patel"]
 tags: []
 audience: only_paid

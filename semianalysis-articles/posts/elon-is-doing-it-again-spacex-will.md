@@ -3,7 +3,7 @@ title: "Elon Is Doing It Again: SpaceX Will Be The World’s Biggest AI Cloud"
 subtitle: "Making 13GW in 1.5 Years A Reality, Repurposing Rocket Ship Campuses, A Datacenter at TeraFab?"
 date: 2026-11-03
 source: https://newsletter.semianalysis.com/p/elon-is-doing-it-again-spacex-will
-crawled: 2026-11-16
+crawled: 2026-09-15
 authors: ["Reyk Knuhtsen", "Jeremie Eliahou Ontiveros", "Dylan Patel"]
 tags: []
 audience: only_paid

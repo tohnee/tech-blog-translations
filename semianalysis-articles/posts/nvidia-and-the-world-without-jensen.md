@@ -3,7 +3,7 @@ title: "Nvidia and the World Without Jensen"
 subtitle: "Is NVIDIA Over? Export Controls, RASA, Open Source Implications, Supply Chain Implications, Affair, US Still Dependent On China"
 date: 2026-11-12
 source: https://newsletter.semianalysis.com/p/nvidia-and-the-world-without-jensen
-crawled: 2026-11-16
+crawled: 2026-09-15
 authors: ["Dylan Patel", "Doug", "Wayne Ma", "Jordan Nanos"]
 tags: []
 audience: only_paid

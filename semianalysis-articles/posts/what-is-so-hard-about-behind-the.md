@@ -4,7 +4,7 @@ subtitle: "Dumb Science Experiments vs. Money Printing Machines"
 date: 2026-09-10
 source: https://newsletter.semianalysis.com/p/what-is-so-hard-about-behind-the
 crawled: 2026-09-15
-authors: ["Ellie Holbrook", "Robert Boswall", "Jeremie Eliahou Ontiveros", "Nicolas Bontigui", "Dylan Patel"]
+authors: []
 tags: []
 audience: only_paid
 paywalled: true

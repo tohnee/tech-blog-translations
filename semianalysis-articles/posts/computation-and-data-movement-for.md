@@ -4,7 +4,7 @@ subtitle: "Mapping MoE models onto inference hardware: structure, flow, and effi
 date: 2026-09-21
 source: https://newsletter.semianalysis.com/p/computation-and-data-movement-for
 crawled: 2026-09-15
-authors: ["Tanj Bennett", "Bryan Shan", "Dylan Patel"]
+authors: ["Tanj Bennett", "Bryan Shan", "Dylan Patel", "Lynn Shen"]
 tags: ["Datacenter", "Networking", "Accelerators", "Tokenomics", "Inference", "Benchmarks"]
 audience: only_paid
 paywalled: true
