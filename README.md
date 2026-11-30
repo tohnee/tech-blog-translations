@@ -3,7 +3,7 @@
 收录 35 个高质量技术博客来源的全量文章归档与完整中文翻译
 （英文存档 `34` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8373** 篇，中文译文 **3245** 篇。
+> 累计：英文/原文归档 **8374** 篇，中文译文 **3246** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
@@ -38,7 +38,7 @@
 | 苏剑林《科学空间》 | kexue.fm | [sujianlin-articles/](sujianlin-articles/)（1336） | —（原文为中文） | 1336 | — · [目录](sujianlin-articles/README.md) |
 | 知乎 AI 专栏 | zhuanlan.zhihu.com | [zhihu-articles/](zhihu-articles/)（3784） | —（原文为中文） | 3784 | — · [目录](zhihu-articles/README.md) |
 | Harvard CS2680 现代 AI 系统 | cs2680.seas.harvard.edu | [cs2680-articles/](cs2680-articles/)（31） | [cs2680-articles-zh/](cs2680-articles-zh/)（31） | 31 / 31 | — · [目录](cs2680-articles-zh/README.md) |
-| Lenny's Podcast 访谈 | lennysnewsletter.com | [lenny-articles/](lenny-articles/)（0） | [lenny-articles-zh/](lenny-articles-zh/)（0） | 0 / 0 | — · [目录](lenny-articles/README.md) |
+| Lenny's Podcast 访谈 | lennysnewsletter.com | [lenny-articles/](lenny-articles/)（1） | [lenny-articles-zh/](lenny-articles-zh/)（1） | 1 / 1 | — · [目录](lenny-articles/README.md) |
 | Aligning AI Teams（多智能体对齐论文） | arxiv.org | [aiteams-articles/](aiteams-articles/)（3） | [aiteams-articles-zh/](aiteams-articles-zh/)（3） | 3 / 3 | — · [目录](aiteams-articles/README.md) |
 | SOSP 2026 录用论文 | sigops.org | [sosp2026-articles/](sosp2026-articles/)（1） | [sosp2026-articles-zh/](sosp2026-articles-zh/)（1） | 1 / 1 | — · [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [haoailab-articles/](haoailab-articles/)（14） | [haoailab-articles-zh/](haoailab-articles-zh/)（14） | 14 / 14 | — · [目录](haoailab-articles-zh/README.md) |

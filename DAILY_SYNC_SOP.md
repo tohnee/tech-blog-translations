@@ -162,6 +162,13 @@
 - 配套仓库：`github.com/safety-research/aligning-ai-teams` 与 `github.com/sidsrinivasan/magelab`（论文发布的 magelab 编排框架）。GitHub 断连时挂起，恢复后补收 README 并翻译。
 - 术语：multi-agent → 多智能体；alignment (training/transfer) → 对齐（训练/迁移）；diffusion of responsibility → 责任分散；safety lead agent → 安全负责人智能体；safety specifications document → 安全规格文档。论文类静态源，不自动追踪。
 
+### 19. Lenny's Podcast 访谈（lenny-articles，2026-12-01 建库）
+
+- 站点：`lennysnewsletter.com`（Substack，可经代理直抓）；单集页面 `/p/<slug>`，API `/api/v1/posts/<slug>`。**付费集（audience: only_paid）的 body 只有 show notes，无逐字稿**。
+- 抓取通道：① yt-dlp 字幕（`--write-auto-subs --sub-langs en`）——但 YouTube timedtext 对代理出口 IP 常 429 限流（换 player_client/浏览器 cookie 均无效），需退避数分钟；② **兜底：yt-dlp 拉音频（m4a/mp3）→ 本地 mlx-whisper 转写**。macOS 安装：`python3 -m venv /tmp/asr-venv && pip install mlx-whisper`；模型 `mlx-community/whisper-large-v3-turbo`（1.61GB，HF 走代理；huggingface_hub/hf_transfer 大文件易卡死，用 `curl -x http://127.0.0.1:7890 -L -C -` 直拉 weights.safetensors + config.json 到本地目录，`--model <目录>` 使用）。83 分钟音频转写约 5–8 分钟。
+- 归档格式：`lenny-articles/posts/<slug>.md`（frontmatter：title/speaker/org/event/date/video/duration/channel/crawled；正文 95 个 `**[MM:SS]**` 分段，SRT→段落脚本见操作记录），译文镜像 `lenny-articles-zh/posts/`。
+- 术语：Grok Bot（不写 GrokBot）、SpaceXAI、Lenny's Podcast、Roman Ugarte 保留；agent → 智能体。
+
 ## 收尾（每次必做）
 
 1. 重新生成索引：`python3 build_master_index.py`（根 README + Google 三源 README）；SGLang/vLLM/OpenAI 等其余 README 有新文时手工追加条目。
