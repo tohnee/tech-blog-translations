@@ -1,9 +1,9 @@
 # 优秀 AI / 技术博客文章归档与中文翻译
 
-收录 33 个高质量技术博客来源的全量文章归档与完整中文翻译
-（英文存档 `32` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
+收录 35 个高质量技术博客来源的全量文章归档与完整中文翻译
+（英文存档 `34` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8363** 篇，中文译文 **3235** 篇。
+> 累计：英文/原文归档 **8373** 篇，中文译文 **3245** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
@@ -37,7 +37,9 @@
 | Microsoft AI | microsoft.ai/news | [microsoft-articles/](microsoft-articles/)（13） | [microsoft-articles-zh/](microsoft-articles-zh/)（13） | 13 / 13 | — · [目录](microsoft-articles-zh/README.md) |
 | 苏剑林《科学空间》 | kexue.fm | [sujianlin-articles/](sujianlin-articles/)（1336） | —（原文为中文） | 1336 | — · [目录](sujianlin-articles/README.md) |
 | 知乎 AI 专栏 | zhuanlan.zhihu.com | [zhihu-articles/](zhihu-articles/)（3784） | —（原文为中文） | 3784 | — · [目录](zhihu-articles/README.md) |
-| Harvard CS2680 现代 AI 系统 | cs2680.seas.harvard.edu | [cs2680-articles/](cs2680-articles/)（24） | [cs2680-articles-zh/](cs2680-articles-zh/)（24） | 24 / 24 | — · [目录](cs2680-articles-zh/README.md) |
+| Harvard CS2680 现代 AI 系统 | cs2680.seas.harvard.edu | [cs2680-articles/](cs2680-articles/)（31） | [cs2680-articles-zh/](cs2680-articles-zh/)（31） | 31 / 31 | — · [目录](cs2680-articles-zh/README.md) |
+| Lenny's Podcast 访谈 | lennysnewsletter.com | [lenny-articles/](lenny-articles/)（0） | [lenny-articles-zh/](lenny-articles-zh/)（0） | 0 / 0 | — · [目录](lenny-articles/README.md) |
+| Aligning AI Teams（多智能体对齐论文） | arxiv.org | [aiteams-articles/](aiteams-articles/)（3） | [aiteams-articles-zh/](aiteams-articles-zh/)（3） | 3 / 3 | — · [目录](aiteams-articles/README.md) |
 | SOSP 2026 录用论文 | sigops.org | [sosp2026-articles/](sosp2026-articles/)（1） | [sosp2026-articles-zh/](sosp2026-articles-zh/)（1） | 1 / 1 | — · [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [haoailab-articles/](haoailab-articles/)（14） | [haoailab-articles-zh/](haoailab-articles-zh/)（14） | 14 / 14 | — · [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [aiecs-articles/](aiecs-articles/)（1） | [aiecs-articles-zh/](aiecs-articles-zh/)（1） | 1 / 1 | — · [目录](aiecs-articles-zh/README.md) |
@@ -69,7 +71,9 @@
 - **Microsoft AI**：2026-10-16 建库，microsoft.ai 直连可抓
 - **苏剑林《科学空间》**：中文原文全量归档（1336 篇），无需翻译；细目见 INDEX.md
 - **知乎 AI 专栏**：中文原创 AI 专栏文章，仅归档不翻译；crawl_zhihu.py 按关键词发现+下载（需 zhihu auth 登录）
-- **Harvard CS2680 现代 AI 系统**：2026-11-16 建库：课程主页/政策/作业×5/期末项目/论文讨论 + 14 份讲义 PDF（570 页文本化）全译
+- **Harvard CS2680 现代 AI 系统**：2026-11-16 建库：课程主页/政策/作业×5/期末项目/论文讨论 + 14 份讲义 PDF（570 页文本化）全译；2026-12-01 新增 Agent 评测笔记（48 基准目录）与计算环境 5 页（Claude Code/API/GPU 集群/AWS）全译
+- **Lenny's Podcast 访谈**：2026-12-01 建库：访谈字幕/音频转写归档 + 全译（YouTube 字幕 429 时用本地 Whisper 转写）
+- **Aligning AI Teams（多智能体对齐论文）**：2026-12-01 建库：arXiv 2611.17820《Aligning AI Teams》（37 页，单智能体对齐向多智能体团队迁移的失败机制与干预）全译；配套 GitHub 仓库待网络恢复补收
 - **SOSP 2026 录用论文**：2026-11-16 建库：SOSP 2026 官方录用名单（论文标题保留英文）
 - **Hao AI Lab @ UCSD**：2026-11-16 建库：FastVideo/FastH3/ORA/UniServe 等博客全量归档+翻译
 - **AI Engineer Code Summit 演讲**：2026-11-17 建库：大会演讲字幕转写+全译（yt-dlp 代理拉字幕/音频，自动字幕修正 ASR 错词）

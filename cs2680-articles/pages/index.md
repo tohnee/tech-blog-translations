@@ -1,7 +1,7 @@
 ---
 title: "Announcement"
 source: https://cs2680.seas.harvard.edu/
-crawled: 2026-11-16
+crawled: 2026-12-01
 ---
 
 # Announcement
@@ -177,7 +177,7 @@ presentations are optional and can earn up to four bonus percentage points each.
 | 11 | 2026-11-09 | Xianzheng Dou and Haythem Memmi (Meta) | Guest lecture: Why Infrastructure sets the pace of AI |  | **[Assignment 4](assignments/index.html#assignment-4) due** Tue Nov 10, 11:59pm |
 | 11 | 2026-11-11 | Juncheng Yang | Efficient LLM serving: speculative decoding [[slide]](slides/12_llm_serving_spec_decoding.pdf) | [speculative decoding](https://arxiv.org/abs/2211.17192); [EAGLE](https://arxiv.org/abs/2401.15077); [Medusa](https://arxiv.org/abs/2401.10774); [DSpark](https://arxiv.org/abs/2607.05147); [more reading →](readings/nov-11.html) | **[Assignment 5](assignments/index.html#assignment-5) out** (Mads-Stack: Optimize the full stack) |
 | 12 | 2026-11-16 | Students | Efficient LLM serving: KV-cache optimization and model architectures |  |  |
-| 12 | 2026-11-18 | Students | Student sharing III: Showcase your serving engine (Assignment 4) |  |  |
+| 12 | 2026-11-18 | Students | Student sharing III: Showcase your serving engine (Assignment 4) [[slide]](slides/assignment4_sharing_protected.pdf) |  |  |
 | 13 | 2026-11-23 | Juncheng Yang | Efficient LLM serving: pruning and quantization |  | **[Assignment 5](assignments/index.html#assignment-5) due** Tue Nov 24, 11:59pm |
 | 13 | 2026-11-25 | *No class — Thanksgiving recess* | | | |
 | 14 | 2026-11-30 | Juncheng Yang | Efficient agentic systems: scheduling and prefix caching |  |  |

@@ -11,9 +11,22 @@
 - [assignments_assignment5.md](pages/assignments_assignment5.md) → [中文](../../cs2680-articles-zh/pages/assignments_assignment5.md)
 - [assignments_index.md](pages/assignments_index.md) → [中文](../../cs2680-articles-zh/pages/assignments_index.md)
 - [discussion.md](pages/discussion.md) → [中文](../../cs2680-articles-zh/pages/discussion.md)
-- [index.md](pages/index.md) → [中文](../../cs2680-articles-zh/pages/index.md)
+- [index.md](pages/index.md)（主页 + 完整课表，2026-12-01 更新 Week 12 幻灯片链接） → [中文](../../cs2680-articles-zh/pages/index.md)
 - [policy.md](pages/policy.md) → [中文](../../cs2680-articles-zh/pages/policy.md)
 - [project.md](pages/project.md) → [中文](../../cs2680-articles-zh/pages/project.md)
+
+## 课程笔记（notes/，2026-12-01 新增）
+
+- [agent-evaluation.md](notes/agent-evaluation.md)（Agent 评测与 Benchmark：评测方法 + 48 个基准目录） → [中文](../../cs2680-articles-zh/notes/agent-evaluation.md)
+- [cost-effective-agents.md](notes/cost-effective-agents.md)（高性价比智能体：成本账本/路由/压缩/复用/服务成本） → [中文](../../cs2680-articles-zh/notes/cost-effective-agents.md)
+
+## 计算环境（computing/，2026-12-01 新增）
+
+- [index.md](computing/index.md)（计算资源总览） → [中文](../../cs2680-articles-zh/computing/index.md)
+- [claude-code.md](computing/claude-code.md)（Claude Code：账户/安装/登录/会话归档） → [中文](../../cs2680-articles-zh/computing/claude-code.md)
+- [api.md](computing/api.md)（模型 API：价格表与用量规则） → [中文](../../cs2680-articles-zh/computing/api.md)
+- [cluster.md](computing/cluster.md)（HPC 集群：Slurm/GPU 作业/隧道/存储/排障） → [中文](../../cs2680-articles-zh/computing/cluster.md)
+- [aws.md](computing/aws.md)（AWS 账户与费用） → [中文](../../cs2680-articles-zh/computing/aws.md)
 
 ## 讲义（slides/，PDF 原文同目录 + pypdf 文本抽取）
 
@@ -33,3 +46,5 @@
 - [feedback_assignment.md](slides/feedback_assignment.md) → [中文](../../cs2680-articles-zh/slides/feedback_assignment.md)
 
 3 份 `*_protected.pdf`（加密）未收。其余 14 份 PDF 共 570 页，全部文本化并翻译。
+
+索引口径：主页课表随学期更新（Week 12 新增 assignment4 分享幻灯片链接）；notes/computing 为 2026-12-01 站点新增栏目，静态归档不自动追踪。

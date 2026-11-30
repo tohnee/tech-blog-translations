@@ -237,7 +237,19 @@ def main() -> None:
             "name": "Harvard CS2680 现代 AI 系统", "site": "cs2680.seas.harvard.edu",
             "en": "cs2680-articles", "zh": "cs2680-articles-zh",
             "guide": None, "readme": "cs2680-articles-zh/README.md",
-            "note": "2026-11-16 建库：课程主页/政策/作业×5/期末项目/论文讨论 + 14 份讲义 PDF（570 页文本化）全译",
+            "note": "2026-11-16 建库：课程主页/政策/作业×5/期末项目/论文讨论 + 14 份讲义 PDF（570 页文本化）全译；2026-12-01 新增 Agent 评测笔记（48 基准目录）与计算环境 5 页（Claude Code/API/GPU 集群/AWS）全译",
+        },
+        {
+            "name": "Lenny's Podcast 访谈", "site": "lennysnewsletter.com",
+            "en": "lenny-articles", "zh": "lenny-articles-zh",
+            "guide": None, "readme": "lenny-articles/README.md",
+            "note": "2026-12-01 建库：访谈字幕/音频转写归档 + 全译（YouTube 字幕 429 时用本地 Whisper 转写）",
+        },
+        {
+            "name": "Aligning AI Teams（多智能体对齐论文）", "site": "arxiv.org",
+            "en": "aiteams-articles", "zh": "aiteams-articles-zh",
+            "guide": None, "readme": "aiteams-articles/README.md",
+            "note": "2026-12-01 建库：arXiv 2611.17820《Aligning AI Teams》（37 页，单智能体对齐向多智能体团队迁移的失败机制与干预）全译；配套 GitHub 仓库待网络恢复补收",
         },
         {
             "name": "SOSP 2026 录用论文", "site": "sigops.org",

@@ -2,8 +2,8 @@
 title: "课程公告"
 title_en: "Announcement"
 source: https://cs2680.seas.harvard.edu/
-crawled: 2026-11-16
-translated: 2026-11-16
+crawled: 2026-12-01
+translated: 2026-12-01
 ---
 
 # 课程公告
@@ -146,7 +146,7 @@ Charles Wang
 | 11 | 2026-11-09 | Xianzheng Dou 和 Haythem Memmi (Meta) | 特邀讲座：为什么基础设施决定 AI 的节奏 |  | **[作业 4](assignments/index.html#assignment-4) 截止**：11 月 10 日（周二）晚 11:59 |
 | 11 | 2026-11-11 | Juncheng Yang | 高效 LLM 服务：投机解码 [[幻灯片]](slides/12_llm_serving_spec_decoding.pdf) | [speculative decoding](https://arxiv.org/abs/2211.17192)；[EAGLE](https://arxiv.org/abs/2401.15077)；[Medusa](https://arxiv.org/abs/2401.10774)；[DSpark](https://arxiv.org/abs/2607.05147)；[更多阅读 →](readings/nov-11.html) | **[作业 5](assignments/index.html#assignment-5) 发布**（Mads-Stack：优化完整技术栈） |
 | 12 | 2026-11-16 | 学生 | 高效 LLM 服务：KV 缓存优化与模型架构 |  |  |
-| 12 | 2026-11-18 | 学生 | 学生分享 III：展示你的服务引擎（作业 4） |  |  |
+| 12 | 2026-11-18 | 学生 | 学生分享 III：展示你的服务引擎（作业 4）[[幻灯片]](slides/assignment4_sharing_protected.pdf) |  |  |
 | 13 | 2026-11-23 | Juncheng Yang | 高效 LLM 服务：剪枝与量化 |  | **[作业 5](assignments/index.html#assignment-5) 截止**：11 月 24 日（周二）晚 11:59 |
 | 13 | 2026-11-25 | *停课 — 感恩节假期* | | | |
 | 14 | 2026-11-30 | Juncheng Yang | 高效智能体系统：调度与前缀缓存 |  |  |

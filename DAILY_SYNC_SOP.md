@@ -125,6 +125,7 @@
 
 - 课程站 `cs2680.seas.harvard.edu` 直连可抓（静态 HTML + slides/*.pdf）。
 - 已收：主页/policy/project/discussion + assignments×5（`pages/`）；14 份讲义 PDF（`slides/*.pdf` + pypdf 抽取的 `.md`）。3 份 `*_protected.pdf` 加密未收。
+- 2026-12-01 增补：课程笔记 `notes/agent-evaluation.md`（Agent 评测 + 48 基准目录，`<main>` 抽取）、`notes/cost-effective-agents.md`；计算环境 `computing/`（index + claude-code/api/cluster/aws，`div.container` 抽取，为站点 4 个子页）。主页课表同步更新 Week 12 幻灯片链接。
 - 学期更新时手动重抓：页面直接 curl；新讲义 `slides/<n>_*.pdf` → 下载 + pypdf 文本化 → 翻译。**不自动追踪**（同 MATH 289/CS329A 例外，SOP 第 11 节惯例）。
 - 翻译规范：术语见 `cs2680-articles-zh/pages/index.md`（智能体/LLM 服务/投机解码/KV 缓存等）。
 
@@ -153,6 +154,13 @@
 - 课程站 `cs329z.stanford.edu` 直连可抓（主页/logistics/project 三页 + schedule 内嵌）。**正文在 `<main>` 标签**（div.container 有空壳误匹配）。
 - 已收：3 页面 + assignments/paper_video.pdf（6 页作业说明）→ 4 篇全译。**挂起**：lecture01–17 讲义站点 404 未公开上传（Fall 2026 进行中）、10 个课程视频（youtu.be，DGI4vucR71w 等）字幕待代理恢复、GitHub org `cs329z` API 断连未探测。学期更新/通道恢复后增量补收。
 - 翻译规范同 CS329A：compound AI systems → 复合 AI 系统；RAG 首现括注检索增强生成；DSPy/LangGraph/MCP/SWE-bench 保留英文；Schedule 表格逐行翻译（论文标题保留英文）。
+
+### 18. Aligning AI Teams 论文（aiteams-articles，2026-12-01 建库）
+
+- 论文：arXiv 2611.17820《Aligning AI Teams》（Siddarth Srinivasan/Harvard、Morgan Jane Matthews/Constellation、Jascha Sohl-Dickstein/Anthropic、Erik Jones/Anthropic，37 页，CC BY 4.0）。
+- 抓取：优先 arXiv HTML 版 `arxiv.org/html/<id>`（结构化好、公式 MathML alttext 可还原 LaTeX）；PDF 版备用（pypdf 抽取，无结构）。归档 `aiteams-articles/papers/<slug>.md`，frontmatter：title/arxiv/source/crawled。
+- 配套仓库：`github.com/safety-research/aligning-ai-teams` 与 `github.com/sidsrinivasan/magelab`（论文发布的 magelab 编排框架）。GitHub 断连时挂起，恢复后补收 README 并翻译。
+- 术语：multi-agent → 多智能体；alignment (training/transfer) → 对齐（训练/迁移）；diffusion of responsibility → 责任分散；safety lead agent → 安全负责人智能体；safety specifications document → 安全规格文档。论文类静态源，不自动追踪。
 
 ## 收尾（每次必做）
 
