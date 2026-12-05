@@ -1,6 +1,6 @@
 ---
 title: "HiCache：跨多种并行策略与分布式推理服务"
-title_en: "HiCache Across Multi‑Parallelism and Distributed Serving"
+title_en: "HiCache Across Multi-Parallelism and Distributed Serving"
 author: "Zhangheng Huang, Shunkang Zhang, Shangming Cai, Yanbo Yang, Ke Bao, Chao Shi, Zhiqiang Xie, Shuwen Wang, Tingwei Huang, Zhiyang Huang, Ishan Dhanani"
 date: "November 2, 2026"
 source: https://lmsys.org/blog/2026-11-02-hicache-distributed-serving/
