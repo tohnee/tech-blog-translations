@@ -248,10 +248,26 @@ def detect():
     except Exception as e:  # noqa: BLE001
         result["vllm"] = f"ERROR: {e}"
     # --- SGLang / LMSYS ---
+    # 列表页为 JS 渲染，裸 href 为空；全量 slug 在内嵌 Next.js JSON 里（\"slug\":\"...\"）。
+    # 2023–2024 的 Chatbot Arena / 榜单 / fellowship 类非 SGLang 技术文按建库口径排除。
+    SGLANG_EXCLUDE = {
+        "2023-03-30-vicuna", "2023-05-03-arena", "2023-05-10-leaderboard",
+        "2023-05-25-leaderboard", "2023-06-09-api-server", "2023-06-22-leaderboard",
+        "2023-06-29-longchat", "2023-07-20-dataset", "2023-10-30-toxicchat",
+        "2023-11-14-llm-decontaminator", "2023-11-15-slora", "2023-11-21-lookahead-decoding",
+        "2023-12-07-leaderboard", "2024-03-01-policy", "2024-04-19-arena-hard",
+        "2024-05-02-kaggle-competition", "2024-05-08-llama3", "2024-05-17-category-hard",
+        "2024-06-27-multimodal", "2024-07-01-routellm", "2024-08-28-style-control",
+        "2024-09-13-redteam-arena", "2024-09-20-arena-new-site",
+        "2025-11-23-fellowship-apply", "2026-06-08-lmsys-phd-fellowship",
+    }
     try:
         html = fetch("https://lmsys.org/blog/")
-        have = {p.stem.split("-", 3)[-1] for p in (ROOT / "sglang-articles").glob("*.md")}
-        result["sglang"] = [(s, u) for s, u in dedup(links(html, "https://lmsys.org/blog/", r"https://lmsys\.org/blog/([0-9a-zA-Z\-]+)/?$")) if s not in have]
+        have = {p.stem for p in (ROOT / "sglang-articles").glob("*.md")}
+        found = set(re.findall(r'\\"slug\\":\\"([0-9]{4}-[0-9]{2}-[0-9]{2}-[a-zA-Z0-9\-]+)\\"', html))
+        found |= set(re.findall(r'"slug":"([0-9]{4}-[0-9]{2}-[0-9]{2}-[a-zA-Z0-9\-]+)"', html))
+        found |= {s for s, _ in dedup(links(html, "https://lmsys.org/blog/", r"https://lmsys\.org/blog/([0-9a-zA-Z\-]+)/?$"))}
+        result["sglang"] = [(s, f"https://lmsys.org/blog/{s}") for s in sorted(found - have - SGLANG_EXCLUDE)]
     except Exception as e:  # noqa: BLE001
         result["sglang"] = f"ERROR: {e}"
     # --- DeepMind（直连正常；2026-09 起文章迁移至 blog.google/google-deepmind/，两处都要查）---
