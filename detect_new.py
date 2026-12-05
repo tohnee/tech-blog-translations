@@ -68,18 +68,35 @@ def meta_slugs(path: Path) -> set:
     return {p["slug"] for p in json.loads(path.read_text())}
 
 
+PROXY_CANDIDATES = (
+    ("socks5", "127.0.0.1:10808"),
+    ("http", "127.0.0.1:7890"),
+)
+
+
 def proxy_fetch(url: str, use_http1: bool = True) -> str:
-    """走本机 SOCKS 代理抓取（archive.org / 直连被断的站点）。仅允许 http/https 外部主机。"""
+    """走本机代理抓取（archive.org / 直连被断的站点）。仅允许 http/https 外部主机。
+    依次尝试 SOCKS 10808 与 HTTP 7890（2026-12 起常用 7890）。"""
     validate_url(url)
-    cmd = ["curl", "-sSL", "--compressed", "--max-time", "90", "-A", UA["User-Agent"],
-           "--socks5-hostname", "127.0.0.1:10808"]
-    if use_http1:
-        cmd.append("--http1.1")
-    cmd.append(url)
-    r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
-    if r.returncode != 0 or len(r.stdout) < 200:
-        raise RuntimeError(f"proxy fetch failed: {r.stderr[:100]}")
-    return r.stdout
+    last_err = ""
+    for kind, hp in PROXY_CANDIDATES:
+        cmd = ["curl", "-sSL", "--compressed", "--max-time", "90", "-A", UA["User-Agent"]]
+        if kind == "socks5":
+            cmd += ["--socks5-hostname", hp]
+        else:
+            cmd += ["-x", f"http://{hp}"]
+        if use_http1:
+            cmd.append("--http1.1")
+        cmd.append(url)
+        try:
+            r = subprocess.run(cmd, capture_output=True, text=True, timeout=120)
+        except subprocess.TimeoutExpired:
+            last_err = f"timeout via {kind} {hp}"
+            continue
+        if r.returncode == 0 and len(r.stdout) >= 200:
+            return r.stdout
+        last_err = f"{kind} {hp}: {r.stderr[:80]}"
+    raise RuntimeError(f"proxy fetch failed: {last_err}")
 
 
 def _have(src_dir: str) -> set:

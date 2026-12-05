@@ -1,6 +1,6 @@
 # OpenAI 技术博客中文化（openai-articles-zh）
 
-> 进度：**中文 106 / 111**（英文存档 111/69：工程 20 + 研究 63）。英文权威清单来自 openai.com 官方 sitemap 的 engineering 与 research 分类（2026-12-01 抓取）。
+> 进度：**中文 113 / 113**（英文存档 113/69：工程 20 + 研究 63）。英文权威清单来自 openai.com 官方 sitemap 的 engineering 与 research 分类（2026-12-04 抓取）。
 > 通用规范见 [TRANSLATION_GUIDE_OPENAI.md](../TRANSLATION_GUIDE_OPENAI.md)。
 
 ## 已翻译

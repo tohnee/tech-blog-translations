@@ -7,10 +7,11 @@ Microsoft AI 官方博客（microsoft.ai/news）技术文章的完整中文翻�
 - 抓取：microsoft.ai 直连可抓（SSR 渲染），分享按钮列表与尾部 More Stories 需清理
 - 通用翻译规范：仓库根 `TRANSLATION_GUIDE.md`（厂商类源共用 `TRANSLATION_GUIDE_AI_VENDORS.md` 惯例）
 
-## 进度：13 篇已归档并翻译
+## 进度：14 篇已归档并翻译
 
 | 中文标题 | 英文原文 | 翻译日期 |
 |---|---|---|
+| [MAI Transcribe 2.5：语音识别的新前沿](posts/mai-transcribe-2-5.md) | [MAI Transcribe 2.5: The new frontier of speech recognition](https://microsoft.ai/news/mai-transcribe-2-5/) | 2026-12-04 |
 | [Microsoft AI 的 RL 基础设施](posts/rl-infrastructure-at-microsoft-ai.md) | [RL infrastructure at Microsoft AI](https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/) | 2026-11-27 |
 | [七款全新的世界级模型，兼具可规模化的性价比](posts/microsoft-ignite-2026.md) | [Seven new world-class models at scalable price-performance](https://microsoft.ai/news/microsoft-ignite-2026/) | 2026-11-19 |
 | [Microsoft Ignite 2026：MAI 主题演讲全文](posts/microsoft-ignite-2026-mai-keynote.md) | [Microsoft Ignite 2026: MAI keynote transcript](https://microsoft.ai/news/microsoft-ignite-2026-mai-keynote/) | 2026-11-19 |

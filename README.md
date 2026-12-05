@@ -3,15 +3,15 @@
 收录 35 个高质量技术博客来源的全量文章归档与完整中文翻译
 （英文存档 `34` 源 + 中文原文 `1` 源；苏剑林博客为中文站点，仅归档）。
 
-> 累计：英文/原文归档 **8374** 篇，中文译文 **3246** 篇。
+> 累计：英文/原文归档 **8383** 篇，中文译文 **3260** 篇。
 > 每日自动同步：定时任务按 [DAILY_SYNC_SOP.md](DAILY_SYNC_SOP.md) 拉取各源新文章、归档并翻译，随后更新本索引并推送 GitHub。
 
 ## 项目总览
 
 | 来源 | 原文站点 | 英文存档 | 中文翻译 | 篇数 | 索引 |
 |---|---|---|---|---|---|
-| OpenAI | openai.com/blog | [openai-articles/](openai-articles/)（111） | [openai-articles-zh/](openai-articles-zh/)（106） | 111 / 106 | [规范](TRANSLATION_GUIDE_OPENAI.md) · [目录](openai-articles-zh/README.md) |
-| Google DeepMind | deepmind.google/blog | [deepmind-articles/](deepmind-articles/)（351） | [deepmind-articles-zh/](deepmind-articles-zh/)（351） | 351 / 351 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](deepmind-articles-zh/README.md) |
+| OpenAI | openai.com/blog | [openai-articles/](openai-articles/)（113） | [openai-articles-zh/](openai-articles-zh/)（113） | 113 / 113 | [规范](TRANSLATION_GUIDE_OPENAI.md) · [目录](openai-articles-zh/README.md) |
+| Google DeepMind | deepmind.google/blog | [deepmind-articles/](deepmind-articles/)（352） | [deepmind-articles-zh/](deepmind-articles-zh/)（352） | 352 / 352 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](deepmind-articles-zh/README.md) |
 | Gemini | blog.google（gemini 栏目） | [gemini-articles/](gemini-articles/)（130） | [gemini-articles-zh/](gemini-articles-zh/)（130） | 130 / 130 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](gemini-articles-zh/README.md) |
 | Google Blog | blog.google/innovation-and-ai | [google-blog-articles/](google-blog-articles/)（250） | [google-blog-articles-zh/](google-blog-articles-zh/)（249） | 250 / 249 | [规范](TRANSLATION_GUIDE_GOOGLE.md) · [目录](google-blog-articles-zh/README.md) |
 | vLLM | blog.vllm.ai | [vllm-articles/](vllm-articles/)（134） | [vllm-articles-zh/](vllm-articles-zh/)（134） | 134 / 134 | [规范](TRANSLATION_GUIDE_VLLM.md) · [目录](vllm-articles-zh/README.md) |
@@ -20,21 +20,21 @@
 | Claude 博客 | claude.com/blog | [claude-blog-articles/](claude-blog-articles/)（295） | [claude-blog-articles-zh/](claude-blog-articles-zh/)（295） | 295 / 295 | [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [目录](claude-blog-articles-zh/README.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [openai-dev-articles/](openai-dev-articles/)（14） | [openai-dev-articles-zh/](openai-dev-articles-zh/)（14） | 14 / 14 | [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [目录](openai-dev-articles-zh/README.md) |
 | Lilian Weng | lilianweng.github.io | [lilianweng-articles/](lilianweng-articles/)（53） | [lilianweng-articles-zh/](lilianweng-articles-zh/)（53） | 53 / 53 | [规范](TRANSLATION_GUIDE_LILIANWENG.md) · [目录](lilianweng-articles-zh/README.md) |
-| Sebastian Raschka | sebastianraschka.com | [sebastianraschka-articles/](sebastianraschka-articles/)（330） | [sebastianraschka-articles-zh/](sebastianraschka-articles-zh/)（329） | 330 / 329 | — · [目录](sebastianraschka-articles-zh/README.md) |
+| Sebastian Raschka | sebastianraschka.com | [sebastianraschka-articles/](sebastianraschka-articles/)（333） | [sebastianraschka-articles-zh/](sebastianraschka-articles-zh/)（332） | 333 / 332 | — · [目录](sebastianraschka-articles-zh/README.md) |
 | SemiAnalysis | semianalysis.com | [semianalysis-articles/](semianalysis-articles/)（352） | [semianalysis-articles-zh/](semianalysis-articles-zh/)（352） | 352 / 352 | [规范](TRANSLATION_GUIDE_SEMIANALYSIS.md) · [目录](semianalysis-articles-zh/README.md) |
 | Qwen 通义千问 | qwenlm.github.io | [qwen-articles/](qwen-articles/)（48） | [qwen-articles-zh/](qwen-articles-zh/)（48） | 48 / 48 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](qwen-articles-zh/README.md) |
 | DeepSeek 深度求索 | api-docs.deepseek.com/news | [deepseek-articles/](deepseek-articles/)（23） | [deepseek-articles-zh/](deepseek-articles-zh/)（23） | 23 / 23 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](deepseek-articles-zh/README.md) |
 | Thinking Machines Lab | thinkingmachines.ai/blog | [thinkingmachines-articles/](thinkingmachines-articles/)（8） | [thinkingmachines-articles-zh/](thinkingmachines-articles-zh/)（8） | 8 / 8 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](thinkingmachines-articles-zh/README.md) |
-| MiniMax 稀宇科技 | minimax.io/blog | [minimax-articles/](minimax-articles/)（18） | [minimax-articles-zh/](minimax-articles-zh/)（18） | 18 / 18 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](minimax-articles-zh/README.md) |
+| MiniMax 稀宇科技 | minimax.io/blog | [minimax-articles/](minimax-articles/)（19） | [minimax-articles-zh/](minimax-articles-zh/)（19） | 19 / 19 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](minimax-articles-zh/README.md) |
 | 智谱 Z.ai / THUDM | z.ai（HF/GitHub） | [zhipu-articles/](zhipu-articles/)（24） | [zhipu-articles-zh/](zhipu-articles-zh/)（24） | 24 / 24 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](zhipu-articles-zh/README.md) |
 | 小米 MiMo | github.com/XiaomiMiMo | [xiaomi-articles/](xiaomi-articles/)（11） | [xiaomi-articles-zh/](xiaomi-articles-zh/)（11） | 11 / 11 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](xiaomi-articles-zh/README.md) |
 | 阶跃星辰 StepFun | github.com/stepfun-ai | [stepfun-articles/](stepfun-articles/)（11） | [stepfun-articles-zh/](stepfun-articles-zh/)（11） | 11 / 11 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](stepfun-articles-zh/README.md) |
-| 蚂蚁 InclusionAI（Ling） | github.com/inclusionAI | [ling-articles/](ling-articles/)（19） | [ling-articles-zh/](ling-articles-zh/)（18） | 19 / 18 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](ling-articles-zh/README.md) |
+| 蚂蚁 InclusionAI（Ling） | github.com/inclusionAI | [ling-articles/](ling-articles/)（20） | [ling-articles-zh/](ling-articles-zh/)（19） | 20 / 19 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](ling-articles-zh/README.md) |
 | xAI | x.ai/news（Wayback） | [xai-articles/](xai-articles/)（98） | [xai-articles-zh/](xai-articles-zh/)（98） | 98 / 98 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](xai-articles-zh/README.md) |
 | Meta AI（FAIR） | ai.meta.com/blog（Wayback） | [meta-ai-articles/](meta-ai-articles/)（538） | [meta-ai-articles-zh/](meta-ai-articles-zh/)（538） | 538 / 538 | [规范](TRANSLATION_GUIDE_AI_VENDORS.md) · [目录](meta-ai-articles-zh/README.md) |
 | Stanford CS329A 课程 | cs329a.stanford.edu | [cs329a-articles/](cs329a-articles/)（36） | [cs329a-articles-zh/](cs329a-articles-zh/)（36） | 36 / 36 | [规范](TRANSLATION_GUIDE_CS329A.md) · [目录](cs329a-articles-zh/README.md) |
 | Stanford MATH 289 课程 | web.stanford.edu/class/math289 | [math289-articles/](math289-articles/)（5） | [math289-articles-zh/](math289-articles-zh/)（5） | 5 / 5 | — · [目录](math289-articles-zh/README.md) |
-| Microsoft AI | microsoft.ai/news | [microsoft-articles/](microsoft-articles/)（13） | [microsoft-articles-zh/](microsoft-articles-zh/)（13） | 13 / 13 | — · [目录](microsoft-articles-zh/README.md) |
+| Microsoft AI | microsoft.ai/news | [microsoft-articles/](microsoft-articles/)（14） | [microsoft-articles-zh/](microsoft-articles-zh/)（14） | 14 / 14 | — · [目录](microsoft-articles-zh/README.md) |
 | 苏剑林《科学空间》 | kexue.fm | [sujianlin-articles/](sujianlin-articles/)（1336） | —（原文为中文） | 1336 | — · [目录](sujianlin-articles/README.md) |
 | 知乎 AI 专栏 | zhuanlan.zhihu.com | [zhihu-articles/](zhihu-articles/)（3784） | —（原文为中文） | 3784 | — · [目录](zhihu-articles/README.md) |
 | Harvard CS2680 现代 AI 系统 | cs2680.seas.harvard.edu | [cs2680-articles/](cs2680-articles/)（31） | [cs2680-articles-zh/](cs2680-articles-zh/)（31） | 31 / 31 | — · [目录](cs2680-articles-zh/README.md) |
