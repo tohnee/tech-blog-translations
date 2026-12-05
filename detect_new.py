@@ -3,6 +3,7 @@
 import argparse
 from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timezone
+from email.utils import parsedate_to_datetime
 from functools import cache
 from html.parser import HTMLParser
 from http.client import HTTPException
@@ -153,7 +154,7 @@ def html_listing(url, pattern, **fetch_options):
     return require_records(html_urls(fetch(url, **fetch_options), url, pattern), url, "文章链接")
 
 
-def xml_urls(url, **fetch_options):
+def xml_document(url, **fetch_options):
     body = fetch(url, **fetch_options)
     try:
         root = ElementTree.fromstring(body)
@@ -161,6 +162,18 @@ def xml_urls(url, **fetch_options):
         raise StructureError(f"{url}: XML 无法解析 ({error})") from error
 
     kind = root.tag.rsplit("}", 1)[-1] if isinstance(root.tag, str) else ""
+    return root, kind
+
+
+def rss_items(url, **fetch_options):
+    root, kind = xml_document(url, **fetch_options)
+    if kind != "rss":
+        raise StructureError(f"{url}: 预期 RSS，收到 <{kind}>")
+    return root.findall("./{*}channel/{*}item")
+
+
+def xml_urls(url, **fetch_options):
+    root, kind = xml_document(url, **fetch_options)
     if kind == "urlset":
         urls = [node.text for node in root.findall("./{*}url/{*}loc")]
     elif kind == "rss":
@@ -231,8 +244,8 @@ def json_rows(rows, url, *fields):
     return rows
 
 
-def cdx_rows(url, host, path_prefix, *, timestamps=False, via_proxy=True):
-    body = proxy_fetch(url) if via_proxy else fetch(url)
+def cdx_rows(url, host, path_prefix, *, timestamps=False):
+    body = proxy_fetch(url)
     rows = []
     for line in body.splitlines():
         columns = line.split()
@@ -393,12 +406,26 @@ def deepmind():
 
 
 def openai():
-    url = "https://web.archive.org/cdx/search/cdx?url=openai.com/index/*&output=text&from=20260901&collapse=urlkey&fl=original&limit=500"
-    rows = cdx_rows(url, "openai.com", "/index/", via_proxy=False)
-    records = {item: f"https://openai.com/index/{item}/" for item, _ in rows if item != "index"}
-    require_records(records, url, "OpenAI 文章记录")
+    url = "https://openai.com/news/rss.xml"
+    pattern = r"https://(?:www\.)?openai\.com/index/([a-z0-9][a-z0-9-]*)/?"
+    # Keep the previous discovery window, now measured by publication date.
+    since = date(2026, 9, 1)
+    matched = False
+    records = {}
+    for item in rss_items(url, retries=2):
+        paths = match_urls([item.findtext("{*}link", "").strip()], url, pattern)
+        slug = next(iter(paths), None)
+        if slug in (None, "index"):
+            continue
+        matched = True
+        try:
+            published = parsedate_to_datetime(item.findtext("{*}pubDate", "").strip()).date()
+        except (ValueError, OverflowError) as error:
+            raise StructureError(f"{url}: 文章 {slug} 缺少有效的发布日期") from error
+        if published >= since:
+            records[slug] = f"https://openai.com/index/{slug}/"
+    require_records(matched, url, "OpenAI 文章记录")
     return discovered_links("openai", records)
-
 
 
 def openai_dev():
@@ -426,16 +453,26 @@ def lilianweng():
 
 
 def sujianlin():
-    url = "https://kexue.fm/archives/"
+    url = "https://kexue.fm/feed"
+    article_path = r"https?://(?:www\.)?(?:kexue\.fm|spaces\.ac\.cn)/archives/([0-9]+)(?:\.html)?/?"
+    items = {}
     time.sleep(3)
-    body = fetch(url, retries=1)
-    items = dict(re.findall(r'href="(https://kexue\.fm/archives/\d+\.html)"[^>]*>([^<]+)</a>', body))
-    require_records(items, url, "归档文章链接")
+    for item in rss_items(url, retries=1):
+        paths = match_urls([item.findtext("{*}link", "").strip()], url, article_path)
+        article_id = next(iter(paths), None)
+        if article_id is None:
+            continue
+        title = item.findtext("{*}title", "").strip()
+        if not title:
+            raise StructureError(f"{url}: 文章 {article_id} 缺少标题")
+        items.setdefault(article_id, title)
+    require_records(items, url, "科学空间文章链接")
     try:
-        have = (ROOT / "sujianlin-articles/INDEX.md").read_text(encoding="utf-8")
+        index = (ROOT / "sujianlin-articles/INDEX.md").read_text(encoding="utf-8")
     except (OSError, UnicodeError) as error:
         raise ArchiveError(str(error)) from error
-    return len(items), [(url, title.strip()) for url, title in items.items() if url not in have][:15]
+    have = set(re.findall(article_path + r"(?=[?#)>\s]|$)", index))
+    return len(items), [(f"https://kexue.fm/archives/{item}", title) for item, title in items.items() if item not in have][:15]
 
 
 def qwen():
@@ -503,11 +540,11 @@ def vendor_repos(source, org, prefix=None):
 
 
 def xai():
-    url = "https://web.archive.org/cdx/search/cdx?url=x.ai%2Fnews%2F*&output=text&fl=original&collapse=urlkey&filter=statuscode:200&filter=mimetype:text/html&limit=2000"
-    rows = cdx_rows(url, "x.ai", "/news/")
-    slugs = {item for item, _ in rows
-             if re.fullmatch(r"[a-z0-9][a-z0-9-]{4,}", item) and item not in ("news", "success", "blog", "index")}
-    require_records(slugs, url, "xAI 文章 slug")
+    slugs = set()
+    for host in ("spacexsi.com", "grok.com"):
+        url = f"https://{host}/sitemap.xml"
+        pattern = rf"https://{re.escape(host)}/news/([a-z0-9][a-z0-9.-]*)/?"
+        slugs.update(xml_listing(url, pattern, retries=2))
     return discovered_slugs("xai", slugs)
 
 

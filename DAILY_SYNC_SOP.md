@@ -11,7 +11,7 @@
 4. **翻译规范**：各来源遵循对应 `TRANSLATION_GUIDE_*.md`（全文完整翻译、术语一致、公式保留 LaTeX、代码块不译）；译文文件名与英文归档一一对应。
 5. **归档格式**：英文 markdown 存 `<来源>-articles/posts/<slug>.md`，译文存 `<来源>-articles-zh/posts/<slug>.md`（sglang/claudecode 为平铺无 posts 子目录）。
 6. **网络**：本机 curl/WebFetch 对 github/raw/archive.org 经常失败；失败时改用浏览器页面上下文 fetch + node:fs 落盘，或稍后重试一次。禁止使用 webReader 抓正文（会摘要化/幻觉化）。
-   - **SOCKS 代理**：系统代理 `127.0.0.1:10808`（scutil --proxy 可查）。curl 加 `--socks5-hostname 127.0.0.1:10808` 可访问 archive.org 等被直连阻断的站点（Wayback CDX 会 504/429 过载，改用 availability API 或稍后重试）。openai.com 直连 403（Cloudflare），走代理也会拿到挑战页，检测以 Wayback 快照为准。
+   - **SOCKS 代理**：系统代理 `127.0.0.1:10808`（scutil --proxy 可查）。curl 加 `--socks5-hostname 127.0.0.1:10808` 可访问 archive.org 等被直连阻断的站点（Wayback CDX 会 504/429 过载，改用 availability API 或稍后重试）。OpenAI 官网判新使用官方 RSS，正文请求遇到 Cloudflare 403 时可查 Wayback 快照。
    - kexue.fm 若本网与代理出口均 SSL EOF（IP 封禁），当日跳过。
 7. **空跑**：仅当本轮应检测的来源均确认无更新、且无存量待译时，按空跑结束。若存在抓取失败或页面结构异常，保留失败记录并按对应来源说明重试。正常来源可继续处理，不做空提交。
 
@@ -45,15 +45,9 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 
 ### 1. OpenAI（openai-articles，71 篇已收）
 
-- 检测（CDX 首抓法，2026-09-14 验证可行）：
-  ```bash
-  # 走 SOCKS 代理；取每个 URL 的首次抓取时间，≥上次同步日且未收录的才是新文
-  curl -sS --socks5-hostname 127.0.0.1:10808 --max-time 240 \
-    "https://web.archive.org/cdx/search/cdx?url=openai.com%2Findex%2F*&output=text&fl=original,timestamp&collapse=urlkey&filter=statuscode:200&filter=mimetype:text/html&limit=8000"
-  ```
-  注意：CDX 默认按时间升序 + collapse=urlkey 取首条=首次抓取；`from=` 窗口查询会混入老文重抓，不可用于判新。limit 截断时对个别候选单独查 `url=openai.com/index/<slug>`。CDX 会间歇 504/429，退避重试（间隔 ≥10s）。
+- 检测：[OpenAI News 官方 RSS](https://openai.com/news/rss.xml)，只识别官网 `/index/<slug>` 单层文章路径。按 RSS 的发布日期保留 2026-09-01 起的扫描范围，再和本地归档按 slug 去重。
 - 归档：取 Wayback 快照 `https://web.archive.org/web/<ts>id_/https://openai.com/index/<slug>/`（curl 需 `--compressed`），正文在嵌套 div（非单一 article），用"按文档序收集 h1/h2/h3/blockquote/div.max-w-none>p"的抽取器；转 markdown 后 `crawl_openai_finalize.py <slug> <url> <category>` 补 frontmatter，再清理尾部 "Keep reading" 等导航段。
-- 坑：openai.com 直连 403（Cloudflare，走代理也是挑战页）；webReader 禁用。
+- 正文请求可能遇到 Cloudflare 403；webReader 禁用。
 
 ### 2. Google 三源（crawl_google.py）
 
@@ -91,7 +85,7 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 
 ### 8. 苏剑林《科学空间》（sujianlin-articles，1336 篇已收，中文原文）
 
-- 检测：`https://kexue.fm/archives/` 归档页翻到最新，对比 `sujianlin-articles/INDEX.md`。
+- 检测：[科学空间官方 RSS](https://kexue.fm/feed) 的近期文章按数字 ID 与 `sujianlin-articles/INDEX.md` 去重。兼容 `.html` 和作者镜像域名的归档链接。RSS 当前只列最近 10 篇，漏跑超过该窗口时需另外核对。
 - 抓取：`fetch_sujianlin.py`；**严格串行、每请求间隔 ≥3 秒**，遇到 403 Cookie 挑战或 SSL EOF 立即停止当日抓取（已被封），次日再试。
 - 仅归档不翻译；新文按分类放入对应子目录（文件名 `文章ID-标题.md`），专题索引仍由 `build_sujianlin_readme.py` 根据转换报告更新，来源目录由统一命令生成。
 
@@ -115,12 +109,12 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 | 小米 MiMo | xiaomi-articles | GitHub `XiaomiMiMo` org README + releases |
 | StepFun | stepfun-articles | GitHub `stepfun-ai` org（官网/stepfun.ai 均不可抓） |
 | Ling | ling-articles | GitHub `inclusionAI` org |
-| xAI | xai-articles | x.ai/news 直连 403，走 Wayback CDX（`filter=mimetype:text/html`） |
+| xAI | xai-articles | 合并 [SpaceX Super Intelligence Sitemap](https://spacexsi.com/sitemap.xml) 和 [Grok Sitemap](https://grok.com/sitemap.xml) 的 `/news/<slug>`，按 slug 去重。旧 xAI 新闻已分流到这两个站点。 |
 | Meta AI | meta-ai-articles | ai.meta.com 断连；老模板快照在 **ai.facebook.com 域**（2021-2023 `_7g40` 容器有效），2024+ 新模板 h1 锚定文本抽取；`crawl_meta_ai.py` 可续传 |
 
 - arXiv 旗舰论文：`arxiv.org/html/<id>` 转 md 归档 `<源>-articles/papers/`；参考文献整体保留英文。
 - 索引与校验使用收尾步骤中的统一命令。
-- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 25 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI=CDX 未收录 slug；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
+- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 25 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI 按两个官方 Sitemap 中尚未归档的新闻 slug 报候选；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
 
 
 ### 11. Stanford CS329A 课程（cs329a-articles，36 篇已收，2026-09-23 建库）

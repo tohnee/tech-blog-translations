@@ -258,10 +258,15 @@ class DetectionTests(unittest.TestCase):
             "https://www.anthropic.com/news": '<a href="/news/engineering-article"><h3>Post</h3></a>',
             "https://api.github.com/repos/lilianweng/lilianweng.github.io/contents/posts": '[{"name":"2026-12-01-article"}]',
             "https://sebastianraschka.com/sitemap.xml": sitemap("https://sebastianraschka.com/blog/2026/new_article.html"),
-            "https://web.archive.org/cdx/search/cdx?url=openai.com/index/*&output=text&from=20260901&collapse=urlkey&fl=original&limit=500": "https://openai.com/index/research/",
+            "https://openai.com/news/rss.xml": """<rss><channel><item>
+              <link>https://openai.com/index/research/</link>
+              <pubDate>Tue, 01 Dec 2026 12:00:00 GMT</pubDate>
+            </item></channel></rss>""",
             "https://claude.com/sitemap.xml": sitemap("https://claude.com/resources/articles/technical-article"),
             "https://developers.openai.com/blog": '<main><a href="/blog/dev-post/">Post</a></main>',
-            "https://kexue.fm/archives/": '<a href="https://kexue.fm/archives/9999.html">中文文章</a>',
+            "https://kexue.fm/feed": """<rss><channel><item>
+              <link>https://kexue.fm/archives/9999</link><title>中文文章</title>
+            </item></channel></rss>""",
             "https://qwen.ai/research/rss": '<rss><channel><item><link>https://qwen.ai/blog?id=new-model</link></item></channel></rss>',
             "https://api-docs.deepseek.com/sitemap.xml": sitemap("https://api-docs.deepseek.com/news/new-model/"),
             "https://thinkingmachines.ai/sitemap.xml": sitemap("https://thinkingmachines.ai/blog/new-post"),
@@ -273,6 +278,8 @@ class DetectionTests(unittest.TestCase):
             "https://microsoft.ai/blog/": '<a href="/blog/new-post/">Post</a>',
             "https://haoailab.com/blogs/": '<a href=/blogs/index>Index</a><a href=/blogs/indexing-paper/>Post</a>',
             "https://newsletter.semianalysis.com/api/v1/archive?sort=new&limit=24": '{"posts":[{"slug":"new-post"}]}',
+            "https://spacexsi.com/sitemap.xml": sitemap("https://spacexsi.com/news/new-company-post"),
+            "https://grok.com/sitemap.xml": sitemap("https://grok.com/news/new-product-post"),
         }
         expected = {
             "vllm", "sglang", "deepmind", "gemini", "google-blog", "claudecode",
@@ -290,8 +297,6 @@ class DetectionTests(unittest.TestCase):
             return fixtures[url]
 
         def proxy_fetch(url):
-            if "x.ai%2Fnews" in url:
-                return "https://x.ai/news/new-article"
             self.assertIn("ai.meta.com%2Fblog", url)
             return "https://ai.meta.com/blog/new-article/ 20261201120000"
 
@@ -326,6 +331,92 @@ class DetectionTests(unittest.TestCase):
             self.assertEqual((2, ["qwen3.8-omni-flash"]), detect_new.qwen())
 
         fetch.assert_called_once_with("https://qwen.ai/research/rss", retries=2)
+
+    def test_openai_news_uses_publication_dates_and_only_canonical_article_paths(self):
+        path = self.root / "openai-articles/meta.json"
+        path.parent.mkdir()
+        path.write_text('[{"slug": "already-archived"}]', encoding="utf-8")
+        rows = (
+            ("https://openai.com/index/new-post?tracking=1", "Tue, 01 Sep 2026 08:00:00 GMT"),
+            ("https://openai.com/index/new-post/", "Tue, 01 Sep 2026 08:00:00 GMT"),
+            ("https://openai.com/index/already-archived/", "Wed, 02 Sep 2026 08:00:00 GMT"),
+            ("https://openai.com/index/older", "Mon, 31 Aug 2026 12:00:00 GMT"),
+            ("https://openai.com/index/DO-NOT-PUBLISH", ""),
+            ("https://openai.com/de-de/index/translated-update", ""),
+            ("https://openai.com/index/nested/article", ""),
+            ("https://example.org/index/external", ""),
+        )
+        items = "".join(f"<item><link>{url}</link><pubDate>{published}</pubDate></item>" for url, published in rows)
+        with patch.object(detect_new, "fetch", return_value=f"<rss><channel>{items}</channel></rss>") as fetch:
+            self.assertEqual((2, [("new-post", "https://openai.com/index/new-post/")]), detect_new.openai())
+
+        fetch.assert_called_once_with("https://openai.com/news/rss.xml", retries=2)
+
+    def test_openai_distinguishes_older_articles_from_missing_publication_dates(self):
+        def feed(published):
+            return ("<rss><channel><item><link>https://openai.com/index/post</link>"
+                    f"<pubDate>{published}</pubDate></item></channel></rss>")
+
+        with patch.object(detect_new, "fetch", return_value=feed("Mon, 31 Aug 2026 12:00:00 GMT")):
+            self.assertEqual((0, []), detect_new.openai())
+        with patch.object(detect_new, "fetch", return_value=feed("invalid")):
+            self.assertEqual("structure_error", detect_new.run_detectors({"openai": detect_new.openai})["openai"]["status"])
+
+    def test_xai_merges_company_and_grok_sitemaps_without_duplicate_slugs(self):
+        path = self.root / "xai-articles/meta.json"
+        path.parent.mkdir()
+        path.write_text('[{"slug": "already-archived"}]', encoding="utf-8")
+        pages = {
+            "https://spacexsi.com/sitemap.xml": [
+                "https://spacexsi.com/news/", "https://spacexsi.com/news/new-company/",
+                "https://spacexsi.com/news/duplicates/", "https://grok.com/news/wrong-host",
+            ],
+            "https://grok.com/sitemap.xml": [
+                "https://grok.com/news/new-product-v1.5", "https://grok.com/news/duplicates",
+                "https://grok.com/news/already-archived", "https://grok.com/news/category/item",
+            ],
+        }
+
+        def fetch(url, **kwargs):
+            items = "".join(f"<url><loc>{location}</loc></url>" for location in pages[url])
+            return f'<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{items}</urlset>'
+
+        with patch.object(detect_new, "fetch", side_effect=fetch) as requests:
+            self.assertEqual((4, ["duplicates", "new-company", "new-product-v1.5"]), detect_new.xai())
+        self.assertEqual(set(pages), {call.args[0] for call in requests.call_args_list})
+
+    def test_xai_does_not_confirm_no_updates_when_a_sitemap_is_unusable(self):
+        company = "<urlset><url><loc>https://spacexsi.com/news/company-post</loc></url></urlset>"
+        with patch.object(detect_new, "fetch", side_effect=[company, "<sitemapindex/>"]):
+            report = detect_new.run_detectors({"xai": detect_new.xai})["xai"]
+
+        self.assertEqual("structure_error", report["status"])
+        self.assertIn("https://grok.com/sitemap.xml", report["detail"])
+
+    def test_sujianlin_rss_matches_archived_article_ids_across_url_variants(self):
+        path = self.root / "sujianlin-articles/INDEX.md"
+        path.parent.mkdir()
+        path.write_text(
+            "[旧标题](https://www.kexue.fm/archives/123.html)\n"
+            "[镜像标题](https://spaces.ac.cn/archives/456/?source=old#comments)\n"
+            "[尖括号链接](<http://www.kexue.fm/archives/521.html>)\n"
+            "<https://spaces.ac.cn/archives/522>\n"
+            "[长 ID](https://kexue.fm/archives/7890)\n",
+            encoding="utf-8",
+        )
+        body = """<rss><channel>
+            <item><link>https://kexue.fm/archives/123</link><title>已归档</title></item>
+            <item><link>https://kexue.fm/archives/456/</link><title>已归档镜像</title></item>
+            <item><link>https://kexue.fm/archives/521</link><title>已归档链接目标</title></item>
+            <item><link>https://kexue.fm/archives/522</link><title>已归档自动链接</title></item>
+            <item><link>https://kexue.fm/archives/789</link><title>数学 &amp; 优化</title></item>
+            <item><link>https://kexue.fm/archives/789.html</link><title>重复链接</title></item>
+            <item><link>https://example.org/archives/999</link><title>外部链接</title></item>
+        </channel></rss>"""
+        with patch.object(detect_new, "fetch", return_value=body) as fetch, patch.object(detect_new.time, "sleep"):
+            self.assertEqual((5, [("https://kexue.fm/archives/789", "数学 & 优化")]), detect_new.sujianlin())
+
+        self.assertEqual("https://kexue.fm/feed", fetch.call_args.args[0])
 
     def test_haoailab_recognizes_renamed_article_if_archived_under_its_old_slug(self):
         directory = self.root / "haoailab-articles/posts"
