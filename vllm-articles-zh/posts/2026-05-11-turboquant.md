@@ -37,15 +37,15 @@ translated: 2026-09-13
 
 **目录**
 
-- [实验设置](#experimental-setup)
-- [精度结果](#accuracy-results)
-  - [长上下文检索](#long-context-retrieval)
-  - [推理](#reasoning)
-- [性能结果](#performance-results)
-  - [延迟](#latency)
-  - [吞吐量](#throughput)
-  - [服务速度](#serving-speed)
-- [关键发现与建议](#key-findings-and-recommendations)
+- [实验设置](#实验设置)
+- [精度结果](#精度结果)
+  - [长上下文检索](#长上下文检索)
+  - [推理](#推理)
+- [性能结果](#性能结果)
+  - [延迟](#延迟)
+  - [吞吐量](#吞吐量)
+  - [服务速度](#服务速度)
+- [关键发现与建议](#关键发现与建议)
 
 **快速开始：**
 

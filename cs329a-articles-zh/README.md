@@ -93,43 +93,59 @@
 
 **第  讲 · Fri Dec 12 · Final Project Poster Presentation**
 
-## 课程页面
-- [index](pages/index.md) · [EN](../../cs329a-articles/pages/index.md)
-- [pastprojects](pages/pastprojects.md) · [EN](../../cs329a-articles/pages/pastprojects.md)
 
-## 论文全列表（34 篇，按文件名）
+原始 PDF：[AlphaCode 2](../cs329a-articles/papers/alphacode-2.pdf) · [AlphaEvolve](../cs329a-articles/papers/alphaevolve.pdf)
 
-- ADaPT: As-Needed Decomposition and Planning with Language Models（arXiv:2311.05772） → [译文](papers/adapt.md) · [EN](../../cs329a-articles/papers/adapt.md)
-- The AI Scientist: Towards Fully Automated Open-Ended Scientific Discovery（arXiv:2408.06292） → [译文](papers/ai-scientist.md) · [EN](../../cs329a-articles/papers/ai-scientist.md)
-- Competition-Level Code Generation with AlphaCode（arXiv:2203.07814） → [译文](papers/alphacode.md) · [EN](../../cs329a-articles/papers/alphacode.md)
-- AlphaCode 2 Technical Report → [译文](papers/alphacode-2.md) · [EN](../../cs329a-articles/papers/alphacode-2.md)
-- AlphaEvolve: A Gemini-Powered Coding Agent for Designing Advanced Algorithms → [译文](papers/alphaevolve.md) · [EN](../../cs329a-articles/papers/alphaevolve.md)
-- Archon: An Architecture Search Framework for Inference-Time Techniques（arXiv:2409.15254） → [译文](papers/archon.md) · [EN](../../cs329a-articles/papers/archon.md)
-- CacheBlend: Fast Large Language Model Serving for RAG with Cached Knowledge Fusion（arXiv:2405.16444） → [译文](papers/cacheblend.md) · [EN](../../cs329a-articles/papers/cacheblend.md)
-- Cartridges: Lightweight and general-purpose long context representations via self-study（arXiv:2506.06266） → [译文](papers/cartridges.md) · [EN](../../cs329a-articles/papers/cartridges.md)
-- CodeMonkeys: Scaling Test-Time Compute for Software Engineering（arXiv:2501.14723） → [译文](papers/codemonkeys.md) · [EN](../../cs329a-articles/papers/codemonkeys.md)
-- Constitutional AI: Harmlessness from AI Feedback（arXiv:2212.08073） → [译文](papers/constitutional-ai.md) · [EN](../../cs329a-articles/papers/constitutional-ai.md)
-- DAPO: An Open-Source LLM Reinforcement Learning System at Scale（arXiv:2503.14476） → [译文](papers/dapo.md) · [EN](../../cs329a-articles/papers/dapo.md)
-- Darwin Godel Machine: Open-Ended Evolution of Self-Improving Agents（arXiv:2505.22954） → [译文](papers/darwin-godel-machine.md) · [EN](../../cs329a-articles/papers/darwin-godel-machine.md)
-- DeepScholar-Bench: A Live Benchmark and Automated Evaluation for Generative Research Synthesis（arXiv:2508.20033） → [译文](papers/deepscholar-bench.md) · [EN](../../cs329a-articles/papers/deepscholar-bench.md)
-- DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models（arXiv:2402.03300） → [译文](papers/deepseekmath.md) · [EN](../../cs329a-articles/papers/deepseekmath.md)
-- GDPval: Evaluating AI Model Performance on Real-World Economically Valuable Tasks（arXiv:2510.04374） → [译文](papers/gdpval.md) · [EN](../../cs329a-articles/papers/gdpval.md)
-- KernelBench: Can LLMs Write Efficient GPU Kernels?（arXiv:2502.10517） → [译文](papers/kernelbench.md) · [EN](../../cs329a-articles/papers/kernelbench.md)
-- Large Language Monkeys: Scaling Inference Compute with Repeated Sampling（arXiv:2407.21787） → [译文](papers/large-language-monkeys.md) · [EN](../../cs329a-articles/papers/large-language-monkeys.md)
-- Language Agent Tree Search Unifies Reasoning Acting and Planning in Language Models（arXiv:2310.04406） → [译文](papers/lats.md) · [EN](../../cs329a-articles/papers/lats.md)
-- Let's Verify Step by Step（arXiv:2305.20050） → [译文](papers/lets-verify-step-by-step.md) · [EN](../../cs329a-articles/papers/lets-verify-step-by-step.md)
-- How Do Large Language Monkeys Get Their Power (Laws)?（arXiv:2502.17578） → [译文](papers/llm-monkeys-power-laws.md) · [EN](../../cs329a-articles/papers/llm-monkeys-power-laws.md)
-- Improving Parallel Program Performance with LLM Optimizers via Agent-System Interfaces（arXiv:2410.15625） → [译文](papers/llm-optimizers-agent-system-interfaces.md) · [EN](../../cs329a-articles/papers/llm-optimizers-agent-system-interfaces.md)
-- Math-Shepherd: Verify and Reinforce LLMs Step-by-step without Human Annotations（arXiv:2312.08935） → [译文](papers/math-shepherd.md) · [EN](../../cs329a-articles/papers/math-shepherd.md)
-- Measuring AI Ability to Complete Long Software Tasks（arXiv:2503.14499） → [译文](papers/measuring-long-tasks.md) · [EN](../../cs329a-articles/papers/measuring-long-tasks.md)
-- MemGPT: Towards LLMs as Operating Systems（arXiv:2310.08560） → [译文](papers/memgpt.md) · [EN](../../cs329a-articles/papers/memgpt.md)
-- ReAct: Synergizing Reasoning and Acting in Language Models（arXiv:2210.03629） → [译文](papers/react.md) · [EN](../../cs329a-articles/papers/react.md)
-- RLEF: Grounding Code LLMs in Execution Feedback with Reinforcement Learning（arXiv:2410.02089） → [译文](papers/rlef.md) · [EN](../../cs329a-articles/papers/rlef.md)
-- Scaling LLM Test-Time Compute Optimally can be More Effective than Scaling Model Parameters（arXiv:2408.03314） → [译文](papers/scaling-test-time-compute-optimally.md) · [EN](../../cs329a-articles/papers/scaling-test-time-compute-optimally.md)
-- Search-o1: Agentic Search-Enhanced Large Reasoning Models（arXiv:2501.05366） → [译文](papers/search-o1.md) · [EN](../../cs329a-articles/papers/search-o1.md)
-- SPRINT: Enabling Interleaved Planning and Parallelized Execution in Reasoning Models（arXiv:2506.05745） → [译文](papers/sprint.md) · [EN](../../cs329a-articles/papers/sprint.md)
-- STaR: Bootstrapping Reasoning With Reasoning（arXiv:2203.14465） → [译文](papers/star.md) · [EN](../../cs329a-articles/papers/star.md)
-- Synthetic Data Generation & Multi-Step RL for Reasoning & Tool Use（arXiv:2504.04736） → [译文](papers/swirl.md) · [EN](../../cs329a-articles/papers/swirl.md)
-- Training Verifiers to Solve Math Word Problems（arXiv:2110.14168） → [译文](papers/training-verifiers-gsm8k.md) · [EN](../../cs329a-articles/papers/training-verifiers-gsm8k.md)
-- Shrinking the Generation-Verification Gap with Weak Verifiers（arXiv:2506.18203） → [译文](papers/weak-verifiers-gen-verification-gap.md) · [EN](../../cs329a-articles/papers/weak-verifiers-gen-verification-gap.md)
-- Wider or Deeper? Scaling LLM Inference-Time Compute with Adaptive Branching Tree Search（arXiv:2503.04412） → [译文](papers/wider-or-deeper.md) · [EN](../../cs329a-articles/papers/wider-or-deeper.md)
+<!-- BEGIN GENERATED INDEX -->
+
+> 原文归档 **36** 份 · 中文 **36** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CS329A.md) · [原文目录](../cs329a-articles)
+
+## 归档目录
+
+### pages
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | Stanford CS329A：自我改进的 AI 智能体（课程主页） | [中文](pages/index.md) · [原文归档](../cs329a-articles/pages/index.md) · [出处](<https://cs329a.stanford.edu>) | 译文 |
+| — | CS329A 过往项目 | [中文](pages/pastprojects.md) · [原文归档](../cs329a-articles/pages/pastprojects.md) · [出处](<https://cs329a.stanford.edu/pastprojects.html>) | 译文 |
+
+### papers
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | ADaPT：用语言模型按需分解与规划 | [中文](papers/adapt.md) · [原文归档](../cs329a-articles/papers/adapt.md) · [出处](<https://arxiv.org/abs/2311.05772>) | 译文 |
+| — | AI 科学家：迈向完全自动化的开放式科学发现 | [中文](papers/ai-scientist.md) · [原文归档](../cs329a-articles/papers/ai-scientist.md) · [出处](<https://arxiv.org/abs/2408.06292>) | 译文 |
+| — | AlphaCode 2 技术报告 | [中文](papers/alphacode-2.md) · [原文归档](../cs329a-articles/papers/alphacode-2.md) · [出处](<https://storage.googleapis.com/deepmind-media/AlphaCode2/AlphaCode2_Tech_Report.pdf>) | 译文 |
+| — | AlphaCode：竞赛级代码生成 | [中文](papers/alphacode.md) · [原文归档](../cs329a-articles/papers/alphacode.md) · [出处](<https://arxiv.org/abs/2203.07814>) | 译文 |
+| — | AlphaEvolve：面向科学与算法发现的编码智能体 | [中文](papers/alphaevolve.md) · [原文归档](../cs329a-articles/papers/alphaevolve.md) · [出处](<https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphaevolve-a-gemini-powered-coding-agent-for-designing-advanced-algorithms/AlphaEvolve.pdf>) | 译文 |
+| — | Archon：一个推理时技术的架构搜索框架 | [中文](papers/archon.md) · [原文归档](../cs329a-articles/papers/archon.md) · [出处](<https://arxiv.org/abs/2409.15254>) | 译文 |
+| — | CacheBlend：面向 RAG 的高效大模型服务（缓存知识融合） | [中文](papers/cacheblend.md) · [原文归档](../cs329a-articles/papers/cacheblend.md) · [出处](<https://arxiv.org/abs/2405.16444>) | 译文 |
+| — | Cartridges：通过自学习实现轻量通用长上下文表示 | [中文](papers/cartridges.md) · [原文归档](../cs329a-articles/papers/cartridges.md) · [出处](<https://arxiv.org/abs/2506.06266>) | 译文 |
+| — | CodeMonkeys：为软件工程扩展测试时计算 | [中文](papers/codemonkeys.md) · [原文归档](../cs329a-articles/papers/codemonkeys.md) · [出处](<https://arxiv.org/abs/2501.14723>) | 译文 |
+| — | Constitutional AI：来自 AI 反馈的无害性 | [中文](papers/constitutional-ai.md) · [原文归档](../cs329a-articles/papers/constitutional-ai.md) · [出处](<https://arxiv.org/abs/2212.08073>) | 译文 |
+| — | DAPO：一个开源的大规模 LLM 强化学习系统 | [中文](papers/dapo.md) · [原文归档](../cs329a-articles/papers/dapo.md) · [出处](<https://arxiv.org/abs/2503.14476>) | 译文 |
+| — | Darwin Gödel Machine：自我改进智能体的开放式进化 | [中文](papers/darwin-godel-machine.md) · [原文归档](../cs329a-articles/papers/darwin-godel-machine.md) · [出处](<https://arxiv.org/abs/2505.22954>) | 译文 |
+| — | DeepScholar-Bench：生成式研究综合的实时基准与自动化评估 | [中文](papers/deepscholar-bench.md) · [原文归档](../cs329a-articles/papers/deepscholar-bench.md) · [出处](<https://arxiv.org/abs/2508.20033>) | 译文 |
+| — | DeepSeekMath：推动开放语言模型数学推理的极限 | [中文](papers/deepseekmath.md) · [原文归档](../cs329a-articles/papers/deepseekmath.md) · [出处](<https://arxiv.org/abs/2402.03300>) | 译文 |
+| — | GDPval：评估 AI 模型在真实世界经济有价值任务上的表现 | [中文](papers/gdpval.md) · [原文归档](../cs329a-articles/papers/gdpval.md) · [出处](<https://arxiv.org/abs/2510.04374>) | 译文 |
+| — | KernelBench：大语言模型能写出高效的 GPU 内核吗？ | [中文](papers/kernelbench.md) · [原文归档](../cs329a-articles/papers/kernelbench.md) · [出处](<https://arxiv.org/abs/2502.10517>) | 译文 |
+| — | 大语言模型猴子：用重复采样扩展推理计算 | [中文](papers/large-language-monkeys.md) · [原文归档](../cs329a-articles/papers/large-language-monkeys.md) · [出处](<https://arxiv.org/abs/2407.21787>) | 译文 |
+| — | LATS：语言智能体树搜索统一语言模型中的推理、行动与规划 | [中文](papers/lats.md) · [原文归档](../cs329a-articles/papers/lats.md) · [出处](<https://arxiv.org/abs/2310.04406>) | 译文 |
+| — | 让我们逐步验证 | [中文](papers/lets-verify-step-by-step.md) · [原文归档](../cs329a-articles/papers/lets-verify-step-by-step.md) · [出处](<https://arxiv.org/abs/2305.20050>) | 译文 |
+| — | 大语言模型猴子从何获得（超）能力？（缩放定律） | [中文](papers/llm-monkeys-power-laws.md) · [原文归档](../cs329a-articles/papers/llm-monkeys-power-laws.md) · [出处](<https://arxiv.org/abs/2502.17578>) | 译文 |
+| — | 通过智能体-系统接口用 LLM 优化器改进并行程序性能 | [中文](papers/llm-optimizers-agent-system-interfaces.md) · [原文归档](../cs329a-articles/papers/llm-optimizers-agent-system-interfaces.md) · [出处](<https://arxiv.org/abs/2410.15625>) | 译文 |
+| — | Math-Shepherd：无需人工标注即可逐步验证与强化大语言模型 | [中文](papers/math-shepherd.md) · [原文归档](../cs329a-articles/papers/math-shepherd.md) · [出处](<https://arxiv.org/abs/2312.08935>) | 译文 |
+| — | 衡量 AI 完成长任务的能力 | [中文](papers/measuring-long-tasks.md) · [原文归档](../cs329a-articles/papers/measuring-long-tasks.md) · [出处](<https://arxiv.org/abs/2503.14499>) | 译文 |
+| — | MemGPT：迈向作为操作系统的大语言模型 | [中文](papers/memgpt.md) · [原文归档](../cs329a-articles/papers/memgpt.md) · [出处](<https://arxiv.org/abs/2310.08560>) | 译文 |
+| — | ReAct：在语言模型中协同推理与行动 | [中文](papers/react.md) · [原文归档](../cs329a-articles/papers/react.md) · [出处](<https://arxiv.org/abs/2210.03629>) | 译文 |
+| — | RLEF：用强化学习将代码 LLM 锚定在执行反馈上 | [中文](papers/rlef.md) · [原文归档](../cs329a-articles/papers/rlef.md) · [出处](<https://arxiv.org/abs/2410.02089>) | 译文 |
+| — | 优化扩展 LLM 测试时计算可比扩展模型参数更有效 | [中文](papers/scaling-test-time-compute-optimally.md) · [原文归档](../cs329a-articles/papers/scaling-test-time-compute-optimally.md) · [出处](<https://arxiv.org/abs/2408.03314>) | 译文 |
+| — | Search-o1：智能体搜索增强的大型推理模型 | [中文](papers/search-o1.md) · [原文归档](../cs329a-articles/papers/search-o1.md) · [出处](<https://arxiv.org/abs/2501.05366>) | 译文 |
+| — | SPRINT：在推理模型中实现交错规划与并行执行 | [中文](papers/sprint.md) · [原文归档](../cs329a-articles/papers/sprint.md) · [出处](<https://arxiv.org/abs/2506.05745>) | 译文 |
+| — | STaR：用推理自举推理 | [中文](papers/star.md) · [原文归档](../cs329a-articles/papers/star.md) · [出处](<https://arxiv.org/abs/2203.14465>) | 译文 |
+| — | SWiRL：面向推理与工具使用的合成数据生成与多步 RL | [中文](papers/swirl.md) · [原文归档](../cs329a-articles/papers/swirl.md) · [出处](<https://arxiv.org/abs/2504.04736>) | 译文 |
+| — | 通过训练验证器求解数学应用题 | [中文](papers/training-verifiers-gsm8k.md) · [原文归档](../cs329a-articles/papers/training-verifiers-gsm8k.md) · [出处](<https://arxiv.org/abs/2110.14168>) | 译文 |
+| — | 用弱验证器缩小生成与验证的差距 | [中文](papers/weak-verifiers-gen-verification-gap.md) · [原文归档](../cs329a-articles/papers/weak-verifiers-gen-verification-gap.md) · [出处](<https://arxiv.org/abs/2506.18203>) | 译文 |
+| — | 更宽还是更深？用自适应分支树搜索扩展 LLM 推理时计算 | [中文](papers/wider-or-deeper.md) · [原文归档](../cs329a-articles/papers/wider-or-deeper.md) · [出处](<https://arxiv.org/abs/2503.04412>) | 译文 |
+
+<!-- END GENERATED INDEX -->

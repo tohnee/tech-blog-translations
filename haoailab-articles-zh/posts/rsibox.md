@@ -25,7 +25,7 @@ translated: 2026-12-01
 
 ---
 
-## 评估是 RSI 的瓶颈[#](#evaluation-is-the-bottleneck-of-rsi)
+## 评估是 RSI 的瓶颈[#](#评估是-rsi-的瓶颈)
 
 想象你是一名开发者，坐在键盘前修复 AI 引擎中的一个 bug，或者调优一个 kernel。你改几行代码，跑一次快速检查看它是否有帮助，然后要么保留改动，要么回退再试别的。然而，随着项目变大，哪怕只针对一行代码、放在完整系统上评估，也可能需要几分钟的预热时间。结果就是，为了验证你那一行改动在真实系统里确实能跑、并且符合预期，你得等上几分钟（甚至更久！）。
 
@@ -41,7 +41,7 @@ AI 系统的递归自我改进（RSI）遵循的正是这个循环。每一轮�
 
 ---
 
-## 系统重载可能主导评估时间[#](#reloading-the-system-can-dominate-evaluation-time)
+## 系统重载可能主导评估时间[#](#系统重载可能主导评估时间)
 
 在标准的智能体工作流中，每次代码改动都要从一个干净进程里运行预定义测试脚本来评估，这迫使系统在每次试验时都从头重载。为了看清这带来多少额外开销，设想把 vLLM 优化到在一张 NVIDIA GB200 GPU 上服务 Nemotron 3.5 Super。即便智能体只改了请求调度器里的一行，测试这个改动也要触发一次完整的**冷重启**，经过四个沉重的启动阶段，才能跑起一条测试提示词：
 
@@ -68,7 +68,7 @@ AI 系统的递归自我改进（RSI）遵循的正是这个循环。每一轮�
 
 ---
 
-## 如何让 vLLM 可热编辑[#](#how-to-make-vllm-live-editable)
+## 如何让 vLLM 可热编辑[#](#如何让-vllm-可热编辑)
 
 那么，如何让 vLLM 这样复杂的系统可热编辑？我们的指导原则很简单：**只重载编辑真正使其失效的那一最小子集，其余未被触及的 GPU 状态全部保持在内存中热态。**
 
@@ -83,7 +83,7 @@ AI 系统的递归自我改进（RSI）遵循的正是这个循环。每一轮�
 
 现有的进程检查点工具（`CRIU`、`cuda-checkpoint`）以及 NVIDIA Dynamo 这类推理内存/快照系统，在加速推理启动与未改动代码的恢复上已经迈出了很大一步。对于 LLM 推理，RSIBox 直接构建在它们之上——并额外为训练、扩散与 RL 增加了一个独立的应用层运行时——把持久化的 GPU 状态（已加载的权重、通信组、KV 池、未受影响的 CUDA graph）与可变的执行层分开，让代码编辑在毫秒级生效，而无需重启引擎。
 
-### 只重载发生变化的部分[#](#reloading-only-what-changed)
+### 只重载发生变化的部分[#](#只重载发生变化的部分)
 
 为了把「最小重载」原则变成一个具体系统，而不是一堆零散补丁，我们先问了一个实证问题：**在 vLLM 这样的生产系统中，真实的代码改动究竟改了什么？**
 
@@ -119,7 +119,7 @@ AI 系统的递归自我改进（RSI）遵循的正是这个循环。每一轮�
 | **预热 fork 服务器重启** | 从预先预热的 Zygote fork 服务器派生一个干净 worker，并通过零拷贝 CUDA IPC 重新挂接 GPU 权重 | 启动 CLI 标志、全局注册表，或 GPU kernel 崩溃后的干净恢复 | **~5 到 12 s** |
 | **完整冷重启** | 从零启动一个新的 worker 组，使用磁盘上的热编译缓存 | 跨节点或 world size 的拓扑变更，以及不可恢复的驱动故障 | **~1 到 4 分钟** |
 
-### 从糟糕的编辑中恢复[#](#recovering-from-bad-edits)
+### 从糟糕的编辑中恢复[#](#从糟糕的编辑中恢复)
 
 在探索性搜索中，大多数候选编辑会通不过正确性检查、让延迟回退，或让 GPU kernel 崩溃。要让一个热会话在数百次实验中存活，就得处理四种不同的失败情形，并且不让任何一次失败试验污染下一次：
 
@@ -135,7 +135,7 @@ vLLM 这样的大型系统常常在活跃 GPU 流水线之外保留遗留或条�
 **情况 4：有 bug 的 GPU kernel 让 worker 崩溃或死锁（通过 Zygote + CUDA IPC 预热重启，`5 到 12 s`）。**
 假设自定义 Triton 或 CUDA `.cu` kernel 里的越界索引 bug 触发了非法内存访问（`CUDA_ERROR_ILLEGAL_ADDRESS`）、设备端 assert，或一次毒化 CUDA 上下文的 NCCL 集合通信超时。CUDA 上下文一旦损坏，内存回滚就不安全了：运行时会立刻把该 worker 会话标记为**污染**，杀掉中毒的 worker 组，并从预先预热的 **Zygote fork 服务器**派生一个干净的替代者，通过 **CUDA IPC** 在 **`5 到 12 s`** 内重新挂接模型权重，全程不碰磁盘。
 
-### 在 vLLM 上评估[#](#evaluating-on-vllm)
+### 在 vLLM 上评估[#](#在-vllm-上评估)
 
 我们在 **vLLM** 上评估了这套热重载运行时，覆盖按类别划分的微基准、连续零重启压力测试，以及一场 6 小时的端到端自主优化竞赛。
 
@@ -174,11 +174,11 @@ vLLM 这样的大型系统常常在活跃 GPU 流水线之外保留遗留或条�
 
 ---
 
-## RSIBox：把 AI 系统变成可热编辑沙箱[#](#rsibox-turning-ai-systems-into-live-editable-sandboxes)
+## RSIBox：把 AI 系统变成可热编辑沙箱[#](#rsibox把-ai-系统变成可热编辑沙箱)
 
 到目前为止，我们是专门为 vLLM 构建了热编辑能力。接下来，我们展示如何设计 **RSIBox**，把热编辑能力泛化到其他 AI 系统，包括 **SGLang**、**FastVideo**、**Megatron-LM**、**veRL** 与 **Miles**。我们观察到，跨代码库泛化大体上只需回答两个问题：**一个可热编辑沙箱应当暴露什么样的统一接口**，以及**我们如何把这些应用层钩子自动接入一个新仓库**？
 
-### 设计[#](#design)
+### 设计[#](#设计)
 
 为了支持对 AI 应用做热编辑，而不是对每条 shell 命令都强制冷重启，**RSIBox** 用一个最小的四操作协议包住一个热 GPU 进程，把第 3 节的机制抽象为安装、验证与回滚：
 
@@ -197,7 +197,7 @@ vLLM 这样的大型系统常常在活跃 GPU 流水线之外保留遗留或条�
 
 **(b) 运行时：编程智能体的循环与待命的 Toolsmith。** 沙箱起来之后（图 4a 右），任何标准编程智能体（例如 Codex 或 Claude Code）都会规划一次编辑（`① 思考`）、写出补丁（`② 编辑`），并调用 `③ install` 与 `④ check` 在几秒内拿到硬件反馈。根据结论（`⑤ 判断`），它要么保留改动（`reset`），要么撤回（`uninstall`），而有希望的收益会在**全新的、交替使用的冷进程**里异步重测（`⑥`），以确认加速从一个干净启动开始依然成立。如果编程智能体之后编辑了没有接入钩子的路径、触发了缓慢重启（`⑦`），Toolsmith 会被唤醒（`⑧`），即时补上一个新的重载钩子并验证——例如在 FastVideo 中，当编程智能体在 transformer block 内引入逐层 CUDA graph 缓存时，待命的 Toolsmith 会补一个选择性 graph 重新捕获与缓存复位钩子，对照全新冷运行验证，然后把更新后的沙箱交还给编程智能体。
 
-### 泛化到不同系统[#](#generalization-to-different-systems)
+### 泛化到不同系统[#](#泛化到不同系统)
 
 为了说明为什么逐系统适配很重要，我们把 RSIBox 应用到横跨四个不同工作负载域的六个生产系统上（在 vLLM、SGLang、veRL 与 Miles 上**无需任何上游源码改动**）：
 
@@ -212,19 +212,19 @@ vLLM 这样的大型系统常常在活跃 GPU 流水线之外保留遗留或条�
 
 下面，我们逐一介绍 RSIBox 如何处理 **FastVideo**、**Megatron-LM** 与 **veRL / Miles** 中特有的状态、进程与执行循环挑战。
 
-#### 1. FastVideo：多阶段扩散流水线与逐层 CUDA graph[#](#1-fastvideo-multi-stage-diffusion-pipelines-and-per-layer-cuda-graphs)
+#### 1. FastVideo：多阶段扩散流水线与逐层 CUDA graph[#](#1-fastvideo多阶段扩散流水线与逐层-cuda-graph)
 
 在 **FastVideo（MiniMax H3）** 中，冷启动多阶段视频与音频流水线要花 **~8.5 分钟**（即便是预热重启也要 **~68 到 72 s**），而每个生成请求都要在序列并行的 GPU 上走过几十次同步去噪迭代。所有模型阶段都锚定在 CUDA IPC 哨兵里以实现 **~5 s** 的崩溃恢复，RSIBox 的 `reset` 钩子会清除 latent 缓冲区、恢复初始噪声种子，并执行一道**多形状内存门禁**（在同一个热 worker 里跑两种不同的视频分辨率），在逐层 CUDA graph 缓存泄漏引发变长请求的显存不足错误之前把它们抓出来。
 
 在我们的优化运行中，编程智能体检查了 FastVideo 的稀疏 3D 视频 attention 后端，发现仓库里其实已经实现了一条优化过的 heads-first Blackwell Triton tile-scatter 路径，但默认被关掉了，导致每个 attention 层都退回到通用索引与转置拷贝。在 RSIBox 里，智能体热替换了一处 4 行条件，启用 heads-first Triton tiling 路径，在热 worker 上以 **~6 到 7 s** 评估了一段完整的生成视频（相比预热重启的 ~70 s、冷启动的 ~8.5 分钟，**~11x 到 ~75x** 加速），验证了逐比特一致的帧与音频，同时把端到端生成延迟降低了 **17%**。
 
-#### 2. Megatron-LM：耦合优化器快照下的有状态分布式预训练[#](#2-megatron-lm-stateful-distributed-pretraining-with-coupled-optimizer-snapshots)
+#### 2. Megatron-LM：耦合优化器快照下的有状态分布式预训练[#](#2-megatron-lm耦合优化器快照下的有状态分布式预训练)
 
 在 **Megatron-LM** 中，每个分布式训练步都会就地修改模型权重、梯度、Adam 优化器状态与数据加载器游标。如果某个 kernel 编辑在第 $t$ 步被热替换，并随后在三步上测试，第 $t+3$ 步会让模型与优化器停留在一条被修改过的轨迹上，影响下一个候选编辑。RSIBox 不去跨张量并行与序列并行的 GPU 重启训练作业（那要 **~44 到 58 s**，包含完整预热则超过 **4 分钟**），而是包裹 `train_step`，在每个探针之前把那些耦合的训练状态直接快照到 GPU 显存里，并在所有 rank 上就地恢复，耗时 **`0.3 s` 以内**，同时配合一次 **`50 ms` 的代码替换**。
 
 例如，在跨 2x GB200 GPU 优化 **Qwen3-14B** 预训练时，Codex 发现序列并行线性层的反向传播在启动异步 `all-gather` *之前*，就把高精度梯度张量同步转换到激活 dtype，而实际上只有被延后的权重梯度 GEMM 需要那次转换。把转换推迟到 `all-gather` 启动之后，就让访存受限的转换与多 GPU 通信重叠了起来。借助 RSIBox，一次三步损失等价性探针 **`0.5 s`** 就完成了（多步吞吐检查 **`~5.4 s`**，而重启需要 `~44 到 58 s`，**快 ~8x 到 >100x**），确认损失与梯度范数在 `1e-5` 内一致。
 
-#### 3. veRL 与 Miles：多 actor 的 Ray 强化学习集群[#](#3-verl-and-miles-multi-actor-ray-reinforcement-learning-clusters)
+#### 3. veRL 与 Miles：多 actor 的 Ray 强化学习集群[#](#3-verl-与-miles多-actor-的-ray-强化学习集群)
 
 **veRL** 与 **Miles** 这类分布式强化学习框架，把一个策略 trainer 与共置的 vLLM rollout 服务器耦合在一个多进程 **Ray 集群**里，重启在本地存储上要 **~224 s**（网络存储上 **~17 分钟**）。对 Ray RL 集群做热编辑会引入三个一致性陷阱：
 
@@ -234,7 +234,7 @@ vLLM 这样的大型系统常常在活跃 GPU 流水线之外保留遗留或条�
 
 RSIBox 不重启 Ray 集群，而是把每个补丁广播给所有 Ray worker，直接在每个 worker 的 Python 堆（`gc.get_objects()`）里定位活跃的 Ray actor 实例，并就地重新绑定它们的方法。在 `reset` 期间，RSIBox 恢复 trainer 的参数快照，把权重重新同步到共置的 vLLM rollout 引擎，同时在 **`~2.5 s`** 内刷掉它们的 KV cache，把 **veRL** 中一次完整的优势估计检查从 **~224 s 降到 ~9 s（本地快 ~24x，NFS 上 >100x）**。在 **Miles** 中，RSIBox 把 **`< 0.1 s` 的多 actor 代码替换**与一个带版本标记的 rollout 缓冲区配对，提交时自动排空被旧代码版本打标的轨迹。
 
-### 跨系统评估与端到端优化结果[#](#cross-system-evaluation-and-end-to-end-optimization-results)
+### 跨系统评估与端到端优化结果[#](#跨系统评估与端到端优化结果)
 
 图 4b 与下表汇总了 RSIBox 在 NVIDIA GB200 与 B200 GPU 上如何压缩全部六个系统的单次编辑评估延迟（把鼠标悬停在每一行上可查看模型与硬件细节）：
 
@@ -264,7 +264,7 @@ RSIBox 不重启 Ray 集群，而是把每个补丁广播给所有 Ray worker，
 
 ---
 
-## RSIBox：开源与下一步[#](#rsibox-open-source-and-whats-next)
+## RSIBox：开源与下一步[#](#rsibox开源与下一步)
 
 我们在 [github.com/hao-ai-lab/rsibox](https://github.com/hao-ai-lab/rsibox) 开源了 **RSIBox**，包括：
 
@@ -272,7 +272,7 @@ RSIBox 不重启 Ray 集群，而是把每个补丁广播给所有 Ray worker，
 2. **统一的沙箱运行时与安全层：** 覆盖实时代码替换、选择性 CUDA graph 重新捕获、GPU 状态快照、自动回滚与预热崩溃恢复的 `install`、`check`、`reset` 与 `uninstall` 接口。
 3. **Toolsmith 接入工作流：** 用于挖掘编辑边界、在其他 GPU 代码库上构建新 RSIBox 适配器的智能体技能与验证 harness。
 
-### 支持 NVIDIA Dynamo Snapshot[#](#supporting-nvidia-dynamo-snapshot)
+### 支持 NVIDIA Dynamo Snapshot[#](#支持-nvidia-dynamo-snapshot)
 
 让 GPU 基础设施保持热态与容错是一项更广泛的开源事业，而在 LLM 推理方面，**NVIDIA Dynamo** 已经提供了非常接近可热编辑 LLM 推理系统所需能力的基础：GPU Memory Service（`GMS`）让模型权重在重启之间常驻 GPU 显存，Dynamo Snapshot 则能对多 GPU 推理引擎做检查点并在崩溃后恢复。
 
@@ -282,7 +282,7 @@ RSIBox 原生支持 NVIDIA Dynamo，并直接构建在它之上。把 NVIDIA Dyn
 
 图 6. 在 NVIDIA B200 上四个前沿 TP4 LLM 上，构建于 NVIDIA Dynamo（Snapshot + 热 GMS）之上的 RSIBox（151.5–491.1 GiB；启用 CUDA Graphs 与 FlashInfer 自动调优）。Dynamo 把多 GPU 恢复从 8–31 分钟的冷启动压到 9.3–15.4 s；在此之上，RSIBox 以 90–99 ms 应用实时的一行代码编辑。
 
-### 下一步[#](#whats-next)
+### 下一步[#](#下一步)
 
 让现有 GPU 引擎可热编辑只是第一步。接下来我们聚焦四个方向：
 
@@ -295,11 +295,11 @@ RSIBox 原生支持 NVIDIA Dynamo，并直接构建在它之上。把 NVIDIA Dyn
 
 ---
 
-## 贡献者[#](#contributors)
+## 贡献者[#](#贡献者)
 
 [Junda Chen](https://github.com/GindaChen)、[Yi Sun](https://www.linkedin.com/in/yi-sun-mlsys)、[Yuxuan Zhang](https://yuxuandexter.github.io/)、[Yuanbo Yang](https://freemty.github.io/)、[Junda Su](https://davids048.github.io/)、[Will Lin](https://github.com/SolitaryThinker)、[Hao Zhang](https://haozhang.ai)
 
-## 引用[#](#citation)
+## 引用[#](#引用)
 
 ```
 @misc{rsibox2026,

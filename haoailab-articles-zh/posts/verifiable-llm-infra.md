@@ -26,7 +26,7 @@ translated: 2026-11-16
 
 ---
 
-## 为什么我们需要可验证服务[#](#why-we-need-verifiable-serving)
+## 为什么我们需要可验证服务[#](#为什么我们需要可验证服务)
 
 验证一个 LLM 服务引擎到底难在哪里？过去三年，[vLLM](https://github.com/vllm-project/vllm) 和 [SGLang](https://github.com/sgl-project/sglang) 这样的推理引擎已经从单节点执行器演化成了异步分布式系统，在同一个物理 GPU KV page 池之上叠加了[**分页 KV 内存**](https://arxiv.org/abs/2309.06180)、[**共享前缀缓存**](https://proceedings.neurips.cc/paper_files/paper/2024/hash/724be4472168f31ba1c9ac630f15dec8-Abstract-Conference.html)和[**分离式 prefill-decode RDMA 传输**](https://www.usenix.org/conference/osdi24/presentation/zhong-yinmin)。当一个请求超时或被中止时，它的清理工作现在要同时在 RDMA 网卡、CPU 缓存树和 GPU attention kernel 上竞争。由于 [GPUDirect RDMA](https://docs.nvidia.com/cuda/gpudirect-rdma/) 会绕过目标 CPU 直接写入 GPU 显存，生命周期不匹配往往不会让服务器崩溃，而是返回 `HTTP 200 OK`，同时悄悄把一个用户的 KV cache 混进另一个用户的响应。近期 [LMSYS](https://www.lmsys.org/blog/2026-10-26-cf-security/) 和 [Cloudflare](https://blog.cloudflare.com/kv-cache-exposure-remediation/) 的披露在生产环境中印证了这一风险，记录了跨节点 RDMA 中止竞争，以及一个被拒绝请求的 KV 交接 bug——它让数据泄露在 **155 个用户响应**中。
 
@@ -36,7 +36,7 @@ translated: 2026-11-16
 
 ---
 
-## 我们如何验证：用 `vstack` 做形式化验证[#](#how-we-verify-formal-verification-with-vstack)
+## 我们如何验证：用 `vstack` 做形式化验证[#](#我们如何验证用-vstack-做形式化验证)
 
 要把智能体驱动的形式化验证变成可靠的工作流，需要先解决两个直接挑战。第一，形式化验证最难的部分不是运行求解器，而是写出准确的**规约（Specification）**：一条软件在任何异步调度下都绝不能违反的需求。多亏了开源的 [vLLM](https://github.com/vllm-project/vllm) 和 [SGLang](https://github.com/sgl-project/sglang)，我们不必凭空发明这些需求，而是把它们直接锚定在真实的用户 issue、修复 PR 和 GPU kernel 前置条件上。
 
@@ -56,7 +56,7 @@ translated: 2026-11-16
 
 ---
 
-## 案例研究：形式化验证 Prefill-Decode 分离式服务[#](#case-study-formally-verifying-prefill-decode-disaggregated-serving)
+## 案例研究：形式化验证 Prefill-Decode 分离式服务[#](#案例研究形式化验证-prefill-decode-分离式服务)
 
 作为原型，我们把 `vstack` 用于 **Prefill-Decode 分离式服务**：一个 Prefill 节点计算提示词的 KV cache，并通过单边 RDMA 把它传给一个共享缓存前缀、运行 Decode attention kernel 的 Decode 节点，如**图 2** 所示。针对这个核心 KV page 子系统，我们定义了**四条规约**：
 
@@ -69,7 +69,7 @@ translated: 2026-11-16
 3. **`Finality`（终结性）：** 每个活跃请求和正在排空的内存 page 都必须在有限步内到达终止状态，而不是永远挂起。
 4. **`Conservation`（守恒）：** 每个物理 page 都被严格记账：一个暴露给在途 RDMA 的 page，只有在硬件停止证据到达后才回到 `FREE`，否则就永久隔离在 `QUARANTINED` 记账状态中。
 
-### 在 SGLang 和 vLLM 中发现真实的并发问题[#](#uncovering-real-concurrency-issues-in-sglang-and-vllm)
+### 在 SGLang 和 vLLM 中发现真实的并发问题[#](#在-sglang-和-vllm-中发现真实的并发问题)
 
 在 CPU 上用这四条规约检查 [SGLang](https://github.com/sgl-project/sglang) 和 [vLLM](https://github.com/vllm-project/vllm) 的生产级 Prefill-Decode 实现，发现了**三类并发问题**。我们针对其中部分 RDMA 失败路径在 NVIDIA GB200 上、控制面死锁在 CPU 上做了复现，并提交了 **6 个上游 pull request**：
 
@@ -79,7 +79,7 @@ translated: 2026-11-16
 
 **为什么本地超时会失效：** 上面最深的那些生命周期故障共享一个根本原因：**用本地 CPU 超时或错误码去猜测异步硬件 RDMA 何时完成**。使用 [`TLAPS`](https://proofs.tlapl.us/) 与 [`Z3`](https://github.com/Z3Prover/z3)，我们形式化地证明了：在无界异步延迟、且本地历史在缺少可信的停止或撤销证据时不可区分的情况下，*任何*仅靠本地的 page 回收策略，要么必须提早回收以保住 **`Isolation`**，要么必须永久持有 page 以保住 page 级 **`Finality`**，两者无法兼得。
 
-### 构建 `veriserve`：一个可验证的 LLM 服务引擎[#](#building-veriserve-a-verifiable-llm-serving-engine)
+### 构建 `veriserve`：一个可验证的 LLM 服务引擎[#](#构建-veriserve一个可验证的-llm-服务引擎)
 
 既然任何仅靠本地的超时策略都无法摆脱这一权衡，那么当前的引擎——如 SGLang 与 vLLM——只要其 RDMA 连接器、前缀缓存和 decode 调度器仍在对裸 `page_id` 整数维护各自独立的本地计数器、并猜测硬件 RDMA 何时完成，就依然是脆弱的。为了在设计上解决这个问题，我们构建了 [**`veriserve`**](https://github.com/hao-ai-lab/veriserve)：一个基于 [`mini-sglang`](https://github.com/sgl-project/mini-sglang) 与 [Mooncake](https://github.com/kvcache-ai/Mooncake) GPUDirect RDMA 的 PD 分离式可验证 LLM 服务引擎，其核心是单一的能力状态机 **`PdLedger`**——它通过带版本的票据 `(page, gen)` 追踪每个物理 page，跨越六个显式实现状态：**`FREE`**、**`PRIVATE`**、**`SHARED`**、**`DRAINING`**、**`QUARANTINED`** 与 **`DUP`**。**图 3** 展示了 RDMA 超时与取消路径上的四个状态。
 
@@ -96,7 +96,7 @@ translated: 2026-11-16
 
 ---
 
-## 评测[#](#evaluation)
+## 评测[#](#评测)
 
 我们分别在 CPU 上对 `PdLedger` 设计模型做形式化验证，以及在一个 4-GPU NVIDIA GB200 节点上用 `Qwen3-0.6B` 与 `Qwen3-32B` 做端到端 GPUDirect RDMA 服务评测——Prefill 与 Decode 各占一张 GPU，通过 Mooncake 通信：
 
@@ -107,7 +107,7 @@ translated: 2026-11-16
 
 ---
 
-## 开源与下一步[#](#open-source-and-whats-next)
+## 开源与下一步[#](#开源与下一步)
 
 我们开源了这项工作的全部三个部分：
 
@@ -119,15 +119,15 @@ translated: 2026-11-16
 
 ---
 
-## 致谢[#](#acknowledgement)
+## 致谢[#](#致谢)
 
 感谢 NVIDIA 对我们在 NVIDIA GB200 上进行开发与 GPUDirect RDMA 评测的支持。感谢 SGLang、mini-sglang、vLLM 和 Mooncake 社区构建开源分离式服务栈，并评审我们的上游 bug 报告与修复；感谢 Qwen 团队与阿里巴巴发布我们评测中使用的 Qwen3 模型与 `qwen-bailian` 轨迹。我们的验证工作流建立在开源 TLA+、TLC、Apalache、TLAPS 与 Z3 生态之上，并从 Lauren Tan 的 `pstack` 中汲取了灵感。
 
-## 贡献者[#](#contributors)
+## 贡献者[#](#贡献者)
 
 [Yuxuan Zhang](https://yuxuandexter.github.io/)、[Minshen Zhang](https://alexzms.github.io/)、[Junda Su](https://davids048.github.io/)、[Yi Sun](https://www.linkedin.com/in/yi-sun-mlsys)、[Junda Chen](https://github.com/GindaChen)、[Hao Zhang](https://haozhang.ai)
 
-## 引用[#](#citation)
+## 引用[#](#引用)
 
 ```
 @misc{vstack2026,

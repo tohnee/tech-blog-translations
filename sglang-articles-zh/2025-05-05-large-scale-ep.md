@@ -32,14 +32,14 @@ DeepSeek 是一款广受欢迎的开源大语言模型（LLM），以强劲的�
 
 ## 目录
 
-- [并行设计](#parallelism-design)
-- [预填充与解码分离](#prefill-and-decode-disaggregation)
-- [大规模专家并行](#large-scale-expert-parallelism)
-- [评估](#evaluation)
-- [工具集](#toolkits)
-- [局限与未来工作](#limitations-and-future-work)
-- [结论](#conclusion)
-- [致谢](#acknowledgment)
+- [并行设计](#并行设计)
+- [预填充与解码分离](#预填充与解码分离)
+- [大规模专家并行](#大规模专家并行)
+- [评估](#评估)
+- [工具集](#工具集)
+- [局限与未来工作](#局限与未来工作)
+- [结论](#结论)
+- [致谢](#致谢)
 
 
 ## 并行设计
@@ -70,7 +70,7 @@ DP 稠密 FFN 与 DP 注意力的集成如下图左侧所示。用户可通过�
 
 在 DeepSeek-V3 的专家混合（MoE）架构中，稀疏 FFN 需要占用大量专家权重，构成显著的内存瓶颈。为此，我们实现了**专家并行（EP）**，将专家权重分布到多个设备上。这一方案在保持高性能的同时有效扩展了内存容量，但也带来了诸如不规则的 all-to-all 通信和负载不均等挑战。
 
-上图右侧的图展示了我们基于 DeepEP 框架的 EP 实现，EP 设计与优化的更多细节见[后续章节](#large-scale-expert-parallelism)。
+上图右侧的图展示了我们基于 DeepEP 框架的 EP 实现，EP 设计与优化的更多细节见[后续章节](#大规模专家并行)。
 
 
 

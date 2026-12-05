@@ -14,19 +14,19 @@ translated: 2026-09-06
 
 ---
 
-- [分享你的研究](#SharingYourResearch)
-- [Lightning 应用回顾](#LightningAppRecap)
-- [在云上运行研究 demo](#RunningaResearchDemoontheCloud)
-- [配置云端：选择文件与资源](#ConfiguringtheCloud:ChoosingFilesandResources)
-  - [需要哪些配置？](#WhatAretheSetupRequirements)
-  - [通过 CloudCompute 选择硬件](#ChoosingHardwareviaCloudCompute)
-- [在云上训练模型](#TrainingaModelontheCloud)
-  - [一个简单的 Python 脚本组件](#ASimplePythonScriptComponent)
-  - [保存与下载文件输出](#SavingandDownloadingFileOutputs)
-  - [理解 Lightning 存储](#UnderstandingLightningStorage)
-  - [创建一个训练并保存的应用](#CreatingaTrainSaveApp)
-- [加分项：一个更完善的 PyTorch Lightning 训练应用](#Bonus:AMoreSophisticatedPyTorchLightningTrainingApp)
-- [下一篇：开发自定义组件](#Next:DevelopingCustomComponents)
+- [分享你的研究](#分享你的研究)
+- [Lightning 应用回顾](#lightning-应用回顾)
+- [在云上运行研究 demo](#在云上运行研究-demo)
+- [配置云端：选择文件与资源](#配置云端选择文件与资源)
+  - [需要哪些配置？](#需要哪些配置)
+  - [通过 CloudCompute 选择硬件](#通过-cloudcompute-选择硬件)
+- [在云上训练模型](#在云上训练模型)
+  - [一个简单的 Python 脚本组件](#一个简单的-python-脚本组件)
+  - [保存与下载文件输出](#保存与下载文件输出)
+  - [理解 Lightning 存储](#理解-lightning-存储)
+  - [创建一个训练并保存的应用](#创建一个训练并保存的应用)
+- [加分项：一个更完善的 PyTorch Lightning 训练应用](#加分项一个更完善的-pytorch-lightning-训练应用)
+- [下一篇：开发自定义组件](#下一篇开发自定义组件)
 
 ## 分享你的研究
 

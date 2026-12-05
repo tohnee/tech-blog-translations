@@ -1,28 +1,41 @@
 # MiniMax 稀宇科技 文章中文索引
 
 > minimax.io 官方技术博客 + arXiv 报告
-> 英文归档 `minimax-articles/`（20 篇），中文 `minimax-articles-zh/`（20 篇）。
-> 翻译规范：`TRANSLATION_GUIDE_AI_VENDORS.md`；arXiv 论文在 `papers/` 子目录（译文同样在 `*-zh/papers/`）。
 
-| 篇数 | 20 EN → 20 ZH |
-|---|---|
-| ✅ 📄 | 2025-06-16 | MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention | `papers/MiniMax-M1.md` |
-| ✅ 📝 | 2026-02-14 | Forge: Scalable Agent RL Framework and Algorithm | `posts/forge-scalable-agent-rl-en-1779896141.md` |
-| ✅ 📝 | 2026-12-04 | Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4 | `posts/forge-v2.md` |
-| ✅ 📝 | 2026-12-04 | MiniMax M4: The Intelligence Frontier Under Compute Constraints | `posts/m4.md` |
-| ✅ 📝 | 2026-05-27 | MiniMax Agent Team: Built for Long-Running Tasks and Continuous Evolution | `posts/minimax-agent-team-long-running-1779893953.md` |
-| ✅ 📝 | 2026-10-22 | minimax-code-mini-app-1792650729 | `posts/minimax-code-mini-app-1792650729.md` |
-| ✅ 📝 | 2026-11-26 | The H3 Family: Models, Community, and What's Next | `posts/minimax-h3-family.md` |
-| ✅ 📝 | 2026-11-10 | minimax-h3-image | `posts/minimax-h3-image.md` |
-| ✅ 📝 | 2026-07-31 | MiniMax H3: An Open Model Breaking the Boundaries Between Tasks and Modalities | `posts/minimax-h3.md` |
-| ✅ 📝 | 2025-10-27 | MiniMax M2 & Agent: Ingenious in Simplicity | `posts/minimax-m2-en-1748600000.md` |
-| ✅ 📝 | 2026-01-27 | A Deep Dive into the MiniMax-M2-her | `posts/minimax-m2-her.md` |
-| ✅ 📝 | 2025-12-23 | MiniMax M2.1: Significantly Enhanced Multi-Language Programming, Built for Real-World Complex Tasks | `posts/minimax-m21.md` |
-| ✅ 📝 | 2026-02-12 | MiniMax M2.5: Built for Real-World Productivity. | `posts/minimax-m25.md` |
-| ✅ 📝 | 2026-03-18 | MiniMax M2.7: Early Echoes of Self-Evolution | `posts/minimax-m27.md` |
-| ✅ 📝 | 2026-05-31 | MiniMax M3: Frontier Coding, 1M Context, Native Multimodality — All in One Model | `posts/minimax-m3.md` |
-| ✅ 📝 | 2026-10-20 | minimax-m31f | `posts/minimax-m31f.md` |
-| ✅ 📝 | 2026-06-09 | MaxProof: Scaling Mathematical Proof with Generative-Verifier RL and Evolutionary Search | `posts/minimax-maxproof-math-proof-evolution.md` |
-| ✅ 📝 | 2026-08-13 | MiniMax Music 3.0: Next-Generation Open-Weights, Production-Ready & Versatile Music Model | `posts/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model.md` |
-| ✅ 📝 | 2026-11-20 | Practical cryptanalysis with MiniMax's latest Internal Model | `posts/practical-cryptanalysis-with-minimaxs-latest-internal-model.md` |
-| ✅ 📝 | 2026-05-25 | Why Can't the MiniMax LLM Say 'Ma Jiaqi'? Internal Investigation of Sparse Token Forgetting | `posts/sparse-token-forgetting.md` |
+<!-- BEGIN GENERATED INDEX -->
+
+> 原文归档 **20** 份 · 中文 **20** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../minimax-articles)
+
+## 归档目录
+
+### papers
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2025-06-16 | MiniMax-M1：以闪电注意力高效扩展测试时计算 | [中文](papers/MiniMax-M1.md) · [原文归档](../minimax-articles/papers/MiniMax-M1.md) · [出处](<https://arxiv.org/abs/2506.13585>) | 译文 |
+
+### posts
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-12-04 | Forge V2.0：MiniMax M4 背后的集群规模智能体化强化学习系统与算法 | [中文](posts/forge-v2.md) · [原文归档](../minimax-articles/posts/forge-v2.md) · [出处](<https://www.minimax.io/blog/forge-v2>) | 译文 |
+| 2026-12-04 | MiniMax M4：算力约束下的智能前沿 | [中文](posts/m4.md) · [原文归档](../minimax-articles/posts/m4.md) · [出处](<https://www.minimax.io/blog/m4>) | 译文 |
+| 2026-11-26 | H3 家族：模型、社区与下一步 | [中文](posts/minimax-h3-family.md) · [原文归档](../minimax-articles/posts/minimax-h3-family.md) · [出处](<https://minimax.io/blog/minimax-h3-family>) | 译文 |
+| 2026-11-20 | 用 MiniMax 最新内部模型进行实战密码分析 | [中文](posts/practical-cryptanalysis-with-minimaxs-latest-internal-model.md) · [原文归档](../minimax-articles/posts/practical-cryptanalysis-with-minimaxs-latest-internal-model.md) · [出处](<https://minimax.io/blog/practical-cryptanalysis-with-minimaxs-latest-internal-model>) | 译文 |
+| 2026-11-10 | MiniMax H3-Image：将 4K 图像生成带入 10 秒时代 | [中文](posts/minimax-h3-image.md) · [原文归档](../minimax-articles/posts/minimax-h3-image.md) · [出处](<https://minimax.io/blog/minimax-h3-image>) | 译文 |
+| 2026-10-22 | MiniMax Code Mini App 正式发布 | [中文](posts/minimax-code-mini-app-1792650729.md) · [原文归档](../minimax-articles/posts/minimax-code-mini-app-1792650729.md) · [出处](<https://minimax.io/blog/minimax-code-mini-app-1792650729>) | 译文 |
+| 2026-10-20 | MiniMax M3.1 Flash 正式发布 | [中文](posts/minimax-m31f.md) · [原文归档](../minimax-articles/posts/minimax-m31f.md) · [出处](<https://minimax.io/blog/minimax-m31f>) | 译文 |
+| 2026-08-13 | MiniMax Music 3.0：新一代开放权重、生产可用、多用途的音乐模型 | [中文](posts/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model.md) · [原文归档](../minimax-articles/posts/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model.md) · [出处](<https://www.minimax.io/blog/minimax-music-3-0-next-generation-open-weights-production-ready-versatile-music-model>) | 译文 |
+| 2026-07-31 | MiniMax H3：打破任务与模态边界的开放模型 | [中文](posts/minimax-h3.md) · [原文归档](../minimax-articles/posts/minimax-h3.md) · [出处](<https://www.minimax.io/blog/minimax-h3>) | 译文 |
+| 2026-06-09 | MaxProof：用生成式验证器强化学习与进化搜索扩展数学证明 | [中文](posts/minimax-maxproof-math-proof-evolution.md) · [原文归档](../minimax-articles/posts/minimax-maxproof-math-proof-evolution.md) · [出处](<https://www.minimax.io/blog/minimax-maxproof-math-proof-evolution>) | 译文 |
+| 2026-05-31 | MiniMax M3：前沿编程、1M 上下文、原生多模态——集于一个模型 | [中文](posts/minimax-m3.md) · [原文归档](../minimax-articles/posts/minimax-m3.md) · [出处](<https://www.minimax.io/blog/minimax-m3>) | 译文 |
+| 2026-05-27 | MiniMax Agent Team：为长时程任务与持续进化而生 | [中文](posts/minimax-agent-team-long-running-1779893953.md) · [原文归档](../minimax-articles/posts/minimax-agent-team-long-running-1779893953.md) · [出处](<https://www.minimax.io/blog/minimax-agent-team-long-running-1779893953>) | 译文 |
+| 2026-05-25 | 为什么 MiniMax 大模型说不出「马嘉祺」？稀疏 token 遗忘的内部调查 | [中文](posts/sparse-token-forgetting.md) · [原文归档](../minimax-articles/posts/sparse-token-forgetting.md) · [出处](<https://www.minimax.io/blog/sparse-token-forgetting>) | 译文 |
+| 2026-03-18 | MiniMax M2.7：自我进化的先声 | [中文](posts/minimax-m27.md) · [原文归档](../minimax-articles/posts/minimax-m27.md) · [出处](<https://www.minimax.io/blog/minimax-m27>) | 译文 |
+| 2026-02-14 | Forge：可扩展的智能体强化学习框架与算法 | [中文](posts/forge-scalable-agent-rl-en-1779896141.md) · [原文归档](../minimax-articles/posts/forge-scalable-agent-rl-en-1779896141.md) · [出处](<https://www.minimax.io/blog/forge-scalable-agent-rl-en-1779896141>) | 译文 |
+| 2026-02-12 | MiniMax M2.5：为真实世界的生产力而生。 | [中文](posts/minimax-m25.md) · [原文归档](../minimax-articles/posts/minimax-m25.md) · [出处](<https://www.minimax.io/blog/minimax-m25>) | 译文 |
+| 2026-01-27 | MiniMax-M2-her 深度解析 | [中文](posts/minimax-m2-her.md) · [原文归档](../minimax-articles/posts/minimax-m2-her.md) · [出处](<https://www.minimax.io/blog/minimax-m2-her>) | 译文 |
+| 2025-12-23 | MiniMax M2.1：多语言编程能力显著增强，为真实世界的复杂任务而生 | [中文](posts/minimax-m21.md) · [原文归档](../minimax-articles/posts/minimax-m21.md) · [出处](<https://www.minimax.io/blog/minimax-m21>) | 译文 |
+| 2025-10-27 | MiniMax M2 与 Agent：大道至简 | [中文](posts/minimax-m2-en-1748600000.md) · [原文归档](../minimax-articles/posts/minimax-m2-en-1748600000.md) · [出处](<https://www.minimax.io/blog/minimax-m2-en-1748600000>) | 译文 |
+
+<!-- END GENERATED INDEX -->

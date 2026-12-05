@@ -18,14 +18,14 @@ NVIDIA Nemotron 团队 2026 年 10 月 15 日
 本页目录
 
 - [TL;DR](#tldr)
-- [使用 SGLang 安装与快速上手](#installation-and-quick-start-with-sglang)
-- [通过多 token 预测优化推理](#optimized-inference-with-multi-token-prediction)
-- [使用 MTP 运行 Nemotron 3.5 Super VL](#run-nemotron-35-super-vl-with-mtp)
-- [为专业化、持续在线的智能体工作流而生](#built-for-specialized-always-on-agent-workflows)
-- [示例用例](#example-use-cases)
-- [面向多模态智能体任务的精度与效率](#accuracy-and-efficiency-for-multimodal-agent-tasks)
-- [开始使用](#get-started)
-- [致谢](#acknowledgements)
+- [使用 SGLang 安装与快速上手](#使用-sglang-安装与快速上手)
+- [通过多 token 预测优化推理](#通过多-token-预测优化推理)
+- [使用 MTP 运行 Nemotron 3.5 Super VL](#使用-mtp-运行-nemotron-35-super-vl)
+- [为专业化、持续在线的智能体工作流而生](#为专业化持续在线的智能体工作流而生)
+- [示例用例](#示例用例)
+- [面向多模态智能体任务的精度与效率](#面向多模态智能体任务的精度与效率)
+- [开始使用](#开始使用)
+- [致谢](#致谢)
 
 持续在线的 AI 智能体（agent）不能只是生成文本。它们需要理解视觉信息、在长时任务中推理，并在文档、应用与视频之间可靠地使用工具。
 

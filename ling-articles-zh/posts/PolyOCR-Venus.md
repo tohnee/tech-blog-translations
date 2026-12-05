@@ -31,7 +31,7 @@ translated: 2026-10-15
   <img src="assets/benchmark-results.png" width="100%" alt="PolyOCR cross-benchmark comparison on OCRBench v2.1, CC-OCR, OmniDocBench v1.6, in-house KIE, and MDPBench">
 </p>
 
-*在 OCRBench v2.1、CC-OCR、OmniDocBench v1.6、内部 KIE 与 MDPBench 上的跨基准对比。OmniDocBench 采用 PolyOCR-9B 的版面引导流水线；MDPBench 采用 PolyOCR-2.7B。CC-OCR 不含多语言 OCR，截断的坐标轴已作标记。端到端分数与协议细节见[基准结果](#benchmark-results)。*
+*在 OCRBench v2.1、CC-OCR、OmniDocBench v1.6、内部 KIE 与 MDPBench 上的跨基准对比。OmniDocBench 采用 PolyOCR-9B 的版面引导流水线；MDPBench 采用 PolyOCR-2.7B。CC-OCR 不含多语言 OCR，截断的坐标轴已作标记。端到端分数与协议细节见[基准结果](#基准结果)。*
 
 **PolyOCR-Venus** 将文本识别、定位、文档解析、信息抽取、多语言转换以及以 OCR 为中心的推理，统一进一个遵循指令的模型家族。
 
@@ -41,14 +41,14 @@ translated: 2026-10-15
 
 ## 目录
 
-- [概览](#overview)
-- [能力](#capabilities)
-- [训练框架](#training-framework)
-- [基准结果](#benchmark-results)
-- [评估](#evaluation)
-- [引用](#citation)
-- [致谢](#acknowledgments)
-- [许可证](#license)
+- [概览](#概览)
+- [能力](#能力)
+- [训练框架](#训练框架)
+- [基准结果](#基准结果)
+- [评估](#评估)
+- [引用](#引用)
+- [致谢](#致谢)
+- [许可证](#许可证)
 
 ## 概览
 

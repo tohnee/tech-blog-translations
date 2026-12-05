@@ -23,23 +23,23 @@ torch: 1.11.0
 torchdata: 0.3.0
 ```
 
-- [数据加载？有什么大不了的？](#DataLoadingWhatstheBigDeal)
-- [准备工作](#SettingtheStage)
-- [Dataset 与 DataLoader](#DatasetDataLoader)
-  - [步骤 1：定义自定义 Dataset](#Step1:DefiningaCustomDataset)
-  - [步骤 2：实例化训练集、验证集和测试集](#Step2:InstantiatingTrainingValidationandTestsets)
-  - [步骤 3：创建 DataLoader](#Step3:CreatingDataLoaders)
-  - [步骤 4：试用 DataLoader](#Step4:TryingtheDataLoaders)
-- [使用 ImageFolder 创建数据集](#CreatingDatasetswithImageFolder)
-- [DataPipes 入门](#IntroductiontoDataPipes)
-  - [类构造器与函数式形式](#ClassConstructorsandFunctionalForms)
-  - [IterDataPipes 与 MapDataPipes](#IterDataPipesandMapDataPipes)
-- [用于图像与 CSV 数据集的 DataPipes](#DataPipesforDatasetsWithImagesandCSVs)
-  - [已知注意事项](#KnownCaveats)
-- [结论](#Conclusions)
-  - [哪个更方便？](#WhichIsMoreConvenient)
-  - [哪个性能更好？](#WhichIsMorePerformant)
-  - [该用哪个？](#WhichShouldYouUse)
+- [数据加载？有什么大不了的？](#数据加载有什么大不了的)
+- [准备工作](#准备工作)
+- [Dataset 与 DataLoader](#dataset-与-dataloader)
+  - [步骤 1：定义自定义 Dataset](#步骤-1定义自定义-dataset)
+  - [步骤 2：实例化训练集、验证集和测试集](#步骤-2实例化训练集验证集和测试集)
+  - [步骤 3：创建 DataLoader](#步骤-3创建-dataloader)
+  - [步骤 4：试用 DataLoader](#步骤-4试用-dataloader)
+- [使用 ImageFolder 创建数据集](#使用-imagefolder-创建数据集)
+- [DataPipes 入门](#datapipes-入门)
+  - [类构造器与函数式形式](#类构造器与函数式形式)
+  - [IterDataPipes 与 MapDataPipes](#iterdatapipes-与-mapdatapipes)
+- [用于图像与 CSV 数据集的 DataPipes](#用于图像与-csv-数据集的-datapipes)
+  - [已知注意事项](#已知注意事项)
+- [结论](#结论)
+  - [哪个更方便？](#哪个更方便)
+  - [哪个性能更好？](#哪个性能更好)
+  - [该用哪个？](#该用哪个)
 
 ## 数据加载？有什么大不了的？
 
@@ -506,7 +506,7 @@ test_loader = DataLoader(
     dataset=test_dp, shuffle=False, num_workers=2, worker_init_fn)
 ```
 
-（如果你对 DataLoader 中的 `worker_init_fn` 和打乱参数感到好奇，请继续关注下文的[已知注意事项](#KnownCaveats)一节。）
+（如果你对 DataLoader 中的 `worker_init_fn` 和打乱参数感到好奇，请继续关注下文的[已知注意事项](#已知注意事项)一节。）
 
 现在，和之前一样，我们可以用下面的代码试一试我们的数据加载管道：
 

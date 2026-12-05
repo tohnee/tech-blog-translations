@@ -78,7 +78,7 @@
 
 - 检测：`https://kexue.fm/archives/` 归档页翻到最新，对比 `sujianlin-articles/INDEX.md`。
 - 抓取：`fetch_sujianlin.py`；**严格串行、每请求间隔 ≥3 秒**，遇到 403 Cookie 挑战或 SSL EOF 立即停止当日抓取（已被封），次日再试。
-- 仅归档不翻译；新文按分类放入对应子目录（文件名 `文章ID-标题.md`），更新 `INDEX.md` 与 `README.md`（`build_sujianlin_index.py` / `build_sujianlin_readme.py`）。
+- 仅归档不翻译；新文按分类放入对应子目录（文件名 `文章ID-标题.md`），专题索引仍由 `build_sujianlin_readme.py` 根据转换报告更新，来源目录由统一命令生成。
 
 ### 9. SemiAnalysis（semianalysis-articles，330 篇已收，2026-09-15 建库）
 
@@ -86,7 +86,7 @@
 - 检测：`https://newsletter.semianalysis.com/api/v1/archive?sort=new&offset=<N>&limit=12` 翻页枚举，对比 `semianalysis-articles/src/_index.json` 里的 slug 集；新 slug 即新文。
 - 抓取：`crawl_semianalysis.py`（幂等可续传；单篇 API `/api/v1/posts/<slug>`）→ `convert_semianalysis.py` 转 markdown 并更新 `meta.json`。
 - **付费墙**：`audience: only_paid` 的文章 API 只给付费墙前的公开预览（SemiAnalysis 预览很长，中位 ~21KB），归档与译文均带 🔒/⚠️ 标注；`audience: everyone` 才是全文。判新时两类都收。
-- 翻译规范：`TRANSLATION_GUIDE_SEMIANALYSIS.md`；索引 `semianalysis-articles-zh/README.md`（`build_semianalysis_readme.py`）。
+- 翻译规范：`TRANSLATION_GUIDE_SEMIANALYSIS.md`；索引 `semianalysis-articles-zh/README.md`（按收尾步骤生成）。
 
 ### 10. 大模型厂商十源（2026-09-22 建库完成；Meta AI 博客 538 篇全量译毕，`TRANSLATION_GUIDE_AI_VENDORS.md` 统一规范）
 
@@ -104,7 +104,7 @@
 | Meta AI | meta-ai-articles | ai.meta.com 断连；老模板快照在 **ai.facebook.com 域**（2021-2023 `_7g40` 容器有效），2024+ 新模板 h1 锚定文本抽取；`crawl_meta_ai.py` 可续传 |
 
 - arXiv 旗舰论文：`arxiv.org/html/<id>` 转 md 归档 `<源>-articles/papers/`；参考文献整体保留英文。
-- 索引与校验：`build_ai_vendors_readme.py`（EN/ZH 对应 + 各源 README 一键生成）。
+- 索引与校验使用收尾步骤中的统一命令。
 - **每日检测（2026-09-23 起）**：`python3 detect_new.py` 已含全部 23 源（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI=CDX 未收录 slug；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
 
 
@@ -171,8 +171,8 @@
 
 ## 收尾（每次必做）
 
-1. 重新生成索引：`python3 build_master_index.py`（根 README + Google 三源 README）；SGLang/vLLM/OpenAI 等其余 README 有新文时手工追加条目。
-2. 校验：新译文与英文归档文件名一一对应、非空、无「TODO/占位」残留。
+1. 运行 `python3 build_master_index.py`，更新首页、各来源目录和 Google 合并索引。编辑说明写在生成区块外。
+2. 首次校验前安装依赖 `python3 -m pip install -r requirements-index.txt`，然后运行 `python3 build_master_index.py --check`。校验会检查目录是否最新、原文与中文文件配对、索引内的仓库链接，以及中文资料的目录和标题锚点。另行核对本批译文非空、无 TODO 或占位内容。
 3. 提交推送：
    ```bash
    git add -A && git commit -m "daily sync: <日期> 新增 N 篇归档 / M 篇翻译" && git push

@@ -17,33 +17,33 @@ translated: 2026-11-16
 
 目录
 
-* [结果一览](#results-at-a-glance)
-* [背景：FastH3 工作负载](#background-the-fasth3-workload)
-* [架构](#architecture)
-* [预计算与调度相关的值](#precompute-schedule-dependent-values)
-  + [预计算 AdaLN 调制](#precompute-adaln-modulation)
-  + [文本 refiner 只跑一次](#run-the-text-refiner-once)
-* [为 Ulysses 做按 head 分片的投影](#head-sharded-projections-for-ulysses)
-* [DiT 中的 kernel 融合](#kernel-fusion-in-the-dit)
-  + [融合的 attention 预处理](#fused-attention-preprocessing)
-  + [融合的输出合并](#fused-output-combination)
-  + [融合的调制、归一化与残差](#fused-modulation-normalization-and-residuals)
-* [批处理、流式的解码路径](#a-batched-streaming-decode-path)
-  + [把空间瓦片做成 batch，把时间单元分散到各卡](#batch-spatial-tiles-distribute-temporal-units)
-  + [融合 VAE 解码器并以 CUDA graph 重放](#fuse-the-vae-decoder-and-replay-it-as-a-cuda-graph)
-  + [GPU 仍在解码时就开始编码](#encode-while-the-gpu-is-still-decoding)
-* [时间花在哪里](#where-the-time-goes)
+* [结果一览](#结果一览)
+* [背景：FastH3 工作负载](#背景fasth3-工作负载)
+* [架构](#架构)
+* [预计算与调度相关的值](#预计算与调度相关的值)
+  + [预计算 AdaLN 调制](#预计算-adaln-调制)
+  + [文本 refiner 只跑一次](#文本-refiner-只跑一次)
+* [为 Ulysses 做按 head 分片的投影](#为-ulysses-做按-head-分片的投影)
+* [DiT 中的 kernel 融合](#dit-中的-kernel-融合)
+  + [融合的 attention 预处理](#融合的-attention-预处理)
+  + [融合的输出合并](#融合的输出合并)
+  + [融合的调制、归一化与残差](#融合的调制归一化与残差)
+* [批处理、流式的解码路径](#批处理流式的解码路径)
+  + [把空间瓦片做成 batch，把时间单元分散到各卡](#把空间瓦片做成-batch把时间单元分散到各卡)
+  + [融合 VAE 解码器并以 CUDA graph 重放](#融合-vae-解码器并以-cuda-graph-重放)
+  + [GPU 仍在解码时就开始编码](#gpu-仍在解码时就开始编码)
+* [时间花在哪里](#时间花在哪里)
 * [NVFP4](#nvfp4)
-* [用 NVIDIA Dynamo 提供服务](#serving-with-nvidia-dynamo)
-* [部署 UniServe](#deploy-uniserve)
-* [基准方法与完整结果](#benchmark-methodology-and-full-results)
-  + [基线](#baselines)
-  + [配置](#setup)
-  + [延迟](#latency)
-  + [吞吐](#throughput)
-  + [NVFP4 对比 BF16](#nvfp4-against-bf16)
-* [认识团队](#meet-the-team)
-* [致谢](#acknowledgments)
+* [用 NVIDIA Dynamo 提供服务](#用-nvidia-dynamo-提供服务)
+* [部署 UniServe](#部署-uniserve)
+* [基准方法与完整结果](#基准方法与完整结果)
+  + [基线](#基线)
+  + [配置](#配置)
+  + [延迟](#延迟)
+  + [吞吐](#吞吐)
+  + [NVFP4 对比 BF16](#nvfp4-对比-bf16)
+* [认识团队](#认识团队)
+* [致谢](#致谢)
 
 [![](https://img.shields.io/github/stars/hao-ai-lab/UniServe?style=social)](https://github.com/hao-ai-lab/UniServe)
 
@@ -65,7 +65,7 @@ FastH3 用八个去噪步把文本提示词变成一段带同步音轨的视频�
 
 因此 UniServe 优化的是整条请求路径。它削减 DiT 中稀疏 attention 周围的通信与访存流量，把 VAE 解码器批处理并融合，并在 GPU 仍在解码时就让 CPU 开始编码视频。
 
-## 结果一览[#](#results-at-a-glance)
+## 结果一览[#](#结果一览)
 
 除另有说明外，所有系统都运行 FastH3 8-Step V2 检查点，文本编码与去噪用 BF16，视频解码器投影权重用 FP16。延迟为端到端测量：从提交请求起，直到客户端收到包含视频与音频的 MP4 的最后一个字节。
 
@@ -81,9 +81,9 @@ FastH3 用八个去噪步把文本提示词变成一段带同步音轨的视频�
 
 图 3. 每个点是一个并发级别：1、2、4、8 个并发请求，八卡上还有 16。两个副本时，一次一个请求会让一个副本空闲，因此第一个点到第二个点有跳跃。
 
-**NVFP4。** FastVideo 的 NVFP4 检查点把 UniServe 的中位延迟再降低 10–15%，吞吐再提升 15–19%；[NVFP4](#nvfp4) 一节说明它量化了什么、改变了什么。[方法与完整结果](#benchmark-methodology-and-full-results)描述了工作负载与配置，并列出了每一个测量点。
+**NVFP4。** FastVideo 的 NVFP4 检查点把 UniServe 的中位延迟再降低 10–15%，吞吐再提升 15–19%；[NVFP4](#nvfp4) 一节说明它量化了什么、改变了什么。[方法与完整结果](#基准方法与完整结果)描述了工作负载与配置，并列出了每一个测量点。
 
-## 背景：FastH3 工作负载[#](#background-the-fasth3-workload)
+## 背景：FastH3 工作负载[#](#背景fasth3-工作负载)
 
 每个请求运行一个基于 Qwen3-VL 的文本编码器、一个两层文本 refiner、八次 50 层 DiT 前向，以及独立的视频与音频 VAE 解码器。DiT 在文本、视频、音频 token 拼接而成的联合序列上做 attention。
 
@@ -91,7 +91,7 @@ FastH3 用八个去噪步把文本提示词变成一段带同步音轨的视频�
 
 在 1344 × 768、24 fps 下，1K token 提示词的 10 秒片段约 74K token（视频、音频与文本）。10K token 提示词的 15 秒片段约 119K。在这样的长度下，任何额外的全序列中间张量都会带来可观的访存流量。
 
-## 架构[#](#architecture)
+## 架构[#](#架构)
 
 UniServe 把控制面、数值代码与执行资源分开。一个 Rust 服务器与引擎负责 HTTP API、准入控制、组件放置与批调度。Python GPU worker 运行模型并拥有全部执行资源：请求缓冲区、CUDA stream、传输与 CUDA graph。
 
@@ -105,19 +105,19 @@ UniServe 把控制面、数值代码与执行资源分开。一个 Rust 服务�
 
 扩散 runner 只按支持的最大形状分配一次工作区，较小的形状在该分配上的视图里运行。常量与各步 graph 常驻在 worker 自有的内存池中，因此服务一个请求既不会新分配工作区，也不会捕获新 graph。runner 为共享 scratch 内存的调用排序；worker 负责集合通信与资源生命周期。
 
-## 预计算与调度相关的值[#](#precompute-schedule-dependent-values)
+## 预计算与调度相关的值[#](#预计算与调度相关的值)
 
-### 预计算 AdaLN 调制[#](#precompute-adaln-modulation)
+### 预计算 AdaLN 调制[#](#预计算-adaln-调制)
 
 每个 DiT block 把 timestep 嵌入投影为按模态区分的 shift、scale 与 gate 向量（AdaLN 调制）。它们只依赖权重与 timestep，不依赖提示词或 latent。由于检查点固定了它的八个 timestep，UniServe 在加载时计算好所有调制向量，只保留结果。
 
 在 50 层、八个 step、视频与音频独立 timestep 下，BF16 表约 148 MiB。它所替代的投影权重在检查点中约占 **24 GiB**。UniServe 在加载时把那些权重流经预计算，随后释放它们。
 
-### 文本 refiner 只跑一次[#](#run-the-text-refiner-once)
+### 文本 refiner 只跑一次[#](#文本-refiner-只跑一次)
 
 两层文本 refiner 只依赖编码后的提示词，不依赖 timestep。UniServe 每个请求只跑它一次，并在全部八次 DiT 前向中复用其输出。
 
-## 为 Ulysses 做按 head 分片的投影[#](#head-sharded-projections-for-ulysses)
+## 为 Ulysses 做按 head 分片的投影[#](#为-ulysses-做按-head-分片的投影)
 
 标准 Ulysses 序列并行从每张 GPU 持有一段序列开始。在 FastVideo 的 Ulysses 路径中，每张 GPU 对自己本地的 token 施加完整、复制的 Q、K、V 与 gate 投影；随后的 all-to-all 从序列分片切换到 head 分片，于是 attention 在本地 head 上看到完整序列。第二次 all-to-all 在输出投影之前切回序列分片。
 
@@ -140,9 +140,9 @@ $$
 
 按 head 分片还减少了权重显存。200 个 Q/K/V/gate 矩阵在复制时每张 GPU 约占 **14.4 GiB**，四路分片后每张 GPU 占 **3.6 GiB**。总投影 FLOPs 不变：工作从本地 token × 全部 head 重新划分为全部 token × 本地 head。
 
-## DiT 中的 kernel 融合[#](#kernel-fusion-in-the-dit)
+## DiT 中的 kernel 融合[#](#dit-中的-kernel-融合)
 
-### 融合的 attention 预处理[#](#fused-attention-preprocessing)
+### 融合的 attention 预处理[#](#融合的-attention-预处理)
 
 未融合的路径把 Q/K RMSNorm、RoPE、收集有效行、填充 padding、瓦片池化与布局转置当作独立操作依次执行，每个被物化的全序列张量都多一次访存往返。
 
@@ -154,7 +154,7 @@ UniServe 的预处理 kernel 在每个被投影的块上，一趟完成学习到
 
 图 6. 单张 GPU 上的 attention 预处理。未融合路径是一个概念基线，每个操作一个 kernel。UniServe 的 kernel 只读每个被投影的块一次，并写出瓦片选择、精细 attention、粗粒度分支与输出合并所读的每一个输入。
 
-### 融合的输出合并[#](#fused-output-combination)
+### 融合的输出合并[#](#融合的输出合并)
 
 精细稀疏 attention 的输出与带门控的粗粒度输出按如下方式合并：
 
@@ -170,7 +170,7 @@ UniServe 的合并 kernel 求值这个表达式，并把每一行直接写进输
 
 图 7. 单张 GPU 上的输出合并与交换。UniServe 把每个行区间直接组合到目标 GPU 的发送缓冲区槽位，并立即启动该区间的 all-to-all；一个区间的输出投影与 MLP 在其交换落地时开始。时间线只表示顺序，不表示时长。
 
-### 融合的调制、归一化与残差[#](#fused-modulation-normalization-and-residuals)
+### 融合的调制、归一化与残差[#](#融合的调制归一化与残差)
 
 每个 block 围绕 RMSNorm 施加 AdaLN 调制，并做一次门控残差更新。示意地说，attention 输入是 `RMSNorm(x) * (1 + scale_attn) + shift_attn`。attention 之后，残差变为 `r = x + gate_attn * attention_output`，而 MLP 输入是 `r` 的调制 RMSNorm。
 
@@ -180,9 +180,9 @@ UniServe 融合这些步骤。pre-attention kernel 在归一化的同时，按 t
 
 图 8. 单个 DiT block 中的 AdaLN 调制、归一化与残差。UniServe 在归一化 kernel 内部读取每个 token 预计算好的调制行，并在同一趟里写出残差与下一阶段的输入。
 
-## 批处理、流式的解码路径[#](#a-batched-streaming-decode-path)
+## 批处理、流式的解码路径[#](#批处理流式的解码路径)
 
-### 把空间瓦片做成 batch，把时间单元分散到各卡[#](#batch-spatial-tiles-distribute-temporal-units)
+### 把空间瓦片做成 batch，把时间单元分散到各卡[#](#把空间瓦片做成-batch把时间单元分散到各卡)
 
 视频 VAE 解码器从相互重叠的空间瓦片重建每个时间单元。在 1344 × 768 下瓦片网格为 4 × 7：28 个瓦片，最小瓦片边长 256 像素、重叠 64 像素。直白的实现会遍历瓦片，每个瓦片调用一次解码器。并行化 DiT 并不会动到这个循环：在朴素基线的 trace 中，所有视频解码 kernel 仍跑在 GPU 0 上。
 
@@ -194,7 +194,7 @@ UniServe 把一个时间单元的 28 个瓦片沿 batch 维拼接，一次调用
 
 对 10 秒样本的 14 个时间单元，trace 显示 **UniServe 中只有 14 次解码器调用**，而 FastVideo 与 SGLang 是**每个瓦片各 392 次调用**。每次批处理调用把一个时间单元的主机侧启动开销摊薄。
 
-### 融合 VAE 解码器并以 CUDA graph 重放[#](#fuse-the-vae-decoder-and-replay-it-as-a-cuda-graph)
+### 融合 VAE 解码器并以 CUDA graph 重放[#](#融合-vae-解码器并以-cuda-graph-重放)
 
 批处理与 VAE 解码器内部的 kernel 融合相叠加。UniServe 的视频解码 transformer 把 Q/K 归一化与 RoPE 融合，把带缩放的 attention 残差与随后的 RMSNorm 融合，并把每个 MLP 的残差加法推迟到下一层的归一化中；最后一层把它待做的加法折叠进输出 LayerNorm。归一化读取 FP32 的残差和，因此 FP16 投影权重不会把残差流舍入到 FP16。SwiGLU 与最后的 unpatchify 步骤（把 token 变回像素）各有自己的融合 kernel。
 
@@ -202,7 +202,7 @@ worker 把批处理解码捕获成 CUDA graph，并对每个时间单元重放�
 
 视频解码在 **UniServe 的 GPU 上约 1.1 秒，在 FastVideo 中为 4.8 秒**。UniServe 在这段时间的几乎全部里让 GPU 保持忙碌；FastVideo 的 4.8 秒里有很大一部分花在等主机。
 
-### GPU 仍在解码时就开始编码[#](#encode-while-the-gpu-is-still-decoding)
+### GPU 仍在解码时就开始编码[#](#gpu-仍在解码时就开始编码)
 
 像素重建完成并不等于视频请求结束。UniServe 把每个解码出的 RGB 单元拷贝到主机内存，并独立于剩余的 GPU 解码来调度它的编码。在同一台主机上，编码器直接读取已发布的主机缓冲区，而不是再复制一份。四个 CPU 编码进程用 libx264 编码各单元，同时 GPU 继续解码。音频解码器产出 PCM，由主机编码成 AAC。muxer 追加已编码的视频包并调整时间戳、加上音轨，而不解码或重编码任何视频。
 
@@ -210,7 +210,7 @@ trace 显示这种重叠：后面的单元还在解码时编码就已开始，�
 
 vLLM-Omni 提供类似的可选项 `preencode_mp4`，在 worker 上编码每个已解码块，同时后面的块仍在解码；下面的 vLLM-Omni 基准结果使用了它。FastVideo 与 SGLang 在解码结束后才编码 MP4。
 
-## 时间花在哪里[#](#where-the-time-goes)
+## 时间花在哪里[#](#时间花在哪里)
 
 以下 trace 都在四张 GB200 GPU 上、一次一个请求、预热之后，使用同样的 10 s/1K 提示词与 seed。
 
@@ -236,7 +236,7 @@ vLLM-Omni 提供类似的可选项 `preencode_mp4`，在 worker 上编码每个�
 
 该检查点量化 150 个 DiT MLP 投影（50 层各含 gate、up、down）和 252 个视频 VAE 解码器投影（36 层各含 Q/K/V、attention 输出与三个 MLP 投影）。文本编码器与 DiT 的 attention 投影保持 BF16。UniServe 按存储形态加载打包权重——每字节两个 E2M1 值加 block scale——并用检查点中每个模块标定好的全局 scale 即时量化激活，于是无论序列如何切分，每一块行都使用同一 scale。打包值与 block scale 直接进入一个产出 BF16 输出的 block-scaled FP4 GEMM。
 
-在一个 10 s/1K 请求上，GPU 0 上的 DiT 时间从 BF16 的 10.2 秒降到 8.5 秒，视频解码器从 1.2 秒降到 0.8 秒。端到端，NVFP4 在三种硬件配置上把 UniServe 的中位延迟降低约 10–15%，吞吐提高 15–19%；见 [NVFP4 对比 BF16](#nvfp4-against-bf16)。
+在一个 10 s/1K 请求上，GPU 0 上的 DiT 时间从 BF16 的 10.2 秒降到 8.5 秒，视频解码器从 1.2 秒降到 0.8 秒。端到端，NVFP4 在三种硬件配置上把 UniServe 的中位延迟降低约 10–15%，吞吐提高 15–19%；见 [NVFP4 对比 BF16](#nvfp4-对比-bf16)。
 
 下面这些片段对比了 UniServe 的 BF16（左）与 NVFP4（右）在相同基准请求上的输出，均为 10 秒、1K token 提示词，来自八卡 RTX PRO 6000 的延迟测试。
 
@@ -256,13 +256,13 @@ vLLM-Omni 提供类似的可选项 `preencode_mp4`，在 worker 上编码每个�
 
 陶艺工作室：BF16（左）与 NVFP4（右）。
 
-## 用 NVIDIA Dynamo 提供服务[#](#serving-with-nvidia-dynamo)
+## 用 NVIDIA Dynamo 提供服务[#](#用-nvidia-dynamo-提供服务)
 
 UniServe 还可以作为 [NVIDIA Dynamo](https://github.com/ai-dynamo/dynamo) 的实验性后端运行。Dynamo 的前端提供 OpenAI 风格的 `/v1/videos` 端点，并负责服务发现与请求路由。
 
 `uniserve-dynamo-worker` 把 UniServe 的调度器嵌进一个 Dynamo worker，并通过 Dynamo 的 `/v1/videos` 端点服务 FastH3。[Dynamo 快速上手](https://github.com/hao-ai-lab/UniServe/blob/3cca4caafd7a8b3cdf841b625509b0c1c8edf6c1/docs/fast_h3/dynamo.md)展示了如何在四张 GB200 GPU 上运行它。
 
-## 部署 UniServe[#](#deploy-uniserve)
+## 部署 UniServe[#](#部署-uniserve)
 
 按其 [README](https://github.com/hao-ai-lab/uniserve#install) 安装 UniServe，然后选择一个模型和 GPU，得到部署文件与服务命令。[服务指南](https://github.com/hao-ai-lab/uniserve/blob/main/docs/minimax_h3/minimax_h3.md)涵盖了其它所有选项。
 
@@ -288,19 +288,19 @@ GPU 数
 
 随 UniServe 提供；传给 `--workers`。复制下载
 
-## 基准方法与完整结果[#](#benchmark-methodology-and-full-results)
+## 基准方法与完整结果[#](#基准方法与完整结果)
 
 本节说明我们如何测量，并列出图表背后的每一个结果。
 
-### 基线[#](#baselines)
+### 基线[#](#基线)
 
 我们把 UniServe 与两类基线比较。
 
 **朴素（Naive）。** 为了展示 UniServe 各项优化的贡献，我们从固定版本的 FastVideo 实现构建了一个朴素基线。它已包含标准优化：Ulysses SP4 去噪、TP4 文本编码、权重常驻、原生 VSA kernel、每请求一次文本 refiner 前向，以及 FP16 VAE 解码器投影。FastVideo 的可选融合、`torch.compile`、AdaLN 预计算与并行 VAE 解码被关闭。
 
-**调优（Tuned）。** FastVideo、vLLM-Omni 与 SGLang 各自运行同一检查点的快速配置：GB200 上的原生 SM100a VSA、GPU 权重常驻，以及相同的 libx264 编码设置。[配置](#setup)列出各系统的具体设置。本文其它地方提到“基线”时，指的是这三个调优系统。
+**调优（Tuned）。** FastVideo、vLLM-Omni 与 SGLang 各自运行同一检查点的快速配置：GB200 上的原生 SM100a VSA、GPU 权重常驻，以及相同的 libx264 编码设置。[配置](#配置)列出各系统的具体设置。本文其它地方提到“基线”时，指的是这三个调优系统。
 
-### 配置[#](#setup)
+### 配置[#](#配置)
 
 **硬件。**（1）单节点内 4 × GB200 GPU；（2）跨两台节点、由多节点 NVLink（MNNVL）连接的 8 × GB200 GPU；（3）单节点内 8 × RTX PRO 6000 Blackwell Server Edition GPU。
 
@@ -340,7 +340,7 @@ GPU 数
 
 **指标。** 延迟为并发 1 下的 72 个请求（六个场景 × 两种提示词长度 × 三种时长 × 两个 seed）。我们报告全部 72 个请求的 p50 / p90 / p95，以及每种形状 12 个请求的中位数。吞吐为每个并发级别 32 个请求（C = 1、2、4、8，八卡上还有 16），从第一次提交到最后一个响应按每秒有效 MP4 计数。
 
-### 延迟[#](#latency)
+### 延迟[#](#延迟)
 
 ![每种硬件配置上各形状的中位延迟](img/latency-per-shape.svg)
 
@@ -411,7 +411,7 @@ GPU 数
 
 *八张 RTX PRO 6000 GPU（*`r1s8`*）上的端到端延迟。*
 
-### 吞吐[#](#throughput)
+### 吞吐[#](#吞吐)
 
 ![每种硬件配置在各并发下的吞吐](img/throughput-concurrency.svg)
 
@@ -455,7 +455,7 @@ GPU 数
 
 *八张 RTX PRO 6000 GPU（*`r2s4`*）上负载下的吞吐与延迟。*
 
-### NVFP4 对比 BF16[#](#nvfp4-against-bf16)
+### NVFP4 对比 BF16[#](#nvfp4-对比-bf16)
 
 | 硬件 | BF16 p50（秒） | NVFP4 p50（秒） | 延迟变化 | BF16 最佳（视频/秒） | NVFP4 最佳（视频/秒） | 吞吐变化 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -465,7 +465,7 @@ GPU 数
 
 *同一布局下的 UniServe BF16 与 NVFP4。NVFP4 是独立的精度层级；见 [NVFP4](#nvfp4)。*
 
-## 认识团队[#](#meet-the-team)
+## 认识团队[#](#认识团队)
 
 **Yi Sun**
 
@@ -475,7 +475,7 @@ GPU 数
   
 **Hao Zhang**
 
-## 致谢[#](#acknowledgments)
+## 致谢[#](#致谢)
 
 FastVideo FastH3 构建于 [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 之上。感谢 MiniMax 团队发布权重与代码。
 

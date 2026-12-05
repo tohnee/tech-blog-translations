@@ -26,11 +26,11 @@ translated: 2026-11-27
 
 <AUDCAP>以安静的工作间环境音开场，伴着一颗橙子在木头上滚动的轻柔低鸣。Cheburashka 用活泼、吐字清晰的英语说话，嗓音温暖、略高。台词声音靠前且居中，在 “hyper-fast” 与 “cameras ready” 之后各有一个俏皮的短暂停顿。对话过程中人声要保持在环境音之上，没有音乐或其他背景人声。结尾处木场记板的一声脆响与最后一个动作紧密同步。<ENDAUDCAP>
 
-## NVFP4 视频与音频样本[#](#fk6-samples)
+## NVFP4 视频与音频样本[#](#nvfp4-视频与音频样本)
 
-## Base / Distill / NVFP4 QAD 对比[#](#fk6-comparison)
+## Base / Distill / NVFP4 QAD 对比[#](#base--distill--nvfp4-qad-对比)
 
-## 推理速度[#](#fk6-speed)
+## 推理速度[#](#推理速度)
 
 NVFP4 端到端 vs. Pro Base BF16
 
@@ -41,12 +41,12 @@ NVFP4 DiT 前向 vs. Distill BF16
 | 模型 | 端到端 (s) | DiT / 前向 (s) | 峰值显存占用 (GiB) |
 | --- | --- | --- | --- |
 
-## FastVideo 各组件耗时[#](#fk6-timings)
+## FastVideo 各组件耗时[#](#fastvideo-各组件耗时)
 
 | 组件 | 耗时 (s) |
 | --- | --- |
 
-## 团队[#](#fk6-team)
+## 团队[#](#团队)
 
 **贡献者：** [Kirill Kozlov](https://github.com/KozlovKY)    
 **贡献者：** [Lev Novitskiy](https://github.com/leffff)     

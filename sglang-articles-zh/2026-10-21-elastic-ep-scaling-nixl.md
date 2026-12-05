@@ -18,19 +18,19 @@ Yoray Zack —— NVIDIA 高级软件架构师、SGLang 贡献者 2026 年 10 �
 本页目录
 
 - [TL;DR](#tldr)
-- [扩容如何建立在恢复机制之上](#how-scale-up-builds-on-recovery)
-- [一个逻辑部署，三个协作层](#one-logical-deployment-three-cooperating-layers)
-- [在线 EP 组如何增长](#how-a-live-ep-group-grows)
-- [度量这次切换](#measuring-the-transition)
-- [路线图](#roadmap)
-- [扩容后的 EPLB](#eplb-after-scale-up)
-- [CUDA 图重捕获](#cuda-graph-recapture)
-- [多 rank DP 注意力分片](#multi-rank-dp-attention-shards)
-- [缩容与恢复](#scale-down-and-recovery)
-- [试用 Elastic EP 扩容](#trying-elastic-ep-scale-up)
-- [结语](#conclusion)
-- [参考文献](#references)
-- [致谢](#acknowledgments)
+- [扩容如何建立在恢复机制之上](#扩容如何建立在恢复机制之上)
+- [一个逻辑部署，三个协作层](#一个逻辑部署三个协作层)
+- [在线 EP 组如何增长](#在线-ep-组如何增长)
+- [度量这次切换](#度量这次切换)
+- [路线图](#路线图)
+- [扩容后的 EPLB](#扩容后的-eplb)
+- [CUDA 图重捕获](#cuda-图重捕获)
+- [多 rank DP 注意力分片](#多-rank-dp-注意力分片)
+- [缩容与恢复](#缩容与恢复)
+- [试用 Elastic EP 扩容](#试用-elastic-ep-扩容)
+- [结语](#结语)
+- [参考文献](#参考文献)
+- [致谢](#致谢)
 
 推理部署在变化的负载下运行，必须在维持吞吐与延迟目标的同时调整自身容量。对于大型专家混合（MoE）模型，标准做法有两种：水平扩展——增加一整套完整副本；以及垂直扩展——以更宽的专家并行拓扑重启部署。
 

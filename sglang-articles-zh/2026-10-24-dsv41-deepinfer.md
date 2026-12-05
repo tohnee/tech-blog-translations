@@ -17,14 +17,14 @@ SGLang 团队 2026 年 10 月 24 日
 
 本页目录
 
-- [集成了什么](#what-is-integrated)
-- [结果](#results)
-- [速度来自哪里](#where-the-speed-comes-from)
-- [SGLang 额外提供的能力](#what-sglang-adds)
-- [致谢](#acknowledgments)
-- [附录：基准测试设置](#appendix-benchmark-setup)
-- [预填充](#prefill)
-- [解码](#decode)
+- [集成了什么](#集成了什么)
+- [结果](#结果)
+- [速度来自哪里](#速度来自哪里)
+- [SGLang 额外提供的能力](#sglang-额外提供的能力)
+- [致谢](#致谢)
+- [附录：基准测试设置](#附录基准测试设置)
+- [预填充](#预填充)
+- [解码](#解码)
 
 **TL;DR**
 
@@ -76,7 +76,7 @@ SGLang 从支持 V4.1 的第一天起就运行着 SWA 有界重放与主机内�
 
 **实测**（实线）展示了我们对 SGLang 与 DeepInfer 的基准运行结果。**已发布**（虚线）展示了 DeepInfer 最初公布的[预填充](https://github.com/deepseek-ai/DeepInfer/blob/774ce244b87cc0eb8d4b94ab9f5de2ab22049f01/doc/images/prefill_pareto.png)与[解码](https://github.com/deepseek-ai/DeepInfer/blob/774ce244b87cc0eb8d4b94ab9f5de2ab22049f01/doc/images/decode_pareto.png)结果，数值读取自这些图。正文中的预填充对比使用实测的 DeepInfer 曲线，取每个点上其测试过的最快配置。
 
-设置见[附录](#appendix-benchmark-setup)。简版如下：
+设置见[附录](#附录基准测试设置)。简版如下：
 
 - **预填充，4x GB300。** SGLang 的预填充吞吐最高达 1.04 倍：在每 GPU 每步 4K、32K 与 64K 新 token 时领先，在 8K 与 16K 时持平。
 - **预填充，4x B300。** 预填充吞吐最高达 1.04 倍：在 4K、8K 与 32K 时领先，在 16K 与 64K 时持平。

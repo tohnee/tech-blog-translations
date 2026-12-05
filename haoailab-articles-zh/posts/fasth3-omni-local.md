@@ -33,7 +33,7 @@ translated: 2026-11-16
 * **七周提速 4.6 倍。** Spark 上的文生视频从首次本地发布时的 243 秒降到今天的 52.6 秒。FastH3 Omni 跑在同一套栈上，因此这些收益一并继承。
 * **参考素材才是真正的成本。** 一张参考照片会让请求比同机文生视频慢 3.3–4.4 倍。我们会解释原因，以及如何换回其中一部分速度。
 
-## 同一个请求，每台机器[#](#same-request-every-machine)
+## 同一个请求，每台机器[#](#同一个请求每台机器)
 
 选一种参考素材组合，然后按 **一起播放（Play together）**。每个面板使用相同的提示词、参考素材和随机种子；不同硬件的输出会有差异，因此请比较质量而非像素。
 
@@ -367,7 +367,7 @@ JavaScript 已禁用：所有示例均直接展示。
 
 832×480 · 24 FPS · 立体声 · seed 0。Spark 的时间为三个种子的均值；Mac 的时间为单次运行。
 
-## 端到端延迟[#](#end-to-end-latency)
+## 端到端延迟[#](#端到端延迟)
 
 每根柱子都是完整请求——从提示词与参考素材，到带音频的成品 MP4。
 
@@ -409,7 +409,7 @@ M5 Max 数字为单次运行；RTX 3090 数字不含每个请求约 7 分钟的�
 * **解码器的重要性已经不大了。** 8 层解码器在 Spark 上只省几个百分点，因为 [NVFP4 解码器](/blogs/fasth3-v21/#nvfp4-vae-decoders) 只需几秒，瓶颈在 transformer。
 * **每一类本地机器都能跑。** RTX 5090 是最快的单卡，约一分钟；RTX 3090 与 Apple M5 Max 都落在 15–20 分钟区间。
 
-## 从文生视频到参考生成[#](#from-text-to-video-to-references)
+## 从文生视频到参考生成[#](#从文生视频到参考生成)
 
 本地硬件上的文生视频已经很快了。在 FastH3 首次落地的 Spark 上，同样是 5 秒 480p 片段，**单台 Spark 快 4.6 倍，两台快 6.8 倍**（8 层解码器；首次发布是冷启动测量），这还不算发布时我们相对公开 vLLM-Omni 配方测到的 [8.4 倍](/blogs/fasth3-local/)：
 
@@ -479,7 +479,7 @@ RTX 5090带参考素材时多花 4.4 倍时间
 
 [![](media/posters/m5max-36l-image-480p-match.jpg)](https://github.com/hao-ai-lab/hao-ai-lab.github.io/releases/download/website-demo-media-v2/fasth3-omni-local--media--outputs--m5max-36l-image-480p-match.mp4)
 
-## 各机器上的运行方式[#](#how-it-runs-on-each-machine)
+## 各机器上的运行方式[#](#各机器上的运行方式)
 
 FastH3 Omni 把一个约 350 亿参数的 transformer 与一个约 320 亿参数的 Qwen3-VL 文本编码器搭配在一起，BF16 下远超 100 GB。每台机器以不同方式把它装进去。
 
@@ -491,7 +491,7 @@ FastH3 Omni 把一个约 350 亿参数的 transformer 与一个约 320 亿参数
 
 可从 [Spark 指南](https://haoailab.com/FastVideo/getting_started/installation/spark/) 或 [Spark 双机指南](https://haoailab.com/FastVideo/getting_started/installation/spark_pair/) 开始。
 
-### RTX GPU[#](#rtx-gpus)
+### RTX GPU[#](#rtx-gpu)
 
 **RTX 5090** 把 NVFP4 transformer 放在它的 32 GB 显存里。一张预计算的 155 MB 表替代了 26 GB 的 timestep 投影权重，把 transformer 从 44.5 GB 缩到 18.5 GB；文本编码器只在编码提示词时加载。
 
@@ -508,13 +508,13 @@ FastH3 Omni 通过 FastVideo 的 [MLX 运行时](https://github.com/hao-ai-lab/F
 
 M5 Max 的峰值内存在全部五种负载下都保持在 27 到 31 GB 之间。
 
-## 量化感知蒸馏[#](#quantization-aware-distillation)
+## 量化感知蒸馏[#](#量化感知蒸馏)
 
 把蒸馏好的八步模型在训练后直接舍入到 4 bit，会损失质量。**量化感知蒸馏（QAD）** 则相反：让 NVFP4 学生模型对着全精度教师训练，从第一步起就启用 FP4 数值，从而让权重学会吸收舍入误差。稀疏注意力门控与归一化层保持冻结，因为重新训练它们会改变被选中的瓦片。
 
 FastH3 Omni 的本地权重 [`FastVideo/FastH3-Omni-NVFP4-QAD`](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD) 把 [FastH3-QAD-v2 配方](/blogs/fasth3-v21/) 扩展到 4-bit 注意力。共享的训练配方见 [FastVideo #1989](https://github.com/hao-ai-lab/FastVideo/pull/1989)。
 
-## 上手试用[#](#try-it)
+## 上手试用[#](#上手试用)
 
 | 机器 | 权重与配方 |
 | --- | --- |
@@ -526,9 +526,9 @@ FastH3 Omni 的本地权重 [`FastVideo/FastH3-Omni-NVFP4-QAD`](https://huggingf
 
 从 [FastVideo cookbook](https://haoailab.com/FastVideo/cookbook/) 与 [FastH3 Omni 配方生成器](https://haoailab.com/FastVideo/cookbook/minimax-h3/fasth3-omniref/) 开始。
 
-更喜欢可视化工作流？本地社区一直在用我们的 [ComfyUI 版本](https://huggingface.co/FastVideo/FastH3-Omni-Comfy) 做出[很棒的成果](#from-the-community)，提供 [NVFP4 QAD](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy) 与 [FP8](https://huggingface.co/FastVideo/FastH3-Omni-FP8-Comfy) 两种格式。
+更喜欢可视化工作流？本地社区一直在用我们的 [ComfyUI 版本](https://huggingface.co/FastVideo/FastH3-Omni-Comfy) 做出[很棒的成果](#来自社区)，提供 [NVFP4 QAD](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD-Comfy) 与 [FP8](https://huggingface.co/FastVideo/FastH3-Omni-FP8-Comfy) 两种格式。
 
-## 来自社区[#](#from-the-community)
+## 来自社区[#](#来自社区)
 
 发布后一天之内，就有人在用自己的 GPU 跑 FastH3 Omni 了：
 
@@ -588,17 +588,17 @@ FastH3 Omni 的本地权重 [`FastVideo/FastH3-Omni-NVFP4-QAD`](https://huggingf
 
 社区自测数据，各自基于不同的配置与设置。可继续滚动查看更多；点击帖子可打开。
 
-## 下一步[#](#whats-next)
+## 下一步[#](#下一步)
 
 我们会继续推进 FastH3 Omni 在 Apple Silicon 上能做到的事，持续提升每台机器上的质量与速度，并发布更小的模型，以适配更广泛的消费级硬件。
 
-## 局限[#](#limitations)
+## 局限[#](#局限)
 
 * NVFP4、FP8 与 INT6 是不同数值变体，因此相同随机种子下，输出与 BF16 版本、以及彼此之间都会有差异。
 * M5 Max 数字为单次运行，RTX 3090 数字不含模型加载，双 Spark 运行使用了较早的 QAD 检查点。
 * `--reference-max-pixels match` 是用参考细节换速度。
 
-## 致谢[#](#acknowledgements)
+## 致谢[#](#致谢)
 
 FastH3 构建于 [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 之上。感谢 MiniMax 团队发布其权重与代码。
 
@@ -608,7 +608,7 @@ FastH3 构建于 [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 之�
 
 最后，感谢社区成员 [@posi\_posi8](https://x.com/posi_posi8)，他自愿提供了一台 Apple M5 Max 为本文基准测试 FastH3 Omni。
 
-## FastVideo 团队[#](#fastvideo-team)
+## FastVideo 团队[#](#fastvideo-团队)
 
 **贡献者：** [Aryan Kumar](https://github.com/aryan5v)
 

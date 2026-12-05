@@ -30,7 +30,7 @@ Flex 构建于 MiniMax H3——与我们 [FastH3](/blogs/fasth3-local/) 系列�
 * **2K。** 任何 H3 系列视频都可以在 2560x1440 下重新生成。
 * **开源。** [NVFP4 QAD 权重](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-QAD)（[FP4 注意力版](https://huggingface.co/FastVideo/Pika-H3-Flex-NVFP4-FP4Attn-QAD)）、推理代码与完整训练配方。
 
-## Pika H3 Flex 能做什么[#](#what-pika-h3-flex-does)
+## Pika H3 Flex 能做什么[#](#pika-h3-flex-能做什么)
 
 Flex 是 Pika 对 MiniMax H3 做后训练得到的模型，带两个 adapter：一个用于文本与关键帧任务，一个用于参考条件生成。它以六步采样，不使用 CFG，并使用稠密注意力。
 
@@ -40,7 +40,7 @@ Flex 是 Pika 对 MiniMax H3 做后训练得到的模型，带两个 adapter：�
 | I2VA / L2VA / FL2VA | 首帧、尾帧，或两者 | `fl2va` |
 | Ref2VA | 最多 9 张图片、3 段视频与 3 段音频 | `ref2va` |
 
-## 相同提示词，四种方式[#](#same-prompt-four-ways)
+## 相同提示词，四种方式[#](#相同提示词四种方式)
 
 每个场景都在单台 GB200 上以四种方式从相同提示词与随机种子生成：Pika 官方代码、FastVideo 的 BF16 版本，以及两个 NVFP4 QAD 模型。四个片段同步播放，每个格子显示其端到端耗时。
 
@@ -132,7 +132,7 @@ Flex 是 Pika 对 MiniMax H3 做后训练得到的模型，带两个 adapter：�
 
 相同提示词、随机种子与分辨率（768p、5 秒），单台 GB200；时间为端到端耗时。
 
-## BF16 下也更快[#](#faster-at-bf16)
+## BF16 下也更快[#](#bf16-下也更快)
 
 在单台 GB200 上，官方代码为一个 5 秒 768p 片段花 20 秒做六次 DiT 前向，然后用 fp32 VAE **解码 38 秒**。FastVideo 用相同的权重把两者都压了下来：
 
@@ -217,7 +217,7 @@ W_merged = (W.float() + (alpha / rank) * B.float() @ A.float()).to(torch.bfloat1
 
 **更低的损失并不总是更好的模型。** 每次评估还会采样完整片段，并按随机种子噪声设定的界限检查首帧与尾帧保真度、音频与运动。有一次运行分数持续改善，但尾帧在漂移；守卫机制把它拦下，降低学习率后解决了问题。
 
-## FP4 注意力[#](#fp4-attention)
+## FP4 注意力[#](#fp4-注意力)
 
 长片段受注意力限制，因此第二个变体还量化 query 与 key，交给 FlashAttention-4 的 NVFP4 kernel。如果做得粗糙，这会损失 QAD 得分的 13–17%。三个选择把大部分找回来：
 
@@ -275,7 +275,7 @@ FastVideo 现在可以运行 NVIDIA 的 [Open-H3-Regenerate-2K](https://huggingf
 
 拖动滑块对比。来自 NVFP4 QAD 模型的五个 768p 草稿，各自在单台 GB200 上用 Open-H3-Regenerate-2K 与 NVFP4 VAE 解码器重生成到 2560×1440。图上时间为每个片段的端到端耗时。
 
-## 上手试用[#](#try-it)
+## 上手试用[#](#上手试用)
 
 运行 Flex 最简便的方式是 [FastVideo cookbook](https://haoailab.com/FastVideo/cookbook/minimax-h3/models/pika-h3-flex-t2va/)：选一个任务、分辨率、时长与权重（BF16、NVFP4 QAD，或带 FP4 注意力的 NVFP4 QAD），复制一条可直接运行的命令。也可以直接运行：
 
@@ -293,7 +293,7 @@ python examples/inference/basic/basic_pika_h3_flex.py --weights nvfp4-qad \
 
 NVFP4 模型需要 Blackwell GPU。完整训练配方——从 adapter 合并、校准，到 QAD 与导出——见[训练指南](https://github.com/hao-ai-lab/FastVideo/blob/main/docs/training/pika_h3_flex_qad.md)。
 
-## 致谢[#](#acknowledgements)
+## 致谢[#](#致谢)
 
 Pika H3 Flex 由 [Pika](https://pika.art/) 构建。感谢 Pika 团队开源 Flex、其 adapter 与推理代码。FastH3 与 Flex 都构建于 [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3)，感谢 MiniMax 团队发布其权重与代码。
 
@@ -301,7 +301,7 @@ Pika H3 Flex 由 [Pika](https://pika.art/) 构建。感谢 Pika 团队开源 Fle
 
 感谢上游的 serving、kernel 与开源社区——正是它们的实现让这些实验成为可能；也感谢 [vLLM 项目](https://vllm.ai/)、[NVIDIA](https://www.nvidia.com/en-us/) 与 [MBZUAI](https://mbzuai.ac.ae/) 对 FastVideo 的支持。
 
-## FastVideo 团队[#](#fastvideo-team)
+## FastVideo 团队[#](#fastvideo-团队)
 
 **贡献者：** [Aryan Kumar](https://github.com/aryan5v)
 

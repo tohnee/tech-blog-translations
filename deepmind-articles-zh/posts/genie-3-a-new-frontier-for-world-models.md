@@ -36,11 +36,11 @@ Genie 3 可以在更长的时间范围内生成连贯且可交互的世界
 
 ![ 您的浏览器不支持 video 标签。](/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg)
 
-- [能力](#capabilities)
-- [具身智能体研究](#embodied-agent-research)
-- [局限](#limitations)
-- [责任](#responsibility)
-- [下一步](#next-steps)
+- [能力](#genie-3-的能力包括)
+- [具身智能体研究](#为具身智能体研究注入动力)
+- [局限](#局限)
+- [责任](#责任)
+- [下一步](#下一步)
 
 ## Genie 3 的能力包括：
 

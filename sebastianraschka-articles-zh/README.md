@@ -4,356 +4,371 @@
 > 英文原文存档见 [sebastianraschka-articles/](../sebastianraschka-articles/)；翻译规范见 [TRANSLATION_GUIDE.md](../TRANSLATION_GUIDE.md)。
 > 每篇头部含英文原标题与原文链接；代码块、图片链接、公式原样保留。
 
-## LLM 架构图解（31 篇）
+Ahead of AI 专栏译文按发布年份存放。
 
-- [Artificial Analysis 智能指数（Intelligence Index）](llm-architecture-gallery/aa-intelligence-index.md)
-- [LLM 架构画廊 - 激活参数百分比](llm-architecture-gallery/active-parameter-ratio.md)
-- [逐层注意力预算](llm-architecture-gallery/attention-budgeting.md)
-- [LLM 架构画廊 - 注意力机制分布](llm-architecture-gallery/attention-mechanism-distribution.md)
-- [注意力残差（AttnRes）](llm-architecture-gallery/attention-residuals.md)
-- [LLM 架构画廊更新日志](llm-architecture-gallery/changelog.md)
-- [压缩卷积注意力](llm-architecture-gallery/compressed-convolutional-attention.md)
-- [CSA 与 HCA](llm-architecture-gallery/csa-hca.md)
-- [DeepSeek 稀疏注意力（DSA）](llm-architecture-gallery/deepseek-sparse-attention.md)
-- [门控注意力（Gated Attention）](llm-architecture-gallery/gated-attention.md)
-- [门控残差（GR）](llm-architecture-gallery/gated-residuals.md)
-- [分组查询注意力（GQA）](llm-architecture-gallery/gqa.md)
-- [混合注意力](llm-architecture-gallery/hybrid-attention.md)
-- [IndexShare](llm-architecture-gallery/indexshare.md)
-- [每 token KV 缓存（bf16）](llm-architecture-gallery/kv-cache-calculations.md)
-- [跨层 KV 共享](llm-architecture-gallery/kv-sharing.md)
-- [潜在 MoE](llm-architecture-gallery/latent-moe.md)
-- [循环 Transformer（Looped Transformer）](llm-architecture-gallery/looped-depth-sharing.md)
-- [LLM 内存计算器](llm-architecture-gallery/memory-calculator.md)
-- [多头注意力（MHA）](llm-architecture-gallery/mha.md)
-- [流形约束超连接](llm-architecture-gallery/mhc.md)
-- [多头潜在注意力（MLA）](llm-architecture-gallery/mla.md)
-- [专家混合（MoE）](llm-architecture-gallery/moe.md)
-- [多 token 预测（MTP）](llm-architecture-gallery/mtp.md)
-- [无位置嵌入（NoPE）](llm-architecture-gallery/nope.md)
-- [逐层嵌入（PLE）](llm-architecture-gallery/per-layer-embeddings.md)
-- [PolyNorm](llm-architecture-gallery/polynorm.md)
-- [QK-Norm](llm-architecture-gallery/qk-norm.md)
-- [Qwen 稀疏注意力](llm-architecture-gallery/qwen-sparse-attention.md)
-- [短卷积（ShortConv）](llm-architecture-gallery/shortconv.md)
-- [滑动窗口注意力（SWA）](llm-architecture-gallery/swa.md)
+<!-- BEGIN GENERATED INDEX -->
 
-## Ahead of AI 专栏（Magazine，1 篇）
+> 原文归档 **334** 份 · 中文 **333** 份 · 待译 **1** 份 · [原文目录](../sebastianraschka-articles)
 
-Substack 专栏译文，按发布年份存放；后续更新继续追加。
+## 归档目录
 
-- [GPT-6 Astra、循环 Transformer 与隐藏推理](magazine/2026/gpt-6-astra-looped-transformers-and.md)
+### articles
 
-## 博客文章（83 篇）
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | Python 中的单元测试 | [中文](articles/2013_python_unittest.md) · [原文归档](../sebastianraschka-articles/articles/2013_python_unittest.md) · [出处](<https://sebastianraschka.com/Articles/2013_python_unittest.html>) | 译文 |
+| — | SQLite 数据库 | [中文](articles/2013_sqlite_database.md) · [原文归档](../sebastianraschka-articles/articles/2013_sqlite_database.md) · [出处](<https://sebastianraschka.com/Articles/2013_sqlite_database.html>) | 译文 |
+| — | 特征缩放与归一化 | [中文](articles/2014_about_feature_scaling.md) · [原文归档](../sebastianraschka-articles/articles/2014_about_feature_scaling.md) · [出处](<https://sebastianraschka.com/Articles/2014_about_feature_scaling.html>) | 译文 |
+| — | 使用 AutoDock 进行分子对接 | [中文](articles/2014_autodock_energycomps.md) · [原文归档](../sebastianraschka-articles/articles/2014_autodock_energycomps.md) · [出处](<https://sebastianraschka.com/Articles/2014_autodock_energycomps.html>) | 译文 |
+| — | 深入 Python 底层 | [中文](articles/2014_deep_python.md) · [原文归档](../sebastianraschka-articles/articles/2014_deep_python.md) · [出处](<https://sebastianraschka.com/Articles/2014_deep_python.html>) | 译文 |
+| — | 用 Dixon Q 检验检测离群值 | [中文](articles/2014_dixon_test.md) · [原文归档](../sebastianraschka-articles/articles/2014_dixon_test.md) · [出处](<https://sebastianraschka.com/Articles/2014_dixon_test.html>) | 译文 |
+| — | 加权多数投票分类器 | [中文](articles/2014_ensemble_classifier.md) · [原文归档](../sebastianraschka-articles/articles/2014_ensemble_classifier.md) · [出处](<https://sebastianraschka.com/Articles/2014_ensemble_classifier.html>) | 译文 |
+| — | 在 macOS 上安装 Python 科学计算包 | [中文](articles/2014_install_python_sci_pkgs.md) · [原文归档](../sebastianraschka-articles/articles/2014_install_python_sci_pkgs.md) · [出处](<https://sebastianraschka.com/Articles/2014_install_python_sci_pkgs.html>) | 译文 |
+| — | 监督机器学习基础 | [中文](articles/2014_intro_supervised_learning.md) · [原文归档](../sebastianraschka-articles/articles/2014_intro_supervised_learning.md) · [出处](<https://sebastianraschka.com/Articles/2014_intro_supervised_learning.html>) | 译文 |
+| — | IPython Notebook 目录与内部链接 | [中文](articles/2014_ipython_internal_links.md) · [原文归档](../sebastianraschka-articles/articles/2014_ipython_internal_links.md) · [出处](<https://sebastianraschka.com/Articles/2014_ipython_internal_links.html>) | 译文 |
+| — | Python 中的核密度估计（KDE） | [中文](articles/2014_kernel_density_est.md) · [原文归档](../sebastianraschka-articles/articles/2014_kernel_density_est.md) · [出处](<https://sebastianraschka.com/Articles/2014_kernel_density_est.html>) | 译文 |
+| — | RBF 核 PCA 与核技巧 | [中文](articles/2014_kernel_pca.md) · [原文归档](../sebastianraschka-articles/articles/2014_kernel_pca.md) · [出处](<https://sebastianraschka.com/Articles/2014_kernel_pca.html>) | 译文 |
+| — | Markdown 转 HTML 的 5 个步骤 | [中文](articles/2014_markdown_syntax_color.md) · [原文归档](../sebastianraschka-articles/articles/2014_markdown_syntax_color.md) · [出处](<https://sebastianraschka.com/Articles/2014_markdown_syntax_color.html>) | 译文 |
+| — | 数值矩阵操作 | [中文](articles/2014_matrix_cheatsheet.md) · [原文归档](../sebastianraschka-articles/articles/2014_matrix_cheatsheet.md) · [出处](<https://sebastianraschka.com/Articles/2014_matrix_cheatsheet.html>) | 译文 |
+| — | Python 多进程入门 | [中文](articles/2014_multiprocessing.md) · [原文归档](../sebastianraschka-articles/articles/2014_multiprocessing.md) · [出处](<https://sebastianraschka.com/Articles/2014_multiprocessing.html>) | 译文 |
+| — | 朴素贝叶斯与文本分类 | [中文](articles/2014_naive_bayes_1.md) · [原文归档](../sebastianraschka-articles/articles/2014_naive_bayes_1.md) · [出处](<https://sebastianraschka.com/Articles/2014_naive_bayes_1.html>) | 译文 |
+| — | OpenEye 子结构叠合 | [中文](articles/2014_openeye_alignments_overlays.md) · [原文归档](../sebastianraschka-articles/articles/2014_openeye_alignments_overlays.md) · [出处](<https://sebastianraschka.com/Articles/2014_openeye_alignments_overlays.html>) | 译文 |
+| — | 从零实现主成分分析（PCA） | [中文](articles/2014_pca_step_by_step.md) · [原文归档](../sebastianraschka-articles/articles/2014_pca_step_by_step.md) · [出处](<https://sebastianraschka.com/Articles/2014_pca_step_by_step.html>) | 译文 |
+| — | Python 2 与 Python 3 的关键差异 | [中文](articles/2014_python_2_3_key_diff.md) · [原文归档](../sebastianraschka-articles/articles/2014_python_2_3_key_diff.md) · [出处](<https://sebastianraschka.com/Articles/2014_python_2_3_key_diff.html>) | 译文 |
+| — | 线性判别分析 | [中文](articles/2014_python_lda.md) · [原文归档](../sebastianraschka-articles/articles/2014_python_lda.md) · [出处](<https://sebastianraschka.com/Articles/2014_python_lda.html>) | 译文 |
+| — | Python LEGB 规则与作用域解析 | [中文](articles/2014_python_scope_and_namespaces.md) · [原文归档](../sebastianraschka-articles/articles/2014_python_scope_and_namespaces.md) · [出处](<https://sebastianraschka.com/Articles/2014_python_scope_and_namespaces.html>) | 译文 |
+| — | 数据处理入门 | [中文](articles/2014_scikit_dataprocessing.md) · [原文归档](../sebastianraschka-articles/articles/2014_scikit_dataprocessing.md) · [出处](<https://sebastianraschka.com/Articles/2014_scikit_dataprocessing.html>) | 译文 |
+| — | Python SQLite 全面指南 | [中文](articles/2014_sqlite_in_python_tutorial.md) · [原文归档](../sebastianraschka-articles/articles/2014_sqlite_in_python_tutorial.md) · [出处](<https://sebastianraschka.com/Articles/2014_sqlite_in_python_tutorial.html>) | 译文 |
+| — | Twitter 时间线词云 | [中文](articles/2014_twitter_wordcloud.md) · [原文归档](../sebastianraschka-articles/articles/2014_twitter_wordcloud.md) · [出处](<https://sebastianraschka.com/Articles/2014_twitter_wordcloud.html>) | 译文 |
+| — | 主成分分析（PCA） | [中文](articles/2015_pca_in_3_steps.md) · [原文归档](../sebastianraschka-articles/articles/2015_pca_in_3_steps.md) · [出处](<https://sebastianraschka.com/Articles/2015_pca_in_3_steps.html>) | 译文 |
+| — | 神经网络与梯度下降 | [中文](articles/2015_singlelayer_neurons.md) · [原文归档](../sebastianraschka-articles/articles/2015_singlelayer_neurons.md) · [出处](<https://sebastianraschka.com/Articles/2015_singlelayer_neurons.html>) | 译文 |
+| — | 在 R 中创建热图 | [中文](articles/heatmaps_in_r.md) · [原文归档](../sebastianraschka-articles/articles/heatmaps_in_r.md) · [出处](<https://sebastianraschka.com/Articles/heatmaps_in_r.html>) | 译文 |
 
-### 2014（1 篇）
+### blog
 
-- [MusicMood](blog/2014/musicmood.md)
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | MusicMood | [中文](blog/2014/musicmood.md) · [原文归档](../sebastianraschka-articles/blog/2014/musicmood.md) · [出处](<https://sebastianraschka.com/blog/2014/musicmood.html>) | 译文 |
+| — | Python、机器学习与语言之战 | [中文](blog/2015/why-python.md) · [原文归档](../sebastianraschka-articles/blog/2015/why-python.md) · [出处](<https://sebastianraschka.com/blog/2015/why-python.html>) | 译文 |
+| — | 《Python Machine Learning》写作记 | [中文](blog/2015/writing-pymle.md) · [原文归档](../sebastianraschka-articles/blog/2015/writing-pymle.md) · [出处](<https://sebastianraschka.com/blog/2015/writing-pymle.html>) | 译文 |
+| — | 机器学习模型评估：第一部分 | [中文](blog/2016/model-evaluation-selection-part1.md) · [原文归档](../sebastianraschka-articles/blog/2016/model-evaluation-selection-part1.md) · [出处](<https://sebastianraschka.com/blog/2016/model-evaluation-selection-part1.html>) | 译文 |
+| — | 机器学习模型评估：第 2 部分 | [中文](blog/2016/model-evaluation-selection-part2.md) · [原文归档](../sebastianraschka-articles/blog/2016/model-evaluation-selection-part2.md) · [出处](<https://sebastianraschka.com/blog/2016/model-evaluation-selection-part2.html>) | 译文 |
+| — | 机器学习模型评估：第三部分 | [中文](blog/2016/model-evaluation-selection-part3.md) · [原文归档](../sebastianraschka-articles/blog/2016/model-evaluation-selection-part3.md) · [出处](<https://sebastianraschka.com/blog/2016/model-evaluation-selection-part3.html>) | 译文 |
+| — | 机器学习模型评估：第 4 部分 | [中文](blog/2018/model-evaluation-selection-part4.md) · [原文归档](../sebastianraschka-articles/blog/2018/model-evaluation-selection-part4.md) · [出处](<https://sebastianraschka.com/blog/2018/model-evaluation-selection-part4.html>) | 译文 |
+| — | 面向人脸图像的半对抗网络 | [中文](blog/2018/semi-adversarial-nets-1.md) · [原文归档](../sebastianraschka-articles/blog/2018/semi-adversarial-nets-1.md) · [出处](<https://sebastianraschka.com/blog/2018/semi-adversarial-nets-1.html>) | 译文 |
+| — | UW-Madison 学生项目展示 | [中文](blog/2019/student-gallery-1.md) · [原文归档](../sebastianraschka-articles/blog/2019/student-gallery-1.md) · [出处](<https://sebastianraschka.com/blog/2019/student-gallery-1.html>) | 译文 |
+| — | 第三版有什么新内容 | [中文](blog/2019/whats-new-in-the-3rd-edition.md) · [原文归档](../sebastianraschka-articles/blog/2019/whats-new-in-the-3rd-edition.md) · [出处](<https://sebastianraschka.com/blog/2019/whats-new-in-the-3rd-edition.html>) | 译文 |
+| — | 《Architects of Intelligence》书评 | [中文](blog/2020/book-review-1-architects-of-intelligence.md) · [原文归档](../sebastianraschka-articles/blog/2020/book-review-1-architects-of-intelligence.md) · [出处](<https://sebastianraschka.com/blog/2020/book-review-1-architects-of-intelligence.html>) | 译文 |
+| — | 可解释机器学习 | [中文](blog/2020/interpretable-ml-1.md) · [原文归档](../sebastianraschka-articles/blog/2020/interpretable-ml-1.md) · [出处](<https://sebastianraschka.com/blog/2020/interpretable-ml-1.html>) | 译文 |
+| — | 机器学习与深度学习导论 | [中文](blog/2020/intro-to-dl-ch01.md) · [原文归档](../sebastianraschka-articles/blog/2020/intro-to-dl-ch01.md) · [出处](<https://sebastianraschka.com/blog/2020/intro-to-dl-ch01.html>) | 译文 |
+| — | NumPy 与 Matplotlib 入门 | [中文](blog/2020/numpy-intro.md) · [原文归档](../sebastianraschka-articles/blog/2020/numpy-intro.md) · [出处](<https://sebastianraschka.com/blog/2020/numpy-intro.html>) | 译文 |
+| — | 深度学习导论 | [中文](blog/2021/dl-course.md) · [原文归档](../sebastianraschka-articles/blog/2021/dl-course.md) · [出处](<https://sebastianraschka.com/blog/2021/dl-course.html>) | 译文 |
+| — | 机器学习视频课程 | [中文](blog/2021/ml-course.md) · [原文归档](../sebastianraschka-articles/blog/2021/ml-course.md) · [出处](<https://sebastianraschka.com/blog/2021/ml-course.html>) | 译文 |
+| — | 机器学习与深度学习数据集 | [中文](blog/2021/ml-dl-datasets.md) · [原文归档](../sebastianraschka-articles/blog/2021/ml-dl-datasets.md) · [出处](<https://sebastianraschka.com/blog/2021/ml-dl-datasets.html>) | 译文 |
+| — | 我如何保持项目井井有条 | [中文](blog/2021/project-management.md) · [原文归档](../sebastianraschka-articles/blog/2021/project-management.md) · [出处](<https://sebastianraschka.com/blog/2021/project-management.html>) | 译文 |
+| — | 《Deep Learning with PyTorch》书评 | [中文](blog/2021/pytorch-deeplearning-review.md) · [原文归档](../sebastianraschka-articles/blog/2021/pytorch-deeplearning-review.md) · [出处](<https://sebastianraschka.com/blog/2021/pytorch-deeplearning-review.html>) | 译文 |
+| — | Ahead of AI 创刊，接下来要做什么？ | [中文](blog/2022/ahead-of-ai-and-whats-next.md) · [原文归档](../sebastianraschka-articles/blog/2022/ahead-of-ai-and-whats-next.md) · [出处](<https://sebastianraschka.com/blog/2022/ahead-of-ai-and-whats-next.html>) | 译文 |
+| — | Batch Size 取 2 的幂的迷思 | [中文](blog/2022/batch-size-2.md) · [原文归档](../sebastianraschka-articles/blog/2022/batch-size-2.md) · [出处](<https://sebastianraschka.com/blog/2022/batch-size-2.html>) | 译文 |
+| — | 机器学习分类器的置信区间 | [中文](blog/2022/confidence-intervals-for-ml.md) · [原文归档](../sebastianraschka-articles/blog/2022/confidence-intervals-for-ml.md) · [出处](<https://sebastianraschka.com/blog/2022/confidence-intervals-for-ml.html>) | 译文 |
+| — | PyTorch DataPipes 与 DataLoader | [中文](blog/2022/datapipes.md) · [原文归档](../sebastianraschka-articles/blog/2022/datapipes.md) · [出处](<https://sebastianraschka.com/blog/2022/datapipes.html>) | 译文 |
+| — | 表格数据的深度学习 | [中文](blog/2022/deep-learning-for-tabular-data.md) · [原文归档](../sebastianraschka-articles/blog/2022/deep-learning-for-tabular-data.md) · [出处](<https://sebastianraschka.com/blog/2022/deep-learning-for-tabular-data.html>) | 译文 |
+| — | 构建超分辨率 GAN | [中文](blog/2022/lightning-app-srgan-1.md) · [原文归档](../sebastianraschka-articles/blog/2022/lightning-app-srgan-1.md) · [出处](<https://sebastianraschka.com/blog/2022/lightning-app-srgan-1.html>) | 译文 |
+| — | 深度学习模型服务化：Lightning + 云 | [中文](blog/2022/lightning-app-srgan-2.md) · [原文归档](../sebastianraschka-articles/blog/2022/lightning-app-srgan-2.md) · [出处](<https://sebastianraschka.com/blog/2022/lightning-app-srgan-2.html>) | 译文 |
+| — | 损失函数学习笔记 | [中文](blog/2022/losses-learned-part1.md) · [原文归档](../sebastianraschka-articles/blog/2022/losses-learned-part1.md) · [出处](<https://sebastianraschka.com/blog/2022/losses-learned-part1.html>) | 译文 |
+| — | PyTorch 与 Scikit-Learn 新书发布 | [中文](blog/2022/ml-pytorch-book.md) · [原文归档](../sebastianraschka-articles/blog/2022/ml-pytorch-book.md) · [出处](<https://sebastianraschka.com/blog/2022/ml-pytorch-book.html>) | 译文 |
+| — | 在 M1 GPU 上运行 PyTorch | [中文](blog/2022/pytorch-m1-gpu.md) · [原文归档](../sebastianraschka-articles/blog/2022/pytorch-m1-gpu.md) · [出处](<https://sebastianraschka.com/blog/2022/pytorch-m1-gpu.html>) | 译文 |
+| — | TorchMetrics | [中文](blog/2022/torchmetrics.md) · [原文归档](../sebastianraschka-articles/blog/2022/torchmetrics.md) · [出处](<https://sebastianraschka.com/blog/2022/torchmetrics.html>) | 译文 |
+| — | 寻找准确的 AI 信息 | [中文](blog/2023/chatgpt-dilemma.md) · [原文归档](../sebastianraschka-articles/blog/2023/chatgpt-dilemma.md) · [出处](<https://sebastianraschka.com/blog/2023/chatgpt-dilemma.html>) | 译文 |
+| — | PyTorch 图像数据增强方法 | [中文](blog/2023/data-augmentation-pytorch.md) · [原文归档](../sebastianraschka-articles/blog/2023/data-augmentation-pytorch.md) · [出处](<https://sebastianraschka.com/blog/2023/data-augmentation-pytorch.html>) | 译文 |
+| — | 检测 LLM 生成的内容 | [中文](blog/2023/detect-ai.md) · [原文归档](../sebastianraschka-articles/blog/2023/detect-ai.md) · [出处](<https://sebastianraschka.com/blog/2023/detect-ai.html>) | 译文 |
+| — | 使用 LoRA 对 Falcon LLM 进行微调 | [中文](blog/2023/falcon-finetuning.md) · [原文归档](../sebastianraschka-articles/blog/2023/falcon-finetuning.md) · [出处](<https://sebastianraschka.com/blog/2023/falcon-finetuning.html>) | 译文 |
+| — | 如何跟上 AI 研究与新闻的步伐 | [中文](blog/2023/keeping-up-with-ai.md) · [原文归档](../sebastianraschka-articles/blog/2023/keeping-up-with-ai.md) · [出处](<https://sebastianraschka.com/blog/2023/keeping-up-with-ai.html>) | 译文 |
+| — | 参数高效的 LLM 微调 | [中文](blog/2023/llm-finetuning-llama-adapter.md) · [原文归档](../sebastianraschka-articles/blog/2023/llm-finetuning-llama-adapter.md) · [出处](<https://sebastianraschka.com/blog/2023/llm-finetuning-llama-adapter.html>) | 译文 |
+| — | 使用 LoRA 微调大语言模型 | [中文](blog/2023/llm-finetuning-lora.md) · [原文归档](../sebastianraschka-articles/blog/2023/llm-finetuning-lora.md) · [出处](<https://sebastianraschka.com/blog/2023/llm-finetuning-lora.html>) | 译文 |
+| — | 大语言模型的混合精度技术 | [中文](blog/2023/llm-mixed-precision-copy.md) · [原文归档](../sebastianraschka-articles/blog/2023/llm-mixed-precision-copy.md) · [出处](<https://sebastianraschka.com/blog/2023/llm-mixed-precision-copy.html>) | 译文 |
+| — | 大语言模型阅读清单 | [中文](blog/2023/llm-reading-list.md) · [原文归档](../sebastianraschka-articles/blog/2023/llm-reading-list.md) · [出处](<https://sebastianraschka.com/blog/2023/llm-reading-list.html>) | 译文 |
+| — | LLM Efficiency Challenge 2023 参赛指南 | [中文](blog/2023/neurips2023-starter-guide.md) · [原文归档](../sebastianraschka-articles/blog/2023/neurips2023-starter-guide.md) · [出处](<https://sebastianraschka.com/blog/2023/neurips2023-starter-guide.html>) | 译文 |
+| — | 2022 年机器学习与 AI 开源项目亮点 | [中文](blog/2023/open-source-highlights-2022.md) · [原文归档](../sebastianraschka-articles/blog/2023/open-source-highlights-2022.md) · [出处](<https://sebastianraschka.com/blog/2023/open-source-highlights-2022.html>) | 译文 |
+| — | 从数据集视角看大语言模型 | [中文](blog/2023/optimizing-LLMs-dataset-perspective.md) · [原文归档](../sebastianraschka-articles/blog/2023/optimizing-LLMs-dataset-perspective.md) · [出处](<https://sebastianraschka.com/blog/2023/optimizing-LLMs-dataset-perspective.html>) | 译文 |
+| — | PyTorch 训练提速技巧 | [中文](blog/2023/pytorch-faster.md) · [原文归档](../sebastianraschka-articles/blog/2023/pytorch-faster.md) · [出处](<https://sebastianraschka.com/blog/2023/pytorch-faster.html>) | 译文 |
+| — | PyTorch 大语言模型显存优化 | [中文](blog/2023/pytorch-memory-optimization.md) · [原文归档](../sebastianraschka-articles/blog/2023/pytorch-memory-optimization.md) · [出处](<https://sebastianraschka.com/blog/2023/pytorch-memory-optimization.html>) | 译文 |
+| — | 从零实现自注意力 | [中文](blog/2023/self-attention-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2023/self-attention-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2023/self-attention-from-scratch.html>) | 译文 |
+| — | 在云端 GPU 上训练 XGBoost | [中文](blog/2023/xgboost-gpu.md) · [原文归档](../sebastianraschka-articles/blog/2023/xgboost-gpu.md) · [出处](<https://sebastianraschka.com/blog/2023/xgboost-gpu.html>) | 译文 |
+| — | 从零实现 BPE 分词器 | [中文](blog/2025/bpe-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2025/bpe-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2025/bpe-from-scratch.html>) | 译文 |
+| — | DGX Spark 本地 PyTorch 使用体验 | [中文](blog/2025/dgx-impressions.md) · [原文归档](../sebastianraschka-articles/blog/2025/dgx-impressions.md) · [出处](<https://sebastianraschka.com/blog/2025/dgx-impressions.html>) | 译文 |
+| — | 机器学习/AI 的 Hello World：从随机森林到 RLVR | [中文](blog/2025/hello-world-ai.md) · [原文归档](../sebastianraschka-articles/blog/2025/hello-world-ai.md) · [出处](<https://sebastianraschka.com/blog/2025/hello-world-ai.html>) | 译文 |
+| — | 如何从技术书中获得最大收益 | [中文](blog/2025/reading-books.md) · [原文归档](../sebastianraschka-articles/blog/2025/reading-books.md) · [出处](<https://sebastianraschka.com/blog/2025/reading-books.html>) | 译文 |
+| — | 20 万订阅者 | [中文](blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [原文归档](../sebastianraschka-articles/blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [出处](<https://sebastianraschka.com/blog/2026/ahead-of-ai-reached-200000-subscribers.html>) | 译文 |
+| — | 《AI Reasoning Models》课程上线 | [中文](blog/2026/ai-reasoning-models-course.md) · [原文归档](../sebastianraschka-articles/blog/2026/ai-reasoning-models-course.md) · [出处](<https://sebastianraschka.com/blog/2026/ai-reasoning-models-course.html>) | 译文 |
+| — | LLM 研究中的「算法秘密」 | [中文](blog/2026/algorithmic-secrets-in-llm-research.md) · [原文归档](../sebastianraschka-articles/blog/2026/algorithmic-secrets-in-llm-research.md) · [出处](<https://sebastianraschka.com/blog/2026/algorithmic-secrets-in-llm-research.html>) | 译文 |
+| — | Amazon Ergo 1.1T 架构笔记 | [中文](blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/amazon-ergo-1-1t-architecture-notes.html>) | 译文 |
+| — | 《Build a Reasoning Model (From Scratch)》正式出版 | [中文](blog/2026/build-a-reasoning-model-from-scratch-is-out.md) · [原文归档](../sebastianraschka-articles/blog/2026/build-a-reasoning-model-from-scratch-is-out.md) · [出处](<https://sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-is-out.html>) | 译文 |
+| — | 《从零构建推理模型》现已登陆 Amazon | [中文](blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md) · [原文归档](../sebastianraschka-articles/blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md) · [出处](<https://sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-on-amazon.html>) | 译文 |
+| — | Claude 文本水印的工作原理 | [中文](blog/2026/claude-text-watermarking.md) · [原文归档](../sebastianraschka-articles/blog/2026/claude-text-watermarking.md) · [出处](<https://sebastianraschka.com/blog/2026/claude-text-watermarking.html>) | 译文 |
+| — | 从零实现 DeepSeek 稀疏注意力 | [中文](blog/2026/deepseek-sparse-attention-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2026/deepseek-sparse-attention-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2026/deepseek-sparse-attention-from-scratch.html>) | 译文 |
+| — | 聚焦后训练 | [中文](blog/2026/focusing-on-llm-post-training.md) · [原文归档](../sebastianraschka-articles/blog/2026/focusing-on-llm-post-training.md) · [出处](<https://sebastianraschka.com/blog/2026/focusing-on-llm-post-training.html>) | 译文 |
+| — | LLM 从完整注意力走向混合注意力 | [中文](blog/2026/full-to-hybrid-attention.md) · [原文归档](../sebastianraschka-articles/blog/2026/full-to-hybrid-attention.md) · [出处](<https://sebastianraschka.com/blog/2026/full-to-hybrid-attention.html>) | 译文 |
+| — | Gemma 4 架构与基准测试笔记 | [中文](blog/2026/gemma-4-release-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/gemma-4-release-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/gemma-4-release-notes.html>) | 译文 |
+| — | GLM-5.2 IndexShare 架构笔记 | [中文](blog/2026/glm-5-2-indexshare.md) · [原文归档](../sebastianraschka-articles/blog/2026/glm-5-2-indexshare.md) · [出处](<https://sebastianraschka.com/blog/2026/glm-5-2-indexshare.html>) | 译文 |
+| — | GLM-5.3-Flash 架构笔记 | [中文](blog/2026/glm-5-3-flash-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/glm-5-3-flash-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/glm-5-3-flash-architecture-notes.html>) | 译文 |
+| — | 早安，Qwen4！不平凡的一周！ | [中文](blog/2026/good-morning-qwen4.md) · [原文归档](../sebastianraschka-articles/blog/2026/good-morning-qwen4.md) · [出处](<https://sebastianraschka.com/blog/2026/good-morning-qwen4.html>) | 译文 |
+| — | GPT 5.6 的配置与默认选择 | [中文](blog/2026/gpt-5-6-configurations.md) · [原文归档](../sebastianraschka-articles/blog/2026/gpt-5-6-configurations.md) · [出处](<https://sebastianraschka.com/blog/2026/gpt-5-6-configurations.html>) | 译文 |
+| — | 开源权重模型落后多少？ | [中文](blog/2026/how-far-behind-are-open-weight-models.md) · [原文归档](../sebastianraschka-articles/blog/2026/how-far-behind-are-open-weight-models.md) · [出处](<https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html>) | 译文 |
+| — | Inkling 架构与基准测试笔记 | [中文](blog/2026/inkling-architecture-benchmark-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/inkling-architecture-benchmark-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/inkling-architecture-benchmark-notes.html>) | 译文 |
+| — | Jev 与泛化 | [中文](blog/2026/jev-classification-generalization.md) · [原文归档](../sebastianraschka-articles/blog/2026/jev-classification-generalization.md) · [出处](<https://sebastianraschka.com/blog/2026/jev-classification-generalization.html>) | 译文 |
+| — | Kimi K3 架构笔记 | [中文](blog/2026/kimi-k3-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/kimi-k3-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/kimi-k3-architecture-notes.html>) | 译文 |
+| — | LLM Architecture Gallery 差异对比工具 | [中文](blog/2026/llm-architecture-gallery-diff-tool.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-architecture-gallery-diff-tool.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-architecture-gallery-diff-tool.html>) | 译文 |
+| — | 走进 LLM Architecture Gallery | [中文](blog/2026/llm-architecture-gallery.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-architecture-gallery.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-architecture-gallery.html>) | 译文 |
+| — | 从零实现 LLM 架构（演讲） | [中文](blog/2026/llm-architectures-from-scratch-talk.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-architectures-from-scratch-talk.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-architectures-from-scratch-talk.html>) | 译文 |
+| — | Finetuning Large Language Models On A Single GPU Using Gradient Accumulation | [原文归档](../sebastianraschka-articles/blog/2026/llm-grad-accumulation.md) · [出处](<https://sebastianraschka.com/blog/2023/llm-grad-accumulation.html>) | 待译 |
+| — | 没有学习率衰减的预训练 | [中文](blog/2026/llm-pretraining-without-learning-rate-decay.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-pretraining-without-learning-rate-decay.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-pretraining-without-learning-rate-decay.html>) | 译文 |
+| — | LLMs From Scratch 突破 100,000 GitHub Stars | [中文](blog/2026/llms-from-scratch-reaches-100000-github-stars.md) · [原文归档](../sebastianraschka-articles/blog/2026/llms-from-scratch-reaches-100000-github-stars.md) · [出处](<https://sebastianraschka.com/blog/2026/llms-from-scratch-reaches-100000-github-stars.html>) | 译文 |
+| — | 本地开放权重 LLM 编程执行框架实测笔记 | [中文](blog/2026/local-open-weight-llms-coding-harnesses.md) · [原文归档](../sebastianraschka-articles/blog/2026/local-open-weight-llms-coding-harnesses.md) · [出处](<https://sebastianraschka.com/blog/2026/local-open-weight-llms-coding-harnesses.html>) | 译文 |
+| — | MiMo-V2.6 Pro 训练笔记 | [中文](blog/2026/mimo-v2-6-pro-architecture-training-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/mimo-v2-6-pro-architecture-training-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/mimo-v2-6-pro-architecture-training-notes.html>) | 译文 |
+| — | MiniMax M2 技术报告笔记 | [中文](blog/2026/minimax-m2-technical-report.md) · [原文归档](../sebastianraschka-articles/blog/2026/minimax-m2-technical-report.md) · [出处](<https://sebastianraschka.com/blog/2026/minimax-m2-technical-report.html>) | 译文 |
+| — | Muse Glimmer 30B 架构笔记 | [中文](blog/2026/muse-glimmer-30b-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/muse-glimmer-30b-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/muse-glimmer-30b-architecture-notes.html>) | 译文 |
+| — | Nemotron 3 Super 吞吐量笔记 | [中文](blog/2026/nemotron-3-super-throughput.md) · [原文归档](../sebastianraschka-articles/blog/2026/nemotron-3-super-throughput.md) · [出处](<https://sebastianraschka.com/blog/2026/nemotron-3-super-throughput.html>) | 译文 |
+| — | Nemotron 3 Ultra 潜在 MoE 笔记 | [中文](blog/2026/nemotron-3-ultra-latent-moe.md) · [原文归档](../sebastianraschka-articles/blog/2026/nemotron-3-ultra-latent-moe.md) · [出处](<https://sebastianraschka.com/blog/2026/nemotron-3-ultra-latent-moe.html>) | 译文 |
+| — | North Mini Code 编程智能体笔记 | [中文](blog/2026/north-mini-code-agentic-coding.md) · [原文归档](../sebastianraschka-articles/blog/2026/north-mini-code-agentic-coding.md) · [出处](<https://sebastianraschka.com/blog/2026/north-mini-code-agentic-coding.html>) | 译文 |
+| — | 六个值得关注的开放权重模型架构笔记 | [中文](blog/2026/notable-open-weight-models-this-week.md) · [原文归档](../sebastianraschka-articles/blog/2026/notable-open-weight-models-this-week.md) · [出处](<https://sebastianraschka.com/blog/2026/notable-open-weight-models-this-week.html>) | 译文 |
+| — | Open October：LLM 架构发布汇总 | [中文](blog/2026/open-october-llm-architecture-releases.md) · [原文归档](../sebastianraschka-articles/blog/2026/open-october-llm-architecture-releases.md) · [出处](<https://sebastianraschka.com/blog/2026/open-october-llm-architecture-releases.html>) | 译文 |
+| — | OpenAI Astra 与循环 Transformer | [中文](blog/2026/openai-astra-looped-transformers.md) · [原文归档](../sebastianraschka-articles/blog/2026/openai-astra-looped-transformers.md) · [出处](<https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html>) | 译文 |
+| — | Pacing ≠ 放缓开发 | [中文](blog/2026/pacing-development.md) · [原文归档](../sebastianraschka-articles/blog/2026/pacing-development.md) · [出处](<https://sebastianraschka.com/blog/2026/pacing-development.html>) | 译文 |
+| — | 关于 AI 遥远未来的哲学讨论 | [中文](blog/2026/philosophical-discussion-far-future-of-ai.md) · [原文归档](../sebastianraschka-articles/blog/2026/philosophical-discussion-far-future-of-ai.md) · [出处](<https://sebastianraschka.com/blog/2026/philosophical-discussion-far-future-of-ai.html>) | 译文 |
+| — | 预训练仍未陷入平台期 | [中文](blog/2026/pretraining-is-still-not-plateauing.md) · [原文归档](../sebastianraschka-articles/blog/2026/pretraining-is-still-not-plateauing.md) · [出处](<https://sebastianraschka.com/blog/2026/pretraining-is-still-not-plateauing.html>) | 译文 |
+| — | 推理模型新书读书会问答活动 | [中文](blog/2026/reasoning-model-book-club-q-and-a.md) · [原文归档](../sebastianraschka-articles/blog/2026/reasoning-model-book-club-q-and-a.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-model-book-club-q-and-a.html>) | 译文 |
+| — | 推理模型一书清单 6.5 勘误 | [中文](blog/2026/reasoning-model-listing-6-5-correction.md) · [原文归档](../sebastianraschka-articles/blog/2026/reasoning-model-listing-6-5-correction.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-model-listing-6-5-correction.html>) | 译文 |
+| — | 推理模型与代码环境搭建 | [中文](blog/2026/reasoning-models-and-agents-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2026/reasoning-models-and-agents-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-models-and-agents-from-scratch.html>) | 译文 |
+| — | State of AI 2026 访谈 | [中文](blog/2026/state-of-ai-interview.md) · [原文归档](../sebastianraschka-articles/blog/2026/state-of-ai-interview.md) · [出处](<https://sebastianraschka.com/blog/2026/state-of-ai-interview.html>) | 译文 |
+| — | 中美开源权重模型的反馈循环 | [中文](blog/2026/us-china-open-weight-feedback-loop.md) · [原文归档](../sebastianraschka-articles/blog/2026/us-china-open-weight-feedback-loop.md) · [出处](<https://sebastianraschka.com/blog/2026/us-china-open-weight-feedback-loop.html>) | 译文 |
+| — | 使用本地编程智能体 | [中文](blog/2026/using-local-coding-agents.md) · [原文归档](../sebastianraschka-articles/blog/2026/using-local-coding-agents.md) · [出处](<https://sebastianraschka.com/blog/2026/using-local-coding-agents.html>) | 译文 |
+| — | VibeThinker-3B 后训练笔记 | [中文](blog/2026/vibethinker-3b-post-training.md) · [原文归档](../sebastianraschka-articles/blog/2026/vibethinker-3b-post-training.md) · [出处](<https://sebastianraschka.com/blog/2026/vibethinker-3b-post-training.html>) | 译文 |
 
-### 2015（2 篇）
+### faq
 
-- [Python、机器学习与语言之战](blog/2015/why-python.md)
-- [《Python Machine Learning》写作记](blog/2015/writing-pymle.md)
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | 人工神经网络的激活函数 | [中文](faq/activation-functions.md) · [原文归档](../sebastianraschka-articles/faq/activation-functions.md) · [出处](<https://sebastianraschka.com/faq/docs/activation-functions.html>) | 译文 |
+| — | 人工智能与机器学习是什么关系？ | [中文](faq/ai-and-ml.md) · [原文归档](../sebastianraschka-articles/faq/ai-and-ml.md) · [出处](<https://sebastianraschka.com/faq/docs/ai-and-ml.html>) | 译文 |
+| — | 推理阶段的自回归文本生成是如何工作的？ | [中文](faq/autoregressive-text-generation.md) · [原文归档](../sebastianraschka-articles/faq/autoregressive-text-generation.md) · [出处](<https://sebastianraschka.com/faq/docs/autoregressive-text-generation.html>) | 译文 |
+| — | 如何避免过拟合？ | [中文](faq/avoid-overfitting.md) · [原文归档](../sebastianraschka-articles/faq/avoid-overfitting.md) · [出处](<https://sebastianraschka.com/faq/docs/avoid-overfitting.html>) | 译文 |
+| — | 适用于任意损失与激活函数的反向传播 | [中文](faq/backprop-arbitrary.md) · [原文归档](../sebastianraschka-articles/faq/backprop-arbitrary.md) · [出处](<https://sebastianraschka.com/faq/docs/backprop-arbitrary.html>) | 译文 |
+| — | 为什么词袋表示是稀疏的 | [中文](faq/bag-of-words-sparsity.md) · [原文归档](../sebastianraschka-articles/faq/bag-of-words-sparsity.md) · [出处](<https://sebastianraschka.com/faq/docs/bag-of-words-sparsity.html>) | 译文 |
+| — | 随机森林与装袋、提升的对比 | [中文](faq/bagging-boosting-rf.md) · [原文归档](../sebastianraschka-articles/faq/bagging-boosting-rf.md) · [出处](<https://sebastianraschka.com/faq/docs/bagging-boosting-rf.html>) | 译文 |
+| — | 基座模型、指令模型与推理模型的对比 | [中文](faq/base-vs-instruct-vs-reasoning-model.md) · [原文归档](../sebastianraschka-articles/faq/base-vs-instruct-vs-reasoning-model.md) · [出处](<https://sebastianraschka.com/faq/docs/base-vs-instruct-vs-reasoning-model.html>) | 译文 |
+| — | 批处理如何影响 LLM 训练速度与内存占用？ | [中文](faq/batching-training-speed-memory.md) · [原文归档](../sebastianraschka-articles/faq/batching-training-speed-memory.md) · [出处](<https://sebastianraschka.com/faq/docs/batching-training-speed-memory.html>) | 译文 |
+| — | 哪些机器学习算法可以算是最好的？ | [中文](faq/best-ml-algo.md) · [原文归档](../sebastianraschka-articles/faq/best-ml-algo.md) · [出处](<https://sebastianraschka.com/faq/docs/best-ml-algo.html>) | 译文 |
+| — | 为什么一些 LLM 会去掉线性层中的偏置项？ | [中文](faq/bias-terms-modern-llms.md) · [原文归档](../sebastianraschka-articles/faq/bias-terms-modern-llms.md) · [出处](<https://sebastianraschka.com/faq/docs/bias-terms-modern-llms.html>) | 译文 |
+| — | 从零构建指令数据集有哪些好方法？ | [中文](faq/build-instruction-dataset.md) · [原文归档](../sebastianraschka-articles/faq/build-instruction-dataset.md) · [出处](<https://sebastianraschka.com/faq/docs/build-instruction-dataset.html>) | 译文 |
+| — | GPT 风格语言模型中的因果注意力 | [中文](faq/causal-attention.md) · [原文归档](../sebastianraschka-articles/faq/causal-attention.md) · [出处](<https://sebastianraschka.com/faq/docs/causal-attention.html>) | 译文 |
+| — | 如何选择预测建模技术 | [中文](faq/choosing-technique.md) · [原文归档](../sebastianraschka-articles/faq/choosing-technique.md) · [出处](<https://sebastianraschka.com/faq/docs/choosing-technique.html>) | 译文 |
+| — | 分类器有哪些大的类别？ | [中文](faq/classifier-categories.md) · [原文归档](../sebastianraschka-articles/faq/classifier-categories.md) · [出处](<https://sebastianraschka.com/faq/docs/classifier-categories.html>) | 译文 |
+| — | 作为学习机器的分类是如何发展起来的？ | [中文](faq/classifier-history.md) · [原文归档](../sebastianraschka-articles/faq/classifier-history.md) · [出处](<https://sebastianraschka.com/faq/docs/classifier-history.html>) | 译文 |
+| — | 用于可视化分类器行为的玩具数据集 | [中文](faq/clf-behavior-data.md) · [原文归档](../sebastianraschka-articles/faq/clf-behavior-data.md) · [出处](<https://sebastianraschka.com/faq/docs/clf-behavior-data.html>) | 译文 |
+| — | 闭式解对比梯度下降与 SGD | [中文](faq/closed-form-vs-gd.md) · [原文归档](../sebastianraschka-articles/faq/closed-form-vs-gd.md) · [出处](<https://sebastianraschka.com/faq/docs/closed-form-vs-gd.html>) | 译文 |
+| — | 如何在效率和准确率上比较监督学习算法？ | [中文](faq/compare-supervised.md) · [原文归档](../sebastianraschka-articles/faq/compare-supervised.md) · [出处](<https://sebastianraschka.com/faq/docs/compare-supervised.html>) | 译文 |
+| — | F1 分数如何帮助应对类别不平衡问题？ | [中文](faq/computing-the-f1-score.md) · [原文归档](../sebastianraschka-articles/faq/computing-the-f1-score.md) · [出处](<https://sebastianraschka.com/faq/docs/computing-the-f1-score.html>) | 译文 |
+| — | 机器学习中的代价函数与损失函数 | [中文](faq/cost-vs-loss.md) · [原文归档](../sebastianraschka-articles/faq/cost-vs-loss.md) · [出处](<https://sebastianraschka.com/faq/docs/cost-vs-loss.html>) | 译文 |
+| — | 协方差和相关性有什么区别？ | [中文](faq/covariance-vs-correlation.md) · [原文归档](../sebastianraschka-articles/faq/covariance-vs-correlation.md) · [出处](<https://sebastianraschka.com/faq/docs/covariance-vs-correlation.html>) | 译文 |
+| — | 以数据为中心的 AI 与以模型为中心的机器学习 | [中文](faq/data-centric-ai.md) · [原文归档](../sebastianraschka-articles/faq/data-centric-ai.md) · [出处](<https://sebastianraschka.com/faq/docs/data-centric-ai.html>) | 译文 |
+| — | 我应该专注于数据科学中的哪条学习路径/方向？ | [中文](faq/data-science-career.md) · [原文归档](../sebastianraschka-articles/faq/data-science-career.md) · [出处](<https://sebastianraschka.com/faq/docs/data-science-career.html>) | 译文 |
+| — | 数据挖掘有哪些不同的研究领域？ | [中文](faq/datamining-overview.md) · [原文归档](../sebastianraschka-articles/faq/datamining-overview.md) · [出处](<https://sebastianraschka.com/faq/docs/datamining-overview.html>) | 译文 |
+| — | 机器学习与数据挖掘研究 | [中文](faq/datamining-vs-ml.md) · [原文归档](../sebastianraschka-articles/faq/datamining-vs-ml.md) · [出处](<https://sebastianraschka.com/faq/docs/datamining-vs-ml.html>) | 译文 |
+| — | 数据预处理与特征工程 | [中文](faq/dataprep-vs-dataengin.md) · [原文归档](../sebastianraschka-articles/faq/dataprep-vs-dataengin.md) · [出处](<https://sebastianraschka.com/faq/docs/dataprep-vs-dataengin.html>) | 译文 |
+| — | 什么是数据科学和机器学习？ | [中文](faq/datascience-ml.md) · [原文归档](../sebastianraschka-articles/faq/datascience-ml.md) · [出处](<https://sebastianraschka.com/faq/docs/datascience-ml.html>) | 译文 |
+| — | 二叉决策树与不纯度指标 | [中文](faq/decision-tree-binary.md) · [原文归档](../sebastianraschka-articles/faq/decision-tree-binary.md) · [出处](<https://sebastianraschka.com/faq/docs/decision-tree-binary.html>) | 译文 |
+| — | 决策树在大型数据集上的局限 | [中文](faq/decision-tree-disadvantages.md) · [原文归档](../sebastianraschka-articles/faq/decision-tree-disadvantages.md) · [出处](<https://sebastianraschka.com/faq/docs/decision-tree-disadvantages.html>) | 译文 |
+| — | 为什么决策树使用熵而不是分类误差 | [中文](faq/decisiontree-error-vs-entropy.md) · [原文归档](../sebastianraschka-articles/faq/decisiontree-error-vs-entropy.md) · [出处](<https://sebastianraschka.com/faq/docs/decisiontree-error-vs-entropy.html>) | 译文 |
+| — | 有哪些学习深度学习的好书或好论文？ | [中文](faq/deep-learning-resources.md) · [原文归档](../sebastianraschka-articles/faq/deep-learning-resources.md) · [出处](<https://sebastianraschka.com/faq/docs/deep-learning-resources.html>) | 译文 |
+| — | 在深度学习、SVM 与随机森林之间做选择 | [中文](faq/deeplearn-vs-svm-randomforest.md) · [原文归档](../sebastianraschka-articles/faq/deeplearn-vs-svm-randomforest.md) · [出处](<https://sebastianraschka.com/faq/docs/deeplearn-vs-svm-randomforest.html>) | 译文 |
+| — | 为什么有些人讨厌神经网络/深度学习？ | [中文](faq/deeplearning-criticism.md) · [原文归档](../sebastianraschka-articles/faq/deeplearning-criticism.md) · [出处](<https://sebastianraschka.com/faq/docs/deeplearning-criticism.html>) | 译文 |
+| — | 什么是数据科学的定义？ | [中文](faq/definition_data-science.md) · [原文归档](../sebastianraschka-articles/faq/definition_data-science.md) · [出处](<https://sebastianraschka.com/faq/docs/definition_data-science.html>) | 译文 |
+| — | 稠密 Qwen 与专家混合（MoE）Qwen 模型 | [中文](faq/dense-qwen-vs-moe-qwen.md) · [原文归档](../sebastianraschka-articles/faq/dense-qwen-vs-moe-qwen.md) · [出处](<https://sebastianraschka.com/faq/docs/dense-qwen-vs-moe-qwen.html>) | 译文 |
+| — | 感知机、ADALINE 与神经网络的比较 | [中文](faq/diff-perceptron-adaline-neuralnet.md) · [原文归档](../sebastianraschka-articles/faq/diff-perceptron-adaline-neuralnet.md) · [出处](<https://sebastianraschka.com/faq/docs/diff-perceptron-adaline-neuralnet.html>) | 译文 |
+| — | 深度学习及其与机器学习的关系 | [中文](faq/difference-deep-and-normal-learning.md) · [原文归档](../sebastianraschka-articles/faq/difference-deep-and-normal-learning.md) · [出处](<https://sebastianraschka.com/faq/docs/difference-deep-and-normal-learning.html>) | 译文 |
+| — | 分类器与模型有什么区别？ | [中文](faq/difference_classifier_model.md) · [原文归档](../sebastianraschka-articles/faq/difference_classifier_model.md) · [出处](<https://sebastianraschka.com/faq/docs/difference_classifier_model.html>) | 译文 |
+| — | 机器学习中的降维方法 | [中文](faq/dimensionality-reduction.md) · [原文归档](../sebastianraschka-articles/faq/dimensionality-reduction.md) · [出处](<https://sebastianraschka.com/faq/docs/dimensionality-reduction.html>) | 译文 |
+| — | 直接偏好优化（DPO）与监督微调 | [中文](faq/dpo-vs-supervised-finetuning.md) · [原文归档](../sebastianraschka-articles/faq/dpo-vs-supervised-finetuning.md) · [出处](<https://sebastianraschka.com/faq/docs/dpo-vs-supervised-finetuning.html>) | 译文 |
+| — | dropout 是在非线性激活函数之前还是之后施加？ | [中文](faq/dropout-activation.md) · [原文归档](../sebastianraschka-articles/faq/dropout-activation.md) · [出处](<https://sebastianraschka.com/faq/docs/dropout-activation.html>) | 译文 |
+| — | dropout 技术背后的基本思想是什么？ | [中文](faq/dropout.md) · [原文归档](../sebastianraschka-articles/faq/dropout.md) · [出处](<https://sebastianraschka.com/faq/docs/dropout.html>) | 译文 |
+| — | 嵌入层即作用于独热 token 上的线性层 | [中文](faq/embedding-linear-onehot.md) · [原文归档](../sebastianraschka-articles/faq/embedding-linear-onehot.md) · [出处](<https://sebastianraschka.com/faq/docs/embedding-linear-onehot.html>) | 译文 |
+| — | 在机器学习中，欧氏距离是什么？ | [中文](faq/euclidean-distance.md) · [原文归档](../sebastianraschka-articles/faq/euclidean-distance.md) · [出处](<https://sebastianraschka.com/faq/docs/euclidean-distance.html>) | 译文 |
+| — | 如何评估模型？ | [中文](faq/evaluate-a-model.md) · [原文归档](../sebastianraschka-articles/faq/evaluate-a-model.md) · [出处](<https://sebastianraschka.com/faq/docs/evaluate-a-model.html>) | 译文 |
+| — | 评估 LLM 输出与开放式回答 | [中文](faq/evaluating-llm-outputs.md) · [原文归档](../sebastianraschka-articles/faq/evaluating-llm-outputs.md) · [出处](<https://sebastianraschka.com/faq/docs/evaluating-llm-outputs.html>) | 译文 |
+| — | 精确匹配 vs. LLM 评审评估 | [中文](faq/exact-match-vs-llm-as-a-judge.md) · [原文归档](../sebastianraschka-articles/faq/exact-match-vs-llm-as-a-judge.md) · [出处](<https://sebastianraschka.com/faq/docs/exact-match-vs-llm-as-a-judge.html>) | 译文 |
+| — | 全连接层可以被卷积层替代吗？ | [中文](faq/fc-to-conv.md) · [原文归档](../sebastianraschka-articles/faq/fc-to-conv.md) · [出处](<https://sebastianraschka.com/faq/docs/fc-to-conv.html>) | 译文 |
+| — | 过滤式、包裹式与嵌入式特征选择 | [中文](faq/feature_sele_categories.md) · [原文归档](../sebastianraschka-articles/faq/feature_sele_categories.md) · [出处](<https://sebastianraschka.com/faq/docs/feature_sele_categories.html>) | 译文 |
+| — | 少样本学习 vs. 传统监督学习 | [中文](faq/few-shot.md) · [原文归档](../sebastianraschka-articles/faq/few-shot.md) · [出处](<https://sebastianraschka.com/faq/docs/few-shot.html>) | 译文 |
+| — | 如何将预训练 LLM 微调用于文本分类？ | [中文](faq/finetune-llm-text-classification.md) · [原文归档](../sebastianraschka-articles/faq/finetune-llm-text-classification.md) · [出处](<https://sebastianraschka.com/faq/docs/finetune-llm-text-classification.html>) | 译文 |
+| — | 最早在 GPU 上训练的卷积神经网络 | [中文](faq/first-cnn-gpu.md) · [原文归档](../sebastianraschka-articles/faq/first-cnn-gpu.md) · [出处](<https://sebastianraschka.com/faq/docs/first-cnn-gpu.html>) | 译文 |
+| — | 多 GPU 训练之前应先做的单 GPU 优化 | [中文](faq/first-optimizations-before-multi-gpu.md) · [原文归档](../sebastianraschka-articles/faq/first-optimizations-before-multi-gpu.md) · [出处](<https://sebastianraschka.com/faq/docs/first-optimizations-before-multi-gpu.html>) | 译文 |
+| — | FlashAttention 如何加速 LLM 训练 | [中文](faq/flashattention-why-it-mattered.md) · [原文归档](../sebastianraschka-articles/faq/flashattention-why-it-mattered.md) · [出处](<https://sebastianraschka.com/faq/docs/flashattention-why-it-mattered.html>) | 译文 |
+| — | 为什么完全微调比 LoRA 贵这么多？ | [中文](faq/full-finetuning-vs-lora-cost.md) · [原文归档](../sebastianraschka-articles/faq/full-finetuning-vs-lora-cost.md) · [出处](<https://sebastianraschka.com/faq/docs/full-finetuning-vs-lora-cost.html>) | 译文 |
+| — | GPT、Llama、Qwen 与 Gemma 架构对比 | [中文](faq/gpt-llama-qwen-gemma-comparison.md) · [原文归档](../sebastianraschka-articles/faq/gpt-llama-qwen-gemma-comparison.md) · [出处](<https://sebastianraschka.com/faq/docs/gpt-llama-qwen-gemma-comparison.html>) | 译文 |
+| — | GPT 风格模型的主要构建模块有哪些？ | [中文](faq/gpt-style-model-building-blocks.md) · [原文归档](../sebastianraschka-articles/faq/gpt-style-model-building-blocks.md) · [出处](<https://sebastianraschka.com/faq/docs/gpt-style-model-building-blocks.html>) | 译文 |
+| — | 从 GPT 风格到 Llama 风格模型的架构变化 | [中文](faq/gpt-style-to-llama-style.md) · [原文归档](../sebastianraschka-articles/faq/gpt-style-to-llama-style.md) · [出处](<https://sebastianraschka.com/faq/docs/gpt-style-to-llama-style.html>) | 译文 |
+| — | 什么是梯度下降和随机梯度下降？ | [中文](faq/gradient-optimization.md) · [原文归档](../sebastianraschka-articles/faq/gradient-optimization.md) · [出处](<https://sebastianraschka.com/faq/docs/gradient-optimization.html>) | 译文 |
+| — | 现代大语言模型中的分组查询注意力（GQA） | [中文](faq/grouped-query-attention.md) · [原文归档](../sebastianraschka-articles/faq/grouped-query-attention.md) · [出处](<https://sebastianraschka.com/faq/docs/grouped-query-attention.html>) | 译文 |
+| — | 为什么要从零实现机器学习算法？ | [中文](faq/implementing-from-scratch.md) · [原文归档](../sebastianraschka-articles/faq/implementing-from-scratch.md) · [出处](<https://sebastianraschka.com/faq/docs/implementing-from-scratch.html>) | 译文 |
+| — | 为什么推理是串行的，而训练却可以高度并行？ | [中文](faq/inference-sequential-vs-training-parallel.md) · [原文归档](../sebastianraschka-articles/faq/inference-sequential-vs-training-parallel.md) · [出处](<https://sebastianraschka.com/faq/docs/inference-sequential-vs-training-parallel.html>) | 译文 |
+| — | LLM 预训练的输入-目标训练样本是如何构造的？ | [中文](faq/input-target-pretraining-examples.md) · [原文归档](../sebastianraschka-articles/faq/input-target-pretraining-examples.md) · [出处](<https://sebastianraschka.com/faq/docs/input-target-pretraining-examples.html>) | 译文 |
+| — | 指令微调、工具使用与推理式训练有什么区别？ | [中文](faq/instruct-tuning-vs-tool-use-vs-reasoning-training.md) · [原文归档](../sebastianraschka-articles/faq/instruct-tuning-vs-tool-use-vs-reasoning-training.md) · [出处](<https://sebastianraschka.com/faq/docs/instruct-tuning-vs-tool-use-vs-reasoning-training.html>) | 译文 |
+| — | 指令微调如何改进基础模型 | [中文](faq/instruction-finetuning-practical-usefulness.md) · [原文归档](../sebastianraschka-articles/faq/instruction-finetuning-practical-usefulness.md) · [出处](<https://sebastianraschka.com/faq/docs/instruction-finetuning-practical-usefulness.html>) | 译文 |
+| — | 为什么深度网络花了这么久才被发明出来？ | [中文](faq/inventing-deeplearning.md) · [原文归档](../sebastianraschka-articles/faq/inventing-deeplearning.md) · [出处](<https://sebastianraschka.com/faq/docs/inventing-deeplearning.html>) | 译文 |
+| — | 聚类有哪些问题？ | [中文](faq/issues-with-clustering.md) · [原文归档](../sebastianraschka-articles/faq/issues-with-clustering.md) · [出处](<https://sebastianraschka.com/faq/docs/issues-with-clustering.html>) | 译文 |
+| — | 为什么长上下文会让 KV 缓存成为内存瓶颈 | [中文](faq/kv-cache-long-context-bottleneck.md) · [原文归档](../sebastianraschka-articles/faq/kv-cache-long-context-bottleneck.md) · [出处](<https://sebastianraschka.com/faq/docs/kv-cache-long-context-bottleneck.html>) | 译文 |
+| — | 什么是 KV 缓存，它为什么能让 LLM 推理更快？ | [中文](faq/kv-cache.md) · [原文归档](../sebastianraschka-articles/faq/kv-cache.md) · [出处](<https://sebastianraschka.com/faq/docs/kv-cache.html>) | 译文 |
+| — | 处理大量特征的机器学习 | [中文](faq/large-num-features.md) · [原文归档](../sebastianraschka-articles/faq/large-num-features.md) · [出处](<https://sebastianraschka.com/faq/docs/large-num-features.html>) | 译文 |
+| — | 为什么近邻算法是一种惰性算法？ | [中文](faq/lazy-knn.md) · [原文归档](../sebastianraschka-articles/faq/lazy-knn.md) · [出处](<https://sebastianraschka.com/faq/docs/lazy-knn.html>) | 译文 |
+| — | 降维时线性判别分析（LDA）与主成分分析（PCA）有什么区别？ | [中文](faq/lda-vs-pca.md) · [原文归档](../sebastianraschka-articles/faq/lda-vs-pca.md) · [出处](<https://sebastianraschka.com/faq/docs/lda-vs-pca.html>) | 译文 |
+| — | 推导线性回归与 Adaline 的梯度下降 | [中文](faq/linear-gradient-derivative.md) · [原文归档](../sebastianraschka-articles/faq/linear-gradient-derivative.md) · [出处](<https://sebastianraschka.com/faq/docs/linear-gradient-derivative.html>) | 译文 |
+| — | 从零构建 LLM 的主要阶段 | [中文](faq/llm-from-scratch-stages.md) · [原文归档](../sebastianraschka-articles/faq/llm-from-scratch-stages.md) · [出处](<https://sebastianraschka.com/faq/docs/llm-from-scratch-stages.html>) | 译文 |
+| — | 有限硬件上 LLM 的训练与推理瓶颈 | [中文](faq/llm-limited-hardware-bottlenecks.md) · [原文归档](../sebastianraschka-articles/faq/llm-limited-hardware-bottlenecks.md) · [出处](<https://sebastianraschka.com/faq/docs/llm-limited-hardware-bottlenecks.html>) | 译文 |
+| — | 逻辑回归有解析解吗？ | [中文](faq/logistic-analytical.md) · [原文归档](../sebastianraschka-articles/faq/logistic-analytical.md) · [出处](<https://sebastianraschka.com/faq/docs/logistic-analytical.html>) | 译文 |
+| — | 袋装和提升可以与逻辑回归一起使用吗？ | [中文](faq/logistic-boosting.md) · [原文归档](../sebastianraschka-articles/faq/logistic-boosting.md) · [出处](<https://sebastianraschka.com/faq/docs/logistic-boosting.html>) | 译文 |
+| — | 逻辑 sigmoid 函数的导数是什么？ | [中文](faq/logistic-sigmoid-derivative.md) · [原文归档](../sebastianraschka-articles/faq/logistic-sigmoid-derivative.md) · [出处](<https://sebastianraschka.com/faq/docs/logistic-sigmoid-derivative.html>) | 译文 |
+| — | 逻辑回归——为什么用 sigmoid 函数？ | [中文](faq/logistic-why-sigmoid.md) · [原文归档](../sebastianraschka-articles/faq/logistic-why-sigmoid.md) · [出处](<https://sebastianraschka.com/faq/docs/logistic-why-sigmoid.html>) | 译文 |
+| — | 为什么逻辑回归被视为线性模型？ | [中文](faq/logistic_regression_linear.md) · [原文归档](../sebastianraschka-articles/faq/logistic_regression_linear.md) · [出处](<https://sebastianraschka.com/faq/docs/logistic_regression_linear.html>) | 译文 |
+| — | 逻辑回归 vs. 神经网络 | [中文](faq/logisticregr-neuralnet.md) · [原文归档](../sebastianraschka-articles/faq/logisticregr-neuralnet.md) · [出处](<https://sebastianraschka.com/faq/docs/logisticregr-neuralnet.html>) | 译文 |
+| — | 秩 rank 和缩放系数 alpha 在实践中如何影响 LoRA 的行为？ | [中文](faq/lora-rank-alpha.md) · [原文归档](../sebastianraschka-articles/faq/lora-rank-alpha.md) · [出处](<https://sebastianraschka.com/faq/docs/lora-rank-alpha.html>) | 译文 |
+| — | 语言模型的 LoRA 与全量微调 | [中文](faq/lora-vs-full-finetuning.md) · [原文归档](../sebastianraschka-articles/faq/lora-vs-full-finetuning.md) · [出处](<https://sebastianraschka.com/faq/docs/lora-vs-full-finetuning.html>) | 译文 |
+| — | 彩票假设及其实际用途 | [中文](faq/lottery-ticket.md) · [原文归档](../sebastianraschka-articles/faq/lottery-ticket.md) · [出处](<https://sebastianraschka.com/faq/docs/lottery-ticket.html>) | 译文 |
+| — | 为什么模型训练损失很低，生成的文本却依然很差？ | [中文](faq/low-loss-but-poor-text.md) · [原文归档](../sebastianraschka-articles/faq/low-loss-but-poor-text.md) · [出处](<https://sebastianraschka.com/faq/docs/low-loss-but-poor-text.html>) | 译文 |
+| — | 为什么深度学习库这么多？ | [中文](faq/many-deeplearning-libs.md) · [原文归档](../sebastianraschka-articles/faq/many-deeplearning-libs.md) · [出处](<https://sebastianraschka.com/faq/docs/many-deeplearning-libs.html>) | 译文 |
+| — | 什么时候应该用中位数而不是均值（平均数）？ | [中文](faq/median-vs-mean.md) · [原文归档](../sebastianraschka-articles/faq/median-vs-mean.md) · [出处](<https://sebastianraschka.com/faq/docs/median-vs-mean.html>) | 译文 |
+| — | 什么是内存映射的权重加载，它什么时候有用？ | [中文](faq/memory-mapped-weight-loading.md) · [原文归档](../sebastianraschka-articles/faq/memory-mapped-weight-loading.md) · [出处](<https://sebastianraschka.com/faq/docs/memory-mapped-weight-loading.html>) | 译文 |
+| — | 你认为在学习过程中有一位导师有多重要？ | [中文](faq/mentor.md) · [原文归档](../sebastianraschka-articles/faq/mentor.md) · [出处](<https://sebastianraschka.com/faq/docs/mentor.html>) | 译文 |
+| — | 处理缺失数据有哪些常用方法？ | [中文](faq/missing-data.md) · [原文归档](../sebastianraschka-articles/faq/missing-data.md) · [出处](<https://sebastianraschka.com/faq/docs/missing-data.html>) | 译文 |
+| — | 为什么 \`bfloat16\` 这类混合精度在实践中如此有用？ | [中文](faq/mixed-precision-bfloat16.md) · [原文归档](../sebastianraschka-articles/faq/mixed-precision-bfloat16.md) · [出处](<https://sebastianraschka.com/faq/docs/mixed-precision-bfloat16.html>) | 译文 |
+| — | 专家混合（MoE）与稠密 LLM 的对比 | [中文](faq/mixture-of-experts.md) · [原文归档](../sebastianraschka-articles/faq/mixture-of-experts.md) · [出处](<https://sebastianraschka.com/faq/docs/mixture-of-experts.html>) | 译文 |
+| — | 你会为机器学习初学者设计怎样的学习路线？ | [中文](faq/ml-curriculum.md) · [原文归档](../sebastianraschka-articles/faq/ml-curriculum.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-curriculum.html>) | 译文 |
+| — | 机器学习的现实应用 | [中文](faq/ml-examples.md) · [原文归档](../sebastianraschka-articles/faq/ml-examples.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-examples.html>) | 译文 |
+| — | 机器学习的起源是什么？ | [中文](faq/ml-origins.md) · [原文归档](../sebastianraschka-articles/faq/ml-origins.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-origins.html>) | 译文 |
+| — | 数据科学、机器学习与 Python 社区 | [中文](faq/ml-python-communities.md) · [原文归档](../sebastianraschka-articles/faq/ml-python-communities.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-python-communities.html>) | 译文 |
+| — | 如何判断一个问题能否用机器学习解决？ | [中文](faq/ml-solvable.md) · [原文归档](../sebastianraschka-articles/faq/ml-solvable.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-solvable.html>) | 译文 |
+| — | 你会如何向软件工程师解释机器学习？ | [中文](faq/ml-to-a-programmer.md) · [原文归档](../sebastianraschka-articles/faq/ml-to-a-programmer.md) · [出处](<https://sebastianraschka.com/faq/docs/ml-to-a-programmer.html>) | 译文 |
+| — | 为什么加载模型可能需要远超预期的内存？ | [中文](faq/model-loading-memory-than-expected.md) · [原文归档](../sebastianraschka-articles/faq/model-loading-memory-than-expected.md) · [出处](<https://sebastianraschka.com/faq/docs/model-loading-memory-than-expected.html>) | 译文 |
+| — | 数据科学中的模型选择 vs. Kaggle | [中文](faq/model-selection-in-datascience.md) · [原文归档](../sebastianraschka-articles/faq/model-selection-in-datascience.md) · [出处](<https://sebastianraschka.com/faq/docs/model-selection-in-datascience.html>) | 译文 |
+| — | 均方误差（MSE）的导数是什么？ | [中文](faq/mse-derivative.md) · [原文归档](../sebastianraschka-articles/faq/mse-derivative.md) · [出处](<https://sebastianraschka.com/faq/docs/mse-derivative.html>) | 译文 |
+| — | 为什么 Transformer LLM 使用多头注意力 | [中文](faq/multi-head-attention.md) · [原文归档](../sebastianraschka-articles/faq/multi-head-attention.md) · [出处](<https://sebastianraschka.com/faq/docs/multi-head-attention.html>) | 译文 |
+| — | 多分类任务最好的验证指标是什么？ | [中文](faq/multiclass-metric.md) · [原文归档](../sebastianraschka-articles/faq/multiclass-metric.md) · [出处](<https://sebastianraschka.com/faq/docs/multiclass-metric.html>) | 译文 |
+| — | 朴素贝叶斯的决策边界是什么？ | [中文](faq/naive-bayes-boundary.md) · [原文归档](../sebastianraschka-articles/faq/naive-bayes-boundary.md) · [出处](<https://sebastianraschka.com/faq/docs/naive-bayes-boundary.html>) | 译文 |
+| — | 朴素贝叶斯中混合使用二值与连续特征 | [中文](faq/naive-bayes-vartypes.md) · [原文归档](../sebastianraschka-articles/faq/naive-bayes-vartypes.md) · [出处](<https://sebastianraschka.com/faq/docs/naive-bayes-vartypes.html>) | 译文 |
+| — | 朴素贝叶斯与逻辑回归 | [中文](faq/naive-bayes-vs-logistic-regression.md) · [原文归档](../sebastianraschka-articles/faq/naive-bayes-vs-logistic-regression.md) · [出处](<https://sebastianraschka.com/faq/docs/naive-bayes-vs-logistic-regression.html>) | 译文 |
+| — | 为什么说朴素贝叶斯分类器是“朴素”的？ | [中文](faq/naive-naive-bayes.md) · [原文归档](../sebastianraschka-articles/faq/naive-naive-bayes.md) · [出处](<https://sebastianraschka.com/faq/docs/naive-naive-bayes.html>) | 译文 |
+| — | 负对数似然与逻辑损失 | [中文](faq/negative-log-likelihood-logistic-loss.md) · [原文归档](../sebastianraschka-articles/faq/negative-log-likelihood-logistic-loss.md) · [出处](<https://sebastianraschka.com/faq/docs/negative-log-likelihood-logistic-loss.html>) | 译文 |
+| — | 我的神经网络误差上升，是哪里出了问题？ | [中文](faq/neuralnet-error.md) · [原文归档](../sebastianraschka-articles/faq/neuralnet-error.md) · [出处](<https://sebastianraschka.com/faq/docs/neuralnet-error.html>) | 译文 |
+| — | 下一 token 预测（next-token prediction）是如何训练大语言模型的？ | [中文](faq/next-token-prediction.md) · [原文归档](../sebastianraschka-articles/faq/next-token-prediction.md) · [出处](<https://sebastianraschka.com/faq/docs/next-token-prediction.html>) | 译文 |
+| — | 如何调试一个人工神经网络算法？ | [中文](faq/nnet-debugging-checklist.md) · [原文归档](../sebastianraschka-articles/faq/nnet-debugging-checklist.md) · [出处](<https://sebastianraschka.com/faq/docs/nnet-debugging-checklist.html>) | 译文 |
+| — | SVM 支持向量的数量说明了什么 | [中文](faq/num-support-vectors.md) · [原文归档](../sebastianraschka-articles/faq/num-support-vectors.md) · [出处](<https://sebastianraschka.com/faq/docs/num-support-vectors.html>) | 译文 |
+| — | 如何为交叉验证选择折数 | [中文](faq/number-of-kfolds.md) · [原文归档](../sebastianraschka-articles/faq/number-of-kfolds.md) · [出处](<https://sebastianraschka.com/faq/docs/number-of-kfolds.html>) | 译文 |
+| — | 现代开放模型如何平衡质量、速度与内存？ | [中文](faq/open-models-quality-speed-memory.md) · [原文归档](../sebastianraschka-articles/faq/open-models-quality-speed-memory.md) · [出处](<https://sebastianraschka.com/faq/docs/open-models-quality-speed-memory.html>) | 译文 |
+| — | 应该从什么时候开始为开源做贡献？ | [中文](faq/open-source.md) · [原文归档](../sebastianraschka-articles/faq/open-source.md) · [出处](<https://sebastianraschka.com/faq/docs/open-source.html>) | 译文 |
+| — | 用数据减少过拟合 | [中文](faq/overfitting-data.md) · [原文归档](../sebastianraschka-articles/faq/overfitting-data.md) · [出处](<https://sebastianraschka.com/faq/docs/overfitting-data.html>) | 译文 |
+| — | 通过模型层面的改动减少过拟合 | [中文](faq/overfitting-model.md) · [原文归档](../sebastianraschka-articles/faq/overfitting-model.md) · [出处](<https://sebastianraschka.com/faq/docs/overfitting-model.html>) | 译文 |
+| — | 什么是过拟合？ | [中文](faq/overfitting.md) · [原文归档](../sebastianraschka-articles/faq/overfitting.md) · [出处](<https://sebastianraschka.com/faq/docs/overfitting.html>) | 译文 |
+| — | 参数化与非参数化学习算法 | [中文](faq/parametric_vs_nonparametric.md) · [原文归档](../sebastianraschka-articles/faq/parametric_vs_nonparametric.md) · [出处](<https://sebastianraschka.com/faq/docs/parametric_vs_nonparametric.html>) | 译文 |
+| — | 均值中心化与特征缩放如何影响 PCA | [中文](faq/pca-scaling.md) · [原文归档](../sebastianraschka-articles/faq/pca-scaling.md) · [出处](<https://sebastianraschka.com/faq/docs/pca-scaling.html>) | 译文 |
+| — | Pearson R 与简单线性回归有什么区别？ | [中文](faq/pearson-r-vs-linear-regr.md) · [原文归档](../sebastianraschka-articles/faq/pearson-r-vs-linear-regr.md) · [出处](<https://sebastianraschka.com/faq/docs/pearson-r-vs-linear-regr.html>) | 译文 |
+| — | 什么是困惑度，它究竟能告诉我们关于 LLM 的什么信息？ | [中文](faq/perplexity-what-it-means.md) · [原文归档](../sebastianraschka-articles/faq/perplexity-what-it-means.md) · [出处](<https://sebastianraschka.com/faq/docs/perplexity-what-it-means.html>) | 译文 |
+| — | 何时使用泊松回归与有序回归 | [中文](faq/poisson-ordinal.md) · [原文归档](../sebastianraschka-articles/faq/poisson-ordinal.md) · [出处](<https://sebastianraschka.com/faq/docs/poisson-ordinal.html>) | 译文 |
+| — | 位置信息在基于 Transformer 的 LLM 中起什么作用？ | [中文](faq/positional-information-transformer.md) · [原文归档](../sebastianraschka-articles/faq/positional-information-transformer.md) · [出处](<https://sebastianraschka.com/faq/docs/positional-information-transformer.html>) | 译文 |
+| — | 为什么预训练 LLM 难以遵循指令 | [中文](faq/pretrained-answer-questions-but-bad-instructions.md) · [原文归档](../sebastianraschka-articles/faq/pretrained-answer-questions-but-bad-instructions.md) · [出处](<https://sebastianraschka.com/faq/docs/pretrained-answer-questions-but-bad-instructions.html>) | 译文 |
+| — | 预训练 vs. 微调 vs. 指令微调 | [中文](faq/pretraining-vs-finetuning-vs-instruction-finetuning.md) · [原文归档](../sebastianraschka-articles/faq/pretraining-vs-finetuning-vs-instruction-finetuning.md) · [出处](<https://sebastianraschka.com/faq/docs/pretraining-vs-finetuning-vs-instruction-finetuning.html>) | 译文 |
+| — | 似然与概率有什么区别？ | [中文](faq/probability-vs-likelihood.md) · [原文归档](../sebastianraschka-articles/faq/probability-vs-likelihood.md) · [出处](<https://sebastianraschka.com/faq/docs/probability-vs-likelihood.html>) | 译文 |
+| — | 正则化逻辑回归的概率视角 | [中文](faq/probablistic-logistic-regression.md) · [原文归档](../sebastianraschka-articles/faq/probablistic-logistic-regression.md) · [出处](<https://sebastianraschka.com/faq/docs/probablistic-logistic-regression.html>) | 译文 |
+| — | 交叉熵损失是合格的度量吗？ | [中文](faq/proper-metric-cross-entropy.md) · [原文归档](../sebastianraschka-articles/faq/proper-metric-cross-entropy.md) · [出处](<https://sebastianraschka.com/faq/docs/proper-metric-cross-entropy.html>) | 译文 |
+| — | 平方误差损失是合格的度量吗？ | [中文](faq/proper-metric-squared-error.md) · [原文归档](../sebastianraschka-articles/faq/proper-metric-squared-error.md) · [出处](<https://sebastianraschka.com/faq/docs/proper-metric-squared-error.html>) | 译文 |
+| — | PyTorch 中的交叉熵损失及其替代方案 | [中文](faq/pytorch-crossentropy.md) · [原文归档](../sebastianraschka-articles/faq/pytorch-crossentropy.md) · [出处](<https://sebastianraschka.com/faq/docs/pytorch-crossentropy.html>) | 译文 |
+| — | 如今 R 在数据科学中还被广泛使用吗？ | [中文](faq/r-in-datascience.md) · [原文归档](../sebastianraschka-articles/faq/r-in-datascience.md) · [出处](<https://sebastianraschka.com/faq/docs/r-in-datascience.html>) | 译文 |
+| — | 随机森林在每个树还是每个节点上做特征采样 | [中文](faq/random-forest-feature-subsets.md) · [原文归档](../sebastianraschka-articles/faq/random-forest-feature-subsets.md) · [出处](<https://sebastianraschka.com/faq/docs/random-forest-feature-subsets.html>) | 译文 |
+| — | 随机森林什么时候会表现得很糟糕？ | [中文](faq/random-forest-perform-terribly.md) · [原文归档](../sebastianraschka-articles/faq/random-forest-perform-terribly.md) · [出处](<https://sebastianraschka.com/faq/docs/random-forest-perform-terribly.html>) | 译文 |
+| — | 我们如何对广义线性模型进行正则化？ | [中文](faq/regularization-linear.md) · [原文归档](../sebastianraschka-articles/faq/regularization-linear.md) · [出处](<https://sebastianraschka.com/faq/docs/regularization-linear.html>) | 译文 |
+| — | 正则化总能改进逻辑回归吗？ | [中文](faq/regularized-logistic-regression-performance.md) · [原文归档](../sebastianraschka-articles/faq/regularized-logistic-regression-performance.md) · [出处](<https://sebastianraschka.com/faq/docs/regularized-logistic-regression-performance.html>) | 译文 |
+| — | 为什么 ReLU 函数在 x=0 处不可导？ | [中文](faq/relu-derivative.md) · [原文归档](../sebastianraschka-articles/faq/relu-derivative.md) · [出处](<https://sebastianraschka.com/faq/docs/relu-derivative.html>) | 译文 |
+| — | 为什么 LLM 会陷入重复循环 | [中文](faq/repetition-loops-generation.md) · [原文归档](../sebastianraschka-articles/faq/repetition-loops-generation.md) · [出处](<https://sebastianraschka.com/faq/docs/repetition-loops-generation.html>) | 译文 |
+| — | 嵌入、表示与潜在空间之比较 | [中文](faq/representation-embedding-latent.md) · [原文归档](../sebastianraschka-articles/faq/representation-embedding-latent.md) · [出处](<https://sebastianraschka.com/faq/docs/representation-embedding-latent.html>) | 译文 |
+| — | 从宏观上看，RLHF 与 DPO 有何不同？ | [中文](faq/rlhf-vs-dpo.md) · [原文归档](../sebastianraschka-articles/faq/rlhf-vs-dpo.md) · [出处](<https://sebastianraschka.com/faq/docs/rlhf-vs-dpo.html>) | 译文 |
+| — | 为什么许多现代 LLM 使用 RMSNorm 而不是 LayerNorm？ | [中文](faq/rmsnorm-vs-layernorm.md) · [原文归档](../sebastianraschka-articles/faq/rmsnorm-vs-layernorm.md) · [出处](<https://sebastianraschka.com/faq/docs/rmsnorm-vs-layernorm.html>) | 译文 |
+| — | RoPE 与绝对位置嵌入之比较 | [中文](faq/rope-vs-absolute-positional-embeddings.md) · [原文归档](../sebastianraschka-articles/faq/rope-vs-absolute-positional-embeddings.md) · [出处](<https://sebastianraschka.com/faq/docs/rope-vs-absolute-positional-embeddings.html>) | 译文 |
+| — | 为什么我们需要复用训练参数来变换测试数据？ | [中文](faq/scale-training-test.md) · [原文归档](../sebastianraschka-articles/faq/scale-training-test.md) · [出处](<https://sebastianraschka.com/faq/docs/scale-training-test.html>) | 译文 |
+| — | 我该如何选择 SVM 核函数？ | [中文](faq/select_svm_kernels.md) · [原文归档](../sebastianraschka-articles/faq/select_svm_kernels.md) · [出处](<https://sebastianraschka.com/faq/docs/select_svm_kernels.html>) | 译文 |
+| — | LLM 中的自注意力 | [中文](faq/self-attention.md) · [原文归档](../sebastianraschka-articles/faq/self-attention.md) · [出处](<https://sebastianraschka.com/faq/docs/self-attention.html>) | 译文 |
+| — | 什么是自监督学习？它什么时候有用？ | [中文](faq/self-supervised.md) · [原文归档](../sebastianraschka-articles/faq/self-supervised.md) · [出处](<https://sebastianraschka.com/faq/docs/self-supervised.html>) | 译文 |
+| — | 半监督学习的优势与局限 | [中文](faq/semi-vs-supervised.md) · [原文归档](../sebastianraschka-articles/faq/semi-vs-supervised.md) · [出处](<https://sebastianraschka.com/faq/docs/semi-vs-supervised.html>) | 译文 |
+| — | 在机器学习中实现随机梯度下降 | [中文](faq/sgd-methods.md) · [原文归档](../sebastianraschka-articles/faq/sgd-methods.md) · [出处](<https://sebastianraschka.com/faq/docs/sgd-methods.html>) | 译文 |
+| — | 短上下文与长上下文 LLM 之比较 | [中文](faq/short-context-vs-long-context-llms.md) · [原文归档](../sebastianraschka-articles/faq/short-context-vs-long-context-llms.md) · [出处](<https://sebastianraschka.com/faq/docs/short-context-vs-long-context-llms.html>) | 译文 |
+| — | 从简单 GPT 到生产环境 | [中文](faq/simple-gpt-to-production-stack.md) · [原文归档](../sebastianraschka-articles/faq/simple-gpt-to-production-stack.md) · [出处](<https://sebastianraschka.com/faq/docs/simple-gpt-to-production-stack.html>) | 译文 |
+| — | 滑动窗口注意力 | [中文](faq/sliding-window-attention.md) · [原文归档](../sebastianraschka-articles/faq/sliding-window-attention.md) · [出处](<https://sebastianraschka.com/faq/docs/sliding-window-attention.html>) | 译文 |
+| — | softmax 与多项 logistic 损失详解 | [中文](faq/softmax.md) · [原文归档](../sebastianraschka-articles/faq/softmax.md) · [出处](<https://sebastianraschka.com/faq/docs/softmax.html>) | 译文 |
+| — | 什么是 Softmax 回归，它与 Logistic 回归有什么关系？ | [中文](faq/softmax_regression.md) · [原文归档](../sebastianraschka-articles/faq/softmax_regression.md) · [出处](<https://sebastianraschka.com/faq/docs/softmax_regression.html>) | 译文 |
+| — | 为什么测试数据必须使用训练集的缩放参数 | [中文](faq/standardize-param-reuse.md) · [原文归档](../sebastianraschka-articles/faq/standardize-param-reuse.md) · [出处](<https://sebastianraschka.com/faq/docs/standardize-param-reuse.html>) | 译文 |
+| — | 有状态训练与无状态训练有什么区别？ | [中文](faq/stateless-stateful.md) · [原文归档](../sebastianraschka-articles/faq/stateless-stateful.md) · [出处](<https://sebastianraschka.com/faq/docs/stateless-stateful.html>) | 译文 |
+| — | 统计建模 vs. 机器学习 | [中文](faq/statistical-modeling-vs-machine-learning.md) · [原文归档](../sebastianraschka-articles/faq/statistical-modeling-vs-machine-learning.md) · [出处](<https://sebastianraschka.com/faq/docs/statistical-modeling-vs-machine-learning.html>) | 译文 |
+| — | 如何将 SVM 应用于类别型数据？ | [中文](faq/svm_for_categorical_data.md) · [原文归档](../sebastianraschka-articles/faq/svm_for_categorical_data.md) · [出处](<https://sebastianraschka.com/faq/docs/svm_for_categorical_data.html>) | 译文 |
+| — | 现代 LLM 中的 SwiGLU | [中文](faq/swiglu-modern-llms.md) · [原文归档](../sebastianraschka-articles/faq/swiglu-modern-llms.md) · [出处](<https://sebastianraschka.com/faq/docs/swiglu-modern-llms.html>) | 译文 |
+| — | tanh 与 Logistic Sigmoid 之间的关系 | [中文](faq/tanh-sigmoid-relationship.md) · [原文归档](../sebastianraschka-articles/faq/tanh-sigmoid-relationship.md) · [出处](<https://sebastianraschka.com/faq/docs/tanh-sigmoid-relationship.html>) | 译文 |
+| — | 温度、top-k 与 top-p 采样 | [中文](faq/temperature-topk-topp-sampling.md) · [原文归档](../sebastianraschka-articles/faq/temperature-topk-topp-sampling.md) · [出处](<https://sebastianraschka.com/faq/docs/temperature-topk-topp-sampling.html>) | 译文 |
+| — | TensorFlow 和 scikit-learn 的主要区别是什么？ | [中文](faq/tensorflow-vs-scikitlearn.md) · [原文归档](../sebastianraschka-articles/faq/tensorflow-vs-scikitlearn.md) · [出处](<https://sebastianraschka.com/faq/docs/tensorflow-vs-scikitlearn.html>) | 译文 |
+| — | 分词与字节对编码 | [中文](faq/tokenization-bpe.md) · [原文归档](../sebastianraschka-articles/faq/tokenization-bpe.md) · [出处](<https://sebastianraschka.com/faq/docs/tokenization-bpe.html>) | 译文 |
+| — | 面向 LLM 工作负载的 torch.compile | [中文](faq/torch-compile-llm-workloads.md) · [原文归档](../sebastianraschka-articles/faq/torch-compile-llm-workloads.md) · [出处](<https://sebastianraschka.com/faq/docs/torch-compile-llm-workloads.html>) | 译文 |
+| — | PyTorch 中的训练循环长什么样？ | [中文](faq/training-loop-in-pytorch.md) · [原文归档](../sebastianraschka-articles/faq/training-loop-in-pytorch.md) · [出处](<https://sebastianraschka.com/faq/docs/training-loop-in-pytorch.html>) | 译文 |
+| — | 标签数据受限时的监督学习 | [中文](faq/types-of-supervised-learning.md) · [原文归档](../sebastianraschka-articles/faq/types-of-supervised-learning.md) · [出处](<https://sebastianraschka.com/faq/docs/types-of-supervised-learning.html>) | 译文 |
+| — | 神经网络反向传播的直观图解 | [中文](faq/visual-backpropagation.md) · [原文归档](../sebastianraschka-articles/faq/visual-backpropagation.md) · [出处](<https://sebastianraschka.com/faq/docs/visual-backpropagation.html>) | 译文 |
+| — | 对齐一个大语言模型（LLM）意味着什么 | [中文](faq/what-does-it-mean-to-align-an-llm.md) · [原文归档](../sebastianraschka-articles/faq/what-does-it-mean-to-align-an-llm.md) · [出处](<https://sebastianraschka.com/faq/docs/what-does-it-mean-to-align-an-llm.html>) | 译文 |
+| — | 什么是大语言模型（LLM）？ | [中文](faq/what-is-an-llm.md) · [原文归档](../sebastianraschka-articles/faq/what-is-an-llm.md) · [出处](<https://sebastianraschka.com/faq/docs/what-is-an-llm.html>) | 译文 |
+| — | LLM 预训练教会了模型什么 | [中文](faq/what-pretraining-teaches.md) · [原文归档](../sebastianraschka-articles/faq/what-pretraining-teaches.md) · [出处](<https://sebastianraschka.com/faq/docs/what-pretraining-teaches.html>) | 译文 |
+| — | GQA 与滑动窗口注意力（SWA）的选择 | [中文](faq/when-gqa-and-swa.md) · [原文归档](../sebastianraschka-articles/faq/when-gqa-and-swa.md) · [出处](<https://sebastianraschka.com/faq/docs/when-gqa-and-swa.html>) | 译文 |
+| — | SFT 期间何时掩蔽提示 token | [中文](faq/when-mask-prompt-tokens.md) · [原文归档](../sebastianraschka-articles/faq/when-mask-prompt-tokens.md) · [出处](<https://sebastianraschka.com/faq/docs/when-mask-prompt-tokens.html>) | 译文 |
+| — | 什么时候应该做数据归一化/标准化？ | [中文](faq/when-to-standardize.md) · [原文归档](../sebastianraschka-articles/faq/when-to-standardize.md) · [出处](<https://sebastianraschka.com/faq/docs/when-to-standardize.html>) | 译文 |
+| — | LoRA 适配器应该插入在哪里 | [中文](faq/where-to-insert-lora-adapters.md) · [原文归档](../sebastianraschka-articles/faq/where-to-insert-lora-adapters.md) · [出处](<https://sebastianraschka.com/faq/docs/where-to-insert-lora-adapters.html>) | 译文 |
+| — | 为什么大语言模型（LLM）的上下文长度很重要 | [中文](faq/why-context-length-matters.md) · [原文归档](../sebastianraschka-articles/faq/why-context-length-matters.md) · [出处](<https://sebastianraschka.com/faq/docs/why-context-length-matters.html>) | 译文 |
+| — | 为什么 LLM 评估比分类更难 | [中文](faq/why-llm-evaluation-harder-than-classification.md) · [原文归档](../sebastianraschka-articles/faq/why-llm-evaluation-harder-than-classification.md) · [出处](<https://sebastianraschka.com/faq/docs/why-llm-evaluation-harder-than-classification.html>) | 译文 |
+| — | 为什么 LLM 项目会在消费级硬件上失败 | [中文](faq/why-llm-projects-fail-consumer-hardware.md) · [原文归档](../sebastianraschka-articles/faq/why-llm-projects-fail-consumer-hardware.md) · [出处](<https://sebastianraschka.com/faq/docs/why-llm-projects-fail-consumer-hardware.html>) | 译文 |
+| — | 为什么 MoE 模型参数巨大、激活计算却更低 | [中文](faq/why-moe-huge-params-lower-active-compute.md) · [原文归档](../sebastianraschka-articles/faq/why-moe-huge-params-lower-active-compute.md) · [出处](<https://sebastianraschka.com/faq/docs/why-moe-huge-params-lower-active-compute.html>) | 译文 |
+| — | 为什么偏好调优常在 SFT 之后 | [中文](faq/why-preference-tuning-after-sft.md) · [原文归档](../sebastianraschka-articles/faq/why-preference-tuning-after-sft.md) · [出处](<https://sebastianraschka.com/faq/docs/why-preference-tuning-after-sft.html>) | 译文 |
+| — | 为什么提示模板对 LLM 很重要 | [中文](faq/why-prompt-templates-matter.md) · [原文归档](../sebastianraschka-articles/faq/why-prompt-templates-matter.md) · [出处](<https://sebastianraschka.com/faq/docs/why-prompt-templates-matter.html>) | 译文 |
 
-### 2016（3 篇）
+### llm-architecture-gallery
 
-- [机器学习模型评估：第一部分](blog/2016/model-evaluation-selection-part1.md)
-- [机器学习模型评估：第 2 部分](blog/2016/model-evaluation-selection-part2.md)
-- [机器学习模型评估：第三部分](blog/2016/model-evaluation-selection-part3.md)
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| — | Artificial Analysis 智能指数（Intelligence Index） | [中文](llm-architecture-gallery/aa-intelligence-index.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/aa-intelligence-index.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/aa-intelligence-index/>) | 译文 |
+| — | LLM 架构画廊 - 激活参数百分比 | [中文](llm-architecture-gallery/active-parameter-ratio.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/active-parameter-ratio.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/active-parameter-ratio/>) | 译文 |
+| — | 逐层注意力预算 | [中文](llm-architecture-gallery/attention-budgeting.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/attention-budgeting.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/attention-budgeting/>) | 译文 |
+| — | LLM 架构画廊 - 注意力机制分布 | [中文](llm-architecture-gallery/attention-mechanism-distribution.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/attention-mechanism-distribution.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/attention-mechanism-distribution/>) | 译文 |
+| — | 注意力残差（AttnRes） | [中文](llm-architecture-gallery/attention-residuals.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/attention-residuals.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/attention-residuals/>) | 译文 |
+| — | LLM 架构画廊更新日志 | [中文](llm-architecture-gallery/changelog.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/changelog.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/changelog/>) | 译文 |
+| — | 压缩卷积注意力 | [中文](llm-architecture-gallery/compressed-convolutional-attention.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/compressed-convolutional-attention.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/compressed-convolutional-attention/>) | 译文 |
+| — | CSA 与 HCA | [中文](llm-architecture-gallery/csa-hca.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/csa-hca.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/csa-hca/>) | 译文 |
+| — | DeepSeek 稀疏注意力（DSA） | [中文](llm-architecture-gallery/deepseek-sparse-attention.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/deepseek-sparse-attention.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/deepseek-sparse-attention/>) | 译文 |
+| — | 门控注意力（Gated Attention） | [中文](llm-architecture-gallery/gated-attention.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/gated-attention.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/gated-attention/>) | 译文 |
+| — | 门控残差（GR） | [中文](llm-architecture-gallery/gated-residuals.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/gated-residuals.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/gated-residuals/>) | 译文 |
+| — | 分组查询注意力（GQA） | [中文](llm-architecture-gallery/gqa.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/gqa.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/gqa/>) | 译文 |
+| — | 混合注意力 | [中文](llm-architecture-gallery/hybrid-attention.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/hybrid-attention.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/hybrid-attention/>) | 译文 |
+| — | IndexShare | [中文](llm-architecture-gallery/indexshare.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/indexshare.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/indexshare/>) | 译文 |
+| — | 每 token KV 缓存（bf16） | [中文](llm-architecture-gallery/kv-cache-calculations.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/kv-cache-calculations.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/kv-cache-calculations/>) | 译文 |
+| — | 跨层 KV 共享 | [中文](llm-architecture-gallery/kv-sharing.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/kv-sharing.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/kv-sharing/>) | 译文 |
+| — | 潜在 MoE | [中文](llm-architecture-gallery/latent-moe.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/latent-moe.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/latent-moe/>) | 译文 |
+| — | 循环 Transformer（Looped Transformer） | [中文](llm-architecture-gallery/looped-depth-sharing.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/looped-depth-sharing.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/looped-depth-sharing/>) | 译文 |
+| — | LLM 内存计算器 | [中文](llm-architecture-gallery/memory-calculator.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/memory-calculator.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/memory-calculator/>) | 译文 |
+| — | 多头注意力（MHA） | [中文](llm-architecture-gallery/mha.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/mha.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/mha/>) | 译文 |
+| — | 流形约束超连接 | [中文](llm-architecture-gallery/mhc.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/mhc.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/mhc/>) | 译文 |
+| — | 多头潜在注意力（MLA） | [中文](llm-architecture-gallery/mla.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/mla.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/mla/>) | 译文 |
+| — | 专家混合（MoE） | [中文](llm-architecture-gallery/moe.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/moe.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/moe/>) | 译文 |
+| — | 多 token 预测（MTP） | [中文](llm-architecture-gallery/mtp.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/mtp.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/mtp/>) | 译文 |
+| — | 无位置嵌入（NoPE） | [中文](llm-architecture-gallery/nope.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/nope.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/nope/>) | 译文 |
+| — | 逐层嵌入（PLE） | [中文](llm-architecture-gallery/per-layer-embeddings.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/per-layer-embeddings.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/per-layer-embeddings/>) | 译文 |
+| — | PolyNorm | [中文](llm-architecture-gallery/polynorm.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/polynorm.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/polynorm/>) | 译文 |
+| — | QK-Norm | [中文](llm-architecture-gallery/qk-norm.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/qk-norm.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/qk-norm/>) | 译文 |
+| — | Qwen 稀疏注意力 | [中文](llm-architecture-gallery/qwen-sparse-attention.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/qwen-sparse-attention.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/qwen-sparse-attention/>) | 译文 |
+| — | 短卷积（ShortConv） | [中文](llm-architecture-gallery/shortconv.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/shortconv.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/shortconv/>) | 译文 |
+| — | 滑动窗口注意力（SWA） | [中文](llm-architecture-gallery/swa.md) · [原文归档](../sebastianraschka-articles/llm-architecture-gallery/swa.md) · [出处](<https://sebastianraschka.com/llm-architecture-gallery/swa/>) | 译文 |
 
-### 2018（2 篇）
+### magazine
 
-- [机器学习模型评估：第 4 部分](blog/2018/model-evaluation-selection-part4.md)
-- [面向人脸图像的半对抗网络](blog/2018/semi-adversarial-nets-1.md)
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-09-09 | GPT-6 Astra、循环 Transformer 与隐藏推理 | [中文](magazine/2026/gpt-6-astra-looped-transformers-and.md) · [原文归档](../sebastianraschka-articles/magazine/2026/gpt-6-astra-looped-transformers-and.md) · [出处](<https://magazine.sebastianraschka.com/p/gpt-6-astra-looped-transformers-and>) | 译文 |
 
-### 2019（2 篇）
-
-- [UW-Madison 学生项目展示](blog/2019/student-gallery-1.md)
-- [第三版有什么新内容](blog/2019/whats-new-in-the-3rd-edition.md)
-
-### 2020（4 篇）
-
-- [《Architects of Intelligence》书评](blog/2020/book-review-1-architects-of-intelligence.md)
-- [可解释机器学习](blog/2020/interpretable-ml-1.md)
-- [机器学习与深度学习导论](blog/2020/intro-to-dl-ch01.md)
-- [NumPy 与 Matplotlib 入门](blog/2020/numpy-intro.md)
-
-### 2021（5 篇）
-
-- [深度学习导论](blog/2021/dl-course.md)
-- [机器学习视频课程](blog/2021/ml-course.md)
-- [机器学习与深度学习数据集](blog/2021/ml-dl-datasets.md)
-- [我如何保持项目井井有条](blog/2021/project-management.md)
-- [《Deep Learning with PyTorch》书评](blog/2021/pytorch-deeplearning-review.md)
-
-### 2022（11 篇）
-
-- [Ahead of AI 创刊，接下来要做什么？](blog/2022/ahead-of-ai-and-whats-next.md)
-- [Batch Size 取 2 的幂的迷思](blog/2022/batch-size-2.md)
-- [机器学习分类器的置信区间](blog/2022/confidence-intervals-for-ml.md)
-- [PyTorch DataPipes 与 DataLoader](blog/2022/datapipes.md)
-- [表格数据的深度学习](blog/2022/deep-learning-for-tabular-data.md)
-- [构建超分辨率 GAN](blog/2022/lightning-app-srgan-1.md)
-- [深度学习模型服务化：Lightning + 云](blog/2022/lightning-app-srgan-2.md)
-- [损失函数学习笔记](blog/2022/losses-learned-part1.md)
-- [PyTorch 与 Scikit-Learn 新书发布](blog/2022/ml-pytorch-book.md)
-- [在 M1 GPU 上运行 PyTorch](blog/2022/pytorch-m1-gpu.md)
-- [TorchMetrics](blog/2022/torchmetrics.md)
-
-### 2023（16 篇）
-
-- [寻找准确的 AI 信息](blog/2023/chatgpt-dilemma.md)
-- [PyTorch 图像数据增强方法](blog/2023/data-augmentation-pytorch.md)
-- [检测 LLM 生成的内容](blog/2023/detect-ai.md)
-- [使用 LoRA 对 Falcon LLM 进行微调](blog/2023/falcon-finetuning.md)
-- [如何跟上 AI 研究与新闻的步伐](blog/2023/keeping-up-with-ai.md)
-- [参数高效的 LLM 微调](blog/2023/llm-finetuning-llama-adapter.md)
-- [使用 LoRA 微调大语言模型](blog/2023/llm-finetuning-lora.md)
-- [大语言模型的混合精度技术](blog/2023/llm-mixed-precision-copy.md)
-- [大语言模型阅读清单](blog/2023/llm-reading-list.md)
-- [LLM Efficiency Challenge 2023 参赛指南](blog/2023/neurips2023-starter-guide.md)
-- [2022 年机器学习与 AI 开源项目亮点](blog/2023/open-source-highlights-2022.md)
-- [从数据集视角看大语言模型](blog/2023/optimizing-LLMs-dataset-perspective.md)
-- [PyTorch 训练提速技巧](blog/2023/pytorch-faster.md)
-- [PyTorch 大语言模型显存优化](blog/2023/pytorch-memory-optimization.md)
-- [从零实现自注意力](blog/2023/self-attention-from-scratch.md)
-- [在云端 GPU 上训练 XGBoost](blog/2023/xgboost-gpu.md)
-
-### 2025（4 篇）
-
-- [从零实现 BPE 分词器](blog/2025/bpe-from-scratch.md)
-- [DGX Spark 本地 PyTorch 使用体验](blog/2025/dgx-impressions.md)
-- [机器学习/AI 的 Hello World：从随机森林到 RLVR](blog/2025/hello-world-ai.md)
-- [如何从技术书中获得最大收益](blog/2025/reading-books.md)
-
-### 2026（38 篇）
-
-- [20 万订阅者](blog/2026/ahead-of-ai-reached-200000-subscribers.md)
-- [算法秘密：LLM 研究中的「算法秘密」](blog/2026/algorithmic-secrets-in-llm-research.md)
-- [Amazon Ergo 1.1T 架构笔记](blog/2026/amazon-ergo-1-1t-architecture-notes.md)
-- [《AI Reasoning Models》课程上线](blog/2026/ai-reasoning-models-course.md)
-- [《Build a Reasoning Model (From Scratch)》正式出版](blog/2026/build-a-reasoning-model-from-scratch-is-out.md)
-- [《从零构建推理模型》现已登陆 Amazon](blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md)
-- [Claude 文本水印的工作原理](blog/2026/claude-text-watermarking.md)
-- [从零实现 DeepSeek 稀疏注意力](blog/2026/deepseek-sparse-attention-from-scratch.md)
-- [早安，Qwen4！不平凡的一周！](blog/2026/good-morning-qwen4.md)
-- [Gemma 4 架构与基准测试笔记](blog/2026/gemma-4-release-notes.md)
-- [聚焦后训练](blog/2026/focusing-on-llm-post-training.md)
-- [开源权重模型落后多少？](blog/2026/how-far-behind-are-open-weight-models.md)
-- [GLM-5.2 IndexShare 架构笔记](blog/2026/glm-5-2-indexshare.md)
-- [GLM-5.3-Flash 架构笔记](blog/2026/glm-5-3-flash-architecture-notes.md)
-- [GPT 5.6 的配置与默认选择](blog/2026/gpt-5-6-configurations.md)
-- [Inkling 架构与基准测试笔记](blog/2026/inkling-architecture-benchmark-notes.md)
-- [Jev 与泛化](blog/2026/jev-classification-generalization.md)
-- [Kimi K3 架构笔记](blog/2026/kimi-k3-architecture-notes.md)
-- [LLM Architecture Gallery 差异对比工具](blog/2026/llm-architecture-gallery-diff-tool.md)
-- [走进 LLM Architecture Gallery](blog/2026/llm-architecture-gallery.md)
-- [从零实现 LLM 架构（演讲）](blog/2026/llm-architectures-from-scratch-talk.md)
-- [LLMs From Scratch 突破 100,000 GitHub Stars](blog/2026/llms-from-scratch-reaches-100000-github-stars.md)
-- [本地开放权重 LLM 编程执行框架实测笔记](blog/2026/local-open-weight-llms-coding-harnesses.md)
-- [MiniMax M2 技术报告笔记](blog/2026/minimax-m2-technical-report.md)
-- [Muse Glimmer 30B 架构笔记- [MiMo-V2.6 Pro 训练笔记](blog/2026/mimo-v2-6-pro-architecture-training-notes.md)
-](blog/2026/muse-glimmer-30b-architecture-notes.md)
-- [Nemotron 3 Super 吞吐量笔记](blog/2026/nemotron-3-super-throughput.md)
-- [Nemotron 3 Ultra 潜在 MoE 笔记](blog/2026/nemotron-3-ultra-latent-moe.md)
-- [North Mini Code 编程智能体笔记](blog/2026/north-mini-code-agentic-coding.md)
-- [Pacing ≠ 放缓开发](blog/2026/pacing-development.md)
-- [六个值得关注的开放权重模型架构笔记](blog/2026/notable-open-weight-models-this-week.md)
-- [OpenAI Astra 与循环 Transformer](blog/2026/openai-astra-looped-transformers.md)
-- [推理模型新书读书会问答活动](blog/2026/reasoning-model-book-club-q-and-a.md)
-- [推理模型一书清单 6.5 勘误](blog/2026/reasoning-model-listing-6-5-correction.md)
-- [推理模型与代码环境搭建](blog/2026/reasoning-models-and-agents-from-scratch.md)
-- [State of AI 2026 访谈](blog/2026/state-of-ai-interview.md)
-- [使用本地编程智能体](blog/2026/using-local-coding-agents.md)
-- [VibeThinker-3B 后训练笔记](blog/2026/vibethinker-3b-post-training.md)
-
-## 旧技术专栏 articles（27 / 27 篇）
-
-- [特征缩放与归一化](articles/2014_about_feature_scaling.md)
-- [朴素贝叶斯与文本分类](articles/2014_naive_bayes_1.md)
-- [监督机器学习基础](articles/2014_intro_supervised_learning.md)
-- [RBF 核 PCA 与核技巧](articles/2014_kernel_pca.md)
-- [主成分分析（PCA）：三步教程](articles/2015_pca_in_3_steps.md)
-
-## FAQ 问答（180 篇）
-
-- [人工神经网络的激活函数](faq/activation-functions.md)
-- [人工智能与机器学习是什么关系？](faq/ai-and-ml.md)
-- [推理阶段的自回归文本生成是如何工作的？](faq/autoregressive-text-generation.md)
-- [如何避免过拟合？](faq/avoid-overfitting.md)
-- [适用于任意损失与激活函数的反向传播](faq/backprop-arbitrary.md)
-- [为什么词袋表示是稀疏的](faq/bag-of-words-sparsity.md)
-- [随机森林与装袋、提升的对比](faq/bagging-boosting-rf.md)
-- [基座模型、指令模型与推理模型的对比](faq/base-vs-instruct-vs-reasoning-model.md)
-- [批处理如何影响 LLM 训练速度与内存占用？](faq/batching-training-speed-memory.md)
-- [哪些机器学习算法可以算是最好的？](faq/best-ml-algo.md)
-- [为什么一些 LLM 会去掉线性层中的偏置项？](faq/bias-terms-modern-llms.md)
-- [从零构建指令数据集有哪些好方法？](faq/build-instruction-dataset.md)
-- [GPT 风格语言模型中的因果注意力](faq/causal-attention.md)
-- [如何选择预测建模技术](faq/choosing-technique.md)
-- [分类器有哪些大的类别？](faq/classifier-categories.md)
-- [作为学习机器的分类是如何发展起来的？](faq/classifier-history.md)
-- [用于可视化分类器行为的玩具数据集](faq/clf-behavior-data.md)
-- [闭式解对比梯度下降与 SGD](faq/closed-form-vs-gd.md)
-- [如何在效率和准确率上比较监督学习算法？](faq/compare-supervised.md)
-- [F1 分数如何帮助应对类别不平衡问题？](faq/computing-the-f1-score.md)
-- [机器学习中的代价函数与损失函数](faq/cost-vs-loss.md)
-- [协方差和相关性有什么区别？](faq/covariance-vs-correlation.md)
-- [以数据为中心的 AI 与以模型为中心的机器学习](faq/data-centric-ai.md)
-- [我应该专注于数据科学中的哪条学习路径/方向？](faq/data-science-career.md)
-- [数据挖掘有哪些不同的研究领域？](faq/datamining-overview.md)
-- [机器学习与数据挖掘研究](faq/datamining-vs-ml.md)
-- [数据预处理与特征工程](faq/dataprep-vs-dataengin.md)
-- [什么是数据科学和机器学习？](faq/datascience-ml.md)
-- [二叉决策树与不纯度指标](faq/decision-tree-binary.md)
-- [决策树在大型数据集上的局限](faq/decision-tree-disadvantages.md)
-- [为什么决策树使用熵而不是分类误差](faq/decisiontree-error-vs-entropy.md)
-- [有哪些学习深度学习的好书或好论文？](faq/deep-learning-resources.md)
-- [在深度学习、SVM 与随机森林之间做选择](faq/deeplearn-vs-svm-randomforest.md)
-- [为什么有些人讨厌神经网络/深度学习？](faq/deeplearning-criticism.md)
-- [什么是数据科学的定义？](faq/definition_data-science.md)
-- [稠密 Qwen 与专家混合（MoE）Qwen 模型](faq/dense-qwen-vs-moe-qwen.md)
-- [感知机、ADALINE 与神经网络的比较](faq/diff-perceptron-adaline-neuralnet.md)
-- [深度学习及其与机器学习的关系](faq/difference-deep-and-normal-learning.md)
-- [分类器与模型有什么区别？](faq/difference_classifier_model.md)
-- [机器学习中的降维方法](faq/dimensionality-reduction.md)
-- [直接偏好优化（DPO）与监督微调](faq/dpo-vs-supervised-finetuning.md)
-- [dropout 是在非线性激活函数之前还是之后施加？](faq/dropout-activation.md)
-- [dropout 技术背后的基本思想是什么？](faq/dropout.md)
-- [嵌入层即作用于独热 token 上的线性层](faq/embedding-linear-onehot.md)
-- [在机器学习中，欧氏距离是什么？](faq/euclidean-distance.md)
-- [如何评估模型？](faq/evaluate-a-model.md)
-- [评估 LLM 输出与开放式回答](faq/evaluating-llm-outputs.md)
-- [精确匹配 vs. LLM 评审评估](faq/exact-match-vs-llm-as-a-judge.md)
-- [全连接层可以被卷积层替代吗？](faq/fc-to-conv.md)
-- [过滤式、包裹式与嵌入式特征选择](faq/feature_sele_categories.md)
-- [少样本学习 vs. 传统监督学习](faq/few-shot.md)
-- [如何将预训练 LLM 微调用于文本分类？](faq/finetune-llm-text-classification.md)
-- [最早在 GPU 上训练的卷积神经网络](faq/first-cnn-gpu.md)
-- [多 GPU 训练之前应先做的单 GPU 优化](faq/first-optimizations-before-multi-gpu.md)
-- [FlashAttention 如何加速 LLM 训练](faq/flashattention-why-it-mattered.md)
-- [为什么完全微调比 LoRA 贵这么多？](faq/full-finetuning-vs-lora-cost.md)
-- [GPT、Llama、Qwen 与 Gemma 架构对比](faq/gpt-llama-qwen-gemma-comparison.md)
-- [GPT 风格模型的主要构建模块有哪些？](faq/gpt-style-model-building-blocks.md)
-- [从 GPT 风格到 Llama 风格模型的架构变化](faq/gpt-style-to-llama-style.md)
-- [什么是梯度下降和随机梯度下降？](faq/gradient-optimization.md)
-- [现代大语言模型中的分组查询注意力（GQA）](faq/grouped-query-attention.md)
-- [为什么要从零实现机器学习算法？](faq/implementing-from-scratch.md)
-- [为什么推理是串行的，而训练却可以高度并行？](faq/inference-sequential-vs-training-parallel.md)
-- [LLM 预训练的输入-目标训练样本是如何构造的？](faq/input-target-pretraining-examples.md)
-- [指令微调、工具使用与推理式训练有什么区别？](faq/instruct-tuning-vs-tool-use-vs-reasoning-training.md)
-- [指令微调如何改进基础模型](faq/instruction-finetuning-practical-usefulness.md)
-- [为什么深度网络花了这么久才被发明出来？](faq/inventing-deeplearning.md)
-- [聚类有哪些问题？](faq/issues-with-clustering.md)
-- [为什么长上下文会让 KV 缓存成为内存瓶颈](faq/kv-cache-long-context-bottleneck.md)
-- [什么是 KV 缓存，它为什么能让 LLM 推理更快？](faq/kv-cache.md)
-- [处理大量特征的机器学习](faq/large-num-features.md)
-- [为什么近邻算法是一种惰性算法？](faq/lazy-knn.md)
-- [降维时线性判别分析（LDA）与主成分分析（PCA）有什么区别？](faq/lda-vs-pca.md)
-- [推导线性回归与 Adaline 的梯度下降](faq/linear-gradient-derivative.md)
-- [从零构建 LLM 的主要阶段](faq/llm-from-scratch-stages.md)
-- [有限硬件上 LLM 的训练与推理瓶颈](faq/llm-limited-hardware-bottlenecks.md)
-- [逻辑回归有解析解吗？](faq/logistic-analytical.md)
-- [袋装和提升可以与逻辑回归一起使用吗？](faq/logistic-boosting.md)
-- [逻辑 sigmoid 函数的导数是什么？](faq/logistic-sigmoid-derivative.md)
-- [逻辑回归——为什么用 sigmoid 函数？](faq/logistic-why-sigmoid.md)
-- [为什么逻辑回归被视为线性模型？](faq/logistic_regression_linear.md)
-- [逻辑回归 vs. 神经网络](faq/logisticregr-neuralnet.md)
-- [秩 rank 和缩放系数 alpha 在实践中如何影响 LoRA 的行为？](faq/lora-rank-alpha.md)
-- [语言模型的 LoRA 与全量微调](faq/lora-vs-full-finetuning.md)
-- [彩票假设及其实际用途](faq/lottery-ticket.md)
-- [为什么模型训练损失很低，生成的文本却依然很差？](faq/low-loss-but-poor-text.md)
-- [为什么深度学习库这么多？](faq/many-deeplearning-libs.md)
-- [什么时候应该用中位数而不是均值（平均数）？](faq/median-vs-mean.md)
-- [什么是内存映射的权重加载，它什么时候有用？](faq/memory-mapped-weight-loading.md)
-- [你认为在学习过程中有一位导师有多重要？](faq/mentor.md)
-- [处理缺失数据有哪些常用方法？](faq/missing-data.md)
-- [为什么 `bfloat16` 这类混合精度在实践中如此有用？](faq/mixed-precision-bfloat16.md)
-- [专家混合（MoE）与稠密 LLM 的对比](faq/mixture-of-experts.md)
-- [你会为机器学习初学者设计怎样的学习路线？](faq/ml-curriculum.md)
-- [机器学习的现实应用](faq/ml-examples.md)
-- [机器学习的起源是什么？](faq/ml-origins.md)
-- [数据科学、机器学习与 Python 社区](faq/ml-python-communities.md)
-- [如何判断一个问题能否用机器学习解决？](faq/ml-solvable.md)
-- [你会如何向软件工程师解释机器学习？](faq/ml-to-a-programmer.md)
-- [为什么加载模型可能需要远超预期的内存？](faq/model-loading-memory-than-expected.md)
-- [数据科学中的模型选择 vs. Kaggle](faq/model-selection-in-datascience.md)
-- [均方误差（MSE）的导数是什么？](faq/mse-derivative.md)
-- [为什么 Transformer LLM 使用多头注意力](faq/multi-head-attention.md)
-- [多分类任务最好的验证指标是什么？](faq/multiclass-metric.md)
-- [朴素贝叶斯的决策边界是什么？](faq/naive-bayes-boundary.md)
-- [朴素贝叶斯中混合使用二值与连续特征](faq/naive-bayes-vartypes.md)
-- [朴素贝叶斯与逻辑回归](faq/naive-bayes-vs-logistic-regression.md)
-- [为什么说朴素贝叶斯分类器是“朴素”的？](faq/naive-naive-bayes.md)
-- [负对数似然与逻辑损失](faq/negative-log-likelihood-logistic-loss.md)
-- [我的神经网络误差上升，是哪里出了问题？](faq/neuralnet-error.md)
-- [下一 token 预测（next-token prediction）是如何训练大语言模型的？](faq/next-token-prediction.md)
-- [如何调试一个人工神经网络算法？](faq/nnet-debugging-checklist.md)
-- [SVM 支持向量的数量说明了什么](faq/num-support-vectors.md)
-- [如何为交叉验证选择折数](faq/number-of-kfolds.md)
-- [现代开放模型如何平衡质量、速度与内存？](faq/open-models-quality-speed-memory.md)
-- [应该从什么时候开始为开源做贡献？](faq/open-source.md)
-- [用数据减少过拟合](faq/overfitting-data.md)
-- [通过模型层面的改动减少过拟合](faq/overfitting-model.md)
-- [什么是过拟合？](faq/overfitting.md)
-- [参数化与非参数化学习算法](faq/parametric_vs_nonparametric.md)
-- [均值中心化与特征缩放如何影响 PCA](faq/pca-scaling.md)
-- [Pearson R 与简单线性回归有什么区别？](faq/pearson-r-vs-linear-regr.md)
-- [什么是困惑度，它究竟能告诉我们关于 LLM 的什么信息？](faq/perplexity-what-it-means.md)
-- [何时使用泊松回归与有序回归](faq/poisson-ordinal.md)
-- [位置信息在基于 Transformer 的 LLM 中起什么作用？](faq/positional-information-transformer.md)
-- [为什么预训练 LLM 难以遵循指令](faq/pretrained-answer-questions-but-bad-instructions.md)
-- [预训练 vs. 微调 vs. 指令微调](faq/pretraining-vs-finetuning-vs-instruction-finetuning.md)
-- [似然与概率有什么区别？](faq/probability-vs-likelihood.md)
-- [正则化逻辑回归的概率视角](faq/probablistic-logistic-regression.md)
-- [交叉熵损失是合格的度量吗？](faq/proper-metric-cross-entropy.md)
-- [平方误差损失是合格的度量吗？](faq/proper-metric-squared-error.md)
-- [PyTorch 中的交叉熵损失及其替代方案](faq/pytorch-crossentropy.md)
-- [如今 R 在数据科学中还被广泛使用吗？](faq/r-in-datascience.md)
-- [随机森林在每个树还是每个节点上做特征采样](faq/random-forest-feature-subsets.md)
-- [随机森林什么时候会表现得很糟糕？](faq/random-forest-perform-terribly.md)
-- [我们如何对广义线性模型进行正则化？](faq/regularization-linear.md)
-- [正则化总能改进逻辑回归吗？](faq/regularized-logistic-regression-performance.md)
-- [为什么 ReLU 函数在 x=0 处不可导？](faq/relu-derivative.md)
-- [为什么 LLM 会陷入重复循环](faq/repetition-loops-generation.md)
-- [嵌入、表示与潜在空间之比较](faq/representation-embedding-latent.md)
-- [从宏观上看，RLHF 与 DPO 有何不同？](faq/rlhf-vs-dpo.md)
-- [为什么许多现代 LLM 使用 RMSNorm 而不是 LayerNorm？](faq/rmsnorm-vs-layernorm.md)
-- [RoPE 与绝对位置嵌入之比较](faq/rope-vs-absolute-positional-embeddings.md)
-- [为什么我们需要复用训练参数来变换测试数据？](faq/scale-training-test.md)
-- [我该如何选择 SVM 核函数？](faq/select_svm_kernels.md)
-- [LLM 中的自注意力](faq/self-attention.md)
-- [什么是自监督学习？它什么时候有用？](faq/self-supervised.md)
-- [半监督学习的优势与局限](faq/semi-vs-supervised.md)
-- [在机器学习中实现随机梯度下降](faq/sgd-methods.md)
-- [短上下文与长上下文 LLM 之比较](faq/short-context-vs-long-context-llms.md)
-- [从简单 GPT 到生产环境](faq/simple-gpt-to-production-stack.md)
-- [滑动窗口注意力](faq/sliding-window-attention.md)
-- [softmax 与多项 logistic 损失详解](faq/softmax.md)
-- [什么是 Softmax 回归，它与 Logistic 回归有什么关系？](faq/softmax_regression.md)
-- [为什么测试数据必须使用训练集的缩放参数](faq/standardize-param-reuse.md)
-- [有状态训练与无状态训练有什么区别？](faq/stateless-stateful.md)
-- [统计建模 vs. 机器学习](faq/statistical-modeling-vs-machine-learning.md)
-- [如何将 SVM 应用于类别型数据？](faq/svm_for_categorical_data.md)
-- [现代 LLM 中的 SwiGLU](faq/swiglu-modern-llms.md)
-- [tanh 与 Logistic Sigmoid 之间的关系](faq/tanh-sigmoid-relationship.md)
-- [温度、top-k 与 top-p 采样](faq/temperature-topk-topp-sampling.md)
-- [TensorFlow 和 scikit-learn 的主要区别是什么？](faq/tensorflow-vs-scikitlearn.md)
-- [分词与字节对编码](faq/tokenization-bpe.md)
-- [面向 LLM 工作负载的 torch.compile](faq/torch-compile-llm-workloads.md)
-- [PyTorch 中的训练循环长什么样？](faq/training-loop-in-pytorch.md)
-- [标签数据受限时的监督学习](faq/types-of-supervised-learning.md)
-- [神经网络反向传播的直观图解](faq/visual-backpropagation.md)
-- [对齐一个大语言模型（LLM）意味着什么](faq/what-does-it-mean-to-align-an-llm.md)
-- [什么是大语言模型（LLM）？](faq/what-is-an-llm.md)
-- [LLM 预训练教会了模型什么](faq/what-pretraining-teaches.md)
-- [GQA 与滑动窗口注意力（SWA）的选择](faq/when-gqa-and-swa.md)
-- [SFT 期间何时掩蔽提示 token](faq/when-mask-prompt-tokens.md)
-- [什么时候应该做数据归一化/标准化？](faq/when-to-standardize.md)
-- [LoRA 适配器应该插入在哪里](faq/where-to-insert-lora-adapters.md)
-- [为什么大语言模型（LLM）的上下文长度很重要](faq/why-context-length-matters.md)
-- [为什么 LLM 评估比分类更难](faq/why-llm-evaluation-harder-than-classification.md)
-- [为什么 LLM 项目会在消费级硬件上失败](faq/why-llm-projects-fail-consumer-hardware.md)
-- [为什么 MoE 模型参数巨大、激活计算却更低](faq/why-moe-huge-params-lower-active-compute.md)
-- [为什么偏好调优常在 SFT 之后](faq/why-preference-tuning-after-sft.md)
-- [为什么提示模板对 LLM 很重要](faq/why-prompt-templates-matter.md)
+<!-- END GENERATED INDEX -->

@@ -17,10 +17,10 @@ SGLang 团队 2026 年 10 月 22 日
 
 本页目录
 
-- [从一开始就基于 TorchNeuron 构建](#built-on-torchneuron-from-the-start)
-- [Beta 版包含的内容](#whats-in-the-beta)
-- [早期预览：异构 RL](#early-preview-heterogeneous-rl)
-- [加入 Beta](#join-the-beta)
+- [从一开始就基于 TorchNeuron 构建](#从一开始就基于-torchneuron-构建)
+- [Beta 版包含的内容](#beta-版包含的内容)
+- [早期预览：异构 RL](#早期预览异构-rl)
+- [加入 Beta](#加入-beta)
 
 过去一年中，我们与 [Miles](https://github.com/radixark/miles) 的 RL rollout 一起，持续扩展 SGLang 支持的硬件，并在新开放模型发布首日即提供支持。现在，我们正在与 AWS 合作，将 SGLang 带到 [AWS Trainium](https://aws.amazon.com/ai/machine-learning/trainium/)。
 

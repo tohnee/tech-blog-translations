@@ -32,11 +32,11 @@ translated: 2026-09-13
 
 ## 目录
 
-- [模型混合（MoM）与混合专家（MoE）](#mixture-of-models-vs-mixture-of-experts)
-- [MoM 的设计哲学](#the-mom-design-philosophy)
-- [AMD GPU 上的在线演示](#live-demo-on-amd-gpus)
-- [基于信号的路由](#signal-based-routing)
-- [自己部署](#deploy-your-own)
+- [模型混合（MoM）与混合专家（MoE）](#模型混合mom与混合专家moe)
+- [MoM 的设计哲学](#mom-的设计哲学)
+- [AMD GPU 上的在线演示](#amd-gpu-上的在线演示)
+- [基于信号的路由](#基于信号的路由)
+- [自己部署](#如何在-amd-gpumi300xmi355x上运行)
 
 ---
 

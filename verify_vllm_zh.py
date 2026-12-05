@@ -2,8 +2,9 @@
 """Verify the zh translation archive and build vllm-articles-zh/README.md."""
 import json
 import re
-from collections import defaultdict
 from pathlib import Path
+
+from build_master_index import main as build_indexes
 
 ROOT = Path(__file__).parent
 EN = ROOT / "vllm-articles"
@@ -20,12 +21,11 @@ def fm_field(text: str, field: str) -> str:
     return val
 
 
-def main() -> None:
+def main() -> int:
     meta = json.loads((EN / "meta.json").read_text())
     meta.sort(key=lambda p: (p["slug"][:4], p["slug"]))
     problems: list[str] = []
     rows = []
-    by_year: dict[str, list] = defaultdict(list)
 
     for p in meta:
         slug = p["slug"]
@@ -52,8 +52,6 @@ def main() -> None:
         if len(en_math) > 3 and len(zh_math) < len(en_math) * 0.9:
             problems.append(
                 f"MATH LOSS: {slug} en={len(en_math)} zh={len(zh_math)}")
-        year = slug[:4]
-        by_year[year].append((slug, title, p["url"]))
         rows.append((slug, title))
 
     done = len(rows)
@@ -62,30 +60,8 @@ def main() -> None:
     for pr in problems:
         print("  !!", pr)
 
-    # README
-    lines = [
-        "# vLLM 官方博客中文翻译",
-        "",
-        "vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中文翻译"
-        "（术语遵循本项目[翻译规范](../TRANSLATION_GUIDE_VLLM.md)）。",
-        "",
-        f"## 进度：{done} / {len(meta)}",
-        "",
-    ]
-    for year in sorted(by_year):
-        lines.append(f"## {year} 年")
-        lines.append("")
-        for slug, title, url in by_year[year]:
-            lines.append(
-                f"- [x] [{title}](posts/{slug}.md) · [EN]({url})")
-        lines.append("")
-    lines.append("---")
-    lines.append("")
-    lines.append("英文原文存档见 [`vllm-articles/`](../vllm-articles/)；"
-                 "翻译规范与术语表见 [`TRANSLATION_GUIDE_VLLM.md`](../TRANSLATION_GUIDE_VLLM.md)。")
-    (ZH / "README.md").write_text("\n".join(lines))
-    print(f"README written with {done} entries")
+    return build_indexes()
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

@@ -1,106 +1,112 @@
 # xAI 文章中文索引
 
 > x.ai/news（经 Wayback Machine 存档；直连受 Cloudflare 拦截）
-> 英文归档 `xai-articles/`（98 篇），中文 `xai-articles-zh/`（98 篇）。
-> 翻译规范：`TRANSLATION_GUIDE_AI_VENDORS.md`；arXiv 论文在 `papers/` 子目录（译文同样在 `*-zh/papers/`）。
 
-| 篇数 | 98 EN → 98 ZH |
-|---|---|
-| ✅ 📝 | 2026-06-15 | Agent Dashboard in Grok Build | `posts/agent-dashboard.md` |
-| ✅ 📝 | 2026-05-06 | New Compute Partnership with Anthropic | `posts/anthropic-compute-partnership.md` |
-| ✅ 📝 | 2025-03-30 | api | `posts/api.md` |
-| ✅ 📝 | 2026-09-01 | Biosecurity at the frontier | `posts/biosafety-at-the-frontier.md` |
-| ✅ 📝 | 2026-06-01 | Composer 2.5 | `posts/composer-2-5.md` |
-| ✅ 📝 | 2026-11-02 | Giving every team a data scientist with Grok Bot | `posts/data-bot.md` |
-| ✅ 📝 | 2026-09-03 | Designing Grok Bot for a world of persistent agents | `posts/designing-grok-bot.md` |
-| ✅ 📝 | 2025-12-11 | el-salvador-partnership | `posts/el-salvador-partnership.md` |
-| ✅ 📝 | 2025-07-14 | government | `posts/government.md` |
-| ✅ 📝 | 2025-03-11 | grok-1.5 | `posts/grok-1.5.md` |
-| ✅ 📝 | 2025-03-12 | grok-1.5v | `posts/grok-1.5v.md` |
-| ✅ 📝 | 2025-03-13 | Try Grok on 𝕏 | `posts/grok-1212.md` |
-| ✅ 📝 | 2025-03-12 | grok-2 | `posts/grok-2.md` |
-| ✅ 📝 | 2025-03-11 | grok-3 | `posts/grok-3.md` |
-| ✅ 📝 | 2025-11-20 | Agent Tools API | `posts/grok-4-1-fast.md` |
-| ✅ 📝 | 2025-11-17 | Grok 4.1 | `posts/grok-4-1.md` |
-| ✅ 📝 | 2026-07-22 | Bringing Grok 4.5 to iOS, Android, Web, and X | `posts/grok-4-5-everywhere.md` |
-| ✅ 📝 | 2026-07-08 | Introducing Grok 4.5 | `posts/grok-4-5.md` |
-| ✅ 📝 | 2026-08-19 | Grok 4.6 on Amazon Bedrock | `posts/grok-4-6-amazon-bedrock.md` |
-| ✅ 📝 | 2026-08-14 | Grok 4.6 in GitHub Copilot | `posts/grok-4-6-github-copilot.md` |
-| ✅ 📝 | 2026-08-26 | Grok 4.6 on Microsoft Foundry | `posts/grok-4-6-microsoft-foundry.md` |
-| ✅ 📝 | 2026-08-21 | Grok 4.6 on Gemini Enterprise Agent Platform | `posts/grok-4-6-vertex-ai.md` |
-| ✅ 📝 | 2026-08-12 | Introducing Grok 4.6 | `posts/grok-4-6.md` |
-| ✅ 📝 | 2026-09-21 | Introducing Grok 4.7 | `posts/grok-4-7.md` |
-| ✅ 📝 | 2025-09-19 | grok-4-fast | `posts/grok-4-fast.md` |
-| ✅ 📝 | 2025-07-11 | grok-4 | `posts/grok-4.md` |
-| ✅ 📝 | 2026-06-17 | Grok on Amazon Bedrock | `posts/grok-amazon-bedrock.md` |
-| ✅ 📝 | 2026-07-16 | Automations in Grok | `posts/grok-automations.md` |
-| ✅ 📝 | 2026-11-02 | Introducing Grok Bot 1.0 | `posts/grok-bot-1-0.md` |
-| ✅ 📝 | 2026-11-16 | Building an accounting team with Grok Bot | `posts/grok-bot-accounting.md` |
-| ✅ 📝 | 2026-08-29 | Grok Bot now works with X | `posts/grok-bot-and-x.md` |
-| ✅ 📝 | 2026-09-22 | How SpaceXAI is using Grok Bot to scale customer support | `posts/grok-bot-customer-support.md` |
-| ✅ 📝 | 2026-09-03 | Grok Bot for Enterprise | `posts/grok-bot-for-enterprise.md` |
-| ✅ 📝 | 2026-08-21 | Grok Bot is now included with more plans | `posts/grok-bot-more-plans.md` |
-| ✅ 📝 | 2026-09-04 | Setting Grok Bot loose on procurement | `posts/grok-bot-procurement.md` |
-| ✅ 📝 | 2026-10-27 | Your next sales teammate should be a Grok Bot | `posts/grok-bot-sales.md` |
-| ✅ 📝 | 2026-05-29 | Grok Build 0.1 on API | `posts/grok-build-0-1.md` |
-| ✅ 📝 | 2026-05-14 | Introducing Grok BuildEarly Beta | `posts/grok-build-cli.md` |
-| ✅ 📝 | 2026-08-19 | Grok Build on web and mobile | `posts/grok-build-for-everyone.md` |
-| ✅ 📝 | 2026-09-16 | Memory in Grok Build | `posts/grok-build-memory.md` |
-| ✅ 📝 | 2026-07-28 | Introducing Build Mode | `posts/grok-build-mode.md` |
-| ✅ 📝 | 2026-07-15 | Grok Build is Now Open Source | `posts/grok-build-open-source.md` |
-| ✅ 📝 | 2026-01-01 | grok-business | `posts/grok-business.md` |
-| ✅ 📝 | 2025-08-28 | grok-code-fast-1 | `posts/grok-code-fast-1.md` |
-| ✅ 📝 | 2026-01-01 | grok-collections-api | `posts/grok-collections-api.md` |
-| ✅ 📝 | 2026-05-06 | Connectors now on Grok Web | `posts/grok-connectors.md` |
-| ✅ 📝 | 2026-04-30 | Custom Voices and Voice Library | `posts/grok-custom-voices.md` |
-| ✅ 📝 | 2026-06-18 | Grok on Databricks | `posts/grok-databricks.md` |
-| ✅ 📝 | 2026-06-10 | Bringing real-time market sentiment to Tori, from eToro | `posts/grok-etoro.md` |
-| ✅ 📝 | 2026-07-28 | Grok 4.5 in GitHub Copilot | `posts/grok-github-copilot.md` |
-| ✅ 📝 | 2025-11-19 | grok-goes-global | `posts/grok-goes-global.md` |
-| ✅ 📝 | 2026-06-09 | Powering Gopuff's Go agent | `posts/grok-gopuff.md` |
-| ✅ 📝 | 2026-05-15 | Connect Grok to Hermes Agent | `posts/grok-hermes.md` |
-| ✅ 📝 | 2025-03-13 | grok-image-generation-release | `posts/grok-image-generation-release.md` |
-| ✅ 📝 | 2026-06-03 | Grok Imagine 1.5 Preview | `posts/grok-imagine-1-5.md` |
-| ✅ 📝 | 2026-01-29 | grok-imagine-api | `posts/grok-imagine-api.md` |
-| ✅ 📝 | 2026-08-07 | Imagine Image 2.0 | `posts/grok-imagine-image-2.md` |
-| ✅ 📝 | 2026-05-06 | Grok Imagine Quality Mode API | `posts/grok-imagine-quality-mode.md` |
-| ✅ 📝 | 2026-07-31 | Imagine Video 1.5 with References | `posts/grok-imagine-video-1-5-references.md` |
-| ✅ 📝 | 2026-06-16 | Grok Imagine Video 1.5 | `posts/grok-imagine-video-1-5.md` |
-| ✅ 📝 | 2026-06-25 | Explore the markets with Interactive Brokers and Grok | `posts/grok-interactive-brokers.md` |
-| ✅ 📝 | 2026-05-27 | Use Grok in Kilo Code | `posts/grok-kilocode.md` |
-| ✅ 📝 | 2026-05-22 | Use Grok in OpenClaw | `posts/grok-openclaw.md` |
-| ✅ 📝 | 2026-05-21 | Use Grok in OpenCode | `posts/grok-opencode.md` |
-| ✅ 📝 | 2025-03-16 | grok-os | `posts/grok-os.md` |
-| ✅ 📝 | 2026-06-11 | Grok Build Plugin Marketplace | `posts/grok-plugin-marketplace.md` |
-| ✅ 📝 | 2026-05-18 | Skills in web, iOS, and Android | `posts/grok-skills.md` |
-| ✅ 📝 | 2026-04-17 | Grok Speech to Text and Text to Speech APIs | `posts/grok-stt-and-tts-apis.md` |
-| ✅ 📝 | 2026-06-03 | Grok Becomes the Voice of Vapi | `posts/grok-vapi.md` |
-| ✅ 📝 | 2026-10-14 | Introducing Grok Voice 3.0 | `posts/grok-voice-3.md` |
-| ✅ 📝 | 2025-12-17 | grok-voice-agent-api | `posts/grok-voice-agent-api.md` |
-| ✅ 📝 | 2026-07-01 | Introducing the Voice Agent Builder | `posts/grok-voice-agent-builder.md` |
-| ✅ 📝 | 2026-04-23 | Grok Voice Think Fast 1.0 | `posts/grok-voice-think-fast-1.md` |
-| ✅ 📝 | 2026-07-29 | Grok Voice Think Fast 2.0 | `posts/grok-voice-think-fast-2.md` |
-| ✅ 📝 | 2026-09-18 | Introducing Grok Voice Transcribe 2.0 | `posts/grok-voice-transcribe-2.md` |
-| ✅ 📝 | 2026-06-15 | Use Grok in Warp | `posts/grok-warp.md` |
-| ✅ 📝 | 2025-03-14 | grok | `posts/grok.md` |
-| ✅ 📝 | 2026-10-20 | Using Grok Bot to detect and respond to incidents | `posts/incident-sweep.md` |
-| ✅ 📝 | 2026-07-20 | Grok for Excel | `posts/introducing-excel-addin.md` |
-| ✅ 📝 | 2026-06-22 | Introducing /goal | `posts/introducing-goal.md` |
-| ✅ 📝 | 2026-07-24 | Grok in Google Workspace | `posts/introducing-google-workspace-addon.md` |
-| ✅ 📝 | 2026-08-11 | Introducing Grok Bot | `posts/introducing-grok-bot.md` |
-| ✅ 📝 | 2026-07-21 | Grok for Outlook | `posts/introducing-outlook-addin.md` |
-| ✅ 📝 | 2026-06-16 | Grok for PowerPoint | `posts/introducing-powerpoint-addin.md` |
-| ✅ 📝 | 2026-06-18 | Grok for Word | `posts/introducing-word-addin.md` |
-| ✅ 📝 | 2025-03-29 | model-card | `posts/model-card.md` |
-| ✅ 📝 | 2026-07-06 | 21 New Flagship Grok Voices | `posts/new-flagship-voices.md` |
-| ✅ 📝 | 2025-09-26 | onegov | `posts/onegov.md` |
-| ✅ 📝 | 2026-10-22 | Introducing the SpaceX Super Intelligence Partner Network | `posts/partnernetworkannouncement.md` |
-| ✅ 📝 | 2025-03-19 | Code editor & SDK | `posts/prompt-ide.md` |
-| ✅ 📝 | 2025-03-19 | series-b | `posts/series-b.md` |
-| ✅ 📝 | 2025-03-13 | series-c | `posts/series-c.md` |
-| ✅ 📝 | 2026-01-06 | series-e | `posts/series-e.md` |
-| ✅ 📝 | 2026-09-28 | Team Bots: AI coworkers that learn from your team | `posts/team-bots.md` |
-| ✅ 📝 | 2025-12-23 | us-gov-dept-of-war | `posts/us-gov-dept-of-war.md` |
-| ✅ 📝 | 2026-07-23 | Workflows in Grok Build | `posts/workflows.md` |
-| ✅ 📝 | 2026-10-12 | Introducing The X Subscription | `posts/x-subscription.md` |
-| ✅ 📝 | 2026-02-02 | xai-joins-spacex | `posts/xai-joins-spacex.md` |
+<!-- BEGIN GENERATED INDEX -->
+
+> 原文归档 **98** 份 · 中文 **98** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
+
+## 归档目录
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-11-16 | 用 Grok Bot 组建会计团队 | [中文](posts/grok-bot-accounting.md) · [原文归档](../xai-articles/posts/grok-bot-accounting.md) · [出处](<https://x.ai/news/grok-bot-accounting>) | 译文 |
+| 2026-11-02 | 用 Grok Bot 为每个团队配备一名数据科学家 | [中文](posts/data-bot.md) · [原文归档](../xai-articles/posts/data-bot.md) · [出处](<https://x.ai/news/data-bot>) | 译文 |
+| 2026-11-02 | Grok Bot 1.0 正式发布 | [中文](posts/grok-bot-1-0.md) · [原文归档](../xai-articles/posts/grok-bot-1-0.md) · [出处](<https://x.ai/news/grok-bot-1-0>) | 译文 |
+| 2026-10-27 | 你的下一位销售队友，应该是一名 Grok Bot | [中文](posts/grok-bot-sales.md) · [原文归档](../xai-articles/posts/grok-bot-sales.md) · [出处](<https://x.ai/news/grok-bot-sales>) | 译文 |
+| 2026-10-22 | 正式推出 SpaceXAI 超级智能合作伙伴网络 | [中文](posts/partnernetworkannouncement.md) · [原文归档](../xai-articles/posts/partnernetworkannouncement.md) · [出处](<https://x.ai/news/partnernetworkannouncement>) | 译文 |
+| 2026-10-20 | 用 Grok Bot 检测并响应事故 | [中文](posts/incident-sweep.md) · [原文归档](../xai-articles/posts/incident-sweep.md) · [出处](<https://x.ai/news/incident-sweep>) | 译文 |
+| 2026-10-14 | 推出 Grok Voice 3.0 | [中文](posts/grok-voice-3.md) · [原文归档](../xai-articles/posts/grok-voice-3.md) · [出处](<https://x.ai/news/grok-voice-3>) | 译文 |
+| 2026-10-12 | 推出 X 订阅 | [中文](posts/x-subscription.md) · [原文归档](../xai-articles/posts/x-subscription.md) · [出处](<https://x.ai/news/x-subscription>) | 译文 |
+| 2026-09-28 | Team Bots：向你的团队学习的 AI 同事 | [中文](posts/team-bots.md) · [原文归档](../xai-articles/posts/team-bots.md) · [出处](<https://x.ai/news/team-bots>) | 译文 |
+| 2026-09-22 | SpaceXAI 如何使用 Grok Bot 扩展客户支持 | [中文](posts/grok-bot-customer-support.md) · [原文归档](../xai-articles/posts/grok-bot-customer-support.md) · [出处](<https://x.ai/news/grok-bot-customer-support>) | 译文 |
+| 2026-09-21 | 推出 Grok 4.7 | [中文](posts/grok-4-7.md) · [原文归档](../xai-articles/posts/grok-4-7.md) · [出处](<https://x.ai/news/grok-4-7>) | 译文 |
+| 2026-09-18 | 推出 Grok Voice Transcribe 2.0 | [中文](posts/grok-voice-transcribe-2.md) · [原文归档](../xai-articles/posts/grok-voice-transcribe-2.md) · [出处](<https://x.ai/news/grok-voice-transcribe-2>) | 译文 |
+| 2026-09-16 | Grok Build 的记忆功能 | [中文](posts/grok-build-memory.md) · [原文归档](../xai-articles/posts/grok-build-memory.md) · [出处](<https://x.ai/news/grok-build-memory>) | 译文 |
+| 2026-09-04 | 放手让 Grok Bot 做采购 | [中文](posts/grok-bot-procurement.md) · [原文归档](../xai-articles/posts/grok-bot-procurement.md) · [出处](<https://x.ai/news/grok-bot-procurement>) | 译文 |
+| 2026-09-03 | 为持久化智能体的世界设计 Grok Bot | [中文](posts/designing-grok-bot.md) · [原文归档](../xai-articles/posts/designing-grok-bot.md) · [出处](<https://x.ai/news/designing-grok-bot>) | 译文 |
+| 2026-09-03 | Grok Bot 企业版 | [中文](posts/grok-bot-for-enterprise.md) · [原文归档](../xai-articles/posts/grok-bot-for-enterprise.md) · [出处](<https://x.ai/news/grok-bot-for-enterprise>) | 译文 |
+| 2026-09-01 | 前沿生物安全 | [中文](posts/biosafety-at-the-frontier.md) · [原文归档](../xai-articles/posts/biosafety-at-the-frontier.md) · [出处](<https://x.ai/news/biosafety-at-the-frontier>) | 译文 |
+| 2026-08-29 | Grok Bot 现已支持 X | [中文](posts/grok-bot-and-x.md) · [原文归档](../xai-articles/posts/grok-bot-and-x.md) · [出处](<https://x.ai/news/grok-bot-and-x>) | 译文 |
+| 2026-08-26 | Grok 4.6 登陆 Microsoft Foundry | [中文](posts/grok-4-6-microsoft-foundry.md) · [原文归档](../xai-articles/posts/grok-4-6-microsoft-foundry.md) · [出处](<https://x.ai/news/grok-4-6-microsoft-foundry>) | 译文 |
+| 2026-08-21 | Grok 4.6 登陆 Gemini Enterprise Agent Platform | [中文](posts/grok-4-6-vertex-ai.md) · [原文归档](../xai-articles/posts/grok-4-6-vertex-ai.md) · [出处](<https://x.ai/news/grok-4-6-vertex-ai>) | 译文 |
+| 2026-08-21 | Grok Bot 现已包含在更多套餐中 | [中文](posts/grok-bot-more-plans.md) · [原文归档](../xai-articles/posts/grok-bot-more-plans.md) · [出处](<https://x.ai/news/grok-bot-more-plans>) | 译文 |
+| 2026-08-19 | Grok 4.6 登陆 Amazon Bedrock | [中文](posts/grok-4-6-amazon-bedrock.md) · [原文归档](../xai-articles/posts/grok-4-6-amazon-bedrock.md) · [出处](<https://x.ai/news/grok-4-6-amazon-bedrock>) | 译文 |
+| 2026-08-19 | Grok Build 登陆 Web 与移动端 | [中文](posts/grok-build-for-everyone.md) · [原文归档](../xai-articles/posts/grok-build-for-everyone.md) · [出处](<https://x.ai/news/grok-build-for-everyone>) | 译文 |
+| 2026-08-14 | Grok 4.6 登陆 GitHub Copilot | [中文](posts/grok-4-6-github-copilot.md) · [原文归档](../xai-articles/posts/grok-4-6-github-copilot.md) · [出处](<https://x.ai/news/grok-4-6-github-copilot>) | 译文 |
+| 2026-08-12 | Grok 4.6 发布 | [中文](posts/grok-4-6.md) · [原文归档](../xai-articles/posts/grok-4-6.md) · [出处](<https://x.ai/news/grok-4-6>) | 译文 |
+| 2026-08-11 | 推出 Grok Bot | [中文](posts/introducing-grok-bot.md) · [原文归档](../xai-articles/posts/introducing-grok-bot.md) · [出处](<https://x.ai/news/introducing-grok-bot>) | 译文 |
+| 2026-08-07 | Imagine Image 2.0 | [中文](posts/grok-imagine-image-2.md) · [原文归档](../xai-articles/posts/grok-imagine-image-2.md) · [出处](<https://x.ai/news/grok-imagine-image-2>) | 译文 |
+| 2026-07-31 | 支持参考的 Imagine Video 1.5 | [中文](posts/grok-imagine-video-1-5-references.md) · [原文归档](../xai-articles/posts/grok-imagine-video-1-5-references.md) · [出处](<https://x.ai/news/grok-imagine-video-1-5-references>) | 译文 |
+| 2026-07-29 | 推出 Grok Voice Think Fast 2.0 | [中文](posts/grok-voice-think-fast-2.md) · [原文归档](../xai-articles/posts/grok-voice-think-fast-2.md) · [出处](<https://x.ai/news/grok-voice-think-fast-2>) | 译文 |
+| 2026-07-28 | 构建模式（Build Mode）发布 | [中文](posts/grok-build-mode.md) · [原文归档](../xai-articles/posts/grok-build-mode.md) · [出处](<https://x.ai/news/grok-build-mode>) | 译文 |
+| 2026-07-28 | Grok 4.5 登陆 GitHub Copilot | [中文](posts/grok-github-copilot.md) · [原文归档](../xai-articles/posts/grok-github-copilot.md) · [出处](<https://x.ai/news/grok-github-copilot>) | 译文 |
+| 2026-07-24 | Grok 登陆 Google Workspace | [中文](posts/introducing-google-workspace-addon.md) · [原文归档](../xai-articles/posts/introducing-google-workspace-addon.md) · [出处](<https://x.ai/news/introducing-google-workspace-addon>) | 译文 |
+| 2026-07-23 | Grok Build 中的 Workflows | [中文](posts/workflows.md) · [原文归档](../xai-articles/posts/workflows.md) · [出处](<https://x.ai/news/workflows>) | 译文 |
+| 2026-07-22 | Grok 4.5 登陆 iOS、Android、Web 与 X | [中文](posts/grok-4-5-everywhere.md) · [原文归档](../xai-articles/posts/grok-4-5-everywhere.md) · [出处](<https://x.ai/news/grok-4-5-everywhere>) | 译文 |
+| 2026-07-21 | Grok for Outlook | [中文](posts/introducing-outlook-addin.md) · [原文归档](../xai-articles/posts/introducing-outlook-addin.md) · [出处](<https://x.ai/news/introducing-outlook-addin>) | 译文 |
+| 2026-07-20 | Grok for Excel | [中文](posts/introducing-excel-addin.md) · [原文归档](../xai-articles/posts/introducing-excel-addin.md) · [出处](<https://x.ai/news/introducing-excel-addin>) | 译文 |
+| 2026-07-16 | Grok 中的自动化 | [中文](posts/grok-automations.md) · [原文归档](../xai-articles/posts/grok-automations.md) · [出处](<https://x.ai/news/grok-automations>) | 译文 |
+| 2026-07-15 | Grok Build 现已开源 | [中文](posts/grok-build-open-source.md) · [原文归档](../xai-articles/posts/grok-build-open-source.md) · [出处](<https://x.ai/news/grok-build-open-source>) | 译文 |
+| 2026-07-08 | Grok 4.5 发布 | [中文](posts/grok-4-5.md) · [原文归档](../xai-articles/posts/grok-4-5.md) · [出处](<https://x.ai/news/grok-4-5>) | 译文 |
+| 2026-07-06 | 21 个全新 Grok 旗舰声音 | [中文](posts/new-flagship-voices.md) · [原文归档](../xai-articles/posts/new-flagship-voices.md) · [出处](<https://x.ai/news/new-flagship-voices>) | 译文 |
+| 2026-07-01 | 推出 Voice Agent Builder | [中文](posts/grok-voice-agent-builder.md) · [原文归档](../xai-articles/posts/grok-voice-agent-builder.md) · [出处](<https://x.ai/news/grok-voice-agent-builder>) | 译文 |
+| 2026-06-25 | 与盈透证券和 Grok 一起探索市场 | [中文](posts/grok-interactive-brokers.md) · [原文归档](../xai-articles/posts/grok-interactive-brokers.md) · [出处](<https://x.ai/news/grok-interactive-brokers>) | 译文 |
+| 2026-06-22 | 推出 /goal | [中文](posts/introducing-goal.md) · [原文归档](../xai-articles/posts/introducing-goal.md) · [出处](<https://x.ai/news/introducing-goal>) | 译文 |
+| 2026-06-18 | Grok 登陆 Databricks | [中文](posts/grok-databricks.md) · [原文归档](../xai-articles/posts/grok-databricks.md) · [出处](<https://x.ai/news/grok-databricks>) | 译文 |
+| 2026-06-18 | Grok for Word | [中文](posts/introducing-word-addin.md) · [原文归档](../xai-articles/posts/introducing-word-addin.md) · [出处](<https://x.ai/news/introducing-word-addin>) | 译文 |
+| 2026-06-17 | Grok 登陆 Amazon Bedrock | [中文](posts/grok-amazon-bedrock.md) · [原文归档](../xai-articles/posts/grok-amazon-bedrock.md) · [出处](<https://x.ai/news/grok-amazon-bedrock>) | 译文 |
+| 2026-06-16 | Grok Imagine Video 1.5 | [中文](posts/grok-imagine-video-1-5.md) · [原文归档](../xai-articles/posts/grok-imagine-video-1-5.md) · [出处](<https://x.ai/news/grok-imagine-video-1-5>) | 译文 |
+| 2026-06-16 | Grok for PowerPoint | [中文](posts/introducing-powerpoint-addin.md) · [原文归档](../xai-articles/posts/introducing-powerpoint-addin.md) · [出处](<https://x.ai/news/introducing-powerpoint-addin>) | 译文 |
+| 2026-06-15 | Grok Build 中的智能体仪表盘 | [中文](posts/agent-dashboard.md) · [原文归档](../xai-articles/posts/agent-dashboard.md) · [出处](<https://x.ai/news/agent-dashboard>) | 译文 |
+| 2026-06-15 | 在 Warp 中使用 Grok | [中文](posts/grok-warp.md) · [原文归档](../xai-articles/posts/grok-warp.md) · [出处](<https://x.ai/news/grok-warp>) | 译文 |
+| 2026-06-11 | Grok Build 插件市场 | [中文](posts/grok-plugin-marketplace.md) · [原文归档](../xai-articles/posts/grok-plugin-marketplace.md) · [出处](<https://x.ai/news/grok-plugin-marketplace>) | 译文 |
+| 2026-06-10 | 为 eToro 的 Tori 带来实时市场情绪 | [中文](posts/grok-etoro.md) · [原文归档](../xai-articles/posts/grok-etoro.md) · [出处](<https://x.ai/news/grok-etoro>) | 译文 |
+| 2026-06-09 | 驱动 Gopuff 的 Go 智能体 | [中文](posts/grok-gopuff.md) · [原文归档](../xai-articles/posts/grok-gopuff.md) · [出处](<https://x.ai/news/grok-gopuff>) | 译文 |
+| 2026-06-03 | Grok Imagine 1.5 预览版 | [中文](posts/grok-imagine-1-5.md) · [原文归档](../xai-articles/posts/grok-imagine-1-5.md) · [出处](<https://x.ai/news/grok-imagine-1-5>) | 译文 |
+| 2026-06-03 | Grok 成为 Vapi 的声音 | [中文](posts/grok-vapi.md) · [原文归档](../xai-articles/posts/grok-vapi.md) · [出处](<https://x.ai/news/grok-vapi>) | 译文 |
+| 2026-06-01 | Composer 2.5 | [中文](posts/composer-2-5.md) · [原文归档](../xai-articles/posts/composer-2-5.md) · [出处](<https://x.ai/news/composer-2-5>) | 译文 |
+| 2026-05-29 | Grok Build 0.1 登陆 API | [中文](posts/grok-build-0-1.md) · [原文归档](../xai-articles/posts/grok-build-0-1.md) · [出处](<https://x.ai/news/grok-build-0-1>) | 译文 |
+| 2026-05-27 | 在 Kilo Code 中使用 Grok | [中文](posts/grok-kilocode.md) · [原文归档](../xai-articles/posts/grok-kilocode.md) · [出处](<https://x.ai/news/grok-kilocode>) | 译文 |
+| 2026-05-22 | 在 OpenClaw 中使用 Grok | [中文](posts/grok-openclaw.md) · [原文归档](../xai-articles/posts/grok-openclaw.md) · [出处](<https://x.ai/news/grok-openclaw>) | 译文 |
+| 2026-05-21 | 在 OpenCode 中使用 Grok | [中文](posts/grok-opencode.md) · [原文归档](../xai-articles/posts/grok-opencode.md) · [出处](<https://x.ai/news/grok-opencode>) | 译文 |
+| 2026-05-18 | Skills 登陆 Web、iOS 和 Android | [中文](posts/grok-skills.md) · [原文归档](../xai-articles/posts/grok-skills.md) · [出处](<https://x.ai/news/grok-skills>) | 译文 |
+| 2026-05-15 | 把 Grok 接入 Hermes Agent | [中文](posts/grok-hermes.md) · [原文归档](../xai-articles/posts/grok-hermes.md) · [出处](<https://x.ai/news/grok-hermes>) | 译文 |
+| 2026-05-14 | Grok Build 早期测试版发布 | [中文](posts/grok-build-cli.md) · [原文归档](../xai-articles/posts/grok-build-cli.md) · [出处](<https://x.ai/news/grok-build-cli>) | 译文 |
+| 2026-05-06 | 与 Anthropic 达成新的算力合作 | [中文](posts/anthropic-compute-partnership.md) · [原文归档](../xai-articles/posts/anthropic-compute-partnership.md) · [出处](<https://x.ai/news/anthropic-compute-partnership>) | 译文 |
+| 2026-05-06 | 连接器（Connectors）登陆 Grok 网页版 | [中文](posts/grok-connectors.md) · [原文归档](../xai-articles/posts/grok-connectors.md) · [出处](<https://x.ai/news/grok-connectors>) | 译文 |
+| 2026-05-06 | Grok Imagine 画质模式 API | [中文](posts/grok-imagine-quality-mode.md) · [原文归档](../xai-articles/posts/grok-imagine-quality-mode.md) · [出处](<https://x.ai/news/grok-imagine-quality-mode>) | 译文 |
+| 2026-04-30 | 自定义声音与声音库 | [中文](posts/grok-custom-voices.md) · [原文归档](../xai-articles/posts/grok-custom-voices.md) · [出处](<https://x.ai/news/grok-custom-voices>) | 译文 |
+| 2026-04-23 | Grok Voice Think Fast 1.0 | [中文](posts/grok-voice-think-fast-1.md) · [原文归档](../xai-articles/posts/grok-voice-think-fast-1.md) · [出处](<https://x.ai/news/grok-voice-think-fast-1>) | 译文 |
+| 2026-04-17 | Grok 语音转文字与文字转语音 API | [中文](posts/grok-stt-and-tts-apis.md) · [原文归档](../xai-articles/posts/grok-stt-and-tts-apis.md) · [出处](<https://x.ai/news/grok-stt-and-tts-apis>) | 译文 |
+| 2026-02-02 | xAI 加入 SpaceX | [中文](posts/xai-joins-spacex.md) · [原文归档](../xai-articles/posts/xai-joins-spacex.md) · [出处](<https://x.ai/news/xai-joins-spacex>) | 译文 |
+| 2026-01-29 | Grok Imagine API | [中文](posts/grok-imagine-api.md) · [原文归档](../xai-articles/posts/grok-imagine-api.md) · [出处](<https://x.ai/news/grok-imagine-api>) | 译文 |
+| 2026-01-06 | xAI 完成 200 亿美元 E 轮融资 | [中文](posts/series-e.md) · [原文归档](../xai-articles/posts/series-e.md) · [出处](<https://x.ai/news/series-e>) | 译文 |
+| 2026-01-01 | Grok Business 与 Grok Enterprise 发布 | [中文](posts/grok-business.md) · [原文归档](../xai-articles/posts/grok-business.md) · [出处](<https://x.ai/news/grok-business>) | 译文 |
+| 2026-01-01 | Grok Collections API | [中文](posts/grok-collections-api.md) · [原文归档](../xai-articles/posts/grok-collections-api.md) · [出处](<https://x.ai/news/grok-collections-api>) | 译文 |
+| 2025-12-23 | 用 AI 支援战争部的使命 | [中文](posts/us-gov-dept-of-war.md) · [原文归档](../xai-articles/posts/us-gov-dept-of-war.md) · [出处](<https://x.ai/news/us-gov-dept-of-war>) | 译文 |
+| 2025-12-17 | Grok Voice Agent API | [中文](posts/grok-voice-agent-api.md) · [原文归档](../xai-articles/posts/grok-voice-agent-api.md) · [出处](<https://x.ai/news/grok-voice-agent-api>) | 译文 |
+| 2025-12-11 | xAI 与萨尔瓦多开创全球首个全国性 AI 教育计划 | [中文](posts/el-salvador-partnership.md) · [原文归档](../xai-articles/posts/el-salvador-partnership.md) · [出处](<https://x.ai/news/el-salvador-partnership>) | 译文 |
+| 2025-11-20 | Grok 4.1 Fast 与 Agent Tools API | [中文](posts/grok-4-1-fast.md) · [原文归档](../xai-articles/posts/grok-4-1-fast.md) · [出处](<https://x.ai/news/grok-4-1-fast>) | 译文 |
+| 2025-11-19 | Grok 携沙特走向全球 | [中文](posts/grok-goes-global.md) · [原文归档](../xai-articles/posts/grok-goes-global.md) · [出处](<https://x.ai/news/grok-goes-global>) | 译文 |
+| 2025-11-17 | Grok 4.1 | [中文](posts/grok-4-1.md) · [原文归档](../xai-articles/posts/grok-4-1.md) · [出处](<https://x.ai/news/grok-4-1>) | 译文 |
+| 2025-09-26 | 通过 GSA OneGov 扩展 xAI for Government | [中文](posts/onegov.md) · [原文归档](../xai-articles/posts/onegov.md) · [出处](<https://x.ai/news/onegov>) | 译文 |
+| 2025-09-19 | Grok 4 Fast | [中文](posts/grok-4-fast.md) · [原文归档](../xai-articles/posts/grok-4-fast.md) · [出处](<https://x.ai/news/grok-4-fast>) | 译文 |
+| 2025-08-28 | Grok Code Fast 1 | [中文](posts/grok-code-fast-1.md) · [原文归档](../xai-articles/posts/grok-code-fast-1.md) · [出处](<https://x.ai/news/grok-code-fast-1>) | 译文 |
+| 2025-07-14 | Grok for Government 发布 | [中文](posts/government.md) · [原文归档](../xai-articles/posts/government.md) · [出处](<https://x.ai/news/government>) | 译文 |
+| 2025-07-11 | Grok 4 | [中文](posts/grok-4.md) · [原文归档](../xai-articles/posts/grok-4.md) · [出处](<https://x.ai/news/grok-4>) | 译文 |
+| 2025-03-30 | API 公测 | [中文](posts/api.md) · [原文归档](../xai-articles/posts/api.md) · [出处](<https://x.ai/news/api>) | 译文 |
+| 2025-03-29 | Grok-1 模型卡 | [中文](posts/model-card.md) · [原文归档](../xai-articles/posts/model-card.md) · [出处](<https://x.ai/news/grok/model-card>) | 译文 |
+| 2025-03-19 | 宣布 PromptIDE | [中文](posts/prompt-ide.md) · [原文归档](../xai-articles/posts/prompt-ide.md) · [出处](<https://x.ai/news/prompt-ide>) | 译文 |
+| 2025-03-19 | B 轮融资 | [中文](posts/series-b.md) · [原文归档](../xai-articles/posts/series-b.md) · [出处](<https://x.ai/news/series-b>) | 译文 |
+| 2025-03-16 | 开源发布 Grok-1 | [中文](posts/grok-os.md) · [原文归档](../xai-articles/posts/grok-os.md) · [出处](<https://x.ai/news/grok-os>) | 译文 |
+| 2025-03-14 | 宣布 Grok | [中文](posts/grok.md) · [原文归档](../xai-articles/posts/grok.md) · [出处](<https://x.ai/news/grok>) | 译文 |
+| 2025-03-13 | 让所有人都能用上 Grok | [中文](posts/grok-1212.md) · [原文归档](../xai-articles/posts/grok-1212.md) · [出处](<https://x.ai/news/grok-1212>) | 译文 |
+| 2025-03-13 | Grok 图像生成发布 | [中文](posts/grok-image-generation-release.md) · [原文归档](../xai-articles/posts/grok-image-generation-release.md) · [出处](<https://x.ai/news/grok-image-generation-release>) | 译文 |
+| 2025-03-13 | xAI 完成 60 亿美元 C 轮融资 | [中文](posts/series-c.md) · [原文归档](../xai-articles/posts/series-c.md) · [出处](<https://x.ai/news/series-c>) | 译文 |
+| 2025-03-12 | Grok-1.5 Vision 预览版 | [中文](posts/grok-1.5v.md) · [原文归档](../xai-articles/posts/grok-1.5v.md) · [出处](<https://x.ai/news/grok-1.5v>) | 译文 |
+| 2025-03-12 | Grok-2 Beta 发布 | [中文](posts/grok-2.md) · [原文归档](../xai-articles/posts/grok-2.md) · [出处](<https://x.ai/news/grok-2>) | 译文 |
+| 2025-03-11 | Grok-1.5 发布 | [中文](posts/grok-1.5.md) · [原文归档](../xai-articles/posts/grok-1.5.md) · [出处](<https://x.ai/news/grok-1.5>) | 译文 |
+| 2025-03-11 | Grok 3 Beta——推理智能体的时代 | [中文](posts/grok-3.md) · [原文归档](../xai-articles/posts/grok-3.md) · [出处](<https://x.ai/news/grok-3>) | 译文 |
+
+<!-- END GENERATED INDEX -->

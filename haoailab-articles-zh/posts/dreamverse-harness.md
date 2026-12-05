@@ -20,7 +20,7 @@ translated: 2026-11-21
 [![
 你的浏览器不支持带音频的 MP4 视频。](media/intro-poster.jpg)](media/intro.mp4)
 
-## **从单个片段生成到电影制作**[#](#from-single-clip-generation-to-film-production)
+## **从单个片段生成到电影制作**[#](#从单个片段生成到电影制作)
 
 有了 [FastVideo](https://github.com/hao-ai-lab/FastVideo) 与 [FastH3](https://huggingface.co/FastVideo/FastH3-Omni-NVFP4-QAD)，在你自己的 GPU 上生成单个视频片段比以往任何时候都快。然而，一部影片远不止一个片段。它需要剧本、跨镜头保持一致的角色，以及最终的成片——这些事情视频模型无法独立完成。
 
@@ -28,7 +28,7 @@ translated: 2026-11-21
 
 开源项目已经开始着手这个问题，但每一个都只覆盖了一半。一些项目只能跑在你自己的 GPU 上，模型是一组固定的本地模型¹˒²；另一些可以执导整部影片，却只能通过付费的云端 API 实现³˒⁴。我们构建 FastVideo Dreamverse Harness 正是为了填补这一空白：一个完全开源的 harness，构建于 FastVideo 之上，并对你接入的任何模型开放。
 
-## **FastVideo Dreamverse Harness 能做什么**[#](#what-fastvideo-dreamverse-harness-does)
+## **FastVideo Dreamverse Harness 能做什么**[#](#fastvideo-dreamverse-harness-能做什么)
 
 Dreamverse Harness 是一个由你和智能体共同搭建影片的工作空间。它不把生成过程藏在单一聊天框之后，而是把智能体连接到承载素材的可视化画布和承载最终成片的时间线上——让你在影片逐步成形的过程中，能看到并编辑每一个组成部分。
 
@@ -67,7 +67,7 @@ Dreamverse Harness 是一个由你和智能体共同搭建影片的工作空间�
 
 **将视频超分至 2K。**我们把 NVlabs 的 Open-H3-Regenerate-2K⁷——它以 2560×1440 分辨率重新生成初稿——适配到了 DGX Spark。它在 GB10 上以稀疏注意力、MXFP8 矩阵乘法和更轻量的 24 层解码器运行，并把每个片段拆分到两台通过线缆连接的 Spark 上。这些优化合在一起，把双 DGX Spark 上的 2K 重新生成从 454 秒缩短到 158 秒。智能体会把你保留的镜头片段作为 V2V 任务发送给超分器；在三台或更多 Spark 时，其余 Spark 继续用 FastH3 生成初稿，而其中一对负责以 2K 重新生成保留片段。
 
-## **Harness 的工作原理**[#](#how-the-harness-works)
+## **Harness 的工作原理**[#](#harness-的工作原理)
 
 Dreamverse Harness 构建在 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 之上，运行于其插件系统与智能体循环。Dreamverse Harness 添加的一切都是插件，且插件之间只存在单向依赖。图 1 自下而上展示了由此形成的各层。项目层记录一个项目的完整生命周期；其上的模型生成层保存模型目录与为模型提供服务的 provider；特性层则保存影片的各个组成部分，例如角色、场景、镜头渲染与时间线；在顶层，诸如 story 工作流这样的工作流把这些特性组合成一条生产流程。此外，每个插件都随附技能，告诉智能体如何使用它。
 
@@ -77,7 +77,7 @@ Dreamverse Harness 构建在 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 图 1 · Dreamverse 插件分层；右侧虚线框是插件随附的技能示例
 
-### **1. 项目层：一部影片的版本控制**[#](#1-the-project-layer-version-control-for-a-film)
+### **1. 项目层：一部影片的版本控制**[#](#1-项目层一部影片的版本控制)
 
 与智能体一起制作影片是迭代式的。你试一条镜头片段，与上一条对比，更换一张参考照片，有时还会回退两步。一个只保存当前状态的项目，恰恰会丢失这项工作所依赖的信息。因此我们把项目层设计成影片的版本控制（图 2）。
 
@@ -89,7 +89,7 @@ Dreamverse Harness 构建在 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 参考素材同样有版本。像 c1 这样的角色从版本 c1@1 开始，当你更换它的照片后变为 c1@2；镜头计划每次修订都会产生新版本。每次渲染都会精确记录它读取了哪些版本。因此，每条镜头片段都能回答它是基于哪张照片、哪个计划生成的。当一条镜头片段读取过的版本被更新版本取代时，该片段会被标记出来，以便你或智能体决定是否重新渲染。
 
-### **2. 生来可组合**[#](#2-composable-by-design)
+### **2. 生来可组合**[#](#2-生来可组合)
 
 用于电影制作的 harness 必须能生长。新模型每隔几周就会出现，新的影片类型也会带来需要追踪的新事物。
 
@@ -107,7 +107,7 @@ Dreamverse Harness 构建在 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 图 4 · 模型目录：provider 注册模型条目，镜头渲染按键查找
 
-### **3. 工作流组合组件**[#](#3-workflows-compose-components)
+### **3. 工作流组合组件**[#](#3-工作流组合组件)
 
 影片的每一个元素——例如角色、场景、风格、镜头计划或时间线——都是一个组件，拥有自己的状态切片与操作，且组件之间互不导入。生产的先后次序放在别处：放在工作流里。Dreamverse Harness 随附的 story 工作流拥有两个操作（图 5）。story.preview 是只读的：它报告哪些镜头会被渲染、GPU 用量估算，以及每一次渲染会被拒绝的原因。story.approve 总是先请求你的确认，然后写入整条链：为每个新增或改动的镜头各写入一次渲染，再写入一次时间线布局。链中的每条记录都带有 started\_by，指向那次确认，因此画布可以把同一次确认产生的镜头片段归为一组，后续的重拍也会留在同一条链里。
 
@@ -117,7 +117,7 @@ Dreamverse Harness 构建在 [DeepSeek Harness](https://github.com/deepseek-ai/d
 
 我们把流程留在组件之外，因为流程各不相同，而元素始终如一。例如，一个以两种画幅比例渲染同一份计划的广告剪辑，需要不同的确认逻辑，但用的是同一个镜头计划与同一个渲染操作。于是，第二个工作流就是一个新软件包，任何组件都不需要改动。
 
-## **上手指南**[#](#getting-started)
+## **上手指南**[#](#上手指南)
 
 Dreamverse Harness 需要两个服务器：一个渲染视频的 FastVideo 服务器，和一个运行智能体的 LLM 端点。
 
@@ -172,7 +172,7 @@ Dreamverse Harness 需要两个服务器：一个渲染视频的 FastVideo 服�
 5. 打开启动器打印出的 URL，例如 http://127.0.0.1:8092，然后在聊天里描述你的第一个视频。
 6. 可选：要接入 OpenRouter 托管的图像与语音模型，请在 Web UI 中打开 Settings → Video, image & audio APIs，保存你的 OpenRouter API key，加载模型目录，并在想要的模型上选择 Add to chat。它们随后会出现在聊天里的模型选择器中。
 
-### **在 DGX Spark 上部署**[#](#set-up-on-dgx-spark)
+### **在 DGX Spark 上部署**[#](#在-dgx-spark-上部署)
 
 最快的路径是让编程智能体代劳。在 Codex 或 Claude Code 中安装我们的部署技能，并让它把 Dreamverse 部署到你的 DGX Spark 上：
 
@@ -201,7 +201,7 @@ npx skills add fastvideo-project/dreamverse-harness --skill dreamverse-dgx-spark
 
 Dreamverse Harness 仓库中的 [DGX Spark 指南](https://github.com/fastvideo-project/dreamverse-harness/blob/main/scripts/video-harness/dgx-spark.md)包含完整命令，且每一步之后都有一次检查。
 
-## **更多用 Dreamverse Harness 制作的示例视频**[#](#more-example-videos-built-with-dreamverse-harness)
+## **更多用 Dreamverse Harness 制作的示例视频**[#](#更多用-dreamverse-harness-制作的示例视频)
 
 一段发生在星舰上的科幻场景。
 
@@ -230,7 +230,7 @@ Dreamverse Harness 仓库中的 [DGX Spark 指南](https://github.com/fastvideo-
 
 欢迎在 [Slack](https://join.slack.com/t/fastvideo/shared_invite/zt-4heayzk81-lOkgpvJRoceuZjNP7pXxJA) 或 [Discord](https://discord.gg/dqc2J2yNQ) 上加入我们，或在 [GitHub](https://github.com/fastvideo-project/dreamverse-harness) 上提交 issue。
 
-## **参考文献**[#](#references)
+## **参考文献**[#](#参考文献)
 
 1. WanGP. [github.com/deepbeepmeep/WanGP](https://github.com/deepbeepmeep/WanGP)
 2. LTX Desktop. [github.com/Lightricks/LTX-Desktop](https://github.com/Lightricks/LTX-Desktop)
@@ -244,11 +244,11 @@ Dreamverse Harness 仓库中的 [DGX Spark 指南](https://github.com/fastvideo-
 10. Runway. [runwayml.com](https://runwayml.com)
 11. TapNow. [tapnow.ai](https://tapnow.ai)
 
-## **致谢**[#](#acknowledgement)
+## **致谢**[#](#致谢)
 
 我们感谢 NVIDIA 提供的算力支持与协作。
 
-## **FastVideo 团队**[#](#fastvideo-team)
+## **FastVideo 团队**[#](#fastvideo-团队)
 
 **贡献者：** [Aryan Kumar](https://github.com/aryan5v), [Kun Lin](https://github.com/klhhhhh), [Kyle Hu](https://github.com/KyleNeverGivesUp), [Kevin Lin](https://github.com/kevin314), [Loay Rashid](https://github.com/loaydatrain), [Junda Chen](https://github.com/GindaChen), [Ishan Vaish](https://github.com/ivaish)  
 **技术负责人：** [Junda Su](https://davids048.github.io/), [Will Lin](https://solitarythinker.github.io/)  

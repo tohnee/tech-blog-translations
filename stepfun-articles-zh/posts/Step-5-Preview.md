@@ -32,16 +32,16 @@ Step 5 Preview 是一个稀疏混合专家（MoE）模型，总参数量为 600B
 
 ### 目录
 
-- [关键能力](#key-capabilities)
-- [模型规格](#model-specifications)
-- [性能](#performance)
-- [部署](#deployment)
+- [关键能力](#关键能力)
+- [模型规格](#模型规格)
+- [性能](#性能)
+- [部署](#部署)
     - [vLLM](#vllm)
     - [Transformers](#transformers)
     - [SGLang](#sglang)
-    - [发送请求](#send-a-request)
-- [资源](#resources)
-- [许可证](#license)
+    - [发送请求](#发送请求)
+- [资源](#资源)
+- [许可证](#许可证)
 
 ## 关键能力
 

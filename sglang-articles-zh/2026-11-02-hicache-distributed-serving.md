@@ -17,20 +17,20 @@ Zhangheng Huang, Shunkang Zhang, Shangming Cai, Yanbo Yang, Ke Bao, Chao Shi, Zh
 
 本页目录
 
-- [1. CP × HiCache：基于页的 KV 分片](#1-cp--hicache-page-based-kv-sharding)
-- [1.1 逻辑基数树与页归属](#11-logical-radix-tree-and-page-ownership)
-- [1.2 读取分片 KV：逐层收集](#12-reading-sharded-kv-gather-one-layer-at-a-time)
-- [1.3 HiCache 集成：先恢复各分片再收集](#13-hicache-integration-restore-each-shard-before-gathering)
-- [1.4 性能实践](#14-performance-practices)
-- [2. PP × HiCache：让各阶段的缓存操作保持一致](#2-pp--hicache-keeping-cache-operations-consistent-across-stages)
-- [2.1 主机缓存：协调异步传输](#21-host-cache-coordinating-asynchronous-transfers)
-- [2.2 外部存储：就缓存前缀达成一致](#22-external-storage-agreeing-on-the-cached-prefix)
-- [3. 投机解码 × HiCache](#3-speculative-decoding--hicache)
-- [4. 统一 KV 缓存布局：在兼容的拓扑之间复用](#4-unified-kv-cache-layout-reuse-across-compatible-topologies)
-- [5. P/D × HiCache：解码侧前缀复用](#5-pd--hicache-decode-side-prefix-reuse)
-- [结语](#closing-perspective)
-- [用 `rank_consensus_checker` 调试](#debugging-with-rank_consensus_checker)
-- [致谢](#acknowledgements)
+- [1. CP × HiCache：基于页的 KV 分片](#1-cp--hicache基于页的-kv-分片)
+- [1.1 逻辑基数树与页归属](#11-逻辑基数树与页归属)
+- [1.2 读取分片 KV：逐层收集](#12-读取分片-kv逐层收集)
+- [1.3 HiCache 集成：先恢复各分片再收集](#13-hicache-集成先恢复各分片再收集)
+- [1.4 性能实践](#14-性能实践)
+- [2. PP × HiCache：让各阶段的缓存操作保持一致](#2-pp--hicache让各阶段的缓存操作保持一致)
+- [2.1 主机缓存：协调异步传输](#21-主机缓存协调异步传输)
+- [2.2 外部存储：就缓存前缀达成一致](#22-外部存储就缓存前缀达成一致)
+- [3. 投机解码 × HiCache](#3-投机解码--hicache)
+- [4. 统一 KV 缓存布局：在兼容的拓扑之间复用](#4-统一-kv-缓存布局在兼容的拓扑之间复用)
+- [5. P/D × HiCache：解码侧前缀复用](#5-pd--hicache解码侧前缀复用)
+- [结语](#结语)
+- [用 `rank_consensus_checker` 调试](#用-rank_consensus_checker-调试)
+- [致谢](#致谢)
 
 智能体化负载会反复把冗长且基本不变的历史记录发送给模型。基数树缓存复用在 GPU 显存中的前缀 KV 缓存，而 [HiCache](https://lmsys.org/blog/2025-09-10-sglang-hicache/) 把这种复用扩展到主机内存和外部存储。在生产环境中，这套机制还必须与并行、投机解码和预填充-解码分离（prefill-decode disaggregation）协同工作。这要求各 rank 之间的缓存决策保持一致、草稿状态能够被恢复，并且本地缓存复用与远程 KV 传输之间能够相互协调。
 

@@ -993,14 +993,14 @@ id my_list1: 4350764680, id my_list2: 4350766664
 #### 概览——Python 2 与 3 的关键差异
 
 - [Unicode](#unicode)
-- [print 语句](#print)
-- [整数除法](#integer_div)
+- [print 语句](#print-语句)
+- [整数除法](#整数除法)
 - [xrange()](#xrange)
-- [抛出异常](#raising_exceptions)
-- [处理异常](#handling_exceptions)
-- [next() 函数与 .next() 方法](#next_next)
-- [循环变量泄漏到全局作用域](#loop_leak)
-- [比较不可排序的类型](#compare_unorder)
+- [抛出异常](#抛出异常)
+- [处理异常](#处理异常)
+- [next() 函数与 .next() 方法](#next-函数与-next-方法)
+- [循环变量泄漏到全局作用域](#在-python-3x-中for-循环变量不再泄漏到全局命名空间)
+- [比较不可排序的类型](#python-3x-阻止我们比较不可排序的类型)
 
 #### Unicode……
 
@@ -1110,7 +1110,7 @@ line 1 same line
 1.0
 ```
 
-###`xrange()`
+### `xrange()`
 
 在 Python 2.x 中，如果你想创建一个可迭代对象，`xrange()` 相当流行。它的行为与生成器十分相似（「惰性求值」），但你可以对它无限次迭代。它的优点是通常比 `range()` 更快（例如在 for 循环中）——但如果你需要多次遍历该列表就不然了，因为每次都要从头重新生成！  
 在 Python 3 中，`range()` 已经按照 `xrange()` 函数的方式来实现，因此专门的 `xrange()` 函数已不复存在。

@@ -18,15 +18,15 @@ RadixArk、Google 与 Meta 2026 年 10 月 20 日
 本页目录
 
 - [TL;DR](#tldr)
-- [引言](#introduction)
-- [工作原理](#how-it-works)
-- [特性与模型覆盖](#feature-and-model-coverage)
-- [可靠性](#reliability)
-- [在 Miles 上使用 TPU 训练](#training-with-tpu-on-miles)
-- [与 Google 和 Meta 共同构建](#built-with-google-and-meta)
-- [快速上手](#get-started)
-- [社区](#community)
-- [致谢](#acknowledgments)
+- [引言](#引言)
+- [工作原理](#工作原理)
+- [特性与模型覆盖](#特性与模型覆盖)
+- [可靠性](#可靠性)
+- [在 Miles 上使用 TPU 训练](#在-miles-上使用-tpu-训练)
+- [与 Google 和 Meta 共同构建](#与-google-和-meta-共同构建)
+- [快速上手](#快速上手)
+- [社区](#社区)
+- [致谢](#致谢)
 
 ![SGLang-TorchTPU](/images/blog/sglang-torchtpu/banner.png)
 

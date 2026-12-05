@@ -17,21 +17,21 @@ SGLang、NVIDIA 与 AMD 团队 2026 年 10 月 18 日
 
 本页目录
 
-- [面向低延迟推理的内核](#kernels-for-low-latency-inference)
-- [NVIDIA 低延迟内核](#nvidia-low-latency-kernels)
-- [时间花在哪里](#where-the-time-goes)
-- [低延迟专项优化](#low-latency-specific-optimizations)
-- [推理服务结果](#serving-results)
-- [AMD 低延迟内核](#amd-low-latency-kernels)
-- [每层两次持久化启动](#two-persistent-launches-per-layer)
-- [在单次启动内重叠各阶段](#overlapping-stages-inside-a-launch)
-- [把 all-reduce 搬进内核](#bringing-the-all-reduce-into-the-kernel)
-- [推理服务结果](#serving-results-1)
-- [插件系统：设计与集成](#plugin-system-design-and-integration)
-- [未来规划](#future-plans)
-- [更广泛的模型支持](#broader-model-support)
-- [CI 与性能验证](#ci-and-performance-validation)
-- [演进中的共享插件接口](#evolving-shared-plugin-interfaces)
+- [面向低延迟推理的内核](#面向低延迟推理的内核)
+- [NVIDIA 低延迟内核](#nvidia-低延迟内核)
+- [时间花在哪里](#时间花在哪里)
+- [低延迟专项优化](#低延迟专项优化)
+- [推理服务结果](#推理服务结果)
+- [AMD 低延迟内核](#amd-低延迟内核)
+- [每层两次持久化启动](#每层两次持久化启动)
+- [在单次启动内重叠各阶段](#在单次启动内重叠各阶段)
+- [把 all-reduce 搬进内核](#把-all-reduce-搬进内核)
+- [推理服务结果](#推理服务结果-1)
+- [插件系统：设计与集成](#插件系统设计与集成)
+- [未来规划](#未来规划)
+- [更广泛的模型支持](#更广泛的模型支持)
+- [CI 与性能验证](#ci-与性能验证)
+- [演进中的共享插件接口](#演进中的共享插件接口)
 
 低延迟推理为针对特定模型、硬件与负载的优化提供了大量机会。这些优化往往需要大量的内核融合，并在不同实现之间重复代码，因而难以维护。为支持这种专门化，我们推出 **SGLang 低延迟模式**。它通过插件框架把专用内核引入 SGLang，并在 NVIDIA 与 AMD GPU 上都带来了显著的延迟下降。在四张 NVIDIA GB300 GPU 上的 AgentX 轨迹回放中，单并发会话下 P90 每用户 token 生成速度从 **671.2 提升至 928.4 tokens/s（1.38×）**。在四张 AMD MI355X GPU 上，四并发会话下该速度从 **331.6 提升至 516.0 tokens/s（1.56×）**。每项结果都是在相同硬件上将低延迟模式与 SGLang 基线进行对比。
 
@@ -41,11 +41,11 @@ SGLang、NVIDIA 与 AMD 团队 2026 年 10 月 18 日
 
 **目录**
 
-1. [面向低延迟推理的内核](#kernels-for-low-latency-inference)
-   - [NVIDIA 低延迟内核](#nvidia-low-latency-kernels)
-   - [AMD 低延迟内核](#amd-low-latency-kernels)
-2. [插件系统：设计与集成](#plugin-system-design-and-integration)
-3. [未来规划](#future-plans)
+1. [面向低延迟推理的内核](#面向低延迟推理的内核)
+   - [NVIDIA 低延迟内核](#nvidia-低延迟内核)
+   - [AMD 低延迟内核](#amd-低延迟内核)
+2. [插件系统：设计与集成](#插件系统设计与集成)
+3. [未来规划](#未来规划)
 
 ## 面向低延迟推理的内核
 

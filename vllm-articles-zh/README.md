@@ -2,154 +2,147 @@
 
 vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中文翻译（术语遵循本项目[翻译规范](../TRANSLATION_GUIDE_VLLM.md)）。
 
-## 进度：134 / 134
+<!-- BEGIN GENERATED INDEX -->
 
-## 2023 年
+> 原文归档 **134** 份 · 中文 **134** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
-- [x] [vLLM：用 PagedAttention 实现简单、快速、低成本的 LLM 服务](posts/2023-06-20-vllm.md) · [EN](https://vllm.ai/blog/2023-06-20-vllm)
-- [x] [关于 vLLM 与 DeepSpeed-FastGen 的几点说明](posts/2023-11-14-notes-vllm-vs-deepspeed.md) · [EN](https://vllm.ai/blog/2023-11-14-notes-vllm-vs-deepspeed)
+## 归档目录
 
-## 2024 年
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-09-10 | 追随瓶颈：在 AMD Instinct MI355X 上优化 MiniMax M3 | [中文](posts/2026-09-10-minimax-m3-mi355x.md) · [原文归档](../vllm-articles/posts/2026-09-10-minimax-m3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-09-10-minimax-m3-mi355x>) | 译文 |
+| 2026-09-10 | vLLM 中的分层 KV 缓存卸载 | [中文](posts/2026-09-10-tiered-kv-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-10-tiered-kv-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-10-tiered-kv-offloading>) | 译文 |
+| 2026-09-08 | GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载 | [中文](posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading>) | 译文 |
+| 2026-09-08 | vLLM x AgentX：为真实世界智能体服务而优化 | [中文](posts/2026-09-08-vllm-agentx.md) · [原文归档](../vllm-articles/posts/2026-09-08-vllm-agentx.md) · [出处](<https://vllm.ai/blog/2026-09-08-vllm-agentx>) | 译文 |
+| 2026-09-07 | 在 Tenstorrent 硬件上服务 LLM：深入 vLLM TT 插件 | [中文](posts/2026-09-07-vllm-tt-plugin.md) · [原文归档](../vllm-articles/posts/2026-09-07-vllm-tt-plugin.md) · [出处](<https://vllm.ai/blog/2026-09-07-vllm-tt-plugin>) | 译文 |
+| 2026-09-01 | vLLM-Omni 上的 MiniMax H3：从全系统优化到用 FastVideo 的 FastH3 实现实时服务 | [中文](posts/2026-09-01-minimax-h3-production-serving.md) · [原文归档](../vllm-articles/posts/2026-09-01-minimax-h3-production-serving.md) · [出处](<https://vllm.ai/blog/2026-09-01-minimax-h3-production-serving>) | 译文 |
+| 2026-08-23 | 在 AMD GPU 上探索 vLLM 中的投机解码 | [中文](posts/2026-08-23-speculative-decoding-amd-gpus.md) · [原文归档](../vllm-articles/posts/2026-08-23-speculative-decoding-amd-gpus.md) · [出处](<https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus>) | 译文 |
+| 2026-08-22 | vLLM 中基于 Ray Direct Transport（RDT）的大规模分片权重传输 | [中文](posts/2026-08-22-rdt-weight-transfer.md) · [原文归档](../vllm-articles/posts/2026-08-22-rdt-weight-transfer.md) · [出处](<https://vllm.ai/blog/2026-08-22-rdt-weight-transfer>) | 译文 |
+| 2026-08-21 | IsoExec：统一执行以消除 SkyRL 中训练与推理的不一致 | [中文](posts/2026-08-21-isoexec.md) · [原文归档](../vllm-articles/posts/2026-08-21-isoexec.md) · [出处](<https://vllm.ai/blog/2026-08-21-isoexec>) | 译文 |
+| 2026-08-20 | VeRL-Omni v0.2.0：更快的扩散 RL 与更稳定的 Omni 训练 | [中文](posts/2026-08-20-verl-omni-v0-2-0.md) · [原文归档](../vllm-articles/posts/2026-08-20-verl-omni-v0-2-0.md) · [出处](<https://vllm.ai/blog/2026-08-20-verl-omni-v0-2-0>) | 译文 |
+| 2026-08-17 | 分布式逐层卸载：在 vLLM-Omni 中高效扩展 200B+ DiT 模型 | [中文](posts/2026-08-17-distributed-layerwise-offload.md) · [原文归档](../vllm-articles/posts/2026-08-17-distributed-layerwise-offload.md) · [出处](<https://vllm.ai/blog/2026-08-17-distributed-layerwise-offload>) | 译文 |
+| 2026-08-14 | vLLM 中的自适应验证：DSpark 置信度调度的验证 | [中文](posts/2026-08-14-dspark-adaptive-verification.md) · [原文归档](../vllm-articles/posts/2026-08-14-dspark-adaptive-verification.md) · [出处](<https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification>) | 译文 |
+| 2026-08-12 | Qwen3.8-2.4T-A95B 在 vLLM 上的 Day 0 支持 | [中文](posts/2026-08-12-qwen3.8.md) · [原文归档](../vllm-articles/posts/2026-08-12-qwen3.8.md) · [出处](<https://vllm.ai/blog/2026-08-12-qwen3.8>) | 译文 |
+| 2026-08-10 | NVIDIA Nemotron 3.5 Lightning 在 vLLM 上的 Day-0 支持正式发布 | [中文](posts/2026-08-10-nemotron-3-5-lightning-vllm.md) · [原文归档](../vllm-articles/posts/2026-08-10-nemotron-3-5-lightning-vllm.md) · [出处](<https://vllm.ai/blog/2026-08-10-nemotron-3-5-lightning-vllm>) | 译文 |
+| 2026-08-07 | 面向长上下文工作负载的 vLLM 高效解码上下文并行 | [中文](posts/2026-08-07-decode-context-parallelism.md) · [原文归档](../vllm-articles/posts/2026-08-07-decode-context-parallelism.md) · [出处](<https://vllm.ai/blog/2026-08-07-decode-context-parallelism>) | 译文 |
+| 2026-08-06 | vLLM 在 Qwen3.5 上达到 25K 总 TPS/GPU | [中文](posts/2026-08-06-qwen35-25k-tps.md) · [原文归档](../vllm-articles/posts/2026-08-06-qwen35-25k-tps.md) · [出处](<https://vllm.ai/blog/2026-08-06-qwen35-25k-tps>) | 译文 |
+| 2026-07-29 | 在 Arm CPU 上优化 vLLM | [中文](posts/2026-07-29-optimizing-vllm-on-arm-cpus.md) · [原文归档](../vllm-articles/posts/2026-07-29-optimizing-vllm-on-arm-cpus.md) · [出处](<https://vllm.ai/blog/2026-07-29-optimizing-vllm-on-arm-cpus>) | 译文 |
+| 2026-07-28 | 并行到底：用投机解码超越单 token 生成 | [中文](posts/2026-07-28-speculators-parallel-drafting.md) · [原文归档](../vllm-articles/posts/2026-07-28-speculators-parallel-drafting.md) · [出处](<https://vllm.ai/blog/2026-07-28-speculators-parallel-drafting>) | 译文 |
+| 2026-07-27 | Kimi K3 来了：vLLM 上的高效 Day-0 支持 | [中文](posts/2026-07-27-k3.md) · [原文归档](../vllm-articles/posts/2026-07-27-k3.md) · [出处](<https://vllm.ai/blog/2026-07-27-k3>) | 译文 |
+| 2026-07-23 | 从 Day 0 到生产 SLA：用 vLLM 在 24 张 NVIDIA B300 GPU 上服务 GLM-5.2 | [中文](posts/2026-07-23-glm-5.2-nvfp4-b300-pd.md) · [原文归档](../vllm-articles/posts/2026-07-23-glm-5.2-nvfp4-b300-pd.md) · [出处](<https://vllm.ai/blog/2026-07-23-glm-5.2-nvfp4-b300-pd>) | 译文 |
+| 2026-07-23 | vLLM AFD 插件正式发布：注意力与 FFN 分离，实现灵活的 MoE 服务 | [中文](posts/2026-07-23-vllm-afd-plugin.md) · [原文归档](../vllm-articles/posts/2026-07-23-vllm-afd-plugin.md) · [出处](<https://vllm.ai/blog/2026-07-23-vllm-afd-plugin>) | 译文 |
+| 2026-07-22 | vLLM 上生产级 Kimi K3 支持前瞻 | [中文](posts/2026-07-22-kimi-k3-preview.md) · [原文归档](../vllm-articles/posts/2026-07-22-kimi-k3-preview.md) · [出处](<https://vllm.ai/blog/2026-07-22-kimi-k3-preview>) | 译文 |
+| 2026-07-21 | 超越单一模型：用 vLLM Semantic Router 构建混合模型（Mixture-of-Models）系统 | [中文](posts/2026-07-21-vllm-sr-new-chapter-mom.md) · [原文归档](../vllm-articles/posts/2026-07-21-vllm-sr-new-chapter-mom.md) · [出处](<https://vllm.ai/blog/2026-07-21-vllm-sr-new-chapter-mom>) | 译文 |
+| 2026-07-16 | 守护 vLLM 的生产质量：深入 CI、基准测试与发布流程 | [中文](posts/2026-07-16-keeping-vllm-production-quality.md) · [原文归档](../vllm-articles/posts/2026-07-16-keeping-vllm-production-quality.md) · [出处](<https://vllm.ai/blog/2026-07-16-keeping-vllm-production-quality>) | 译文 |
+| 2026-07-15 | vLLM 上的 TML Inkling：Day-0 支持与优化性能 | [中文](posts/2026-07-15-inkling.md) · [原文归档](../vllm-articles/posts/2026-07-15-inkling.md) · [出处](<https://vllm.ai/blog/2026-07-15-inkling>) | 译文 |
+| 2026-07-14 | vLLM x TileRT：面向延迟关键型服务的专用解码 | [中文](posts/2026-07-14-vllm-tilert-pd.md) · [原文归档](../vllm-articles/posts/2026-07-14-vllm-tilert-pd.md) · [出处](<https://vllm.ai/blog/2026-07-14-vllm-tilert-pd>) | 译文 |
+| 2026-07-13 | AMD Instinct GPU 上的 EAGLE3 投机解码：用 vLLM 与 AMD Quark 进行训练与服务 | [中文](posts/2026-07-13-eagle-3-amd-instinct.md) · [原文归档](../vllm-articles/posts/2026-07-13-eagle-3-amd-instinct.md) · [出处](<https://vllm.ai/blog/2026-07-13-eagle-3-amd-instinct>) | 译文 |
+| 2026-07-10 | vime + ROCm：在 AMD Instinct™ GPU 上进行端到端 RL 后训练 | [中文](posts/2026-07-10-vime-rocm.md) · [原文归档](../vllm-articles/posts/2026-07-10-vime-rocm.md) · [出处](<https://vllm.ai/blog/2026-07-10-vime-rocm>) | 译文 |
+| 2026-07-06 | vLLM × HPC-Ops：来自腾讯混元的高性能注意力与 MoE 后端 | [中文](posts/2026-07-06-vllm-hpc-ops.md) · [原文归档](../vllm-articles/posts/2026-07-06-vllm-hpc-ops.md) · [出处](<https://vllm.ai/blog/2026-07-06-vllm-hpc-ops>) | 译文 |
+| 2026-07-01 | 在 vLLM-Omni 中服务多阶段 Qwen3-Omni 的经验与教训 | [中文](posts/2026-07-01-qwen3-omni-optimization.md) · [原文归档](../vllm-articles/posts/2026-07-01-qwen3-omni-optimization.md) · [出处](<https://vllm.ai/blog/2026-07-01-qwen3-omni-optimization>) | 译文 |
+| 2026-06-29 | Micro-Agent：在 Model API 内部以协作击败前沿模型 | [中文](posts/2026-06-29-micro-agent-frontier-models.md) · [原文归档](../vllm-articles/posts/2026-06-29-micro-agent-frontier-models.md) · [出处](<https://vllm.ai/blog/2026-06-29-micro-agent-frontier-models>) | 译文 |
+| 2026-06-23 | vLLM-Omni 中的 TTS 推理工程实践 | [中文](posts/2026-06-23-vllm-omni-tts.md) · [原文归档](../vllm-articles/posts/2026-06-23-vllm-omni-tts.md) · [出处](<https://vllm.ai/blog/2026-06-23-vllm-omni-tts>) | 译文 |
+| 2026-06-16 | 超越单一模型：vLLM Semantic Router 中的 Fusion | [中文](posts/2026-06-16-vllm-sr-fusion-api.md) · [原文归档](../vllm-articles/posts/2026-06-16-vllm-sr-fusion-api.md) · [出处](<https://vllm.ai/blog/2026-06-16-vllm-sr-fusion-api>) | 译文 |
+| 2026-06-12 | MiniMax M3 登陆 vLLM：面向 1M token 多模态推理的 Day-0 服务 | [中文](posts/2026-06-12-minimax-m3-vllm.md) · [原文归档](../vllm-articles/posts/2026-06-12-minimax-m3-vllm.md) · [出处](<https://vllm.ai/blog/2026-06-12-minimax-m3-vllm>) | 译文 |
+| 2026-06-10 | DiffusionGemma：首个在 vLLM 中获得原生支持的扩散 LLM（dLLM） | [中文](posts/2026-06-10-diffusion-gemma.md) · [原文归档](../vllm-articles/posts/2026-06-10-diffusion-gemma.md) · [出处](<https://vllm.ai/blog/2026-06-10-diffusion-gemma>) | 译文 |
+| 2026-06-09 | 发布 vime：一个简单、稳定、高效的 LLM 强化学习框架 | [中文](posts/2026-06-09-announcing-vime.md) · [原文归档](../vllm-articles/posts/2026-06-09-announcing-vime.md) · [出处](<https://vllm.ai/blog/2026-06-09-announcing-vime>) | 译文 |
+| 2026-06-05 | vLLM Semantic Router v0.3 Themis：从信号到有状态的生产级路由 | [中文](posts/2026-06-05-v0.3-vllm-sr-themis-release.md) · [原文归档](../vllm-articles/posts/2026-06-05-v0.3-vllm-sr-themis-release.md) · [出处](<https://vllm.ai/blog/2026-06-05-v0.3-vllm-sr-themis-release>) | 译文 |
+| 2026-06-04 | 宣布 vLLM 对 NVIDIA Nemotron 3 Ultra 的 Day-0 支持 | [中文](posts/2026-06-04-nemotron-3-ultra-vllm.md) · [原文归档](../vllm-articles/posts/2026-06-04-nemotron-3-ultra-vllm.md) · [出处](<https://vllm.ai/blog/2026-06-04-nemotron-3-ultra-vllm>) | 译文 |
+| 2026-06-03 | 用 vLLM 实现快速高效的 LLM 推理：与 DeepLearning.AI 合作推出新课程 | [中文](posts/2026-06-03-deeplearning-ai-vllm-course.md) · [原文归档](../vllm-articles/posts/2026-06-03-deeplearning-ai-vllm-course.md) · [出处](<https://vllm.ai/blog/2026-06-03-deeplearning-ai-vllm-course>) | 译文 |
+| 2026-06-02 | 会话感知的智能体路由：面向长程 LLM 智能体的连续性感知模型选择 | [中文](posts/2026-06-02-session-aware-agentic-routing.md) · [原文归档](../vllm-articles/posts/2026-06-02-session-aware-agentic-routing.md) · [出处](<https://vllm.ai/blog/2026-06-02-session-aware-agentic-routing>) | 译文 |
+| 2026-06-02 | 用 AutoRound 量化加速 vLLM-Omni 推理 | [中文](posts/2026-06-02-vllm-omni-autoround.md) · [原文归档](../vllm-articles/posts/2026-06-02-vllm-omni-autoround.md) · [出处](<https://vllm.ai/blog/2026-06-02-vllm-omni-autoround>) | 译文 |
+| 2026-06-01 | DGX Spark 上的 vLLM：架构、配置与本地评估 | [中文](posts/2026-06-01-vllm-dgx-spark.md) · [原文归档](../vllm-articles/posts/2026-06-01-vllm-dgx-spark.md) · [出处](<https://vllm.ai/blog/2026-06-01-vllm-dgx-spark>) | 译文 |
+| 2026-05-28 | 用 vLLM、Speculators 与 LLM Compressor 加速 Laguna XS.2 推理 | [中文](posts/2026-05-28-laguna-xs2-dflash-llm-compressor.md) · [原文归档](../vllm-articles/posts/2026-05-28-laguna-xs2-dflash-llm-compressor.md) · [出处](<https://vllm.ai/blog/2026-05-28-laguna-xs2-dflash-llm-compressor>) | 译文 |
+| 2026-05-28 | vLLM 中的原生强化学习 API | [中文](posts/2026-05-28-native-rl-apis.md) · [原文归档](../vllm-articles/posts/2026-05-28-native-rl-apis.md) · [出处](<https://vllm.ai/blog/2026-05-28-native-rl-apis>) | 译文 |
+| 2026-05-28 | Speculators v0.5.0：DFlash 支持与在线训练 | [中文](posts/2026-05-28-speculators-v050.md) · [原文归档](../vllm-articles/posts/2026-05-28-speculators-v050.md) · [出处](<https://vllm.ai/blog/2026-05-28-speculators-v050>) | 译文 |
+| 2026-05-28 | 从文本到多模态路由：加固 vLLM 语义路由器中的视觉信号 | [中文](posts/2026-05-28-vllm-sr-vision-encoder-hardening.md) · [原文归档](../vllm-articles/posts/2026-05-28-vllm-sr-vision-encoder-hardening.md) · [出处](<https://vllm.ai/blog/2026-05-28-vllm-sr-vision-encoder-hardening>) | 译文 |
+| 2026-05-26 | EAGLE 3.1：EAGLE 团队、vLLM 与 TorchSpec 携手推进投机解码 | [中文](posts/2026-05-26-eagle-3-1.md) · [原文归档](../vllm-articles/posts/2026-05-26-eagle-3-1.md) · [出处](<https://vllm.ai/blog/2026-05-26-eagle-3-1>) | 译文 |
+| 2026-05-18 | vLLM 携手 Novita AI：面向生产级外部 KV 缓存的 PegaFlow | [中文](posts/2026-05-18-pegaflow.md) · [原文归档](../vllm-articles/posts/2026-05-18-pegaflow.md) · [出处](<https://vllm.ai/blog/2026-05-18-pegaflow>) | 译文 |
+| 2026-05-14 | vLLM 中的弹性专家并行（Elastic EP） | [中文](posts/2026-05-14-elastic-expert-parallelism.md) · [原文归档](../vllm-articles/posts/2026-05-14-elastic-expert-parallelism.md) · [出处](<https://vllm.ai/blog/2026-05-14-elastic-expert-parallelism>) | 译文 |
+| 2026-05-14 | VeRL-Omni 发布：为扩散与全模态模型提供简单、快速、稳定的强化学习训练 | [中文](posts/2026-05-14-verl-omni.md) · [原文归档](../vllm-articles/posts/2026-05-14-verl-omni.md) · [出处](<https://vllm.ai/blog/2026-05-14-verl-omni>) | 译文 |
+| 2026-05-11 | TurboQuant 首个全面研究：精度与性能 | [中文](posts/2026-05-11-turboquant.md) · [原文归档](../vllm-articles/posts/2026-05-11-turboquant.md) · [出处](<https://vllm.ai/blog/2026-05-11-turboquant>) | 译文 |
+| 2026-05-11 | vLLM 登顶 Artificial Analysis 排行榜 | [中文](posts/2026-05-11-vllm-tops-artificial-analysis.md) · [原文归档](../vllm-articles/posts/2026-05-11-vllm-tops-artificial-analysis.md) · [出处](<https://vllm.ai/blog/2026-05-11-vllm-tops-artificial-analysis>) | 译文 |
+| 2026-05-06 | vLLM 携手 Mooncake：大规模智能体负载服务 | [中文](posts/2026-05-06-mooncake-store.md) · [原文归档](../vllm-articles/posts/2026-05-06-mooncake-store.md) · [出处](<https://vllm.ai/blog/2026-05-06-mooncake-store>) | 译文 |
+| 2026-04-28 | 用 vLLM 运行 NVIDIA Nemotron 3 Nano Omni，实现高效的多模态智能体 AI | [中文](posts/2026-04-28-nemotron-omni.md) · [原文归档](../vllm-articles/posts/2026-04-28-nemotron-omni.md) · [出处](<https://vllm.ai/blog/2026-04-28-nemotron-omni>) | 译文 |
+| 2026-04-24 | DeepSeek V4 登陆 vLLM：高效的长上下文注意力 | [中文](posts/2026-04-24-deepseek-v4.md) · [原文归档](../vllm-articles/posts/2026-04-24-deepseek-v4.md) · [出处](<https://vllm.ai/blog/2026-04-24-deepseek-v4>) | 译文 |
+| 2026-04-22 | vLLM 中 FP8 KV 缓存与注意力量化的现状 | [中文](posts/2026-04-22-fp8-kvcache.md) · [原文归档](../vllm-articles/posts/2026-04-22-fp8-kvcache.md) · [出处](<https://vllm.ai/blog/2026-04-22-fp8-kvcache>) | 译文 |
+| 2026-04-21 | vLLM 中混合 SSM 模型的分离式服务 | [中文](posts/2026-04-21-hybrid-ssm-disagg.md) · [原文归档](../vllm-articles/posts/2026-04-21-hybrid-ssm-disagg.md) · [出处](<https://vllm.ai/blog/2026-04-21-hybrid-ssm-disagg>) | 译文 |
+| 2026-04-14 | vLLM Korea Meetup 2026 活动回顾 | [中文](posts/2026-04-14-vllm-korea-meetup-2026.md) · [原文归档](../vllm-articles/posts/2026-04-14-vllm-korea-meetup-2026.md) · [出处](<https://vllm.ai/blog/2026-04-14-vllm-korea-meetup-2026>) | 译文 |
+| 2026-04-07 | 更上一层楼的推理：为什么你的单节点 vLLM 部署需要 Prefill-Decode 分离 | [中文](posts/2026-04-07-moriio-kv-connector.md) · [原文归档](../vllm-articles/posts/2026-04-07-moriio-kv-connector.md) · [出处](<https://vllm.ai/blog/2026-04-07-moriio-kv-connector>) | 译文 |
+| 2026-04-02 | 宣布 Gemma 4 登陆 vLLM：逐字节比较，能力最强的开放模型 | [中文](posts/2026-04-02-gemma4.md) · [原文归档](../vllm-articles/posts/2026-04-02-gemma4.md) · [出处](<https://vllm.ai/blog/2026-04-02-gemma4>) | 译文 |
+| 2026-03-30 | 从 vLLM 中提取隐藏状态 | [中文](posts/2026-03-30-extract-hidden-states.md) · [原文归档](../vllm-articles/posts/2026-03-30-extract-hidden-states.md) · [出处](<https://vllm.ai/blog/2026-03-30-extract-hidden-states>) | 译文 |
+| 2026-03-24 | Model Runner V2：vLLM 更模块化、更快的核心 | [中文](posts/2026-03-24-mrv2.md) · [原文归档](../vllm-articles/posts/2026-03-24-mrv2.md) · [出处](<https://vllm.ai/blog/2026-03-24-mrv2>) | 译文 |
+| 2026-03-13 | P-EAGLE：用 vLLM 中的并行投机解码加速 LLM 推理 | [中文](posts/2026-03-13-p-eagle.md) · [原文归档](../vllm-articles/posts/2026-03-13-p-eagle.md) · [出处](<https://vllm.ai/blog/2026-03-13-p-eagle>) | 译文 |
+| 2026-03-11 | 用 vLLM 运行 NVIDIA Nemotron 3 Super，实现高效精准的多智能体 AI | [中文](posts/2026-03-11-nemotron-3-super.md) · [原文归档](../vllm-articles/posts/2026-03-11-nemotron-3-super.md) · [出处](<https://vllm.ai/blog/2026-03-11-nemotron-3-super>) | 译文 |
+| 2026-03-10 | vLLM Semantic Router v0.2 Athena：ClawOS、模型焕新与系统大脑 | [中文](posts/2026-03-10-v0.2-vllm-sr-athena-release.md) · [原文归档](../vllm-articles/posts/2026-03-10-v0.2-vllm-sr-athena-release.md) · [出处](<https://vllm.ai/blog/2026-03-10-v0.2-vllm-sr-athena-release>) | 译文 |
+| 2026-03-04 | vLLM Triton 注意力后端深度剖析 | [中文](posts/2026-03-04-vllm-triton-backend-deep-dive.md) · [原文归档](../vllm-articles/posts/2026-03-04-vllm-triton-backend-deep-dive.md) · [出处](<https://vllm.ai/blog/2026-03-04-vllm-triton-backend-deep-dive>) | 译文 |
+| 2026-02-27 | 超越移植：vLLM 如何在 AMD ROCm 上编排高性能推理 | [中文](posts/2026-02-27-rocm-attention-backend.md) · [原文归档](../vllm-articles/posts/2026-02-27-rocm-attention-backend.md) · [出处](<https://vllm.ai/blog/2026-02-27-rocm-attention-backend>) | 译文 |
+| 2026-02-26 | 在 Amazon SageMaker AI 与 Amazon Bedrock 上用 vLLM 高效服务数十个微调模型 | [中文](posts/2026-02-26-multi-lora.md) · [原文归档](../vllm-articles/posts/2026-02-26-multi-lora.md) · [出处](<https://vllm.ai/blog/2026-02-26-multi-lora>) | 译文 |
+| 2026-02-13 | DeepSeek-V3.2 登陆 GB300：性能突破 | [中文](posts/2026-02-13-gb300-deepseek.md) · [原文归档](../vllm-articles/posts/2026-02-13-gb300-deepseek.md) · [出处](<https://vllm.ai/blog/2026-02-13-gb300-deepseek>) | 译文 |
+| 2026-02-03 | 推动 vLLM WideEP 与大规模服务在 Blackwell 上走向成熟（第一部分） | [中文](posts/2026-02-03-dsr1-gb200-part1.md) · [原文归档](../vllm-articles/posts/2026-02-03-dsr1-gb200-part1.md) · [出处](<https://vllm.ai/blog/2026-02-03-dsr1-gb200-part1>) | 译文 |
+| 2026-02-01 | GPT-OSS 在 NVIDIA Blackwell 上的性能优化：推进 Pareto 前沿 | [中文](posts/2026-02-01-gpt-oss-optimizations.md) · [原文归档](../vllm-articles/posts/2026-02-01-gpt-oss-optimizations.md) · [出处](<https://vllm.ai/blog/2026-02-01-gpt-oss-optimizations>) | 译文 |
+| 2026-01-31 | vLLM 中的流式请求与 Realtime API | [中文](posts/2026-01-31-streaming-realtime.md) · [原文归档](../vllm-articles/posts/2026-01-31-streaming-realtime.md) · [出处](<https://vllm.ai/blog/2026-01-31-streaming-realtime>) | 译文 |
+| 2026-01-23 | 用 vLLM-SR 在 AMD GPU 上构建模型混合（Mixture-of-Models） | [中文](posts/2026-01-23-mom-on-amd-gpu.md) · [原文归档](../vllm-articles/posts/2026-01-23-mom-on-amd-gpu.md) · [出处](<https://vllm.ai/blog/2026-01-23-mom-on-amd-gpu>) | 译文 |
+| 2026-01-08 | 深入 vLLM 全新的 KV 卸载连接器：更智能的内存传输，最大化推理吞吐量 | [中文](posts/2026-01-08-kv-offloading-connector.md) · [原文归档](../vllm-articles/posts/2026-01-08-kv-offloading-connector.md) · [出处](<https://vllm.ai/blog/2026-01-08-kv-offloading-connector>) | 译文 |
+| 2026-01-05 | vLLM Semantic Router v0.1 Iris：首个大版本发布 | [中文](posts/2026-01-05-vllm-sr-iris.md) · [原文归档](../vllm-articles/posts/2026-01-05-vllm-sr-iris.md) · [出处](<https://vllm.ai/blog/2026-01-05-vllm-sr-iris>) | 译文 |
+| 2026-01-02 | vLLM Playground 发布：管理与交互 vLLM 服务器的现代化 Web 界面 | [中文](posts/2026-01-02-introducing-vllm-playground.md) · [原文归档](../vllm-articles/posts/2026-01-02-introducing-vllm-playground.md) · [出处](<https://vllm.ai/blog/2026-01-02-introducing-vllm-playground>) | 译文 |
+| 2025-12-27 | vllm.ai 官网发布与多项社区更新 | [中文](posts/2025-12-27-vllm-ai-website.md) · [原文归档](../vllm-articles/posts/2025-12-27-vllm-ai-website.md) · [出处](<https://vllm.ai/blog/2025-12-27-vllm-ai-website>) | 译文 |
+| 2025-12-19 | vLLM-Omni 扩散模型缓存加速 | [中文](posts/2025-12-19-vllm-omni-diffusion-cache-acceleration.md) · [原文归档](../vllm-articles/posts/2025-12-19-vllm-omni-diffusion-cache-acceleration.md) · [出处](<https://vllm.ai/blog/2025-12-19-vllm-omni-diffusion-cache-acceleration>) | 译文 |
+| 2025-12-17 | vLLM 大规模服务：借助 Wide-EP 在 H200 上实现 DeepSeek 2.2k tok/s | [中文](posts/2025-12-17-large-scale-serving.md) · [原文归档](../vllm-articles/posts/2025-12-17-large-scale-serving.md) · [出处](<https://vllm.ai/blog/2025-12-17-large-scale-serving>) | 译文 |
+| 2025-12-16 | AMD × vLLM Semantic Router：携手构建系统级智能 | [中文](posts/2025-12-16-vllm-sr-amd.md) · [原文归档](../vllm-articles/posts/2025-12-16-vllm-sr-amd.md) · [出处](<https://vllm.ai/blog/2025-12-16-vllm-sr-amd>) | 译文 |
+| 2025-12-15 | 在 vLLM 上使用 NVIDIA Nemotron 3 Nano 运行高效且精准的 AI 智能体 | [中文](posts/2025-12-15-run-nvidia-nemotron-3-nano.md) · [原文归档](../vllm-articles/posts/2025-12-15-run-nvidia-nemotron-3-nano.md) · [出处](<https://vllm.ai/blog/2025-12-15-run-nvidia-nemotron-3-nano>) | 译文 |
+| 2025-12-15 | 面向可扩展多模态模型服务的编码器分离部署 | [中文](posts/2025-12-15-vllm-epd.md) · [原文归档](../vllm-articles/posts/2025-12-15-vllm-epd.md) · [出处](<https://vllm.ai/blog/2025-12-15-vllm-epd>) | 译文 |
+| 2025-12-14 | token 级真相：面向生产环境 LLM 的实时幻觉检测 | [中文](posts/2025-12-14-halugate.md) · [原文归档](../vllm-articles/posts/2025-12-14-halugate.md) · [出处](<https://vllm.ai/blog/2025-12-14-halugate>) | 译文 |
+| 2025-12-13 | 深入了解 Speculators v0.3.0 为 vLLM 带来的投机解码训练支持 | [中文](posts/2025-12-13-speculators-v030.md) · [原文归档](../vllm-articles/posts/2025-12-13-speculators-v030.md) · [出处](<https://vllm.ai/blog/2025-12-13-speculators-v030>) | 译文 |
+| 2025-12-13 | vLLM Router：面向大规模服务的高性能、感知 Prefill/Decode 的负载均衡器 | [中文](posts/2025-12-13-vllm-router-release.md) · [原文归档](../vllm-articles/posts/2025-12-13-vllm-router-release.md) · [出处](<https://vllm.ai/blog/2025-12-13-vllm-router-release>) | 译文 |
+| 2025-12-09 | 推进 LLM 低比特量化：AutoRound x LLM Compressor | [中文](posts/2025-12-09-intel-autoround-llmc.md) · [原文归档](../vllm-articles/posts/2025-12-09-intel-autoround-llmc.md) · [出处](<https://vllm.ai/blog/2025-12-09-intel-autoround-llmc>) | 译文 |
+| 2025-12-03 | 把挂起与复杂的 GPU 内核追查到源代码 | [中文](posts/2025-12-03-improved-cuda-debugging.md) · [原文归档](../vllm-articles/posts/2025-12-03-improved-cuda-debugging.md) · [出处](<https://vllm.ai/blog/2025-12-03-improved-cuda-debugging>) | 译文 |
+| 2025-11-30 | vLLM-Omni 正式发布：简单、快速、低成本的全方位模态模型服务 | [中文](posts/2025-11-30-vllm-omni.md) · [原文归档](../vllm-articles/posts/2025-11-30-vllm-omni.md) · [出处](<https://vllm.ai/blog/2025-11-30-vllm-omni>) | 译文 |
+| 2025-11-22 | 用 Ray symmetric-run 简化多节点服务 | [中文](posts/2025-11-22-ray-symmetric-run.md) · [原文归档](../vllm-articles/posts/2025-11-22-ray-symmetric-run.md) · [出处](<https://vllm.ai/blog/2025-11-22-ray-symmetric-run>) | 译文 |
+| 2025-11-20 | 使用 vLLM 插件系统构建整洁、可维护的 vLLM 定制修改 | [中文](posts/2025-11-20-vllm-plugin-system.md) · [原文归档](../vllm-articles/posts/2025-11-20-vllm-plugin-system.md) · [出处](<https://vllm.ai/blog/2025-11-20-vllm-plugin-system>) | 译文 |
+| 2025-11-19 | Docker Model Runner 集成 vLLM，实现高吞吐量推理 | [中文](posts/2025-11-19-docker-model-runner-vllm.md) · [原文归档](../vllm-articles/posts/2025-11-19-docker-model-runner-vllm.md) · [出处](<https://vllm.ai/blog/2025-11-19-docker-model-runner-vllm>) | 译文 |
+| 2025-11-19 | 信号决策驱动的架构：重塑大规模语义路由 | [中文](posts/2025-11-19-signal-decision.md) · [原文归档](../vllm-articles/posts/2025-11-19-signal-decision.md) · [出处](<https://vllm.ai/blog/2025-11-19-signal-decision>) | 译文 |
+| 2025-11-13 | 共享内存 IPC 缓存：加速 LLM 推理系统中的数据传输 | [中文](posts/2025-11-13-shm-ipc-cache.md) · [原文归档](../vllm-articles/posts/2025-11-13-shm-ipc-cache.md) · [出处](<https://vllm.ai/blog/2025-11-13-shm-ipc-cache>) | 译文 |
+| 2025-11-11 | 使用 vLLM 在 Intel Arc Pro B 系列 GPU 上实现快速且实惠的 LLM 服务 | [中文](posts/2025-11-11-intel-arc-pro-b.md) · [原文归档](../vllm-articles/posts/2025-11-11-intel-arc-pro-b.md) · [出处](<https://vllm.ai/blog/2025-11-11-intel-arc-pro-b>) | 译文 |
+| 2025-11-10 | 告别训练-推理不一致：使用 vLLM 与 TorchTitan 实现位级一致的在策略强化学习 | [中文](posts/2025-11-10-bitwise-consistent-train-inference.md) · [原文归档](../vllm-articles/posts/2025-11-10-bitwise-consistent-train-inference.md) · [出处](<https://vllm.ai/blog/2025-11-10-bitwise-consistent-train-inference>) | 译文 |
+| 2025-10-31 | 在 vLLM 上用 NVIDIA Nemotron 运行多模态推理智能体 | [中文](posts/2025-10-31-run-multimodal-reasoning-agents-nvidia-nemotron.md) · [原文归档](../vllm-articles/posts/2025-10-31-run-multimodal-reasoning-agents-nvidia-nemotron.md) · [出处](<https://vllm.ai/blog/2025-10-31-run-multimodal-reasoning-agents-nvidia-nemotron>) | 译文 |
+| 2025-10-28 | 追求 100% 准确率：深入排查 Kimi K2 在 vLLM 上的工具调用问题 | [中文](posts/2025-10-28-kimi-k2-accuracy.md) · [原文归档](../vllm-articles/posts/2025-10-28-kimi-k2-accuracy.md) · [出处](<https://vllm.ai/blog/2025-10-28-kimi-k2-accuracy>) | 译文 |
+| 2025-10-27 | 从单体到模块化：用可扩展 LoRA 扩展语义路由 | [中文](posts/2025-10-27-semantic-router-modular.md) · [原文归档](../vllm-articles/posts/2025-10-27-semantic-router-modular.md) · [出处](<https://vllm.ai/blog/2025-10-27-semantic-router-modular>) | 译文 |
+| 2025-10-26 | vLLM 睡眠模式：零重载的模型切换 | [中文](posts/2025-10-26-sleep-mode.md) · [原文归档](../vllm-articles/posts/2025-10-26-sleep-mode.md) · [出处](<https://vllm.ai/blog/2025-10-26-sleep-mode>) | 译文 |
+| 2025-10-23 | vLLM 现已支持 NVIDIA Nemotron | [中文](posts/2025-10-23-now_serving_nvidia_nemotron_with_vllm.md) · [原文归档](../vllm-articles/posts/2025-10-23-now_serving_nvidia_nemotron_with_vllm.md) · [出处](<https://vllm.ai/blog/2025-10-23-now_serving_nvidia_nemotron_with_vllm>) | 译文 |
+| 2025-10-22 | 告别重分词漂移：通过 OpenAI 兼容 API 返回 token ID 对智能体 RL 至关重要 | [中文](posts/2025-10-22-agent-lightning.md) · [原文归档](../vllm-articles/posts/2025-10-22-agent-lightning.md) · [出处](<https://vllm.ai/blog/2025-10-22-agent-lightning>) | 译文 |
+| 2025-10-16 | vLLM TPU：在 TPU 上同时支持 PyTorch 与 JAX 的全新统一后端 | [中文](posts/2025-10-16-vllm-tpu.md) · [原文归档](../vllm-articles/posts/2025-10-16-vllm-tpu.md) · [出处](<https://vllm.ai/blog/2025-10-16-vllm-tpu>) | 译文 |
+| 2025-10-09 | SemiAnalysis InferenceMAX：vLLM 与 NVIDIA 携手加速 Blackwell 推理 | [中文](posts/2025-10-09-blackwell-inferencemax.md) · [原文归档](../vllm-articles/posts/2025-10-09-blackwell-inferencemax.md) · [出处](<https://vllm.ai/blog/2025-10-09-blackwell-inferencemax>) | 译文 |
+| 2025-09-29 | DeepSeek-V3.2-Exp 登陆 vLLM：细粒度稀疏注意力的实战 | [中文](posts/2025-09-29-deepseek-v3-2.md) · [原文归档](../vllm-articles/posts/2025-09-29-deepseek-v3-2.md) · [出处](<https://vllm.ai/blog/2025-09-29-deepseek-v3-2>) | 译文 |
+| 2025-09-16 | 韩国首届 vLLM 社区聚会（Meetup） | [中文](posts/2025-09-16-vllm-meetup.md) · [原文归档](../vllm-articles/posts/2025-09-16-vllm-meetup.md) · [出处](<https://vllm.ai/blog/2025-09-16-vllm-meetup>) | 译文 |
+| 2025-09-11 | vLLM 现已支持 Qwen3-Next：极致高效的混合架构 | [中文](posts/2025-09-11-qwen3-next.md) · [原文归档](../vllm-articles/posts/2025-09-11-qwen3-next.md) · [出处](<https://vllm.ai/blog/2025-09-11-qwen3-next>) | 译文 |
+| 2025-09-11 | vLLM Semantic Router：LLM 推理的下一阶段 | [中文](posts/2025-09-11-semantic-router.md) · [原文归档](../vllm-articles/posts/2025-09-11-semantic-router.md) · [出处](<https://vllm.ai/blog/2025-09-11-semantic-router>) | 译文 |
+| 2025-09-05 | 走进 vLLM：高吞吐量 LLM 推理系统剖析 | [中文](posts/2025-09-05-anatomy-of-vllm.md) · [原文归档](../vllm-articles/posts/2025-09-05-anatomy-of-vllm.md) · [出处](<https://vllm.ai/blog/2025-09-05-anatomy-of-vllm>) | 译文 |
+| 2025-09-05 | 服务地理空间、视觉与更多：在 vLLM 中启用多模态输出处理 | [中文](posts/2025-09-05-beyond-text-generation.md) · [原文归档](../vllm-articles/posts/2025-09-05-beyond-text-generation.md) · [出处](<https://vllm.ai/blog/2025-09-05-beyond-text-generation>) | 译文 |
+| 2025-08-20 | torch.compile 入门及其与 vLLM 的协同工作方式 | [中文](posts/2025-08-20-torch-compile.md) · [原文归档](../vllm-articles/posts/2025-08-20-torch-compile.md) · [出处](<https://vllm.ai/blog/2025-08-20-torch-compile>) | 译文 |
+| 2025-08-19 | GLM-4.5 携手 vLLM：为智能体而生 | [中文](posts/2025-08-19-glm45-vllm.md) · [原文归档](../vllm-articles/posts/2025-08-19-glm45-vllm.md) · [出处](<https://vllm.ai/blog/2025-08-19-glm45-vllm>) | 译文 |
+| 2025-08-11 | CUDA Core Dump：调试内存访问问题及其他问题的有效工具 | [中文](posts/2025-08-11-cuda-debugging.md) · [原文归档](../vllm-articles/posts/2025-08-11-cuda-debugging.md) · [出处](<https://vllm.ai/blog/2025-08-11-cuda-debugging>) | 译文 |
+| 2025-08-05 | vLLM 现已支持 gpt-oss | [中文](posts/2025-08-05-gpt-oss.md) · [原文归档](../vllm-articles/posts/2025-08-05-gpt-oss.md) · [出处](<https://vllm.ai/blog/2025-08-05-gpt-oss>) | 译文 |
+| 2025-06-30 | 当 MiniMax-M1 混合架构遇上 vLLM：长上下文、快速推理 | [中文](posts/2025-06-30-minimax-m1.md) · [原文归档](../vllm-articles/posts/2025-06-30-minimax-m1.md) · [出处](<https://vllm.ai/blog/2025-06-30-minimax-m1>) | 译文 |
+| 2025-05-12 | vLLM 硬件插件正式推出：来自 Ascend NPU 的最佳实践 | [中文](posts/2025-05-12-hardware-plugin.md) · [原文归档](../vllm-articles/posts/2025-05-12-hardware-plugin.md) · [出处](<https://vllm.ai/blog/2025-05-12-hardware-plugin>) | 译文 |
+| 2025-04-23 | 用 vLLM 加速 RLHF：来自 OpenRLHF 的最佳实践 | [中文](posts/2025-04-23-openrlhf-vllm.md) · [原文归档](../vllm-articles/posts/2025-04-23-openrlhf-vllm.md) · [出处](<https://vllm.ai/blog/2025-04-23-openrlhf-vllm>) | 译文 |
+| 2025-04-11 | vLLM 中的 Transformers 建模后端集成 | [中文](posts/2025-04-11-transformers-backend.md) · [原文归档](../vllm-articles/posts/2025-04-11-transformers-backend.md) · [出处](<https://vllm.ai/blog/2025-04-11-transformers-backend>) | 译文 |
+| 2025-04-05 | vLLM 中的 Llama 4 | [中文](posts/2025-04-05-llama4.md) · [原文归档](../vllm-articles/posts/2025-04-05-llama4.md) · [出处](<https://vllm.ai/blog/2025-04-05-llama4>) | 译文 |
+| 2025-02-24 | PTPC-FP8：提升 vLLM 在 AMD ROCm 上的性能 | [中文](posts/2025-02-24-ptpc-fp8-rocm.md) · [原文归档](../vllm-articles/posts/2025-02-24-ptpc-fp8-rocm.md) · [出处](<https://vllm.ai/blog/2025-02-24-ptpc-fp8-rocm>) | 译文 |
+| 2025-02-21 | AIBrix 正式发布：面向 vLLM 的可扩展、高性价比控制平面 | [中文](posts/2025-02-21-aibrix-release.md) · [原文归档](../vllm-articles/posts/2025-02-21-aibrix-release.md) · [出处](<https://vllm.ai/blog/2025-02-21-aibrix-release>) | 译文 |
+| 2025-02-17 | 使用 vLLM 进行分布式推理 | [中文](posts/2025-02-17-distributed-inference.md) · [原文归档](../vllm-articles/posts/2025-02-17-distributed-inference.md) · [出处](<https://vllm.ai/blog/2025-02-17-distributed-inference>) | 译文 |
+| 2025-01-27 | Llama Stack 现已推出 vLLM 推理提供方 | [中文](posts/2025-01-27-intro-to-llama-stack-with-vllm.md) · [原文归档](../vllm-articles/posts/2025-01-27-intro-to-llama-stack-with-vllm.md) · [出处](<https://vllm.ai/blog/2025-01-27-intro-to-llama-stack-with-vllm>) | 译文 |
+| 2025-01-27 | vLLM V1：vLLM 核心架构的重大升级 | [中文](posts/2025-01-27-v1-alpha-release.md) · [原文归档](../vllm-articles/posts/2025-01-27-v1-alpha-release.md) · [出处](<https://vllm.ai/blog/2025-01-27-v1-alpha-release>) | 译文 |
+| 2025-01-21 | vLLM production-stack：在 K8S 中高性能、易部署地运行 vLLM | [中文](posts/2025-01-21-stack-release.md) · [原文归档](../vllm-articles/posts/2025-01-21-stack-release.md) · [出处](<https://vllm.ai/blog/2025-01-21-stack-release>) | 译文 |
+| 2025-01-14 | vLLM 中的结构化解码：一篇入门介绍 | [中文](posts/2025-01-14-struct-decode-intro.md) · [原文归档](../vllm-articles/posts/2025-01-14-struct-decode-intro.md) · [出处](<https://vllm.ai/blog/2025-01-14-struct-decode-intro>) | 译文 |
+| 2025-01-10 | 轻松安装与开发 vLLM | [中文](posts/2025-01-10-dev-experience.md) · [原文归档](../vllm-articles/posts/2025-01-10-dev-experience.md) · [出处](<https://vllm.ai/blog/2025-01-10-dev-experience>) | 译文 |
+| 2025-01-10 | vLLM 2024 年度回顾与 2025 年愿景 | [中文](posts/2025-01-10-vllm-2024-wrapped-2025-vision.md) · [原文归档](../vllm-articles/posts/2025-01-10-vllm-2024-wrapped-2025-vision.md) · [出处](<https://vllm.ai/blog/2025-01-10-vllm-2024-wrapped-2025-vision>) | 译文 |
+| 2024-10-23 | 在 AMD MI300X 上服务 LLM：最佳实践 | [中文](posts/2024-10-23-vllm-serving-amd.md) · [原文归档](../vllm-articles/posts/2024-10-23-vllm-serving-amd.md) · [出处](<https://vllm.ai/blog/2024-10-23-vllm-serving-amd>) | 译文 |
+| 2024-10-17 | 投机解码如何将 vLLM 性能提升至多 2.8x | [中文](posts/2024-10-17-spec-decode.md) · [原文归档](../vllm-articles/posts/2024-10-17-spec-decode.md) · [出处](<https://vllm.ai/blog/2024-10-17-spec-decode>) | 译文 |
+| 2024-09-05 | vLLM v0.6.0：吞吐量提升 2.7x，延迟降低 5x | [中文](posts/2024-09-05-perf-update.md) · [原文归档](../vllm-articles/posts/2024-09-05-perf-update.md) · [出处](<https://vllm.ai/blog/2024-09-05-perf-update>) | 译文 |
+| 2024-07-25 | vLLM 的开放式治理与性能路线图 | [中文](posts/2024-07-25-lfai-perf.md) · [原文归档](../vllm-articles/posts/2024-07-25-lfai-perf.md) · [出处](<https://vllm.ai/blog/2024-07-25-lfai-perf>) | 译文 |
+| 2024-07-23 | vLLM 正式支持 Llama 3.1 | [中文](posts/2024-07-23-llama31.md) · [原文归档](../vllm-articles/posts/2024-07-23-llama31.md) · [出处](<https://vllm.ai/blog/2024-07-23-llama31>) | 译文 |
+| 2023-11-14 | 关于 vLLM 与 DeepSpeed-FastGen 的几点说明 | [中文](posts/2023-11-14-notes-vllm-vs-deepspeed.md) · [原文归档](../vllm-articles/posts/2023-11-14-notes-vllm-vs-deepspeed.md) · [出处](<https://vllm.ai/blog/2023-11-14-notes-vllm-vs-deepspeed>) | 译文 |
+| 2023-06-20 | vLLM：用 PagedAttention 实现简单、快速、低成本的 LLM 服务 | [中文](posts/2023-06-20-vllm.md) · [原文归档](../vllm-articles/posts/2023-06-20-vllm.md) · [出处](<https://vllm.ai/blog/2023-06-20-vllm>) | 译文 |
 
-- [x] [vLLM 正式支持 Llama 3.1](posts/2024-07-23-llama31.md) · [EN](https://vllm.ai/blog/2024-07-23-llama31)
-- [x] [vLLM 的开放式治理与性能路线图](posts/2024-07-25-lfai-perf.md) · [EN](https://vllm.ai/blog/2024-07-25-lfai-perf)
-- [x] [vLLM v0.6.0：吞吐量提升 2.7x，延迟降低 5x](posts/2024-09-05-perf-update.md) · [EN](https://vllm.ai/blog/2024-09-05-perf-update)
-- [x] [投机解码如何将 vLLM 性能提升至多 2.8x](posts/2024-10-17-spec-decode.md) · [EN](https://vllm.ai/blog/2024-10-17-spec-decode)
-- [x] [在 AMD MI300X 上服务 LLM：最佳实践](posts/2024-10-23-vllm-serving-amd.md) · [EN](https://vllm.ai/blog/2024-10-23-vllm-serving-amd)
-
-## 2025 年
-
-- [x] [轻松安装与开发 vLLM](posts/2025-01-10-dev-experience.md) · [EN](https://vllm.ai/blog/2025-01-10-dev-experience)
-- [x] [vLLM 2024 年度回顾与 2025 年愿景](posts/2025-01-10-vllm-2024-wrapped-2025-vision.md) · [EN](https://vllm.ai/blog/2025-01-10-vllm-2024-wrapped-2025-vision)
-- [x] [vLLM 中的结构化解码：一篇入门介绍](posts/2025-01-14-struct-decode-intro.md) · [EN](https://vllm.ai/blog/2025-01-14-struct-decode-intro)
-- [x] [vLLM production-stack：在 K8S 中高性能、易部署地运行 vLLM](posts/2025-01-21-stack-release.md) · [EN](https://vllm.ai/blog/2025-01-21-stack-release)
-- [x] [Llama Stack 现已推出 vLLM 推理提供方](posts/2025-01-27-intro-to-llama-stack-with-vllm.md) · [EN](https://vllm.ai/blog/2025-01-27-intro-to-llama-stack-with-vllm)
-- [x] [vLLM V1：vLLM 核心架构的重大升级](posts/2025-01-27-v1-alpha-release.md) · [EN](https://vllm.ai/blog/2025-01-27-v1-alpha-release)
-- [x] [使用 vLLM 进行分布式推理](posts/2025-02-17-distributed-inference.md) · [EN](https://vllm.ai/blog/2025-02-17-distributed-inference)
-- [x] [AIBrix 正式发布：面向 vLLM 的可扩展、高性价比控制平面](posts/2025-02-21-aibrix-release.md) · [EN](https://vllm.ai/blog/2025-02-21-aibrix-release)
-- [x] [PTPC-FP8：提升 vLLM 在 AMD ROCm 上的性能](posts/2025-02-24-ptpc-fp8-rocm.md) · [EN](https://vllm.ai/blog/2025-02-24-ptpc-fp8-rocm)
-- [x] [vLLM 中的 Llama 4](posts/2025-04-05-llama4.md) · [EN](https://vllm.ai/blog/2025-04-05-llama4)
-- [x] [vLLM 中的 Transformers 建模后端集成](posts/2025-04-11-transformers-backend.md) · [EN](https://vllm.ai/blog/2025-04-11-transformers-backend)
-- [x] [用 vLLM 加速 RLHF：来自 OpenRLHF 的最佳实践](posts/2025-04-23-openrlhf-vllm.md) · [EN](https://vllm.ai/blog/2025-04-23-openrlhf-vllm)
-- [x] [vLLM 硬件插件正式推出：来自 Ascend NPU 的最佳实践](posts/2025-05-12-hardware-plugin.md) · [EN](https://vllm.ai/blog/2025-05-12-hardware-plugin)
-- [x] [当 MiniMax-M1 混合架构遇上 vLLM：长上下文、快速推理](posts/2025-06-30-minimax-m1.md) · [EN](https://vllm.ai/blog/2025-06-30-minimax-m1)
-- [x] [vLLM 现已支持 gpt-oss](posts/2025-08-05-gpt-oss.md) · [EN](https://vllm.ai/blog/2025-08-05-gpt-oss)
-- [x] [CUDA Core Dump：调试内存访问问题及其他问题的有效工具](posts/2025-08-11-cuda-debugging.md) · [EN](https://vllm.ai/blog/2025-08-11-cuda-debugging)
-- [x] [GLM-4.5 携手 vLLM：为智能体而生](posts/2025-08-19-glm45-vllm.md) · [EN](https://vllm.ai/blog/2025-08-19-glm45-vllm)
-- [x] [torch.compile 入门及其与 vLLM 的协同工作方式](posts/2025-08-20-torch-compile.md) · [EN](https://vllm.ai/blog/2025-08-20-torch-compile)
-- [x] [走进 vLLM：高吞吐量 LLM 推理系统剖析](posts/2025-09-05-anatomy-of-vllm.md) · [EN](https://vllm.ai/blog/2025-09-05-anatomy-of-vllm)
-- [x] [服务地理空间、视觉与更多：在 vLLM 中启用多模态输出处理](posts/2025-09-05-beyond-text-generation.md) · [EN](https://vllm.ai/blog/2025-09-05-beyond-text-generation)
-- [x] [vLLM 现已支持 Qwen3-Next：极致高效的混合架构](posts/2025-09-11-qwen3-next.md) · [EN](https://vllm.ai/blog/2025-09-11-qwen3-next)
-- [x] [vLLM Semantic Router：LLM 推理的下一阶段](posts/2025-09-11-semantic-router.md) · [EN](https://vllm.ai/blog/2025-09-11-semantic-router)
-- [x] [韩国首届 vLLM 社区聚会（Meetup）](posts/2025-09-16-vllm-meetup.md) · [EN](https://vllm.ai/blog/2025-09-16-vllm-meetup)
-- [x] [DeepSeek-V3.2-Exp 登陆 vLLM：细粒度稀疏注意力的实战](posts/2025-09-29-deepseek-v3-2.md) · [EN](https://vllm.ai/blog/2025-09-29-deepseek-v3-2)
-- [x] [SemiAnalysis InferenceMAX：vLLM 与 NVIDIA 携手加速 Blackwell 推理](posts/2025-10-09-blackwell-inferencemax.md) · [EN](https://vllm.ai/blog/2025-10-09-blackwell-inferencemax)
-- [x] [vLLM TPU：在 TPU 上同时支持 PyTorch 与 JAX 的全新统一后端](posts/2025-10-16-vllm-tpu.md) · [EN](https://vllm.ai/blog/2025-10-16-vllm-tpu)
-- [x] [告别重分词漂移：通过 OpenAI 兼容 API 返回 token ID 对智能体 RL 至关重要](posts/2025-10-22-agent-lightning.md) · [EN](https://vllm.ai/blog/2025-10-22-agent-lightning)
-- [x] [vLLM 现已支持 NVIDIA Nemotron](posts/2025-10-23-now_serving_nvidia_nemotron_with_vllm.md) · [EN](https://vllm.ai/blog/2025-10-23-now_serving_nvidia_nemotron_with_vllm)
-- [x] [vLLM 睡眠模式：零重载的模型切换](posts/2025-10-26-sleep-mode.md) · [EN](https://vllm.ai/blog/2025-10-26-sleep-mode)
-- [x] [从单体到模块化：用可扩展 LoRA 扩展语义路由](posts/2025-10-27-semantic-router-modular.md) · [EN](https://vllm.ai/blog/2025-10-27-semantic-router-modular)
-- [x] [追求 100% 准确率：深入排查 Kimi K2 在 vLLM 上的工具调用问题](posts/2025-10-28-kimi-k2-accuracy.md) · [EN](https://vllm.ai/blog/2025-10-28-kimi-k2-accuracy)
-- [x] [在 vLLM 上用 NVIDIA Nemotron 运行多模态推理智能体](posts/2025-10-31-run-multimodal-reasoning-agents-nvidia-nemotron.md) · [EN](https://vllm.ai/blog/2025-10-31-run-multimodal-reasoning-agents-nvidia-nemotron)
-- [x] [告别训练-推理不一致：使用 vLLM 与 TorchTitan 实现位级一致的在策略强化学习](posts/2025-11-10-bitwise-consistent-train-inference.md) · [EN](https://vllm.ai/blog/2025-11-10-bitwise-consistent-train-inference)
-- [x] [使用 vLLM 在 Intel Arc Pro B 系列 GPU 上实现快速且实惠的 LLM 服务](posts/2025-11-11-intel-arc-pro-b.md) · [EN](https://vllm.ai/blog/2025-11-11-intel-arc-pro-b)
-- [x] [共享内存 IPC 缓存：加速 LLM 推理系统中的数据传输](posts/2025-11-13-shm-ipc-cache.md) · [EN](https://vllm.ai/blog/2025-11-13-shm-ipc-cache)
-- [x] [Docker Model Runner 集成 vLLM，实现高吞吐量推理](posts/2025-11-19-docker-model-runner-vllm.md) · [EN](https://vllm.ai/blog/2025-11-19-docker-model-runner-vllm)
-- [x] [信号决策驱动的架构：重塑大规模语义路由](posts/2025-11-19-signal-decision.md) · [EN](https://vllm.ai/blog/2025-11-19-signal-decision)
-- [x] [使用 vLLM 插件系统构建整洁、可维护的 vLLM 定制修改](posts/2025-11-20-vllm-plugin-system.md) · [EN](https://vllm.ai/blog/2025-11-20-vllm-plugin-system)
-- [x] [用 Ray symmetric-run 简化多节点服务](posts/2025-11-22-ray-symmetric-run.md) · [EN](https://vllm.ai/blog/2025-11-22-ray-symmetric-run)
-- [x] [vLLM-Omni 正式发布：简单、快速、低成本的全方位模态模型服务](posts/2025-11-30-vllm-omni.md) · [EN](https://vllm.ai/blog/2025-11-30-vllm-omni)
-- [x] [把挂起与复杂的 GPU 内核追查到源代码](posts/2025-12-03-improved-cuda-debugging.md) · [EN](https://vllm.ai/blog/2025-12-03-improved-cuda-debugging)
-- [x] [推进 LLM 低比特量化：AutoRound x LLM Compressor](posts/2025-12-09-intel-autoround-llmc.md) · [EN](https://vllm.ai/blog/2025-12-09-intel-autoround-llmc)
-- [x] [深入了解 Speculators v0.3.0 为 vLLM 带来的投机解码训练支持](posts/2025-12-13-speculators-v030.md) · [EN](https://vllm.ai/blog/2025-12-13-speculators-v030)
-- [x] [vLLM Router：面向大规模服务的高性能、感知 Prefill/Decode 的负载均衡器](posts/2025-12-13-vllm-router-release.md) · [EN](https://vllm.ai/blog/2025-12-13-vllm-router-release)
-- [x] [token 级真相：面向生产环境 LLM 的实时幻觉检测](posts/2025-12-14-halugate.md) · [EN](https://vllm.ai/blog/2025-12-14-halugate)
-- [x] [在 vLLM 上使用 NVIDIA Nemotron 3 Nano 运行高效且精准的 AI 智能体](posts/2025-12-15-run-nvidia-nemotron-3-nano.md) · [EN](https://vllm.ai/blog/2025-12-15-run-nvidia-nemotron-3-nano)
-- [x] [面向可扩展多模态模型服务的编码器分离部署](posts/2025-12-15-vllm-epd.md) · [EN](https://vllm.ai/blog/2025-12-15-vllm-epd)
-- [x] [AMD × vLLM Semantic Router：携手构建系统级智能](posts/2025-12-16-vllm-sr-amd.md) · [EN](https://vllm.ai/blog/2025-12-16-vllm-sr-amd)
-- [x] [vLLM 大规模服务：借助 Wide-EP 在 H200 上实现 DeepSeek 2.2k tok/s](posts/2025-12-17-large-scale-serving.md) · [EN](https://vllm.ai/blog/2025-12-17-large-scale-serving)
-- [x] [vLLM-Omni 扩散模型缓存加速](posts/2025-12-19-vllm-omni-diffusion-cache-acceleration.md) · [EN](https://vllm.ai/blog/2025-12-19-vllm-omni-diffusion-cache-acceleration)
-- [x] [vllm.ai 官网发布与多项社区更新](posts/2025-12-27-vllm-ai-website.md) · [EN](https://vllm.ai/blog/2025-12-27-vllm-ai-website)
-
-## 2026 年
-
-- [x] [vLLM Playground 发布：管理与交互 vLLM 服务器的现代化 Web 界面](posts/2026-01-02-introducing-vllm-playground.md) · [EN](https://vllm.ai/blog/2026-01-02-introducing-vllm-playground)
-- [x] [vLLM Semantic Router v0.1 Iris：首个大版本发布](posts/2026-01-05-vllm-sr-iris.md) · [EN](https://vllm.ai/blog/2026-01-05-vllm-sr-iris)
-- [x] [深入 vLLM 全新的 KV 卸载连接器：更智能的内存传输，最大化推理吞吐量](posts/2026-01-08-kv-offloading-connector.md) · [EN](https://vllm.ai/blog/2026-01-08-kv-offloading-connector)
-- [x] [用 vLLM-SR 在 AMD GPU 上构建模型混合（Mixture-of-Models）](posts/2026-01-23-mom-on-amd-gpu.md) · [EN](https://vllm.ai/blog/2026-01-23-mom-on-amd-gpu)
-- [x] [vLLM 中的流式请求与 Realtime API](posts/2026-01-31-streaming-realtime.md) · [EN](https://vllm.ai/blog/2026-01-31-streaming-realtime)
-- [x] [GPT-OSS 在 NVIDIA Blackwell 上的性能优化：推进 Pareto 前沿](posts/2026-02-01-gpt-oss-optimizations.md) · [EN](https://vllm.ai/blog/2026-02-01-gpt-oss-optimizations)
-- [x] [推动 vLLM WideEP 与大规模服务在 Blackwell 上走向成熟（第一部分）](posts/2026-02-03-dsr1-gb200-part1.md) · [EN](https://vllm.ai/blog/2026-02-03-dsr1-gb200-part1)
-- [x] [DeepSeek-V3.2 登陆 GB300：性能突破](posts/2026-02-13-gb300-deepseek.md) · [EN](https://vllm.ai/blog/2026-02-13-gb300-deepseek)
-- [x] [在 Amazon SageMaker AI 与 Amazon Bedrock 上用 vLLM 高效服务数十个微调模型](posts/2026-02-26-multi-lora.md) · [EN](https://vllm.ai/blog/2026-02-26-multi-lora)
-- [x] [超越移植：vLLM 如何在 AMD ROCm 上编排高性能推理](posts/2026-02-27-rocm-attention-backend.md) · [EN](https://vllm.ai/blog/2026-02-27-rocm-attention-backend)
-- [x] [vLLM Triton 注意力后端深度剖析](posts/2026-03-04-vllm-triton-backend-deep-dive.md) · [EN](https://vllm.ai/blog/2026-03-04-vllm-triton-backend-deep-dive)
-- [x] [vLLM Semantic Router v0.2 Athena：ClawOS、模型焕新与系统大脑](posts/2026-03-10-v0.2-vllm-sr-athena-release.md) · [EN](https://vllm.ai/blog/2026-03-10-v0.2-vllm-sr-athena-release)
-- [x] [用 vLLM 运行 NVIDIA Nemotron 3 Super，实现高效精准的多智能体 AI](posts/2026-03-11-nemotron-3-super.md) · [EN](https://vllm.ai/blog/2026-03-11-nemotron-3-super)
-- [x] [P-EAGLE：用 vLLM 中的并行投机解码加速 LLM 推理](posts/2026-03-13-p-eagle.md) · [EN](https://vllm.ai/blog/2026-03-13-p-eagle)
-- [x] [Model Runner V2：vLLM 更模块化、更快的核心](posts/2026-03-24-mrv2.md) · [EN](https://vllm.ai/blog/2026-03-24-mrv2)
-- [x] [从 vLLM 中提取隐藏状态](posts/2026-03-30-extract-hidden-states.md) · [EN](https://vllm.ai/blog/2026-03-30-extract-hidden-states)
-- [x] [宣布 Gemma 4 登陆 vLLM：逐字节比较，能力最强的开放模型](posts/2026-04-02-gemma4.md) · [EN](https://vllm.ai/blog/2026-04-02-gemma4)
-- [x] [更上一层楼的推理：为什么你的单节点 vLLM 部署需要 Prefill-Decode 分离](posts/2026-04-07-moriio-kv-connector.md) · [EN](https://vllm.ai/blog/2026-04-07-moriio-kv-connector)
-- [x] [vLLM Korea Meetup 2026 活动回顾](posts/2026-04-14-vllm-korea-meetup-2026.md) · [EN](https://vllm.ai/blog/2026-04-14-vllm-korea-meetup-2026)
-- [x] [vLLM 中混合 SSM 模型的分离式服务](posts/2026-04-21-hybrid-ssm-disagg.md) · [EN](https://vllm.ai/blog/2026-04-21-hybrid-ssm-disagg)
-- [x] [vLLM 中 FP8 KV 缓存与注意力量化的现状](posts/2026-04-22-fp8-kvcache.md) · [EN](https://vllm.ai/blog/2026-04-22-fp8-kvcache)
-- [x] [DeepSeek V4 登陆 vLLM：高效的长上下文注意力](posts/2026-04-24-deepseek-v4.md) · [EN](https://vllm.ai/blog/2026-04-24-deepseek-v4)
-- [x] [用 vLLM 运行 NVIDIA Nemotron 3 Nano Omni，实现高效的多模态智能体 AI](posts/2026-04-28-nemotron-omni.md) · [EN](https://vllm.ai/blog/2026-04-28-nemotron-omni)
-- [x] [vLLM 携手 Mooncake：大规模智能体负载服务](posts/2026-05-06-mooncake-store.md) · [EN](https://vllm.ai/blog/2026-05-06-mooncake-store)
-- [x] [TurboQuant 首个全面研究：精度与性能](posts/2026-05-11-turboquant.md) · [EN](https://vllm.ai/blog/2026-05-11-turboquant)
-- [x] [vLLM 登顶 Artificial Analysis 排行榜](posts/2026-05-11-vllm-tops-artificial-analysis.md) · [EN](https://vllm.ai/blog/2026-05-11-vllm-tops-artificial-analysis)
-- [x] [vLLM 中的弹性专家并行（Elastic EP）](posts/2026-05-14-elastic-expert-parallelism.md) · [EN](https://vllm.ai/blog/2026-05-14-elastic-expert-parallelism)
-- [x] [VeRL-Omni 发布：为扩散与全模态模型提供简单、快速、稳定的强化学习训练](posts/2026-05-14-verl-omni.md) · [EN](https://vllm.ai/blog/2026-05-14-verl-omni)
-- [x] [vLLM 携手 Novita AI：面向生产级外部 KV 缓存的 PegaFlow](posts/2026-05-18-pegaflow.md) · [EN](https://vllm.ai/blog/2026-05-18-pegaflow)
-- [x] [EAGLE 3.1：EAGLE 团队、vLLM 与 TorchSpec 携手推进投机解码](posts/2026-05-26-eagle-3-1.md) · [EN](https://vllm.ai/blog/2026-05-26-eagle-3-1)
-- [x] [用 vLLM、Speculators 与 LLM Compressor 加速 Laguna XS.2 推理](posts/2026-05-28-laguna-xs2-dflash-llm-compressor.md) · [EN](https://vllm.ai/blog/2026-05-28-laguna-xs2-dflash-llm-compressor)
-- [x] [vLLM 中的原生强化学习 API](posts/2026-05-28-native-rl-apis.md) · [EN](https://vllm.ai/blog/2026-05-28-native-rl-apis)
-- [x] [Speculators v0.5.0：DFlash 支持与在线训练](posts/2026-05-28-speculators-v050.md) · [EN](https://vllm.ai/blog/2026-05-28-speculators-v050)
-- [x] [从文本到多模态路由：加固 vLLM 语义路由器中的视觉信号](posts/2026-05-28-vllm-sr-vision-encoder-hardening.md) · [EN](https://vllm.ai/blog/2026-05-28-vllm-sr-vision-encoder-hardening)
-- [x] [DGX Spark 上的 vLLM：架构、配置与本地评估](posts/2026-06-01-vllm-dgx-spark.md) · [EN](https://vllm.ai/blog/2026-06-01-vllm-dgx-spark)
-- [x] [会话感知的智能体路由：面向长程 LLM 智能体的连续性感知模型选择](posts/2026-06-02-session-aware-agentic-routing.md) · [EN](https://vllm.ai/blog/2026-06-02-session-aware-agentic-routing)
-- [x] [用 AutoRound 量化加速 vLLM-Omni 推理](posts/2026-06-02-vllm-omni-autoround.md) · [EN](https://vllm.ai/blog/2026-06-02-vllm-omni-autoround)
-- [x] [用 vLLM 实现快速高效的 LLM 推理：与 DeepLearning.AI 合作推出新课程](posts/2026-06-03-deeplearning-ai-vllm-course.md) · [EN](https://vllm.ai/blog/2026-06-03-deeplearning-ai-vllm-course)
-- [x] [宣布 vLLM 对 NVIDIA Nemotron 3 Ultra 的 Day-0 支持](posts/2026-06-04-nemotron-3-ultra-vllm.md) · [EN](https://vllm.ai/blog/2026-06-04-nemotron-3-ultra-vllm)
-- [x] [vLLM Semantic Router v0.3 Themis：从信号到有状态的生产级路由](posts/2026-06-05-v0.3-vllm-sr-themis-release.md) · [EN](https://vllm.ai/blog/2026-06-05-v0.3-vllm-sr-themis-release)
-- [x] [发布 vime：一个简单、稳定、高效的 LLM 强化学习框架](posts/2026-06-09-announcing-vime.md) · [EN](https://vllm.ai/blog/2026-06-09-announcing-vime)
-- [x] [DiffusionGemma：首个在 vLLM 中获得原生支持的扩散 LLM（dLLM）](posts/2026-06-10-diffusion-gemma.md) · [EN](https://vllm.ai/blog/2026-06-10-diffusion-gemma)
-- [x] [MiniMax M3 登陆 vLLM：面向 1M token 多模态推理的 Day-0 服务](posts/2026-06-12-minimax-m3-vllm.md) · [EN](https://vllm.ai/blog/2026-06-12-minimax-m3-vllm)
-- [x] [超越单一模型：vLLM Semantic Router 中的 Fusion](posts/2026-06-16-vllm-sr-fusion-api.md) · [EN](https://vllm.ai/blog/2026-06-16-vllm-sr-fusion-api)
-- [x] [vLLM-Omni 中的 TTS 推理工程实践](posts/2026-06-23-vllm-omni-tts.md) · [EN](https://vllm.ai/blog/2026-06-23-vllm-omni-tts)
-- [x] [Micro-Agent：在 Model API 内部以协作击败前沿模型](posts/2026-06-29-micro-agent-frontier-models.md) · [EN](https://vllm.ai/blog/2026-06-29-micro-agent-frontier-models)
-- [x] [在 vLLM-Omni 中服务多阶段 Qwen3-Omni 的经验与教训](posts/2026-07-01-qwen3-omni-optimization.md) · [EN](https://vllm.ai/blog/2026-07-01-qwen3-omni-optimization)
-- [x] [vLLM × HPC-Ops：来自腾讯混元的高性能注意力与 MoE 后端](posts/2026-07-06-vllm-hpc-ops.md) · [EN](https://vllm.ai/blog/2026-07-06-vllm-hpc-ops)
-- [x] [vime + ROCm：在 AMD Instinct™ GPU 上进行端到端 RL 后训练](posts/2026-07-10-vime-rocm.md) · [EN](https://vllm.ai/blog/2026-07-10-vime-rocm)
-- [x] [AMD Instinct GPU 上的 EAGLE3 投机解码：用 vLLM 与 AMD Quark 进行训练与服务](posts/2026-07-13-eagle-3-amd-instinct.md) · [EN](https://vllm.ai/blog/2026-07-13-eagle-3-amd-instinct)
-- [x] [vLLM x TileRT：面向延迟关键型服务的专用解码](posts/2026-07-14-vllm-tilert-pd.md) · [EN](https://vllm.ai/blog/2026-07-14-vllm-tilert-pd)
-- [x] [vLLM 上的 TML Inkling：Day-0 支持与优化性能](posts/2026-07-15-inkling.md) · [EN](https://vllm.ai/blog/2026-07-15-inkling)
-- [x] [守护 vLLM 的生产质量：深入 CI、基准测试与发布流程](posts/2026-07-16-keeping-vllm-production-quality.md) · [EN](https://vllm.ai/blog/2026-07-16-keeping-vllm-production-quality)
-- [x] [超越单一模型：用 vLLM Semantic Router 构建混合模型（Mixture-of-Models）系统](posts/2026-07-21-vllm-sr-new-chapter-mom.md) · [EN](https://vllm.ai/blog/2026-07-21-vllm-sr-new-chapter-mom)
-- [x] [vLLM 上生产级 Kimi K3 支持前瞻](posts/2026-07-22-kimi-k3-preview.md) · [EN](https://vllm.ai/blog/2026-07-22-kimi-k3-preview)
-- [x] [从 Day 0 到生产 SLA：用 vLLM 在 24 张 NVIDIA B300 GPU 上服务 GLM-5.2](posts/2026-07-23-glm-5.2-nvfp4-b300-pd.md) · [EN](https://vllm.ai/blog/2026-07-23-glm-5.2-nvfp4-b300-pd)
-- [x] [vLLM AFD 插件正式发布：注意力与 FFN 分离，实现灵活的 MoE 服务](posts/2026-07-23-vllm-afd-plugin.md) · [EN](https://vllm.ai/blog/2026-07-23-vllm-afd-plugin)
-- [x] [Kimi K3 来了：vLLM 上的高效 Day-0 支持](posts/2026-07-27-k3.md) · [EN](https://vllm.ai/blog/2026-07-27-k3)
-- [x] [并行到底：用投机解码超越单 token 生成](posts/2026-07-28-speculators-parallel-drafting.md) · [EN](https://vllm.ai/blog/2026-07-28-speculators-parallel-drafting)
-- [x] [在 Arm CPU 上优化 vLLM](posts/2026-07-29-optimizing-vllm-on-arm-cpus.md) · [EN](https://vllm.ai/blog/2026-07-29-optimizing-vllm-on-arm-cpus)
-- [x] [vLLM 在 Qwen3.5 上达到 25K 总 TPS/GPU](posts/2026-08-06-qwen35-25k-tps.md) · [EN](https://vllm.ai/blog/2026-08-06-qwen35-25k-tps)
-- [x] [面向长上下文工作负载的 vLLM 高效解码上下文并行](posts/2026-08-07-decode-context-parallelism.md) · [EN](https://vllm.ai/blog/2026-08-07-decode-context-parallelism)
-- [x] [NVIDIA Nemotron 3.5 Lightning 在 vLLM 上的 Day-0 支持正式发布](posts/2026-08-10-nemotron-3-5-lightning-vllm.md) · [EN](https://vllm.ai/blog/2026-08-10-nemotron-3-5-lightning-vllm)
-- [x] [Qwen3.8-2.4T-A95B 在 vLLM 上的 Day 0 支持](posts/2026-08-12-qwen3.8.md) · [EN](https://vllm.ai/blog/2026-08-12-qwen3.8)
-- [x] [vLLM 中的自适应验证：DSpark 置信度调度的验证](posts/2026-08-14-dspark-adaptive-verification.md) · [EN](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification)
-- [x] [分布式逐层卸载：在 vLLM-Omni 中高效扩展 200B+ DiT 模型](posts/2026-08-17-distributed-layerwise-offload.md) · [EN](https://vllm.ai/blog/2026-08-17-distributed-layerwise-offload)
-- [x] [VeRL-Omni v0.2.0：更快的扩散 RL 与更稳定的 Omni 训练](posts/2026-08-20-verl-omni-v0-2-0.md) · [EN](https://vllm.ai/blog/2026-08-20-verl-omni-v0-2-0)
-- [x] [IsoExec：统一执行以消除 SkyRL 中训练与推理的不一致](posts/2026-08-21-isoexec.md) · [EN](https://vllm.ai/blog/2026-08-21-isoexec)
-- [x] [vLLM 中基于 Ray Direct Transport（RDT）的大规模分片权重传输](posts/2026-08-22-rdt-weight-transfer.md) · [EN](https://vllm.ai/blog/2026-08-22-rdt-weight-transfer)
-- [x] [在 AMD GPU 上探索 vLLM 中的投机解码](posts/2026-08-23-speculative-decoding-amd-gpus.md) · [EN](https://vllm.ai/blog/2026-08-23-speculative-decoding-amd-gpus)
-- [x] [vLLM-Omni 上的 MiniMax H3：从全系统优化到用 FastVideo 的 FastH3 实现实时服务](posts/2026-09-01-minimax-h3-production-serving.md) · [EN](https://vllm.ai/blog/2026-09-01-minimax-h3-production-serving)
-- [x] [在 Tenstorrent 硬件上服务 LLM：深入 vLLM TT 插件](posts/2026-09-07-vllm-tt-plugin.md) · [EN](https://vllm.ai/blog/2026-09-07-vllm-tt-plugin)
-- [x] [GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载](posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [EN](https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading)
-- [x] [vLLM x AgentX：为真实世界智能体服务而优化](posts/2026-09-08-vllm-agentx.md) · [EN](https://vllm.ai/blog/2026-09-08-vllm-agentx)
-- [x] [追随瓶颈：在 AMD Instinct MI355X 上优化 MiniMax M3](posts/2026-09-10-minimax-m3-mi355x.md) · [EN](https://vllm.ai/blog/2026-09-10-minimax-m3-mi355x)
-- [x] [vLLM 中的分层 KV 缓存卸载](posts/2026-09-10-tiered-kv-offloading.md) · [EN](https://vllm.ai/blog/2026-09-10-tiered-kv-offloading)
-
----
-
-英文原文存档见 [`vllm-articles/`](../vllm-articles/)；翻译规范与术语表见 [`TRANSLATION_GUIDE_VLLM.md`](../TRANSLATION_GUIDE_VLLM.md)。
+<!-- END GENERATED INDEX -->

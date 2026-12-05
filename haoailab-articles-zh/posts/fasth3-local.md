@@ -29,7 +29,7 @@ H3 同时生成视频与音频。过去，这意味着必须用数据中心 GPU�
 
 本文还首次发布了 [FastVideo Cookbook](/FastVideo/cookbook/)。MiniMax H3 已收录其中，配有 CUDA、原生 MLX、Spark 双机配方，以及一个本地 OpenAI 兼容服务器。
 
-## 本地生成[#](#generated-locally)
+## 本地生成[#](#本地生成)
 
 相同的提示词，分别在 Apple M4 Max、NVIDIA DGX Spark 和四台 GB200 上生成。请打开声音。
 
@@ -71,7 +71,7 @@ H3 同时生成视频与音频。过去，这意味着必须用数据中心 GPU�
 
 图 1. 相同的 832×480、124 帧、完整 VAE 配方。Mac 的重复生成使用缓存后的提示词，Spark 的重复生成在同一进程内，GB200 是已加载的服务器。
 
-## DGX Spark 上的 FastH3[#](#fasth3-on-dgx-spark)
+## DGX Spark 上的 FastH3[#](#dgx-spark-上的-fasth3)
 
 [DGX Spark](https://www.nvidia.com/en-us/products/workstations/dgx-spark/) 是 NVIDIA 的桌面级 Blackwell 机器：GB10 GPU、128 GB 统一 LPDDR5X、CUDA 13、ARM64。Preview 版本中的 FastH3 CUDA 路径现在可以在这里运行，单台或两台均可。
 
@@ -97,7 +97,7 @@ H3 从不使用文本编码器的最后几层，Spark 路径会跳过它们。Vi
 
 安装请参考 [CUDA 13 Spark 指南](/FastVideo/getting_started/installation/spark/)。双机请遵循 [双机指南](/FastVideo/getting_started/installation/spark_pair/)，然后在 [Cookbook](/FastVideo/cookbook/minimax-h3/) 里选一个 CUDA 配方。
 
-## H3 如何在 Mac 上运行[#](#how-h3-runs-on-a-mac)
+## H3 如何在 Mac 上运行[#](#h3-如何在-mac-上运行)
 
 权重只是问题的一部分。H3 还需要一个大型文本编码器、去噪所需的工作内存，以及视频和音频解码器。在 36 GB 的 Mac 上把这些一次性全加载进来，就没什么内存留给生成了。
 
@@ -131,7 +131,7 @@ H3 读取的是 Qwen3-VL 的中间层，因此编码器会跳过最后 14 层。
 
 Mac 路径仍然实现了 Video Sparse Attention：被选中的视频瓦片参与注意力，其余不参与。
 
-## INT8、INT6 与 INT4[#](#int8-int6-and-int4)
+## INT8、INT6 与 INT4[#](#int8int6-与-int4)
 
 本文所有 Mac 数字都来自一台 36 GB 统一内存的 M4 Max。
 
@@ -154,7 +154,7 @@ INT8 保留了更多原始权重，INT4 给激活留出的空间最大，INT6 �
 
 INT8、INT6 与 INT4 的 MLX 权重都在 [Hugging Face](https://huggingface.co/FastVideo/models) 上。
 
-## 完整 VAE 与 TAEH3[#](#full-vae-versus-taeh3)
+## 完整 VAE 与 TAEH3[#](#完整-vae-与-taeh3)
 
 完整的 H3 VAE 是质量路线，[TAEH3](https://github.com/madebyollin/taehv) 是预览路线。它重建同样的隐变量要快得多，但细节会变柔：头发、织物和远景会失去锐度。
 
@@ -192,7 +192,7 @@ INT8、INT6 与 INT4 的 MLX 权重都在 [Hugging Face](https://huggingface.co/
 
 **2 台 Spark**TAEH3 · 119 秒
 
-## 更快的草稿[#](#faster-drafts)
+## 更快的草稿[#](#更快的草稿)
 
 原生分辨率的片段要等一会儿。作为最终渲染，这没问题；但为了发现提示词写错而付这个代价，就太贵了。
 
@@ -234,7 +234,7 @@ Apple 刚发布了 [Mac mini 的 M6 与 Mac Studio 的 M5 Ultra](https://www.app
 
 如果你测了新机器、改进了 kernel，或碰到 bug，请从 [贡献指南](/FastVideo/contributing/overview/) 或 [代码仓库](https://github.com/hao-ai-lab/FastVideo) 开始，并附上硬件、设置、耗时和输出。
 
-## 致谢[#](#acknowledgements)
+## 致谢[#](#致谢)
 
 FastVideo FastH3 构建于 [Minimax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 之上。感谢 Minimax 团队发布其权重与代码。
 
@@ -246,7 +246,7 @@ FastVideo 团队与 [Nuva Lab](https://nuvalab.ai/)、[NVIDIA FastGen](https://g
 
 我们还要感谢 [vLLM 项目](https://vllm.ai/)、[NVIDIA](https://www.nvidia.com/en-us/) 和 [MBZUAI](https://mbzuai.ac.ae/) 对 FastVideo 的持续赞助与支持。
 
-## FastVideo 团队[#](#fastvideo-team)
+## FastVideo 团队[#](#fastvideo-团队)
 
 **贡献者：** Aryan Kumar\*
 ,

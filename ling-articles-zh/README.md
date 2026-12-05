@@ -1,29 +1,41 @@
 # 蚂蚁集团 InclusionAI（Ling 系列） 文章中文索引
 
 > GitHub inclusionAI 仓库 + arXiv 报告
-> 英文归档 `ling-articles/`（20 篇），中文 `ling-articles-zh/`（19 篇）。
-> 翻译规范：`TRANSLATION_GUIDE_AI_VENDORS.md`；arXiv 论文在 `papers/` 子目录（译文同样在 `*-zh/papers/`）。
 
-> ⚠️ 未翻译：1 篇
-| 篇数 | 20 EN → 19 ZH |
-|---|---|
-| ✅ 📄 | 2026-10-29 | IDM: Intrinsic Distribution Matching | `papers/IDM.md` |
-| ✅ 📄 | 2025-03-07 | Every FLOP Counts: Scaling a 300B Mixture-of-Experts LING LLM without Premium GPUs | `papers/Ling-300B.md` |
-| ✅ 📄 | 2025-03-22 | Every Sample Matters: Leveraging Mixture-of-Experts and High-Quality Data for Efficient and Accurate Code LLM | `papers/Ling-Sample-Matters.md` |
-| ✅ 📄 | 2026-10-09 | UBTree: Parallel Tree Drafting via Unigram and Bigram Models for Speculative Decoding | `papers/UBTree.md` |
-| ✅ 📄 | 2026-11-09 | ZoomGain: Mining Global-to-Zoom Perception Gaps for Fine-Grained Visual Supervision | `papers/ZoomGain.md` |
-| ✅ 📝 |  | inclusionAI/BiDex-100 | `posts/BiDex-100.md` |
-| ✅ 📝 |  | inclusionAI/DocGallery — 富文档多跳视觉推理基准 | `posts/DocGallery.md` |
-| ✅ 📝 |  | inclusionAI/Ling | `posts/Ling.md` |
-| ✅ 📝 |  | inclusionAI/LingSante-MedGuard | `posts/LingSante-MedGuard.md` |
-| ✅ 📝 |  | inclusionAI/LingSante-Pulse | `posts/LingSante-Pulse.md` |
-| ✅ 📝 |  | inclusionAI/M2-Reasoning | `posts/M2-Reasoning.md` |
-| ✅ 📝 |  | inclusionAI/Ming-3.0-asr | `posts/Ming-3.0-asr.md` |
-| ✅ 📝 |  | inclusionAI/Ming-3.0-audio-flash | `posts/Ming-3.0-audio-flash.md` |
-| ✅ 📝 |  | inclusionAI/Ming-3.0-tts | `posts/Ming-3.0-tts.md` |
-| ✅ 📝 |  | inclusionAI/Ming-Image | `posts/Ming-Image.md` |
-| ✅ 📝 |  | inclusionAI/Ming | `posts/Ming.md` |
-| ✅ 📝 |  | inclusionAI/PolyOCR-Venus | `posts/PolyOCR-Venus.md` |
-| ✅ 📝 |  | inclusionAI/PromptCoT | `posts/PromptCoT.md` |
-| ✅ 📝 |  | inclusionAI/Ring | `posts/Ring.md` |
-| ❌ 📝 |  | inclusionAI/venus-asi — AI Safety Index (ASI) | `posts/venus-asi.md` |
+<!-- BEGIN GENERATED INDEX -->
+
+> 原文归档 **20** 份 · 中文 **19** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../ling-articles)
+
+## 归档目录
+
+### papers
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-11-09 | ZoomGain：挖掘全局-拉近感知差以实现细粒度视觉监督 | [中文](papers/ZoomGain.md) · [原文归档](../ling-articles/papers/ZoomGain.md) · [出处](<https://arxiv.org/abs/2611.14076>) | 译文 |
+| 2026-10-29 | IDM：内蕴分布匹配 | [中文](papers/IDM.md) · [原文归档](../ling-articles/papers/IDM.md) · [出处](<https://arxiv.org/abs/2610.39633>) | 译文 |
+| 2026-10-09 | UBTree：基于 Unigram 与 Bigram 模型的投机解码并行树起草 | [中文](papers/UBTree.md) · [原文归档](../ling-articles/papers/UBTree.md) · [出处](<https://arxiv.org/abs/2609.39972>) | 译文 |
+| 2025-03-22 | 每个样本都算数：利用专家混合与高质量数据打造高效精准的代码大语言模型 | [中文](papers/Ling-Sample-Matters.md) · [原文归档](../ling-articles/papers/Ling-Sample-Matters.md) · [出处](<https://arxiv.org/abs/2503.17793>) | 译文 |
+| 2025-03-07 | 每一次 FLOP 都算数：不用高端 HBM 加速器扩展 300B 专家混合 LING 大模型 | [中文](papers/Ling-300B.md) · [原文归档](../ling-articles/papers/Ling-300B.md) · [出处](<https://arxiv.org/abs/2503.05139>) | 译文 |
+
+### posts
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-11-20 | inclusionAI/LingSante-Pulse — LingSante-Pulse | [中文](posts/LingSante-Pulse.md) · [原文归档](../ling-articles/posts/LingSante-Pulse.md) · [出处](<https://github.com/inclusionAI/LingSante-Pulse/blob/main/README.md>) | 译文 |
+| 2026-11-17 | inclusionAI/LingSante-MedGuard — LingSante MedGuard | [中文](posts/LingSante-MedGuard.md) · [原文归档](../ling-articles/posts/LingSante-MedGuard.md) · [出处](<https://github.com/inclusionAI/LingSante-MedGuard/blob/main/README.md>) | 译文 |
+| — | inclusionAI/BiDex-100 | [中文](posts/BiDex-100.md) · [原文归档](../ling-articles/posts/BiDex-100.md) · [出处](<https://github.com/inclusionAI/BiDex-100/blob/master/README.md>) | 译文 |
+| — | inclusionAI/DocGallery — 富文档多跳视觉推理基准 | [中文](posts/DocGallery.md) · [原文归档](../ling-articles/posts/DocGallery.md) · [出处](<https://github.com/inclusionAI/DocGallery>) | 译文 |
+| — | Ling：InclusionAI 开源的 MoE 大语言模型 | [中文](posts/Ling.md) · [原文归档](../ling-articles/posts/Ling.md) · [出处](<https://github.com/inclusionAI/Ling/blob/master/README.md>) | 译文 |
+| — | M2-Reasoning：以统一的通用与空间推理赋能 MLLM | [中文](posts/M2-Reasoning.md) · [原文归档](../ling-articles/posts/M2-Reasoning.md) · [出处](<https://github.com/inclusionAI/M2-Reasoning/blob/main/README.md>) | 译文 |
+| — | inclusionAI/Ming-3.0-asr | [中文](posts/Ming-3.0-asr.md) · [原文归档](../ling-articles/posts/Ming-3.0-asr.md) · [出处](<https://github.com/inclusionAI/Ming-3.0-asr/blob/main/README.md>) | 译文 |
+| — | inclusionAI/Ming-3.0-audio-flash | [中文](posts/Ming-3.0-audio-flash.md) · [原文归档](../ling-articles/posts/Ming-3.0-audio-flash.md) · [出处](<https://github.com/inclusionAI/Ming-3.0-audio-flash/blob/main/README.md>) | 译文 |
+| — | inclusionAI/Ming-3.0-tts | [中文](posts/Ming-3.0-tts.md) · [原文归档](../ling-articles/posts/Ming-3.0-tts.md) · [出处](<https://github.com/inclusionAI/Ming-3.0-tts/blob/main/README.md>) | 译文 |
+| — | inclusionAI/Ming-Image | [中文](posts/Ming-Image.md) · [原文归档](../ling-articles/posts/Ming-Image.md) · [出处](<https://github.com/inclusionAI/Ming-Image/blob/main/README.md>) | 译文 |
+| — | Ming-flash-omni 2.0：开源全模态 MLLM | [中文](posts/Ming.md) · [原文归档](../ling-articles/posts/Ming.md) · [出处](<https://github.com/inclusionAI/Ming/blob/main/README.md>) | 译文 |
+| — | inclusionAI/PolyOCR-Venus | [中文](posts/PolyOCR-Venus.md) · [原文归档](../ling-articles/posts/PolyOCR-Venus.md) · [出处](<https://github.com/inclusionAI/PolyOCR-Venus/blob/main/README.md>) | 译文 |
+| — | PromptCoT 2.0：面向 LLM 推理的提示合成扩展 | [中文](posts/PromptCoT.md) · [原文归档](../ling-articles/posts/PromptCoT.md) · [出处](<https://github.com/inclusionAI/PromptCoT/blob/main/README.md>) | 译文 |
+| — | Ring：InclusionAI 开源的推理 MoE 大语言模型 | [中文](posts/Ring.md) · [原文归档](../ling-articles/posts/Ring.md) · [出处](<https://github.com/inclusionAI/Ring/blob/main/README.md>) | 译文 |
+| — | inclusionAI/venus-asi — AI Safety Index (ASI) | [原文归档](../ling-articles/posts/venus-asi.md) · [出处](<https://github.com/inclusionAI/venus-asi>) | 待译 |
+
+<!-- END GENERATED INDEX -->

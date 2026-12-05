@@ -21,7 +21,7 @@ translated: 2026-11-16
 
 FastVideo 开源 **FastH3 Omni**：一个面向参考引导视频与音频的蒸馏版 MiniMax H3 模型。给它一段提示词，加上图片、视频片段与一段声音参考，它会生成一段音画同步的成品视频。
 
-[模型权重](https://huggingface.co/collections/FastVideo/fasth3-omni) · [UniServe 部署](#deploy-fasth3-omni-with-uniserve) · [用 FastVideo 的本地 AI](#local-ai-with-fastvideo)
+[模型权重](https://huggingface.co/collections/FastVideo/fasth3-omni) · [UniServe 部署](#用-uniserve-部署-fasth3-omni) · [用 FastVideo 的本地 AI](#用-fastvideo-的本地-ai)
 
 已支持 ComfyUI。我们的本地 AI 博客与发布计划在明天，**10 月 21 日**。
 
@@ -33,13 +33,13 @@ FastVideo 开源 **FastH3 Omni**：一个面向参考引导视频与音频的蒸
 ## TL;DR[#](#tldr)
 
 * **八次 transformer 评估**，而 Base 是 50 次，并支持图片、视频与音频参考。
-* 在八张 GB200 GPU 的 27 个配对工作负载上，**端到端延迟降低 5.6–11.9 倍**。这里比较的是完整的服务配方，Base 使用其 `lossless` 数值策略；见[方法](#benchmark-methodology)。
+* 在八张 GB200 GPU 的 27 个配对工作负载上，**端到端延迟降低 5.6–11.9 倍**。这里比较的是完整的服务配方，Base 使用其 `lossless` 数值策略；见[方法](#基准方法)。
 * **FastVideo UniServe 上的实时生成**：在特定的 FastH3 Omni 任务上，FastVideo UniServe 对 768p 的 5 秒、10 秒与 15 秒片段达到实时生成速度。
-* **本地 AI。** 在 [DGX Spark 或 RTX 5090 上用 FastVideo 运行](#local-ai-with-fastvideo)，使用 NVFP4 QAD 权重与设备配方。
+* **本地 AI。** 在 [DGX Spark 或 RTX 5090 上用 FastVideo 运行](#用-fastvideo-的本地-ai)，使用 NVFP4 QAD 权重与设备配方。
 * **在下面看和听输出。** 改变参考素材或片段长度，然后把配对示例一起播放。参考输入已展开；需要时打开完整提示词。
 * **合作伙伴。** 感谢 [Nuva Lab](https://nuvalab.ai/)、[Reactor](https://www.reactor.inc/)、NVIDIA FastGen 团队与 NVIDIA Enterprise products 的协作与支持。
 
-## 配对的参考输入与输出[#](#matched-reference-inputs-and-outputs)
+## 配对的参考输入与输出[#](#配对的参考输入与输出)
 
 选择一种参考素材组合与片段长度，以比较 **Base、FastH3 Omni 与使用 36 层 VAE 的 FastH3 Omni**。所有示例都使用 seed 0 与匹配的输入；这些是定性比较，不构成输出一致性的证据。
 
@@ -2238,11 +2238,11 @@ JavaScript 已禁用：全部 27 个配对配置都会显示。
 
 展示 [36 层 VAE](/blogs/fasth3-v21/#nvfp4-vae-decoders) 是为了对比质量；其延迟不计入时间数据。
 
-## 结果一览[#](#results-at-a-glance)
+## 结果一览[#](#结果一览)
 
 在 27 个配对工作负载上，FastH3 Omni 在八张 GB200 GPU 上的端到端延迟比 Base **低 5.6–11.9 倍**。计时包含参考素材编码、生成、解码与最终 MP4，目标画布为 1344×768。
 
-两条通道都使用原始视频 VAE。Base 使用 SGLang 的 `quality="lossless"` 策略，而非更严格的 `exact` 策略。这里比较的是完整模型与服务配方；见[基准方法](#benchmark-methodology)。
+两条通道都使用原始视频 VAE。Base 使用 SGLang 的 `quality="lossless"` 策略，而非更严格的 `exact` 策略。这里比较的是完整模型与服务配方；见[基准方法](#基准方法)。
 
 请求片段长度
 5 秒10 秒15 秒
@@ -2395,7 +2395,7 @@ FastH3 Omni 把**并行解码蒸馏（PDD）**与**分布匹配蒸馏（DMD）**
 
 训练代码在 FastVideo 中：见 [FastH3 Omni DMPDD 训练指南](https://github.com/hao-ai-lab/FastVideo/blob/main/docs/training/omniref_dmpdd.md)。
 
-## 用 FastVideo 的本地 AI[#](#local-ai-with-fastvideo)
+## 用 FastVideo 的本地 AI[#](#用-fastvideo-的本地-ai)
 
 FastH3 Omni 也能通过 **FastVideo 在 NVIDIA DGX Spark 与 RTX 5090 上本地运行**。先从 [FastVideo cookbook](https://haoailab.com/FastVideo/cookbook/) 与 [FastH3 Omni 配方生成器](https://haoailab.com/FastVideo/cookbook/minimax-h3/fasth3-omniref/)开始，然后按[本地推理指南](https://github.com/hao-ai-lab/FastVideo/blob/main/docs/inference/fasth3_omniref.md)做模型设置与参考输入。
 
@@ -2410,7 +2410,7 @@ FastH3 Omni 也能通过 **FastVideo 在 NVIDIA DGX Spark 与 RTX 5090 上本地
 
 可选的 [NVFP4 VAE 解码器](https://huggingface.co/FastVideo/FastH3-NVFP4-VAE-Decoder)提供 **36 层质量**档与 **8 层快速**档。按指南的 `--decoder` 设置操作；这些本地配置有自己的分辨率、显存与精度选择，因此上面的八卡 GB200 计时并不代表它们的速度。
 
-## 用 UniServe 部署 FastH3 Omni[#](#deploy-fasth3-omni-with-uniserve)
+## 用 UniServe 部署 FastH3 Omni[#](#用-uniserve-部署-fasth3-omni)
 
 在每个节点上安装 [UniServe](https://github.com/hao-ai-lab/uniserve)：
 
@@ -2453,7 +2453,7 @@ GPU 数
 
 [UniServe 服务指南](https://github.com/hao-ai-lab/uniserve/blob/main/docs/minimax_h3/minimax_h3.md)涵盖所有选项与请求字段。
 
-## 基准方法[#](#benchmark-methodology)
+## 基准方法[#](#基准方法)
 
 九种参考素材组合 × 三种片段长度（5、10、15 秒），在八张 GB200 GPU 上测量。每个配置一次预热、三个测量 seed；图集统一展示 seed 0。
 
@@ -2466,11 +2466,11 @@ GPU 数
 * **Base 的数值策略。** 这些 Base 测量使用 SGLang 的 `quality="lossless"` 策略，配原始未量化权重、稠密 attention 与模型的混合精度规则。它的 DiT 归一化/调制与 VAE 融合可能改变中间舍入。它们不是 SGLang 更严格的 `quality="exact"` 策略的测量，也没有确立与原参考逐位一致或感知等价。原始模型并非统一 BF16：它保留了 FP32 敏感的 DiT 运算与已发布 VAE 的混合精度执行。所示延迟未换算为 exact 策略下的估计。
 * **如何解读示例。** 时间统计使用三个 seed；图集统一使用 seed 0。共享 seed 并不意味着不同模型或运行时之间的输出在数值或感知上一致。示例支持直接查看，不是定量的质量评测。
 
-## 开始使用[#](#get-started)
+## 开始使用[#](#开始使用)
 
-从 [FastH3 Omni collection](https://huggingface.co/collections/FastVideo/fasth3-omni)下载模型权重，然后按 [UniServe 设置](#deploy-fasth3-omni-with-uniserve)用你自己的参考素材生成视频与音频。
+从 [FastH3 Omni collection](https://huggingface.co/collections/FastVideo/fasth3-omni)下载模型权重，然后按 [UniServe 设置](#用-uniserve-部署-fasth3-omni)用你自己的参考素材生成视频与音频。
 
-## 致谢[#](#acknowledgements)
+## 致谢[#](#致谢)
 
 FastH3 构建于 [MiniMax H3](https://huggingface.co/MiniMaxAI/MiniMax-H3) 之上。感谢 MiniMax 团队发布权重与代码。
 

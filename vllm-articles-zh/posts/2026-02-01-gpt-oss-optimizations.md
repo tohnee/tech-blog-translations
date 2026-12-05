@@ -20,13 +20,13 @@ translated: 2026-09-13
 
 ## 目录
 
-- [引言](#introduction)
-- [FlashInfer + torch.compile](#fi-tc)
-- [运行时改进](#runtime)
-- [部署配置](#recipes)
-- [结果](#results)
-- [后续步骤](#next-steps)
-- [致谢](#acknowledgements)
+- [引言](#引言)
+- [FlashInfer + torch.compile](#flashinfer-集成与基于-torchcompile-的融合)
+- [运行时改进](#运行时改进)
+- [部署配置](#部署配置)
+- [结果](#结果)
+- [后续步骤](#后续步骤)
+- [致谢](#致谢)
 
 ---
 

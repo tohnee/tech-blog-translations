@@ -17,15 +17,15 @@ SGLang & Miles 团队 2026 年 10 月 9 日
 
 本页目录
 
-- [摘要](#summary)
-- [推理：部署 Kimi K3 NVFP4](#inference-serving-kimi-k3-nvfp4)
-- [注意力](#attention)
-- [MoE 与通信算子](#moe-and-communication-kernels)
+- [摘要](#摘要)
+- [推理：部署 Kimi K3 NVFP4](#推理部署-kimi-k3-nvfp4)
+- [注意力](#注意力)
+- [MoE 与通信算子](#moe-与通信算子)
 - [KDA](#kda)
-- [RL 训练：NVIDIA Vera Rubin 上的 Miles](#rl-training-miles-on-nvidia-vera-rubin)
-- [Vera CPU 上的智能体 RL](#agentic-rl-on-the-vera-cpu)
-- [下一步](#whats-next)
-- [致谢](#acknowledgements)
+- [RL 训练：NVIDIA Vera Rubin 上的 Miles](#rl-训练nvidia-vera-rubin-上的-miles)
+- [Vera CPU 上的智能体 RL](#vera-cpu-上的智能体-rl)
+- [下一步](#下一步)
+- [致谢](#致谢)
 
 ## 摘要
 
