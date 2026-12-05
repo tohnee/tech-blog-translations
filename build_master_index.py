@@ -485,7 +485,9 @@ def stale_indexes(root, outputs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--check", action="store_true", help="离线检查索引时效、仓库内链接和中文目录锚点")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check", action="store_true", help="离线检查索引时效、仓库内链接和中文目录锚点")
+    mode.add_argument("--list-updated", action="store_true", help="生成索引并输出本次改写的仓库路径 JSON 数组")
     options = parser.parse_args()
     try:
         outputs = render_indexes()
@@ -501,7 +503,10 @@ def main():
         return 1 if stale or problems else 0
     for index in stale:
         (ROOT / index).write_text(outputs[index], encoding="utf-8")
-    print(f"索引 {len(outputs)} 份，更新 {len(stale)} 份")
+    if options.list_updated:
+        print(json.dumps([path.as_posix() for path in stale], ensure_ascii=False))
+    else:
+        print(f"索引 {len(outputs)} 份，更新 {len(stale)} 份")
     return 0
 
 

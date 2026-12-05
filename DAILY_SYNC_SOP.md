@@ -13,9 +13,24 @@
 6. **网络**：本机 curl/WebFetch 对 github/raw/archive.org 经常失败；失败时改用浏览器页面上下文 fetch + node:fs 落盘，或稍后重试一次。禁止使用 webReader 抓正文（会摘要化/幻觉化）。
    - **SOCKS 代理**：系统代理 `127.0.0.1:10808`（scutil --proxy 可查）。curl 加 `--socks5-hostname 127.0.0.1:10808` 可访问 archive.org 等被直连阻断的站点（Wayback CDX 会 504/429 过载，改用 availability API 或稍后重试）。openai.com 直连 403（Cloudflare），走代理也会拿到挑战页，检测以 Wayback 快照为准。
    - kexue.fm 若本网与代理出口均 SSL EOF（IP 封禁），当日跳过。
-7. **空跑**：若所有来源均无新文章且无存量待译，直接结束，不做空提交。
+7. **空跑**：仅当本轮应检测的来源均确认无更新、且无存量待译时，按空跑结束。若存在抓取失败或页面结构异常，保留失败记录并按对应来源说明重试。正常来源可继续处理，不做空提交。
 
-## 各来源操作手册（24 源）
+## 运行来源检测
+
+运行 `python3 detect_new.py`。默认覆盖已接入的 25 个检测器。`--legacy` 只跑基础来源，`--vendors` 只跑厂商及产业来源。`--source` 可重复传入，指定只跑这些来源，例如 `python3 detect_new.py --source qwen --source openai-dev`。静态课程和其它按需归档来源按各自手册检查。
+
+| `status` | 含义 | 处理 |
+|---|---|---|
+| `updated` | 响应通过检查，筛选后有候选 | 读取 `candidates`，按来源收录口径处理 |
+| `no_updates` | 响应通过检查，筛选后无候选 | 记录本轮已检查 |
+| `fetch_failed` | 抓取、HTTP 请求或本地归档清单读取失败 | 从 `phase` 和 `detail` 定位，按该来源说明重试 |
+| `structure_error` | 收到响应，但缺少预期记录、字段或结构 | 核对源站响应和解析规则，修复后重检 |
+
+每个结果带 UTC `checked_at` 和候选列表。成功时 `observed_count` 记录筛选前识别到的条目数，失败时为 `null`。对有明确列表结构的 JSON API，格式正确的空列表可以表示无更新。HTML、sitemap、CDX 等来源若匹配不到预期文章记录，则报告结构异常。旧调用方可显式传 `--legacy-output` 获取原来的候选数组或错误字符串。
+
+GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 GitHub CLI 或可用登录，使用匿名 API。组织仓库检测仅查询公开仓库。GitHub CLI 失败时，报告只保留错误类型、HTTP 状态码或退出码。
+
+## 各来源操作手册
 
 ### 0a. Claude 博客（claude-blog-articles，86 篇已收）
 
@@ -25,7 +40,7 @@
 
 ### 0b. OpenAI 开发者博客（openai-dev-articles，14 篇已收）
 
-- 检测：`developers.openai.com/blog` 直连常被拒——走 SOCKS 代理抓列表或 `index.xml`；仍失败则 Wayback。
+- 检测直接从 [OpenAI 开发者博客列表](https://developers.openai.com/blog) 正文区域提取文章链接。
 - 抓取：`crawl_devcrawl.py`；28 篇中只收技术文（清单见 `openai-dev-articles/titles.md`）。
 
 ### 1. OpenAI（openai-articles，71 篇已收）
@@ -45,7 +60,7 @@
 - **DeepMind** `https://deepmind.google/blog/`，已收清单 `deepmind-articles/meta.json`。**注意：2026-09 起 DeepMind 文章迁移到 blog.google/innovation-and-ai/models-and-research/google-deepmind/<slug>/，deepmind.google 旧域 URL 返回 404**——检测需同时看列表页里的 blog.google 交叉链接（detect_new.py 已实现）；抓取用 `crawl_google.extract_bloggoogle`（blog.google 页面 DOM），meta 记 blog.google URL。
 - **Gemini** `https://blog.google/products-and-platforms/products/gemini/` 及 `innovation-and-ai/models-and-research/gemini-models/`，清单 `gemini-articles/meta.json`。
 - **Google Blog** `https://blog.google/innovation-and-ai/`，清单 `google-blog-articles/meta.json`。
-- 检测：**blog.google 列表页是 JS 渲染，裸 HTML 只有栏目链接（检测是盲的）**——必须走 sitemap（`blog.google/sitemap.xml`，需 SOCKS 代理，直连 SSL 断）或 DeepMind 列表页交叉链接兜底。新文章按 `crawl_google.py` 流程抓正文，meta.json 追加条目。
+- Gemini 和 Google Blog 共用 [Google 英文 Sitemap](https://blog.google/en-us/sitemap.xml)，按文章路径分流。先用 `lastmod` 缩小范围，再读取文章发布日期，与各自最新归档日期（含当天）比较。三组归档中已有的 Google Blog URL 会去重。同一轮 Google Blog 和 DeepMind 同时发现同一 URL 时，由 DeepMind 报告。正文按 `crawl_google.py` 流程抓取。
 
 ### 3. vLLM（vllm-articles，134 篇已收）
 
@@ -55,7 +70,7 @@
 
 ### 4. SGLang / LMSYS（sglang-articles，96 篇已收）
 
-- 检测：`https://lmsys.org/blog/` 索引页 vs 现有 `2024-xx-xx-*.md` 文件名。**已知盲区：列表页 JS 渲染（裸 HTML 无文章链接）、无 feed/sitemap（index.xml/feed.xml/sitemap.xml 均 404 或空）**——检测失败时改用浏览器渲染页面人工核对，或对比近期已知 slug 前缀（日期-开头）。
+- 检测：`https://lmsys.org/blog/` 的内嵌数据和文章链接与本地日期开头的文件名比对。若页面结构异常，用浏览器核对列表并修复解析器。
 - 抓取：LMSYS 博客为 GitHub Pages，优先从其 GitHub 源取 markdown；`blog.sglang.io` 长期不可达，不要依赖。
 
 ### 5. Claude Code / Anthropic（claudecode-articles，25 篇已收）
@@ -65,7 +80,7 @@
 
 ### 6. Lilian Weng（lilianweng-articles，52+FAQ 已收）
 
-- 检测：GitHub 仓库 `lilianweng/lilianweng.github.io` 的 `_posts/` 目录（比网页源更早更新）。
+- 检测通过 GitHub API 列出 `lilianweng/lilianweng.github.io` 仓库 `posts/` 下带日期的文章路径。
 - 抓取：直接取仓库内 markdown 原文（jekyll frontmatter 保留），新文归档到 `lilianweng-articles/posts/` 后翻译。
 
 ### 7. Sebastian Raschka（sebastianraschka-articles，319 篇已收、已全部译完）
@@ -92,7 +107,7 @@
 
 | 源 | 目录 | 检测与抓取 |
 |---|---|---|
-| Qwen | qwen-articles | GitHub `QwenLM/QwenLM.github.io` tarball（Hugo 双语：`index.md`+`index.zh.md` 官方中文，零翻译） |
+| Qwen | qwen-articles | 从 [Qwen Research 的英文 RSS](https://qwen.ai/research/rss) 判新，按文章 ID 去重。旧文章的中英 Markdown 仍可从 [历史博客仓库](https://github.com/QwenLM/qwenlm.github.io) 获取。 |
 | DeepSeek | deepseek-articles | `api-docs.deepseek.com/sitemap.xml` 的 `/news/`；中文版 `/zh-cn/news/<slug>`（官方双语） |
 | Thinking Machines | thinkingmachines-articles | `thinkingmachines.ai/sitemap.xml`（直连可抓） |
 | MiniMax | minimax-articles | `minimax.io/blog`（SSR）；minimaxi.com 为 SPA 不可抓 |
@@ -105,7 +120,7 @@
 
 - arXiv 旗舰论文：`arxiv.org/html/<id>` 转 md 归档 `<源>-articles/papers/`；参考文献整体保留英文。
 - 索引与校验使用收尾步骤中的统一命令。
-- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 已含全部 23 源（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI=CDX 未收录 slug；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
+- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 25 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI=CDX 未收录 slug；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
 
 
 ### 11. Stanford CS329A 课程（cs329a-articles，36 篇已收，2026-09-23 建库）
@@ -171,10 +186,21 @@
 
 ## 收尾（每次必做）
 
-1. 运行 `python3 build_master_index.py`，更新首页、各来源目录和 Google 合并索引。编辑说明写在生成区块外。
-2. 首次校验前安装依赖 `python3 -m pip install -r requirements-index.txt`，然后运行 `python3 build_master_index.py --check`。校验会检查目录是否最新、原文与中文文件配对、索引内的仓库链接，以及中文资料的目录和标题锚点。另行核对本批译文非空、无 TODO 或占位内容。
-3. 提交推送：
+1. 在仓库外维护本批发布清单。清单为 UTF-8 JSON 路径数组，每项是相对于仓库根目录的单个文件。记录本批实际产生的归档、译文、元数据及专题索引改动。
+2. 运行 `python3 build_master_index.py --list-updated` 生成首页、各来源目录和 Google 合并索引，将输出 JSON 中的路径合入发布清单并去重。同一批次重试时保留已记录的路径。手工说明写在生成区块外。另行核对本批译文非空、无 TODO 或占位内容。
+3. 首次校验前运行 `python3 -m pip install -r requirements-index.txt`。脚本先在临时 Git 索引中按发布清单暂存并校验索引和链接，通过后写入真实暂存区。
+
    ```bash
-   git add -A && git commit -m "daily sync: <日期> 新增 N 篇归档 / M 篇翻译" && git push
+   python3 stage_release.py /tmp/archive-release.json --check-indexes
+   git diff --cached --stat
    ```
-4. 输出当日报告：各来源新增归档数、新译数、存量剩余、失败与跳过原因。
+
+   清单外的工作区改动保持未暂存。如果暂存区已有与本批无关的文件，命令会报出路径。若暂存快照未通过索引校验，原暂存区保持原样，可检查生成索引是否混入本批之外的资料，在独立检出中按本批内容重建后再校验。
+
+4. 暂存校验通过后，按每日同步的常规流程提交和推送。
+
+   ```bash
+   git commit -m "daily sync: <日期> 新增 N 篇归档 / M 篇翻译" && git push
+   ```
+
+5. 输出当日报告，包含各来源检测状态、候选数、实际归档与翻译数、积压、失败与跳过原因。
