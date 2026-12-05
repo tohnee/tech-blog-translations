@@ -1,6 +1,6 @@
 # Sebastian Raschka 技术文章中文翻译
 
-> 共 326 篇（博客 87 + LLM 架构图解 31 + magazine 1 + 旧技术专栏 27 + FAQ 180），与英文存档一一对应、全文翻译；2026-09-06 完成首批 110 篇，2026-09-14 存量全部补齐，此后每日同步新文。
+ > 共 327 篇（博客 88 + LLM 架构图解 31 + magazine 1 + 旧技术专栏 27 + FAQ 180），与英文存档一一对应、全文翻译；2026-09-06 完成首批 110 篇，2026-09-14 存量全部补齐，此后每日同步新文。
 > 英文原文存档见 [sebastianraschka-articles/](../sebastianraschka-articles/)；翻译规范见 [TRANSLATION_GUIDE.md](../TRANSLATION_GUIDE.md)。
 > 每篇头部含英文原标题与原文链接；代码块、图片链接、公式原样保留。
 
@@ -44,7 +44,7 @@ Substack 专栏译文，按发布年份存放；后续更新继续追加。
 
 - [GPT-6 Astra、循环 Transformer 与隐藏推理](magazine/2026/gpt-6-astra-looped-transformers-and.md)
 
-## 博客文章（82 篇）
+## 博客文章（83 篇）
 
 ### 2014（1 篇）
 
@@ -126,7 +126,7 @@ Substack 专栏译文，按发布年份存放；后续更新继续追加。
 - [机器学习/AI 的 Hello World：从随机森林到 RLVR](blog/2025/hello-world-ai.md)
 - [如何从技术书中获得最大收益](blog/2025/reading-books.md)
 
-### 2026（37 篇）
+### 2026（38 篇）
 
 - [20 万订阅者](blog/2026/ahead-of-ai-reached-200000-subscribers.md)
 - [算法秘密：LLM 研究中的「算法秘密」](blog/2026/algorithmic-secrets-in-llm-research.md)
@@ -136,6 +136,7 @@ Substack 专栏译文，按发布年份存放；后续更新继续追加。
 - [《从零构建推理模型》现已登陆 Amazon](blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md)
 - [Claude 文本水印的工作原理](blog/2026/claude-text-watermarking.md)
 - [从零实现 DeepSeek 稀疏注意力](blog/2026/deepseek-sparse-attention-from-scratch.md)
+- [早安，Qwen4！不平凡的一周！](blog/2026/good-morning-qwen4.md)
 - [Gemma 4 架构与基准测试笔记](blog/2026/gemma-4-release-notes.md)
 - [聚焦后训练](blog/2026/focusing-on-llm-post-training.md)
 - [开源权重模型落后多少？](blog/2026/how-far-behind-are-open-weight-models.md)

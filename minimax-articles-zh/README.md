@@ -1,13 +1,14 @@
 # MiniMax 稀宇科技 文章中文索引
 
 > minimax.io 官方技术博客 + arXiv 报告
-> 英文归档 `minimax-articles/`（19 篇），中文 `minimax-articles-zh/`（19 篇）。
+> 英文归档 `minimax-articles/`（20 篇），中文 `minimax-articles-zh/`（20 篇）。
 > 翻译规范：`TRANSLATION_GUIDE_AI_VENDORS.md`；arXiv 论文在 `papers/` 子目录（译文同样在 `*-zh/papers/`）。
 
-| 篇数 | 19 EN → 19 ZH |
+| 篇数 | 20 EN → 20 ZH |
 |---|---|
 | ✅ 📄 | 2025-06-16 | MiniMax-M1: Scaling Test-Time Compute Efficiently with Lightning Attention | `papers/MiniMax-M1.md` |
 | ✅ 📝 | 2026-02-14 | Forge: Scalable Agent RL Framework and Algorithm | `posts/forge-scalable-agent-rl-en-1779896141.md` |
+| ✅ 📝 | 2026-12-04 | Forge V2.0: Cluster-Scale Agentic RL Systems and Algorithms Behind MiniMax M4 | `posts/forge-v2.md` |
 | ✅ 📝 | 2026-12-04 | MiniMax M4: The Intelligence Frontier Under Compute Constraints | `posts/m4.md` |
 | ✅ 📝 | 2026-05-27 | MiniMax Agent Team: Built for Long-Running Tasks and Continuous Evolution | `posts/minimax-agent-team-long-running-1779893953.md` |
 | ✅ 📝 | 2026-10-22 | minimax-code-mini-app-1792650729 | `posts/minimax-code-mini-app-1792650729.md` |

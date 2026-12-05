@@ -1,7 +1,7 @@
 # SemiAnalysis 文章中文翻译索引
 
 > 来源：[SemiAnalysis](https://semianalysis.com)（[Substack: newsletter.semianalysis.com](https://newsletter.semianalysis.com)），半导体与 AI 基础设施研究机构。
-> 归档：英文 352 篇（`semianalysis-articles/posts/`），中文翻译 352 篇（本目录 `posts/`）。
+> 归档：英文 354 篇（`semianalysis-articles/posts/`），中文翻译 354 篇（本目录 `posts/`）。
 > 翻译规范：`TRANSLATION_GUIDE_SEMIANALYSIS.md`。
 
 **付费墙说明**：标有 🔒 的文章为付费订阅文，Substack 公开 API 仅提供付费墙之前的预览正文；
@@ -9,6 +9,8 @@
 
 | 日期 | 标题（中文） | 原文标题 | 作者 | 篇幅 |
 |---|---|---|---|---|
+| 2026-12-04 | 没有危险信号：Jensen 回来了，但情况已经变了 🔒 | No Red Flags: Jensen Is Back, But Things Have Changed | Jordan Nanos, Dylan Patel, Simi Sherman | [译文](posts/no-red-flags-jensen-is-back-but-things.md) · [EN](../../semianalysis-articles/posts/no-red-flags-jensen-is-back-but-things.md) |
+| 2026-12-04 | 「万物商店」如今开卖 Annapurna 芯片 🔒 | The Everything Store Now Sells Annapurna Silicon | Myron Xie, Afzal Ahmad, Wega Chu | [译文](posts/the-everything-store-now-sells-annapurna.md) · [EN](../../semianalysis-articles/posts/the-everything-store-now-sells-annapurna.md) |
 | 2026-11-30 | 网络安全周一：COVID 时刻已经到来 🔒 | Cybersecurity Monday: The COVID Moment Is Here | Jordan Nanos, Evan Cloutier, Sam Harshe | [译文](posts/cybersecurity-monday-the-covid-moment.md) · [EN](../../semianalysis-articles/posts/cybersecurity-monday-the-covid-moment.md) |
 | 2026-11-27 | AWS 挑战者：Trainium3 推理与微架构深度解析 🔒 | AWS Challenger: Trainium3 Inference and Microarchitecture Deep Dive | Kimbo Chen, Bryan Shan, Wenyao Gao | [译文](posts/trainium3-inferencex.md) · [EN](../../semianalysis-articles/posts/trainium3-inferencex.md) |
 | 2026-11-26 | 在 GDPx 上评估近期模型发布 🔒 | Evaluating Recent Model Releases on GDPx | Max Kan, Andrew Megalaa, Adam Holter | [译文](posts/evaluating-recent-model-releases.md) · [EN](../../semianalysis-articles/posts/evaluating-recent-model-releases.md) |
@@ -31,8 +33,8 @@
 | 2026-09-21 | 推理中的计算与数据搬运 🔒 | Computation and Data Movement for Inference | Tanj Bennett, Bryan Shan, Dylan Patel | [译文](posts/computation-and-data-movement-for.md) · [EN](../../semianalysis-articles/posts/computation-and-data-movement-for.md) |
 | 2026-09-18 | Engram 嵌入双关：面向高效 DRAM/SSD 卸载的协同设计 🔒 | Engrams Embedding Entendre: Codesign for Efficient DRAM/SSD Offloading | Bryan Shan, Cam Quilici, Alec Ibarra | [译文](posts/engrams-embedding-entendre-codesign.md) · [EN](../../semianalysis-articles/posts/engrams-embedding-entendre-codesign.md) |
 | 2026-09-15 | 人人都说数据中心禁建令正在扼杀美国建设潮。我们不同意 🔒 | Everyone Says Datacenter Moratoriums Are Killing the US Buildout. We disagree  | Maya Barkin, Reyk Knuhtsen, Jeremie Eliahou Ontiveros | [译文](posts/everyone-says-datacenter-moratoriums.md) · [EN](../../semianalysis-articles/posts/everyone-says-datacenter-moratoriums.md) |
-| 2026-09-14 | 大到带不动的大脑——端侧推理 vs 数据中心推理 🔒 | A Brain Too Big to Carry — On-Device vs Datacenter Inference | Ivan Chiam, Gianluca Bencomo, Zane Fong | [译文](posts/a-brain-too-big-to-carry-on-device.md) · [EN](../../semianalysis-articles/posts/a-brain-too-big-to-carry-on-device.md) |
-| 2026-09-14 | Vera Rubin NVL72 智能体推理：每美元性能提升 67 倍 🔒 | Vera Rubin NVL72 Agentic Inference: 67x better Performance per Dollar | Bryan Shan, Alec Ibarra, Cam Quilici | [译文](posts/vera-rubin-nvl72-agentic-inference.md) · [EN](../../semianalysis-articles/posts/vera-rubin-nvl72-agentic-inference.md) |
+| 2026-09-14 | 大到带不动的大脑——端侧推理 vs 数据中心推理 🔒 | A Brain Too Big to Carry — On-Device vs Datacenter Inference |  | [译文](posts/a-brain-too-big-to-carry-on-device.md) · [EN](../../semianalysis-articles/posts/a-brain-too-big-to-carry-on-device.md) |
+| 2026-09-14 | Vera Rubin NVL72 智能体推理：每美元性能提升 67 倍 🔒 | Vera Rubin NVL72 Agentic Inference: 67x better Performance per Dollar |  | [译文](posts/vera-rubin-nvl72-agentic-inference.md) · [EN](../../semianalysis-articles/posts/vera-rubin-nvl72-agentic-inference.md) |
 | 2026-09-13 | 矮堆叠之王万岁：为什么 4-hi HBM 胜出 🔒 | Long Live the Short King: Why 4-hi HBM Wins |  | [译文](posts/long-live-the-short-king-why-4-hi.md) · [EN](../../semianalysis-articles/posts/long-live-the-short-king-why-4-hi.md) |
 | 2026-09-11 | Nvidia 的「兜底宇宙」——正面向我赢，反面谁输？ 🔒 | Nvidia’s Backstop Universe – Heads I Win, Tails Who Loses?  |  | [译文](posts/nvidias-backstop-universe-heads-i.md) · [EN](../../semianalysis-articles/posts/nvidias-backstop-universe-heads-i.md) |
 | 2026-09-10 | 数据中心的表后电力到底难在哪？第一部分 🔒 | What is So Hard About Behind-The-Meter Power For Datacenters? Part 1  |  | [译文](posts/what-is-so-hard-about-behind-the.md) · [EN](../../semianalysis-articles/posts/what-is-so-hard-about-behind-the.md) |
