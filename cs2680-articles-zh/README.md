@@ -19,7 +19,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **31** 份 · 中文 **31** 份 · 待译 **0** 份 · [原文目录](../cs2680-articles)
+> 原文归档 **33** 份 · 中文 **31** 份 · 待译 **2** 份 · [原文目录](../cs2680-articles)
 
 ## 归档目录
 
@@ -59,6 +59,8 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-02 | Systems for agents: routing, scheduling, prefix caching, and sandboxes | [原文归档](../cs2680-articles/slides/14_agent_serving.md) · [出处](<https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf>) | 待译 |
+| 2026-11-30 | Efficient LLM serving: quantization | [原文归档](../cs2680-articles/slides/13_llm_serving_quantization.md) · [出处](<https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf>) | 待译 |
 | — | 第 10 讲（上）：LLM 服务基础（二）——GPU 入门 | [中文](slides/10_llm_serving_basics_2a.md) · [原文归档](../cs2680-articles/slides/10_llm_serving_basics_2a.md) · [出处](<https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2a.pdf>) | 译文 |
 | — | 第 10 讲（下）：LLM 服务基础（二）——GPU 编程、效率与 kernel 优化 | [中文](slides/10_llm_serving_basics_2b.md) · [原文归档](../cs2680-articles/slides/10_llm_serving_basics_2b.md) · [出处](<https://cs2680.seas.harvard.edu/slides/10_llm_serving_basics_2b.pdf>) | 译文 |
 | — | 第 11 讲：LLM 服务基础（三）——调度、分页与并行 | [中文](slides/11_llm_serving_basics_3.md) · [原文归档](../cs2680-articles/slides/11_llm_serving_basics_3.md) · [出处](<https://cs2680.seas.harvard.edu/slides/11_llm_serving_basics_3.pdf>) | 译文 |

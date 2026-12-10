@@ -6,17 +6,19 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **250** 份 · 中文 **249** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../google-blog-articles)
+> 原文归档 **252** 份 · 中文 **251** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../google-blog-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | Gemini Notebook 提升回答质量 | [中文](posts/better-quality-speed-gemini-notebook.md) · [原文归档](../google-blog-articles/posts/better-quality-speed-gemini-notebook.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/>) | 译文 |
+| 2026-12-09 | Bringing a Google quantum computer to MIT’s campus | [原文归档](../google-blog-articles/posts/google-quantum-computer-mit.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/>) | 待译 |
 | 2026-10-15 | 我们如何帮助全世界为自然灾害做准备 | [中文](posts/crisis-resilience-white-paper.md) · [原文归档](../google-blog-articles/posts/crisis-resilience-white-paper.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/crisis-resilience-white-paper/>) | 译文 |
 | 2026-10-15 | 见证魔力：Google 攻克量子计算的一大瓶颈 | [中文](posts/magic-state-cultivation-quantum-computing.md) · [原文归档](../google-blog-articles/posts/magic-state-cultivation-quantum-computing.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/>) | 译文 |
 | 2026-10-14 | Research@ 2026：全新能力与智能 | [中文](posts/research-capabilities-intelligence-2026.md) · [原文归档](../google-blog-articles/posts/research-capabilities-intelligence-2026.md) · [出处](<https://blog.google/innovation-and-ai/technology/research/research-capabilities-intelligence-2026/>) | 译文 |
 | 2026-10-14 | 我们正以先进 AI 算力与前沿模型助力欧洲科学发现 | [中文](posts/were-powering-european-scientific-discovery-with-advanced-ai-compute-and-frontier-models.md) · [原文归档](../google-blog-articles/posts/were-powering-european-scientific-discovery-with-advanced-ai-compute-and-frontier-models.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/were-powering-european-scientific-discovery-with-advanced-ai-compute-and-frontier-models/>) | 译文 |
-| 2026-10-13 | Gemini 4 Argon is now available for developers. | [原文归档](../google-blog-articles/posts/build-with-gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/>) | 待译 |
+| 2026-10-13 | Gemini 4 Argon 现已向开发者开放 | [中文](posts/build-with-gemini-4-argon.md) · [原文归档](../google-blog-articles/posts/build-with-gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/technology/developers-tools/build-with-gemini-4-argon/>) | 译文 |
 | 2026-10-13 | Gemini 4 Argon 登陆 Gemini 应用 | [中文](posts/gemini-4-argon-availability.md) · [原文归档](../google-blog-articles/posts/gemini-4-argon-availability.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/gemini-4-argon-availability/>) | 译文 |
 | 2026-10-13 | 以负责任且安全的方式开发 Gemini 4 Argon | [中文](posts/gemini-4-model-safety-security.md) · [原文归档](../google-blog-articles/posts/gemini-4-model-safety-security.md) · [出处](<https://blog.google/innovation-and-ai/technology/safety-security/gemini-4-model-safety-security/>) | 译文 |
 | 2026-10-12 | 运用技术理解与治疗疾病 | [中文](posts/ai-health-research.md) · [原文归档](../google-blog-articles/posts/ai-health-research.md) · [出处](<https://blog.google/innovation-and-ai/technology/health/ai-health-research/>) | 译文 |

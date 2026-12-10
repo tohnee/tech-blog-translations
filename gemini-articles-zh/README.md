@@ -6,12 +6,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **130** 份 · 中文 **130** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../gemini-articles)
+> 原文归档 **131** 份 · 中文 **130** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../gemini-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-08 | Nano Banana 3 brings precise creative control to your images | [原文归档](../gemini-articles/posts/nano-banana-3.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>) | 待译 |
 | 2026-10-13 | Gemini 4 Argon：为攻克你最棘手的难题而生 | [中文](posts/introducing-gemini-4-argon.md) · [原文归档](../gemini-articles/posts/introducing-gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/>) | 译文 |
 | 2026-09-30 | 让 Gemini 中的技能帮你搞定最重复的任务 | [中文](posts/automate-tasks-with-skills.md) · [原文归档](../gemini-articles/posts/automate-tasks-with-skills.md) · [出处](<https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/>) | 译文 |
 | 2026-09-30 | Gemini 4 Argon：我们前沿智能的新时代 | [中文](posts/gemini-4-argon.md) · [原文归档](../gemini-articles/posts/gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/>) | 译文 |

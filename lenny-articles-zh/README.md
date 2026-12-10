@@ -8,12 +8,13 @@ Roman Ugarte（SpaceXAI）的访谈《How we built Grok Bot in a month》发表�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **1** 份 · 中文 **1** 份 · 待译 **0** 份 · [原文目录](../lenny-articles)
+> 原文归档 **2** 份 · 中文 **1** 份 · 待译 **1** 份 · [原文目录](../lenny-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-06 | Inside tech’s fastest-growing role: Why everyone is hiring forward deployed engineers \| Jack Gaul (Founding Deployed SWE @ Serval) | [原文归档](../lenny-articles/posts/inside-techs-fastest-growing-role.md) · [出处](<https://www.lennysnewsletter.com/p/inside-techs-fastest-growing-role>) | 待译 |
 | 2026-09-08 | 我们如何在一个月内做出 Grok Bot | [中文](posts/how-we-built-grok-bot.md) · [原文归档](../lenny-articles/posts/how-we-built-grok-bot.md) · [出处](<https://www.youtube.com/watch?v=maSdsTLaMuU>) | 转写译文 |
 
 <!-- END GENERATED INDEX -->

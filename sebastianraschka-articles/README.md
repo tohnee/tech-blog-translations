@@ -13,7 +13,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **334** 份 · 中文 **333** 份 · 待译 **1** 份 · [中文目录](../sebastianraschka-articles-zh)
+> 原文归档 **336** 份 · 中文 **335** 份 · 待译 **1** 份 · [中文目录](../sebastianraschka-articles-zh)
 
 ## 归档目录
 
@@ -53,6 +53,8 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | Learning to Code With AI Agents | [中文](../sebastianraschka-articles-zh/blog/2026/learning-to-code-with-agents.md) · [原文归档](blog/2026/learning-to-code-with-agents.md) · [出处](<https://sebastianraschka.com/blog/2026/learning-to-code-with-agents.html>) | 译文 |
+| 2026-12-08 | OpenAI’s Loss Curve and Post-training | [中文](../sebastianraschka-articles-zh/blog/2026/openai-pretraining-loss-vs-benchmark-scores.md) · [原文归档](blog/2026/openai-pretraining-loss-vs-benchmark-scores.md) · [出处](<https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html>) | 译文 |
 | — | MusicMood | [中文](../sebastianraschka-articles-zh/blog/2014/musicmood.md) · [原文归档](blog/2014/musicmood.md) · [出处](<https://sebastianraschka.com/blog/2014/musicmood.html>) | 译文 |
 | — | Python, ML, and Language Wars | [中文](../sebastianraschka-articles-zh/blog/2015/why-python.md) · [原文归档](blog/2015/why-python.md) · [出处](<https://sebastianraschka.com/blog/2015/why-python.html>) | 译文 |
 | — | Writing ‘Python Machine Learning’ | [中文](../sebastianraschka-articles-zh/blog/2015/writing-pymle.md) · [原文归档](blog/2015/writing-pymle.md) · [出处](<https://sebastianraschka.com/blog/2015/writing-pymle.html>) | 译文 |

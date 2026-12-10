@@ -4,12 +4,21 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **193** 份 · 中文 **193** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
+> 原文归档 **202** 份 · 中文 **202** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | DeepSeek Open-Sources Its Ascend Inference Code: How Production-Ready Is the Implementation? | [中文](../locsic-articles-zh/posts/deepinfer-ascend-production-readiness.md) · [原文归档](posts/deepinfer-ascend-production-readiness.md) · [出处](<https://locsic.com/thinking/deepinfer-ascend-production-readiness/>) | 官方中文 |
+| 2026-12-09 | Serving Long Context from SSD: MiniMax MFlashKV's Model–Storage Co-Design | [中文](../locsic-articles-zh/posts/minimax-mflashkv-ssd-kv-cache.md) · [原文归档](posts/minimax-mflashkv-ssd-kv-cache.md) · [出处](<https://locsic.com/thinking/minimax-mflashkv-ssd-kv-cache/>) | 官方中文 |
+| 2026-12-07 | A New Metric for AI Cluster Utilization: Breaking Down NVIDIA's TFU | [中文](../locsic-articles-zh/posts/nvidia-tfu-tensor-flop-utilization.md) · [原文归档](posts/nvidia-tfu-tensor-flop-utilization.md) · [出处](<https://locsic.com/thinking/nvidia-tfu-tensor-flop-utilization/>) | 官方中文 |
+| 2026-12-05 | MiniMax M4: A 2.74-Trillion-Parameter Model on Ascend 950DT | [中文](../locsic-articles-zh/posts/minimax-m4-compute-constrained-inference.md) · [原文归档](posts/minimax-m4-compute-constrained-inference.md) · [出处](<https://locsic.com/thinking/minimax-m4-compute-constrained-inference/>) | 官方中文 |
+| 2026-12-04 | AWS re:Invent 2026: When the Cloud Starts Counting the Cost of an Agent Task | [中文](../locsic-articles-zh/posts/aws-reinvent-2026-agent-task.md) · [原文归档](posts/aws-reinvent-2026-agent-task.md) · [出处](<https://locsic.com/thinking/aws-reinvent-2026-agent-task/>) | 官方中文 |
+| 2026-12-03 | LLMs Are Eating Software | [中文](../locsic-articles-zh/posts/software-form-agent-era.md) · [原文归档](posts/software-form-agent-era.md) · [出处](<https://locsic.com/thinking/software-form-agent-era/>) | 官方中文 |
+| 2026-12-01 | Loop Transformer in Production: What GLM-5.4 Changed and How to Test It | [中文](../locsic-articles-zh/posts/glm54-loop-transformer.md) · [原文归档](posts/glm54-loop-transformer.md) · [出处](<https://locsic.com/thinking/glm54-loop-transformer/>) | 官方中文 |
+| 2026-11-28 | The Real Pace of China's Domestic Chip Substitution | [中文](../locsic-articles-zh/posts/domestic-chip-replacement-speed.md) · [原文归档](posts/domestic-chip-replacement-speed.md) · [出处](<https://locsic.com/thinking/domestic-chip-replacement-speed/>) | 官方中文 |
+| 2026-11-24 | Tesla FSD v15 Reality View: A Technical Breakdown | [中文](../locsic-articles-zh/posts/fsd-v15-reality-view.md) · [原文归档](posts/fsd-v15-reality-view.md) · [出处](<https://locsic.com/thinking/fsd-v15-reality-view/>) | 官方中文 |
 | 2026-11-20 | When the AI Bill Catches the Payroll: The Token Cost Paradox | [中文](../locsic-articles-zh/posts/ai-bill-payroll-token-economics.md) · [原文归档](posts/ai-bill-payroll-token-economics.md) · [出处](<https://locsic.com/thinking/ai-bill-payroll-token-economics/>) | 官方中文 |
 | 2026-11-20 | The Future of AI Native Organizations: A Topology Rewrite | [中文](../locsic-articles-zh/posts/ai-native-organization-rewrite.md) · [原文归档](posts/ai-native-organization-rewrite.md) · [出处](<https://locsic.com/thinking/ai-native-organization-rewrite/>) | 官方中文 |
 | 2026-11-20 | When Agents Start Designing Chips: CHIA and the Restructuring of Chip Design Workflows | [中文](../locsic-articles-zh/posts/chia-agentic-chip-design.md) · [原文归档](posts/chia-agentic-chip-design.md) · [出处](<https://locsic.com/thinking/chia-agentic-chip-design/>) | 官方中文 |

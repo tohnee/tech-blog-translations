@@ -9,12 +9,13 @@ Microsoft AI 官方博客（microsoft.ai/news）技术文章的完整中文翻�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **14** 份 · 中文 **14** 份 · 待译 **0** 份 · [原文目录](../microsoft-articles)
+> 原文归档 **15** 份 · 中文 **15** 份 · 待译 **0** 份 · [原文目录](../microsoft-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-08 | 各国政府现在必须界定 AI 开发的安全前沿 | [中文](posts/governments-must-now-define-the-safe-frontier-of-ai-development.md) · [原文归档](../microsoft-articles/posts/governments-must-now-define-the-safe-frontier-of-ai-development.md) · [出处](<https://microsoft.ai/news/governments-must-now-define-the-safe-frontier-of-ai-development/>) | 译文 |
 | 2026-12-03 | MAI Transcribe 2.5：语音识别的新前沿 | [中文](posts/mai-transcribe-2-5.md) · [原文归档](../microsoft-articles/posts/mai-transcribe-2-5.md) · [出处](<https://microsoft.ai/news/mai-transcribe-2-5/>) | 译文 |
 | 2026-11-23 | Microsoft AI 的 RL 基础设施 | [中文](posts/rl-infrastructure-at-microsoft-ai.md) · [原文归档](../microsoft-articles/posts/rl-infrastructure-at-microsoft-ai.md) · [出处](<https://microsoft.ai/news/rl-infrastructure-at-microsoft-ai/>) | 译文 |
 | 2026-11-17 | MAI Code 2 与 Code 2 Flash：以可规模化的价格完成日常编码 | [中文](posts/introducing-mai-code-2-and-mai-code-2-flash.md) · [原文归档](../microsoft-articles/posts/introducing-mai-code-2-and-mai-code-2-flash.md) · [出处](<https://microsoft.ai/news/introducing-mai-code-2-and-mai-code-2-flash/>) | 译文 |

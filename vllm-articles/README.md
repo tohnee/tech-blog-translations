@@ -15,12 +15,15 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **134** 份 · 中文 **134** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **137** 份 · 中文 **135** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | How vLLM and NVIDIA NIM Accelerate Open Model Inference | [中文](../vllm-articles-zh/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |
+| 2026-12-07 | MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving | [原文归档](posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 待译 |
+| 2026-12-07 | vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB | [原文归档](posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 待译 |
 | 2026-09-10 | Following the Bottleneck: Optimizing MiniMax M3 on AMD Instinct MI355X | [中文](../vllm-articles-zh/posts/2026-09-10-minimax-m3-mi355x.md) · [原文归档](posts/2026-09-10-minimax-m3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-09-10-minimax-m3-mi355x>) | 译文 |
 | 2026-09-10 | Tiered KV Cache Offloading in vLLM | [中文](../vllm-articles-zh/posts/2026-09-10-tiered-kv-offloading.md) · [原文归档](posts/2026-09-10-tiered-kv-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-10-tiered-kv-offloading>) | 译文 |
 | 2026-09-08 | GLM 5.3 Optimizations, Part 1: Hybrid HiSparse Offloading in vLLM | [中文](../vllm-articles-zh/posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [原文归档](posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading>) | 译文 |

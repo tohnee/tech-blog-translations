@@ -6,12 +6,16 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **113** 份 · 中文 **113** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **117** 份 · 中文 **113** 份 · 待译 **4** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | How much water and electricity does AI use? | [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 待译 |
+| 2026-12-09 | How Mazda and OpenAI are rethinking automotive design with Astra | [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 待译 |
+| 2026-12-09 | OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm | [原文归档](../openai-articles/posts/violence-interventions-in-chatgpt.md) · [出处](<https://openai.com/index/violence-interventions-in-chatgpt/>) | 待译 |
+| 2026-12-08 | Scaling a coordinated response to critical vulnerabilities | [原文归档](../openai-articles/posts/vulnerability-response-with-ai.md) · [出处](<https://openai.com/index/vulnerability-response-with-ai/>) | 待译 |
 | 2026-12-02 | 让 dot 触达 ChatGPT 的更多用户 | [中文](posts/bringing-dots-to-more-people-in-chatgpt.md) · [原文归档](../openai-articles/posts/bringing-dots-to-more-people-in-chatgpt.md) · [出处](<https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/>) | 译文 |
 | 2026-12-02 | OpenAI 与 Salesforce 扩大合作，把 Salesforce 工作流引入 ChatGPT 与 dots | [中文](posts/expanding-our-salesforce-partnership.md) · [原文归档](../openai-articles/posts/expanding-our-salesforce-partnership.md) · [出处](<https://openai.com/index/expanding-our-salesforce-partnership/>) | 译文 |
 | 2026-11-17 | Astra for Law 领跑法律智能 | [中文](posts/astra-law-6-2.md) · [原文归档](../openai-articles/posts/astra-law-6-2.md) · [出处](<https://openai.com/index/astra-law-6-2/>) | 译文 |

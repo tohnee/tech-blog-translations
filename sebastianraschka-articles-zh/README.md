@@ -8,7 +8,7 @@ Ahead of AI 专栏译文按发布年份存放。
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **334** 份 · 中文 **333** 份 · 待译 **1** 份 · [原文目录](../sebastianraschka-articles)
+> 原文归档 **336** 份 · 中文 **335** 份 · 待译 **1** 份 · [原文目录](../sebastianraschka-articles)
 
 ## 归档目录
 
@@ -48,6 +48,8 @@ Ahead of AI 专栏译文按发布年份存放。
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | 用 AI 智能体学习编程 | [中文](blog/2026/learning-to-code-with-agents.md) · [原文归档](../sebastianraschka-articles/blog/2026/learning-to-code-with-agents.md) · [出处](<https://sebastianraschka.com/blog/2026/learning-to-code-with-agents.html>) | 译文 |
+| 2026-12-08 | OpenAI 的损失曲线与后训练 | [中文](blog/2026/openai-pretraining-loss-vs-benchmark-scores.md) · [原文归档](../sebastianraschka-articles/blog/2026/openai-pretraining-loss-vs-benchmark-scores.md) · [出处](<https://sebastianraschka.com/blog/2026/openai-pretraining-loss-vs-benchmark-scores.html>) | 译文 |
 | — | MusicMood | [中文](blog/2014/musicmood.md) · [原文归档](../sebastianraschka-articles/blog/2014/musicmood.md) · [出处](<https://sebastianraschka.com/blog/2014/musicmood.html>) | 译文 |
 | — | Python、机器学习与语言之战 | [中文](blog/2015/why-python.md) · [原文归档](../sebastianraschka-articles/blog/2015/why-python.md) · [出处](<https://sebastianraschka.com/blog/2015/why-python.html>) | 译文 |
 | — | 《Python Machine Learning》写作记 | [中文](blog/2015/writing-pymle.md) · [原文归档](../sebastianraschka-articles/blog/2015/writing-pymle.md) · [出处](<https://sebastianraschka.com/blog/2015/writing-pymle.html>) | 译文 |

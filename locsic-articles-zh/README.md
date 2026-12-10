@@ -4,12 +4,21 @@ locsic.com /zh/thinking/ 官方中文版直收录（zh_source: official，无机
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **193** 份 · 中文 **193** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
+> 原文归档 **202** 份 · 中文 **202** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | DeepSeek 开源昇腾推理代码：生产级实现做到了哪一步 | [中文](posts/deepinfer-ascend-production-readiness.md) · [原文归档](../locsic-articles/posts/deepinfer-ascend-production-readiness.md) · [出处](<https://locsic.com/thinking/deepinfer-ascend-production-readiness/>) | 官方中文 |
+| 2026-12-09 | SSD 承载长上下文：MiniMax MFlashKV 的模型与存储协同设计 | [中文](posts/minimax-mflashkv-ssd-kv-cache.md) · [原文归档](../locsic-articles/posts/minimax-mflashkv-ssd-kv-cache.md) · [出处](<https://locsic.com/thinking/minimax-mflashkv-ssd-kv-cache/>) | 官方中文 |
+| 2026-12-07 | AI集群利用率新度量：拆解英伟达的 TFU 指标 | [中文](posts/nvidia-tfu-tensor-flop-utilization.md) · [原文归档](../locsic-articles/posts/nvidia-tfu-tensor-flop-utilization.md) · [出处](<https://locsic.com/thinking/nvidia-tfu-tensor-flop-utilization/>) | 官方中文 |
+| 2026-12-05 | 昇腾 950DT 上的 2.74 万亿参数模型：MiniMax M4 | [中文](posts/minimax-m4-compute-constrained-inference.md) · [原文归档](../locsic-articles/posts/minimax-m4-compute-constrained-inference.md) · [出处](<https://locsic.com/thinking/minimax-m4-compute-constrained-inference/>) | 官方中文 |
+| 2026-12-04 | AWS re:Invent 2026：当云开始核算一个 Agent 任务 | [中文](posts/aws-reinvent-2026-agent-task.md) · [原文归档](../locsic-articles/posts/aws-reinvent-2026-agent-task.md) · [出处](<https://locsic.com/thinking/aws-reinvent-2026-agent-task/>) | 官方中文 |
+| 2026-12-03 | 大模型正在吃掉软件 | [中文](posts/software-form-agent-era.md) · [原文归档](../locsic-articles/posts/software-form-agent-era.md) · [出处](<https://locsic.com/thinking/software-form-agent-era/>) | 官方中文 |
+| 2026-12-01 | Loop Transformer 落地：GLM-5.4 改了什么，效果怎么测 | [中文](posts/glm54-loop-transformer.md) · [原文归档](../locsic-articles/posts/glm54-loop-transformer.md) · [出处](<https://locsic.com/thinking/glm54-loop-transformer/>) | 官方中文 |
+| 2026-11-28 | 国产芯片替换的真实速度 | [中文](posts/domestic-chip-replacement-speed.md) · [原文归档](../locsic-articles/posts/domestic-chip-replacement-speed.md) · [出处](<https://locsic.com/thinking/domestic-chip-replacement-speed/>) | 官方中文 |
+| 2026-11-24 | 特斯拉 FSD v15 Reality View 技术拆解 | [中文](posts/fsd-v15-reality-view.md) · [原文归档](../locsic-articles/posts/fsd-v15-reality-view.md) · [出处](<https://locsic.com/thinking/fsd-v15-reality-view/>) | 官方中文 |
 | 2026-11-20 | 当 AI 账单追上工资单：Token 成本悖论与企业格局重写 | [中文](posts/ai-bill-payroll-token-economics.md) · [原文归档](../locsic-articles/posts/ai-bill-payroll-token-economics.md) · [出处](<https://locsic.com/thinking/ai-bill-payroll-token-economics/>) | 官方中文 |
 | 2026-11-20 | 面向未来：AI Native 组织会是什么样的？ | [中文](posts/ai-native-organization-rewrite.md) · [原文归档](../locsic-articles/posts/ai-native-organization-rewrite.md) · [出处](<https://locsic.com/thinking/ai-native-organization-rewrite/>) | 官方中文 |
 | 2026-11-20 | 当 Agent 开始设计芯片：CHIA 与芯片设计流程的重构 | [中文](posts/chia-agentic-chip-design.md) · [原文归档](../locsic-articles/posts/chia-agentic-chip-design.md) · [出处](<https://locsic.com/thinking/chia-agentic-chip-design/>) | 官方中文 |

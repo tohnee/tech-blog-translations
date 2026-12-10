@@ -1,7 +1,7 @@
 ---
 title: "Announcement"
 source: https://cs2680.seas.harvard.edu/
-crawled: 2026-12-01
+crawled: 2026-12-10
 ---
 
 # Announcement
@@ -176,13 +176,13 @@ presentations are optional and can earn up to four bonus percentage points each.
 | 10 | 2026-11-04 | Juncheng Yang | Efficient LLM serving basics III: Batching, paging, and parallelism [[slide]](slides/11_llm_serving_basics_3.pdf) | [Orca](https://www.usenix.org/conference/osdi22/presentation/yu); [vLLM](https://arxiv.org/abs/2309.06180); [more reading →](readings/nov-04.html) |  |
 | 11 | 2026-11-09 | Xianzheng Dou and Haythem Memmi (Meta) | Guest lecture: Why Infrastructure sets the pace of AI |  | **[Assignment 4](assignments/index.html#assignment-4) due** Tue Nov 10, 11:59pm |
 | 11 | 2026-11-11 | Juncheng Yang | Efficient LLM serving: speculative decoding [[slide]](slides/12_llm_serving_spec_decoding.pdf) | [speculative decoding](https://arxiv.org/abs/2211.17192); [EAGLE](https://arxiv.org/abs/2401.15077); [Medusa](https://arxiv.org/abs/2401.10774); [DSpark](https://arxiv.org/abs/2607.05147); [more reading →](readings/nov-11.html) | **[Assignment 5](assignments/index.html#assignment-5) out** (Mads-Stack: Optimize the full stack) |
-| 12 | 2026-11-16 | Students | Efficient LLM serving: KV-cache optimization and model architectures |  |  |
+| 12 | 2026-11-16 | Students | Efficient LLM serving: KV-cache optimization and model architectures | [MQA](https://arxiv.org/abs/1911.02150); [GQA](https://arxiv.org/abs/2305.13245); [MLA](https://arxiv.org/abs/2405.04434); [NSA](https://arxiv.org/abs/2502.11089); [Mamba](https://arxiv.org/abs/2312.00752); [more reading →](https://cs2680.seas.harvard.edu/readings/nov-16.html) |  |
 | 12 | 2026-11-18 | Students | Student sharing III: Showcase your serving engine (Assignment 4) [[slide]](slides/assignment4_sharing_protected.pdf) |  |  |
-| 13 | 2026-11-23 | Juncheng Yang | Efficient LLM serving: pruning and quantization |  | **[Assignment 5](assignments/index.html#assignment-5) due** Tue Nov 24, 11:59pm |
+| 13 | 2026-11-23 | *No class — final project work* |  |  | **[Assignment 5](https://cs2680.seas.harvard.edu/assignments/index.html#assignment-5) due** Tue Nov 24, 11:59pm |
 | 13 | 2026-11-25 | *No class — Thanksgiving recess* | | | |
-| 14 | 2026-11-30 | Juncheng Yang | Efficient agentic systems: scheduling and prefix caching |  |  |
-| 14 | 2026-12-02 | Juncheng Yang | Efficient agentic systems: routing and load balancing |  |  |
-| 14 | 2026-12-07 | Students | Final project poster and demo | Present your final project as a poster and a live demo.     **Location: SEC 1.402 from 9:00 AM to 1:00 PM** | **Final project due** Tue Dec 8, 11:59pm |
+| 14 | 2026-11-30 | Juncheng Yang | Efficient LLM serving: quantization [[slide]](https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf) | [FP8 formats](https://arxiv.org/abs/2209.05433); [INT vs FP](https://arxiv.org/abs/2510.25602); [LLM.int8()](https://arxiv.org/abs/2208.07339); [GPTQ](https://arxiv.org/abs/2210.17323); [AWQ](https://arxiv.org/abs/2306.00978); [KIVI](https://arxiv.org/abs/2402.02750); [more reading →](https://cs2680.seas.harvard.edu/readings/nov-30.html) |  |
+| 14 | 2026-12-02 | Juncheng Yang | Systems for agents: routing, scheduling, prefix caching, and sandboxes [[slide]](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf) | [Preble](https://arxiv.org/abs/2407.00023); [LMetric](https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan); [SMetric](https://arxiv.org/abs/2607.08565); [FreeInference Agentic Dataset](https://trace.agentic-system.org/); [Parrot](https://www.usenix.org/conference/osdi24/presentation/lin-chaofan); [Agentix](https://www.usenix.org/conference/nsdi26/presentation/luo); [When Fancy Eviction Fails](https://arxiv.org/abs/2609.28870); [more reading →](https://cs2680.seas.harvard.edu/readings/dec-02.html) |  |
+| 14 | 2026-12-07 | Students | Final project poster and demo | Present your final project as a poster and a live demo.     **Location: SEC 1.402 from 10:00 AM to 1:00 PM** | **Final project due** Tue Dec 8, 11:59pm |
 
 ---
 

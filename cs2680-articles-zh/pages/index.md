@@ -2,8 +2,8 @@
 title: "课程公告"
 title_en: "Announcement"
 source: https://cs2680.seas.harvard.edu/
-crawled: 2026-12-01
-translated: 2026-12-01
+crawled: 2026-12-10
+translated: 2026-12-10
 ---
 
 # 课程公告
@@ -145,13 +145,13 @@ Charles Wang
 | 10 | 2026-11-04 | Juncheng Yang | 高效 LLM 服务基础 III：批处理、分页与并行 [[幻灯片]](slides/11_llm_serving_basics_3.pdf) | [Orca](https://www.usenix.org/conference/osdi22/presentation/yu)；[vLLM](https://arxiv.org/abs/2309.06180)；[更多阅读 →](readings/nov-04.html) |  |
 | 11 | 2026-11-09 | Xianzheng Dou 和 Haythem Memmi (Meta) | 特邀讲座：为什么基础设施决定 AI 的节奏 |  | **[作业 4](assignments/index.html#assignment-4) 截止**：11 月 10 日（周二）晚 11:59 |
 | 11 | 2026-11-11 | Juncheng Yang | 高效 LLM 服务：投机解码 [[幻灯片]](slides/12_llm_serving_spec_decoding.pdf) | [speculative decoding](https://arxiv.org/abs/2211.17192)；[EAGLE](https://arxiv.org/abs/2401.15077)；[Medusa](https://arxiv.org/abs/2401.10774)；[DSpark](https://arxiv.org/abs/2607.05147)；[更多阅读 →](readings/nov-11.html) | **[作业 5](assignments/index.html#assignment-5) 发布**（Mads-Stack：优化完整技术栈） |
-| 12 | 2026-11-16 | 学生 | 高效 LLM 服务：KV 缓存优化与模型架构 |  |  |
+| 12 | 2026-11-16 | 学生 | 高效 LLM 服务：KV 缓存优化与模型架构 | [MQA](https://arxiv.org/abs/1911.02150)、[GQA](https://arxiv.org/abs/2305.13245)、[MLA](https://arxiv.org/abs/2405.04434)、[NSA](https://arxiv.org/abs/2502.11089)、[Mamba](https://arxiv.org/abs/2312.00752)、[更多阅读材料](https://cs2680.seas.harvard.edu/readings/nov-16.html) |  |
 | 12 | 2026-11-18 | 学生 | 学生分享 III：展示你的服务引擎（作业 4）[[幻灯片]](slides/assignment4_sharing_protected.pdf) |  |  |
-| 13 | 2026-11-23 | Juncheng Yang | 高效 LLM 服务：剪枝与量化 |  | **[作业 5](assignments/index.html#assignment-5) 截止**：11 月 24 日（周二）晚 11:59 |
+| 13 | 2026-11-23 | *停课，进行期末项目* |  |  | **[作业 5](https://cs2680.seas.harvard.edu/assignments/index.html#assignment-5) 截止**：11 月 24 日（周二）晚 11:59 |
 | 13 | 2026-11-25 | *停课 — 感恩节假期* | | | |
-| 14 | 2026-11-30 | Juncheng Yang | 高效智能体系统：调度与前缀缓存 |  |  |
-| 14 | 2026-12-02 | Juncheng Yang | 高效智能体系统：路由与负载均衡 |  |  |
-| 14 | 2026-12-07 | 学生 | 期末项目海报与演示 | 以海报和现场演示的形式展示你的期末项目。**地点：SEC 1.402，上午 9:00 至下午 1:00** | **期末项目截止**：12 月 8 日（周二）晚 11:59 |
+| 14 | 2026-11-30 | Juncheng Yang | 高效 LLM 服务：量化 [讲义](https://cs2680.seas.harvard.edu/slides/13_llm_serving_quantization.pdf) | [FP8 格式](https://arxiv.org/abs/2209.05433)、[整数与浮点格式](https://arxiv.org/abs/2510.25602)、[LLM.int8()](https://arxiv.org/abs/2208.07339)、[GPTQ](https://arxiv.org/abs/2210.17323)、[AWQ](https://arxiv.org/abs/2306.00978)、[KIVI](https://arxiv.org/abs/2402.02750)、[更多阅读材料](https://cs2680.seas.harvard.edu/readings/nov-30.html) |  |
+| 14 | 2026-12-02 | Juncheng Yang | 智能体系统：路由、调度、前缀缓存与沙箱 [讲义](https://cs2680.seas.harvard.edu/slides/14_agent_serving.pdf) | [Preble](https://arxiv.org/abs/2407.00023)、[LMetric](https://www.usenix.org/conference/osdi26/presentation/zhang-dingyan)、[SMetric](https://arxiv.org/abs/2607.08565)、[FreeInference 智能体数据集](https://trace.agentic-system.org/)、[Parrot](https://www.usenix.org/conference/osdi24/presentation/lin-chaofan)、[Agentix](https://www.usenix.org/conference/nsdi26/presentation/luo)、[When Fancy Eviction Fails](https://arxiv.org/abs/2609.28870)、[更多阅读材料](https://cs2680.seas.harvard.edu/readings/dec-02.html) |  |
+| 14 | 2026-12-07 | 学生 | 期末项目海报与演示 | 以海报和现场演示的形式展示你的期末项目。**地点：SEC 1.402，上午 10:00 至下午 1:00** | **期末项目截止**：12 月 8 日（周二）晚 11:59 |
 
 ---
 

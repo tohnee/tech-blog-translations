@@ -10,12 +10,15 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **295** 份 · 中文 **295** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../claude-blog-articles)
+> 原文归档 **298** 份 · 中文 **296** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../claude-blog-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-09 | 让智能体等待工具时继续工作 | [中文](posts/async-tools.md) · [原文归档](../claude-blog-articles/posts/async-tools.md) · [出处](<https://claude.com/resources/articles/async-tools>) | 译文 |
+| 2026-12-08 | Workload Authorization Grant: an open standard for secure agent access | [原文归档](../claude-blog-articles/posts/workload-authorization-grant.md) · [出处](<https://claude.com/resources/articles/workload-authorization-grant>) | 待译 |
+| 2026-12-07 | How Anthropic's engineers turn ideas into AI agents | [原文归档](../claude-blog-articles/posts/how-anthropics-engineers-turn-ideas-into-ai-agents.md) · [出处](<https://claude.com/resources/articles/how-anthropics-engineers-turn-ideas-into-ai-agents>) | 待译 |
 | 2026-11-13 | 构建全天候智能体 | [中文](posts/building-always-on-agents.md) · [原文归档](../claude-blog-articles/posts/building-always-on-agents.md) · [出处](<https://claude.com/resources/articles/building-always-on-agents>) | 译文 |
 | 2026-11-13 | 初创公司 Claude Tag 指南 | [中文](posts/claude-tag-guide-for-startups.md) · [原文归档](../claude-blog-articles/posts/claude-tag-guide-for-startups.md) · [出处](<https://claude.com/resources/articles/claude-tag-guide-for-startups>) | 译文 |
 | 2026-11-12 | Claude for Manufacturing 正式发布 | [中文](posts/claude-for-manufacturing.md) · [原文归档](../claude-blog-articles/posts/claude-for-manufacturing.md) · [出处](<https://claude.com/resources/articles/claude-for-manufacturing>) | 译文 |
