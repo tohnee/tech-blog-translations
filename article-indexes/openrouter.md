@@ -1,228 +1,228 @@
-# OpenRouter 原文索引
+# OpenRouter 文章索引与中文摘要
 
 核对日期 2026-12-13。官方博客（含历史公告）、Inferred 通讯和官方数据报告，含 State of AI 2025 与 2026。共 218 条。
 
 [官方博客](https://openrouter.ai/blog/) · [博客 Sitemap](https://openrouter.ai/sitemaps/blog.xml) · [使用条款](https://openrouter.ai/terms) · [2025 报告 arXiv 许可](https://arxiv.org/abs/2601.10088)
 
-“原文链接”表示尚未核实允许公开转载并翻译的授权。已有中文归档直接链接到仓库内的现有文件。
+点击标题阅读原文。216 篇附中文摘要。另有 2 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
 
-| 发布日期 | 原文 | 仓库记录 |
+| 发布日期 | 原文 | 中文摘要或中文版 |
 |---|---|---|
-| 2026-12-10 | [Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages](<https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/>) | 原文链接 |
-| 2026-12-10 | [Inferred · State of AI 2026](<https://openrouter.ai/data/newsletter/state-of-ai-2026>) | 原文链接 |
-| 2026-12-09 | [What Are Claude Skills, and How Do They Work?](<https://openrouter.ai/blog/insights/what-are-claude-skills/>) | 原文链接 |
-| 2026-12-09 | [Subagents: How They Work and When They Save Money](<https://openrouter.ai/blog/tutorials/subagents/>) | 原文链接 |
+| 2026-12-10 | [Pairing Gemini 4 Neon, Nano Banana 3, and Claude Fable 5.2 for Better Landing Pages](<https://openrouter.ai/blog/tutorials/multi-model-landing-page-mcp/>) | 教程用一盏虚构的台灯演示如何协作制作产品页。Gemini 4 Neon 调研竞品并撰写文案，Nano Banana 3 生成透明背景的产品图，Claude Fable 5.2 负责页面设计和调光交互。 |
+| 2026-12-10 | [Inferred · State of AI 2026](<https://openrouter.ai/data/newsletter/state-of-ai-2026>) | 按 OpenRouter 对 API 密钥的分类，2026 年 11 月智能体只发起了 21% 的请求，却消耗了 79% 的词元。多轮工具调用和反复读取上下文拉长了每次请求。 |
+| 2026-12-09 | [What Are Claude Skills, and How Do They Work?](<https://openrouter.ai/blog/insights/what-are-claude-skills/>) | Claude 先读取技能名称和简介，任务匹配时再载入详细指令、参考资料和脚本。作者用 20 项技能在三款模型上比较了按需加载、一次写入全部指令和不使用技能的差异。 |
+| 2026-12-09 | [Subagents: How They Work and When They Save Money](<https://openrouter.ai/blog/tutorials/subagents/>) | 让 Haiku 5.5 代替 Sonnet 5.5 阅读材料后，10 道题仍全部答对，单题成本下降 77%，耗时约翻倍。单独让 Haiku 作答更便宜，成本约为这套协作方案的五分之一。 |
 | 2026-12-08 | [State of AI, 2026](<https://openrouter.ai/state-of-ai/2026>) | [官方简中](https://openrouter.ai/zh-CN/state-of-ai/2026) |
-| 2026-12-08 | [Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer](<https://openrouter.ai/blog/tutorials/semantic-caching/>) | 原文链接 |
-| 2026-12-08 | [LLM Refusal: How to Detect It and Fall Back to Another Model](<https://openrouter.ai/blog/tutorials/llm-refusal-fallback/>) | 原文链接 |
-| 2026-12-08 | [LLM API Key Leaked? What to Do Now](<https://openrouter.ai/blog/tutorials/llm-api-key-leaked/>) | 原文链接 |
-| 2026-12-07 | [How to Evaluate a RAG Pipeline](<https://openrouter.ai/blog/tutorials/rag-evaluation/>) | 原文链接 |
-| 2026-12-07 | [DeepSeek vs Claude: Price, Quality and Real Usage Compared](<https://openrouter.ai/blog/insights/deepseek-vs-claude/>) | 原文链接 |
-| 2026-12-07 | [AI Video Generation API Pricing per Second: 28 Models Compared](<https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/>) | 原文链接 |
-| 2026-12-04 | [Track and Cap LLM Cost per Customer (With Real Numbers)](<https://openrouter.ai/blog/tutorials/llm-cost-per-customer/>) | 原文链接 |
-| 2026-12-04 | [OpenRouter's approach to post-quantum cryptography](<https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/>) | 原文链接 |
-| 2026-12-04 | [Inferred · The receding share of the top model](<https://openrouter.ai/data/newsletter/the-receding-share-of-the-top-model>) | 原文链接 |
-| 2026-12-04 | [AI Coding Agents Ranked by Real Usage and Cost](<https://openrouter.ai/blog/insights/ai-coding-agents/>) | 原文链接 |
-| 2026-12-04 | [Agent Memory: 4 Designs Tested Across 12 Sessions](<https://openrouter.ai/blog/tutorials/agent-memory/>) | 原文链接 |
-| 2026-12-03 | [Text-to-SQL Agent: How It Works and What Makes It Accurate](<https://openrouter.ai/blog/tutorials/text-to-sql-agent/>) | 原文链接 |
-| 2026-12-03 | [Run DeepSeek, Kimi and GLM on US or EU Servers](<https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/>) | 原文链接 |
-| 2026-12-03 | [RAG vs MCP: Which One Should Your Agent Use?](<https://openrouter.ai/blog/insights/rag-vs-mcp/>) | 原文链接 |
-| 2026-12-02 | [RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes](<https://openrouter.ai/blog/insights/rag-vs-cag/>) | 原文链接 |
-| 2026-12-02 | [How Much Does an AI Token Cost? Real Prices, Measured](<https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/>) | 原文链接 |
-| 2026-12-02 | [Agent Tracing: See Every Tool Call and Provider Attempt](<https://openrouter.ai/blog/tutorials/agent-tracing/>) | 原文链接 |
-| 2026-12-01 | [What Is an Agent Harness? How It Works, Explained](<https://openrouter.ai/blog/insights/what-is-an-agent-harness/>) | 原文链接 |
-| 2026-12-01 | [How to Reduce Token Usage in AI Agents (Measured)](<https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/>) | 原文链接 |
-| 2026-12-01 | [Context Rot: Why Your AI Agent Gets Worse in Long Sessions](<https://openrouter.ai/blog/tutorials/context-rot/>) | 原文链接 |
-| 2026-11-26 | [Is Jevons Paradox holding?](<https://openrouter.ai/blog/insights/is-jevons-paradox-holding/>) | 原文链接 |
-| 2026-11-23 | [Can Claude Generate Images? Yes, with a Connector](<https://openrouter.ai/blog/tutorials/can-claude-generate-images/>) | 原文链接 |
-| 2026-11-22 | [Data Processing Incidents on Inference Providers](<https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/>) | 原文链接 |
-| 2026-11-20 | [Inferred · Claude, by the numbers](<https://openrouter.ai/data/newsletter/claude-by-the-numbers>) | 原文链接 |
-| 2026-11-16 | [Tighter Access Controls for Management Keys](<https://openrouter.ai/blog/announcements/scoped-management-keys/>) | 原文链接 |
-| 2026-11-16 | [OpenRouter Now Powers Inference on Hugging Face](<https://openrouter.ai/blog/announcements/hugging-face-inference-providers/>) | 原文链接 |
-| 2026-11-13 | [Reranking in RAG: How to Fix Bad Retrieval with a Reranker](<https://openrouter.ai/blog/tutorials/reranking-rag/>) | 原文链接 |
-| 2026-11-12 | [Self-Hosted LLM vs API: When Does Self-Hosting Pay Off](<https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/>) | 原文链接 |
-| 2026-11-12 | [Inferred · October monthly recap](<https://openrouter.ai/data/newsletter/october-monthly-recap>) | 原文链接 |
-| 2026-11-12 | [How We Built a Self-Correcting Localization System for OpenRouter](<https://openrouter.ai/blog/announcements/openrouter-in-8-languages/>) | 原文链接 |
-| 2026-11-12 | [How to Stop an AI Agent Stuck in an Infinite Loop](<https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/>) | 原文链接 |
-| 2026-11-12 | [How to Benchmark LLMs](<https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/>) | 原文链接 |
-| 2026-11-11 | [MCP vs CLI vs Skills: What Each Costs in Context](<https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/>) | 原文链接 |
-| 2026-11-11 | [LLM Quantization: What fp8 and fp4 Do to Quality and Price](<https://openrouter.ai/blog/insights/llm-quantization/>) | 原文链接 |
-| 2026-11-11 | [LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors](<https://openrouter.ai/blog/tutorials/llm-api-rate-limits/>) | 原文链接 |
-| 2026-11-10 | [Introducing the Extractions API](<https://openrouter.ai/blog/announcements/extractions-api/>) | 原文链接 |
-| 2026-11-10 | [How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model](<https://openrouter.ai/blog/tutorials/structured-output-llm/>) | 原文链接 |
-| 2026-11-10 | [How to Build a Voice AI Agent](<https://openrouter.ai/blog/tutorials/build-voice-ai-agent/>) | 原文链接 |
-| 2026-11-10 | [Best OCR Model for Scanned Documents, Measured](<https://openrouter.ai/blog/insights/best-ocr-model/>) | 原文链接 |
-| 2026-11-06 | [Tokens rose 37% in October](<https://openrouter.ai/data/october-2026>) | 原文链接 |
-| 2026-11-06 | [Introducing the New Auto and Auto Code Routers](<https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/>) | 原文链接 |
-| 2026-11-01 | [Build an AI Code Reviewer with OpenRouter](<https://openrouter.ai/blog/tutorials/ai-code-review/>) | 原文链接 |
-| 2026-10-31 | [Open-Weight vs Closed-Weight Models: What's the Difference?](<https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/>) | 原文链接 |
-| 2026-10-31 | [How to Build Your Own Always-On AI Agent](<https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/>) | 原文链接 |
-| 2026-10-30 | [Inferred · A new routing engine](<https://openrouter.ai/data/newsletter/a-new-routing-engine>) | 原文链接 |
-| 2026-10-30 | [How Much Does Claude Code Cost? Real Session Costs by Model](<https://openrouter.ai/blog/insights/claude-code-cost/>) | 原文链接 |
-| 2026-10-30 | [Guardrails Now Separate Organization Limits from Workspace Defaults](<https://openrouter.ai/blog/announcements/guardrail-policies/>) | 原文链接 |
-| 2026-10-30 | [Claude Opus vs Sonnet vs Haiku: Which Should You Use?](<https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/>) | 原文链接 |
-| 2026-10-29 | [How to Prevent Prompt Injection: 13 Attacks, Tested](<https://openrouter.ai/blog/tutorials/prevent-prompt-injection/>) | 原文链接 |
-| 2026-10-29 | [How to Extract Tables from a PDF with an LLM](<https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm/>) | 原文链接 |
-| 2026-10-28 | [How we rebuilt provider routing for better, faster inference](<https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/>) | 原文链接 |
-| 2026-10-28 | [Hit Your Claude Code Usage Limit? How to Keep Coding](<https://openrouter.ai/blog/tutorials/claude-code-usage-limit/>) | 原文链接 |
-| 2026-10-28 | [Claude 529 Overloaded: What It Means and How to Fix It](<https://openrouter.ai/blog/tutorials/claude-529-overloaded/>) | 原文链接 |
-| 2026-10-27 | [CSAM Screening Across OpenRouter](<https://openrouter.ai/blog/announcements/csam-screening/>) | 原文链接 |
-| 2026-10-26 | [Introducing Safety Retention: A Clearer Choice for AI Privacy](<https://openrouter.ai/blog/announcements/introducing-safety-retention/>) | 原文链接 |
-| 2026-10-23 | [Inferred · Version lag](<https://openrouter.ai/data/newsletter/version-lag>) | 原文链接 |
-| 2026-10-15 | [Inferred · Model portfolios](<https://openrouter.ai/data/newsletter/model-portfolios>) | 原文链接 |
-| 2026-10-14 | [Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter](<https://openrouter.ai/blog/announcements/private-endpoints/>) | 原文链接 |
-| 2026-10-08 | [Inferred · Cache is Crucial](<https://openrouter.ai/data/newsletter/cache-is-crucial>) | 原文链接 |
-| 2026-10-07 | [How an AI Sales Agent Saved Our Sales Team 600 Hours a Month](<https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/>) | 原文链接 |
-| 2026-10-07 | [ElevenLabs is now on OpenRouter](<https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/>) | 原文链接 |
-| 2026-10-05 | [Server-Side Code Execution Tools for AI Agents, Compared](<https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/>) | 原文链接 |
-| 2026-10-02 | [Model Routing for Support Bots: Cheap-First FAQ Handling](<https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/>) | 原文链接 |
-| 2026-10-02 | [Model Router Benchmarks](<https://openrouter.ai/blog/announcements/model-router-benchmarks/>) | 原文链接 |
-| 2026-10-02 | [LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing](<https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/>) | 原文链接 |
-| 2026-10-02 | [Agent Frameworks Compared: Tool-Calling Schema Handling](<https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/>) | 原文链接 |
-| 2026-10-01 | [Inferred · Model Half-Life](<https://openrouter.ai/data/newsletter/model-half-life>) | 原文链接 |
-| 2026-10-01 | [How to Gate Pull Requests on LLM Evals in CI](<https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/>) | 原文链接 |
-| 2026-10-01 | [Cost vs. Quality Tradeoff Framework for Agent Models](<https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/>) | 原文链接 |
-| 2026-10-01 | [Confidence Thresholds for Model Escalation Routing](<https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/>) | 原文链接 |
-| 2026-09-30 | [How to Test Tool-Calling Accuracy in AI Agents](<https://openrouter.ai/blog/tutorials/how-to-test-tool-calling-accuracy-in-ai-agents/>) | 原文链接 |
-| 2026-09-30 | [Building a Golden Eval Dataset from Production Traffic](<https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/>) | 原文链接 |
-| 2026-09-30 | [AI Agent Regression Testing After a Prompt or Model Change](<https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/>) | 原文链接 |
-| 2026-09-29 | [Best Image-to-Video AI Models in 2026: Cost, Resolution, and Control](<https://openrouter.ai/blog/insights/image-to-video-models-compared/>) | 原文链接 |
-| 2026-09-28 | [Manage and de-risk your API keys with new Security Center](<https://openrouter.ai/blog/announcements/security-center/>) | 原文链接 |
-| 2026-09-23 | [How to Use Jev: Moderation with the Jev API in TypeScript](<https://openrouter.ai/blog/tutorials/how-to-use-jev/>) | 原文链接 |
-| 2026-09-22 | [What Is Nemotron 3.5 Lightning](<https://openrouter.ai/blog/insights/nemotron-3-5-lightning/>) | 原文链接 |
-| 2026-09-22 | [Is Jev as Accurate as Frontier Models at Classification?](<https://openrouter.ai/blog/insights/jev-vs-claude-opus-5-classification/>) | 原文链接 |
-| 2026-09-22 | [Inferred · The Token State of Play](<https://openrouter.ai/data/newsletter/the-token-state-of-play>) | 原文链接 |
-| 2026-09-22 | [Batch API: half-price inference by bundling requests](<https://openrouter.ai/blog/announcements/batch-api/>) | 原文链接 |
-| 2026-09-21 | [What Is Jev? TypeSafe's Decision Model Explained for Developers](<https://openrouter.ai/blog/insights/what-is-jev/>) | 原文链接 |
-| 2026-09-21 | [Two Hours of Work That Takes a Week](<https://openrouter.ai/blog/insights/descript-model-evaluation-queue/>) | 原文链接 |
-| 2026-09-21 | [Jev vs LLM-as-a-Judge](<https://openrouter.ai/blog/tutorials/jev-vs-llm-as-a-judge/>) | 原文链接 |
-| 2026-09-19 | [Jev vs LLM: When to Use a Decision Model Instead of Generating Text](<https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/>) | 原文链接 |
-| 2026-09-18 | [Image Generation Models Compared: Cost, Edit, Quality](<https://openrouter.ai/blog/insights/image-generation-models-compared/>) | 原文链接 |
-| 2026-09-17 | [Build a Reliable Tool-Calling Agent Loop on OpenRouter](<https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/>) | 原文链接 |
-| 2026-09-16 | [Does DeepSeek V4 Have Vision?](<https://openrouter.ai/blog/insights/deepseek-v4-vision/>) | 原文链接 |
-| 2026-09-15 | [Case Study: How Descript Took New Models Off the Engineering Queue](<https://openrouter.ai/blog/case-studies/descript-case-study/>) | 原文链接 |
-| 2026-09-14 | [LLM-as-a-Judge: Score AI Agent Outputs Automatically](<https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/>) | 原文链接 |
-| 2026-09-11 | [Zero Data Retention (ZDR): What It Means for AI APIs](<https://openrouter.ai/blog/insights/zero-data-retention/>) | 原文链接 |
-| 2026-09-11 | [OpenRouter Text-to-Speech: API Tutorial in 5 Minutes](<https://openrouter.ai/blog/tutorials/text-to-speech/>) | 原文链接 |
-| 2026-09-10 | [OpenRouter Fusion: How It Works and When to Use It](<https://openrouter.ai/blog/insights/fusion-explainer/>) | 原文链接 |
-| 2026-09-10 | [How to Use OpenRouter Presets: Config-as-Code Guide](<https://openrouter.ai/blog/tutorials/presets/>) | 原文链接 |
-| 2026-09-09 | [Seedance 2.5 Review: What It's Best At and When to Use It](<https://openrouter.ai/blog/insights/seedance-2-5-review/>) | 原文链接 |
-| 2026-09-09 | [Nano Banana API: Edit Images with Gemini in Code](<https://openrouter.ai/blog/tutorials/nano-banana/>) | 原文链接 |
-| 2026-09-09 | [In-Region Routing: Route inference in the US or EU](<https://openrouter.ai/blog/announcements/us-in-region-routing/>) | 原文链接 |
-| 2026-09-08 | [Give any model a terminal and files](<https://openrouter.ai/blog/announcements/shell-tool/>) | 原文链接 |
-| 2026-08-25 | [OpenRouter Video Generation API: A Code-First Guide](<https://openrouter.ai/blog/tutorials/video-generation-api/>) | 原文链接 |
-| 2026-08-25 | [How to Choose the Best AI Model (Live, in Your Editor)](<https://openrouter.ai/blog/tutorials/choose-best-ai-model/>) | 原文链接 |
-| 2026-08-25 | [GPT 5.6 Discounts & Jevons Paradox](<https://openrouter.ai/blog/insights/gpt-5-6-discounts-jevons-paradox/>) | 原文链接 |
-| 2026-08-21 | [Image Benchmarks: See the Capabilities of Every Model](<https://openrouter.ai/blog/announcements/image-benchmarks/>) | 原文链接 |
-| 2026-08-19 | [OpenRouter is Joining Stripe](<https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/>) | 原文链接 |
-| 2026-08-17 | [Understand your AI usage: every agent, model, and request](<https://openrouter.ai/blog/announcements/activity-dashboard/>) | 原文链接 |
-| 2026-08-17 | [OpenRouter Image Generation: A Code-First API Tutorial](<https://openrouter.ai/blog/tutorials/image-generation/>) | 原文链接 |
-| 2026-08-14 | [How to Send an Image to an LLM via API (Vision Guide)](<https://openrouter.ai/blog/tutorials/send-image-to-llm/>) | 原文链接 |
-| 2026-08-12 | [Tool Calling Across Any Model: Write the Loop Once, Swap the Model String](<https://openrouter.ai/blog/tutorials/tool-calling/>) | 原文链接 |
-| 2026-08-12 | [Live Web Search Benchmarks: Pick the Right Engine, Depth, and Model for Your Agent](<https://openrouter.ai/blog/announcements/web-search-benchmark/>) | 原文链接 |
-| 2026-08-10 | [Model Routing Powered by Wisdom of the Market](<https://openrouter.ai/blog/announcements/introducing-the-new-auto-router/>) | 原文链接 |
-| 2026-08-07 | [Set Up Team AI Spend Controls on OpenRouter](<https://openrouter.ai/blog/tutorials/team-spend-controls-setup/>) | 原文链接 |
-| 2026-08-06 | [Governing AI Spend Across a Team on OpenRouter](<https://openrouter.ai/blog/insights/governing-team-ai-spend/>) | 原文链接 |
-| 2026-08-04 | [Ori Harness: The Best Way to Use OpenRouter with Any Harness](<https://openrouter.ai/blog/announcements/ori-harness/>) | 原文链接 |
-| 2026-07-29 | [Using OpenRouter With LangChain: ChatOpenRouter Setup Guide](<https://openrouter.ai/blog/tutorials/langchain-chatopenrouter-setup/>) | 原文链接 |
-| 2026-07-28 | [How to Evaluate LLM Provider Performance Across Latency, Throughput, and Uptime](<https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/>) | 原文链接 |
-| 2026-07-27 | [Image Generation Models: Choosing One, Fixing Errors](<https://openrouter.ai/blog/tutorials/image-generation-models/>) | 原文链接 |
-| 2026-07-24 | [Classifiers: Track What Your Agents Do and What It Costs](<https://openrouter.ai/blog/announcements/classifiers/>) | 原文链接 |
-| 2026-07-22 | [Transcription on OpenRouter](<https://openrouter.ai/blog/tutorials/transcription-on-openrouter/>) | 原文链接 |
-| 2026-07-21 | [The Cheapest Token Is a Cached One: Prompt Caching + Sticky Routing](<https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/>) | 原文链接 |
-| 2026-07-16 | [Every Modality Through One API](<https://openrouter.ai/blog/insights/every-modality-one-api/>) | 原文链接 |
-| 2026-07-13 | [Why Use OpenRouter for DeepSeek](<https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/>) | 原文链接 |
-| 2026-07-13 | [A New Look for OpenRouter](<https://openrouter.ai/blog/announcements/brand-refresh/>) | 原文链接 |
-| 2026-07-07 | [Choosing the Optimal Image Input Detail Level in LLMs](<https://openrouter.ai/blog/insights/image-detail-low-cost/>) | 原文链接 |
-| 2026-06-30 | [DeepSeek V4 Is Earning Agentic Token Share](<https://openrouter.ai/blog/insights/deepseek-v4-adoption/>) | 原文链接 |
-| 2026-06-27 | [The Open Weight Models that Matter: June 2026](<https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/>) | 原文链接 |
-| 2026-06-25 | [The OpenRouter MCP Server](<https://openrouter.ai/blog/announcements/openrouter-mcp-server/>) | 原文链接 |
-| 2026-06-23 | [Introducing the Unified Image API](<https://openrouter.ai/blog/announcements/image-api/>) | 原文链接 |
-| 2026-06-22 | [How to Enforce AI Data Residency Without Building Local Infrastructure](<https://openrouter.ai/blog/insights/ai-data-residency/>) | 原文链接 |
-| 2026-06-22 | [AI Governance Checklist: Your LLM Architecture Comes First](<https://openrouter.ai/blog/insights/ai-governance-checklist/>) | 原文链接 |
-| 2026-06-19 | [OpenRouter vs Portkey: Which LLM Gateway for Your Team?](<https://openrouter.ai/blog/insights/openrouter-vs-portkey/>) | 原文链接 |
-| 2026-06-19 | [OpenRouter vs LiteLLM: Which LLM Gateway Fits Your Stack?](<https://openrouter.ai/blog/insights/openrouter-vs-litellm/>) | 原文链接 |
-| 2026-06-18 | [How to Connect SillyTavern to OpenRouter (2026 Guide)](<https://openrouter.ai/blog/tutorials/sillytavern-openrouter/>) | 原文链接 |
-| 2026-06-18 | [Connect OpenClaw to OpenRouter](<https://openrouter.ai/blog/tutorials/openclaw-openrouter/>) | 原文链接 |
-| 2026-06-17 | [Kilo Code + OpenRouter: Setup, Model Routing, and Free Models](<https://openrouter.ai/blog/tutorials/kilo-code-openrouter/>) | 原文链接 |
-| 2026-06-17 | [How to Use OpenAI Codex CLI with OpenRouter](<https://openrouter.ai/blog/tutorials/codex-cli-openrouter/>) | 原文链接 |
-| 2026-06-16 | [Subagent: Let Your Model Delegate the Busywork](<https://openrouter.ai/blog/announcements/subagent-server-tool/>) | 原文链接 |
-| 2026-06-16 | [How to Use OpenRouter With Any Coding Agent or AI Tool](<https://openrouter.ai/blog/tutorials/any-coding-agent/>) | 原文链接 |
-| 2026-06-16 | [How to Use Claude Code with OpenRouter](<https://openrouter.ai/blog/tutorials/claude-code-openrouter/>) | 原文链接 |
-| 2026-06-15 | [Keep Your Agent Running When Models Disappear](<https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/>) | 原文链接 |
-| 2026-06-15 | [Free LLM APIs Compared: Rate Limits, Models, and Real Costs (2026)](<https://openrouter.ai/blog/tutorials/free-llm-apis-compared/>) | 原文链接 |
-| 2026-06-15 | [Agentic AI Governance: Your API Key Is a Guardrail](<https://openrouter.ai/blog/insights/agentic-ai-governance/>) | 原文链接 |
-| 2026-06-12 | [Surpassing Frontier Performance with Fusion](<https://openrouter.ai/blog/announcements/fusion-beats-frontier/>) | 原文链接 |
-| 2026-06-12 | [OpenRouter Reliability & Automatic Failover: How Requests Keep Succeeding](<https://openrouter.ai/blog/insights/reliability-failover/>) | 原文链接 |
-| 2026-06-12 | [How to Use Hermes Agent with OpenRouter: Setup, Models & Routing](<https://openrouter.ai/blog/tutorials/hermes-agent/>) | 原文链接 |
-| 2026-06-12 | [How to Get the Lowest-Cost LLM Inference on OpenRouter](<https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/>) | 原文链接 |
-| 2026-06-12 | [How OpenRouter Model Routing Works](<https://openrouter.ai/blog/insights/model-routing/>) | 原文链接 |
-| 2026-06-11 | [What Is an LLM Gateway? The Missing Layer Between Your App and AI Models](<https://openrouter.ai/blog/insights/llm-gateway/>) | 原文链接 |
-| 2026-06-11 | [Dinner is Served](<https://openrouter.ai/blog/insights/dinner-is-served/>) | 原文链接 |
-| 2026-06-10 | [Advisor: Give Any Model a Lifeline to a Smarter One](<https://openrouter.ai/blog/announcements/advisor-server-tool/>) | 原文链接 |
-| 2026-06-09 | [Gemini 2.5 Flash API - Pricing, Quickstart & Provider Comparison](<https://openrouter.ai/blog/tutorials/gemini-25-flash-api-pricing-quickstart-provider-comparison/>) | 原文链接 |
-| 2026-06-08 | [EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents](<https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk/>) | 原文链接 |
-| 2026-06-04 | [A Robot is Sprinting Towards You: Do You Want it Running on Claude or Grok?](<https://openrouter.ai/blog/insights/royale-last-agent-standing/>) | 原文链接 |
-| 2026-06-01 | [May Release Spotlight](<https://openrouter.ai/blog/announcements/may-release-spotlight/>) | 原文链接 |
-| 2026-05-29 | [Guardrails: Protect your Agents, Data, and Costs](<https://openrouter.ai/blog/announcements/guardrails/>) | 原文链接 |
-| 2026-05-28 | [OpenRouter Raises $113M Series B](<https://openrouter.ai/blog/announcements/series-b/>) | 原文链接 |
-| 2026-05-08 | [Human-in-the-Loop Tools for the Agent SDK](<https://openrouter.ai/blog/tutorials/human-in-the-loop-tools/>) | 原文链接 |
-| 2026-05-07 | [Consistent Web Search and Fetch Across Every Model](<https://openrouter.ai/blog/announcements/agentic-web-tools/>) | 原文链接 |
-| 2026-05-04 | [GPT-5.5 Price Increase: What It Actually Costs](<https://openrouter.ai/blog/insights/gpt55-cost-analysis/>) | 原文链接 |
-| 2026-05-01 | [New Audio APIs for Speech and Transcription](<https://openrouter.ai/blog/announcements/announcing-audio-apis/>) | 原文链接 |
-| 2026-04-30 | [Response Caching: Zero Cost for Identical Requests](<https://openrouter.ai/blog/announcements/response-caching/>) | 原文链接 |
-| 2026-04-30 | [April Release Spotlight](<https://openrouter.ai/blog/announcements/april-release-spotlight/>) | 原文链接 |
-| 2026-04-29 | [Create OpenRouter Accounts via CLI with Stripe Projects](<https://openrouter.ai/blog/announcements/openrouter-on-stripe-projects/>) | 原文链接 |
-| 2026-04-27 | [Opus 4.7's New Tokenizer: What It Actually Costs](<https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/>) | 原文链接 |
-| 2026-04-24 | [Build Your Own Harness with the Agent SDK](<https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/>) | 原文链接 |
-| 2026-04-24 | [Agent SDK: Building Multi-turn Agent Workflows on OpenRouter](<https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel/>) | 原文链接 |
-| 2026-04-22 | [Introducing Workspaces](<https://openrouter.ai/blog/announcements/introducing-workspaces/>) | 原文链接 |
-| 2026-04-15 | [Announcing Video Generation](<https://openrouter.ai/blog/announcements/video-generation/>) | 原文链接 |
-| 2026-03-12 | [Auto Exacto: Adaptive Quality Routing, On by Default](<https://openrouter.ai/blog/announcements/auto-exacto/>) | 原文链接 |
-| 2026-02-23 | [February Release Spotlight](<https://openrouter.ai/blog/announcements/february-release-spotlight/>) | 原文链接 |
-| 2026-02-20 | [OpenRouter Outages on February 17 and 19, 2026](<https://openrouter.ai/blog/announcements/openrouter-outages-on-february-17-and-19-2026/>) | 原文链接 |
-| 2026-01-09 | [January Release Spotlight](<https://openrouter.ai/blog/announcements/january-release-spotlight/>) | 原文链接 |
-| 2025-12-24 | [Distillable Models and Synthetic Data Pipelines with NeMo Data Designer](<https://openrouter.ai/blog/tutorials/distillable-models-and-synthetic-data-pipelines-with-nemo-data-designer/>) | 原文链接 |
-| 2025-12-18 | [Response Healing: Reduce JSON Defects by 80%+](<https://openrouter.ai/blog/announcements/response-healing-reduce-json-defects-by-80percent/>) | 原文链接 |
-| 2025-12-18 | [December Release Spotlight](<https://openrouter.ai/blog/announcements/december-release-spotlight/>) | 原文链接 |
-| 2025-12-04 | [The 2025 State of AI Report](<https://openrouter.ai/blog/insights/the-2025-state-of-ai-report/>) | 原文链接 |
+| 2026-12-08 | [Semantic Caching for LLMs: How It Works and When It Serves the Wrong Answer](<https://openrouter.ai/blog/tutorials/semantic-caching/>) | 语义缓存可能把措辞相近但关键条件不同的提问当成同一个问题。作者测试了相似度阈值和低成本模型复核两种办法，说明复用前怎样判断旧答案是否仍适用。 |
+| 2026-12-08 | [LLM Refusal: How to Detect It and Fall Back to Another Model](<https://openrouter.ai/blog/tutorials/llm-refusal-fallback/>) | 模型拒答也可能返回 HTTP 200 和正常的结束标记。作者通过 32 次拒答样本说明为什么只查状态码会漏判，并评估切换备用模型带来的延迟和成本。 |
+| 2026-12-08 | [LLM API Key Leaked? What to Do Now](<https://openrouter.ai/blog/tutorials/llm-api-key-leaked/>) | 教程梳理模型 API 密钥泄露后的处置流程，包括停用旧密钥、核对异常用量和更新应用配置。为替代密钥设置额度和有效期，可以限制再次泄露时的损失。 |
+| 2026-12-07 | [How to Evaluate a RAG Pipeline](<https://openrouter.ai/blog/tutorials/rag-evaluation/>) | 测试 100 页假云服务文档，提出 215 个已知答案问题，评估四搜四重排三对话模型。搜索环节致错仅 3/11，表明检索阶段错误率低，模型推理是主要失准来源。 |
+| 2026-12-07 | [DeepSeek vs Claude: Price, Quality and Real Usage Compared](<https://openrouter.ai/blog/insights/deepseek-vs-claude/>) | OpenRouter 比较了 10 至 49 轮 Claude Code 会话的费用中位数。作者建议把需求明确的常规编程交给 DeepSeek V4.1 Flash 1017，把规格模糊或推理难度高的工作交给 Sonnet 或 Opus 5.5。 |
+| 2026-12-07 | [AI Video Generation API Pricing per Second: 28 Models Compared](<https://openrouter.ai/blog/insights/ai-video-generation-api-pricing/>) | HeyGen 480p 视频生成 API 促销价为 $0.01 每秒，低于标准 $0.02 每秒，成为测试中最低成本选项。Grok Lite 同为 $0.02 每秒，两模型在 480p 下价格持平。 |
+| 2026-12-04 | [Track and Cap LLM Cost per Customer (With Real Numbers)](<https://openrouter.ai/blog/tutorials/llm-cost-per-customer/>) | 通过为请求添加客户 ID 并记录实际费用，实现各客户 LLM 成本追踪。测试显示最贵客户请求成本为最便宜客户的 225 倍。 |
+| 2026-12-04 | [OpenRouter's approach to post-quantum cryptography](<https://openrouter.ai/blog/announcements/openrouters-approach-to-post-quantum-cryptography/>) | OpenRouter 的 openrouter.ai 和 API 默认启用混合后量子密钥交换 X25519MLKEM768。TLS 1.3 客户端若支持该协议则优先使用，不支持则回退至传统密钥交换。 |
+| 2026-12-04 | [Inferred · The receding share of the top model](<https://openrouter.ai/data/newsletter/the-receding-share-of-the-top-model>) | 在 OpenRouter 美国开发者的月度支出中，排名第一的单款模型在 2025 年初占约六成，到 2026 年 9 月只占 7%。这一变化反映出开发者的支出逐渐分散到更多模型。 |
+| 2026-12-04 | [AI Coding Agents Ranked by Real Usage and Cost](<https://openrouter.ai/blog/insights/ai-coding-agents/>) | Claude Code 以 44.69 万亿 tokens 使用量成为最常用专用编程代理，占 CLI 代理总 token 的 22.3%。切换 Claude Opus 5.5 至 GPT-6 Luna 使单次会话中位成本从 $1.331 降至 $0.024。 |
+| 2026-12-04 | [Agent Memory: 4 Designs Tested Across 12 Sessions](<https://openrouter.ai/blog/tutorials/agent-memory/>) | 四类记忆设计在 12 个会话中测试，检索+笔记方案召回率最高（47/48），全历史记录召回 46/48 但 token 开销大 150 倍。所有设计均准确传递稳定事实、更新事实和一次性配置。 |
+| 2026-12-03 | [Text-to-SQL Agent: How It Works and What Makes It Accurate](<https://openrouter.ai/blog/tutorials/text-to-sql-agent/>) | 即使 SQL 语法完全正确，金额单位或国家代码混用也会导致答案出错。团队用六款模型回答合成商店数据库上的 22 道问题，测试在提示中解释数据约定能否提高准确率。 |
+| 2026-12-03 | [Run DeepSeek, Kimi and GLM on US or EU Servers](<https://openrouter.ai/blog/insights/run-deepseek-us-eu-servers/>) | OpenRouter 区分了模型开发地和实际推理地点。它以 DeepSeek、Kimi、GLM 和 Qwen 为例，说明如何核对美国或欧洲的服务商是否已部署相应权重，以及请求会发往何处。 |
+| 2026-12-03 | [RAG vs MCP: Which One Should Your Agent Use?](<https://openrouter.ai/blog/insights/rag-vs-mcp/>) | 测试对比了 RAG 与 MCP 在相同产品目录和 40 个问题下的表现，MCP 允许模型按需调用工具获取数据，实时精准，而 RAG 预先检索文本，效率与准确性受索引质量影响。实验发现 MCP 在动态需求下更优，但存在工具设计缺陷导致模型崩溃。 |
+| 2026-12-02 | [RAG vs CAG: We Measured Accuracy and Cost at 3 Sizes](<https://openrouter.ai/blog/insights/rag-vs-cag/>) | 在含 9K、66K 和 330K tokens 的目录中，CAG 在所有规模下准确率更高。RAG 在大目录下成本更低，CAG 成本受请求路由影响。 |
+| 2026-12-02 | [How Much Does an AI Token Cost? Real Prices, Measured](<https://openrouter.ai/blog/insights/how-much-does-an-ai-token-cost/>) | 截至 2026 年 11 月 16 日，OpenRouter 付费文本模型每百万输入和输出词元的标价中位数分别为 0.41 和 1.93 美元。分词方式、推理词元和服务档位都会影响最终账单。 |
+| 2026-12-02 | [Agent Tracing: See Every Tool Call and Provider Attempt](<https://openrouter.ai/blog/tutorials/agent-tracing/>) | Agent Tracing 记录了每个步骤的时序跨度并关联成完整链路，捕获 27 次运行中 9 次因错误工具参数导致的失败，实现端到端问题定位。 |
+| 2026-12-01 | [What Is an Agent Harness? How It Works, Explained](<https://openrouter.ai/blog/insights/what-is-an-agent-harness/>) | 智能体运行框架负责组装模型所见的上下文、执行获准使用的工具并返回结果。按需加载工具说明和裁剪对话历史，可以减少每一轮重复发送的信息。 |
+| 2026-12-01 | [How to Reduce Token Usage in AI Agents (Measured)](<https://openrouter.ai/blog/tutorials/reduce-token-usage-ai-agents/>) | 团队用六种上下文设置重放同一段 40 步编程会话，对比词元用量、缓存命中、费用和准确率。一次失败的压缩实验说明，缩短提示也可能因破坏缓存而增加开销。 |
+| 2026-12-01 | [Context Rot: Why Your AI Agent Gets Worse in Long Sessions](<https://openrouter.ai/blog/tutorials/context-rot/>) | 研究发现长会话中 AI 模型因历史上下文过长导致推理能力下降，即“context rot”。通过压缩会话历史，可有效缓解模型性能退化问题。 |
+| 2026-11-26 | [Is Jevons Paradox holding?](<https://openrouter.ai/blog/insights/is-jevons-paradox-holding/>) | OpenRouter 统计期内，2026 年词元用量增长至原来的 44 倍，总支出增长至 7.6 倍。秋季以来用量继续上升，支出增速却明显放缓，作者据此重新考察降价对需求的影响。 |
+| 2026-11-23 | [Can Claude Generate Images? Yes, with a Connector](<https://openrouter.ai/blog/tutorials/can-claude-generate-images/>) | Claude 可以通过 OpenRouter 的 MCP 服务调用外部图像模型。它会先把用户的简短要求扩写成提示供确认，生成后再对照需求检查图片。测试时连接器能访问 74 款图像模型。 |
+| 2026-11-22 | [Data Processing Incidents on Inference Providers](<https://openrouter.ai/blog/announcements/data-processing-incidents-on-inference-providers/>) | 安全研究人员发现部分推理服务存在数据泄露或政策违规问题。OpenRouter 已下线三家服务商，并移除 125 个零数据留存端点。 |
+| 2026-11-20 | [Inferred · Claude, by the numbers](<https://openrouter.ai/data/newsletter/claude-by-the-numbers>) | 仅统计 OpenRouter 上 Anthropic 与 OpenAI 两家的模型支出，Claude 的份额在 2026 年 9 月一度跌破一半，随后回升至 64%。通讯按任务类型和用户群体分析了这一变化。 |
+| 2026-11-16 | [Tighter Access Controls for Management Keys](<https://openrouter.ai/blog/announcements/scoped-management-keys/>) | OpenRouter 允许为管理密钥设置更严格的访问控制，支持创建只读密钥或限制至单个工作区，限制其权限仅用于特定任务，提升安全性与权限管理的灵活性。 |
+| 2026-11-16 | [OpenRouter Now Powers Inference on Hugging Face](<https://openrouter.ai/blog/announcements/hugging-face-inference-providers/>) | OpenRouter 集成 Hugging Face 推理服务，支持通过统一 API 调用多提供商模型，并将请求轨迹发送至用户拥有的 Hugging Face 存储桶。 |
+| 2026-11-13 | [Reranking in RAG: How to Fix Bad Retrieval with a Reranker](<https://openrouter.ai/blog/tutorials/reranking-rag/>) | 在 RAG 系统中，通过加入 voyageai/rerank-3-lite 对向量检索的前 30 个候选进行交叉编码重排序，将正确答案位于顶部的概率从 81% 提升至 97%，成本约 0.1 美元每千查询。 |
+| 2026-11-12 | [Self-Hosted LLM vs API: When Does Self-Hosting Pay Off](<https://openrouter.ai/blog/insights/self-hosted-llm-vs-api/>) | 自托管 LLM 仅在负载超过 12% 时比 API 更便宜。DeepSeek V4.1 Flash 在四块 H200 上需 76% 负载才抵得上最低租金的 ZDR API。 |
+| 2026-11-12 | [Inferred · October monthly recap](<https://openrouter.ai/data/newsletter/october-monthly-recap>) | 2026 年 10 月，OpenRouter 共处理 790 万亿个词元，其中智能体占 76%。按通讯列出的不同统计口径，每个词元的实际价格较当年 1 月低 57% 至 70%。 |
+| 2026-11-12 | [How We Built a Self-Correcting Localization System for OpenRouter](<https://openrouter.ai/blog/announcements/openrouter-in-8-languages/>) | OpenRouter 构建了自纠正本地化系统，每日检测变更字符串，自动翻译并由第二模型验证语义。翻译失败或被拒时，系统回退重试并附带原因，实现持续自我修正。 |
+| 2026-11-12 | [How to Stop an AI Agent Stuck in an Infinite Loop](<https://openrouter.ai/blog/tutorials/ai-agent-infinite-loop/>) | 启用 doom-loop 检测后，六款模型在第三次重复工具调用时被终止。有该检测时，16/18 次运行仅执行两次真实工具调用即结束。 |
+| 2026-11-12 | [How to Benchmark LLMs](<https://openrouter.ai/blog/tutorials/how-to-benchmark-llms/>) | 在 60 个合成任务中，GPT-6.1 Sol 通过 180/180 试次，DeepSeek 通过 157/180。任务设计包含输入、预期输出及输出格式约束，确保可被脚本验证。 |
+| 2026-11-11 | [MCP vs CLI vs Skills: What Each Costs in Context](<https://openrouter.ai/blog/insights/mcp-vs-cli-vs-skills/>) | GitHub MCP 服务器默认加载 46 个工具，每请求增加 59,417 输入 token，其中单个工具（如 release 对象）耗时 20,400token，超其余 46 工具定义总和。 |
+| 2026-11-11 | [LLM Quantization: What fp8 and fp4 Do to Quality and Price](<https://openrouter.ai/blog/insights/llm-quantization/>) | 在 1455 个端点和 6 个 Qwen3.8 27B 端点测试中，fp8、fp4 与 fp16 精度的模型在 240 项任务上准确率无差异，均在 98.3% 至 99.2% 之间。低精度版本普遍更便宜，但并非所有模型均如此。 |
+| 2026-11-11 | [LLM API Rate Limits: How to Fix OpenAI and Claude 429 Errors](<https://openrouter.ai/blog/tutorials/llm-api-rate-limits/>) | 检测 429 错误后，重试时间设为限流窗口重置时间，或溢出请求至备用模型，或转用其他提供商调用相同模型。 |
+| 2026-11-10 | [Introducing the Extractions API](<https://openrouter.ai/blog/announcements/extractions-api/>) | OpenRouter 推出 Extractions API，支持从文本、图片和 PDF 中提取特定字段。用户通过指定字段名与类型（如邮箱、金额）获取结构化 JSON 数据，当前提供 Cloudflare、Inception、ScaleDown 三个模型。 |
+| 2026-11-10 | [How to Get Structured Output from Any LLM: JSON Schema, Tool Calls, or a Decision Model](<https://openrouter.ai/blog/tutorials/structured-output-llm/>) | 通过 JSON Schema、工具调用或决策模型实现结构化输出。支持 JSON Schema 时使用严格格式，仅支持工具则调用带 schema 的工具，仅需标签时采用决策模型。 |
+| 2026-11-10 | [How to Build a Voice AI Agent](<https://openrouter.ai/blog/tutorials/build-voice-ai-agent/>) | 使用 Python 构建语音 AI 代理，集成语音转文本、LLM 处理和文本转语音，通过单个 OpenRouter API 键实现端到端流程。流式输出每句语音，三轮对话中首音频响应中位时延 1.9 秒，每分钟处理语音成本约 $0.013。 |
+| 2026-11-10 | [Best OCR Model for Scanned Documents, Measured](<https://openrouter.ai/blog/insights/best-ocr-model/>) | Claude Opus 5.5 在测试中准确识别 262/264 个关键值，精度最高。Mistral OCR 识别 258/264 个值，成本最低，为最佳性价比。 |
+| 2026-11-06 | [Tokens rose 37% in October](<https://openrouter.ai/data/october-2026>) | 2026 年 10 月，OpenRouter 的词元用量比 9 月增长 37%，接近 1 月的 25 倍。决策模型上线才几周，就占到全平台请求数的 21%，仅次于文本模型。 |
+| 2026-11-06 | [Introducing the New Auto and Auto Code Routers](<https://openrouter.ai/blog/announcements/auto-and-auto-code-routers/>) | OpenRouter 重写了自动选模系统，并推出专门处理编程请求的 Auto Code Router。线上测试中，路由步骤的第 90 百分位耗时从 1.96 秒降至 0.65 秒。 |
+| 2026-11-01 | [Build an AI Code Reviewer with OpenRouter](<https://openrouter.ai/blog/tutorials/ai-code-review/>) | 使用 233 行 Python 脚本 review.py，通过 Git 预提交钩子或 GitHub Actions 调用 OpenRouter API，将变更文件、测试文件和 diff 上传至 Linux 沙箱，运行代码复现 bug 并生成可直接应用的 V4A 补丁。 |
+| 2026-10-31 | [Open-Weight vs Closed-Weight Models: What's the Difference?](<https://openrouter.ai/blog/insights/open-weight-vs-closed-weight-models/>) | 开放权重允许用户自行部署和微调模型，闭源权重通常只能经厂商或授权云平台调用。在 OpenRouter 用量前 50 的模型中，开放权重模型的词元份额从 2025 年 10 月的 27% 升至 2026 年 9 月下旬的 72%。 |
+| 2026-10-31 | [How to Build Your Own Always-On AI Agent](<https://openrouter.ai/blog/tutorials/build-always-on-ai-agent/>) | 使用 TypeScript 和 OpenRouter Agent SDK 构建始终在线 AI 代理，配置其监控 Hacker News，按用户指定主题生成阅读摘要，跨重启记忆已读内容，并在单次运行花费达五分钱时终止。 |
+| 2026-10-30 | [Inferred · A new routing engine](<https://openrouter.ai/data/newsletter/a-new-routing-engine>) | 新路由引擎使多数模型首次生成 token 速度提升，DeepSeek V3.1 快 42%，Qwen3 系列、Kimi K2.6 等模型提速 20-28%。部分模型因差异小或成本优先，表现持平或更慢。 |
+| 2026-10-30 | [How Much Does Claude Code Cost? Real Session Costs by Model](<https://openrouter.ai/blog/insights/claude-code-cost/>) | Claude Code 免费使用，调用模型收费。Opus 5.5 每 2-9 轮会话平均耗资 $0.31，Sonnet 5.5 为 $0.16，Haiku 5.5 低于一美分。 |
+| 2026-10-30 | [Guardrails Now Separate Organization Limits from Workspace Defaults](<https://openrouter.ai/blog/announcements/guardrail-policies/>) | OpenRouter 重构 Guardrails，支持组织级统一限制与例外配置，可为不同团队设定独立预算和模型访问权限。 |
+| 2026-10-30 | [Claude Opus vs Sonnet vs Haiku: Which Should You Use?](<https://openrouter.ai/blog/insights/claude-opus-vs-sonnet-vs-haiku/>) | Claude Sonnet 5.5 以半价通过全部编码测试，表现不逊于 Opus 5.5。Haiku 5.5 在高吞吐任务中成本低 19 到 30 倍。 |
+| 2026-10-29 | [How to Prevent Prompt Injection: 13 Attacks, Tested](<https://openrouter.ai/blog/tutorials/prevent-prompt-injection/>) | 测试 13 种攻击及 12 种外部模型攻击，发现使用 Armor 检查工具调用可将攻击邮件从 73 降至 0。未命名地址的用户审批请求被误放行。 |
+| 2026-10-29 | [How to Extract Tables from a PDF with an LLM](<https://openrouter.ai/blog/tutorials/extract-tables-from-pdf-llm/>) | 使用 LLM 配合严格 JSON schema 提取 PDF 表格，模型直接读取 PDF 并返回类型化行数据，支持扫描件与数字文件，正确识别 644 个单元格，处理负值括号及脚注标记。 |
+| 2026-10-28 | [How we rebuilt provider routing for better, faster inference](<https://openrouter.ai/blog/announcements/how-we-rebuilt-provider-routing/>) | OpenRouter 调整服务商路由规则，把首个词元等待时间、吞吐量和可靠性与价格一起纳入选择。平台对比了两套策略下的速度、错误率和成本，说明请求如何在服务商之间重新分配。 |
+| 2026-10-28 | [Hit Your Claude Code Usage Limit? How to Keep Coding](<https://openrouter.ai/blog/tutorials/claude-code-usage-limit/>) | 通过 OpenRouter API 键绕过 Claude Code 五小时和周使用限制，采用 Ori Harness 或手动设置环境变量即可运行，按调用 token 付费，支持 Claude Sonnet 5.5 模型。 |
+| 2026-10-28 | [Claude 529 Overloaded: What It Means and How to Fix It](<https://openrouter.ai/blog/tutorials/claude-529-overloaded/>) | Claude 529 错误表示 Anthropic API 临时容量不足。建议先使用指数退避重试，再切换至其他提供相同模型的服务。 |
+| 2026-10-27 | [CSAM Screening Across OpenRouter](<https://openrouter.ai/blog/announcements/csam-screening/>) | OpenRouter 在请求处理时实时筛查儿童性虐待材料（CSAM）。通过比对已知哈希值和机器学习分类器，识别疑似内容并保留供人工复核，未匹配的疑似材料亦纳入审查。 |
+| 2026-10-26 | [Introducing Safety Retention: A Clearer Choice for AI Privacy](<https://openrouter.ai/blog/announcements/introducing-safety-retention/>) | OpenRouter 新增 Safety Retention 数据政策，允许服务商为防止滥用而留存数据，并排除模型训练用途。开发者可以据此区分零留存、安全留存和允许训练的三类服务。 |
+| 2026-10-23 | [Inferred · Version lag](<https://openrouter.ai/data/newsletter/version-lag>) | 同一家族的模型发布新版后，用户迁移的速度差别很大。统计周内，Claude Fable 只有 17% 的请求发往旧版，Grok 则有 70%。Sonnet 5.5 上线三周后，前两代仍每天收到约 450 万次请求。 |
+| 2026-10-15 | [Inferred · Model portfolios](<https://openrouter.ai/data/newsletter/model-portfolios>) | AI 原生初创企业每月模型数从 9 增至 12，90 百分位升至 28。尽管模型数量增加，68% 的请求仍集中于单一模型，显示负载未均衡。 |
+| 2026-10-14 | [Private Endpoints: Bring Your Fine-Tuned Models and Capacity to OpenRouter](<https://openrouter.ai/blog/announcements/private-endpoints/>) | OpenRouter 推出 Private Endpoints，支持团队将自研微调模型、专属公共模型部署或已预订容量通过统一 API 路由，仅对组织内可见，无需额外集成。功能集成于企业计划，需联系账号代表启用。 |
+| 2026-10-08 | [Inferred · Cache is Crucial](<https://openrouter.ai/data/newsletter/cache-is-crucial>) | 代理工作负载消耗的令牌量是人类的 7 倍。代理每步重传完整上下文，导致绝大多数令牌为模型已见的提示令牌。 |
+| 2026-10-07 | [How an AI Sales Agent Saved Our Sales Team 600 Hours a Month](<https://openrouter.ai/blog/case-studies/how-an-ai-sales-agent-saved-our-sales-team-600-hours-a-month/>) | OpenRouter 用 Ori 构建销售智能体 Rasp，替五人销售团队筛选线索、起草首封邮件和会前简报，并更新客户管理系统。据团队估算，这些工作每月节省约 600 小时。 |
+| 2026-10-07 | [ElevenLabs is now on OpenRouter](<https://openrouter.ai/blog/announcements/elevenlabs-on-openrouter/>) | ElevenLabs 上线 OpenRouter，提供九个文本转语音与两个语音转文本模型。通过 POST 接口调用，用户可免费使用 v4、v4 Turbo 及 Scribe v2 模型，支持 tone、delivery 与说话人标签。 |
+| 2026-10-05 | [Server-Side Code Execution Tools for AI Agents, Compared](<https://openrouter.ai/blog/insights/server-side-code-execution-tools-for-ai-agents-compared/>) | AI agent 调用 Server-Side Code Execution Tools 时，模型在请求中指定代码执行需求，提供商在自有沙箱环境中运行 Python 代码，限制运行时长与网络访问，返回结果供模型直接使用。 |
+| 2026-10-02 | [Model Routing for Support Bots: Cheap-First FAQ Handling](<https://openrouter.ai/blog/tutorials/model-routing-for-support-bots-cheap-first-faq-handling/>) | 采用廉价模型优先处理常规 FAQ，通过静态规则、分类器分诊或置信度检查实现路由。根据问题类型选择对应策略，确保低成本路径满足需求后，再升級至强模型处理。 |
+| 2026-10-02 | [Model Router Benchmarks](<https://openrouter.ai/blog/announcements/model-router-benchmarks/>) | OpenRouter 推出 Auto Router 和 Free Models Router，通过多领域基准测试评估性能、速度与成本，提供最佳性价比与智能化表现的模型基准。 |
+| 2026-10-02 | [LangChain vs CrewAI: Orchestration Compared to OpenRouter-Native Routing](<https://openrouter.ai/blog/insights/langchain-vs-crewai-orchestration-compared-to-openrouter-native-routing/>) | LangGraph 让开发者显式管理工作流状态和分支，CrewAI 按角色分配工作。作者用常规请求与高难度请求的分流示例，说明哪些场景只需配置 OpenRouter 的模型路由。 |
+| 2026-10-02 | [Agent Frameworks Compared: Tool-Calling Schema Handling](<https://openrouter.ai/blog/insights/agent-frameworks-compared-tool-calling-schema-handling/>) | 六款代理框架采用不同方式处理工具调用 schema 转换。OpenRouter 在 API 层统一规范工具输入输出格式，实现跨模型兼容。 |
+| 2026-10-01 | [Inferred · Model Half-Life](<https://openrouter.ai/data/newsletter/model-half-life>) | OpenRouter 每月推出 40 个新模型，60 天内模型请求占比持续上升。用户需频繁评估模型性能，以应对快速迭代的市场竞争。 |
+| 2026-10-01 | [How to Gate Pull Requests on LLM Evals in CI](<https://openrouter.ai/blog/tutorials/how-to-gate-pull-requests-on-llm-evals-in-ci/>) | 在支持代理系统中，通过 GitHub Actions 将固定评估集集成至 CI 流程，每次提交时调用 OpenRouter 评分，若模型输出与预期不符则阻断合并。评估集随代码提交，确保 prompt 变更被及时检测和验证。 |
+| 2026-10-01 | [Cost vs. Quality Tradeoff Framework for Agent Models](<https://openrouter.ai/blog/insights/cost-vs-quality-tradeoff-framework-for-agent-models/>) | 设定任务质量门槛，对比轻量、中端、前沿模型在自研示例上的成本与得分，计算每质量点成本，选择成本最低且得分超出差距的模型。 |
+| 2026-10-01 | [Confidence Thresholds for Model Escalation Routing](<https://openrouter.ai/blog/insights/confidence-thresholds-for-model-escalation-routing/>) | 先让成本较低的模型作答，并按指定的 JSON 格式返回置信度。应用将低于阈值的结果转交更强的模型复核，作者说明怎样在调用成本和回答质量之间选择阈值。 |
+| 2026-09-30 | [How to Test Tool-Calling Accuracy in AI Agents](<https://openrouter.ai/blog/tutorials/how-to-test-tool-calling-accuracy-in-ai-agents/>) | 通过对比工具调用与预期行为，检测工具选择错误（如调用 lookup_order 而非 refund_order）和参数错误（如错误的 order_id）。使用确定性检查验证预期工具与参数的准确性。 |
+| 2026-09-30 | [Building a Golden Eval Dataset from Production Traffic](<https://openrouter.ai/blog/tutorials/building-a-golden-eval-dataset-from-production-traffic/>) | 从生产流量中采集真实用户输入与预期输出，构建版本化黄金评估数据集。通过 Git 管理并前置运行，验证模型变更在实际业务场景中的表现。 |
+| 2026-09-30 | [AI Agent Regression Testing After a Prompt or Model Change](<https://openrouter.ai/blog/tutorials/ai-agent-regression-testing-after-a-prompt-or-model-change/>) | 在 Prompt 或模型变更后，锁定测试用例集并验证其调用工具的结构与参数。通过行为契约检查结果，确保代理在任何模型切换下均不违反硬性不变量。 |
+| 2026-09-29 | [Best Image-to-Video AI Models in 2026: Cost, Resolution, and Control](<https://openrouter.ai/blog/insights/image-to-video-models-compared/>) | Veo 3.1 Lite 支持 720p、30 秒内视频，每秒 0.05 美元，带音频且精确结束帧。Seedance 2.5 与 Wan 3.0 适合短片生成，需实测验证效果。 |
+| 2026-09-28 | [Manage and de-risk your API keys with new Security Center](<https://openrouter.ai/blog/announcements/security-center/>) | Security Center 整合所有 API 密钥，实时监控风险，支持批量禁用、归档或限制。审计发现单组织存在 1000+活跃密钥，其中 168 个长期未使用。 |
+| 2026-09-23 | [How to Use Jev: Moderation with the Jev API in TypeScript](<https://openrouter.ai/blog/tutorials/how-to-use-jev/>) | 使用 TypeScript 实现 Jev API moderation，通过定义状态（如商品描述）和判断问题（如是否违规），输入未结构化数据，输出带概率的类型化判断结果，用于自动审核市场交易列表。 |
+| 2026-09-22 | [What Is Nemotron 3.5 Lightning](<https://openrouter.ai/blog/insights/nemotron-3-5-lightning/>) | Nemotron 3.5 Lightning 是一个 300 亿参数的混合专家模型，每 token 激活约 30 亿参数，专为高并发工具调用和复杂任务执行设计，支持编码、指令遵循等场景，与 Nemotron 3 Ultra 分工不同。 |
+| 2026-09-22 | [Is Jev as Accurate as Frontier Models at Classification?](<https://openrouter.ai/blog/insights/jev-vs-claude-opus-5-classification/>) | Jev 1.13 和 Claude Opus 5 在 Banking77 数据集上进行分类任务对比，Jev 在 3,080 条样本中保持了与 Claude Opus 5 相当的准确率，分类结果一致性高，验证其在金融客服场景下的可靠性和效率。 |
+| 2026-09-22 | [Inferred · The Token State of Play](<https://openrouter.ai/data/newsletter/the-token-state-of-play>) | 从 2025 年 1 月 13 日当周到 2026 年 9 月 14 日当周，OpenRouter 每周处理的词元从 0.5 万亿增加到 128.4 万亿。首期通讯进一步分析了智能体流量增长与模型市场份额变化。 |
+| 2026-09-22 | [Batch API: half-price inference by bundling requests](<https://openrouter.ai/blog/announcements/batch-api/>) | 用户通过新 Batch API 提交请求，选择在 24 小时内完成时间，以半价（通常 50%）获取推理服务。已支持 70 多个模型，23 万批请求中 90% 在 1 小时内完成。 |
+| 2026-09-21 | [What Is Jev? TypeSafe's Decision Model Explained for Developers](<https://openrouter.ai/blog/insights/what-is-jev/>) | Jev 是 TypeSafe 开发的决策模型，输入文本或图像及预定义问题，输出预设选项中的一个，并附带各选项的概率及整体置信度。 |
+| 2026-09-21 | [Two Hours of Work That Takes a Week](<https://openrouter.ai/blog/insights/descript-model-evaluation-queue/>) | Descript 通过重构模型接入架构，将模型测试从一周等待缩短至两小时以内，实现测试效率提升，无需工程师介入即可快速验证新模型。 |
+| 2026-09-21 | [Jev vs LLM-as-a-Judge](<https://openrouter.ai/blog/tutorials/jev-vs-llm-as-a-judge/>) | Jev 为 AI 代理输出提供概率评分，基于封闭式 rubric 和证据输入时准确率与 LLM 法官一致。Jev 概率更校准，成本为 LLM 的 1/5，延迟为 1/10。 |
+| 2026-09-19 | [Jev vs LLM: When to Use a Decision Model Instead of Generating Text](<https://openrouter.ai/blog/tutorials/jev-vs-llm-when-to-use-each/>) | 作者把客服工单拆成判断主题、决定是否升级和撰写回复三个步骤。前两步可以用 Jev 从固定选项中做决定，最后一步仍交给能生成自然语言的模型。 |
+| 2026-09-18 | [Image Generation Models Compared: Cost, Edit, Quality](<https://openrouter.ai/blog/insights/image-generation-models-compared/>) | 团队用同一条提示测试 20 款图像模型，逐次记录费用和输出。由于各家按百万像素、词元或图片张数计费，作者用实际账单比较生成成本，并列出可用的编辑功能。 |
+| 2026-09-17 | [Build a Reliable Tool-Calling Agent Loop on OpenRouter](<https://openrouter.ai/blog/tutorials/build-tool-calling-agent-loop/>) | 使用 OpenRouter TypeScript SDK 构建工具调用代理循环，模型请求工具，应用解析参数执行并返回结果，循环直至模型无工具调用或达到迭代上限。 |
+| 2026-09-16 | [Does DeepSeek V4 Have Vision?](<https://openrouter.ai/blog/insights/deepseek-v4-vision/>) | DeepSeek V4.1 Flash 和 DeepSeek V4 Flash Vision Exp 可处理图像。前者支持原生图像输入，后者标注为实验性，其余 V4 模型仅支持文本输入。 |
+| 2026-09-15 | [Case Study: How Descript Took New Models Off the Engineering Queue](<https://openrouter.ai/blog/case-studies/descript-case-study/>) | Descript 使用 OpenRouter 作为推理层，将模型评估时间从一周缩短至一到两小时，实现每周多次评估。新模型从发布到上线耗时数小时，现支持 13 个模型在生产环境运行。 |
+| 2026-09-14 | [LLM-as-a-Judge: Score AI Agent Outputs Automatically](<https://openrouter.ai/blog/tutorials/llm-as-a-judge-evaluate-ai-agents/>) | 使用 LLM-as-a-Judge 自动评估 AI 代理输出，通过第二模型根据预设标准对代理回答的准确性、完整性和实用性打分，确保开放性响应的质量与一致性。 |
+| 2026-09-11 | [Zero Data Retention (ZDR): What It Means for AI APIs](<https://openrouter.ai/blog/insights/zero-data-retention/>) | OpenRouter 通过账户设置、防护规则或 provider.zdr 字段强制启用 ZDR。AI 服务端接收并处理请求，不存储提示或响应内容。 |
+| 2026-09-11 | [OpenRouter Text-to-Speech: API Tutorial in 5 Minutes](<https://openrouter.ai/blog/tutorials/text-to-speech/>) | 通过 POST /api/v1/audio/speech 请求，发送文本、模型和语音参数生成语音。同一 API 密钥支持多提供者模型，仅修改模型或语音值即可切换服务。 |
+| 2026-09-10 | [OpenRouter Fusion: How It Works and When to Use It](<https://openrouter.ai/blog/insights/fusion-explainer/>) | Fusion 将同一个问题并行发给多个模型，交由评审模型归纳共识和分歧，再由发起调用的模型整合答案。作者比较了额外的等待时间和词元费用，讨论哪些问题值得多模型复核。 |
+| 2026-09-10 | [How to Use OpenRouter Presets: Config-as-Code Guide](<https://openrouter.ai/blog/tutorials/presets/>) | 教程以图像增强为例，将模型选择、系统提示和采样温度保存在同一个预设里。应用请求只需引用预设名称，团队就能从控制台集中调整这些配置。 |
+| 2026-09-09 | [Seedance 2.5 Review: What It's Best At and When to Use It](<https://openrouter.ai/blog/insights/seedance-2-5-review/>) | Seedance 2.5 支持最长 30 秒连续生成，输出分辨率最高至 720p，按视频 token 计费，分辨率与时长共同影响价格。相比 Seedance 2.0，时长翻倍、分辨率降级，适合需长时连续生成或基于已有素材的场景。 |
+| 2026-09-09 | [Nano Banana API: Edit Images with Gemini in Code](<https://openrouter.ai/blog/tutorials/nano-banana/>) | 教程以 Nano Banana 2 为例，演示如何把待编辑的原图和文字指令一起提交给 OpenRouter 的图像接口，再从响应中取出编码后的图像数据，解码并保存编辑结果。 |
+| 2026-09-09 | [In-Region Routing: Route inference in the US or EU](<https://openrouter.ai/blog/announcements/us-in-region-routing/>) | OpenRouter 推出 US 和 EU 区域路由功能，通过使用 us.openrouter.ai 或 eu.openrouter.ai，确保 AI 工作负载在美欧境内加密处理并路由至本地节点，实现数据本地化与合规控制。 |
+| 2026-09-08 | [Give any model a terminal and files](<https://openrouter.ai/blog/announcements/shell-tool/>) | OpenRouter 推出 shell 与 Files API，支持任意模型在托管 Linux 容器中执行命令并上传下载文件，实现端到端服务器侧自动化处理。 |
+| 2026-08-25 | [OpenRouter Video Generation API: A Code-First Guide](<https://openrouter.ai/blog/tutorials/video-generation-api/>) | 通过 POST /api/v1/videos 提交视频生成请求，使用 Seedance、Veo、Wan 等模型生成视频。提交后异步获取作业 ID，轮询状态直至完成，下载 MP4 输出。 |
+| 2026-08-25 | [How to Choose the Best AI Model (Live, in Your Editor)](<https://openrouter.ai/blog/tutorials/choose-best-ai-model/>) | 作者建议先选定有代表性的编程任务，再在实际编辑器里测试候选模型。比较完成同一任务的总开销和等待时间，可以把重试次数与生成速度对体验的影响也算进去。 |
+| 2026-08-25 | [GPT 5.6 Discounts & Jevons Paradox](<https://openrouter.ai/blog/insights/gpt-5-6-discounts-jevons-paradox/>) | 在 7 月 27 日至 8 月 14 日的折扣期内，Terra 和 Luna 日均词元用量分别达到原来的 5.6 倍和 13.8 倍，原价销售的 Sol 为 1.1 倍。优惠结束后，近三分之一的试用者继续使用折扣模型。 |
+| 2026-08-21 | [Image Benchmarks: See the Capabilities of Every Model](<https://openrouter.ai/blog/announcements/image-benchmarks/>) | 发布 Visual Image Benchmarks，包含 39 个图像模型的挑战性测试集，涵盖不可想象场景等七类任务，以网格形式展示生成结果并支持按价格与生成时间排序。 |
+| 2026-08-19 | [OpenRouter is Joining Stripe](<https://openrouter.ai/blog/announcements/openrouter-is-joining-stripe/>) | OpenRouter 与 Stripe 合作，整合支付与基础设施支持。双方共同提升 AI 模型调用的支付效率、成本管理及全球开发者服务。 |
+| 2026-08-17 | [Understand your AI usage: every agent, model, and request](<https://openrouter.ai/blog/announcements/activity-dashboard/>) | OpenRouter 通过 Activity 仪表盘和 Analytics API，按代理、模型和请求分析 AI 使用成本。用户可查看各代理、应用及团队的消耗详情，识别高成本模型与任务，并利用缓存降低支出。 |
+| 2026-08-17 | [OpenRouter Image Generation: A Code-First API Tutorial](<https://openrouter.ai/blog/tutorials/image-generation/>) | OpenRouter 的图像接口允许开发者用同一把 API 密钥切换生成模型。教程展示了从提交提示、解码返回的图像到保存文件的过程，也介绍了如何传入参考图生成变体。 |
+| 2026-08-14 | [How to Send an Image to an LLM via API (Vision Guide)](<https://openrouter.ai/blog/tutorials/send-image-to-llm/>) | 发送图像至 LLM API 时，将聊天消息内容数组中加入文本部分和 image_url 部分，同时将模型字段更改为支持视觉能力的模型，以实现截图识别、图表分析或图像内容理解。 |
+| 2026-08-12 | [Tool Calling Across Any Model: Write the Loop Once, Swap the Model String](<https://openrouter.ai/blog/tutorials/tool-calling/>) | 定义一个 get_weather 工具函数，以 OpenAI 兼容的 JSON schema 形式编写。发送请求后，读取 tool_calls 响应，运行函数并返回结果，仅替换模型字符串即可在 Claude、OpenAI 等平台复用。 |
+| 2026-08-12 | [Live Web Search Benchmarks: Pick the Right Engine, Depth, and Model for Your Agent](<https://openrouter.ai/blog/announcements/web-search-benchmark/>) | 研究对比了多种搜索引擎与模型组合的实时表现，评估了不同搜索深度与查询策略对结果质量的影响，发现 Exa、Parallel 等第三方引擎在特定任务中表现更优。 |
+| 2026-08-10 | [Model Routing Powered by Wisdom of the Market](<https://openrouter.ai/blog/announcements/introducing-the-new-auto-router/>) | OpenRouter 基于过去 7 天的 token 使用数据，通过市场花费趋势动态路由模型。新 Auto router（openrouter/auto）根据 55T+周级 token 消耗自动选择最优模型，性能优于旧版，实时响应新模型发布。 |
+| 2026-08-07 | [Set Up Team AI Spend Controls on OpenRouter](<https://openrouter.ai/blog/tutorials/team-spend-controls-setup/>) | 团队可以在组织内共享余额，同时为不同项目和成员设置预算。教程介绍如何配置密钥支出上限、允许使用的模型和任务预设，再通过活动记录追查具体费用。 |
+| 2026-08-06 | [Governing AI Spend Across a Team on OpenRouter](<https://openrouter.ai/blog/insights/governing-team-ai-spend/>) | 团队通过设置每键用量限制和启用活动仪表盘治理 OpenRouter 支出。按风险等级选择最便宜的控制，必要时叠加使用。 |
+| 2026-08-04 | [Ori Harness: The Best Way to Use OpenRouter with Any Harness](<https://openrouter.ai/blog/announcements/ori-harness/>) | Ori Harness 提供一键配置，支持通过 ori CLI 登录 OpenRouter，自动为所有偏好工具（如 Claude Code）配置最优环境变量，无需手动调整，实现与 Anthropic 原生工具一致的性能和效率。 |
+| 2026-07-29 | [Using OpenRouter With LangChain: ChatOpenRouter Setup Guide](<https://openrouter.ai/blog/tutorials/langchain-chatopenrouter-setup/>) | 通过安装 langchain-openrouter 包并配置认证，可在 LangChain 应用中直接调用 OpenRouter 的模型服务。系统自动实现模型路由、负载均衡及故障转移，无需手动处理重试或错误。 |
+| 2026-07-28 | [How to Evaluate LLM Provider Performance Across Latency, Throughput, and Uptime](<https://openrouter.ai/blog/insights/evaluate-llm-provider-performance/>) | 通过对比不同 LLM 提供者的端点在延迟、吞吐量和可用性上的表现，评估其实际服务性能。测试涵盖响应速度、负载下的稳定性及不同提示下的精度漂移等关键指标。 |
+| 2026-07-27 | [Image Generation Models: Choosing One, Fixing Errors](<https://openrouter.ai/blog/tutorials/image-generation-models/>) | 用户通过 GET /api/v1/images/models 查询模型列表，按任务类型优先选择模型，再根据参数支持与价格决策。API 错误时返回常见错误码，需结合错误信息处理异常。 |
+| 2026-07-24 | [Classifiers: Track What Your Agents Do and What It Costs](<https://openrouter.ai/blog/announcements/classifiers/>) | 用户可为 OpenRouter 生成内容自动添加结构化元数据。通过设定任务类型、复杂度、合规类别等标准，模型自动标注每条请求的分类信息并写入日志。 |
+| 2026-07-22 | [Transcription on OpenRouter](<https://openrouter.ai/blog/tutorials/transcription-on-openrouter/>) | 将 Base64 编码的音频发送至 POST /api/v1/audio/transcriptions 接口，使用与 Chat Completions 相同的 Bearer 令牌，获取包含转录文本和使用统计的 JSON 响应。 |
+| 2026-07-21 | [The Cheapest Token Is a Cached One: Prompt Caching + Sticky Routing](<https://openrouter.ai/blog/tutorials/prompt-caching-sticky-routing/>) | 提示缓存让重复的系统指令可以按较低的缓存读取价格计费。教程介绍怎样保持提示前缀稳定，并尽量把同一会话发给同一家服务商，以便复用已缓存的内容。 |
+| 2026-07-16 | [Every Modality Through One API](<https://openrouter.ai/blog/insights/every-modality-one-api/>) | 作者以同时需要聊天、生成产品图、搜索知识库和转写语音的应用为例，说明如何复用 OpenRouter 的身份验证与计费机制，并按任务选择对应模型和请求格式。 |
+| 2026-07-13 | [Why Use OpenRouter for DeepSeek](<https://openrouter.ai/blog/insights/why-openrouter-for-deepseek/>) | 开发者通过 OpenRouter 路由调用 DeepSeek 模型，统一接入 16 家提供商的差异化服务，实现稳定、低成本、高吞吐的访问。DeepSeek 以最高 token 份额位居 OpenRouter 使用榜首位。 |
+| 2026-07-13 | [A New Look for OpenRouter](<https://openrouter.ai/blog/announcements/brand-refresh/>) | OpenRouter 推出全新视觉标识，以数学原理和平衡理念设计 logo，强化品牌与平台核心价值的统一。新形象体现平台连接性与智能演进的深层逻辑。 |
+| 2026-07-07 | [Choosing the Optimal Image Input Detail Level in LLMs](<https://openrouter.ai/blog/insights/image-detail-low-cost/>) | 测试 gpt-5.5 在 MMMU-Pro Vision 任务中，低细节图像表现下降 13.8 分且单问题成本更高，因模型需额外思考 1.6 倍以补偿。建议使用 auto 或 high 细节图像，并调整推理强度以优化成本。 |
+| 2026-06-30 | [DeepSeek V4 Is Earning Agentic Token Share](<https://openrouter.ai/blog/insights/deepseek-v4-adoption/>) | 2026 年上半年，DeepSeek 在 OpenRouter 上的词元份额较年初接近翻倍。作者从 4 月 24 日 V4 系列发布前后的流量变化入手，发现增量主要来自智能体任务。 |
+| 2026-06-27 | [The Open Weight Models that Matter: June 2026](<https://openrouter.ai/blog/insights/the-open-weight-models-that-matter-june-2026/>) | 多家中国与美国公司发布开源大模型，性能持续接近前沿实验室水平。迁移到开源模型可实现显著成本降低，固定智能水平下的部署成本持续下降。 |
+| 2026-06-25 | [The OpenRouter MCP Server](<https://openrouter.ai/blog/announcements/openrouter-mcp-server/>) | OpenRouter MCP Server 实时提供模型性能、价格、基准排名及测试推理数据，帮助选择最优模型并控制成本。 |
+| 2026-06-23 | [Introducing the Unified Image API](<https://openrouter.ai/blog/announcements/image-api/>) | OpenRouter 推出统一图像 API，支持 60 多个模型的程序化调用，包含 Google、OpenAI、Meta 等厂商模型，提供统一接口、参数透传及模型详情查询功能。 |
+| 2026-06-22 | [How to Enforce AI Data Residency Without Building Local Infrastructure](<https://openrouter.ai/blog/insights/ai-data-residency/>) | 通过 API 请求设置地理推理路由，可实现 AI 数据本地化推理，无需建设本地基础设施。验证模型推理发生在特定地域且无供应商留存或训练数据。 |
+| 2026-06-22 | [AI Governance Checklist: Your LLM Architecture Comes First](<https://openrouter.ai/blog/insights/ai-governance-checklist/>) | 工程团队在设计 LLM 架构时，需明确选择管理网关、自托管网关或直接 API 三种路由模式，并确保其支持模型调用溯源、外部服务追踪及审计日志存储，以满足生产环境中对自主代理的治理需求。 |
+| 2026-06-19 | [OpenRouter vs Portkey: Which LLM Gateway for Your Team?](<https://openrouter.ai/blog/insights/openrouter-vs-portkey/>) | OpenRouter 路由请求至 80+模型，自动故障转移，无需管理提供商密钥。Portkey 增强现有提供商密钥的治理能力，提供提示管理、安全防护和可观测性。 |
+| 2026-06-19 | [OpenRouter vs LiteLLM: Which LLM Gateway Fits Your Stack?](<https://openrouter.ai/blog/insights/openrouter-vs-litellm/>) | OpenRouter 在 Cloudflare 边缘运行路由层，提供 80+ 提供商的统一 API，免运维。LiteLLM 在本地部署路由层，数据留存于内网，支持自定义权限与高成本场景，降低平台费用。 |
+| 2026-06-18 | [How to Connect SillyTavern to OpenRouter (2026 Guide)](<https://openrouter.ai/blog/tutorials/sillytavern-openrouter/>) | 在 SillyTavern 的 API 连接面板中，输入 OpenRouter 密钥，验证后选择模型并发送测试消息，五步完成连接。单个密钥可访问 80+提供商的数百模型，支持免费试用和编码代理使用。 |
+| 2026-06-18 | [Connect OpenClaw to OpenRouter](<https://openrouter.ai/blog/tutorials/openclaw-openrouter/>) | 通过单条命令将 OpenClaw 连接至 OpenRouter，配置完成后自动启用 80 多个模型提供商的访问，支持请求故障转移与统一计费。 |
+| 2026-06-17 | [Kilo Code + OpenRouter: Setup, Model Routing, and Free Models](<https://openrouter.ai/blog/tutorials/kilo-code-openrouter/>) | Kilo Code 集成 OpenRouter 提供模型路由与故障转移，通过单个 API 密钥访问 80+提供商的数百个模型。配置文件统一管理路由规则，支持免费模型使用及跨工具调用。 |
+| 2026-06-17 | [How to Use OpenAI Codex CLI with OpenRouter](<https://openrouter.ai/blog/tutorials/codex-cli-openrouter/>) | 通过配置文件将 Codex CLI 指向 OpenRouter，实现单键调用百个模型。配置时需正确设置 API 密钥与 auth 字段，避免权限或连接错误。 |
+| 2026-06-16 | [Subagent: Let Your Model Delegate the Busywork](<https://openrouter.ai/blog/announcements/subagent-server-tool/>) | 在生成过程中，模型根据任务复杂度决定是否调用 subagent 进行分发。子代理处理摘要、数据提取等轻量任务，降低主模型的 token 消耗与成本。 |
+| 2026-06-16 | [How to Use OpenRouter With Any Coding Agent or AI Tool](<https://openrouter.ai/blog/tutorials/any-coding-agent/>) | 通过统一 API 密钥和模型 slug 格式，用户可一键连接多种 AI 工具，实现模型切换、费用统览及服务冗余。支持 OpenAI、Anthropic、Google 等主流模型，无需单独配置。 |
+| 2026-06-16 | [How to Use Claude Code with OpenRouter](<https://openrouter.ai/blog/tutorials/claude-code-openrouter/>) | 通过 OpenRouter 将 Claude Code 与 Anthropic API 连接，实现上下文延续和请求路由。配置三环境变量即可启用故障转移、预算控制及使用可见性，支持多开发者并行运行且无需共享账单。 |
+| 2026-06-15 | [Keep Your Agent Running When Models Disappear](<https://openrouter.ai/blog/tutorials/keep-your-agent-running-when-models-disappear/>) | 通过 Presets 配置模型故障转移，当首选模型消失时，系统自动切换至备用模型，确保服务持续运行。该机制支持多提供者环境下的动态路由与高可用性。 |
+| 2026-06-15 | [Free LLM APIs Compared: Rate Limits, Models, and Real Costs (2026)](<https://openrouter.ai/blog/tutorials/free-llm-apis-compared/>) | OpenRouter 提供 13 个可用的免费 LLM API，支持 20 多个模型，单 API 键无使用限制，无需信用卡，月处理 100 万亿 tokens。 |
+| 2026-06-15 | [Agentic AI Governance: Your API Key Is a Guardrail](<https://openrouter.ai/blog/insights/agentic-ai-governance/>) | 通过在 API 路由层嵌入 API 密钥控制，实现在请求路径中强制执行预算限制、模型限制和活动日志记录，有效遏制代理在请求时的越权行为与异常支出。 |
+| 2026-06-12 | [Surpassing Frontier Performance with Fusion](<https://openrouter.ai/blog/announcements/fusion-beats-frontier/>) | Fusion 工具通过融合多个模型的输出，由判别模型整合结果，实现超越单个模型的性能。在深度研究基准测试中，预算模型面板表现接近甚至超越前沿模型。 |
+| 2026-06-12 | [OpenRouter Reliability & Automatic Failover: How Requests Keep Succeeding](<https://openrouter.ai/blog/insights/reliability-failover/>) | OpenRouter 提供两层故障切换。服务商限流或出错时，请求可以转到托管相同模型的其他服务商。应用也可以预先指定备用模型，以便原模型不可用时继续处理请求。 |
+| 2026-06-12 | [How to Use Hermes Agent with OpenRouter: Setup, Models & Routing](<https://openrouter.ai/blog/tutorials/hermes-agent/>) | 通过 OpenRouter 部署 Hermes Agent，可接入 400+模型，支持自动故障转移与统一计费。终端运行的自主代理支持按需调度与多模型路由。 |
+| 2026-06-12 | [How to Get the Lowest-Cost LLM Inference on OpenRouter](<https://openrouter.ai/blog/tutorials/how-to-get-the-lowest-cost-llm-inference-on-openrouter/>) | 使用 OpenRouter 时，启用免费模型可实现零 token 成本。默认路由自动选择低价提供商，无需配置即可获得最低推理费用。 |
+| 2026-06-12 | [How OpenRouter Model Routing Works](<https://openrouter.ai/blog/insights/model-routing/>) | OpenRouter 分别决定由哪款模型回答，以及由哪家服务商执行推理。开发者可以配置服务商顺序、价格上限与备用模型列表，控制遇到限流或服务故障时的处理方式。 |
+| 2026-06-11 | [What Is an LLM Gateway? The Missing Layer Between Your App and AI Models](<https://openrouter.ai/blog/insights/llm-gateway/>) | LLM gateway 统一管理多模型请求，实现请求路由、格式转换、流量控制与费用结算。通过集中调度，提升 AI 应用的可扩展性与稳定性。 |
+| 2026-06-11 | [Dinner is Served](<https://openrouter.ai/blog/insights/dinner-is-served/>) | Afzal Jasani 在硅谷会议期间临时改订寿司餐，为团队下单体验了寿司怀石料理。他坚持家庭式用餐，由本人代订全桌，确保每位成员享受专业级寿司服务。 |
+| 2026-06-10 | [Advisor: Give Any Model a Lifeline to a Smarter One](<https://openrouter.ai/blog/announcements/advisor-server-tool/>) | 通过 OpenRouter 的 Advisor 功能，任意模型在生成过程中可请求更强模型提供帮助。执行器在遇到难题时调用顾问模型，顾问基于提示进行推理并返回指导，提升决策质量与输出准确性。 |
+| 2026-06-09 | [Gemini 2.5 Flash API - Pricing, Quickstart & Provider Comparison](<https://openrouter.ai/blog/tutorials/gemini-25-flash-api-pricing-quickstart-provider-comparison/>) | Gemini 2.5 Flash 面向请求量大、对延迟敏感的场景，支持按任务开关推理模式。教程从首次 API 调用开始，比较不同服务商的定价与输入限制。 |
+| 2026-06-08 | [EU AI Act & Colorado ADMT Compliance: Human Oversight for AI Agents](<https://openrouter.ai/blog/tutorials/human-oversight-eu-ai-act-compliance-agent-sdk/>) | Kenny Rogers 提出 AI 代理需实施人工监督，确保在金融、医疗、招聘等高风险领域，人类可随时干预和 override AI 决策，以符合欧盟 AI 法案与科罗拉多州 ADMT 监管要求。 |
+| 2026-06-04 | [A Robot is Sprinting Towards You: Do You Want it Running on Claude or Grok?](<https://openrouter.ai/blog/insights/royale-last-agent-standing/>) | 作者让 11 款语言模型在二维竞技游戏中对战 30 局。Grok 4.1 Fast 赢下 43% 的比赛，Claude Sonnet 4.6 则更常主动寻求合作。作者借此讨论比赛胜率和协作能力的区别。 |
+| 2026-06-01 | [May Release Spotlight](<https://openrouter.ai/blog/announcements/may-release-spotlight/>) | May Release Spotlight 推出 Workspace Guardrails，支持按成员和键设置支出限制、模型与提供商白名单、零数据留存、30+ OWASP 模式的提示注入阻断及 PII 自动脱敏。语音应用新增 Whisper、GPT-4o Mini Transcribe、Voxtral 支持，语音转文本与文本转语音功能同步上线。 |
+| 2026-05-29 | [Guardrails: Protect your Agents, Data, and Costs](<https://openrouter.ai/blog/announcements/guardrails/>) | OpenRouter 工作区通过配置预算限制、零数据留存、模型限制等安全规则，实现对请求成本、数据安全和模型调用的管控。支持按成员或 API 密钥分组设置，单个请求超限将返回 402 错误。 |
+| 2026-05-28 | [OpenRouter Raises $113M Series B](<https://openrouter.ai/blog/announcements/series-b/>) | OpenRouter 宣布完成由 CapitalG 领投的 1.13 亿美元 B 轮融资。公司披露，过去半年每周处理的词元从 5 万亿增至 25 万亿，平台已服务超过 800 万开发者。 |
+| 2026-05-08 | [Human-in-the-Loop Tools for the Agent SDK](<https://openrouter.ai/blog/tutorials/human-in-the-loop-tools/>) | Agent SDK 引入 Human-in-the-Loop（HITL）工具，通过 onToolCalled 钩子判断调用风险，自动处理常规任务或暂停至人工决策。返回 null 则暂停并标记为'awaiting_hitl'，应用通过调用 callModel 并传入人工决策继续流程。 |
+| 2026-05-07 | [Consistent Web Search and Fetch Across Every Model](<https://openrouter.ai/blog/announcements/agentic-web-tools/>) | OpenRouter 推出 web_search 和 web_fetch 工具，模型可调用执行，支持任意模型在请求中进行 0 到 N 次网页搜索及全页内容抓取，实现跨模型一致的网络检索与内容获取。 |
+| 2026-05-04 | [GPT-5.5 Price Increase: What It Actually Costs](<https://openrouter.ai/blog/insights/gpt55-cost-analysis/>) | GPT-5.5 的输入和输出单价均为 GPT-5.4 的两倍。对迁移用户的分析显示，长提示下生成的词元减少了 19% 至 34%，抵消了部分涨价，实际费用仍上升 49% 至 92%。 |
+| 2026-05-01 | [New Audio APIs for Speech and Transcription](<https://openrouter.ai/blog/announcements/announcing-audio-apis/>) | OpenRouter 新增/api/v1/audio/speech 与/api/v1/audio/transcriptions 端点，支持通过 OpenAI、Google 或 Mistral 语音生成及使用 Whisper 实现语音转文本，专为语音任务优化，提升效率与成本效益。 |
+| 2026-04-30 | [Response Caching: Zero Cost for Identical Requests](<https://openrouter.ai/blog/announcements/response-caching/>) | 用户在请求中添加 X-OpenRouter-Cache: true 可启用响应缓存。相同请求首次调用模型并计费，后续相同请求直接返回缓存结果，无调用、无耗时、无费用。 |
+| 2026-04-30 | [April Release Spotlight](<https://openrouter.ai/blog/announcements/april-release-spotlight/>) | 发布视频生成功能，支持多模型统一 API 调用，含异步任务追踪与参数标准化。推出工作区功能，实现多项目隔离，支持独立 API 密钥、路由与安全策略。 |
+| 2026-04-29 | [Create OpenRouter Accounts via CLI with Stripe Projects](<https://openrouter.ai/blog/announcements/openrouter-on-stripe-projects/>) | 通过 Stripe CLI 命令行创建 OpenRouter 账户，自动完成账户注册、生成 API 密钥并同步至.env 文件，实现 400+模型的直接调用。 |
+| 2026-04-27 | [Opus 4.7's New Tokenizer: What It Actually Costs](<https://openrouter.ai/blog/insights/opus-47-tokenizer-analysis/>) | Claude Opus 4.7 更换分词器后，输入和输出单价不变，同一段文字却可能被拆成更多词元。OpenRouter 对比从 4.6 迁移的用户，发现除短提示外，费用普遍增加了 12% 至 27%。 |
+| 2026-04-24 | [Build Your Own Harness with the Agent SDK](<https://openrouter.ai/blog/tutorials/create-agent-harness-with-agent-sdk/>) | OpenRouter 为 Agent SDK 发布两项项目生成工具。开发者可用 create-agent-tui 创建带交互界面的终端智能体，或用 create-headless-agent 生成可从命令行或 API 调用的 TypeScript 项目。 |
+| 2026-04-24 | [Agent SDK: Building Multi-turn Agent Workflows on OpenRouter](<https://openrouter.ai/blog/tutorials/agent-sdk-with-callmodel/>) | Agent SDK 提供模型无关的 TypeScript 解决方案，封装多轮代理工作流，支持工具调用、输出解析、结果反馈与状态管理。可跨 400+模型运行，实现端到端的自洽代理行为。 |
+| 2026-04-22 | [Introducing Workspaces](<https://openrouter.ai/blog/announcements/introducing-workspaces/>) | OpenRouter 推出 Workspaces 功能，支持按项目、团队或代理划分独立环境，每个环境拥有专属 API 密钥、策略、路由设置及观测能力。 |
+| 2026-04-15 | [Announcing Video Generation](<https://openrouter.ai/blog/announcements/video-generation/>) | OpenRouter 推出视频生成功能，支持文本与图像到视频的转换。通过统一 API 接口，提供异步生成与标准化参数，集成于文本、图像、音频等服务中。 |
+| 2026-03-12 | [Auto Exacto: Adaptive Quality Routing, On by Default](<https://openrouter.ai/blog/announcements/auto-exacto/>) | Auto Exacto 自动重新评估提供商质量，每 5 分钟基于吞吐量、工具调用数据和基准分数动态调整路由。支持工具调用请求默认启用，非工具请求可通过添加:exacto 手动开启。 |
+| 2026-02-23 | [February Release Spotlight](<https://openrouter.ai/blog/announcements/february-release-spotlight/>) | 模型页面新增行业标准基准分数，涵盖编程、数学等能力。推出免费路由器 openrouter/free，自动匹配兼容的免费大模型。 |
+| 2026-02-20 | [OpenRouter Outages on February 17 and 19, 2026](<https://openrouter.ai/blog/announcements/openrouter-outages-on-february-17-and-19-2026/>) | OpenRouter 因第三方缓存依赖故障导致服务中断，2 月 17 日和 19 日分别出现 38 分钟和 35 分钟的 500/401 错误及聊天室降级。已修复问题并加强冗余机制以提升系统可用性。 |
+| 2026-01-09 | [January Release Spotlight](<https://openrouter.ai/blog/announcements/january-release-spotlight/>) | OpenRouter 推出分区排序功能，根据吞吐量或延迟阈值优先选择高性能提供商，支持与“none”fallback 组合以找到最低成本的可用模型。用户可通过聊天室、活动页或 API 提交问题反馈，用于量化提供商性能退化。 |
+| 2025-12-24 | [Distillable Models and Synthetic Data Pipelines with NeMo Data Designer](<https://openrouter.ai/blog/tutorials/distillable-models-and-synthetic-data-pipelines-with-nemo-data-designer/>) | NVIDIA NeMo Data Designer 提供合成数据工作流，支持生成符合许可的训练数据。OpenRouter 上推出可蒸馏模型，明确标注其生成合成数据的授权信息。 |
+| 2025-12-18 | [Response Healing: Reduce JSON Defects by 80%+](<https://openrouter.ai/blog/announcements/response-healing-reduce-json-defects-by-80percent/>) | OpenRouter 推出 Response Healing 功能，自动修复 LLM 生成的 JSON 语法错误。测试显示，Gemini 2.0 Flash 缺陷率下降 80%，Qwen3 235B 缺陷率下降 99.8%。 |
+| 2025-12-18 | [December Release Spotlight](<https://openrouter.ai/blog/announcements/december-release-spotlight/>) | 十二月更新加入了 Claude Code 的团队用量追踪与成本控制。新推出的响应修复功能还会在应用收到 JSON 前处理多余逗号、缺失括号等语法问题。 |
+| 2025-12-04 | [The 2025 State of AI Report](<https://openrouter.ai/blog/insights/the-2025-state-of-ai-report/>) | 2025 年，开发者广泛采用多步推理模型与智能体工作流。开放权重模型在生产应用中成为关键构建模块。 |
 | 2025-12-04 | [State of AI: An Empirical 100 Trillion Token Study with OpenRouter](<https://openrouter.ai/state-of-ai/2025>) | [官方简中](https://openrouter.ai/zh-CN/state-of-ai/2025) |
-| 2025-10-23 | [Is Implicit Caching Prompt Retention?](<https://openrouter.ai/blog/insights/is-implicit-caching-prompt-retention/>) | 原文链接 |
-| 2025-10-21 | [Provider Variance: Introducing Exacto](<https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto/>) | 原文链接 |
-| 2025-10-01 | [October 2025 BYOK platform fee update](<https://openrouter.ai/blog/announcements/1-million-free-byok-requests-per-month/>) | 原文链接 |
-| 2025-08-26 | [The First-Ever Image Model Is Up on OpenRouter](<https://openrouter.ai/blog/announcements/the-first-ever-image-model-is-up-on-openrouter/>) | 原文链接 |
-| 2025-08-07 | [GPT-5 is now live](<https://openrouter.ai/blog/announcements/gpt-5-is-now-live/>) | 原文链接 |
-| 2025-08-04 | [Audio Inputs and PDF URLs for Apps](<https://openrouter.ai/blog/announcements/audio-inputs-and-pdf-urls-for-apps/>) | 原文链接 |
-| 2025-07-29 | [Presets: How To Seamlessly Transfer Model Configurations Across Apps](<https://openrouter.ai/blog/tutorials/presets-how-to-seamlessly-transfer-model-configurations-across-apps/>) | 原文链接 |
-| 2025-07-15 | [New Privacy-Focused Provider Drop: Venice](<https://openrouter.ai/blog/announcements/new-privacy-focused-provider-drop-venice/>) | 原文链接 |
-| 2025-07-14 | [Use OpenRouter Models in Cursor: Try it with Moonshot AI's Kimi K2](<https://openrouter.ai/blog/tutorials/use-openrouter-models-in-cursor-try-it-with-moonshot-ais-kimi-k2/>) | 原文链接 |
-| 2025-07-10 | [Updates to Our Free Tier: Sustaining Accessible AI for Everyone](<https://openrouter.ai/blog/announcements/updates-to-our-free-tier-sustaining-accessible-ai-for-everyone/>) | 原文链接 |
-| 2025-07-01 | [New Stealth Model: "Cypher Alpha"](<https://openrouter.ai/blog/announcements/new-stealth-model-cypher-alpha/>) | 原文链接 |
-| 2025-06-26 | [Introducing Presets: Manage LLM Configs from Your Dashboard!](<https://openrouter.ai/blog/announcements/introducing-presets-manage-llm-configs-from-your-dashboard/>) | 原文链接 |
-| 2025-06-25 | [Dev & BYOK Updates: Uptime API + Smarter Key Management](<https://openrouter.ai/blog/announcements/dev-and-byok-updates-uptime-api-smarter-key-management/>) | 原文链接 |
-| 2025-06-09 | [Simplifying Our Platform Fee](<https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/>) | 原文链接 |
-| 2025-06-04 | [GIF Prompts, Omni Search, Tool Caching, and BYOK Flags](<https://openrouter.ai/blog/announcements/gif-prompts-omni-search-tool-caching-and-byok-flags/>) | 原文链接 |
-| 2025-05-28 | [New Features: Reasoning Streams, Crypto Invoices, End-User IDs & More](<https://openrouter.ai/blog/announcements/new-features-reasoning-streams-crypto-invoices-end-user-ids-and-more/>) | 原文链接 |
-| 2025-05-22 | [Passkeys, DevEx Upgrades, and a New Guide for TypeScript Agents](<https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/>) | 原文链接 |
-| 2025-05-07 | [New Provider Drop: Cerebras Is Here](<https://openrouter.ai/blog/announcements/new-provider-drop-cerebras-is-here/>) | 原文链接 |
-| 2025-05-06 | [Better Insights, Faster Metrics, and New Developer Power Tools](<https://openrouter.ai/blog/announcements/better-insights-faster-metrics-and-new-developer-power-tools/>) | 原文链接 |
-| 2025-04-28 | [Privacy Clarity, New Providers, OAuth Upgrade, and Gemini Gets Parallel Tools](<https://openrouter.ai/blog/announcements/privacy-clarity-new-providers-oauth-upgrade-and-gemini-gets-parallel-tools/>) | 原文链接 |
-| 2025-04-23 | [Universal PDF Support](<https://openrouter.ai/blog/announcements/universal-pdf-support/>) | 原文链接 |
-| 2025-04-18 | [Smarter Charts, Inline SVGs, and Live Usage Accounting](<https://openrouter.ai/blog/announcements/smarter-charts-inline-svgs-and-live-usage-accounting/>) | 原文链接 |
-| 2025-04-14 | [Quasar Alpha and Optimus Alpha Reveal](<https://openrouter.ai/blog/announcements/quasar-alpha-and-optimus-alpha-reveal/>) | 原文链接 |
-| 2025-04-10 | ["Stealth" model: Optimus Alpha](<https://openrouter.ai/blog/announcements/stealth-model-optimus-alpha/>) | 原文链接 |
-| 2025-04-03 | [“Stealth” model: Quasar Alpha](<https://openrouter.ai/blog/announcements/stealth-model-quasar-alpha/>) | 原文链接 |
-| 2025-03-25 | [Never Pay for Empty AI Responses Again](<https://openrouter.ai/blog/announcements/never-pay-for-empty-ai-responses-again/>) | 原文链接 |
-| 2025-03-06 | [Deep Research & Many New Models](<https://openrouter.ai/blog/announcements/deep-research-and-many-new-models/>) | 原文链接 |
-| 2025-02-12 | [Introducing Nitro and Floor Price Shortcuts](<https://openrouter.ai/blog/announcements/introducing-nitro-and-floor-price-shortcuts/>) | 原文链接 |
-| 2025-02-04 | [Introducing Cloudflare as a new provider](<https://openrouter.ai/blog/announcements/introducing-cloudflare-as-a-new-provider/>) | 原文链接 |
-| 2025-01-24 | [Reasoning Tokens for Thinking Models](<https://openrouter.ai/blog/announcements/reasoning-tokens-for-thinking-models/>) | 原文链接 |
-| 2025-01-23 | [Standardized finish reasons](<https://openrouter.ai/blog/announcements/standardized-finish-reasons/>) | 原文链接 |
-| 2025-01-23 | [Introducing Web Search via the API](<https://openrouter.ai/blog/announcements/introducing-web-search-via-the-api/>) | 原文链接 |
-| 2025-01-01 | [Happy New Year! Introducing a new Auto Router](<https://openrouter.ai/blog/announcements/happy-new-year-introducing-a-new-auto-router/>) | 原文链接 |
-| 2024-12-24 | [Holiday launches: Web Search & Price Cuts](<https://openrouter.ai/blog/announcements/holiday-launches-web-search-and-price-cuts/>) | 原文链接 |
-| 2024-12-20 | [Crypto Payments API](<https://openrouter.ai/blog/announcements/crypto-payments-api/>) | 原文链接 |
-| 2024-12-20 | [Bring Your Own API Keys](<https://openrouter.ai/blog/announcements/bring-your-own-api-keys/>) | 原文链接 |
-| 2024-12-12 | [Structured Outputs & Free Gemini Flash 2.0](<https://openrouter.ai/blog/announcements/structured-outputs-and-free-gemini-flash-20/>) | 原文链接 |
-| 2024-12-06 | [Price Drops and Llama 3.3 70b](<https://openrouter.ai/blog/announcements/price-drops-and-llama-33-70b/>) | 原文链接 |
-| 2024-12-05 | [Author Pages & Amazon Nova](<https://openrouter.ai/blog/announcements/author-pages-and-amazon-nova/>) | 原文链接 |
+| 2025-10-23 | [Is Implicit Caching Prompt Retention?](<https://openrouter.ai/blog/insights/is-implicit-caching-prompt-retention/>) | OpenRouter 调查发现，Google 将具备隐式提示缓存的模型视为数据保留，因该机制可复用中间激活值（KV 缓存）以节省计算开销，其他提供商则持不同立场。 |
+| 2025-10-21 | [Provider Variance: Introducing Exacto](<https://openrouter.ai/blog/announcements/provider-variance-introducing-exacto/>) | OpenRouter 推出 exacto 端点，通过路由至工具调用成功率更高的子集提供商，提升工具调用准确率。该机制基于实际请求数据，精准识别并优先使用表现更优的提供商。 |
+| 2025-10-01 | [October 2025 BYOK platform fee update](<https://openrouter.ai/blog/announcements/1-million-free-byok-requests-per-month/>) | 10 月 1 日起，所有 BYOK 用户每月获赠 100 万免费请求。超限后按 5% 费率计费，支持 60+推理服务商的 API 密钥调用。 |
+| 2025-08-26 | [The First-Ever Image Model Is Up on OpenRouter](<https://openrouter.ai/blog/announcements/the-first-ever-image-model-is-up-on-openrouter/>) | Google DeepMind 推出 Gemini 2.5 Flash Image Preview，支持单次调用生成多张图像，具备 32k 上下文和强角色一致性，每百万输入 token 收费 0.3 美元。 |
+| 2025-08-07 | [GPT-5 is now live](<https://openrouter.ai/blog/announcements/gpt-5-is-now-live/>) | OpenRouter 上线 GPT-5，支持 40 万词元的上下文窗口和最多 12.8 万个输出词元。公告介绍了动态推理模式，以及它在复杂前端生成和问答任务上的用法。 |
+| 2025-08-04 | [Audio Inputs and PDF URLs for Apps](<https://openrouter.ai/blog/announcements/audio-inputs-and-pdf-urls-for-apps/>) | 应用可将 WAV 或 MP3 音频交给支持语音输入的模型，也可直接提交 PDF 链接。后者适用于平台上的所有大语言模型，开发者省去了手动转码的步骤。 |
+| 2025-07-29 | [Presets: How To Seamlessly Transfer Model Configurations Across Apps](<https://openrouter.ai/blog/tutorials/presets-how-to-seamlessly-transfer-model-configurations-across-apps/>) | 教程演示如何在 OpenRouter 中保存默认模型、系统提示、服务商偏好和采样温度。多个应用引用同一个预设，就能复用这组参数，减少逐项复制配置的工作。 |
+| 2025-07-15 | [New Privacy-Focused Provider Drop: Venice](<https://openrouter.ai/blog/announcements/new-privacy-focused-provider-drop-venice/>) | Venice 推出 Dolphin Mistral 24B Venice Edition 模型，通过自研微调实现仅 2.2% 的审查拒绝率，提供全私密、无服务器存储的开源 AI 服务，支持 OpenRouter API 与聊天室访问。 |
+| 2025-07-14 | [Use OpenRouter Models in Cursor: Try it with Moonshot AI's Kimi K2](<https://openrouter.ai/blog/tutorials/use-openrouter-models-in-cursor-try-it-with-moonshot-ais-kimi-k2/>) | 用户在 Cursor 中通过配置 OpenRouter 接入 Moonshot AI 的 Kimi K2 模型。设置 API 密钥与自定义 Base URL 后，选择 moonshotai/kimi-k2 即可使用，该模型支持代码生成与工具调用，具备完整助手工作流能力。 |
+| 2025-07-10 | [Updates to Our Free Tier: Sustaining Accessible AI for Everyone](<https://openrouter.ai/blog/announcements/updates-to-our-free-tier-sustaining-accessible-ai-for-everyone/>) | OpenRouter 正扩展免费模型阵容，接入新提供商并承担部分成本，确保热门模型持续免费提供，维持全球用户对免费 AI 推理的访问。 |
+| 2025-07-01 | [New Stealth Model: "Cypher Alpha"](<https://openrouter.ai/blog/announcements/new-stealth-model-cypher-alpha/>) | 支持原生工具调用的 Cypher Alpha 以虚构厂商 Cypher Labs 的名义上线，试用受平台免费额度限制。模型开发方会记录输入和输出，并可能用这些数据训练模型。 |
+| 2025-06-26 | [Introducing Presets: Manage LLM Configs from Your Dashboard!](<https://openrouter.ai/blog/announcements/introducing-presets-manage-llm-configs-from-your-dashboard/>) | 用户可在 OpenRouter 仪表盘创建、管理并更新 LLM 配置，包括模型选择、系统提示和路由规则。通过直接指定模型或使用 preset 字段，实现无需代码变更的参数动态调整。 |
+| 2025-06-25 | [Dev & BYOK Updates: Uptime API + Smarter Key Management](<https://openrouter.ai/blog/announcements/dev-and-byok-updates-uptime-api-smarter-key-management/>) | 开发者可通过新接口查询模型可用率。使用自备密钥时，还能在保存前测试密钥、分别限制上游用量，并通过响应中的 is_byok 字段识别相应请求。 |
+| 2025-06-09 | [Simplifying Our Platform Fee](<https://openrouter.ai/blog/announcements/simplifying-our-platform-fee/>) | 平台取消固定 $0.35 Stripe 费用，信用支付改按订单额 5.5%（最低 $0.80），加密支付为 5.0% 固定费率，未来将取消 BYOK 使用费并改由月度订阅制。 |
+| 2025-06-04 | [GIF Prompts, Omni Search, Tool Caching, and BYOK Flags](<https://openrouter.ai/blog/announcements/gif-prompts-omni-search-tool-caching-and-byok-flags/>) | OpenRouter 支持直接发送 GIF 图像至 AI 模型，新增 Anthropic 工具调用缓存，优化响应速度与 token 消耗，引入 is_byok 标志以确认是否使用了自定义密钥。 |
+| 2025-05-28 | [New Features: Reasoning Streams, Crypto Invoices, End-User IDs & More](<https://openrouter.ai/blog/announcements/new-features-reasoning-streams-crypto-invoices-end-user-ids-and-more/>) | Claude 4 与 Gemini 2.5 支持 o3 模型推理摘要流式传输。用户请求中可添加端用户 ID，支持加密发票生成及第三方密钥绑定。 |
+| 2025-05-22 | [Passkeys, DevEx Upgrades, and a New Guide for TypeScript Agents](<https://openrouter.ai/blog/announcements/passkeys-devex-upgrades-and-a-new-guide-for-typescript-agents/>) | Passkeys 现已上线，支持密码 less 登录。新增 TypeScript Agent 指南，提供 TypeScript 编写代理的详细说明。 |
+| 2025-05-07 | [New Provider Drop: Cerebras Is Here](<https://openrouter.ai/blog/announcements/new-provider-drop-cerebras-is-here/>) | OpenRouter 接入 Cerebras 推理服务。公告给出的生成速度为 Llama 4 Scout 每秒超过 3,000 个词元，Llama 3.3 70B Instruct 每秒超过 1,800 个词元。 |
+| 2025-05-06 | [Better Insights, Faster Metrics, and New Developer Power Tools](<https://openrouter.ai/blog/announcements/better-insights-faster-metrics-and-new-developer-power-tools/>) | 新增活动页面多维图表，支持点击查看个性化模型排名。开发者获新请求构建工具与提示类别 API，可直接调用编程等专用模型。 |
+| 2025-04-28 | [Privacy Clarity, New Providers, OAuth Upgrade, and Gemini Gets Parallel Tools](<https://openrouter.ai/blog/announcements/privacy-clarity-new-providers-oauth-upgrade-and-gemini-gets-parallel-tools/>) | OpenRouter 支持 OAuth PKCE 和状态参数传递，提升授权安全。Gemini 可接收并处理并行工具调用请求，增强功能兼容性。 |
+| 2025-04-23 | [Universal PDF Support](<https://openrouter.ai/blog/announcements/universal-pdf-support/>) | Universal PDF Support 支持任意 LLM，自动提取 PDF 文本与图像，兼容图像扫描件。提供 mistral-ocr（$2/1000 页）和 pdf-text（免费）两种引擎。 |
+| 2025-04-18 | [Smarter Charts, Inline SVGs, and Live Usage Accounting](<https://openrouter.ai/blog/announcements/smarter-charts-inline-svgs-and-live-usage-accounting/>) | 新增活动图表过滤功能，支持按模型、API 密钥或提供商筛选并实时更新图表。聊天室支持 Inline SVG 预览，响应中加入实时 token 与成本数据，无需额外 API 调用。 |
+| 2025-04-14 | [Quasar Alpha and Optimus Alpha Reveal](<https://openrouter.ai/blog/announcements/quasar-alpha-and-optimus-alpha-reveal/>) | OpenAI 发布 GPT-4.1，支持 1M-token 上下文，提供标准、Mini 和 Nano 版本。Quasar 与 Optimus 大模型测试版已停用，相关免费 API 端点永久下线。 |
+| 2025-04-10 | ["Stealth" model: Optimus Alpha](<https://openrouter.ai/blog/announcements/stealth-model-optimus-alpha/>) | Optimus Alpha 是一款面向通用任务和编程的预览模型，上下文窗口为 100 万词元。匿名测试期内可免费使用，模型实验室会记录全部提示和回复用于改进模型。 |
+| 2025-04-03 | [“Stealth” model: Quasar Alpha](<https://openrouter.ai/blog/announcements/stealth-model-quasar-alpha/>) | Quasar Alpha 是针对编程任务优化的预览模型，支持 100 万词元上下文。公告说明了免费试用的入口，以及模型开发方会记录提示和生成内容的安排。 |
+| 2025-03-25 | [Never Pay for Empty AI Responses Again](<https://openrouter.ai/blog/announcements/never-pay-for-empty-ai-responses-again/>) | OpenRouter 为所有模型启用空响应保险，若输出 token 为零或出现错误结束原因，用户将免于扣费，无论底层模型提供商如何计费。 |
+| 2025-03-06 | [Deep Research & Many New Models](<https://openrouter.ai/blog/announcements/deep-research-and-many-new-models/>) | Sonar Deep Research 自动化深度检索，迭代评估来源，生成多领域结构化分析。Sonar Reasoning Pro 基于 DeepSeek R1 与思维链技术，支持复杂查询的详细分析与广泛溯源。 |
+| 2025-02-12 | [Introducing Nitro and Floor Price Shortcuts](<https://openrouter.ai/blog/announcements/introducing-nitro-and-floor-price-shortcuts/>) | Nitro 快捷方式按令牌/秒排序，优先选择响应最快的提供者。Floor 快捷方式按价格排序，优先选择最低成本的提供者。 |
+| 2025-02-04 | [Introducing Cloudflare as a new provider](<https://openrouter.ai/blog/announcements/introducing-cloudflare-as-a-new-provider/>) | Cloudflare Workers AI 成为 OpenRouter 的推理服务商。首批接入的模型包括支持工具调用的 Gemma 7B-IT、DeepSeek R1 蒸馏版和支持图像输入的 Llama 3.2。 |
+| 2025-01-24 | [Reasoning Tokens for Thinking Models](<https://openrouter.ai/blog/announcements/reasoning-tokens-for-thinking-models/>) | 通过在 API 请求中添加 include_reasoning: true，可观察 DeepSeek R1 模型的推理过程。该功能支持将 R1 的推理注入至其他模型以提升其表现。 |
+| 2025-01-23 | [Standardized finish reasons](<https://openrouter.ai/blog/announcements/standardized-finish-reasons/>) | OpenRouter 统一了 finish_reason 字段的取值，方便应用跨模型判断生成结束的原因。需要排查特定模型的行为时，开发者仍可读取 native_finish_reason 中的原始值。 |
+| 2025-01-23 | [Introducing Web Search via the API](<https://openrouter.ai/blog/announcements/introducing-web-search-via-the-api/>) | 通过在模型后缀添加:online 或使用 web 插件，可调用 Exa.ai 进行网络搜索。每次请求获取最多 5 条结果，用于增强响应的时效性与准确性。 |
+| 2025-01-01 | [Happy New Year! Introducing a new Auto Router](<https://openrouter.ai/blog/announcements/happy-new-year-introducing-a-new-auto-router/>) | 升级后的 Auto Router 可在 19 款模型中按回答质量选路，聊天室会显示实际使用的模型。团队也在试验用 Not Diamond 的元模型来做路由决策。 |
+| 2024-12-24 | [Holiday launches: Web Search & Price Cuts](<https://openrouter.ai/blog/announcements/holiday-launches-web-search-and-price-cuts/>) | OpenRouter 在聊天室为所有语言模型增加了临时免费的网页搜索功能，公告发布时 API 接入仍在计划中。同期多款 Qwen、Hermes 和 Llama 模型降价，部分降幅为 31%。 |
+| 2024-12-20 | [Crypto Payments API](<https://openrouter.ai/blog/announcements/crypto-payments-api/>) | OpenRouter 推出链上支付接口，开发者可用脚本为模型调用充值，让智能体在没有人工操作支付页面的情况下自行补充推理额度。 |
+| 2024-12-20 | [Bring Your Own API Keys](<https://openrouter.ai/blog/announcements/bring-your-own-api-keys/>) | OpenRouter 推出 BYOK 功能，支持用户在设置中添加自有 API 密钥，整合来自 OpenAI、Google Cloud、AWS 等平台的信用额度与使用数据，实现统一使用监控和更高请求限。 |
+| 2024-12-12 | [Structured Outputs & Free Gemini Flash 2.0](<https://openrouter.ai/blog/announcements/structured-outputs-and-free-gemini-flash-20/>) | Google 发布 Gemini Flash 2.0，支持快速响应与多模态理解。开放 Router 免费提供结构化输出功能，支持 JSON Schema 验证及多模型兼容。 |
+| 2024-12-06 | [Price Drops and Llama 3.3 70b](<https://openrouter.ai/blog/announcements/price-drops-and-llama-33-70b/>) | DeepInfra 调低了多款 Llama、Qwen、Mistral 和 Gemma 模型的报价，其中 Mistral Nemo 从 0.13 美元降至 0.04 美元。新发布的 Llama 3.3 70B 已有两家服务商接入。 |
+| 2024-12-05 | [Author Pages & Amazon Nova](<https://openrouter.ai/blog/announcements/author-pages-and-amazon-nova/>) | 新增的作者主页集中列出同一开发者的模型及统计数据，模型详情页也可浏览相关模型。同期上线的 Amazon Nova 系列包括 Pro、Micro 和 Lite 三个版本。 |

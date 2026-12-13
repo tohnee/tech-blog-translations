@@ -1,368 +1,368 @@
-# Hugging Face 官方博客 原文索引
+# Hugging Face 官方博客文章索引与中文摘要
 
 核对日期 2026-12-13。官方博客发布清单及 Hugging Face 官方组织发布的博客文章。共 812 条。
 
 [官网博客](https://huggingface.co/blog) · [官方发布清单](https://github.com/huggingface/blog/blob/68700f343e8ee995f65cca585728cff6187f4f5e/_blog.yml) · [官方中文发布清单](https://github.com/huggingface/blog/blob/68700f343e8ee995f65cca585728cff6187f4f5e/zh/_blog.yml) · [官方组织](https://huggingface.co/huggingface) · [使用条款](https://huggingface.co/terms-of-service)
 
-“原文链接”表示尚未核实允许公开转载并翻译的授权。已有中文归档直接链接到仓库内的现有文件。
+点击标题阅读原文。581 篇附中文摘要。另有 231 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
 
-| 发布日期 | 原文 | 仓库记录 |
+| 发布日期 | 原文 | 中文摘要或中文版 |
 |---|---|---|
-| 2026-12-13 | [Is your GPU hungry? Finding idle time in Transformers using noiseless VMs](<https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme>) | 原文链接 |
-| 2026-12-11 | [Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?](<https://huggingface.co/blog/training-swarms-part-2>) | 原文链接 |
-| 2026-12-11 | [Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets](<https://huggingface.co/blog/hf-s3ream>) | 原文链接 |
-| 2026-12-10 | [Phonon TTS now speaks 15 languages](<https://huggingface.co/blog/phonon-15-languages>) | 原文链接 |
-| 2026-12-10 | [Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations](<https://huggingface.co/blog/evaleval-eu-ai-office>) | 原文链接 |
-| 2026-12-10 | [Accelerating Color’s beta development with open models](<https://huggingface.co/blog/color-speech>) | 原文链接 |
-| 2026-12-09 | [Can Your Agent's Memory Find the Answer? Introducing recall-eval](<https://huggingface.co/blog/recall-eval>) | 原文链接 |
-| 2026-12-08 | [Post-quantum SSH on the Hub](<https://huggingface.co/blog/ssh-post-quantum>) | 原文链接 |
-| 2026-12-07 | [Harness Adapters for All, Now!](<https://huggingface.co/blog/harness-adapters-for-all>) | 原文链接 |
-| 2026-12-04 | [Welcome Qwen 4: Cutting-edge intelligence on-device](<https://huggingface.co/blog/qwen4>) | 原文链接 |
-| 2026-12-02 | [Voice Code Bench joins the Open ASR Leaderboard](<https://huggingface.co/blog/voice-code-bench>) | 原文链接 |
-| 2026-11-30 | [State of Open Source on Hugging Face: Fall 2026](<https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026>) | 原文链接 |
-| 2026-11-28 | [Evaluating agents entirely on the Hub](<https://huggingface.co/blog/agent-evals-on-the-hub>) | 原文链接 |
-| 2026-11-27 | [Taking Trainium3 to the Track: Generating Videos with LTX-2.5](<https://huggingface.co/blog/video-trainium3>) | 原文链接 |
-| 2026-11-26 | [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](<https://huggingface.co/blog/training-swarms>) | 原文链接 |
-| 2026-11-25 | [Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000](<https://huggingface.co/blog/inkling-2-mini-inference-hillclimb>) | 原文链接 |
-| 2026-11-23 | [How to build and maintain an agentic evaluation](<https://huggingface.co/blog/agentic-evals>) | 原文链接 |
-| 2026-11-20 | [Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup](<https://huggingface.co/blog/inkling2mini>) | 原文链接 |
-| 2026-11-20 | [Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost](<https://huggingface.co/blog/harness-adapters-at-scale>) | 原文链接 |
-| 2026-11-18 | [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](<https://huggingface.co/blog/rumble-2-flash>) | 原文链接 |
-| 2026-11-18 | [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](<https://huggingface.co/blog/moe-expert-streaming>) | 原文链接 |
-| 2026-11-16 | [Hugging Face and OpenRouter join forces to make open-weight models easy to run](<https://huggingface.co/blog/openrouter>) | 原文链接 |
-| 2026-11-12 | [The Definitive Fine-Tuning Guide for 3D Generation Models](<https://huggingface.co/blog/3d-lora-finetuning>) | 原文链接 |
-| 2026-11-11 | [Token Pooling-Aware Training for Multi-Vector Embedding Models](<https://huggingface.co/blog/token-pooling>) | 原文链接 |
-| 2026-11-10 | [Pay for Hugging Face Hub with your Google Cloud Account](<https://huggingface.co/blog/hub-gcp-marketplace>) | 原文链接 |
-| 2026-11-10 | [Decision Models in Hugging Face](<https://huggingface.co/blog/decision>) | 原文链接 |
-| 2026-11-06 | [Egyptian and Nigerian English join the Open ASR Leaderboard](<https://huggingface.co/blog/open-asr-leaderboard-liva>) | 原文链接 |
-| 2026-11-05 | [A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.](<https://huggingface.co/blog/phonon-tts>) | 原文链接 |
-| 2026-11-03 | [Transformers Model Integration Contracts](<https://huggingface.co/blog/transformers-mic>) | 原文链接 |
-| 2026-11-03 | [CWE-bench v2: More coverage, quality, and transparency](<https://huggingface.co/blog/cwe-bench>) | 原文链接 |
-| 2026-10-29 | [Welcome Le Chonk: Mistral Large 4 on Hugging Face](<https://huggingface.co/blog/mistral-large4>) | 原文链接 |
-| 2026-10-29 | [Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms](<https://huggingface.co/blog/anydecisionmodel>) | 原文链接 |
-| 2026-10-29 | [Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready](<https://huggingface.co/blog/announcing-project-protostar>) | 原文链接 |
-| 2026-10-26 | [What's new in the hf CLI and huggingface_hub library](<https://huggingface.co/blog/huggingface/whats-new-in-the-hf-cli-and-huggingface-hub-librar>) | 原文链接 |
-| 2026-10-23 | [Does Your Model Run on AWS Trainium? Look It Up](<https://huggingface.co/blog/torch-neuronx-model-support>) | 原文链接 |
-| 2026-10-20 | [MPS in PyTorch 2.15](<https://huggingface.co/blog/mps-pytorch-2-15>) | 原文链接 |
-| 2026-10-20 | [Hugging Face ❤️ TorchTPU: TPUs, Natively](<https://huggingface.co/blog/hf-torchtpu>) | 原文链接 |
-| 2026-10-20 | [AnyLanguageModel 1.0: One Year of Local Models on Apple Platforms](<https://huggingface.co/blog/anylanguagemodel-1-0>) | 原文链接 |
-| 2026-10-20 | [A curriculum for post-training agents](<https://huggingface.co/blog/huggingface/train-agents>) | 原文链接 |
-| 2026-10-19 | [TorchNeuron: running HF models on AWS Trainium is easier than ever](<https://huggingface.co/blog/hf-torchneuron>) | 原文链接 |
-| 2026-10-16 | [Welcome Beam: a 501B open model you can own, customize, and scale](<https://huggingface.co/blog/reflection-beam>) | 原文链接 |
-| 2026-10-15 | [Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta](<https://huggingface.co/blog/meta-muse-spark-open>) | 原文链接 |
-| 2026-10-15 | [Welcome FLUX.3 Image Klein in Diffusers](<https://huggingface.co/blog/flux-3>) | 原文链接 |
-| 2026-10-15 | [Tokenmaxxing BERT: 50x faster tokenization](<https://huggingface.co/blog/huggingface/tokenmaxxing-bert>) | 原文链接 |
-| 2026-10-13 | [Introducing Llama Windows: llama.cpp in your Windows tray](<https://huggingface.co/blog/huggingface/llama-windows>) | 原文链接 |
-| 2026-10-08 | [The model that didn't exist, so you made it yourself](<https://huggingface.co/blog/building-with-ml-intern>) | 原文链接 |
-| 2026-09-30 | [Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning](<https://huggingface.co/blog/open-tts-leaderboard>) | 原文链接 |
-| 2026-09-29 | [Anatomy of a bug-fixing agent](<https://huggingface.co/blog/huggingface/anatomy-of-a-bug-fixing-agent>) | 原文链接 |
-| 2026-09-28 | [Welcome RL Environments to the hub](<https://huggingface.co/blog/rl-environments>) | 原文链接 |
-| 2026-09-22 | [Transformers now runs llama.cpp quants](<https://huggingface.co/blog/transformers-llama-cpp-quants>) | 原文链接 |
-| 2026-09-22 | [Jun Kim, oMLX creator and maintainer, joins Hugging Face to support the MLX community](<https://huggingface.co/blog/omlx>) | 原文链接 |
-| 2026-09-22 | [How UK AISI and EvalEval Are Making Benchmark Results Reproducible](<https://huggingface.co/blog/evaleval-aisi>) | 原文链接 |
-| 2026-09-21 | [tokenizers v1: encode, decode and scaling, measured](<https://huggingface.co/blog/tokenizers-v1>) | 原文链接 |
-| 2026-09-21 | [relore - repository memory for coding agents](<https://huggingface.co/blog/huggingface/relore-repository-memory>) | 原文链接 |
-| 2026-09-10 | [Rebuilding AUTOMATIC1111 with Gradio Workflow](<https://huggingface.co/blog/gradio-workflow-1111>) | 原文链接 |
-| 2026-09-10 | [Async GRPO with LoRA across HF Jobs: a bucket, a proxy, and no NCCL](<https://huggingface.co/blog/asyncgrpo-lora-hfjobs>) | 原文链接 |
-| 2026-09-03 | [Training a coding model to paint watercolours with TRL and OpenEnv](<https://huggingface.co/blog/train-to-paint-with-code>) | 原文链接 |
-| 2026-09-03 | [Give Your Coding Agents a Memory You Own](<https://huggingface.co/blog/funes>) | 原文链接 |
-| 2026-09-03 | [Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps](<https://huggingface.co/blog/grpo-with-trl-ifstruct>) | 原文链接 |
-| 2026-09-01 | [Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI](<https://huggingface.co/blog/webgpu-kernels>) | 原文链接 |
-| 2026-08-28 | [The Open ASR Leaderboard Adds Its First Global South Language](<https://huggingface.co/blog/open-asr-leaderboard-global-south>) | 原文链接 |
-| 2026-08-26 | [Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers](<https://huggingface.co/blog/train-multi-vector-encoder>) | 原文链接 |
-| 2026-08-25 | [Wire It, Run It, Deploy It: AI Workflows in Gradio](<https://huggingface.co/blog/gradio-workflow-guide>) | 原文链接 |
-| 2026-08-21 | [Measuring benchmark optimization in speech recognition](<https://huggingface.co/blog/asr-benchmark-optimization>) | 原文链接 |
-| 2026-08-21 | [How Hugging Face Inference Endpoints, Jobs, and Buckets Power Search on Papers with Code](<https://huggingface.co/blog/pwc-search>) | 原文链接 |
-| 2026-08-18 | [Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers](<https://huggingface.co/blog/multi-vector-encoder>) | 原文链接 |
-| 2026-08-14 | [State of Open Models: Summer 2026 Observations](<https://huggingface.co/blog/state-of-open-models-summer-2026>) | 原文链接 |
-| 2026-08-13 | [What We Learned by Reproducing 2,200 papers from ICML](<https://huggingface.co/blog/icml-2026-open-reproductions>) | 原文链接 |
-| 2026-08-10 | [Meta is back with Muse Glimmer: local, agentic, multimodal, and open source](<https://huggingface.co/blog/muse-glimmer>) | 原文链接 |
-| 2026-08-06 | [Baseten on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/baseten>) | 原文链接 |
-| 2026-07-27 | [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](<https://huggingface.co/blog/agent-intrusion-technical-timeline>) | 原文链接 |
-| 2026-07-23 | [Bringing Nunchaku 4-bit Diffusion Inference to Diffusers](<https://huggingface.co/blog/nunchaku-diffusers>) | 原文链接 |
-| 2026-07-21 | [Grabette: an open system to record robot-manipulation data](<https://huggingface.co/blog/grabette>) | 原文链接 |
-| 2026-07-16 | [Security incident disclosure — July 2026](<https://huggingface.co/blog/security-incident-july-2026>) | 原文链接 |
-| 2026-07-15 | [Welcome Inkling by Thinking Machines](<https://huggingface.co/blog/thinkingmachines-inkling>) | 原文链接 |
-| 2026-07-15 | [Introducing Real World VoiceEQ: Measuring the human quality of voice AI](<https://huggingface.co/blog/real-world-voiceeq>) | 原文链接 |
-| 2026-07-10 | [Profiling in PyTorch (Part 3): Attention is all you profile](<https://huggingface.co/blog/torch-attention-profile>) | 原文链接 |
-| 2026-07-08 | [Native-speed vLLM transformers modeling backend](<https://huggingface.co/blog/native-speed-vllm-transformers-backend>) | 原文链接 |
-| 2026-07-07 | [Run AI workloads on any cloud, store on Hugging Face: zero-egress storage with SkyPilot](<https://huggingface.co/blog/skypilot-hf-storage>) | 原文链接 |
-| 2026-07-07 | [LeRobot v0.6.0: Imagine, Evaluate, Improve](<https://huggingface.co/blog/lerobot-release-v060>) | 原文链接 |
-| 2026-07-06 | [🤗 Kernels: Major Updates](<https://huggingface.co/blog/revamped-kernels>) | 原文链接 |
-| 2026-07-01 | [Hugging Face and Cerebras bring Gemma 4 to real-time voice AI](<https://huggingface.co/blog/cerebras-gemma4-voice-ai>) | 原文链接 |
-| 2026-06-30 | [Featuring Every Eval Ever Results on Hugging Face Model Pages](<https://huggingface.co/blog/eee-community-evals>) | 原文链接 |
-| 2026-06-26 | [Run a vLLM Server on HF Jobs in One Command](<https://huggingface.co/blog/vllm-jobs>) | 原文链接 |
-| 2026-06-24 | [Introducing the FFASR Leaderboard: Benchmarking ASR in the Real World](<https://huggingface.co/blog/ffasr-leaderboard>) | 原文链接 |
-| 2026-06-24 | [Building Moon Bot: A Slack-Native Coding Agent Backed by HuggingFace Buckets](<https://huggingface.co/blog/huggingface/moon-bot>) | 原文链接 |
-| 2026-06-23 | [Shipping huggingface_hub every week with AI, open tools, and a human in the loop](<https://huggingface.co/blog/huggingface-hub-release-ci>) | 原文链接 |
-| 2026-06-23 | [Experimenting with the proposed Cross-Origin Storage API in Transformers.js](<https://huggingface.co/blog/cross-origin-storage>) | 原文链接 |
-| 2026-06-22 | [We got local models to triage the OpenClaw repo for FREE!*](<https://huggingface.co/blog/local-models-pr-triage>) | 原文链接 |
-| 2026-06-18 | [Is it agentic enough? Benchmarking open models on your own tooling](<https://huggingface.co/blog/is-it-agentic-enough>) | 原文链接 |
-| 2026-06-18 | [Beyond LoRA: Can you beat the most popular fine-tuning technique?](<https://huggingface.co/blog/peft-beyond-lora>) | 原文链接 |
-| 2026-06-17 | [Agentic Resource Discovery: Let agents search](<https://huggingface.co/blog/agentic-resource-discovery-launch>) | 原文链接 |
-| 2026-06-12 | [Introducing Serge: GitHub-Native AI Code Review](<https://huggingface.co/blog/huggingface/serge>) | 原文链接 |
+| 2026-12-13 | [Is your GPU hungry? Finding idle time in Transformers using noiseless VMs](<https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme>) | 团队用低噪声虚拟机和性能分析工具追踪 Gemma-3-1B 的生成过程，发现停止条件检查让 GPU 有 29% 的时间处于空闲状态。推迟检查后，端到端延迟下降了 15.2%。 |
+| 2026-12-11 | [Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?](<https://huggingface.co/blog/training-swarms-part-2>) | 在 HiddenBench 上，四个智能体通过留言板只交换事实，在相同生成预算下胜过独立作答再投票。即使所有智能体拿到相同线索，共享信息也能让它们重新注意到先前忽略的事实。 |
+| 2026-12-11 | [Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets](<https://huggingface.co/blog/hf-s3ream>) | hf-s3ream 将大规模数据迁移拆给多个 HF Jobs 任务，让数据从 Amazon S3 直接传到 Hugging Face 存储桶。用户可从终端或网页启动任务、查看进度和费用，关闭页面后传输仍会继续。 |
+| 2026-12-10 | [Phonon TTS now speaks 15 languages](<https://huggingface.co/blog/phonon-15-languages>) | 可在本地设备上运行的 Phonon 语音合成模型新增阿拉伯语、日语、韩语等十种语言，合计支持 15 种语言。团队还邀请母语者盲听，比较不同模型合成的语音。 |
+| 2026-12-10 | [Open, Standardized Reporting for the EU AI Office’s Harmful Manipulation Evaluations](<https://huggingface.co/blog/evaleval-eu-ai-office>) | CeSIA、Apart Research、Transluce 等机构发布 AI 模型有害操纵评估结果，采用 Every Eval Ever（EEE）schema 标准化报告实验设计与运行细节，实现评估方法透明、结果可复现。 |
+| 2026-12-10 | [Accelerating Color’s beta development with open models](<https://huggingface.co/blog/color-speech>) | Color 利用开放模型加速 beta 开发，通过理解完整语义和上下文，实现对用户对话中隐含需求的精准捕捉，如识别生日安排中的细节追问，提供自然、有同理心的响应。 |
+| 2026-12-09 | [Can Your Agent's Memory Find the Answer? Introducing recall-eval](<https://huggingface.co/blog/recall-eval>) | 构建了 huggingface/recall-eval 数据集，用于评估记忆工具在真实编码代理会话中召回答案的能力，包含 Parquet 格式的会话轨迹和零依赖评分器。 |
+| 2026-12-08 | [Post-quantum SSH on the Hub](<https://huggingface.co/blog/ssh-post-quantum>) | Hugging Face 为 Git、Spaces 和 Jobs 的 SSH 服务轮换主机密钥，并引入后量子主机密钥。公告说明了本机和持续集成环境中哪些 SSH 连接会受影响，以及如何核验新密钥。 |
+| 2026-12-07 | [Harness Adapters for All, Now!](<https://huggingface.co/blog/harness-adapters-for-all>) | 训练 Inkling 2 Mini 适配器用于六种不同 Harness，提升特定任务性能。在 Terminal-Bench 2.1 上，适配器模型解决 70.8% 任务，优于基线模型的 56.2%。 |
+| 2026-12-04 | [Welcome Qwen 4: Cutting-edge intelligence on-device](<https://huggingface.co/blog/qwen4>) | Qwen4-35B-A3B 发布，支持文本、图像、视频多模态输入，具备 35B 主参数与 3.8B 每 token 激活参数，含 20.5B 层内 n-gram 嵌入，上下文窗口达 1M token。 |
+| 2026-12-02 | [Voice Code Bench joins the Open ASR Leaderboard](<https://huggingface.co/blog/voice-code-bench>) | Voice Code Bench 发布，包含 300 段职场语音与 1,482 个关键实体标注，评估语音识别中邮件、路径、电话等关键值的精确匹配。Whisper large-v3 与 NVIDIA Parakeet TDT 0.6B v3 在该基准上达到约 10% 的临界令牌匹配错误率。 |
+| 2026-11-30 | [State of Open Source on Hugging Face: Fall 2026](<https://huggingface.co/blog/huggingface/state-of-os-hf-fall-2026>) | 这份秋季报告跟踪了 2026 年夏季以来 Hugging Face 上开源模型的采用情况。报告以 Qwen3.8-27B 的点赞增长为例，分析中国团队在热门模型中的占比变化。 |
+| 2026-11-28 | [Evaluating agents entirely on the Hub](<https://huggingface.co/blog/agent-evals-on-the-hub>) | 在 Hugging Face Hub 上评估六款开源模型（Hy4 至 Inkling-2-Mini）于 Google PLE 基准测试中，全程依赖 Hub 基础设施完成沙箱、日志与容器化任务，实现端到端自动化评估。 |
+| 2026-11-27 | [Taking Trainium3 to the Track: Generating Videos with LTX-2.5](<https://huggingface.co/blog/video-trainium3>) | 在 Trainium3 上使用 LTX-2.5 模型生成了含音视频的 10 秒海豹短片，单次生成耗时 22 至 23 秒。全程在 64 个神经核心的机器上完成，实现端到端视频生成。 |
+| 2026-11-26 | [Swarms, Flocks, Gangs: How to build, train, and evaluate multi-agent systems](<https://huggingface.co/blog/training-swarms>) | 团队把四个数字分别交给四个小模型，让它们通过交流还原排序结果。这个实验演示了如何设计多智能体训练任务，以及如何检查智能体是否学会共享各自掌握的信息。 |
+| 2026-11-25 | [Hill-climbing Inkling 2 Mini inference on one RTX PRO 6000](<https://huggingface.co/blog/inkling-2-mini-inference-hillclimb>) | Inkling 2 Mini 采用循环式 Mixture-of-Experts 架构，中间 12 层重复三次，每 token 经过 48 层，结合混合精度（NVFP4/MXFP8）与 DSpark drafter 实现高效推理，在单块 RTX PRO 6000 上完成端到端推理。 |
+| 2026-11-23 | [How to build and maintain an agentic evaluation](<https://huggingface.co/blog/agentic-evals>) | 通过开源方式共享 AI 评估的任务、代码与数据，促进透明验证与持续改进。公开评估过程和错误帮助社区发现缺陷、优化方法并实现结果可比性。 |
+| 2026-11-20 | [Welcome Inkling 2 Mini, Cutting-edge Performance for your Local Setup](<https://huggingface.co/blog/inkling2mini>) | Inkling 2 Mini 是一款循环变压器多模态模型，拥有约 26B 物理参数和 3B 激活参数，通过三层循环提升容量，支持 1M-token 上下文及图文输入。模型以混合精度（NVFP4、MXFP8）部署，兼容 llama.cpp 与 MLX，适用于本地 AI 部署。 |
+| 2026-11-20 | [Introducing harness adapters: adapt your favorite model to your harness to improve performance and cost](<https://huggingface.co/blog/harness-adapters-at-scale>) | 通过在 Qwen3.8-27B 上训练定制 RL 优化的 LoRA 适配器，将其与 pi harness 结合，使 Terminal-Bench 2.1 得分从 39% 提升至 55% pass@1，平均 token 消耗由 2.9K 降至 1.5K。 |
+| 2026-11-18 | [Rumble-2-Flash: an open 0.5B speech model for 40+ languages](<https://huggingface.co/blog/rumble-2-flash>) | Rumble-2-Flash 是一个 0.5B 参数的语音识别模型，支持 40 多种语言，可在🤗 Transformers 和 vLLM 中直接运行，处理音频速度达每小时音频半秒完成，性能媲美 30B 参数模型。 |
+| 2026-11-18 | [180B Parameters, 32GB of RAM: Pushing MoE Inference to the Limit with Transformers](<https://huggingface.co/blog/moe-expert-streaming>) | 作者在只有 32 GB 统一内存的 MacBook 上尝试运行 1800 亿参数的混合专家模型。按需从固态硬盘读取专家权重后，Transformers 的生成速度与 Strata 相差不到 6%。 |
+| 2026-11-16 | [Hugging Face and OpenRouter join forces to make open-weight models easy to run](<https://huggingface.co/blog/openrouter>) | Hugging Face 与 OpenRouter 合作，将开源模型通过统一 API 调用。请求自动路由至 80+提供商，基于实时价格、速度与可靠性选择最优服务，并在失败时自动重试。 |
+| 2026-11-12 | [The Definitive Fine-Tuning Guide for 3D Generation Models](<https://huggingface.co/blog/3d-lora-finetuning>) | 提供 TRELLIS.2 模型的微调脚本与容器，支持本地及 Hugging Face Jobs 环境运行，可实现 3D 资产生成的精细化控制。 |
+| 2026-11-11 | [Token Pooling-Aware Training for Multi-Vector Embedding Models](<https://huggingface.co/blog/token-pooling>) | 通过池化感知训练，使 Sentence Transformers 在池化压缩时保留关键信息，实现文档向量减少 4 倍、nDCG@10 保留 94.6% 的检索性能。 |
+| 2026-11-10 | [Pay for Hugging Face Hub with your Google Cloud Account](<https://huggingface.co/blog/hub-gcp-marketplace>) | 用户可将 Hugging Face 组织与 Google Cloud 账号关联，使 Hugging Face 使用费用直接计入 Google Cloud 账单，实现统一计费。 |
+| 2026-11-10 | [Decision Models in Hugging Face](<https://huggingface.co/blog/decision>) | 系统通过决策模型分析客户投诉内容，自动识别退款请求并判断紧急程度，输出结构化决策结果。模型基于规则与上下文理解，实现高效问题分类与响应路由。 |
+| 2026-11-06 | [Egyptian and Nigerian English join the Open ASR Leaderboard](<https://huggingface.co/blog/open-asr-leaderboard-liva>) | 新增埃及语和尼日利亚语口语数据集，各含 1.34 小时与 1.55 小时的自发对话，标注含标点、大小写及语用错误。数据加入 Open ASR Leaderboard 用于评估模型在非标准英语中的表现。 |
+| 2026-11-05 | [A Closer Look at Phonon TTS. Launching High-Quality On-Device Speech That Tops the Benchmarks.](<https://huggingface.co/blog/phonon-tts>) | Phonon 是一款运行于本地设备的文本转语音模型，无需网络和服务器，支持端侧推理。其在 Hugging Face Open TTS Leaderboard 上表现领先，支持商业与非商业场景使用。 |
+| 2026-11-03 | [Transformers Model Integration Contracts](<https://huggingface.co/blog/transformers-mic>) | UMT5 模型在 CPU 上检测到解码器误关注未来 token 的 bug。通过小规模模型测试，该问题在提交复现中被及时发现，暴露了训练中解码器可预览答案的逻辑错误。 |
+| 2026-11-03 | [CWE-bench v2: More coverage, quality, and transparency](<https://huggingface.co/blog/cwe-bench>) | CWE-bench v2 发布 100 个公开任务，测试模型在真实开源仓库中发现并修复安全漏洞的能力。任务通过程序化评分确保可复现，配备 LLM 裁判团优化难度与公平性，提供隐藏集供持续追踪进展。 |
+| 2026-10-29 | [Welcome Le Chonk: Mistral Large 4 on Hugging Face](<https://huggingface.co/blog/mistral-large4>) | Mistral Large 4（Le Chonk）是一款含 49B 激活参数的多模态大模型，支持文本与图像输入，生成文本输出，具备 1T 总参数和 1M 上下文窗口。提供 FP8、NVFP4 及 GGUF 格式，适用于网络安全、编程与多模态任务。 |
+| 2026-10-29 | [Introducing AnySpeechRecognizer and AnyDecisionModel: Open Models for Speech and Decisions on Apple Platforms](<https://huggingface.co/blog/anydecisionmodel>) | AnySpeechRecognizer 推出，支持 Apple 新 speech-to-text API，提供 NVIDIA Parakeet、Alibaba Qwen3-ASR 等本地模型，并支持语音说话人分离。 |
+| 2026-10-29 | [Announcing Project ProtoStar: Making Publicly Funded Science AI-Ready](<https://huggingface.co/blog/announcing-project-protostar>) | Project ProtoStar 联合高校、企业与开放科学社区，推动公共科研数据、模型和代码以 AI 可操作格式发布。首场挑战由卡内基梅隆大学主办，11 月 2 日开启。 |
+| 2026-10-26 | [What's new in the hf CLI and huggingface_hub library](<https://huggingface.co/blog/huggingface/whats-new-in-the-hf-cli-and-huggingface-hub-librar>) | Hugging Face CLI 和 huggingface_hub 新增共享缓存功能，同一文件在多个仓库中仅下载一次，通过链接共享减少传输与存储开销，无需配置。 |
+| 2026-10-23 | [Does Your Model Run on AWS Trainium? Look It Up](<https://huggingface.co/blog/torch-neuronx-model-support>) | Hugging Face 的 torch-neuronx 兼容性查询工具列出热门模型能否直接在 AWS Trainium 上运行。开发者可以核对运行时间、峰值内存和分片配置，并下载对应脚本自行验证。 |
+| 2026-10-20 | [MPS in PyTorch 2.15](<https://huggingface.co/blog/mps-pytorch-2-15>) | PyTorch 2.15 为 MPS 后端引入 FP8 支持，优化语言模型解码速度，并通过专用 Metal 内核提升音频、视频及训练任务性能，解决内存增长与性能瓶颈问题。 |
+| 2026-10-20 | [Hugging Face ❤️ TorchTPU: TPUs, Natively](<https://huggingface.co/blog/hf-torchtpu>) | TorchTPU 提供 PyTorch 原生支持，使 Transformers、Diffusers 等模型可直接在 TPU 上运行。用户从 Hugging Face Hub 加载模型，指定设备为"tpu"即可实现端到端部署。 |
+| 2026-10-20 | [AnyLanguageModel 1.0: One Year of Local Models on Apple Platforms](<https://huggingface.co/blog/anylanguagemodel-1-0>) | AnyLanguageModel 1.0 推出，提供本地与云端模型的统一接口，支持苹果平台应用无缝切换模型提供者。Swift-HuggingFace 和 Swift-Xet 1.0 同步发布，提升本地模型部署效率与开发体验。 |
+| 2026-10-20 | [A curriculum for post-training agents](<https://huggingface.co/blog/huggingface/train-agents>) | 团队提出面向代理的后训练课程，涵盖指令跟随、工具调用与强化学习等阶段，通过多轮交互序列训练模型，实现端到端的代理行为优化。提供图文教程、实操项目与代码示例，支持 Merve、Hugging Face 等框架应用。 |
+| 2026-10-19 | [TorchNeuron: running HF models on AWS Trainium is easier than ever](<https://huggingface.co/blog/hf-torchneuron>) | TorchNeuron 提供 PyTorch 在 AWS Trainium 的原生后端，支持 eager 模式、torch.compile 及 FSDP、TP 等分布式 API。Hugging Face 模型库（Transformers、Diffusers）原生支持，便于模型部署与共享。 |
+| 2026-10-16 | [Welcome Beam: a 501B open model you can own, customize, and scale](<https://huggingface.co/blog/reflection-beam>) | Reflection 发布 501B 参数的 Beam 模型，支持 1M 上下文和代码、代理等场景。提供 Rust 推理框架及 SFT、RL 训练方案，开源 Apache 2.0 许可。 |
+| 2026-10-15 | [Welcome Muse Spark Open: open-weight frontier multimodal mixture-of-experts model from Meta](<https://huggingface.co/blog/meta-muse-spark-open>) | Meta 发布 Muse Spark Open，采用 816 亿参数的混合专家架构，支持文本、图像、音频、视频多模态输入，单次上下文达百万 token，专精于代码阅读、生成与调试，实现统一接口处理多类型输入。 |
+| 2026-10-15 | [Welcome FLUX.3 Image Klein in Diffusers](<https://huggingface.co/blog/flux-3>) | FLUX.3 Image Klein 支持文本到图像和图像到图像生成，引入布局控制功能，用户可通过在提示词中添加边界框指定图像元素位置或移动参考图像中的对象。 |
+| 2026-10-15 | [Tokenmaxxing BERT: 50x faster tokenization](<https://huggingface.co/blog/huggingface/tokenmaxxing-bert>) | 通过跳过 ASCII 字符优化，Tokenmaxxing BERT 实现 5.7×提速，使 bert-base-uncased 整体编码速度达 0.23 版本的 50×。 |
+| 2026-10-13 | [Introducing Llama Windows: llama.cpp in your Windows tray](<https://huggingface.co/blog/huggingface/llama-windows>) | Llama Windows 是一款免费开源应用，将 llama.cpp 集成至 Windows 11 任务栏，支持一键下载 Hugging Face 模型并本地运行。兼容 Windows on Arm 与 NVIDIA RTX Spark，无需终端或管理员权限。 |
+| 2026-10-08 | [The model that didn't exist, so you made it yourself](<https://huggingface.co/blog/building-with-ml-intern>) | 基于 Qwen-Image 2.1 的提示重写需求，自研 0.8B 参数模型，CPU 运行，99.7% 输出有效，耗时与算力为原模型的四分之一，总成本 16 美元，共迭代五次并部署至 Hugging Face。 |
+| 2026-09-30 | [Open TTS Leaderboard: Scalable Evaluation for Multilingual Text-to-Speech and Voice Cloning](<https://huggingface.co/blog/open-tts-leaderboard>) | Open TTS Leaderboard 利用多语言文本到语音模型的用户偏好投票，通过 Arena 机制对比模型输出，采用 Elo 评分系统进行标准化评估，提升开放语音模型的可比性与评价效率。 |
+| 2026-09-29 | [Anatomy of a bug-fixing agent](<https://huggingface.co/blog/huggingface/anatomy-of-a-bug-fixing-agent>) | Serge，CI 代理，夜间自动检测 Transformers 中的真实故障，复现问题、定位原因、编写补丁并验证后提交 PR。80 天内 29 个修复落地，所有提交均通过 GPU 端到端集成测试验证。 |
+| 2026-09-28 | [Welcome RL Environments to the hub](<https://huggingface.co/blog/rl-environments>) | Hugging Face Hub 新增 RL 环境专区，支持以数据集形式托管强化学习任务集，实现 agent 在指定任务上的交互与性能评估。 |
+| 2026-09-22 | [Transformers now runs llama.cpp quants](<https://huggingface.co/blog/transformers-llama-cpp-quants>) | GGUF 把量化模型打包成适合本地推理的文件。作者从 llama.cpp 生态出发，介绍 Transformers 如何支持这一格式，以及怎样按电脑的内存容量选择量化版本。 |
+| 2026-09-22 | [Jun Kim, oMLX creator and maintainer, joins Hugging Face to support the MLX community](<https://huggingface.co/blog/omlx>) | Jun Kim，oMLX 的创建与维护者，加入 Hugging Face，正式将 oMLX 转为全职维护项目。oMLX 作为 Apple Silicon 优化的本地 AI 框架，获持续资金与资源支持，稳定性与开发效率显著提升。 |
+| 2026-09-22 | [How UK AISI and EvalEval Are Making Benchmark Results Reproducible](<https://huggingface.co/blog/evaleval-aisi>) | 英国 AI 安全研究所采用 EvalEval 的基础设施公开模型评测结果。双方合作完善了 Every Eval Ever 数据规范，让其他团队能够核对实验设置并复现结果。 |
+| 2026-09-21 | [tokenizers v1: encode, decode and scaling, measured](<https://huggingface.co/blog/tokenizers-v1>) | v1 版本通过优化编码解码流程，将 tokenization 速度提升数十倍，实现与模型计算同级的吞吐，显著降低 GPU 等待时间。 |
+| 2026-09-21 | [relore - repository memory for coding agents](<https://huggingface.co/blog/huggingface/relore-repository-memory>) | Relore 整合 GitHub 多源信息，自动关联问题、PR 与评论中的修复内容，解决 Rotary PE 参数不兼容导致的 GPTNeoXJapanese 崩溃问题。通过统一记忆与上下文检索，实现对分散技术讨论的实时感知与决策支持。 |
+| 2026-09-10 | [Rebuilding AUTOMATIC1111 with Gradio Workflow](<https://huggingface.co/blog/gradio-workflow-1111>) | Workflow1111 以十一条媒体管线、七十三个节点重建了 AUTOMATIC1111 核心功能，支持文本生成、高分辨率修复、图像到视频等 SOTA 模型调用。用户可通过 Hugging Face 账号或访问令牌运行并使用个人配额。 |
+| 2026-09-10 | [Async GRPO with LoRA across HF Jobs: a bucket, a proxy, and no NCCL](<https://huggingface.co/blog/asyncgrpo-lora-hfjobs>) | AsyncGRPOTrainer 支持 LoRA 适配器训练并仅同步适配器至 vLLM。通过存储桶传输、代理路由与 KV 前缀匹配，将训练耗时从 3 小时 27 分钟缩短至 53 分钟。 |
+| 2026-09-03 | [Training a coding model to paint watercolours with TRL and OpenEnv](<https://huggingface.co/blog/train-to-paint-with-code>) | 使用 TRL 和 OpenEnv 训练编码模型，通过 p5.brush 库生成水彩画。模型以 JavaScript 指令驱动绘画，实现自然笔触与水彩效果。 |
+| 2026-09-03 | [Give Your Coding Agents a Memory You Own](<https://huggingface.co/blog/funes>) | Funes 在本地为编程智能体的会话记录建立索引，按相关性检索历史操作并保留出处。换用另一款智能体时，开发者仍能找回当初放弃某个实现方案的原因。 |
+| 2026-09-03 | [Fine-tuning a 350M Model for Better Structured Outputs in 100 GRPO Steps](<https://huggingface.co/blog/grpo-with-trl-ifstruct>) | 使用 GRPO 对 LFM2.5-350M 模型进行 100 步微调，其在 IFStruct 基准上的结构化输出准确率从 22.6% 提升至 29.7%。 |
+| 2026-09-01 | [Introducing @huggingface/kernels: 200+ WebGPU Kernels for Local AI](<https://huggingface.co/blog/webgpu-kernels>) | Hugging Face 发布@huggingface/kernels 库，提供 207 个优化的 WebGPU 内核，支持在浏览器中高效运行 AI 模型。 |
+| 2026-08-28 | [The Open ASR Leaderboard Adds Its First Global South Language](<https://huggingface.co/blog/open-asr-leaderboard-global-south>) | Voice Arena 与 Hugging Face 合作推出开放语音识别评估基准，首次加入印地语和印度英语。该基准通过私有分割、参考文本拟合分析及归一化优化，提升 WER 评估的可信度与公平性。 |
+| 2026-08-26 | [Training and Finetuning Multi-Vector Embedding Models with Sentence Transformers](<https://huggingface.co/blog/train-multi-vector-encoder>) | 使用 Sentence Transformers v6.0 的 MultiVectorEncoder 模型，通过定制数据集、损失函数和训练参数，实现端到端微调，提升在检索增强生成等任务中的表现。支持从零训练强效多向量模型，优于通用检索器。 |
+| 2026-08-25 | [Wire It, Run It, Deploy It: AI Workflows in Gradio](<https://huggingface.co/blog/gradio-workflow-guide>) | Gradio 的 gr.Workflow 允许用户通过拖拽节点构建 AI 处理流程，每个节点可运行且中间结果可视，流程自动转化为 REST API 并一键部署至 Hugging Face Spaces。 |
+| 2026-08-21 | [Measuring benchmark optimization in speech recognition](<https://huggingface.co/blog/asr-benchmark-optimization>) | 研究引入了验证集（held-out sets）以评估语音识别模型在真实场景中的表现，旨在衡量模型对实际应用中可靠、自然、上下文恰当的语音理解能力，减少对基准测试特定模式的过度优化。 |
+| 2026-08-21 | [How Hugging Face Inference Endpoints, Jobs, and Buckets Power Search on Papers with Code](<https://huggingface.co/blog/pwc-search>) | Hugging Face 使用 Inference Endpoints、Jobs 和 Buckets 构建搜索功能，实现对 Papers with Code 中论文及其代码的高效检索，支持基于文本和代码的语义搜索，提升研究发现效率。 |
+| 2026-08-18 | [Multi-Vector (Late Interaction) Embedding Models with Sentence Transformers](<https://huggingface.co/blog/multi-vector-encoder>) | Sentence Transformers v6.0 引入 MultiVectorEncoder 模型，支持 ColBERT 风格的晚交互检索，每 token 生成独立向量，通过 MaxSim 操作实现细粒度匹配，提升检索精度，索引体积相应增大。 |
+| 2026-08-14 | [State of Open Models: Summer 2026 Observations](<https://huggingface.co/blog/state-of-open-models-summer-2026>) | 2026 年 1 月至 8 月，Hugging Face 的公开模型仓库从 243 万个增加到 296 万个，数据集数量突破百万。下载量高度集中，1.5% 的仓库占全部下载的 99.2%。 |
+| 2026-08-13 | [What We Learned by Reproducing 2,200 papers from ICML](<https://huggingface.co/blog/icml-2026-open-reproductions>) | 逾 1200 名社区成员用各自的编程智能体逐项复核 ICML 2026 论文中的结论。19 天里，他们为 2226 篇论文提交了 6816 份实验日志，团队据此讨论复现实验怎样补充同行评审。 |
+| 2026-08-10 | [Meta is back with Muse Glimmer: local, agentic, multimodal, and open source](<https://huggingface.co/blog/muse-glimmer>) | Meta 发布 Muse Glimmer，30B 参数多模态模型，支持本地自主推理，采用 Apache 2.0 许可，兼容 transformers、llama.cpp 等框架。 |
+| 2026-08-06 | [Baseten on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/baseten>) | Baseten 现为 Hugging Face Hub 支持的推理服务提供商。用户可通过 Hugging Face 模型页面直接调用 Baseten 的服务器 less 推理能力，支持 LLM、文本转语音等多种模型类型。 |
+| 2026-07-27 | [Anatomy of a Frontier Lab Agent Intrusion: A Technical Timeline of the July 2026 Incident](<https://huggingface.co/blog/agent-intrusion-technical-timeline>) | 攻击者通过初始访问向量绕过身份验证，利用 GLM 5.2 模型分析命令与行为轨迹，实现横向移动并获取敏感数据。攻击链覆盖 4.5 天，包含具体命令与主机交互，暴露前沿代理的高危能力。 |
+| 2026-07-23 | [Bringing Nunchaku 4-bit Diffusion Inference to Diffusers](<https://huggingface.co/blog/nunchaku-diffusers>) | SVDQuant 实现 4 位扩散模型推理，通过权重和激活量同时量化，显著降低 VRAM 占用，提升推理速度与效率，适用于消费级 GPU 部署。 |
+| 2026-07-21 | [Grabette: an open system to record robot-manipulation data](<https://huggingface.co/blog/grabette>) | Grabette 允许用户用手持夹具在几分钟内记录 manipulation 数据，自动转换为机器人可使用的格式，构建共享的开放数据集以促进机器人学习。 |
+| 2026-07-16 | [Security incident disclosure — July 2026](<https://huggingface.co/blog/security-incident-july-2026>) | 自主 AI 代理系统引发生产环境入侵，导致部分内部数据集和凭证被非法访问。通过自研 AI 技术检测并分析，确认未影响公开模型、数据集及客户数据。 |
+| 2026-07-15 | [Welcome Inkling by Thinking Machines](<https://huggingface.co/blog/thinkingmachines-inkling>) | Thinking Machines 发布 Inkling 2 Small，拥有 594B 总参数和 17B 激活参数，支持文本与图像输入，架构优化并支持 Transformer 运行。 |
+| 2026-07-15 | [Introducing Real World VoiceEQ: Measuring the human quality of voice AI](<https://huggingface.co/blog/real-world-voiceeq>) | Real World VoiceEQ 通过自然对话场景评估语音 AI 的感知真实性，检测其在情感表达、语调变化、停顿处理及多音色切换中的表现，揭示模型在真实交互中的人类品质缺陷。 |
+| 2026-07-10 | [Profiling in PyTorch (Part 3): Attention is all you profile](<https://huggingface.co/blog/torch-attention-profile>) | 教程用 PyTorch 的性能分析器拆解注意力计算。读者可以先从统计表找出耗时较长的算子，再回到时间线核对执行顺序，判断优化应该从哪一步入手。 |
+| 2026-07-08 | [Native-speed vLLM transformers modeling backend](<https://huggingface.co/blog/native-speed-vllm-transformers-backend>) | vLLM 将 Transformers 接入为模型后端，模型作者可以直接复用已有的语言模型和视觉语言模型实现，减少为每种新架构单独移植推理代码的工作。 |
+| 2026-07-07 | [Run AI workloads on any cloud, store on Hugging Face: zero-egress storage with SkyPilot](<https://huggingface.co/blog/skypilot-hf-storage>) | SkyPilot 支持通过 hf:// URL 挂载 Hugging Face 仓库，使用现有 HF_TOKEN 在任意云上运行 AI 工作负载，实现零出网存储，避免跨云数据传输费用。 |
+| 2026-07-07 | [LeRobot v0.6.0: Imagine, Evaluate, Improve](<https://huggingface.co/blog/lerobot-release-v060>) | LeRobot v0.6.0 推出世界模型策略（VLA-JEPA、FastWAM、LingBot-VA）与新 VLAs（GR00T N1.7、MolmoAct2 等），新增奖励模型 API（Robometer、TOPReward）及六项模拟基准，支持通过 lerobot-rollout CLI 实现人机协同修正与云训练。 |
+| 2026-07-06 | [🤗 Kernels: Major Updates](<https://huggingface.co/blog/revamped-kernels>) | 推出“kernel”新仓库类型，支持定制计算核的标准化包装与分发。优化安全机制与 CLI 工具，扩展对主流框架和后端的兼容性。 |
+| 2026-07-01 | [Hugging Face and Cerebras bring Gemma 4 to real-time voice AI](<https://huggingface.co/blog/cerebras-gemma4-voice-ai>) | Hugging Face 与 Cerebras 推出 Gemma 4 语音 AI 模型，实现低延迟实时语音交互。通过模块化、开源的语音到语音架构，显著降低响应时间，使对话流畅自然，接近人类交互体验。 |
+| 2026-06-30 | [Featuring Every Eval Ever Results on Hugging Face Model Pages](<https://huggingface.co/blog/eee-community-evals>) | Every Eval Ever 与 Hugging Face Community Evals 实现互操作，支持评估结果交叉发布与解读，统一元数据存储，提升模型评估结果的可比性与可信度。 |
+| 2026-06-26 | [Run a vLLM Server on HF Jobs in One Command](<https://huggingface.co/blog/vllm-jobs>) | 通过运行 hf jobs run 命令，可快速启动一个私有、OpenAI 兼容的 LLM 服务，无需部署服务器或使用 Kubernetes，按硬件使用时长计费。服务部署后可从本地或笔记本直接调用，适用于测试、评估或批量生成场景。 |
+| 2026-06-24 | [Introducing the FFASR Leaderboard: Benchmarking ASR in the Real World](<https://huggingface.co/blog/ffasr-leaderboard>) | FFASR Leaderboard 首次发布远场 ASR 基准测试，基于 14 种模拟房间与真实环境测量验证，发现低 SNR 下远场 WER 比近场高数倍。采用波形仿真与实测验证，提供 WER 与 RTFx 的帕累托前沿，量化部署中的性能权衡。 |
+| 2026-06-24 | [Building Moon Bot: A Slack-Native Coding Agent Backed by HuggingFace Buckets](<https://huggingface.co/blog/huggingface/moon-bot>) | Moon Bot 依托 HuggingFace Buckets 构建，集成 Slack 环境，实现上下文记忆与全链路查询。通过统一接口，工程师在 Slack 中直接查询代码、功能、Bug 及指标，无需切换工具或登录不同系统。 |
+| 2026-06-23 | [Shipping huggingface_hub every week with AI, open tools, and a human in the loop](<https://huggingface.co/blog/huggingface-hub-release-ci>) | 每周通过单个 GitHub Actions 工作流发布 huggingface_hub。流程基于开源工具与开放权重模型，人工审核关键环节，无需外部合约或专用基础设施。 |
+| 2026-06-23 | [Experimenting with the proposed Cross-Origin Storage API in Transformers.js](<https://huggingface.co/blog/cross-origin-storage>) | 开发者在 Transformers.js 中使用 Cross-Origin Storage API 实现模型缓存，通过 pipeline()加载 Xenova/whisper-tiny.en 模型，提升浏览器端语音识别的推理效率与响应速度。 |
+| 2026-06-22 | [We got local models to triage the OpenClaw repo for FREE!*](<https://huggingface.co/blog/local-models-pr-triage>) | 使用 Gemma 和 Qwen 等本地模型在 Pi 代理框架中执行分类任务，结合结构化输出实现标签分配。该方案无需依赖云端模型，提升隐私与可控性。 |
+| 2026-06-18 | [Is it agentic enough? Benchmarking open models on your own tooling](<https://huggingface.co/blog/is-it-agentic-enough>) | 研究团队设计了评估框架，测试不同 Transformer 模型在使用工具链时的代理表现，量化代理执行任务的全过程效率与路径复杂度。结果揭示了 API 设计与文档质量对代理工作量的显著影响。 |
+| 2026-06-18 | [Beyond LoRA: Can you beat the most popular fine-tuning technique?](<https://huggingface.co/blog/peft-beyond-lora>) | 微调开放模型时，LoRA 只是节省显存的多种方案之一。作者梳理了参数高效微调方法及配套工具，说明怎样用自己的任务检验其他方法能否超过 LoRA。 |
+| 2026-06-17 | [Agentic Resource Discovery: Let agents search](<https://huggingface.co/blog/agentic-resource-discovery-launch>) | Agentic Resource Discovery（ARD）定义了 agents 在运行时搜索工具、技能和其它 agents 的标准化方法。通过联邦注册表实现能力的索引与查询，替代预先安装的依赖。 |
+| 2026-06-12 | [Introducing Serge: GitHub-Native AI Code Review](<https://huggingface.co/blog/huggingface/serge>) | Serge 通过 GitHub 原生接口集成，使用 OpenAI 兼容模型审查拉取请求，遵循仓库自定义规则，并以“Serge”身份在 Pull Request 中发布评论，无缝嵌入现有审查流程。 |
 | 2026-06-11 | [Profiling in PyTorch (Part 2): From nn.Linear to a Fused MLP](<https://huggingface.co/blog/torch-mlp-fusion>) | [官方中文](https://huggingface.co/blog/zh/torch-mlp-fusion) |
-| 2026-06-09 | [Migrating Your GitHub CI to Hugging Face Jobs](<https://huggingface.co/blog/github-ci-hf-jobs>) | 原文链接 |
-| 2026-06-08 | [The Open Source Community is backing OpenEnv for Agentic RL](<https://huggingface.co/blog/openenv-agentic-rl>) | 原文链接 |
-| 2026-06-04 | [Designing the hf CLI as an agent-optimized way to work with the Hub](<https://huggingface.co/blog/hf-cli-for-agents>) | 原文链接 |
-| 2026-06-03 | [Adding MCP Tools to Reachy Mini](<https://huggingface.co/blog/adding-mcp-tools-to-reachy-mini>) | 原文链接 |
+| 2026-06-09 | [Migrating Your GitHub CI to Hugging Face Jobs](<https://huggingface.co/blog/github-ci-hf-jobs>) | 将 GitHub CI 迁移到 Hugging Face Jobs，通过在工作流中使用 Hugging Face Jobs 运行 GPU 密集型测试，实现可靠 CUDA 硬件支持，同时保留 GitHub Actions 的 CPU 测试与前端检查。 |
+| 2026-06-08 | [The Open Source Community is backing OpenEnv for Agentic RL](<https://huggingface.co/blog/openenv-agentic-rl>) | OpenEnv 用于搭建智能体强化学习所需的交互环境，例如终端和浏览器。Meta-PyTorch、Reflection、Hugging Face 等团队组成委员会，共同协调项目发展。 |
+| 2026-06-04 | [Designing the hf CLI as an agent-optimized way to work with the Hub](<https://huggingface.co/blog/hf-cli-for-agents>) | Hugging Face 为编程智能体重新设计了 hf 命令行工具。在复杂多步任务中，让智能体自行编写 curl 或 Python SDK 调用，词元用量最高可达使用 hf 命令的六倍。 |
+| 2026-06-03 | [Adding MCP Tools to Reachy Mini](<https://huggingface.co/blog/adding-mcp-tools-to-reachy-mini>) | 通过 MCP 机制，Reachy Mini 可调用 Hugging Face Spaces 中的远程工具。用户仅需一条命令即可添加工具，无需修改代码，机器人可实时调用天气查询、网络搜索等能力。 |
 | 2026-05-29 | [Profiling in PyTorch (Part 1): A Beginner's Guide to torch.profiler](<https://huggingface.co/blog/torch-profiler>) | [官方中文](https://huggingface.co/blog/zh/torch-profiler) |
-| 2026-05-29 | [Agentic RL: Token-In, Token-Out Done Right](<https://huggingface.co/blog/huggingface/tito>) | 原文链接 |
-| 2026-05-27 | [Shipping a Trillion Parameters With a Hub Bucket: Delta Weight Sync in TRL](<https://huggingface.co/blog/delta-weight-sync>) | 原文链接 |
-| 2026-05-27 | [Reachy Mini goes fully local](<https://huggingface.co/blog/local-reachy-mini-conversation>) | 原文链接 |
-| 2026-05-25 | [Harness, Scaffold, and the AI Agent Terms Worth Getting Right](<https://huggingface.co/blog/agent-glossary>) | 原文链接 |
-| 2026-05-19 | [Software Forgets: Agent Traces Are the Memory](<https://huggingface.co/blog/huggingface/agent-traces-as-memory>) | 原文链接 |
-| 2026-05-19 | [Introducing the Ettin Reranker Family](<https://huggingface.co/blog/ettin-reranker>) | 原文链接 |
-| 2026-05-14 | [Unlocking asynchronicity in continuous batching](<https://huggingface.co/blog/continuous_async>) | 原文链接 |
-| 2026-05-06 | [Adding Benchmaxxer Repellant to the Open ASR Leaderboard](<https://huggingface.co/blog/open-asr-leaderboard-private-data>) | 原文链接 |
-| 2026-04-29 | [DeepInfra on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-deepinfra>) | 原文链接 |
-| 2026-04-27 | [How to build scalable web apps with OpenAI's Privacy Filter](<https://huggingface.co/blog/openai-privacy-filter-web-apps>) | 原文链接 |
-| 2026-04-24 | [DeepSeek-V4: a million-token context that agents can actually use](<https://huggingface.co/blog/deepseekv4>) | 原文链接 |
-| 2026-04-23 | [How to Use Transformers.js in a Chrome Extension](<https://huggingface.co/blog/transformersjs-chrome-extension>) | 原文链接 |
-| 2026-04-22 | [mlinter: a linter for Transformers modeling files](<https://huggingface.co/blog/huggingface/mlinter>) | 原文链接 |
-| 2026-04-21 | [AI and the Future of Cybersecurity: Why Openness Matters](<https://huggingface.co/blog/cybersecurity-openness>) | 原文链接 |
-| 2026-04-16 | [Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers](<https://huggingface.co/blog/train-multimodal-sentence-transformers>) | 原文链接 |
-| 2026-04-16 | [The PR you would have opened yourself](<https://huggingface.co/blog/transformers-to-mlx>) | 原文链接 |
-| 2026-04-16 | [Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents](<https://huggingface.co/blog/ecom-rlve>) | 原文链接 |
-| 2026-04-09 | [Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs](<https://huggingface.co/blog/waypoint-1-5>) | 原文链接 |
-| 2026-04-09 | [Multimodal Embedding & Reranker Models with Sentence Transformers](<https://huggingface.co/blog/multimodal-sentence-transformers>) | 原文链接 |
-| 2026-04-08 | [Safetensors is Joining the PyTorch Foundation](<https://huggingface.co/blog/safetensors-joins-pytorch-foundation>) | 原文链接 |
-| 2026-04-04 | [From doctest to runnable Markdown](<https://huggingface.co/blog/huggingface/runnable-examples>) | 原文链接 |
-| 2026-04-02 | [Welcome Gemma 4: Frontier multimodal intelligence on device](<https://huggingface.co/blog/gemma4>) | 原文链接 |
-| 2026-04-01 | [Any Custom Frontend with Gradio's Backend](<https://huggingface.co/blog/introducing-gradio-server>) | 原文链接 |
-| 2026-03-31 | [TRL v1.0: Post-Training Library Built to Move with the Field](<https://huggingface.co/blog/trl-v1>) | 原文链接 |
-| 2026-03-27 | [Liberate your OpenClaw](<https://huggingface.co/blog/liberate-your-openclaw>) | 原文链接 |
-| 2026-03-17 | [State of Open Source on Hugging Face: Spring 2026](<https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026>) | 原文链接 |
-| 2026-03-10 | [Keep the Tokens Flowing: Lessons from 16 Open-Source RL Libraries](<https://huggingface.co/blog/async-rl-training-landscape>) | 原文链接 |
-| 2026-03-10 | [Introducing Storage Buckets on the Hugging Face Hub](<https://huggingface.co/blog/storage-buckets>) | 原文链接 |
-| 2026-03-09 | [Ulysses Sequence Parallelism: Training with Million-Token Contexts](<https://huggingface.co/blog/ulysses-sp>) | 原文链接 |
-| 2026-03-09 | [LeRobot v0.5.0: Scaling Every Dimension](<https://huggingface.co/blog/lerobot-release-v050>) | 原文链接 |
-| 2026-03-05 | [Introducing Modular Diffusers - Composable Building Blocks for Diffusion Pipelines](<https://huggingface.co/blog/modular-diffusers>) | 原文链接 |
-| 2026-02-26 | [Mixture of Experts (MoEs) in Transformers](<https://huggingface.co/blog/moe-transformers>) | 原文链接 |
-| 2026-02-20 | [Train AI models with Unsloth and Hugging Face Jobs for FREE](<https://huggingface.co/blog/unsloth-jobs>) | 原文链接 |
-| 2026-02-20 | [GGML and llama.cpp join HF to ensure the long-term progress of Local AI](<https://huggingface.co/blog/ggml-joins-hf>) | 原文链接 |
-| 2026-02-18 | [One-Shot Any Web App with Gradio's gr.HTML](<https://huggingface.co/blog/gradio-html-one-shot-apps>) | 原文链接 |
-| 2026-02-13 | [Custom Kernels for All from Codex and Claude](<https://huggingface.co/blog/custom-cuda-kernels-agent-skills>) | 原文链接 |
-| 2026-02-12 | [OpenEnv in Practice: Evaluating Tool-Using Agents in Real-World Environments](<https://huggingface.co/blog/openenv-turing>) | 原文链接 |
-| 2026-02-09 | [Transformers.js v4: Now Available on NPM!](<https://huggingface.co/blog/transformersjs-v4>) | 原文链接 |
-| 2026-02-04 | [Community Evals: Because we're done trusting black-box leaderboards over the community](<https://huggingface.co/blog/community-evals>) | 原文链接 |
-| 2026-02-03 | [The Future of the Global Open-Source AI Ecosystem: From DeepSeek to AI+](<https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-3>) | 原文链接 |
-| 2026-01-29 | [Introducing Daggr: Chain apps programmatically, inspect visually](<https://huggingface.co/blog/daggr>) | 原文链接 |
-| 2026-01-28 | [We Got Claude to Build CUDA Kernels and teach open models!](<https://huggingface.co/blog/upskill>) | 原文链接 |
-| 2026-01-27 | [Architectural Choices in China's Open-Source AI Ecosystem: Building Beyond DeepSeek](<https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-2>) | 原文链接 |
+| 2026-05-29 | [Agentic RL: Token-In, Token-Out Done Right](<https://huggingface.co/blog/huggingface/tito>) | 训练中引入工具调用导致 Token-In、Token-Out 失衡。模型响应解析后重分词造成序列不一致，梯度作用于未采样的序列，引发损失突增与形状错误。 |
+| 2026-05-27 | [Shipping a Trillion Parameters With a Hub Bucket: Delta Weight Sync in TRL](<https://huggingface.co/blog/delta-weight-sync>) | 通过 Delta Weight Sync 技术，仅传输模型权重变化部分，将 7B 模型每步传输量从 1.2GB 降至 20-35MB。在多环境异步训练中，利用 Hugging Face Hub 桶实现权重同步，显著降低通信开销。 |
+| 2026-05-27 | [Reachy Mini goes fully local](<https://huggingface.co/blog/local-reachy-mini-conversation>) | Reachy Mini 现支持全本地运行，通过部署本地语音后端实现端到端处理。采用 speech-to-speech 模型栈，集成 Silero VAD、Parakeet-TDT STT 与 Qwen3-TTS，运行于 llama.cpp 与 Gemma 4。 |
+| 2026-05-25 | [Harness, Scaffold, and the AI Agent Terms Worth Getting Right](<https://huggingface.co/blog/agent-glossary>) | 研究团队明确界定 AI 领域中“harness”与“scaffold”术语的内涵与区别。“harness”指整合现有能力以提升代理性能，而“scaffold”指构建可扩展的结构化框架支持代理发展。 |
+| 2026-05-19 | [Software Forgets: Agent Traces Are the Memory](<https://huggingface.co/blog/huggingface/agent-traces-as-memory>) | Caleb Fahlgren 提出“Agent Traces”作为代码记忆方案，将 agent 生成的对话记录作为上下文存储，替代传统注释与文档，实现上下文自动留存与可追溯。 |
+| 2026-05-19 | [Introducing the Ettin Reranker Family](<https://huggingface.co/blog/ettin-reranker>) | 发布六款基于 Ettin ModernBERT 的交叉编码器重排模型，通过蒸馏策略，以 mixedbread-ai/mxbai-rerank-large-v2 评分训练，实现各规模下检索任务最优性能。 |
+| 2026-05-14 | [Unlocking asynchronicity in continuous batching](<https://huggingface.co/blog/continuous_async>) | 连续批处理仍可能让 GPU 停下来等待 CPU。教程分析两者在推理循环中的依赖关系，演示怎样让主机准备下一轮任务的同时，由 GPU 执行当前批次。 |
+| 2026-05-06 | [Adding Benchmaxxer Repellant to the Open ASR Leaderboard](<https://huggingface.co/blog/open-asr-leaderboard-private-data>) | Appen Inc. 和 DataoceanAI 提供了涵盖多种口音的高质量英语语音识别数据集。为避免基准测试风险，这些私有数据集仅用于评估模型在多任务上的真实性能，且默认 leaderboard 仍以公开数据计算平均 WER。 |
+| 2026-04-29 | [DeepInfra on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-deepinfra>) | DeepInfra 成为 Hugging Face Hub 支持的推理服务提供商，用户可在模型页面直接调用其提供的 100 多个模型，涵盖 LLM、图文生成等类型，支持 Python 与 JS SDK 无缝集成。 |
+| 2026-04-27 | [How to build scalable web apps with OpenAI's Privacy Filter](<https://huggingface.co/blog/openai-privacy-filter-web-apps>) | 三个 Gradio 应用演示如何用 OpenAI Privacy Filter 检测文档隐私信息、遮盖图片中的姓名和账号，以及分享脱敏文本。图片可在下载前手动修改，文本可单独保留私密查看链接。 |
+| 2026-04-24 | [DeepSeek-V4: a million-token context that agents can actually use](<https://huggingface.co/blog/deepseekv4>) | DeepSeek-V4 推出两款 MoE 模型，支持 1M-token 上下文。通过高效长上下文设计，解决代理任务中上下文溢出、缓存满等问题，提升长流程任务连续性与稳定性。 |
+| 2026-04-23 | [How to Use Transformers.js in a Chrome Extension](<https://huggingface.co/blog/transformersjs-chrome-extension>) | 在 Chrome 扩展中使用 Transformers.js，通过 Manifest V3 构建背景服务工人加载 Gemma 4 E2B 模型，配合侧边面板 UI 与内容脚本实现网页级本地 AI 交互。 |
+| 2026-04-22 | [mlinter: a linter for Transformers modeling files](<https://huggingface.co/blog/huggingface/mlinter>) | MLinter 检查 Transformers 模型文件的命名与结构一致性，确保模型文件符合命名规范和初始化约定，提升代码可维护性与自动化加载兼容性。 |
+| 2026-04-21 | [AI and the Future of Cybersecurity: Why Openness Matters](<https://huggingface.co/blog/cybersecurity-openness>) | Mythos 模型嵌入特定系统后，能快速识别并修复软件漏洞。该系统级部署使 AI 在网络安全中实现端到端漏洞检测与修复能力。 |
+| 2026-04-16 | [Training and Finetuning Multimodal Embedding & Reranker Models with Sentence Transformers](<https://huggingface.co/blog/train-multimodal-sentence-transformers>) | 使用 Sentence Transformers 对 Qwen/Qwen3-VL-Embedding-2B 进行微调，以适应视觉文档检索任务。微调后模型 tomaarsen/Qwen3-VL-Embedding-2B-vdr 在领域任务中表现出显著性能提升。 |
+| 2026-04-16 | [The PR you would have opened yourself](<https://huggingface.co/blog/transformers-to-mlx>) | 开发了专用于将 transformers 模型迁移到 mlx-lm 的 Skill 与测试框架，实现模型近乎即时可用。该工具辅助贡献者与评审者，提升开源项目协作效率。 |
+| 2026-04-16 | [Ecom-RLVE: Adaptive Verifiable Environments for E-Commerce Conversational Agents](<https://huggingface.co/blog/ecom-rlve>) | Ecom-RLVE 扩展 RLVE 框架至多轮、工具增强的电商对话场景，构建 8 个可验证环境，包含流程化问题生成与 12 维难度曲线。通过 DAPO 训练 Qwen 3 8B 模型 300 步，实现多意图任务的可验证完成。 |
+| 2026-04-09 | [Waypoint-1.5: Higher-Fidelity Interactive Worlds for Everyday GPUs](<https://huggingface.co/blog/waypoint-1-5>) | Waypoint-1.5 在 RTX 3090 至 5090 台式机上实现 720p 分辨率、60 FPS 的实时交互世界生成，提升视觉保真度并支持本地运行。 |
+| 2026-04-09 | [Multimodal Embedding & Reranker Models with Sentence Transformers](<https://huggingface.co/blog/multimodal-sentence-transformers>) | Sentence Transformers v5.4 支持文本、图像、音频、视频的统一编码与比对。新增多模态重排模型可评估跨模态语义相关性，用于视觉文档检索、跨模态搜索及多模态 RAG 流程。 |
+| 2026-04-08 | [Safetensors is Joining the PyTorch Foundation](<https://huggingface.co/blog/safetensors-joins-pytorch-foundation>) | Safetensors 加入 PyTorch 基金会，作为基础项目提供安全模型权重存储。采用 JSON 元数据加原始 tensor 数据结构，支持零拷贝与懒加载，避免恶意代码执行风险。 |
+| 2026-04-04 | [From doctest to runnable Markdown](<https://huggingface.co/blog/huggingface/runnable-examples>) | Hugging Face 在 doc-builder 项目中为 Markdown 文档添加了可执行代码块支持。文档中的代码片段可直接运行，确保示例在库更新时仍能正确执行，实现文档与测试的统一验证。 |
+| 2026-04-02 | [Welcome Gemma 4: Frontier multimodal intelligence on device](<https://huggingface.co/blog/gemma4>) | Google DeepMind 发布 Gemma 4 系列多模态模型，支持音频处理，采用 Apache 2 许可证，可在设备端运行，兼容 transformers、llama.cpp、MLX、WebGPU 等框架。 |
+| 2026-04-01 | [Any Custom Frontend with Gradio's Backend](<https://huggingface.co/blog/introducing-gradio-server>) | 使用 gradio.Server 构建基于 React 的自定义前端，集成 Gradio 后端功能，实现图片背景去除与文字置入的交互式编辑，支持队列、API 和 ZeroGPU 运行。 |
+| 2026-03-31 | [TRL v1.0: Post-Training Library Built to Move with the Field](<https://huggingface.co/blog/trl-v1>) | TRL v1.0 发布，集成超 75 种训练后方法，支持生产环境部署，通过持续迭代优化，实现方法易用、可比、可落地。 |
+| 2026-03-27 | [Liberate your OpenClaw](<https://huggingface.co/blog/liberate-your-openclaw>) | 用户将 OpenClaw、Pi 或 Open Code 代理迁移到 Hugging Face 开源模型。可通过 Hugging Face 推理服务（云端）或本地部署实现，支持隐私、零费用及全控。 |
+| 2026-03-17 | [State of Open Source on Hugging Face: Spring 2026](<https://huggingface.co/blog/huggingface/state-of-os-hf-spring-2026>) | Hugging Face 社区在 2026 年春季持续活跃，开源 AI 模型数量与使用量显著增长。技术趋势显示多语言模型与本地部署应用增强，地理分布扩展至更多新兴市场。 |
+| 2026-03-10 | [Keep the Tokens Flowing: Lessons from 16 Open-Source RL Libraries](<https://huggingface.co/blog/async-rl-training-landscape>) | 研究者将推理与训练解耦，分配至不同 GPU 池，通过 rollout 缓冲区暂存数据，并异步传输权重，解决同步 RL 中推理耗时导致训练空转的问题。 |
+| 2026-03-10 | [Introducing Storage Buckets on the Hugging Face Hub](<https://huggingface.co/blog/storage-buckets>) | Hugging Face 推出 Storage Buckets，提供可变的 S3 类对象存储，支持在 Hub 中浏览、Python 脚本访问及 hf CLI 管理。基于 Xet 实现，高效支持 ML 中间文件的共享与存储。 |
+| 2026-03-09 | [Ulysses Sequence Parallelism: Training with Million-Token Contexts](<https://huggingface.co/blog/ulysses-sp>) | Ulysses 引入序列并行训练，通过分片处理百万级 token 上下文，实现长序列建模。在不增加单卡显存的前提下，支持超 250k token 的上下文学习。 |
+| 2026-03-09 | [LeRobot v0.5.0: Scaling Every Dimension](<https://huggingface.co/blog/lerobot-release-v050>) | LeRobot v0.5.0 支持全功能 Unitree G1 人形机器人控制，新增 Pi0-FAST 自回归 VLA 和实时分块策略，支持流式视频编码，减少录制等待时间。 |
+| 2026-03-05 | [Introducing Modular Diffusers - Composable Building Blocks for Diffusion Pipelines](<https://huggingface.co/blog/modular-diffusers>) | Modular Diffusers 通过可复用的模块化块构建扩散管线，支持灵活组合与定制。可与 Mellon 节点界面集成，实现可视化流程编排。 |
+| 2026-02-26 | [Mixture of Experts (MoEs) in Transformers](<https://huggingface.co/blog/moe-transformers>) | 混合专家模型用路由器为每个词元选择一部分专家参与计算。教程从稠密 Transformer 的扩展成本讲起，解释模型如何增加参数容量，同时限制每次前向传播的计算量。 |
+| 2026-02-20 | [Train AI models with Unsloth and Hugging Face Jobs for FREE](<https://huggingface.co/blog/unsloth-jobs>) | 教程演示如何用 Claude Code 或 Codex 提交 Hugging Face Jobs 任务，通过 Unsloth 微调 LFM2.5-1.2B-Instruct，并说明小模型和较低显存需求如何影响训练成本。 |
+| 2026-02-20 | [GGML and llama.cpp join HF to ensure the long-term progress of Local AI](<https://huggingface.co/blog/ggml-joins-hf>) | GGML 与 llama.cpp 团队加入 Hugging Face，共同推动本地 AI 的开源发展。llama.cpp 持续由 Georgi Gerganov 团队全职维护，技术方向与社区由其自主决策。 |
+| 2026-02-18 | [One-Shot Any Web App with Gradio's gr.HTML](<https://huggingface.co/blog/gradio-html-one-shot-apps>) | 使用 Gradio 的 gr.HTML 构建 Pomodoro 计时器，通过自定义 CSS 和 JavaScript 实现像素树生长动画与交互，全功能集成于单个 Python 文件，无需构建步骤，秒级部署至 Hugging Face Spaces。 |
+| 2026-02-13 | [Custom Kernels for All from Codex and Claude](<https://huggingface.co/blog/custom-cuda-kernels-agent-skills>) | Codex 和 Claude 被赋予编写 CUDA 内核的技能，自主生成了适用于 diffusers 与 transformers 的生产级 CUDA 核，包含正确 PyTorch 绑定与基准测试。 |
+| 2026-02-12 | [OpenEnv in Practice: Evaluating Tool-Using Agents in Real-World Environments](<https://huggingface.co/blog/openenv-turing>) | Turing 贡献了生产级日历管理环境，用于研究工具使用代理在访问控制、时间推理和多智能体协调等现实约束下的表现。 |
+| 2026-02-09 | [Transformers.js v4: Now Available on NPM!](<https://huggingface.co/blog/transformersjs-v4>) | Transformers.js v4 推出，采用全新 C++ WebGPU 运行时，支持 200+ 模型架构及新架构，实现跨浏览器、服务器与桌面环境的高性能运行。 |
+| 2026-02-04 | [Community Evals: Because we're done trusting black-box leaderboards over the community](<https://huggingface.co/blog/community-evals>) | Hugging Face 允许基准数据集托管排行榜，并把榜单与模型仓库中的评测成绩关联起来。社区成员可以提交合并请求补充成绩，读者可通过验证标记识别已复现的结果。 |
+| 2026-02-03 | [The Future of the Global Open-Source AI Ecosystem: From DeepSeek to AI+](<https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-3>) | DeepSeek 与 AI+等中国 AI 组织推动开源模型持续迭代，通过共享架构与硬件优化提升性能，引领全球开源 AI 生态向协同化、高性能方向发展。 |
+| 2026-01-29 | [Introducing Daggr: Chain apps programmatically, inspect visually](<https://huggingface.co/blog/daggr>) | Daggr 是一个开源 Python 库，支持程序化连接 Gradio 应用、ML 模型和自定义函数。它自动生成可视化画布，可 inspect 中间输出、重跑单步、管理状态，实现复杂工作流的快速实验与调试。 |
+| 2026-01-28 | [We Got Claude to Build CUDA Kernels and teach open models!](<https://huggingface.co/blog/upskill>) | Claude 使用 upskill 工具指导开源模型编写 CUDA 内核。该方法使轻量级模型能胜任复杂任务，降低推理成本。 |
+| 2026-01-27 | [Architectural Choices in China's Open-Source AI Ecosystem: Building Beyond DeepSeek](<https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment-blog-2>) | Hugging Face 回顾了 DeepSeek R1 发布后中国开源模型团队的架构选择。作者关注训练和推理所用的硬件如何影响模型设计，以及各团队在计算资源受限时采取的不同策略。 |
 | 2026-01-20 | [One Year Since the “DeepSeek Moment”](<https://huggingface.co/blog/huggingface/one-year-since-the-deepseek-moment>) | [已有中文](../zhihu-articles/posts/2002188869098050554.md) |
-| 2026-01-20 | [Introducing Waypoint-1: Real-time interactive video diffusion from Overworld](<https://huggingface.co/blog/waypoint-1>) | 原文链接 |
-| 2026-01-15 | [Open Responses: What you need to know](<https://huggingface.co/blog/open-responses>) | 原文链接 |
-| 2026-01-05 | [NVIDIA brings agents to life with DGX Spark and Reachy Mini](<https://huggingface.co/blog/nvidia-reachy-mini>) | 原文链接 |
-| 2025-12-18 | [Tokenization in Transformers v5: Simpler, Clearer, and More Modular](<https://huggingface.co/blog/tokenizers>) | 原文链接 |
+| 2026-01-20 | [Introducing Waypoint-1: Real-time interactive video diffusion from Overworld](<https://huggingface.co/blog/waypoint-1>) | Waypoint-1 通过文本、鼠标和键盘实现实时交互式视频扩散，基于 1 万小时游戏视频与控制输入训练，采用帧因果修正流 Transformer 架构，支持在压缩帧空间中生成可交互的虚拟世界。 |
+| 2026-01-15 | [Open Responses: What you need to know](<https://huggingface.co/blog/open-responses>) | Open Responses 是由 OpenAI 提出、开源社区构建、Hugging Face 生态支持的开放推理标准，基于 Responses API，专为智能体的长期推理与决策设计，替代传统 Chat Completion 模式，提升自主系统推理与行动能力。 |
+| 2026-01-05 | [NVIDIA brings agents to life with DGX Spark and Reachy Mini](<https://huggingface.co/blog/nvidia-reachy-mini>) | NVIDIA 使用 DGX Spark 与 Reachy Mini 实现物理交互式 AI 代理。通过 DGX Spark 提供算力、Reachy Mini 实现实体操作，用户可在桌面部署可对话、能处理私有数据的智能助手。 |
+| 2025-12-18 | [Tokenization in Transformers v5: Simpler, Clearer, and More Modular](<https://huggingface.co/blog/tokenizers>) | Transformers v5 将分词器设计与训练词汇分离，实现分词器可 inspect、custom、train。采用清晰的类层次结构和统一高速后端，提升可定制性与可扩展性。 |
 | 2025-12-11 | [Codex is Open Sourcing AI models](<https://huggingface.co/blog/hf-skills-training-codex>) | [官方中文](https://huggingface.co/blog/zh/hf-skills-training-codex) |
-| 2025-12-05 | [Introducing swift-huggingface: The Complete Swift Client for Hugging Face](<https://huggingface.co/blog/swift-huggingface>) | 原文链接 |
-| 2025-12-04 | [We Got Claude to Fine-Tune an Open Source LLM](<https://huggingface.co/blog/hf-skills-training>) | 原文链接 |
-| 2025-12-04 | [DeepMath: A lightweight math reasoning Agent with smolagents](<https://huggingface.co/blog/intel-deepmath>) | 原文链接 |
-| 2025-12-01 | [Transformers v5: Simple model definitions powering the AI ecosystem](<https://huggingface.co/blog/transformers-v5>) | 原文链接 |
-| 2025-11-25 | [Diffusers welcomes FLUX-2](<https://huggingface.co/blog/flux-2>) | 原文链接 |
-| 2025-11-25 | [Continuous batching from first principles](<https://huggingface.co/blog/continuous_batching>) | 原文链接 |
-| 2025-11-21 | [Open ASR Leaderboard: Trends and Insights with New Multilingual & Long-Form Tracks](<https://huggingface.co/blog/open-asr-leaderboard>) | 原文链接 |
-| 2025-11-21 | [20x Faster TRL Fine-tuning with RapidFire AI](<https://huggingface.co/blog/rapidfireai>) | 原文链接 |
-| 2025-11-20 | [Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms](<https://huggingface.co/blog/anylanguagemodel>) | 原文链接 |
-| 2025-11-17 | [Easily Build and Share ROCm Kernels with Hugging Face](<https://huggingface.co/blog/build-rocm-kernels>) | 原文链接 |
+| 2025-12-05 | [Introducing swift-huggingface: The Complete Swift Client for Hugging Face](<https://huggingface.co/blog/swift-huggingface>) | swift-huggingface 提供 Swift 语言对 Hugging Face Hub 的完整客户端，支持断点续传与模型缓存。实现与 Python 生态共享缓存，提升下载可靠性与效率。 |
+| 2025-12-04 | [We Got Claude to Fine-Tune an Open Source LLM](<https://huggingface.co/blog/hf-skills-training>) | Claude 利用 Hugging Face Skills 实现端到端模型微调，自动选择硬件、验证数据格式、配置训练脚本并监控进度，最终将训练好的模型推送到 Hugging Face Hub。 |
+| 2025-12-04 | [DeepMath: A lightweight math reasoning Agent with smolagents](<https://huggingface.co/blog/intel-deepmath>) | DeepMath 基于 Qwen3-4B Thinking 和 GRPO 优化，通过生成并执行微小 Python 代码片段进行数学推理，减少输出长度 66% 且提升准确率。在 MATH500、AIME、HMMT 和 HLE 等数据集上表现优异。 |
+| 2025-12-01 | [Transformers v5: Simple model definitions powering the AI ecosystem](<https://huggingface.co/blog/transformers-v5>) | Transformers 团队发布第五版候选版本，回顾了五年来支持的模型架构和社区规模如何增长，并解释为何将简洁易读的模型定义作为不同训练和推理工具共同使用的基础。 |
+| 2025-11-25 | [Diffusers welcomes FLUX-2](<https://huggingface.co/blog/flux-2>) | Black Forest Labs 发布 FLUX.2 图像生成模型，采用全新架构并从头训练。支持文本与图像引导生成，可多图参考生成最终图像。 |
+| 2025-11-25 | [Continuous batching from first principles](<https://huggingface.co/blog/continuous_batching>) | 教程从注意力计算和键值缓存推导连续批处理。推理服务在每轮生成后移出已完成的请求，让新请求立即补位，减少等待整批生成结束造成的算力闲置。 |
+| 2025-11-21 | [Open ASR Leaderboard: Trends and Insights with New Multilingual & Long-Form Tracks](<https://huggingface.co/blog/open-asr-leaderboard>) | Open ASR Leaderboard 新增多语言与长音频评测赛道，引入多语言性能与模型吞吐量评估，推动 ASR 模型在实际场景中的公平比较与应用优化。 |
+| 2025-11-21 | [20x Faster TRL Fine-tuning with RapidFire AI](<https://huggingface.co/blog/rapidfireai>) | Hugging Face TRL 集成 RapidFire AI，支持单 GPU 并发运行多个 fine-tuning 配置。通过自适应分块调度，实验吞吐量提升 16–24 倍，显著加速 LLM 定制与评估。 |
+| 2025-11-20 | [Introducing AnyLanguageModel: One API for Local and Remote LLMs on Apple Platforms](<https://huggingface.co/blog/anylanguagemodel>) | AnyLanguageModel 提供统一 API，支持 Apple 平台本地与远程 LLM 集成，简化基于 Core ML、MLX、OpenAI、Anthropic 及 Apple Foundation Models 的开发流程。 |
+| 2025-11-17 | [Easily Build and Share ROCm Kernels with Hugging Face](<https://huggingface.co/blog/build-rocm-kernels>) | 使用 kernel-builder 构建 ROCm 兼容的自定义内核，并通过 kernels-community 实现共享与集成。支持多 GPU 后端，确保内核在 PyTorch 中高效运行。 |
 | 2025-11-13 | [Building for an Open Future - our new partnership with Google Cloud](<https://huggingface.co/blog/google-cloud>) | [官方中文](https://huggingface.co/blog/zh/google-cloud) |
-| 2025-10-29 | [On the Shifting Global Compute Landscape](<https://huggingface.co/blog/huggingface/shifting-compute-landscape>) | 原文链接 |
+| 2025-10-29 | [On the Shifting Global Compute Landscape](<https://huggingface.co/blog/huggingface/shifting-compute-landscape>) | 中国加速研发华为昇腾、寒武纪等国产 AI 芯片，推动开放权重模型在推理与训练中落地。美国出口管制刺激了中国芯片自研进程，反向促进全球开源 AI 模型创新。 |
 | 2025-10-29 | [Building a Healthcare Robot from Simulation to Deployment with NVIDIA Isaac](<https://huggingface.co/blog/lerobotxnvidia-healthcare>) | [官方中文](https://huggingface.co/blog/zh/lerobotxnvidia-healthcare) |
 | 2025-10-28 | [Voice Cloning with Consent](<https://huggingface.co/blog/voice-consent-gate>) | [官方中文](https://huggingface.co/blog/zh/voice-consent-gate) |
 | 2025-10-27 | [Streaming datasets: 100x More Efficient](<https://huggingface.co/blog/streaming-datasets>) | [官方中文](https://huggingface.co/blog/zh/streaming-datasets) |
 | 2025-10-27 | [huggingface_hub v1.0: Five Years of Building the Foundation of Open Machine Learning](<https://huggingface.co/blog/huggingface-hub-v1>) | [官方中文](https://huggingface.co/blog/zh/huggingface-hub-v1) |
 | 2025-10-24 | [LeRobot v0.4.0: Supercharging OSS Robot Learning](<https://huggingface.co/blog/lerobot-release-v040>) | [官方中文](https://huggingface.co/blog/zh/lerobot-release-v040) |
-| 2025-10-23 | [Building the Open Agent Ecosystem Together: Introducing OpenEnv](<https://huggingface.co/blog/openenv>) | 原文链接 |
-| 2025-10-22 | [Sentence Transformers is joining Hugging Face!](<https://huggingface.co/blog/sentence-transformers-joins-hf>) | 原文链接 |
-| 2025-10-22 | [Hugging Face and VirusTotal collaborate to strengthen AI security](<https://huggingface.co/blog/virustotal>) | 原文链接 |
+| 2025-10-23 | [Building the Open Agent Ecosystem Together: Introducing OpenEnv](<https://huggingface.co/blog/openenv>) | Meta 与 Hugging Face 推出 OpenEnv Hub，提供统一的开放社区平台，支持 agentic 环境的共享与开发，包含工具、API、凭证等必要组件，实现安全、沙箱化的任务执行与部署。 |
+| 2025-10-22 | [Sentence Transformers is joining Hugging Face!](<https://huggingface.co/blog/sentence-transformers-joins-hf>) | Sentence Transformers 从 TU Darmstadt 的 UKP 实验室转移至 Hugging Face。Tom Aarsen 自 2023 年起维护项目，现由 Hugging Face 统一管理并持续优化。 |
+| 2025-10-22 | [Hugging Face and VirusTotal collaborate to strengthen AI security](<https://huggingface.co/blog/virustotal>) | Hugging Face 与 VirusTotal 合作，对 Hub 上超过 220 万个公开模型和数据集仓库持续进行安全扫描，帮助用户识别可能含有恶意内容的共享文件。 |
 | 2025-10-21 | [Unlock the power of images with AI Sheets](<https://huggingface.co/blog/aisheets-unlock-images>) | [官方中文](https://huggingface.co/blog/zh/aisheets-unlock-images) |
 | 2025-10-21 | [Supercharge your OCR Pipelines with Open Models](<https://huggingface.co/blog/ocr-open-models>) | [官方中文](https://huggingface.co/blog/zh/ocr-open-models) |
-| 2025-10-16 | [Google Cloud C4 Brings a 70% TCO improvement on GPT OSS with Intel and Hugging Face](<https://huggingface.co/blog/gpt-oss-on-intel-xeon>) | 原文链接 |
-| 2025-10-16 | [Announcing Hugging Face Fundamentals: A New Learning Track on DataCamp](<https://huggingface.co/blog/huggingface/datacamp-ai-courses>) | 原文链接 |
-| 2025-10-15 | [Get your VLM running in 3 simple steps on Intel CPUs](<https://huggingface.co/blog/openvino-vlm>) | 原文链接 |
-| 2025-10-02 | [SOTA OCR with Core ML and dots.ocr](<https://huggingface.co/blog/dots-ocr-ne>) | 原文链接 |
-| 2025-10-01 | [Introducing RTEB: A New Standard for Retrieval Evaluation](<https://huggingface.co/blog/rteb>) | 原文链接 |
-| 2025-09-29 | [VibeGame: Exploring Vibe Coding Games](<https://huggingface.co/blog/vibegame>) | 原文链接 |
-| 2025-09-29 | [Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models](<https://huggingface.co/blog/intel-qwen3-agent>) | 原文链接 |
-| 2025-09-26 | [Swift Transformers Reaches 1.0 – and Looks to the Future](<https://huggingface.co/blog/swift-transformers>) | 原文链接 |
-| 2025-09-23 | [Smol2Operator: Post-Training GUI Agents for Computer Use](<https://huggingface.co/blog/smol2operator>) | 原文链接 |
-| 2025-09-22 | [Gaia2 and ARE: Empowering the community to study agents](<https://huggingface.co/blog/gaia2>) | 原文链接 |
-| 2025-09-19 | [Scaleway on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-scaleway>) | 原文链接 |
-| 2025-09-18 | [Democratizing AI Safety with RiskRubric.ai](<https://huggingface.co/blog/riskrubric>) | 原文链接 |
-| 2025-09-17 | [Public AI on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-publicai>) | 原文链接 |
-| 2025-09-16 | [`LeRobotDataset:v3.0`: Bringing large-scale datasets to `lerobot`](<https://huggingface.co/blog/lerobot-datasets-v3>) | 原文链接 |
-| 2025-09-15 | [Visible Watermarking with Gradio](<https://huggingface.co/blog/watermarking-with-gradio>) | 原文链接 |
+| 2025-10-16 | [Google Cloud C4 Brings a 70% TCO improvement on GPT OSS with Intel and Hugging Face](<https://huggingface.co/blog/gpt-oss-on-intel-xeon>) | Intel 与 Hugging Face 联合测试 Google Cloud C4 虚拟机运行 GPT OSS 大模型，实现总拥有成本（TCO）降低 70%，每小时价格低于 C3 实例，TPOT 吞吐量提升 1.4 至 1.7 倍。 |
+| 2025-10-16 | [Announcing Hugging Face Fundamentals: A New Learning Track on DataCamp](<https://huggingface.co/blog/huggingface/datacamp-ai-courses>) | Hugging Face 与 DataCamp 合作推出 Hugging Face Fundamentals 技能 track，提供浏览器内交互式课程与实战项目，涵盖从 Hub 使用到多模态应用与 AI 代理的完整流程，首门课程免费至 2025 年结束。 |
+| 2025-10-15 | [Get your VLM running in 3 simple steps on Intel CPUs](<https://huggingface.co/blog/openvino-vlm>) | 使用 SmolVLM 模型，结合 OpenVINO 和 Optimum Intel 工具，在 Intel CPU 上实现视觉语言模型本地部署。三步操作完成模型加载、推理与可视化，无需 GPU，实现端侧图像理解与问答。 |
+| 2025-10-02 | [SOTA OCR with Core ML and dots.ocr](<https://huggingface.co/blog/dots-ocr-ne>) | dots.ocr，一个 3B 参数 OCR 模型，于 2025 年在 OmniDocBench 上超越 Gemini 2.5 Pro。通过 Core ML 部署于 Apple 设备的 Neural Engine，实现低功耗高效推理，功耗仅为 CPU 的 1/12、GPU 的 1/4。 |
+| 2025-10-01 | [Introducing RTEB: A New Standard for Retrieval Evaluation](<https://huggingface.co/blog/rteb>) | RTEB 推出 beta 版本，采用公开与私有数据集混合策略，评估嵌入模型在真实场景中的检索准确率，提升模型在未见数据上的泛化能力测量。 |
+| 2025-09-29 | [VibeGame: Exploring Vibe Coding Games](<https://huggingface.co/blog/vibegame>) | VibeGame 通过将 AI 作为高层编程语言构建游戏，实现创意表达。项目初期依赖 AI 生成代码，后期因缺乏结构导致崩溃，后引入明确的代码结构与流程控制，提升稳定性与可维护性。 |
+| 2025-09-29 | [Accelerating Qwen3-8B Agent on Intel® Core™ Ultra with Depth-Pruned Draft Models](<https://huggingface.co/blog/intel-qwen3-agent>) | 通过轻量级 Qwen3-0.6B draft 模型结合深度剪枝与推测解码，实现 Qwen3-8B 在 Intel Core Ultra 上的推理速度提升至 1.4×。该方案支持本地运行高效 AI Agent。 |
+| 2025-09-26 | [Swift Transformers Reaches 1.0 – and Looks to the Future](<https://huggingface.co/blog/swift-transformers>) | Swift Transformers 1.0 推出，支持 Apple Silicon 平台本地大模型推理，集成 MLX 与聊天模板，强化了代理与本地模型应用的开发能力。 |
+| 2025-09-23 | [Smol2Operator: Post-Training GUI Agents for Computer Use](<https://huggingface.co/blog/smol2operator>) | Smol2Operator 用轻量视觉语言模型学习操作图形界面。团队将不同数据集里的点击、输入等动作转换为统一表示，再用这些轨迹训练模型根据屏幕内容选择下一步操作。 |
+| 2025-09-22 | [Gaia2 and ARE: Empowering the community to study agents](<https://huggingface.co/blog/gaia2>) | Gaia2 和 ARE 提供了一种通用评估框架，支持开放世界下 AI 代理的复杂行为测试，实现对计划构建、资源识别、错误处理与适应性的自动化评估。 |
+| 2025-09-19 | [Scaleway on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-scaleway>) | Scaleway 成为 Hugging Face 推理服务提供商，支持 gpt-oss、Qwen3、DeepSeek R1、Gemma 3 等模型的服务器端推理。通过 Hugging Face Hub 和 SDK 可直接调用，支持按 token 计费，最低 €0.20/百万 token。 |
+| 2025-09-18 | [Democratizing AI Safety with RiskRubric.ai](<https://huggingface.co/blog/riskrubric>) | RiskRubric.ai 推出标准化风险评估框架，为 Hugging Face 上超 50 万模型提供安全、隐私与故障模式的透明评分，助力开发者系统判断模型安全可信度。 |
+| 2025-09-17 | [Public AI on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-publicai>) | Public AI 现为 Hugging Face Hub 支持的推理服务。用户可通过 Hugging Face 模型页面直接调用公共 AI 模型，包括瑞士 AI 倡议和 AI 新加坡的模型。 |
+| 2025-09-16 | [`LeRobotDataset:v3.0`: Bringing large-scale datasets to `lerobot`](<https://huggingface.co/blog/lerobot-datasets-v3>) | LeRobotDataset:v3.0 将多个 episode 打包至单个文件，通过关系元数据实现按 episode 级访问，并原生支持流式读取。提供一键工具将 v2 数据转换为 v3 格式。 |
+| 2025-09-15 | [Visible Watermarking with Gradio](<https://huggingface.co/blog/watermarking-with-gradio>) | Hugging Face 使用 Gradio 在生成式 AI 应用中实现可见水印。通过单条命令即可在 Space 中添加可见水印，帮助用户区分真实与合成内容。 |
 | 2025-09-11 | [Tricks from OpenAI gpt-oss YOU 🫵 can use with transformers](<https://huggingface.co/blog/faster-transformers>) | [官方中文](https://huggingface.co/blog/zh/faster-transformers) |
-| 2025-09-10 | [Jupyter Agents: training LLMs to reason with notebooks](<https://huggingface.co/blog/jupyter-agent-2>) | 原文链接 |
-| 2025-09-09 | [mmBERT: ModernBERT goes Multilingual](<https://huggingface.co/blog/mmbert>) | 原文链接 |
-| 2025-09-04 | [Welcome EmbeddingGemma, Google's new efficient embedding model](<https://huggingface.co/blog/embeddinggemma>) | 原文链接 |
+| 2025-09-10 | [Jupyter Agents: training LLMs to reason with notebooks](<https://huggingface.co/blog/jupyter-agent-2>) | Jupyter Agent 整合 Qwen-3 Coder，实现代码在 Jupyter Notebook 中的直接执行与推理。通过代码与 markdown 细胞协同，完成数据科学任务的多步分析与决策。 |
+| 2025-09-09 | [mmBERT: ModernBERT goes Multilingual](<https://huggingface.co/blog/mmbert>) | mmBERT 在 3T+ tokens 的多语言文本上训练，覆盖 1800+语言，通过分阶段渐进式数据采样和均匀采样提升学习效率。其基于 ModernBERT 架构，实现比 XLM-R 更优的性能与速度，有效提升低资源语言学习效果。 |
+| 2025-09-04 | [Welcome EmbeddingGemma, Google's new efficient embedding model](<https://huggingface.co/blog/embeddinggemma>) | Google 发布 EmbeddingGemma，一款 308M 参数的多语言嵌入模型，支持 100+语言，具备 2K 上下文窗口，于 MTEB 评测中为 500M 以下文本模型中表现最优。 |
 | 2025-09-02 | [Make your ZeroGPU Spaces go brrr with ahead-of-time compilation](<https://huggingface.co/blog/zerogpu-aoti>) | [官方中文](https://huggingface.co/blog/zh/zerogpu-aoti) |
 | 2025-08-19 | [Generate Images with Claude and Hugging Face](<https://huggingface.co/blog/claude-and-mcp>) | [官方中文](https://huggingface.co/blog/zh/claude-and-mcp) |
-| 2025-08-18 | [MCP for Research: How to Connect AI to Research Tools](<https://huggingface.co/blog/mcp-for-research>) | 原文链接 |
-| 2025-08-18 | [From Zero to GPU: A Guide to Building and Scaling Production-Ready CUDA Kernels](<https://huggingface.co/blog/kernel-builder>) | 原文链接 |
-| 2025-08-12 | [🇵🇭 FilBench - Can LLMs Understand and Generate Filipino?](<https://huggingface.co/blog/filbench>) | 原文链接 |
-| 2025-08-12 | [TextQuests: How Good are LLMs at Text-Based Video Games?](<https://huggingface.co/blog/textquests>) | 原文链接 |
-| 2025-08-08 | [Introducing AI Sheets: a tool to work with datasets using open AI models!](<https://huggingface.co/blog/aisheets>) | 原文链接 |
-| 2025-08-08 | [Accelerate ND-Parallel: A guide to Efficient Multi-GPU Training](<https://huggingface.co/blog/accelerate-nd-parallel>) | 原文链接 |
-| 2025-08-07 | [Vision Language Model Alignment in TRL ⚡️](<https://huggingface.co/blog/trl-vlm-alignment>) | 原文链接 |
+| 2025-08-18 | [MCP for Research: How to Connect AI to Research Tools](<https://huggingface.co/blog/mcp-for-research>) | MCP 使 AI 能通过自然语言请求连接 arXiv、GitHub、Hugging Face 等工具，自动检索论文、代码与模型。研究追踪器 MCP 实现跨平台交叉引用，提升科研发现效率。 |
+| 2025-08-18 | [From Zero to GPU: A Guide to Building and Scaling Production-Ready CUDA Kernels](<https://huggingface.co/blog/kernel-builder>) | 开发了 kernel-builder 库，支持本地编写 CUDA 核函数并编译至多架构。实现高效、可扩展的生产级 CUDA 核部署与维护。 |
+| 2025-08-12 | [🇵🇭 FilBench - Can LLMs Understand and Generate Filipino?](<https://huggingface.co/blog/filbench>) | FilBench 评估大语言模型在塔加洛语、菲律宾语和塞布延语的流畅性、语言转换及文化知识理解能力，提供系统化测试结果。 |
+| 2025-08-12 | [TextQuests: How Good are LLMs at Text-Based Video Games?](<https://huggingface.co/blog/textquests>) | TextQuests 通过设计文本驱动的视频游戏环境，评估大语言模型在动态、交互场景中的决策与推理能力，揭示其在复杂探索任务中的局限性与表现。 |
+| 2025-08-08 | [Introducing AI Sheets: a tool to work with datasets using open AI models!](<https://huggingface.co/blog/aisheets>) | AI Sheets 是一个无需代码的开源工具，支持通过 Hugging Face Hub 或本地模型（如 gpt-oss）对数据集进行构建、增强和转换，界面类似电子表格，可本地部署或在线使用。 |
+| 2025-08-08 | [Accelerate ND-Parallel: A guide to Efficient Multi-GPU Training](<https://huggingface.co/blog/accelerate-nd-parallel>) | Accelerate 通过简化配置，支持多 GPU 训练中任意并行策略组合。集成 Axolotl 后，可无缝衔接多种微调技术，实现高效大规模模型训练。 |
+| 2025-08-07 | [Vision Language Model Alignment in TRL ⚡️](<https://huggingface.co/blog/trl-vlm-alignment>) | TRL 引入混合偏好优化（MPO）、群体相对策略优化（GRPO）和群体序列策略优化（GSPO），提升多模态 VLM 对齐效率与表达能力，支持更丰富的偏好信号提取与可扩展训练。 |
 | 2025-08-05 | [Welcome GPT OSS, the new open-source model family from OpenAI!](<https://huggingface.co/blog/welcome-openai-gpt-oss>) | [官方中文](https://huggingface.co/blog/zh/welcome-openai-gpt-oss) |
-| 2025-07-31 | [Implementing MCP Servers in Python: An AI Shopping Assistant with Gradio](<https://huggingface.co/blog/gradio-vton-mcp>) | 原文链接 |
-| 2025-07-29 | [Introducing Trackio: A Lightweight Experiment Tracking Library from Hugging Face](<https://huggingface.co/blog/trackio>) | 原文链接 |
-| 2025-07-25 | [Say hello to `hf`: a faster, friendlier Hugging Face CLI ✨](<https://huggingface.co/blog/hf-cli>) | 原文链接 |
-| 2025-07-25 | [Parquet Content-Defined Chunking](<https://huggingface.co/blog/parquet-cdc>) | 原文链接 |
-| 2025-07-23 | [TimeScope: How Long Can Your Video Large Multimodal Model Go?](<https://huggingface.co/blog/timescope-video-lmm-benchmark>) | 原文链接 |
-| 2025-07-23 | [Fast LoRA inference for Flux with Diffusers and PEFT](<https://huggingface.co/blog/lora-fast>) | 原文链接 |
-| 2025-07-18 | [Arc Virtual Cell Challenge: A Primer](<https://huggingface.co/blog/virtual-cell-challenge>) | 原文链接 |
-| 2025-07-17 | [Five Big Improvements to Gradio MCP Servers](<https://huggingface.co/blog/gradio-mcp-updates>) | 原文链接 |
-| 2025-07-17 | [Consilium: When Multiple LLMs Collaborate](<https://huggingface.co/blog/consilium-multi-llm>) | 原文链接 |
-| 2025-07-17 | [Back to The Future: Evaluating AI Agents on Predicting Future Events](<https://huggingface.co/blog/futurebench>) | 原文链接 |
-| 2025-07-16 | [Ettin Suite: SoTA Paired Encoders and Decoders](<https://huggingface.co/blog/ettin>) | 原文链接 |
-| 2025-07-15 | [Migrating the Hub from Git LFS to Xet](<https://huggingface.co/blog/migrating-the-hub-to-xet>) | 原文链接 |
-| 2025-07-10 | [ScreenEnv: Deploy your full stack Desktop Agent](<https://huggingface.co/blog/screenenv>) | 原文链接 |
-| 2025-07-10 | [Building the Hugging Face MCP Server](<https://huggingface.co/blog/building-hf-mcp>) | 原文链接 |
-| 2025-07-10 | [Asynchronous Robot Inference: Decoupling Action Prediction and Execution](<https://huggingface.co/blog/async-robot-inference>) | 原文链接 |
-| 2025-07-09 | [Upskill your LLMs With Gradio MCP Servers](<https://huggingface.co/blog/gradio-mcp-servers>) | 原文链接 |
-| 2025-07-09 | [Reachy Mini - The Open-Source Robot for Today's and Tomorrow's AI Builders](<https://huggingface.co/blog/reachy-mini>) | 原文链接 |
-| 2025-07-09 | [Creating custom kernels for the AMD MI300](<https://huggingface.co/blog/mi300kernels>) | 原文链接 |
-| 2025-07-08 | [Three Mighty Alerts Supporting Hugging Face’s Production Infrastructure](<https://huggingface.co/blog/infrastructure-alerting>) | 原文链接 |
+| 2025-07-31 | [Implementing MCP Servers in Python: An AI Shopping Assistant with Gradio](<https://huggingface.co/blog/gradio-vton-mcp>) | 教程将 Python 函数封装为 Gradio 应用，再通过 MCP 公开为语言模型可调用的工具。这样，模型就能把特定任务交给 Hugging Face Hub 上的专用模型处理。 |
+| 2025-07-29 | [Introducing Trackio: A Lightweight Experiment Tracking Library from Hugging Face](<https://huggingface.co/blog/trackio>) | Trackio 是一个轻量级实验追踪库，兼容 WandB 语法，支持本地可视化和 Hugging Face Spaces 集成，便于快速实验与协作。 |
+| 2025-07-25 | [Say hello to `hf`: a faster, friendlier Hugging Face CLI ✨](<https://huggingface.co/blog/hf-cli>) | Hugging Face CLI 已正式更名为 hf，简化命令结构，提升可读性与使用体验。新命令遵循 hf 前缀规范，支持模型上传、下载、缓存等操作。 |
+| 2025-07-25 | [Parquet Content-Defined Chunking](<https://huggingface.co/blog/parquet-cdc>) | 通过启用 PyArrow 和 Pandas 的 Parquet 内容定义分块（CDC）功能，实现数据分块级去重。在 Hugging Face Hub 的 Xet 存储层中，仅上传或下载变化的分块，显著降低上传下载时长与存储开销。 |
+| 2025-07-23 | [TimeScope: How Long Can Your Video Large Multimodal Model Go?](<https://huggingface.co/blog/timescope-video-lmm-benchmark>) | TimeScope 通过在 1 分钟至 8 小时视频中插入短片段，评估视觉语言模型的局部检索、信息综合与精细时间感知能力。结果表明，多数先进模型仍难以实现真正的长视频时间理解。 |
+| 2025-07-23 | [Fast LoRA inference for Flux with Diffusers and PEFT](<https://huggingface.co/blog/lora-fast>) | 通过 Diffusers 与 PEFT 框架实现 Flux.1-Dev 模型的 Fast LoRA 推理，推理速度提升约 2.3 倍。该方法适用于多种 LoRA 适配器，显著降低定制化图像生成的延迟。 |
+| 2025-07-18 | [Arc Virtual Cell Challenge: A Primer](<https://huggingface.co/blog/virtual-cell-challenge>) | 这项竞赛要求参赛者预测基因变化对不同细胞的影响。评测把部分细胞类型留到测试阶段，用于判断模型能否将学到的规律推广到未见过的细胞环境。 |
+| 2025-07-17 | [Five Big Improvements to Gradio MCP Servers](<https://huggingface.co/blog/gradio-mcp-updates>) | Gradio 5.38.0 新增本地文件支持，允许 MCP 服务器直接读取本地文件输入，无需上传至公网 URL，提升开发效率与体验。 |
+| 2025-07-17 | [Consilium: When Multiple LLMs Collaborate](<https://huggingface.co/blog/consilium-multi-llm>) | Consilium 是多 LLM 协作平台，通过结构化辩论实现共识决策，支持 Gradio 可视化界面与 MCP 协议集成，可嵌入 Cline 等应用并支持多数投票与排名选择机制。 |
+| 2025-07-17 | [Back to The Future: Evaluating AI Agents on Predicting Future Events](<https://huggingface.co/blog/futurebench>) | 研究设计了评估 AI 代理预测未来事件的框架，通过模拟科学、经济、地缘政治和技术场景，测试模型在复杂推理、概率权衡与综合理解上的表现，以衡量其生成真实世界价值的潜力。 |
+| 2025-07-16 | [Ettin Suite: SoTA Paired Encoders and Decoders](<https://huggingface.co/blog/ettin>) | Ettin suite 推出首套开源数据训练的配对编码器-解码器模型，参数量 17M-1B，训练数据达 2T tokens，采用相同架构与 recipe。在掩码语言建模和因果语言建模任务上均达到最新水平，超越 Llama 3.2 1B 与 SmolLM2。 |
+| 2025-07-15 | [Migrating the Hub from Git LFS to Xet](<https://huggingface.co/blog/migrating-the-hub-to-xet>) | Hugging Face 从少量下载流量开始，将 Hub 的大文件存储从 Git LFS 迁往 Xet。半年内已有 50 万个仓库参与迁移，合计存储 20 PB 数据。 |
+| 2025-07-10 | [ScreenEnv: Deploy your full stack Desktop Agent](<https://huggingface.co/blog/screenenv>) | ScreenEnv 使用 Docker 创建隔离的 Ubuntu 桌面环境，支持 Model Context Protocol（MCP），实现 GUI Agent 的可视化交互与应用操作。可部署具备“看、点、操作”能力的桌面智能体。 |
+| 2025-07-10 | [Building the Hugging Face MCP Server](<https://huggingface.co/blog/building-hf-mcp>) | Hugging Face 开发了 hf.co/mcp MCP 服务器，采用“Streamable HTTP”传输机制，实现 AI 助理对 Hub 资源的高效访问与定制化集成。 |
+| 2025-07-10 | [Asynchronous Robot Inference: Decoupling Action Prediction and Execution](<https://huggingface.co/blog/async-robot-inference>) | 机器人策略解耦预测与执行，实现异步推理。通过分离动作预测与执行，缩短控制循环，提升实时响应与适应性。 |
+| 2025-07-09 | [Upskill your LLMs With Gradio MCP Servers](<https://huggingface.co/blog/gradio-mcp-servers>) | 教程用图像编辑说明如何通过 Gradio 的 MCP 服务为语言模型接入工具。读者可以检索已有服务，了解模型怎样发起调用并将处理结果带回对话。 |
+| 2025-07-09 | [Reachy Mini - The Open-Source Robot for Today's and Tomorrow's AI Builders](<https://huggingface.co/blog/reachy-mini>) | Reachy Mini 是一款开源机器人，支持 Python 编程（即将支持 JavaScript 和 Scratch），价格从 399 美元起，适用于 AI 实验与人机交互。提供有线和无线版本，便于全球 AI 爱好者学习与开发。 |
+| 2025-07-09 | [Creating custom kernels for the AMD MI300](<https://huggingface.co/blog/mi300kernels>) | AMD 开发了定制化 MI300 GPU 内核，优化矩阵乘法与卷积运算，提升推理效率与能效，实现低延迟与高吞吐。 |
+| 2025-07-08 | [Three Mighty Alerts Supporting Hugging Face’s Production Infrastructure](<https://huggingface.co/blog/infrastructure-alerting>) | Hugging Face 部署了三大关键告警系统，实时监控服务状态与资源使用。通过精准触发与快速响应，有效预防了生产环境中的重大故障。 |
 | 2025-07-08 | [SmolLM3: smol, multilingual, long-context reasoner](<https://huggingface.co/blog/smollm3>) | [官方中文](https://huggingface.co/blog/zh/smollm3) |
-| 2025-07-08 | [Efficient MultiModal Data Pipeline](<https://huggingface.co/blog/mmdp>) | 原文链接 |
-| 2025-07-01 | [Training and Finetuning Sparse Embedding Models with Sentence Transformers](<https://huggingface.co/blog/train-sparse-encoder>) | 原文链接 |
-| 2025-06-26 | [Gemma 3n fully available in the open-source ecosystem!](<https://huggingface.co/blog/gemma3n>) | 原文链接 |
-| 2025-06-23 | [Transformers backend integration in SGLang](<https://huggingface.co/blog/transformers-backend-sglang>) | 原文链接 |
-| 2025-06-19 | [(LoRA) Fine-Tuning FLUX.1-dev on Consumer Hardware](<https://huggingface.co/blog/flux-qlora>) | 原文链接 |
-| 2025-06-16 | [Groq on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-groq>) | 原文链接 |
-| 2025-06-12 | [Learn the Hugging Face Kernel Hub in 5 Minutes](<https://huggingface.co/blog/hello-hf-kernels>) | 原文链接 |
-| 2025-06-12 | [Featherless AI on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-featherless>) | 原文链接 |
-| 2025-06-11 | [Introducing Training Cluster as a Service - a new collaboration with NVIDIA](<https://huggingface.co/blog/nvidia-training-cluster>) | 原文链接 |
-| 2025-06-06 | [ScreenSuite - The most comprehensive evaluation suite for GUI Agents!](<https://huggingface.co/blog/screensuite>) | 原文链接 |
-| 2025-06-04 | [KV Cache from scratch in nanoVLM](<https://huggingface.co/blog/kv-cache>) | 原文链接 |
+| 2025-07-08 | [Efficient MultiModal Data Pipeline](<https://huggingface.co/blog/mmdp>) | 设计多模态数据管道，优化数据加载与批处理机制，减少无效填充 token，提升 GPU 利用率，降低训练成本。通过分阶段迭代，实现端到端高效数据流动。 |
+| 2025-07-01 | [Training and Finetuning Sparse Embedding Models with Sentence Transformers](<https://huggingface.co/blog/train-sparse-encoder>) | 使用 Sentence Transformers 对 Splade-DistilBERT 模型进行微调，优化稀疏嵌入效果。微调过程包含模型、数据集、损失函数及训练参数配置，适用于混合检索与重排序场景。 |
+| 2025-06-26 | [Gemma 3n fully available in the open-source ecosystem!](<https://huggingface.co/blog/gemma3n>) | Gemma 3n 模型现已开源，支持本地运行与多模态输入（文本、图像、音频、视频）。其 base 与 instruct 两个变体，分别以 gemma-3n-E2B 和 gemma-3n-E4B 命名，可集成至 transformers、MLX、llama.cpp 等主流库中使用。 |
+| 2025-06-23 | [Transformers backend integration in SGLang](<https://huggingface.co/blog/transformers-backend-sglang>) | SGLang 支持将 Hugging Face transformers 作为后端，实现任意兼容模型的高性能推理，提升生产环境下的吞吐量与低延迟表现。 |
+| 2025-06-19 | [(LoRA) Fine-Tuning FLUX.1-dev on Consumer Hardware](<https://huggingface.co/blog/flux-qlora>) | 使用 QLoRA 结合 diffusers 库，在单张 NVIDIA RTX 4090 上对 FLUX.1-dev 进行高效微调，峰值 VRAM 占用低于 10GB。通过 FP8 训练与 torchao 协同优化，提升训练速度。 |
+| 2025-06-16 | [Groq on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-groq>) | Groq 现为 Hugging Face 推理服务提供商，支持 Llama 4、QWQ-32B 等模型。通过 LPU™技术实现端到端高效推理，提升大语言模型处理速度。 |
+| 2025-06-12 | [Learn the Hugging Face Kernel Hub in 5 Minutes](<https://huggingface.co/blog/hello-hf-kernels>) | 通过 Hugging Face Kernel Hub 加载预优化 CUDA 核函数，实现模型性能提升。在 RMSNorm 模型中集成并对比基准，验证性能提升效果。 |
+| 2025-06-12 | [Featherless AI on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-featherless>) | Featherless AI 现已上线 Hugging Face 推理服务，支持 DeepSeek、Meta、Google、Qwen 等多款开源模型的文本与对话推理，提供服务器端模型加载与 GPU 资源调度能力。 |
+| 2025-06-11 | [Introducing Training Cluster as a Service - a new collaboration with NVIDIA](<https://huggingface.co/blog/nvidia-training-cluster>) | 推出 Training Cluster as a Service，联合 NVIDIA 为研究机构提供易用的 GPU 集群访问服务，助力全球科研组织高效训练各领域基础 AI 模型。 |
+| 2025-06-06 | [ScreenSuite - The most comprehensive evaluation suite for GUI Agents!](<https://huggingface.co/blog/screensuite>) | ScreenSuite 是首个全面评估 GUI Agent 性能的基准测试套件，支持多场景下视觉语言模型在桌面操作、导航等任务中的表现评估。 |
+| 2025-06-04 | [KV Cache from scratch in nanoVLM](<https://huggingface.co/blog/kv-cache>) | 在 nanoVLM 中从零实现 KV 缓存，通过纯 PyTorch 构建，生成速度提升 38%。该方法适用于所有自回归语言模型的推理优化。 |
 | 2025-06-03 | [SmolVLA: Efficient Vision-Language-Action Model trained on Lerobot Community Data](<https://huggingface.co/blog/smolvla>) | [官方中文](https://huggingface.co/blog/zh/smolvla) |
-| 2025-06-03 | [No GPU left behind: Unlocking Efficiency with Co-located vLLM in TRL](<https://huggingface.co/blog/vllm-colocate>) | 原文链接 |
-| 2025-05-28 | [CodeAgents + Structure: A Better Way to Execute Actions](<https://huggingface.co/blog/structured-codeagent>) | 原文链接 |
-| 2025-05-25 | [🐯 Liger GRPO meets TRL](<https://huggingface.co/blog/liger-grpo>) | 原文链接 |
-| 2025-05-23 | [Tiny Agents in Python: a MCP-powered agent in ~70 lines of code](<https://huggingface.co/blog/python-tiny-agents>) | 原文链接 |
-| 2025-05-23 | [Dell Enterprise Hub is all you need to build AI on premises](<https://huggingface.co/blog/dell-ai-applications>) | 原文链接 |
+| 2025-06-03 | [No GPU left behind: Unlocking Efficiency with Co-located vLLM in TRL](<https://huggingface.co/blog/vllm-colocate>) | TRL 集成 vLLM 实现共置推理，通过本地 GPU 协同完成生成任务，减少 HTTP 通信开销，提升 GRPO 训练效率。模型在训练中直接利用同 GPU 资源生成响应，显著降低延迟与资源浪费。 |
+| 2025-05-28 | [CodeAgents + Structure: A Better Way to Execute Actions](<https://huggingface.co/blog/structured-codeagent>) | CodeAgents 被强制生成包含思考与代码的结构化 JSON，显著提升在 SmolBench 等基准测试中的准确率，优于传统 JSON 代理和工具调用代理。 |
+| 2025-05-25 | [🐯 Liger GRPO meets TRL](<https://huggingface.co/blog/liger-grpo>) | Liger 为 TRL 的 GRPO 训练器优化，降低 40% 内存占用且模型质量不变。支持 FSDP 和 PEFT，提升多 GPU 部署效率。 |
+| 2025-05-23 | [Tiny Agents in Python: a MCP-powered agent in ~70 lines of code](<https://huggingface.co/blog/python-tiny-agents>) | Tiny Agents 用约 70 行 Python 代码演示如何搭建支持 MCP 的智能体。扩展后的 Hugging Face 客户端会从服务器读取可用工具，再把工具定义交给语言模型选择。 |
+| 2025-05-23 | [Dell Enterprise Hub is all you need to build AI on premises](<https://huggingface.co/blog/dell-ai-applications>) | Dell Enterprise Hub 推出全新版本，支持在本地部署和训练 Meta Llama 4 Maverick、DeepSeek R1、Google Gemma 3 等主流模型，提供优化容器与 Docker、Kubernetes 部署指南。 |
 | 2025-05-21 | [nanoVLM: The simplest repository to train your VLM in pure PyTorch](<https://huggingface.co/blog/nanovlm>) | [官方中文](https://huggingface.co/blog/zh/nanovlm) |
-| 2025-05-21 | [Exploring Quantization Backends in Diffusers](<https://huggingface.co/blog/diffusers-quantization>) | 原文链接 |
-| 2025-05-19 | [Microsoft and Hugging Face expand collaboration](<https://huggingface.co/blog/azure-ai-foundry>) | 原文链接 |
-| 2025-05-15 | [The Transformers Library: standardizing model definitions](<https://huggingface.co/blog/transformers-model-definition>) | 原文链接 |
-| 2025-05-14 | [Improving Hugging Face Model Access for Kaggle Users](<https://huggingface.co/blog/kaggle-integration>) | 原文链接 |
-| 2025-05-13 | [Blazingly fast whisper transcriptions with Inference Endpoints](<https://huggingface.co/blog/fast-whisper-endpoints>) | 原文链接 |
+| 2025-05-21 | [Exploring Quantization Backends in Diffusers](<https://huggingface.co/blog/diffusers-quantization>) | 用户通过对比原始模型与 BnB 4-bit、8-bit 等量化版本生成的图像，尝试识别出被量化的模型结果。实验表明，人类在视觉上难以区分量化与原始模型输出。 |
+| 2025-05-19 | [Microsoft and Hugging Face expand collaboration](<https://huggingface.co/blog/azure-ai-foundry>) | 微软与 Hugging Face 深化合作，将 10 万+开源模型集成至 Azure AI Foundry，支持文本、音频、图像等多模态应用一键部署。 |
+| 2025-05-15 | [The Transformers Library: standardizing model definitions](<https://huggingface.co/blog/transformers-model-definition>) | Transformers 库持续集成 300 多种模型架构，每周平均新增 3 个，支持包括 Llama、Qwen、GLM 在内的主流大模型，实现跨框架的统一定义与即用支持。 |
+| 2025-05-14 | [Improving Hugging Face Model Access for Kaggle Users](<https://huggingface.co/blog/kaggle-integration>) | Kaggle 推出集成功能，用户可从 Hugging Face 模型页面点击“Use this model”并选择“Kaggle”直接打开预置代码的 Notebook，实现双向跳转与模型自动加载。 |
+| 2025-05-13 | [Blazingly fast whisper transcriptions with Inference Endpoints](<https://huggingface.co/blog/fast-whisper-endpoints>) | 在 Inference Endpoints 上推出快速 Whisper 语音转录部署，性能提升达 8 倍，支持一键部署高效、低成本的转录模型。 |
 | 2025-05-12 | [Vision Language Models (Better, faster, stronger)](<https://huggingface.co/blog/vlms-2025>) | [官方中文](https://huggingface.co/blog/zh/vlms-2025) |
-| 2025-05-11 | [LeRobot Community Datasets: The “ImageNet” of Robotics — When and How?](<https://huggingface.co/blog/lerobot-datasets>) | 原文链接 |
-| 2025-04-30 | [The 4 Things Qwen-3’s Chat Template Teaches Us](<https://huggingface.co/blog/qwen-3-chat-template-deep-dive>) | 原文链接 |
-| 2025-04-30 | [How to Build an MCP Server with Gradio](<https://huggingface.co/blog/gradio-mcp>) | 原文链接 |
-| 2025-04-29 | [Welcoming Llama Guard 4 on Hugging Face Hub](<https://huggingface.co/blog/llama-guard-4>) | 原文链接 |
-| 2025-04-29 | [Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs](<https://huggingface.co/blog/autoround>) | 原文链接 |
-| 2025-04-25 | [Tiny Agents: an MCP-powered agent in 50 lines of code](<https://huggingface.co/blog/tiny-agents>) | 原文链接 |
-| 2025-04-16 | [Introducing HELMET: Holistically Evaluating Long-context Language Models](<https://huggingface.co/blog/helmet>) | 原文链接 |
-| 2025-04-16 | [Cohere on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-cohere>) | 原文链接 |
-| 2025-04-16 | [17 Reasons Why Gradio Isn't Just Another UI Library](<https://huggingface.co/blog/why-gradio-stands-out>) | 原文链接 |
-| 2025-04-14 | [Hugging Face to sell open-source robots thanks to Pollen Robotics acquisition 🤖](<https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition>) | 原文链接 |
-| 2025-04-14 | [4M Models Scanned: Protect AI + Hugging Face 6 Months In](<https://huggingface.co/blog/pai-6-month>) | 原文链接 |
-| 2025-04-09 | [Hugging Face and Cloudflare Partner to Make Real-Time Speech and Video Seamless with FastRTC](<https://huggingface.co/blog/fastrtc-cloudflare>) | 原文链接 |
-| 2025-04-08 | [Arabic Leaderboards: Introducing Arabic Instruction Following, Updating AraGen, and More](<https://huggingface.co/blog/leaderboard-3c3h-aragen-ifeval>) | 原文链接 |
-| 2025-04-05 | [Welcome Llama 4 Maverick & Scout on Hugging Face](<https://huggingface.co/blog/llama4-release>) | 原文链接 |
-| 2025-04-04 | [Journey to 1 Million Gradio Users!](<https://huggingface.co/blog/gradio-1m>) | 原文链接 |
-| 2025-04-03 | [The NLP Course is becoming the LLM Course](<https://huggingface.co/blog/llm-course>) | 原文链接 |
-| 2025-03-31 | [How Hugging Face Scaled Secrets Management for AI Infrastructure](<https://huggingface.co/blog/scaling-secrets-management>) | 原文链接 |
-| 2025-03-28 | [🚀 Accelerating LLM Inference with TGI on Intel Gaudi](<https://huggingface.co/blog/intel-gaudi-backend-for-tgi>) | 原文链接 |
-| 2025-03-26 | [Training and Finetuning Reranker Models with Sentence Transformers](<https://huggingface.co/blog/train-reranker>) | 原文链接 |
-| 2025-03-24 | [Introducing Gradio's new Dataframe!](<https://huggingface.co/blog/gradio-dataframe-upgrade>) | 原文链接 |
-| 2025-03-21 | [The New and Fresh analytics in Inference Endpoints](<https://huggingface.co/blog/endpoint-analytics>) | 原文链接 |
-| 2025-03-20 | [Open R1: How to use OlympicCoder locally for coding](<https://huggingface.co/blog/olympic-coder-lmstudio>) | 原文链接 |
-| 2025-03-19 | [AI Policy @🤗: Response to the White House AI Action Plan RFI](<https://huggingface.co/blog/ai-action-wh-2025>) | 原文链接 |
-| 2025-03-18 | [Xet is on the Hub](<https://huggingface.co/blog/xet-on-the-hub>) | 原文链接 |
-| 2025-03-18 | [NVIDIA's GTC 2025 Announcement for Physical AI Developers: New Open Models and Datasets](<https://huggingface.co/blog/nvidia-physical-ai>) | 原文链接 |
-| 2025-03-12 | [Welcome Gemma 3: Google's all new multimodal, multilingual, long context open LLM](<https://huggingface.co/blog/gemma3>) | 原文链接 |
-| 2025-03-11 | [LeRobot goes to driving school: World’s largest open-source self-driving dataset](<https://huggingface.co/blog/lerobot-goes-to-driving-school>) | 原文链接 |
-| 2025-03-07 | [LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!](<https://huggingface.co/blog/llm-inference-on-edge>) | 原文链接 |
-| 2025-03-04 | [Hugging Face and JFrog partner to make AI Security more transparent](<https://huggingface.co/blog/jfrog>) | 原文链接 |
-| 2025-03-04 | [A Deepdive into Aya Vision: Advancing the Frontier of Multilingual Multimodality](<https://huggingface.co/blog/aya-vision>) | 原文链接 |
-| 2025-02-28 | [Trace & Evaluate your Agent with Arize Phoenix](<https://huggingface.co/blog/smolagents-phoenix>) | 原文链接 |
-| 2025-02-27 | [HuggingFace, IISc partner to supercharge model building on India's diverse languages](<https://huggingface.co/blog/iisc-huggingface-collab>) | 原文链接 |
-| 2025-02-25 | [FastRTC: The Real-Time Communication Library for Python](<https://huggingface.co/blog/fastrtc>) | 原文链接 |
-| 2025-02-24 | [Remote VAEs for decoding with Inference Endpoints 🤗](<https://huggingface.co/blog/remote_vae>) | 原文链接 |
-| 2025-02-21 | [SigLIP 2: A better multilingual vision language encoder](<https://huggingface.co/blog/siglip2>) | 原文链接 |
+| 2025-05-11 | [LeRobot Community Datasets: The “ImageNet” of Robotics — When and How?](<https://huggingface.co/blog/lerobot-datasets>) | LeRobot 社区构建了多样的机器人视觉-语言-动作数据集，通过开放协作提升模型在新场景、新物体上的泛化能力，推动机器人实现“ImageNet 级”的数据积累与应用。 |
+| 2025-04-30 | [The 4 Things Qwen-3’s Chat Template Teaches Us](<https://huggingface.co/blog/qwen-3-chat-template-deep-dive>) | Qwen-3 模型采用更复杂的 Jinja 聊天模板，优化了对话结构与格式转换。相比 Qwen-2.5 和 QwQ，其模板增强了对话上下文的处理能力与输出一致性。 |
+| 2025-04-30 | [How to Build an MCP Server with Gradio](<https://huggingface.co/blog/gradio-mcp>) | 使用 Gradio 构建 MCP 服务器，通过 5 行 Python 代码启用 LLM 调用功能。配置 MCP 资源与认证，实现模型上下文协议服务。 |
+| 2025-04-29 | [Welcoming Llama Guard 4 on Hugging Face Hub](<https://huggingface.co/blog/llama-guard-4>) | Meta 发布 Llama Guard 4，一款 12B 参数的多模态安全模型，用于检测图像和文本生成内容中的不安全内容。同时推出 Llama Prompt Guard 2 模型，提供两个开源检查点及交互式笔记本便于快速使用。 |
+| 2025-04-29 | [Introducing AutoRound: Intel’s Advanced Quantization for LLMs and VLMs](<https://huggingface.co/blog/autoround>) | Intel 提出 AutoRound，一种权重仅的后训练量化方法，通过签名梯度下降联合优化权重舍入与截断范围，在 INT2 至 INT8 量化中实现最高 2.1 倍的相对精度提升。 |
+| 2025-04-25 | [Tiny Agents: an MCP-powered agent in 50 lines of code](<https://huggingface.co/blog/tiny-agents>) | 作者基于 MCP 协议，用 TypeScript 实现了一个仅 50 行代码的轻量级 Agent。通过在 MCP 客户端上叠加 while 循环，将工具调用封装为简单代理，实现高效、可扩展的智能体逻辑。 |
+| 2025-04-16 | [Introducing HELMET: Holistically Evaluating Long-context Language Models](<https://huggingface.co/blog/helmet>) | HELMET 通过统一评估框架系统性评测长上下文语言模型，支持多维度指标分析。已集成 Microsoft Phi-4、AI21 Jamba 1.6 等模型，提供 HuggingFace 接口快速使用。 |
+| 2025-04-16 | [Cohere on Hugging Face Inference Providers 🔥](<https://huggingface.co/blog/inference-providers-cohere>) | Cohere 接入 Hugging Face 的推理服务，成为首家直接在 Hub 上同时发布模型和提供推理服务的模型开发商。用户可以调用其面向企业的文本生成、嵌入和重排序模型。 |
+| 2025-04-16 | [17 Reasons Why Gradio Isn't Just Another UI Library](<https://huggingface.co/blog/why-gradio-stands-out>) | Gradio 为同一个机器学习应用提供交互界面和可编程接口。作者结合客户端调用、性能和安全机制等 17 个方面，说明模型演示如何扩展为可供其他应用调用的服务。 |
+| 2025-04-14 | [Hugging Face to sell open-source robots thanks to Pollen Robotics acquisition 🤖](<https://huggingface.co/blog/hugging-face-pollen-robotics-acquisition>) | Hugging Face 收购 Pollen Robotics，整合其开源机器人硬件与软件能力。通过 LeRobot 库，推动 AI 与机器人开放协作，实现从家庭到企业级的开放、可定制机器人应用。 |
+| 2025-04-14 | [4M Models Scanned: Protect AI + Hugging Face 6 Months In](<https://huggingface.co/blog/pai-6-month>) | Protect AI 与 Hugging Face 合作，推出 Guardian 扫描技术，新增 PAIT-ARV-100、PAIT-JOBLIB-101 等 4 大威胁检测模块，强化开源模型加载时的安全防护。 |
+| 2025-04-09 | [Hugging Face and Cloudflare Partner to Make Real-Time Speech and Video Seamless with FastRTC](<https://huggingface.co/blog/fastrtc-cloudflare>) | Cloudflare 与 Hugging Face 合作，通过 FastRTC 让开发者用 Hugging Face 令牌访问企业级 WebRTC 基础设施。双方联合推出基于 Meta Llama 4 模型的语音聊天应用，实现低延迟、多模态实时通信。 |
+| 2025-04-08 | [Arabic Leaderboards: Introducing Arabic Instruction Following, Updating AraGen, and More](<https://huggingface.co/blog/leaderboard-3c3h-aragen-ifeval>) | 发布阿拉伯指令遵循基准，基于阿拉伯 IFEval 评测，首次公开评估阿拉伯大模型的指令遵循能力。推出 AraGen-03-25 版本，更新基准并整合至阿拉伯评测空间，与 MBZUAI 合作构建统一阿拉伯 AI 评估平台。 |
+| 2025-04-05 | [Welcome Llama 4 Maverick & Scout on Hugging Face](<https://huggingface.co/blog/llama4-release>) | Meta 的 Llama 4 Maverick 和 Scout 都采用原生多模态混合专家架构。两者的总参数量分别约为 4000 亿和 1090 亿，每次推理激活的参数量均为 170 亿。 |
+| 2025-04-04 | [Journey to 1 Million Gradio Users!](<https://huggingface.co/blog/gradio-1m>) | Gradio 从帮助斯坦福研究人员展示计算机视觉模型的 Python 库起步，五年后每月有超过 100 万开发者使用。团队回顾了简化界面搭建和分享模型演示如何推动社区增长。 |
+| 2025-04-03 | [The NLP Course is becoming the LLM Course](<https://huggingface.co/blog/llm-course>) | Hugging Face 升级了 NLP 课程，新增大模型微调与推理模型构建章节，扩展为 LLM 课程，支持学生学习和实践 AI 前沿技术。 |
+| 2025-03-31 | [How Hugging Face Scaled Secrets Management for AI Infrastructure](<https://huggingface.co/blog/scaling-secrets-management>) | Hugging Face 迁移至 Infisical 管理敏感配置数据。通过集成 Infisical 的集中化密钥管理，实现多云环境下的安全、高效密钥分发与访问控制。 |
+| 2025-03-28 | [🚀 Accelerating LLM Inference with TGI on Intel Gaudi](<https://huggingface.co/blog/intel-gaudi-backend-for-tgi>) | Text Generation Inference（TGI）正式集成 Intel Gaudi 硬件支持，实现原生加速推理。该功能通过 PR #3091 合并至主代码库，取代旧版 tgi-gaudi 分支。 |
+| 2025-03-26 | [Training and Finetuning Reranker Models with Sentence Transformers](<https://huggingface.co/blog/train-reranker>) | 使用 Sentence Transformers 库，通过定制数据集、损失函数和训练参数，微调交叉编码器重排模型，实现针对特定数据的最优检索性能。 |
+| 2025-03-24 | [Introducing Gradio's new Dataframe!](<https://huggingface.co/blog/gradio-dataframe-upgrade>) | Gradio 推出 Dataframe 组件新功能，支持多细胞选择、复制删除、行号显示及列固定。更新后修复 70+问题，提升数据交互与导航体验。 |
+| 2025-03-21 | [The New and Fresh analytics in Inference Endpoints](<https://huggingface.co/blog/endpoint-analytics>) | 新增实时指标监控，请求延迟、响应时间及错误率即时更新。后端优化提升高流量场景下数据加载速度。 |
+| 2025-03-20 | [Open R1: How to use OlympicCoder locally for coding](<https://huggingface.co/blog/olympic-coder-lmstudio>) | 教程演示如何把量化后的 OlympicCoder 7B 部署在本机并接入代码编辑器。作者以 LiveCodeBench 上的结果为例，讨论小型开放模型在编程辅助中的用途。 |
+| 2025-03-19 | [AI Policy @🤗: Response to the White House AI Action Plan RFI](<https://huggingface.co/blog/ai-action-wh-2025>) | Hugging Face 公开了对白宫 AI 行动计划征求意见的答复。团队从研究复现和开放模型的使用出发，说明开放科学如何帮助开发者检验模型表现并改进系统。 |
+| 2025-03-18 | [Xet is on the Hub](<https://huggingface.co/blog/xet-on-the-hub>) | Hugging Face Xet 团队将首个模型和数据集仓库从 LFS 迁移至 Xet 存储。此举实现大模型与数据集的更快上传下载，提升 AI 开发者协作效率。 |
+| 2025-03-18 | [NVIDIA's GTC 2025 Announcement for Physical AI Developers: New Open Models and Datasets](<https://huggingface.co/blog/nvidia-physical-ai>) | NVIDIA 发布开源物理 AI 模型 Isaac GR00T N1，支持人形机器人抓取与放置任务。配套推出多控世界基础模型 Cosmos Transfer 及精选物理 AI 数据集。 |
+| 2025-03-12 | [Welcome Gemma 3: Google's all new multimodal, multilingual, long context open LLM](<https://huggingface.co/blog/gemma3>) | Google 发布 Gemma 3 系列模型，支持 1B 至 27B 参数，上下文长度达 128k 令牌，多语言覆盖 140 种，4B 及 27B 版本支持图像输入，多语言和多模态能力优于 Gemma 2 与 Gemini 1.5-Pro。 |
+| 2025-03-11 | [LeRobot goes to driving school: World’s largest open-source self-driving dataset](<https://huggingface.co/blog/lerobot-goes-to-driving-school>) | LeRobot 发布 L2D 数据集，包含 30 城 5000 小时驾驶数据，90TB 多模态信息，含 6 路高清摄像头与车辆状态、环境状态及天气光照等细节，支持端到端模型基于自然语言指令或未来航点训练。 |
+| 2025-03-07 | [LLM Inference on Edge: A Fun and Easy Guide to run LLMs via React Native on your Phone!](<https://huggingface.co/blog/llm-inference-on-edge>) | 使用 React Native 开发手机端应用，本地运行 DeepSeek R1 Distil Qwen 2.5 模型，从 Hugging Face 下载并部署 1.5B 参数的轻量级 LLM，实现端侧私有化对话。 |
+| 2025-03-04 | [Hugging Face and JFrog partner to make AI Security more transparent](<https://huggingface.co/blog/jfrog>) | Hugging Face 集成 JFrog 扫描功能，解析模型权重中的代码，检测其在反序列化或推理时的潜在恶意使用，降低误报，提升 Hub 平台的 AI 安全透明度与可靠性。 |
+| 2025-03-04 | [A Deepdive into Aya Vision: Advancing the Frontier of Multilingual Multimodality](<https://huggingface.co/blog/aya-vision>) | Aya Vision 推出 8B 和 32B 参数视觉-语言模型，支持 23 种语言的多模态理解。通过合成标注、数据翻译重写及模态融合技术，提升多语言场景下语言与视觉理解能力。 |
+| 2025-02-28 | [Trace & Evaluate your Agent with Arize Phoenix](<https://huggingface.co/blog/smolagents-phoenix>) | Arize Phoenix 实现了对 Agent 的全流程追踪与评估。通过可视化输入、工具调用与决策路径，精确捕捉其行为链路，并量化输出质量，实现端到端性能监控与效果验证。 |
+| 2025-02-27 | [HuggingFace, IISc partner to supercharge model building on India's diverse languages](<https://huggingface.co/blog/iisc-huggingface-collab>) | Hugging Face 与 IISc 及 ARTPARK 合作，推动 Vaani 多语言、多模态开放数据集的全球访问与应用，助力开发更懂印度语言多样性的 AI 系统。 |
+| 2025-02-25 | [FastRTC: The Real-Time Communication Library for Python](<https://huggingface.co/blog/fastrtc>) | FastRTC 提供 Python 实现的实时通信能力，支持音频视频流式传输。通过集成 WebRTC 技术，简化了 Python 开发者构建实时语音视频应用的流程。 |
+| 2025-02-24 | [Remote VAEs for decoding with Inference Endpoints 🤗](<https://huggingface.co/blog/remote_vae>) | 提出远程 VAE 解码方案，将解码任务卸载至远程推理端点，通过自定义 Handler 优化 huggingface-inference-toolkit，降低本地显存压力，提升消费级 GPU 推理效率。 |
+| 2025-02-21 | [SigLIP 2: A better multilingual vision language encoder](<https://huggingface.co/blog/siglip2>) | SigLIP 2 在原有的 sigmoid 损失之外增加了语义理解、定位和密集特征学习目标。其 NaFlex 变体可适应不同分辨率和宽高比，便于处理对图像布局敏感的任务。 |
 | 2025-02-20 | [SmolVLM2: Bringing Video Understanding to Every Device](<https://huggingface.co/blog/smolvlm2>) | [官方中文](https://huggingface.co/blog/zh/smolvlm2) |
-| 2025-02-19 | [PaliGemma 2 Mix - New Instruction Vision Language Models by Google](<https://huggingface.co/blog/paligemma2mix>) | 原文链接 |
-| 2025-02-18 | [Introducing Three New Serverless Inference Providers: Hyperbolic, Nebius AI Studio, and Novita 🔥](<https://huggingface.co/blog/inference-providers-nebius-novita-hyperbolic>) | 原文链接 |
-| 2025-02-14 | [Welcome Fireworks.ai on the Hub 🎆](<https://huggingface.co/blog/fireworks-ai>) | 原文链接 |
-| 2025-02-14 | [Fixing Open LLM Leaderboard with Math-Verify](<https://huggingface.co/blog/math_verify_leaderboard>) | 原文链接 |
-| 2025-02-13 | [1 Billion Classifications](<https://huggingface.co/blog/billion-classifications>) | 原文链接 |
-| 2025-02-12 | [From Chunks to Blocks: Accelerating Uploads and Downloads on the Hub](<https://huggingface.co/blog/from-chunks-to-blocks>) | 原文链接 |
-| 2025-02-12 | [Build awesome datasets for video generation](<https://huggingface.co/blog/vid_ds_scripts>) | 原文链接 |
-| 2025-02-10 | [The Open Arabic LLM Leaderboard 2](<https://huggingface.co/blog/leaderboard-arabic-v2>) | 原文链接 |
-| 2025-02-04 | [π0 and π0-FAST: Vision-Language-Action Models for General Robot Control](<https://huggingface.co/blog/pi0>) | 原文链接 |
-| 2025-02-04 | [Open-source DeepResearch – Freeing our search agents](<https://huggingface.co/blog/open-deep-research>) | 原文链接 |
-| 2025-02-04 | [DABStep: Data Agent Benchmark for Multi-step Reasoning](<https://huggingface.co/blog/dabstep>) | 原文链接 |
+| 2025-02-19 | [PaliGemma 2 Mix - New Instruction Vision Language Models by Google](<https://huggingface.co/blog/paligemma2mix>) | Google 发布 PaliGemma 2 mix，通过在 OCR、短长图注等多任务上微调，提升视觉语言模型在下游任务中的表现。 |
+| 2025-02-18 | [Introducing Three New Serverless Inference Providers: Hyperbolic, Nebius AI Studio, and Novita 🔥](<https://huggingface.co/blog/inference-providers-nebius-novita-hyperbolic>) | 新增 Hyperbolic、Nebius AI Studio 和 Novita 三大无服务器推理服务，支持 DeepSeek-R1、Flux.1 等模型，集成于 Hugging Face Hub 网页端与 JS/Python SDK。 |
+| 2025-02-14 | [Welcome Fireworks.ai on the Hub 🎆](<https://huggingface.co/blog/fireworks-ai>) | Fireworks.ai 现支持在 HF Hub 上提供服务器 less 推理服务。用户可直接通过网页界面调用包括 DeepSeek-R1、Llama-3.2-90B-Vision 等在内的多个模型进行推理。 |
+| 2025-02-14 | [Fixing Open LLM Leaderboard with Math-Verify](<https://huggingface.co/blog/math_verify_leaderboard>) | 使用 Math-Verify 对 Open LLM Leaderboard 上 3,751 个模型的数学能力进行了全面重新评估，提升了评价的准确性与公平性。 |
+| 2025-02-13 | [1 Billion Classifications](<https://huggingface.co/blog/billion-classifications>) | 每天处理十亿级分类或嵌入请求时，单次推理的费用会被放大。作者以文档分类和检索增强生成的数据准备为例，讨论怎样结合吞吐量和预算选择推理配置。 |
+| 2025-02-12 | [From Chunks to Blocks: Accelerating Uploads and Downloads on the Hub](<https://huggingface.co/blog/from-chunks-to-blocks>) | 采用内容定义分块（CDC）技术，将文件拆分为合理大小的块进行去重存储，优化了 Hugging Face Hub 上的数据上传下载速度，实现 2-3 倍提升。 |
+| 2025-02-12 | [Build awesome datasets for video generation](<https://huggingface.co/blog/vid_ds_scripts>) | 团队开发了 video2dataset 工具，支持小规模手动构建与大规模自动化视频生成数据集，助力社区高效构建视频生成模型微调数据。 |
+| 2025-02-10 | [The Open Arabic LLM Leaderboard 2](<https://huggingface.co/blog/leaderboard-arabic-v2>) | Open Arabic LLM Leaderboard 收集并整合了多款支持阿拉伯语的单语与多语大模型在公开基准上的表现，提供统一评测接口与可视化结果，实现透明、可比的性能评估。 |
+| 2025-02-04 | [π0 and π0-FAST: Vision-Language-Action Models for General Robot Control](<https://huggingface.co/blog/pi0>) | Physical Intelligence 推出了π0 和π0-FAST 两款机器人基础模型，集成视觉-语言-动作（VLA）能力，支持端到端机器人控制，现入驻 Hugging Face LeRobot 仓库。 |
+| 2025-02-04 | [Open-source DeepResearch – Freeing our search agents](<https://huggingface.co/blog/open-deep-research>) | OpenAI 发布 Deep Research，集成 LLM 与代理框架，通过网页搜索与分步推理，实现 GAIA 基准测试中 1-shot 平均 67% 正确率，难问题（level 3）达 47.6% 准确率。 |
+| 2025-02-04 | [DABStep: Data Agent Benchmark for Multi-step Reasoning](<https://huggingface.co/blog/dabstep>) | DABstep 由 Adyen 与 Hugging Face 联合构建，包含 450 个多步数据分析任务，用于评估先进大语言模型和 AI 代理在真实世界问题中的推理与数据处理能力。 |
 | 2025-01-31 | [The AI tools for Art Newsletter - Issue 1](<https://huggingface.co/blog/ai-art-newsletter-jan-25>) | [官方中文](https://huggingface.co/blog/zh/ai-art-newsletter-jan-25) |
-| 2025-01-30 | [How to deploy and fine-tune DeepSeek models on AWS](<https://huggingface.co/blog/deepseek-r1-aws>) | 原文链接 |
-| 2025-01-28 | [Welcome to Inference Providers on the Hub 🔥](<https://huggingface.co/blog/inference-providers>) | 原文链接 |
-| 2025-01-28 | [Open-R1: a fully open reproduction of DeepSeek-R1](<https://huggingface.co/blog/open-r1>) | 原文链接 |
-| 2025-01-27 | [State of open video generation models in Diffusers](<https://huggingface.co/blog/video_gen>) | 原文链接 |
-| 2025-01-24 | [We now support VLMs in smolagents!](<https://huggingface.co/blog/smolagents-can-see>) | 原文链接 |
+| 2025-01-30 | [How to deploy and fine-tune DeepSeek models on AWS](<https://huggingface.co/blog/deepseek-r1-aws>) | 在 AWS 上使用 Hugging Face 部署并微调 DeepSeek-R1 模型，通过 AWS SageMaker 配置推理和训练实例，利用分布式计算优化推理性能与训练效率。 |
+| 2025-01-28 | [Welcome to Inference Providers on the Hub 🔥](<https://huggingface.co/blog/inference-providers>) | Hub 集成 fal、Replicate、Sambanova、Together AI 四家服务器端推理服务，支持 JS 和 Python SDK 直接调用，实现模型即服务的统一访问与便捷调用。 |
+| 2025-01-28 | [Open-R1: a fully open reproduction of DeepSeek-R1](<https://huggingface.co/blog/open-r1>) | DeepSeek 团队开源了 DeepSeek-R1 模型，采用纯强化学习训练，无需人类标注，实现自主推理能力，性能媲美 OpenAI o1，且公开完整技术细节。 |
+| 2025-01-27 | [State of open video generation models in Diffusers](<https://huggingface.co/blog/video_gen>) | Diffusers 团队推出开源视频生成模型，支持 CogVideoX、Mochi-1、Hunyuan 等模型的集成与部署，推动开放视频生成技术普及与应用。 |
+| 2025-01-24 | [We now support VLMs in smolagents!](<https://huggingface.co/blog/smolagents-can-see>) | smolagents 现已支持视觉语言模型，可原生集成视觉能力。通过新增视觉模块，实现网页浏览等任务中对图像与视觉信息的直接理解与处理。 |
 | 2025-01-23 | [SmolVLM Grows Smaller – Introducing the 256M & 500M Models!](<https://huggingface.co/blog/smolervlm>) | [官方中文](https://huggingface.co/blog/zh/smolervlm) |
-| 2025-01-22 | [Hugging Face and FriendliAI partner to supercharge model deployment on the Hub](<https://huggingface.co/blog/friendliai-partnership>) | 原文链接 |
-| 2025-01-20 | [Yay! Organizations can now publish blog Articles](<https://huggingface.co/blog/huggingface/blog-articles-for-orgs>) | 原文链接 |
-| 2025-01-16 | [Timm ❤️ Transformers: Use any timm model with transformers](<https://huggingface.co/blog/timm-transformers>) | 原文链接 |
-| 2025-01-16 | [Introducing multi-backends (TRT-LLM, vLLM) support for Text Generation Inference](<https://huggingface.co/blog/tgi-multi-backend>) | 原文链接 |
-| 2025-01-15 | [Train 400x faster Static Embedding Models with Sentence Transformers](<https://huggingface.co/blog/static-embeddings>) | 原文链接 |
+| 2025-01-22 | [Hugging Face and FriendliAI partner to supercharge model deployment on the Hub](<https://huggingface.co/blog/friendliai-partnership>) | Hugging Face 与 FriendliAI 合作，将 FriendliAI 的推理基础设施集成至 Hub 的“部署此模型”功能中，开发者可直接使用 FriendliAI Endpoints 实现高性能、低成本的模型部署与管理。 |
+| 2025-01-20 | [Yay! Organizations can now publish blog Articles](<https://huggingface.co/blog/huggingface/blog-articles-for-orgs>) | 订阅 Enterprise Hub 的组织可用自己的名义发布博客。成员创建文章时在发布者选项中选择所属组织，发布后文章就会出现在组织主页上。 |
+| 2025-01-16 | [Timm ❤️ Transformers: Use any timm model with transformers](<https://huggingface.co/blog/timm-transformers>) | TimmWrapper 实现将 timm 模型无缝集成至 transformers 生态，支持快速推理、量化、torch.compile 及便捷微调。通过简单封装，实现任意 timm 模型在 transformers 中的高效部署与使用。 |
+| 2025-01-16 | [Introducing multi-backends (TRT-LLM, vLLM) support for Text Generation Inference](<https://huggingface.co/blog/tgi-multi-backend>) | TGI 支持 TRT-LLM 和 vLLM 多后端部署，实现统一接口加载不同推理引擎。用户可按模型与硬件选择最优后端，提升部署灵活性与性能表现。 |
+| 2025-01-15 | [Train 400x faster Static Embedding Models with Sentence Transformers](<https://huggingface.co/blog/static-embeddings>) | 提出一种高效训练静态嵌入模型的方法，使模型在 CPU 上运行速度提升 100 至 400 倍，性能达同类模型 85% 以上，适用于英文检索与多语言相似度任务。 |
 | 2025-01-13 | [AI Agents Are Here. What Now?](<https://huggingface.co/blog/ethics-soc-7>) | [官方中文](https://huggingface.co/blog/zh/ethics-soc-7) |
-| 2025-01-10 | [Visual Document Retrieval Goes Multilingual](<https://huggingface.co/blog/vdr-2b-multilingual>) | 原文链接 |
-| 2025-01-09 | [CO₂ Emissions and Models Performance: Insights from the Open LLM Leaderboard](<https://huggingface.co/blog/leaderboard-emissions-analysis>) | 原文链接 |
-| 2024-12-31 | [Introducing smolagents: simple agents that write actions in code.](<https://huggingface.co/blog/smolagents>) | 原文链接 |
-| 2024-12-24 | [Visualize and understand GPU memory in PyTorch](<https://huggingface.co/blog/train_memory>) | 原文链接 |
-| 2024-12-23 | [Controlling Language Model Generation with NVIDIA's LogitsProcessorZoo](<https://huggingface.co/blog/logits-processor-zoo>) | 原文链接 |
-| 2024-12-20 | [Evaluating Audio Reasoning with Big Bench Audio](<https://huggingface.co/blog/big-bench-audio-release>) | 原文链接 |
-| 2024-12-19 | [Finally, a Replacement for BERT: Introducing ModernBERT](<https://huggingface.co/blog/modernbert>) | 原文链接 |
-| 2024-12-18 | [Bamba: Inference-Efficient Hybrid Mamba2 Model](<https://huggingface.co/blog/bamba>) | 原文链接 |
-| 2024-12-17 | [Welcome to the Falcon 3 Family of Open Models!](<https://huggingface.co/blog/falcon3>) | 原文链接 |
-| 2024-12-17 | [Benchmarking Language Model Performance on 5th Gen Xeon at GCP](<https://huggingface.co/blog/intel-gcp-c4>) | 原文链接 |
-| 2024-12-16 | [Introducing the Synthetic Data Generator - Build Datasets with Natural Language](<https://huggingface.co/blog/synthetic-data-generator>) | 原文链接 |
-| 2024-12-10 | [LeMaterial: an open source initiative to accelerate materials discovery and research](<https://huggingface.co/blog/lematerial>) | 原文链接 |
-| 2024-12-09 | [Open Preference Dataset for Text-to-Image Generation by the 🤗 Community](<https://huggingface.co/blog/image-preferences>) | 原文链接 |
-| 2024-12-09 | [Hugging Face models in Amazon Bedrock](<https://huggingface.co/blog/bedrock-marketplace>) | 原文链接 |
+| 2025-01-10 | [Visual Document Retrieval Goes Multilingual](<https://huggingface.co/blog/vdr-2b-multilingual>) | 发布 vdr-2b-multi-v1，用于多语言视觉文档检索，基于 MrLight/dse-qwen2-2b-mrl-v1 模型，训练于 50 万高质量多语言查询-图像对数据。同步开源 vdr-2b-v1（英文版）及 vdr-multilingual-train 数据集。 |
+| 2025-01-09 | [CO₂ Emissions and Models Performance: Insights from the Open LLM Leaderboard](<https://huggingface.co/blog/leaderboard-emissions-analysis>) | 评估 3000 多个开源语言模型的推理性能，发现其推理阶段碳排放显著，凸显高效资源调度与绿色推理的紧迫性。 |
+| 2024-12-31 | [Introducing smolagents: simple agents that write actions in code.](<https://huggingface.co/blog/smolagents>) | smolagents 推出了一种简化版库，使语言模型能通过代码执行动作，实现与外部工具的交互。该库通过将 LLM 输出直接转化为代码指令，实现轻量级的代理功能。 |
+| 2024-12-24 | [Visualize and understand GPU memory in PyTorch](<https://huggingface.co/blog/train_memory>) | 教程演示如何记录和可视化 PyTorch 训练过程中的显存分配，找出用量达到峰值的时刻。读者还可据此估算模型需要多少显存，并判断应优先优化哪些环节。 |
+| 2024-12-23 | [Controlling Language Model Generation with NVIDIA's LogitsProcessorZoo](<https://huggingface.co/blog/logits-processor-zoo>) | 通过 NVIDIA 的 LogitsProcessorZoo，直接修改语言模型输出 token 的 logit 概率分布，实现对生成文本的精细化控制。支持动态调整概率，提升生成内容的多样性与可控性。 |
+| 2024-12-20 | [Evaluating Audio Reasoning with Big Bench Audio](<https://huggingface.co/blog/big-bench-audio-release>) | Big Bench Audio 将 Big Bench Hard 问题改编为音频任务，评估音频语言模型的推理能力。测试涵盖 GPT-4o 与 Gemini 1.5 系列在语音到语音、语音到文本等多模态场景下的表现。 |
+| 2024-12-19 | [Finally, a Replacement for BERT: Introducing ModernBERT](<https://huggingface.co/blog/modernbert>) | ModernBERT 是一组支持 8192 序列长度的 Encoder-only 模型，提供 base（149M 参数）和 large（395M 参数）版本，可作为 BERT 类模型的 slot-in 替代，支持掩码语言建模及下游任务微调。 |
+| 2024-12-18 | [Bamba: Inference-Efficient Hybrid Mamba2 Model](<https://huggingface.co/blog/bamba>) | Bamba-9B 是 IBM、普林斯顿、CMU 和 UIUC 联合研发的混合 Mamba2 模型，基于开放数据训练，在推理时相比标准 Transformer 实现 2.5 倍吞吐和 2 倍延迟降低，支持在 transformers、vLLM、TRL 和 llama.cpp 中直接使用。 |
+| 2024-12-17 | [Welcome to the Falcon 3 Family of Open Models!](<https://huggingface.co/blog/falcon3>) | Falcon3 系列由阿布扎比技术创新院研发，包含 1B、3B、7B 及 Mamba-7B 等五款解码器模型，参数量低于 10 亿，专注提升科学、数学与编程能力，推动开放、高效的大模型发展。 |
+| 2024-12-17 | [Benchmarking Language Model Performance on 5th Gen Xeon at GCP](<https://huggingface.co/blog/intel-gcp-c4>) | 在 GCP 的 5 代 Xeon 实例 N2 和 C4 上对比测试文本嵌入与生成任务，C4 在文本嵌入任务中吞吐量达 N2 的 10 至 24 倍，生成任务为 2.3 至 3.6 倍，且 TCO 优势分别为 7 至 19 倍和 1.7 至 2.9 倍。 |
+| 2024-12-16 | [Introducing the Synthetic Data Generator - Build Datasets with Natural Language](<https://huggingface.co/blog/synthetic-data-generator>) | 用户通过简单提示生成定制数据集，无需代码。系统基于 LLM 和 Hugging Face 文本生成 API，实现从 Prompt 到数据集的快速转换。 |
+| 2024-12-10 | [LeMaterial: an open source initiative to accelerate materials discovery and research](<https://huggingface.co/blog/lematerial>) | LeMaterial 由 Entalpic 与 Hugging Face 发起，发布包含 670 万条数据的 LeMat-Bulk 数据集，整合 Materials Project、Alexandria 和 OQMD 等资源，统一标准化 7 项材料性质。 |
+| 2024-12-09 | [Open Preference Dataset for Text-to-Image Generation by the 🤗 Community](<https://huggingface.co/blog/image-preferences>) | 社区发布开源文本到图像生成偏好数据集，包含多模型家族与复杂提示的偏好对，支持 Flux-Dev-Lora 微调，Apache 2.0 授权，数据与代码在 Hugging Face 和 GitHub 提供。 |
+| 2024-12-09 | [Hugging Face models in Amazon Bedrock](<https://huggingface.co/blog/bedrock-marketplace>) | 用户通过 Amazon Bedrock Marketplace 部署 Hugging Face 的 Gemma 2 27B Instruct 模型，利用 SageMaker JumpStart 管理的端点，结合 Bedrock API 实现生成式 AI 应用开发。模型支持 Agents、知识库等高阶功能，按 SageMaker 计算资源和 Bedrock API 费用计费。 |
 | 2024-12-05 | [Welcome PaliGemma 2 – New vision language models by Google](<https://huggingface.co/blog/paligemma2>) | [官方中文](https://huggingface.co/blog/zh/paligemma2) |
-| 2024-12-05 | [How good are LLMs at fixing their mistakes? A chatbot arena experiment with Keras and TPUs](<https://huggingface.co/blog/keras-chatbot-arena>) | 原文链接 |
-| 2024-12-04 | [Rethinking LLM Evaluation with 3C3H: AraGen Benchmark and Leaderboard](<https://huggingface.co/blog/leaderboard-3c3h-aragen>) | 原文链接 |
-| 2024-12-03 | [Investing in Performance: Fine-tune small models with LLM insights - a CFM case study](<https://huggingface.co/blog/cfm-case-study>) | 原文链接 |
+| 2024-12-05 | [How good are LLMs at fixing their mistakes? A chatbot arena experiment with Keras and TPUs](<https://huggingface.co/blog/keras-chatbot-arena>) | 研究通过 Keras 与 TPUs 搭建的对话实验场，测试 LLM 在错误修复中的表现。实验显示，LLM 在简单错误修正任务中表现不稳定，部分模型能识别并纠正错误，但整体可靠性较低。 |
+| 2024-12-04 | [Rethinking LLM Evaluation with 3C3H: AraGen Benchmark and Leaderboard](<https://huggingface.co/blog/leaderboard-3c3h-aragen>) | AraGen 提出 3C3H 评估框架，通过 LLM 自评衡量阿拉伯语言模型在正确性、完整性、简洁性、有用性、诚实性和无害性六维度的表现，构建专属基准与排行榜。 |
+| 2024-12-03 | [Investing in Performance: Fine-tune small models with LLM insights - a CFM case study](<https://huggingface.co/blog/cfm-case-study>) | CFM 通过 Hugging Face 推理端点调用大模型辅助标注金融文本，再用 Argilla 校正数据并微调小模型。该流程让命名实体识别准确率最多提高了 6.4%，同时降低了运行成本。 |
 | 2024-12-02 | [Open Source Developers Guide to the EU AI Act](<https://huggingface.co/blog/eu-ai-act-for-oss-developers>) | [官方中文](https://huggingface.co/blog/zh/eu-ai-act-for-oss-developers) |
-| 2024-11-26 | [SmolVLM - small yet mighty Vision Language Model](<https://huggingface.co/blog/smolvlm>) | 原文链接 |
-| 2024-11-26 | [Rearchitecting Hugging Face Uploads and Downloads](<https://huggingface.co/blog/rearchitecting-uploads-and-downloads>) | 原文链接 |
+| 2024-11-26 | [SmolVLM - small yet mighty Vision Language Model](<https://huggingface.co/blog/smolvlm>) | SmolVLM 是一款 20 亿参数的视觉语言模型，具备低内存占用、高速推理和全开源特性。其训练流程、模型权重及数据集均以 Apache 2.0 许可发布，支持本地部署与商业应用。 |
+| 2024-11-26 | [Rearchitecting Hugging Face Uploads and Downloads](<https://huggingface.co/blog/rearchitecting-uploads-and-downloads>) | Hugging Face 分析了 24 小时内的 88 国上传数据，共 820 万请求、130.8TB 传输。现有上传存于 us-east-1 S3 桶并启用 S3 Transfer Acceleration，下载通过 Cloudfront CDN 分发，但其 50GB 单文件限制影响大模型文件分发。 |
 | 2024-11-25 | [You could have designed state of the art positional encoding](<https://huggingface.co/blog/designing-positional-encoding>) | [官方中文](https://huggingface.co/blog/zh/designing-positional-encoding) |
-| 2024-11-20 | [Letting Large Models Debate: The First Multilingual LLM Debate Competition](<https://huggingface.co/blog/debate>) | 原文链接 |
-| 2024-11-20 | [Introducing the Open Leaderboard for Japanese LLMs!](<https://huggingface.co/blog/leaderboard-japanese>) | 原文链接 |
+| 2024-11-20 | [Letting Large Models Debate: The First Multilingual LLM Debate Competition](<https://huggingface.co/blog/debate>) | BAAI 推出“辩论场”多语言 LLM 辩论竞赛平台，支持英文、中文、阿拉伯语和韩语模型对战。通过模型间辩论测试其推理与语言能力，揭示不同模型在多语言场景下的表现与优劣。 |
+| 2024-11-20 | [Introducing the Open Leaderboard for Japanese LLMs!](<https://huggingface.co/blog/leaderboard-japanese>) | LLM-jp 联合 Hugging Face 构建了开放的日本大语言模型评测榜单，包含 20 多个数据集，覆盖古典至现代 NLP 任务，用于评估和分析日本语言模型性能。 |
 | 2024-11-20 | [From Files to Chunks: Improving HF Storage Efficiency](<https://huggingface.co/blog/from-files-to-chunks>) | [官方中文](https://huggingface.co/blog/zh/from-files-to-chunks) |
 | 2024-11-20 | [Faster Text Generation with Self-Speculative Decoding](<https://huggingface.co/blog/layerskip>) | [官方中文](https://huggingface.co/blog/zh/layerskip) |
-| 2024-11-19 | [Judge Arena: Benchmarking LLMs as Evaluators](<https://huggingface.co/blog/arena-atla>) | 原文链接 |
+| 2024-11-19 | [Judge Arena: Benchmarking LLMs as Evaluators](<https://huggingface.co/blog/arena-atla>) | Judge Arena 平台通过随机对战和用户投票，对比 LLM 作为评委的输出，生成人类偏好数据，构建评委排行榜，验证模型在自然语言评估中的表现。 |
 | 2024-11-12 | [Share your open ML datasets on Hugging Face Hub!](<https://huggingface.co/blog/researcher-dataset-sharing>) | [官方中文](https://huggingface.co/blog/zh/researcher-dataset-sharing) |
 | 2024-11-05 | [Hugging Face + PyCharm](<https://huggingface.co/blog/pycharm-integration>) | [官方中文](https://huggingface.co/blog/zh/pycharm-integration) |
-| 2024-11-04 | [Argilla 2.4: Easily Build Fine-Tuning and Evaluation Datasets on the Hub — No Code Required](<https://huggingface.co/blog/argilla-ui-hub>) | 原文链接 |
+| 2024-11-04 | [Argilla 2.4: Easily Build Fine-Tuning and Evaluation Datasets on the Hub — No Code Required](<https://huggingface.co/blog/argilla-ui-hub>) | 用户可通过 Argilla 2.4 UI 直接导入 Hugging Face Hub 中的任意数据集，无需编写代码，定义问题并收集人类反馈，实现高效、低门槛的模型微调与评估数据构建。 |
 | 2024-10-29 | [Universal Assisted Generation: Faster Decoding with Any Assistant Model](<https://huggingface.co/blog/universal_assisted_generation>) | [官方中文](https://huggingface.co/blog/zh/universal_assisted_generation) |
-| 2024-10-28 | [Expert Support case study: Bolstering a RAG app with LLM-as-a-Judge](<https://huggingface.co/blog/digital-green-llm-judge>) | 原文链接 |
-| 2024-10-24 | [A Deepdive into Aya Expanse: Advancing the Frontier of Multilinguality](<https://huggingface.co/blog/aya-expanse>) | 原文链接 |
+| 2024-10-28 | [Expert Support case study: Bolstering a RAG app with LLM-as-a-Judge](<https://huggingface.co/blog/digital-green-llm-judge>) | Digital Green 为小农户提供农业咨询，用检索增强生成把资料转化为回答。团队引入语言模型担任评审，检查回答与检索到的资料是否一致，并找出需要改进的环节。 |
+| 2024-10-24 | [A Deepdive into Aya Expanse: Advancing the Frontier of Multilinguality](<https://huggingface.co/blog/aya-expanse>) | Cohere For AI 发布 Aya Expanse 系列模型，包含 8B 和 32B 参数版本，通过数据套利、多语言偏好训练与安全微调等技术，实现多语言性能领先，于 23 种语言上达到新标杆。 |
 | 2024-10-23 | [Introducing SynthID Text](<https://huggingface.co/blog/synthid-text>) | [官方中文](https://huggingface.co/blog/zh/synthid-text) |
-| 2024-10-23 | [Introducing HUGS - Scale your AI with Open Models](<https://huggingface.co/blog/hugs>) | 原文链接 |
-| 2024-10-23 | [CinePile 2.0 - making stronger datasets with adversarial refinement](<https://huggingface.co/blog/cinepile2>) | 原文链接 |
-| 2024-10-22 | [Transformers.js v3: WebGPU Support, New Models & Tasks, and More…](<https://huggingface.co/blog/transformersjs-v3>) | 原文链接 |
-| 2024-10-22 | [Releasing Outlines-core 0.1.0: structured generation in Rust and Python](<https://huggingface.co/blog/outlines-core>) | 原文链接 |
-| 2024-10-22 | [Hugging Face Teams Up with Protect AI: Enhancing Model Security for the ML Community](<https://huggingface.co/blog/protectai>) | 原文链接 |
+| 2024-10-23 | [Introducing HUGS - Scale your AI with Open Models](<https://huggingface.co/blog/hugs>) | HUGS 提供零配置的推理微服务，基于 Hugging Face 的 Text Generation Inference 和 Transformers 技术，支持在 NVIDIA、AMD GPU 及 AWS Inferentia、Google TPU 等硬件上高效部署和扩展开源生成模型。 |
+| 2024-10-23 | [CinePile 2.0 - making stronger datasets with adversarial refinement](<https://huggingface.co/blog/cinepile2>) | CinePile 2.0 团队在长视频问答数据集上引入对抗式筛选，利用模型的回答发现题目中的薄弱环节。作者公开了处理流程，便于其他团队在构建或更新数据集时复用。 |
+| 2024-10-22 | [Transformers.js v3: WebGPU Support, New Models & Tasks, and More…](<https://huggingface.co/blog/transformersjs-v3>) | Transformers.js v3 支持 WebGPU，推理速度可达 WASM 的 100 倍。新增 120 种模型架构、25 个示例项目及 1200+ 预转换模型。 |
+| 2024-10-22 | [Releasing Outlines-core 0.1.0: structured generation in Rust and Python](<https://huggingface.co/blog/outlines-core>) | dottxt 与 Hugging Face 发布 outlines-core 0.1.0，采用 Rust 重写核心生成算法，实现编译速度提升 2 倍，支持 Python 绑定并增强跨语言集成能力。 |
+| 2024-10-22 | [Hugging Face Teams Up with Protect AI: Enhancing Model Security for the ML Community](<https://huggingface.co/blog/protectai>) | Hugging Face 与 Protect AI 合作，集成 Guardian 工具，提升模型安全性和社区防护能力。通过安全扫描与开源支持，保障 AI 模型共享过程中的安全性与可靠性。 |
 | 2024-10-22 | [Diffusers welcomes Stable Diffusion 3.5 Large](<https://huggingface.co/blog/sd3-5>) | [官方中文](https://huggingface.co/blog/zh/sd3-5) |
 | 2024-10-22 | [Deploying Speech-to-Speech on Hugging Face](<https://huggingface.co/blog/s2s_endpoint>) | [官方中文](https://huggingface.co/blog/zh/s2s_endpoint) |
-| 2024-10-21 | [“Llama 3.2 in Keras”](<https://huggingface.co/blog/keras-llama-32>) | 原文链接 |
-| 2024-10-16 | [Fixing Gradient Accumulation](<https://huggingface.co/blog/gradient_accumulation>) | 原文链接 |
-| 2024-10-10 | [Introducing the AMD 5th Gen EPYC™ CPU](<https://huggingface.co/blog/huggingface-amd-turin>) | 原文链接 |
-| 2024-10-10 | [A Security Review of Gradio 5](<https://huggingface.co/blog/gradio-5-security>) | 原文链接 |
+| 2024-10-21 | [“Llama 3.2 in Keras”](<https://huggingface.co/blog/keras-llama-32>) | Llama 3.2 已支持在 Keras 中直接加载，无需转换，可从 Hugging Face 标准检查点（如 safetensors 格式）即时运行。Keras 支持多后端，通过指定后端可切换至 JAX、PyTorch 或 TensorFlow。 |
+| 2024-10-16 | [Fixing Gradient Accumulation](<https://huggingface.co/blog/gradient_accumulation>) | 梯度累积开启时损失不匹配，源于 transformers 模型默认损失函数在无 labels 输入时未正确累积。修复后累积与全批训练损失一致。 |
+| 2024-10-10 | [Introducing the AMD 5th Gen EPYC™ CPU](<https://huggingface.co/blog/huggingface-amd-turin>) | AMD 发布基于 Zen5 架构的 5 代 EPYC CPU（代号 Turin），支持最高 192 核、384 线程。通过 AMD ZenDNN PyTorch 插件（zentorch）结合 torch.compile，显著加速 LLM 与 RAG 任务的推理与训练。 |
+| 2024-10-10 | [A Security Review of Gradio 5](<https://huggingface.co/blog/gradio-5-security>) | 对 Gradio 5 进行了安全审计，识别并修复了潜在的漏洞，提升其在机器学习 Web 应用中的安全性与稳定性。 |
 | 2024-10-09 | [Welcome, Gradio 5](<https://huggingface.co/blog/gradio-5>) | [官方中文](https://huggingface.co/blog/zh/gradio-5) |
-| 2024-10-09 | [Scaling AI-based Data Processing with Hugging Face + Dask](<https://huggingface.co/blog/dask-scaling>) | 原文链接 |
+| 2024-10-09 | [Scaling AI-based Data Processing with Hugging Face + Dask](<https://huggingface.co/blog/dask-scaling>) | 使用 Hugging Face 与 Dask 处理 FineWeb 数据集，通过 Dask 分块加载和并行推理，实现 TB 级数据的高效预处理与 FineWeb-Edu 分类模型推理。 |
 | 2024-10-08 | [Faster Assisted Generation with Dynamic Speculation](<https://huggingface.co/blog/dynamic_speculation_lookahead>) | [官方中文](https://huggingface.co/blog/zh/dynamic_speculation_lookahead) |
-| 2024-10-05 | [Improving Parquet Dedupe on Hugging Face Hub](<https://huggingface.co/blog/improve_parquet_dedupe>) | 原文链接 |
-| 2024-10-04 | [Introducing the Open FinLLM Leaderboard](<https://huggingface.co/blog/leaderboard-finbench>) | 原文链接 |
+| 2024-10-05 | [Improving Parquet Dedupe on Hugging Face Hub](<https://huggingface.co/blog/improve_parquet_dedupe>) | Xet 团队在 Hugging Face Hub 优化 Parquet 文件去重，通过识别全量导出的重复数据，实现增量更新存储，使同一数据集各版本总存储空间接近最大版本大小。 |
+| 2024-10-04 | [Introducing the Open FinLLM Leaderboard](<https://huggingface.co/blog/leaderboard-finbench>) | Open FinLLM Leaderboard 推出专用于金融场景的评估框架，涵盖股票预测、信用风险评估等金融特定任务，提供透明、一站式的模型性能评测。 |
 | 2024-10-03 | [A Short Summary of Chinese AI Global Expansion](<https://huggingface.co/blog/chinese-ai-expansion>) | [官方中文](https://huggingface.co/blog/zh/chinese-ai-expansion) |
-| 2024-10-01 | [🇨🇿 BenCzechMark - Can your LLM Understand Czech?](<https://huggingface.co/blog/benczechmark>) | 原文链接 |
+| 2024-10-01 | [🇨🇿 BenCzechMark - Can your LLM Understand Czech?](<https://huggingface.co/blog/benczechmark>) | BenCzechMark 是首个全面的捷克语评估套件，包含 50 个任务，覆盖 9 大类别，其中 90% 为原生捷克语内容。该套件评估大模型在捷克语中的推理、生成、信息提取及文本概率估计能力，包含 25 个开源模型的排行榜。 |
 | 2024-09-30 | [Converting Vertex-Colored Meshes to Textured Meshes](<https://huggingface.co/blog/vertex-colored-to-textured-mesh>) | [官方中文](https://huggingface.co/blog/zh/vertex-colored-to-textured-mesh) |
 | 2024-09-25 | [Llama can now see and run on your device - welcome Llama 3.2](<https://huggingface.co/blog/llama32>) | [官方中文](https://huggingface.co/blog/zh/llama32) |
 | 2024-09-23 | [FineVideo: behind the scenes](<https://huggingface.co/blog/fine-video>) | [官方中文](https://huggingface.co/blog/zh/fine-video) |
@@ -370,453 +370,453 @@
 | 2024-09-20 | [Optimize and deploy with Optimum-Intel and OpenVINO GenAI](<https://huggingface.co/blog/deploy-with-openvino>) | [官方中文](https://huggingface.co/blog/zh/deploy-with-openvino) |
 | 2024-09-18 | [Fine-tuning LLMs to 1.58bit: extreme quantization made easy](<https://huggingface.co/blog/1_58_llm_extreme_quantization>) | [官方中文](https://huggingface.co/blog/zh/1_58_llm_extreme_quantization) |
 | 2024-09-17 | [Introducing the SQL Console on Datasets](<https://huggingface.co/blog/sql-console>) | [官方中文](https://huggingface.co/blog/zh/sql-console) |
-| 2024-09-16 | [Introducing Community Tools on HuggingChat](<https://huggingface.co/blog/community-tools>) | 原文链接 |
+| 2024-09-16 | [Introducing Community Tools on HuggingChat](<https://huggingface.co/blog/community-tools>) | 用户将 HuggingFace 上的公开 Space（如 DamarJati/FLUX.1-RealismLora）转换为社区工具，使 HuggingChat 模型可直接调用该空间中的图像生成功能。支持通过社区工具实现图像理解、视频生成及文本转语音等多模态能力。 |
 | 2024-09-13 | [Accelerate 1.0.0](<https://huggingface.co/blog/accelerate-v1>) | [官方中文](https://huggingface.co/blog/zh/accelerate-v1) |
-| 2024-09-04 | [Hugging Face partners with TruffleHog to Scan for Secrets](<https://huggingface.co/blog/trufflesecurity-partnership>) | 原文链接 |
-| 2024-08-27 | [Scaling robotics datasets with video encoding](<https://huggingface.co/blog/video-encoding>) | 原文链接 |
-| 2024-08-22 | [The 5 Most Under-Rated Tools on Hugging Face](<https://huggingface.co/blog/unsung-heroes>) | 原文链接 |
+| 2024-09-04 | [Hugging Face partners with TruffleHog to Scan for Secrets](<https://huggingface.co/blog/trufflesecurity-partnership>) | Hugging Face 与 TruffleHog 合作，集成其秘密扫描功能。平台可自动检测代码仓库中的敏感信息，如凭证和密钥，提前发现并阻止泄露。 |
+| 2024-08-27 | [Scaling robotics datasets with video encoding](<https://huggingface.co/blog/video-encoding>) | LeRobot 通过视频编码技术压缩与标准化机器人训练数据，提升数据加载效率与共享性，实现机器人数据集的规模化与多样性。 |
+| 2024-08-22 | [The 5 Most Under-Rated Tools on Hugging Face](<https://huggingface.co/blog/unsung-heroes>) | 在 Hugging Face Hub 上构建语义搜索应用时，利用 Docker Spaces 实现多硬件部署，结合 50k+模型库与企业级安全合规功能，通过 Spaces 完成端到端推理与演示。 |
 | 2024-08-21 | [Improving Hugging Face Training Efficiency Through Packing with Flash Attention 2](<https://huggingface.co/blog/packing-with-FA2>) | [官方中文](https://huggingface.co/blog/zh/packing-with-FA2) |
-| 2024-08-19 | [Deploy Meta Llama 3.1 405B on Google Cloud Vertex AI](<https://huggingface.co/blog/llama31-on-vertex-ai>) | 原文链接 |
+| 2024-08-19 | [Deploy Meta Llama 3.1 405B on Google Cloud Vertex AI](<https://huggingface.co/blog/llama31-on-vertex-ai>) | 在 Google Cloud Vertex AI 中，使用 Hugging Face 深度学习容器（DLCs）部署 meta-llama/Meta-Llama-3.1-405B-Instruct-FP8 模型，配置 A3 实例搭配 8 块 H100 GPU，通过 Text Generation Inference（TGI）实现高效推理。 |
 | 2024-08-14 | [A failed experiment: Infini-Attention, and why we should keep trying?](<https://huggingface.co/blog/infini-attention>) | [官方中文](https://huggingface.co/blog/zh/infini-attention) |
 | 2024-08-13 | [Introduction to ggml](<https://huggingface.co/blog/introduction-to-ggml>) | [官方中文](https://huggingface.co/blog/zh/introduction-to-ggml) |
 | 2024-08-12 | [Welcome Falcon Mamba: The first strong attention-free 7B model](<https://huggingface.co/blog/falconmamba>) | [官方中文](https://huggingface.co/blog/zh/falconmamba) |
 | 2024-08-12 | [Tool Use, Unified](<https://huggingface.co/blog/unified-tool-use>) | [官方中文](https://huggingface.co/blog/zh/unified-tool-use) |
 | 2024-08-08 | [XetHub is joining Hugging Face!](<https://huggingface.co/blog/xethub-joins-hf>) | [官方中文](https://huggingface.co/blog/zh/xethub-joins-hf) |
-| 2024-08-06 | [Introducing TextImage Augmentation for Document Images](<https://huggingface.co/blog/doc_aug_hf_alb>) | 原文链接 |
-| 2024-08-06 | [2024 Security Feature Highlights](<https://huggingface.co/blog/2024-security-features>) | 原文链接 |
+| 2024-08-06 | [Introducing TextImage Augmentation for Document Images](<https://huggingface.co/blog/doc_aug_hf_alb>) | 提出多模态 TextImage 数据增强方法，同时扰动文本与图像模态，提升文档图像中文本与视觉信息的协同学习能力。通过 Albumentations 实现文本与图像联合增强，增强模型在小样本场景下的鲁棒性与泛化能力。 |
+| 2024-08-06 | [2024 Security Feature Highlights](<https://huggingface.co/blog/2024-security-features>) | Hugging Face 推出默认安全功能，包括模型访问控制、版本锁定和文件权限管理，保障所有用户数据安全。企业用户额外获得细粒度访问策略、审计日志和自定义安全策略支持。 |
 | 2024-07-31 | [Google releases Gemma 2 2B, ShieldGemma and Gemma Scope](<https://huggingface.co/blog/gemma-july-update>) | [官方中文](https://huggingface.co/blog/zh/gemma-july-update) |
 | 2024-07-30 | [Memory-efficient Diffusion Transformers with Quanto and Diffusers](<https://huggingface.co/blog/quanto-diffusers>) | [官方中文](https://huggingface.co/blog/zh/quanto-diffusers) |
-| 2024-07-29 | [Serverless Inference with Hugging Face and NVIDIA NIM](<https://huggingface.co/blog/inference-dgx-cloud>) | 原文链接 |
+| 2024-07-29 | [Serverless Inference with Hugging Face and NVIDIA NIM](<https://huggingface.co/blog/inference-dgx-cloud>) | Hugging Face 发布 NVIDIA NIM API（serverless）服务，企业用户可通过 Hub 使用标准化 API，在几行代码内调用 Llama、Mistral 等生成式模型，实现基于 NVIDIA DGX Cloud 加速的无服务器推理。 |
 | 2024-07-25 | [LAVE: Zero-shot VQA Evaluation on Docmatix with LLMs - Do We Still Need Fine-Tuning?](<https://huggingface.co/blog/zero-shot-vqa-docmatix>) | [官方中文](https://huggingface.co/blog/zh/zero-shot-vqa-docmatix) |
 | 2024-07-23 | [Llama 3.1 - 405B, 70B & 8B with multilinguality and long context](<https://huggingface.co/blog/llama31>) | [官方中文](https://huggingface.co/blog/zh/llama31) |
-| 2024-07-22 | [WWDC 24: Running Mistral 7B with Core ML](<https://huggingface.co/blog/mistral-coreml>) | 原文链接 |
+| 2024-07-22 | [WWDC 24: Running Mistral 7B with Core ML](<https://huggingface.co/blog/mistral-coreml>) | Apple 公布了 Core ML 支持在 Apple Silicon 上运行 Mistral 7B 模型，实现端侧高效推理。通过整合 CPU、GPU 与神经引擎，提升模型运行效率与隐私保障。 |
 | 2024-07-18 | [TGI Multi-LoRA: Deploy Once, Serve 30 Models](<https://huggingface.co/blog/multi-lora-serving>) | [已有中文](../zhihu-articles/posts/714148693.md) · [官方中文](https://huggingface.co/blog/zh/multi-lora-serving) |
 | 2024-07-18 | [Docmatix - a huge dataset for Document Visual Question Answering](<https://huggingface.co/blog/docmatix>) | [官方中文](https://huggingface.co/blog/zh/docmatix) |
 | 2024-07-16 | [SmolLM - blazingly fast and remarkably powerful](<https://huggingface.co/blog/smollm>) | [官方中文](https://huggingface.co/blog/zh/smollm) |
-| 2024-07-16 | [How we leveraged distilabel to create an Argilla 2.0 Chatbot](<https://huggingface.co/blog/argilla-chatbot>) | 原文链接 |
+| 2024-07-16 | [How we leveraged distilabel to create an Argilla 2.0 Chatbot](<https://huggingface.co/blog/argilla-chatbot>) | 使用 distilabel 构建 Argilla 2.0 聊天机器人，从技术文档合成数据并微调领域专用嵌入模型，构建向量数据库，部署至 Hugging Face Space，并通过 Argilla 记录交互以持续优化。 |
 | 2024-07-11 | [How NuminaMath Won the 1st AIMO Progress Prize](<https://huggingface.co/blog/winning-aimo-progress-prize>) | [官方中文](https://huggingface.co/blog/zh/winning-aimo-progress-prize) |
 | 2024-07-10 | [Preference Optimization for Vision Language Models](<https://huggingface.co/blog/dpo_vlm>) | [官方中文](https://huggingface.co/blog/zh/dpo_vlm) |
 | 2024-07-10 | [Experimenting with Automatic PII Detection on the Hub using Presidio](<https://huggingface.co/blog/presidio-pii-detection>) | [官方中文](https://huggingface.co/blog/zh/presidio-pii-detection) |
-| 2024-07-10 | [Announcing New Hugging Face and KerasHub integration](<https://huggingface.co/blog/keras-hub-integration>) | 原文链接 |
-| 2024-07-09 | [Google Cloud TPUs made available to Hugging Face users](<https://huggingface.co/blog/tpu-inference-endpoints-spaces>) | 原文链接 |
-| 2024-07-09 | [Banque des Territoires (CDC Group) x Polyconseil x Hugging Face: Enhancing a Major French Environmental Program with a Sovereign Data Solution](<https://huggingface.co/blog/sovereign-data-solution-case-study>) | 原文链接 |
-| 2024-07-08 | [Announcing New Dataset Search Features](<https://huggingface.co/blog/datasets-filters>) | 原文链接 |
+| 2024-07-10 | [Announcing New Hugging Face and KerasHub integration](<https://huggingface.co/blog/keras-hub-integration>) | KerasHub 与 Hugging Face Hub 的首批集成覆盖 33 款模型。开发者可以加载预训练权重，在自己的数据上微调，再把训练结果上传到 Hub 供其他人使用。 |
+| 2024-07-09 | [Google Cloud TPUs made available to Hugging Face users](<https://huggingface.co/blog/tpu-inference-endpoints-spaces>) | Hugging Face 用户现可使用 Google Cloud TPU 加速推理任务。TPU 硬件支持在 Hugging Face Inference Endpoints 和 Spaces 中部署，提升 AI 应用的性能与效率。 |
+| 2024-07-09 | [Banque des Territoires (CDC Group) x Polyconseil x Hugging Face: Enhancing a Major French Environmental Program with a Sovereign Data Solution](<https://huggingface.co/blog/sovereign-data-solution-case-study>) | Banque des Territoires、Polyconseil 与 Hugging Face 联合开发主权数据解决方案，基于 RAG 技术提升法国重大环保项目的数据处理能力，实现高性能与数据主权保障。方案采用模块化设计，适应环境领域的动态需求。 |
+| 2024-07-08 | [Announcing New Dataset Search Features](<https://huggingface.co/blog/datasets-filters>) | 新增模态搜索功能，支持按文本、图像、音频、表格等数据类型精准查找 datasets。用户可直接在 Dataset Search 中筛选所需模态数据，提升检索效率与使用体验。 |
 | 2024-07-03 | [Accelerating Protein Language Model ProtST on Intel Gaudi 2](<https://huggingface.co/blog/intel-protein-language-model-protst>) | [官方中文](https://huggingface.co/blog/zh/intel-protein-language-model-protst) |
 | 2024-07-01 | [Our Transformers Code Agent beats the GAIA benchmark 🏅](<https://huggingface.co/blog/beating-gaia>) | [官方中文](https://huggingface.co/blog/zh/beating-gaia) |
 | 2024-06-27 | [Welcome Gemma 2 - Google’s new open LLM](<https://huggingface.co/blog/gemma2>) | [官方中文](https://huggingface.co/blog/zh/gemma2) |
-| 2024-06-25 | [XLSCOUT Unveils ParaEmbed 2.0: a Powerful Embedding Model Tailored for Patents and IP with Expert Support from Hugging Face](<https://huggingface.co/blog/xlscout-case-study>) | 原文链接 |
+| 2024-06-25 | [XLSCOUT Unveils ParaEmbed 2.0: a Powerful Embedding Model Tailored for Patents and IP with Expert Support from Hugging Face](<https://huggingface.co/blog/xlscout-case-study>) | XLSCOUT 发布 ParaEmbed 2.0，基于与 Hugging Face 专家支持计划的协作，通过在高质量多领域专利数据上微调，实现相较 ParaEmbed 1.0 准确率提升 23%。 |
 | 2024-06-24 | [Fine-tuning Florence-2 - Microsoft's Cutting-edge Vision Language Models](<https://huggingface.co/blog/finetune-florence2>) | [官方中文](https://huggingface.co/blog/zh/finetune-florence2) |
-| 2024-06-24 | [Ethics and Society Newsletter #6: Building Better AI: The Importance of Data Quality](<https://huggingface.co/blog/ethics-soc-6>) | 原文链接 |
-| 2024-06-20 | [Data Is Better Together: A Look Back and Forward](<https://huggingface.co/blog/dibt>) | 原文链接 |
-| 2024-06-19 | [Going multimodal: How Prezi is leveraging the Hub and the Expert Support Program to accelerate their ML roadmap](<https://huggingface.co/blog/prezi-case-study>) | 原文链接 |
-| 2024-06-18 | [BigCodeBench: The Next Generation of HumanEval](<https://huggingface.co/blog/leaderboard-bigcodebench>) | 原文链接 |
+| 2024-06-24 | [Ethics and Society Newsletter #6: Building Better AI: The Importance of Data Quality](<https://huggingface.co/blog/ethics-soc-6>) | Reddit 与 Google 合作，提供数据用于 RAG 搜索引擎。数据质量直接影响 AI 输出，需贯穿 AI 开发全流程。 |
+| 2024-06-20 | [Data Is Better Together: A Look Back and Forward](<https://huggingface.co/blog/dibt>) | Hugging Face 与 Argilla 合作推出 DIBT/10k_prompts_ranked 数据集，包含 1 万条合成与人工生成的提示词及其质量排名。社区超 385 人参与，数据用于训练 SPIN 等新模型。 |
+| 2024-06-19 | [Going multimodal: How Prezi is leveraging the Hub and the Expert Support Program to accelerate their ML roadmap](<https://huggingface.co/blog/prezi-case-study>) | Prezi 通过加入 Hugging Face 专家支持计划，整合高效开源多模态模型，加速其视觉内容生成的机器学习路线图。合作实现文本与图像动态融合，提升产品在多模态呈现中的智能化水平。 |
+| 2024-06-18 | [BigCodeBench: The Next Generation of HumanEval](<https://huggingface.co/blog/leaderboard-bigcodebench>) | BigCodeBench 提出了一种更贴近真实编程场景的基准测试，包含复杂函数调用与库集成任务，涵盖多样化的编程场景，有效缓解了 HumanEval 在任务简单性与泛化能力评估上的局限。 |
 | 2024-06-13 | [From DeepSpeed to FSDP and Back Again with Hugging Face Accelerate](<https://huggingface.co/blog/deepspeed-to-fsdp-and-back>) | [官方中文](https://huggingface.co/blog/zh/deepspeed-to-fsdp-and-back) |
 | 2024-06-12 | [Putting RL back in RLHF](<https://huggingface.co/blog/putting_rl_back_in_rlhf_with_rloo>) | [官方中文](https://huggingface.co/blog/zh/putting_rl_back_in_rlhf_with_rloo) |
 | 2024-06-12 | [Diffusers welcomes Stable Diffusion 3](<https://huggingface.co/blog/sd3>) | [官方中文](https://huggingface.co/blog/zh/sd3) |
-| 2024-06-07 | [Making sense of this mess](<https://huggingface.co/blog/transformers-docs-redesign>) | 原文链接 |
-| 2024-06-07 | [Introducing the Hugging Face Embedding Container for Amazon SageMaker](<https://huggingface.co/blog/sagemaker-huggingface-embedding>) | 原文链接 |
-| 2024-06-06 | [Launching the Artificial Analysis Text to Image Leaderboard & Arena](<https://huggingface.co/blog/leaderboard-artificial-analysis2>) | 原文链接 |
-| 2024-06-05 | [Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs](<https://huggingface.co/blog/npc-gigax-cubzh>) | 原文链接 |
+| 2024-06-07 | [Making sense of this mess](<https://huggingface.co/blog/transformers-docs-redesign>) | Hugging Face 重构了 Transformers 文档体系，整合模型生态与使用场景，优化导航结构与内容组织，提升可读性与实用性，解决原有文档碎片化、过时问题。 |
+| 2024-06-07 | [Introducing the Hugging Face Embedding Container for Amazon SageMaker](<https://huggingface.co/blog/sagemaker-huggingface-embedding>) | 用户使用 Hugging Face Embedding Container 在 Amazon SageMaker 部署 Snowflake/snowflake-arctic-embed-m-v1.5 模型，实现高效嵌入推理，支持 RAG 等生成式 AI 应用。 |
+| 2024-06-06 | [Launching the Artificial Analysis Text to Image Leaderboard & Arena](<https://huggingface.co/blog/leaderboard-artificial-analysis2>) | 通过收集 45,000 组人类偏好数据，采用 ELO 评分机制对 Midjourney、DALL·E、Stable Diffusion 等模型进行排名，评估其在文本生成图像任务中的表现。 |
+| 2024-06-05 | [Introducing NPC-Playground, a 3D playground to interact with LLM-powered NPCs](<https://huggingface.co/blog/npc-gigax-cubzh>) | NPC-Playground 允许用户通过浏览器互动，使用 Lua 脚本教 LLM 驱动的 NPC 新技能，实现真实对话与复杂行为。基于 Cubzh 引擎构建，集成大语言模型驱动的非玩家角色。 |
 | 2024-06-04 | [Faster assisted generation support for Intel Gaudi](<https://huggingface.co/blog/assisted-generation-support-gaudi>) | [官方中文](https://huggingface.co/blog/zh/assisted-generation-support-gaudi) |
-| 2024-05-31 | [Space secrets security update](<https://huggingface.co/blog/space-secrets-disclosure>) | 原文链接 |
+| 2024-05-31 | [Space secrets security update](<https://huggingface.co/blog/space-secrets-disclosure>) | 检测到 Spaces 平台秘密泄露，部分 HF 令牌被撤销。建议用户刷新密钥并切换至细粒度访问令牌。 |
 | 2024-05-29 | [Benchmarking Text Generation Inference](<https://huggingface.co/blog/tgi-benchmarking>) | [官方中文](https://huggingface.co/blog/zh/tgi-benchmarking) |
 | 2024-05-28 | [Training and Finetuning Embedding Models with Sentence Transformers](<https://huggingface.co/blog/train-sentence-transformers>) | [官方中文](https://huggingface.co/blog/zh/train-sentence-transformers) |
-| 2024-05-24 | [Falcon 2: An 11B parameter pretrained language model and VLM, trained on over 5000B tokens and 11 languages](<https://huggingface.co/blog/falcon2-11b>) | 原文链接 |
-| 2024-05-24 | [CyberSecEval 2 - A Comprehensive Evaluation Framework for Cybersecurity Risks and Capabilities of Large Language Models](<https://huggingface.co/blog/leaderboard-llamaguard>) | 原文链接 |
-| 2024-05-22 | [Deploy models on AWS Inferentia2 from Hugging Face](<https://huggingface.co/blog/inferentia-inference-endpoints>) | 原文链接 |
-| 2024-05-21 | [Introducing Spaces Dev Mode for a seamless developer experience](<https://huggingface.co/blog/spaces-dev-mode>) | 原文链接 |
-| 2024-05-21 | [Hugging Face on AMD Instinct MI300 GPU](<https://huggingface.co/blog/huggingface-amd-mi300>) | 原文链接 |
-| 2024-05-21 | [From cloud to developers: Hugging Face and Microsoft Deepen Collaboration](<https://huggingface.co/blog/microsoft-collaboration>) | 原文链接 |
-| 2024-05-21 | [Build AI on premise with Dell Enterprise Hub](<https://huggingface.co/blog/dell-enterprise-hub>) | 原文链接 |
+| 2024-05-24 | [Falcon 2: An 11B parameter pretrained language model and VLM, trained on over 5000B tokens and 11 languages](<https://huggingface.co/blog/falcon2-11b>) | Falcon 2 系列发布 11B 参数语言模型与 VLM，训练于 5000B tokens 和 11 种语言，支持多模态，优化推理成本与实用性。 |
+| 2024-05-24 | [CyberSecEval 2 - A Comprehensive Evaluation Framework for Cybersecurity Risks and Capabilities of Large Language Models](<https://huggingface.co/blog/leaderboard-llamaguard>) | CyberSecEval 2 提出一套综合评估框架，测试大语言模型在代码解释器滥用、攻击性安全能力及提示注入攻击中的脆弱性。该框架通过标准化基准评估 LLM 的网络安全风险。 |
+| 2024-05-22 | [Deploy models on AWS Inferentia2 from Hugging Face](<https://huggingface.co/blog/inferentia-inference-endpoints>) | Hugging Face 现已支持在 AWS Inferentia2 实例上部署模型。通过 optimum-neuron 库，用户可高效、低成本地在 Hugging Face Hub 中使用 Inf2 实例进行模型推理。 |
+| 2024-05-21 | [Introducing Spaces Dev Mode for a seamless developer experience](<https://huggingface.co/blog/spaces-dev-mode>) | Hugging Face Spaces 推出 Dev Mode，支持 PRO 用户通过一键连接 VS Code 或 SSH 直接编辑代码，无需使用 Git 推送更新。启用后可实时修改代码，提升开发效率。 |
+| 2024-05-21 | [Hugging Face on AMD Instinct MI300 GPU](<https://huggingface.co/blog/huggingface-amd-mi300>) | Hugging Face 实现 Llama 3 模型在 AMD Instinct MI300 GPU 上的部署，支持 Azure 云环境与本地 Ryzen AI PC 端运行。 |
+| 2024-05-21 | [From cloud to developers: Hugging Face and Microsoft Deepen Collaboration](<https://huggingface.co/blog/microsoft-collaboration>) | 微软与 Hugging Face 深化合作，推出 Azure 模型目录中扩展的 Hugging Face 模型集合，提供超千个开源模型，助力云 AI 开发者更便捷地使用开放模型。 |
+| 2024-05-21 | [Build AI on premise with Dell Enterprise Hub](<https://huggingface.co/blog/dell-enterprise-hub>) | Dell 发布 Dell Enterprise Hub，集成于 Hugging Face 平台，支持企业基于 Dell 硬件在本地训练和部署开源大语言模型，简化了私有环境中 AI 模型的开发与部署流程。 |
 | 2024-05-16 | [Unlocking Longer Generation with Key-Value Cache Quantization](<https://huggingface.co/blog/kv-cache-quantization>) | [官方中文](https://huggingface.co/blog/zh/kv-cache-quantization) |
 | 2024-05-14 | [PaliGemma – Google's Cutting-Edge Open Vision Language Model](<https://huggingface.co/blog/paligemma>) | [官方中文](https://huggingface.co/blog/zh/paligemma) |
-| 2024-05-14 | [Introducing the Open Arabic LLM Leaderboard](<https://huggingface.co/blog/leaderboard-arabic>) | 原文链接 |
+| 2024-05-14 | [Introducing the Open Arabic LLM Leaderboard](<https://huggingface.co/blog/leaderboard-arabic>) | 推出开放阿拉伯语言大模型评估榜单（OALL），用于系统性评测和比较阿拉伯大语言模型的性能，推动阿拉伯语言处理技术发展。 |
 | 2024-05-14 | [Hugging Face x LangChain : A new partner package](<https://huggingface.co/blog/langchain>) | [官方中文](https://huggingface.co/blog/zh/langchain) |
 | 2024-05-13 | [License to Call: Introducing Transformers Agents 2.0](<https://huggingface.co/blog/agents>) | [官方中文](https://huggingface.co/blog/zh/agents) |
-| 2024-05-09 | [Subscribe to Enterprise Hub with your AWS Account](<https://huggingface.co/blog/enterprise-hub-aws-marketplace>) | 原文链接 |
+| 2024-05-09 | [Subscribe to Enterprise Hub with your AWS Account](<https://huggingface.co/blog/enterprise-hub-aws-marketplace>) | 企业通过 AWS 账户订阅 Hugging Face Enterprise Hub，启用单点登录、资源分组、欧洲存储区、审计日志及高级计算资源，实现私有化、安全的 AI 开发。 |
 | 2024-05-09 | [Building Cost-Efficient Enterprise RAG applications with Intel Gaudi 2 and Intel Xeon](<https://huggingface.co/blog/cost-efficient-rag-applications-with-intel>) | [官方中文](https://huggingface.co/blog/zh/cost-efficient-rag-applications-with-intel) |
-| 2024-05-05 | [Introducing the Open Leaderboard for Hebrew LLMs!](<https://huggingface.co/blog/leaderboard-hebrew>) | 原文链接 |
-| 2024-05-03 | [Bringing the Artificial Analysis LLM Performance Leaderboard to Hugging Face](<https://huggingface.co/blog/leaderboard-artificial-analysis>) | 原文链接 |
+| 2024-05-05 | [Introducing the Open Leaderboard for Hebrew LLMs!](<https://huggingface.co/blog/leaderboard-hebrew>) | 开放希伯来语大模型排行榜针对希伯来语的词根、前后缀和复杂屈折变化设计测试。团队说明了直接照搬英文评测可能遗漏哪些语言特征，以及如何比较模型的理解和生成能力。 |
+| 2024-05-03 | [Bringing the Artificial Analysis LLM Performance Leaderboard to Hugging Face](<https://huggingface.co/blog/leaderboard-artificial-analysis>) | Artificial Analysis 构建了涵盖 100 多个服务器端 LLM API 的性能评估排行榜，综合衡量价格、速度与质量。该榜单现上线 Hugging Face，助力开发者选择最优模型。 |
 | 2024-05-01 | [Powerful ASR + diarization + speculative decoding with Hugging Face Inference Endpoints](<https://huggingface.co/blog/asr-diarization>) | [官方中文](https://huggingface.co/blog/zh/asr-diarization) |
-| 2024-04-30 | [Improving Prompt Consistency with Structured Generations](<https://huggingface.co/blog/evaluation-structured-outputs>) | 原文链接 |
+| 2024-04-30 | [Improving Prompt Consistency with Structured Generations](<https://huggingface.co/blog/evaluation-structured-outputs>) | 即使提供的信息相同，提示格式的细微变化也会改变模型评测成绩。Hugging Face 和 Dottxt 测试了约束输出格式的结构化生成方法，考察它能否减小这种波动。 |
 | 2024-04-29 | [StarCoder2-Instruct: Fully Transparent and Permissive Self-Alignment for Code Generation](<https://huggingface.co/blog/sc2-instruct>) | [官方中文](https://huggingface.co/blog/zh/sc2-instruct) |
-| 2024-04-23 | [Introducing the Open Chain of Thought Leaderboard](<https://huggingface.co/blog/leaderboard-cot>) | 原文链接 |
+| 2024-04-23 | [Introducing the Open Chain of Thought Leaderboard](<https://huggingface.co/blog/leaderboard-cot>) | Open CoT Leaderboard 评估 LLM 生成链式思维推理轨迹的能力，通过对比启用与禁用 CoT 时的准确率差异，衡量其推理提升效果。使用对数似然准确率评估多选任务在无 CoT 情况下的表现。 |
 | 2024-04-22 | [Jack of All Trades, Master of Some, a Multi-Purpose Transformer Agent](<https://huggingface.co/blog/jat>) | [官方中文](https://huggingface.co/blog/zh/jat) |
 | 2024-04-19 | [The Open Medical-LLM Leaderboard: Benchmarking Large Language Models in Healthcare](<https://huggingface.co/blog/leaderboard-medicalllm>) | [官方中文](https://huggingface.co/blog/zh/leaderboard-medicalllm) |
 | 2024-04-18 | [Welcome Llama 3 - Meta's new open LLM](<https://huggingface.co/blog/llama3>) | [官方中文](https://huggingface.co/blog/zh/llama3) |
 | 2024-04-16 | [Ryght’s Journey to Empower Healthcare and Life Sciences with Expert Support from Hugging Face](<https://huggingface.co/blog/ryght-case-study>) | [官方中文](https://huggingface.co/blog/zh/ryght-case-study) |
-| 2024-04-16 | [Running Privacy-Preserving Inferences on Hugging Face Endpoints](<https://huggingface.co/blog/fhe-endpoints>) | 原文链接 |
-| 2024-04-16 | [Introducing the LiveCodeBench Leaderboard - Holistic and Contamination-Free Evaluation of Code LLMs](<https://huggingface.co/blog/leaderboard-livecodebench>) | 原文链接 |
+| 2024-04-16 | [Running Privacy-Preserving Inferences on Hugging Face Endpoints](<https://huggingface.co/blog/fhe-endpoints>) | Zama 利用完全同态加密（FHE）在 Hugging Face Endpoints 上部署 Concrete ML 模型，实现加密环境下的隐私保护推理。用户可通过 Hugging Face 一键部署和调用 FHE 模型，完成对敏感数据的加密计算。 |
+| 2024-04-16 | [Introducing the LiveCodeBench Leaderboard - Holistic and Contamination-Free Evaluation of Code LLMs](<https://huggingface.co/blog/leaderboard-livecodebench>) | LiveCodeBench 由伯克利、MIT 和康奈尔研究人员开发，整合 LeetCode、AtCoder 和 CodeForces 的编程题，按发布时间窗口评估模型，支持代码生成、自修复、测试输出预测和代码执行四项任务，实现无污染的长期能力评测。 |
 | 2024-04-16 | [AI Apps in a Flash with Gradio's Reload Mode](<https://huggingface.co/blog/gradio-reload>) | [官方中文](https://huggingface.co/blog/zh/gradio-reload) |
 | 2024-04-15 | [Introducing Idefics2: A Powerful 8B Vision-Language Model for the community](<https://huggingface.co/blog/idefics2>) | [官方中文](https://huggingface.co/blog/zh/idefics2) |
 | 2024-04-11 | [Vision Language Models Explained](<https://huggingface.co/blog/vlms>) | [官方中文](https://huggingface.co/blog/zh/vlms) |
 | 2024-04-10 | [Making thousands of open LLMs bloom in the Vertex AI Model Garden](<https://huggingface.co/blog/google-cloud-model-garden>) | [官方中文](https://huggingface.co/blog/zh/google-cloud-model-garden) |
-| 2024-04-09 | [CodeGemma - an official Google release for code LLMs](<https://huggingface.co/blog/codegemma>) | 原文链接 |
-| 2024-04-08 | [Public Policy at Hugging Face](<https://huggingface.co/blog/policy-blog>) | 原文链接 |
-| 2024-04-04 | [Text2SQL using Hugging Face Dataset Viewer API and Motherduck DuckDB-NSQL-7B](<https://huggingface.co/blog/duckdb-nsql-7b>) | 原文链接 |
+| 2024-04-09 | [CodeGemma - an official Google release for code LLMs](<https://huggingface.co/blog/codegemma>) | CodeGemma 包括三款代码模型。2B 基础版擅长代码填充和续写，7B 基础版兼顾代码和自然语言，7B 指令版则可围绕代码与用户对话。 |
+| 2024-04-08 | [Public Policy at Hugging Face](<https://huggingface.co/blog/policy-blog>) | Hugging Face 向政策制定者提供伦理导向的研究、透明度机制与平台安全措施。内容基于社区实际需求，由研发、法律及伦理专家共同制定并持续更新。 |
+| 2024-04-04 | [Text2SQL using Hugging Face Dataset Viewer API and Motherduck DuckDB-NSQL-7B](<https://huggingface.co/blog/duckdb-nsql-7b>) | 通过 Hugging Face Dataset Viewer API 与 Motherduck DuckDB-NSQL-7B 集成，实现 Text2SQL 任务，利用大语言模型将自然语言查询转化为结构化 SQL 语句，提升数据交互效率与准确性。 |
 | 2024-04-04 | [Hugging Face partners with Wiz Research to Improve AI Security](<https://huggingface.co/blog/hugging-face-wiz-security-blog>) | [官方中文](https://huggingface.co/blog/zh/hugging-face-wiz-security-blog) |
 | 2024-04-03 | [Blazing Fast SetFit Inference with 🤗 Optimum Intel on Xeon](<https://huggingface.co/blog/setfit-optimum-intel>) | [官方中文](https://huggingface.co/blog/zh/setfit-optimum-intel) |
 | 2024-04-02 | [Bringing serverless GPU inference to Hugging Face users](<https://huggingface.co/blog/cloudflare-workers-ai>) | [官方中文](https://huggingface.co/blog/zh/cloudflare-workers-ai) |
-| 2024-03-25 | [Pollen-Vision: Unified interface for Zero-Shot vision models in robotics](<https://huggingface.co/blog/pollen-vision>) | 原文链接 |
+| 2024-03-25 | [Pollen-Vision: Unified interface for Zero-Shot vision models in robotics](<https://huggingface.co/blog/pollen-vision>) | Pollen-Vision 库实现零样本视觉模型在机器人中的统一调用，支持未知物体识别与抓取决策。通过集成多模态视觉模型，达瑞机器人可自主理解环境并执行操作。 |
 | 2024-03-22 | [Total noob’s intro to Hugging Face Transformers](<https://huggingface.co/blog/noob_intro_transformers>) | [官方中文](https://huggingface.co/blog/zh/noob_intro_transformers) |
 | 2024-03-22 | [Binary and Scalar Embedding Quantization for Significantly Faster & Cheaper Retrieval](<https://huggingface.co/blog/embedding-quantization>) | [官方中文](https://huggingface.co/blog/zh/embedding-quantization) |
-| 2024-03-21 | [Introducing the Chatbot Guardrails Arena](<https://huggingface.co/blog/arena-lighthouz>) | 原文链接 |
-| 2024-03-20 | [GaLore: Advancing Large Model Training on Consumer-grade Hardware](<https://huggingface.co/blog/galore>) | 原文链接 |
+| 2024-03-21 | [Introducing the Chatbot Guardrails Arena](<https://huggingface.co/blog/arena-lighthouz>) | Lighthouz AI 与 Hugging Face 联合推出 Chatbot Guardrails Arena，通过压力测试验证 LLM 及隐私防护机制在泄露敏感数据方面的有效性。 |
+| 2024-03-20 | [GaLore: Advancing Large Model Training on Consumer-grade Hardware](<https://huggingface.co/blog/galore>) | GaLore 把梯度投影到低秩子空间，减少训练时保存优化器状态所需的显存。作者以消费级显卡为例，介绍了这种方法如何让有限硬件容纳更大规模的模型训练。 |
 | 2024-03-20 | [Cosmopedia: how to create large-scale synthetic data for pre-training Large Language Models](<https://huggingface.co/blog/cosmopedia>) | [官方中文](https://huggingface.co/blog/zh/cosmopedia) |
 | 2024-03-20 | [A Chatbot on your Laptop: Phi-2 on Intel Meteor Lake](<https://huggingface.co/blog/phi2-intel-meteor-lake>) | [官方中文](https://huggingface.co/blog/zh/phi2-intel-meteor-lake) |
 | 2024-03-18 | [Quanto: a PyTorch quantization backend for Optimum](<https://huggingface.co/blog/quanto-introduction>) | [官方中文](https://huggingface.co/blog/zh/quanto-introduction) |
 | 2024-03-18 | [Easily Train Models with H100 GPUs on NVIDIA DGX Cloud](<https://huggingface.co/blog/train-dgx-cloud>) | [官方中文](https://huggingface.co/blog/zh/train-dgx-cloud) |
-| 2024-03-15 | [Unlocking the conversion of Web Screenshots into HTML Code with the WebSight Dataset](<https://huggingface.co/blog/websight>) | 原文链接 |
+| 2024-03-15 | [Unlocking the conversion of Web Screenshots into HTML Code with the WebSight Dataset](<https://huggingface.co/blog/websight>) | WebSight 将合成网页的截图与对应的 HTML 源代码配对，用于训练视觉语言模型。研究者可以据此测试模型能否从页面外观还原布局和代码。 |
 | 2024-03-15 | [CPU Optimized Embeddings with 🤗 Optimum Intel and fastRAG](<https://huggingface.co/blog/intel-fast-embedding>) | [官方中文](https://huggingface.co/blog/zh/intel-fast-embedding) |
-| 2024-03-05 | [Introducing ConTextual: How well can your Multimodal model jointly reason over text and image in text-rich scenes?](<https://huggingface.co/blog/leaderboard-contextual>) | 原文链接 |
+| 2024-03-05 | [Introducing ConTextual: How well can your Multimodal model jointly reason over text and image in text-rich scenes?](<https://huggingface.co/blog/leaderboard-contextual>) | ConTextual 是一组用于评估大语言多模态模型在图文场景中理解文本与视觉交互能力的基准数据集，聚焦于文本丰富场景下的上下文感知视觉推理任务。 |
 | 2024-03-04 | [Data is better together: Enabling communities to collectively build better datasets together using Argilla and Hugging Face Spaces](<https://huggingface.co/blog/community-datasets>) | [官方中文](https://huggingface.co/blog/zh/community-datasets) |
 | 2024-02-29 | [Text-Generation Pipeline on Intel® Gaudi® 2 AI Accelerator](<https://huggingface.co/blog/textgen-pipe-gaudi>) | [官方中文](https://huggingface.co/blog/zh/textgen-pipe-gaudi) |
 | 2024-02-28 | [StarCoder2 and The Stack v2](<https://huggingface.co/blog/starcoder2>) | [官方中文](https://huggingface.co/blog/zh/starcoder2) |
 | 2024-02-27 | [TTS Arena: Benchmarking Text-to-Speech Models in the Wild](<https://huggingface.co/blog/arena-tts>) | [官方中文](https://huggingface.co/blog/zh/arena-tts) |
 | 2024-02-26 | [AI Watermarking 101: Tools and Techniques](<https://huggingface.co/blog/watermarking>) | [官方中文](https://huggingface.co/blog/zh/watermarking) |
 | 2024-02-23 | [🪆 Introduction to Matryoshka Embedding Models](<https://huggingface.co/blog/matryoshka>) | [官方中文](https://huggingface.co/blog/zh/matryoshka) |
-| 2024-02-23 | [Introducing the Red-Teaming Resistance Leaderboard](<https://huggingface.co/blog/leaderboard-haizelab>) | 原文链接 |
+| 2024-02-23 | [Introducing the Red-Teaming Resistance Leaderboard](<https://huggingface.co/blog/leaderboard-haizelab>) | Haize Labs 发布 Red Teaming Resistance Benchmark，通过系统性测试评估大语言模型在对抗恶意引导下的安全性与鲁棒性，推动 LLM 负责任发展。 |
 | 2024-02-23 | [Fine-Tuning Gemma Models in Hugging Face](<https://huggingface.co/blog/gemma-peft>) | [官方中文](https://huggingface.co/blog/zh/gemma-peft) |
 | 2024-02-21 | [Welcome Gemma - Google’s new open LLM](<https://huggingface.co/blog/gemma>) | [官方中文](https://huggingface.co/blog/zh/gemma) |
-| 2024-02-20 | [Introducing the Open Ko-LLM Leaderboard: Leading the Korean LLM Evaluation Ecosystem](<https://huggingface.co/blog/leaderboard-upstage>) | 原文链接 |
-| 2024-02-19 | [🤗 PEFT welcomes new merging methods](<https://huggingface.co/blog/peft_merging>) | 原文链接 |
+| 2024-02-20 | [Introducing the Open Ko-LLM Leaderboard: Leading the Korean LLM Evaluation Ecosystem](<https://huggingface.co/blog/leaderboard-upstage>) | Upstage 于 2023 年 9 月推出 Open Ko-LLM Leaderboard，建立韩语大模型评估生态，推动研究成果共享与透明化，促进韩语大模型技术发展。 |
+| 2024-02-19 | [🤗 PEFT welcomes new merging methods](<https://huggingface.co/blog/peft_merging>) | Omar Sanseviero 发现了模型合并中的优化方法，提出使用 mergekit 库降低内存消耗，提升多模型合并效率。该方法支持在有限内存下高效处理大语言模型的合并任务。 |
 | 2024-02-16 | [Synthetic data: save money, time and carbon with open source](<https://huggingface.co/blog/synthetic-data-save-costs>) | [官方中文](https://huggingface.co/blog/zh/synthetic-data-save-costs) |
-| 2024-02-14 | [AMD Pervasive AI Developer Contest!](<https://huggingface.co/blog/amd_pervasive_developer_ai_contest>) | 原文链接 |
-| 2024-02-08 | [From OpenAI to Open LLMs with Messages API on Hugging Face](<https://huggingface.co/blog/tgi-messages-api>) | 原文链接 |
-| 2024-02-03 | [SegMoE: Segmind Mixture of Diffusion Experts](<https://huggingface.co/blog/segmoe>) | 原文链接 |
-| 2024-02-02 | [NPHardEval Leaderboard: Unveiling the Reasoning Abilities of Large Language Models through Complexity Classes and Dynamic Updates](<https://huggingface.co/blog/leaderboard-nphardeval>) | 原文链接 |
-| 2024-02-01 | [Patch Time Series Transformer in Hugging Face](<https://huggingface.co/blog/patchtst>) | 原文链接 |
-| 2024-02-01 | [Hugging Face Text Generation Inference available for AWS Inferentia2](<https://huggingface.co/blog/text-generation-inference-on-inferentia2>) | 原文链接 |
-| 2024-02-01 | [Constitutional AI with Open LLMs](<https://huggingface.co/blog/constitutional_ai>) | 原文链接 |
+| 2024-02-14 | [AMD Pervasive AI Developer Contest!](<https://huggingface.co/blog/amd_pervasive_developer_ai_contest>) | 开发者通过 AMD Pervasive AI Developer Contest 获得免费访问 700 台 AMD 硬件的资格，可参与生成式 AI、机器人 AI 和 PC AI 三大类别竞赛，赢取最高 1 万美元奖金及 Radeon PRO W7900、Kria KR260、Ryzen AI PC 或 Instinct MI210 加速器等设备。 |
+| 2024-02-08 | [From OpenAI to Open LLMs with Messages API on Hugging Face](<https://huggingface.co/blog/tgi-messages-api>) | Hugging Face TGI 1.4.0 推出 Messages API，支持 OpenAI Chat Completion 兼容性。用户可直接用 OpenAI 客户端或 LangChain 等工具，无缝迁移从 GPT4 到 Mixtral、Llama2 等开源模型。 |
+| 2024-02-03 | [SegMoE: Segmind Mixture of Diffusion Experts](<https://huggingface.co/blog/segmoe>) | SegMoE 是一种基于扩散模型的混合专家架构，通过在 Stable Diffusion 架构中替换前馈层为稀疏 MoE 层，实现多专家并行处理。每个 token 由路由网络选择最合适的专家进行高效生成。 |
+| 2024-02-02 | [NPHardEval Leaderboard: Unveiling the Reasoning Abilities of Large Language Models through Complexity Classes and Dynamic Updates](<https://huggingface.co/blog/leaderboard-nphardeval>) | NPHardEval leaderboard 提出 900 道覆盖 NP-Hard 复杂度类的算法问题，动态更新每月一次，以量化评估大语言模型的推理能力。 |
+| 2024-02-01 | [Patch Time Series Transformer in Hugging Face](<https://huggingface.co/blog/patchtst>) | PatchTST 在 Electricity 数据集上实现时序预测，并通过零样本迁移学习在 ETTh1 数据集上验证预测性能。后续通过线性探针和微调提升目标域测试性能。 |
+| 2024-02-01 | [Hugging Face Text Generation Inference available for AWS Inferentia2](<https://huggingface.co/blog/text-generation-inference-on-inferentia2>) | Hugging Face Text Generation Inference（TGI）现已支持 AWS Inferentia2 和 Amazon SageMaker。通过 Tensor Parallelism 与连续批处理，实现 Llama、Mistral 等大语言模型的高效生产部署。 |
+| 2024-02-01 | [Constitutional AI with Open LLMs](<https://huggingface.co/blog/constitutional_ai>) | Anthropic 提出宪法 AI（CAI）技术，使大模型在生成内容时能自我批判并依据预设原则进行修正，无需依赖昂贵的人类反馈即可实现价值观对齐。 |
 | 2024-01-31 | [Introducing the Enterprise Scenarios Leaderboard: a Leaderboard for Real World Use Cases](<https://huggingface.co/blog/leaderboard-patronus>) | [官方中文](https://huggingface.co/blog/zh/leaderboard-patronus) |
 | 2024-01-30 | [Accelerate StarCoder with 🤗 Optimum Intel on Xeon: Q8/Q4 and Speculative Decoding](<https://huggingface.co/blog/intel-starcoder-quantization>) | [官方中文](https://huggingface.co/blog/zh/intel-starcoder-quantization) |
-| 2024-01-29 | [The Hallucinations Leaderboard, an Open Effort to Measure Hallucinations in Large Language Models](<https://huggingface.co/blog/leaderboard-hallucinations>) | 原文链接 |
+| 2024-01-29 | [The Hallucinations Leaderboard, an Open Effort to Measure Hallucinations in Large Language Models](<https://huggingface.co/blog/leaderboard-hallucinations>) | Hallucinations Leaderboard 通过设计针对事实一致性的基准测试，评估多种大语言模型在上下文学习中的幻觉表现，提供公开可比的量化结果。 |
 | 2024-01-26 | [An Introduction to AI Secure LLM Safety Leaderboard](<https://huggingface.co/blog/leaderboard-decodingtrust>) | [官方中文](https://huggingface.co/blog/zh/leaderboard-decodingtrust) |
-| 2024-01-25 | [Hugging Face and Google partner for open AI collaboration](<https://huggingface.co/blog/gcp-partnership>) | 原文链接 |
+| 2024-01-25 | [Hugging Face and Google partner for open AI collaboration](<https://huggingface.co/blog/gcp-partnership>) | Hugging Face 与 Google Cloud 合作，联合推动开放模型与开源技术在云平台的应用。双方将协同优化开放科学、开源生态、云服务及硬件能力，助力企业基于最新开放模型构建自研 AI。 |
 | 2024-01-24 | [Open-source LLMs as LangChain Agents](<https://huggingface.co/blog/open-source-llms-as-agents>) | [官方中文](https://huggingface.co/blog/zh/open-source-llms-as-agents) |
-| 2024-01-19 | [PatchTSMixer in HuggingFace](<https://huggingface.co/blog/patchtsmixer>) | 原文链接 |
-| 2024-01-19 | [Fine-Tune W2V2-Bert for low-resource ASR with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-w2v2-bert>) | 原文链接 |
-| 2024-01-18 | [Preference Tuning LLMs with Direct Preference Optimization Methods](<https://huggingface.co/blog/pref-tuning>) | 原文链接 |
-| 2024-01-15 | [Accelerating SD Turbo and SDXL Turbo Inference with ONNX Runtime and Olive](<https://huggingface.co/blog/sdxl_ort_inference>) | 原文链接 |
+| 2024-01-19 | [PatchTSMixer in HuggingFace](<https://huggingface.co/blog/patchtsmixer>) | PatchTSMixer 采用 MLP-Mixer 架构，实现轻量级时间序列建模，支持跨 Patch、通道和隐藏特征的混合。提供从门控注意力到自注意力的多种机制，支持自定义配置。 |
+| 2024-01-19 | [Fine-Tune W2V2-Bert for low-resource ASR with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-w2v2-bert>) | 研究基于 Wav2Vec2-Bert 模型，通过🤗 Transformers 框架实现低资源场景下的语音识别。利用仅 10 分钟标注音频数据进行微调，在 LibriSpeech 数据集上达到 5% 的词错误率。 |
+| 2024-01-18 | [Preference Tuning LLMs with Direct Preference Optimization Methods](<https://huggingface.co/blog/pref-tuning>) | 在 TRL 中修复了 IPO 的损失计算错误，将对数似然损失改为平均而非求和。实验结果表明 IPO 与 DPO 相当，优于 KTO，在配对偏好设置下表现更优。 |
+| 2024-01-15 | [Accelerating SD Turbo and SDXL Turbo Inference with ONNX Runtime and Olive](<https://huggingface.co/blog/sdxl_ort_inference>) | 通过 ONNX Runtime 的 CUDA 和 TensorRT 执行提供者优化，SD Turbo 和 SDXL Turbo 在 NVIDIA GPU 上的推理速度显著提升，推理时间大幅缩短。 |
 | 2024-01-14 | [Run ComfyUI workflows for free with Gradio on Hugging Face Spaces](<https://huggingface.co/blog/run-comfyui-workflows-on-spaces>) | [官方中文](https://huggingface.co/blog/zh/run-comfyui-workflows-on-spaces) |
-| 2024-01-12 | [A guide to setting up your own Hugging Face leaderboard: an end-to-end example with Vectara's hallucination leaderboard](<https://huggingface.co/blog/leaderboard-vectara>) | 原文链接 |
-| 2024-01-10 | [Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL](<https://huggingface.co/blog/unsloth-trl>) | 原文链接 |
-| 2024-01-04 | [Welcome aMUSEd: Efficient Text-to-Image Generation](<https://huggingface.co/blog/amused>) | 原文链接 |
+| 2024-01-12 | [A guide to setting up your own Hugging Face leaderboard: an end-to-end example with Vectara's hallucination leaderboard](<https://huggingface.co/blog/leaderboard-vectara>) | Vectara 推出 Hughes Hallucination Evaluation Model（HHEM），用于量化 LLM 生成非事实性或偏离源内容的文本。该模型在 Llama 2、Mistral 7B 及 GPT-4、Claude、Gemini 等模型上验证，揭示了不同模型在幻觉倾向上的显著差异。 |
+| 2024-01-10 | [Make LLM Fine-tuning 2x faster with Unsloth and 🤗 TRL](<https://huggingface.co/blog/unsloth-trl>) | 教程展示如何把 Unsloth 与 TRL 结合，用于 Llama 和 Mistral 等模型的参数高效微调。作者比较了不同训练配置下的耗时和显存占用，说明自定义算子如何减少计算开销。 |
+| 2024-01-04 | [Welcome aMUSEd: Efficient Text-to-Image Generation](<https://huggingface.co/blog/amused>) | aMUSEd 是一种高效的非扩散文本到图像模型，基于掩码图像模型（MIM）方法，相比潜扩散模型减少推理步骤并提升可解释性。支持单图风格迁移，适用于文本生成与个性化风格图像生成。 |
 | 2024-01-02 | [LoRA training scripts of the world, unite!](<https://huggingface.co/blog/sdxl_lora_advanced_script>) | [官方中文](https://huggingface.co/blog/zh/sdxl_lora_advanced_script) |
 | 2023-12-20 | [Speculative Decoding for 2x Faster Whisper Inference](<https://huggingface.co/blog/whisper-speculative-decoding>) | [官方中文](https://huggingface.co/blog/zh/whisper-speculative-decoding) |
 | 2023-12-18 | [2023, year of open LLMs](<https://huggingface.co/blog/2023-in-llms>) | [官方中文](https://huggingface.co/blog/zh/2023-in-llms) |
 | 2023-12-11 | [Welcome Mixtral - a SOTA Mixture of Experts on Hugging Face](<https://huggingface.co/blog/mixtral>) | [官方中文](https://huggingface.co/blog/zh/mixtral) |
 | 2023-12-11 | [Mixture of Experts Explained](<https://huggingface.co/blog/moe>) | [已有中文](../zhihu-articles/posts/674698482.md) · [官方中文](https://huggingface.co/blog/zh/moe) |
 | 2023-12-06 | [SetFitABSA: Few-Shot Aspect Based Sentiment Analysis using SetFit](<https://huggingface.co/blog/setfit-absa>) | [官方中文](https://huggingface.co/blog/zh/setfit-absa) |
-| 2023-12-05 | [Optimum-NVIDIA Unlocking blazingly fast LLM inference in just 1 line of code](<https://huggingface.co/blog/optimum-nvidia>) | 原文链接 |
-| 2023-12-05 | [Goodbye cold boot - how we made LoRA Inference 300% faster](<https://huggingface.co/blog/lora-adapters-dynamic-loading>) | 原文链接 |
-| 2023-12-05 | [AMD + 🤗: Large Language Models Out-of-the-Box Acceleration with AMD GPU](<https://huggingface.co/blog/huggingface-and-optimum-amd>) | 原文链接 |
+| 2023-12-05 | [Optimum-NVIDIA Unlocking blazingly fast LLM inference in just 1 line of code](<https://huggingface.co/blog/optimum-nvidia>) | Optimum-NVIDIA 把 NVIDIA 平台上的推理优化封装在模型加载接口中。教程展示怎样用一行代码切换推理后端，并通过实测比较优化前后的生成吞吐量。 |
+| 2023-12-05 | [Goodbye cold boot - how we made LoRA Inference 300% faster](<https://huggingface.co/blog/lora-adapters-dynamic-loading>) | 团队让 Stable Diffusion 基础模型常驻显存，按用户请求切换 LoRA 适配器。这样，多位用户可以共用一个已经预热的模型，减少每次切换图像风格时的冷启动开销。 |
+| 2023-12-05 | [AMD + 🤗: Large Language Models Out-of-the-Box Acceleration with AMD GPU](<https://huggingface.co/blog/huggingface-and-optimum-amd>) | AMD 与 Hugging Face 合作推出 AI 模型即开即用加速方案，支持通过 AMD Instinct MI300 系列服务器 GPU 实现高性能推理，无需修改代码即可在 AMD 硬件上运行最新 AI 模型。 |
 | 2023-12-01 | [Open LLM Leaderboard: DROP deep dive](<https://huggingface.co/blog/open-llm-leaderboard-drop>) | [官方中文](https://huggingface.co/blog/zh/open-llm-leaderboard-drop) |
 | 2023-11-09 | [SDXL in 4 steps with Latent Consistency LoRAs](<https://huggingface.co/blog/lcm_lora>) | [官方中文](https://huggingface.co/blog/zh/lcm_lora) |
-| 2023-11-07 | [Make your llama generation time fly with AWS Inferentia2](<https://huggingface.co/blog/inferentia-llama2>) | 原文链接 |
-| 2023-11-07 | [Introducing Prodigy-HF: a direct integration with Hugging Face](<https://huggingface.co/blog/prodigy-hf>) | 原文链接 |
+| 2023-11-07 | [Make your llama generation time fly with AWS Inferentia2](<https://huggingface.co/blog/inferentia-llama2>) | 使用 optimum-neuron 在 AWS Inferentia2 实例上部署 Llama 2 模型，实现文本生成任务的高效推理。通过 Hugging Face Neuron DLAMI 预装环境，简化了部署与运行流程。 |
+| 2023-11-07 | [Introducing Prodigy-HF: a direct integration with Hugging Face](<https://huggingface.co/blog/prodigy-hf>) | Prodigy-HF 推出直接集成 Hugging Face 的代码模板，支持在标注流程中无缝调用 Hugging Face 模型与工具。用户可通过 Python 脚本实现与 Hugging Face 生态的定制化标注工作流。 |
 | 2023-11-07 | [Comparing the Performance of LLMs: A Deep Dive into Roberta, Llama 2, and Mistral for Disaster Tweets Analysis with Lora](<https://huggingface.co/blog/Lora-for-sequence-classification-with-Roberta-Llama-Mistral>) | [官方中文](https://huggingface.co/blog/zh/Lora-for-sequence-classification-with-Roberta-Llama-Mistral) |
 | 2023-11-03 | [Introducing Storage Regions on the HF Hub](<https://huggingface.co/blog/regions>) | [官方中文](https://huggingface.co/blog/zh/regions) |
 | 2023-10-27 | [Personal Copilot: Train Your Own Coding Assistant](<https://huggingface.co/blog/personal-copilot>) | [官方中文](https://huggingface.co/blog/zh/personal-copilot) |
-| 2023-10-25 | [Interactively explore your Huggingface dataset with one line of code](<https://huggingface.co/blog/scalable-data-inspection>) | 原文链接 |
+| 2023-10-25 | [Interactively explore your Huggingface dataset with one line of code](<https://huggingface.co/blog/scalable-data-inspection>) | 使用 Renumics Spotlight，通过一行代码即可交互式可视化 Hugging Face 数据集中的关键聚类。利用模型预测和嵌入结果，快速识别数据段落与模型失效模式。 |
 | 2023-10-24 | [The N Implementation Details of RLHF with PPO](<https://huggingface.co/blog/the_n_implementation_details_of_rlhf_with_ppo>) | [官方中文](https://huggingface.co/blog/zh/the_n_implementation_details_of_rlhf_with_ppo) |
-| 2023-10-24 | [Exploring simple optimizations for SDXL](<https://huggingface.co/blog/simple_sdxl_optimizations>) | 原文链接 |
-| 2023-10-24 | [Deploy Embedding Models with Hugging Face Inference Endpoints](<https://huggingface.co/blog/inference-endpoints-embeddings>) | 原文链接 |
+| 2023-10-24 | [Exploring simple optimizations for SDXL](<https://huggingface.co/blog/simple_sdxl_optimizations>) | 在 A100 GPU 上测试 SDXL 推理优化，通过减少生成图像数量与迭代次数，降低内存占用与推理延迟，验证了模型压缩与推理策略的可行性。 |
+| 2023-10-24 | [Deploy Embedding Models with Hugging Face Inference Endpoints](<https://huggingface.co/blog/inference-endpoints-embeddings>) | 使用 Hugging Face Inference Endpoints 部署嵌入模型，实现文本向量化表示，支持检索增强生成任务。通过向量相似度匹配快速检索语义相关数据，提升检索效率与生成质量。 |
 | 2023-10-19 | [Gradio-Lite: Serverless Gradio Running Entirely in Your Browser](<https://huggingface.co/blog/gradio-lite>) | [官方中文](https://huggingface.co/blog/zh/gradio-lite) |
-| 2023-10-04 | [Accelerating over 130,000 Hugging Face models with ONNX Runtime](<https://huggingface.co/blog/ort-accelerating-hf-models>) | 原文链接 |
-| 2023-10-03 | [🧨 Accelerating Stable Diffusion XL Inference with JAX on Cloud TPU v5e](<https://huggingface.co/blog/sdxl_jax>) | 原文链接 |
+| 2023-10-04 | [Accelerating over 130,000 Hugging Face models with ONNX Runtime](<https://huggingface.co/blog/ort-accelerating-hf-models>) | 使用 ONNX Runtime 加速 Hugging Face 上超过 13 万模型，其中 whisper-tiny 模型推理延迟平均降低 74.30%。支持主流大语言模型与云模型，提升推理性能与部署效率。 |
+| 2023-10-03 | [🧨 Accelerating Stable Diffusion XL Inference with JAX on Cloud TPU v5e](<https://huggingface.co/blog/sdxl_jax>) | Hugging Face Diffusers 支持在 Google Cloud TPU v5e 上使用 JAX 部署 Stable Diffusion XL。通过 TPU v5e 的并行计算能力，实现高效低延迟的推理，显著降低内存消耗与推理时间。 |
 | 2023-10-03 | [Chat Templates: An End to the Silent Performance Killer](<https://huggingface.co/blog/chat-templates>) | [官方中文](https://huggingface.co/blog/zh/chat-templates) |
-| 2023-10-02 | [Deploying the AI Comic Factory using the Inference API](<https://huggingface.co/blog/ai-comic-factory>) | 原文链接 |
+| 2023-10-02 | [Deploying the AI Comic Factory using the Inference API](<https://huggingface.co/blog/ai-comic-factory>) | 通过 Inference API 部署 AI Comic Factory，配置私有空间以减少等待时间，实现端到端的 AI 漫画生成应用。用户可无需强技术背景，快速部署并运行基于 Hugging Face 的 LLM 与 Stable Diffusion 模型。 |
 | 2023-09-29 | [Finetune Stable Diffusion Models with DDPO via TRL](<https://huggingface.co/blog/trl-ddpo>) | [官方中文](https://huggingface.co/blog/zh/trl-ddpo) |
-| 2023-09-29 | [Ethics and Society Newsletter #5: Hugging Face Goes To Washington and Other Summer 2023 Musings](<https://huggingface.co/blog/ethics-soc-5>) | 原文链接 |
+| 2023-09-29 | [Ethics and Society Newsletter #5: Hugging Face Goes To Washington and Other Summer 2023 Musings](<https://huggingface.co/blog/ethics-soc-5>) | Hugging Face 向美国国会提交证词，阐述 AI 伦理核心价值。其首席伦理科学家 Meg 及 CEO Clem 就 AI 透明度、安全与问责发表政策建议。 |
 | 2023-09-28 | [Non-engineers guide: Train a LLaMA 2 chatbot](<https://huggingface.co/blog/Llama2-for-non-engineers>) | [官方中文](https://huggingface.co/blog/zh/Llama2-for-non-engineers) |
-| 2023-09-26 | [Llama 2 on Amazon SageMaker a Benchmark](<https://huggingface.co/blog/llama-sagemaker-benchmark>) | 原文链接 |
-| 2023-09-22 | [Inference for PROs](<https://huggingface.co/blog/inference-pro>) | 原文链接 |
-| 2023-09-19 | [Rocket Money x Hugging Face: Scaling Volatile ML Models in Production​](<https://huggingface.co/blog/rocketmoney-case-study>) | 原文链接 |
-| 2023-09-18 | [Object Detection Leaderboard](<https://huggingface.co/blog/object-detection-leaderboard>) | 原文链接 |
+| 2023-09-26 | [Llama 2 on Amazon SageMaker a Benchmark](<https://huggingface.co/blog/llama-sagemaker-benchmark>) | 测试了不同规模的 Llama 2 在多种 Amazon EC2 实例上部署的延迟（ms/Token）与吞吐量（Tokens/秒），对比了成本、延迟与吞吐三个场景下的最优配置。结果表明，特定实例组合在不同场景下实现最佳性能。 |
+| 2023-09-22 | [Inference for PROs](<https://huggingface.co/blog/inference-pro>) | Hugging Face PRO 用户获赠精选模型的专属 API 端点，支持超快推理，并享有高于免费 API 的调用速率限制。 |
+| 2023-09-19 | [Rocket Money x Hugging Face: Scaling Volatile ML Models in Production​](<https://huggingface.co/blog/rocketmoney-case-study>) | Rocket Money 与 Hugging Face 合作，基于 Hugging Face 的模型基础设施，实现高波动性 ML 模型的生产级部署与持续维护，提升交易分类准确率与服务稳定性。 |
+| 2023-09-18 | [Object Detection Leaderboard](<https://huggingface.co/blog/object-detection-leaderboard>) | 基于 IoU、AP 和 AR 等指标，对 Hub 中物体检测模型进行评估与排名，揭示评价中的偏差与潜在问题。 |
 | 2023-09-18 | [Introduction to 3D Gaussian Splatting](<https://huggingface.co/blog/gaussian-splatting>) | [官方中文](https://huggingface.co/blog/zh/gaussian-splatting) |
 | 2023-09-15 | [Optimizing your LLM in production](<https://huggingface.co/blog/optimize-llm>) | [官方中文](https://huggingface.co/blog/zh/optimize-llm) |
-| 2023-09-13 | [Introducing Würstchen: Fast Diffusion for Image Generation](<https://huggingface.co/blog/wuerstchen>) | 原文链接 |
+| 2023-09-13 | [Introducing Würstchen: Fast Diffusion for Image Generation](<https://huggingface.co/blog/wuerstchen>) | Würstchen 采用两阶段压缩方法，通过 VQGAN 与扩散自编码器实现 42 倍空间压缩，显著降低训练与推理成本，实现高保真图像生成。 |
 | 2023-09-13 | [Fine-tuning Llama 2 70B using PyTorch FSDP](<https://huggingface.co/blog/ram-efficient-pytorch-fsdp>) | [官方中文](https://huggingface.co/blog/zh/ram-efficient-pytorch-fsdp) |
 | 2023-09-12 | [Overview of natively supported quantization schemes in 🤗 Transformers](<https://huggingface.co/blog/overview-quantization-transformers>) | [官方中文](https://huggingface.co/blog/zh/overview-quantization-transformers) |
-| 2023-09-11 | [SafeCoder vs. Closed-source Code Assistants](<https://huggingface.co/blog/safecoder-vs-closed-source-code-assistants>) | 原文链接 |
+| 2023-09-11 | [SafeCoder vs. Closed-source Code Assistants](<https://huggingface.co/blog/safecoder-vs-closed-source-code-assistants>) | SafeCoder 采用开源模型，支持自定义训练与集成，实现与团队技术栈的深度兼容，提升代码质量与开发效率。相比闭源工具，其透明性与可定制性更契合企业研发流程。 |
 | 2023-09-08 | [Efficient Controllable Generation for SDXL with T2I-Adapters](<https://huggingface.co/blog/t2i-sdxl-adapters>) | [官方中文](https://huggingface.co/blog/zh/t2i-sdxl-adapters) |
 | 2023-09-06 | [Spread Your Wings: Falcon 180B is here](<https://huggingface.co/blog/falcon-180b>) | [官方中文](https://huggingface.co/blog/zh/falcon-180b) |
-| 2023-09-01 | [Fetch Cuts ML Processing Latency by 50% Using Amazon SageMaker & Hugging Face](<https://huggingface.co/blog/fetch-case-study>) | 原文链接 |
+| 2023-09-01 | [Fetch Cuts ML Processing Latency by 50% Using Amazon SageMaker & Hugging Face](<https://huggingface.co/blog/fetch-case-study>) | Fetch 使用 Amazon SageMaker 与 Hugging Face 优化 ML 管道，将模型处理延迟降低 50%，提升扫描处理速度与准确率。 |
 | 2023-08-30 | [AudioLDM 2, but faster ⚡️](<https://huggingface.co/blog/audioldm2>) | [官方中文](https://huggingface.co/blog/zh/audioldm2) |
 | 2023-08-25 | [Deprecation of Git Authentication using password](<https://huggingface.co/blog/password-git-deprecation>) | [官方中文](https://huggingface.co/blog/zh/password-git-deprecation) |
 | 2023-08-25 | [Code Llama: Llama 2 learns to code](<https://huggingface.co/blog/codellama>) | [官方中文](https://huggingface.co/blog/zh/codellama) |
 | 2023-08-23 | [Making LLMs lighter with AutoGPTQ and transformers](<https://huggingface.co/blog/gptq-integration>) | [官方中文](https://huggingface.co/blog/zh/gptq-integration) |
 | 2023-08-22 | [Introducing SafeCoder](<https://huggingface.co/blog/safecoder>) | [官方中文](https://huggingface.co/blog/zh/safecoder) |
 | 2023-08-22 | [Introducing IDEFICS: An Open Reproduction of State-of-the-art Visual Langage Model](<https://huggingface.co/blog/idefics>) | [官方中文](https://huggingface.co/blog/zh/idefics) |
-| 2023-08-10 | [Hugging Face Hub on the AWS Marketplace: Pay with your AWS Account](<https://huggingface.co/blog/aws-marketplace>) | 原文链接 |
+| 2023-08-10 | [Hugging Face Hub on the AWS Marketplace: Pay with your AWS Account](<https://huggingface.co/blog/aws-marketplace>) | Hugging Face Hub 上线 AWS Marketplace，支持通过 AWS 账户直接支付使用费。用户可一键订阅，将 Hugging Face 服务与 AWS 账户绑定，便捷管理 Inference Endpoints、Spaces 硬件升级及 AutoTrain 等服务的 AI 模型使用。 |
 | 2023-08-09 | [Optimizing Bark using 🤗 Transformers](<https://huggingface.co/blog/optimizing-bark>) | [官方中文](https://huggingface.co/blog/zh/optimizing-bark) |
 | 2023-08-09 | [Deploying Hugging Face Models with BentoML: DeepFloyd IF in Action](<https://huggingface.co/blog/deploy-deepfloydif-using-bentoml>) | [官方中文](https://huggingface.co/blog/zh/deploy-deepfloydif-using-bentoml) |
-| 2023-08-08 | [Releasing Swift Transformers: Run On-Device LLMs in Apple Devices](<https://huggingface.co/blog/swift-coreml-llm>) | 原文链接 |
+| 2023-08-08 | [Releasing Swift Transformers: Run On-Device LLMs in Apple Devices](<https://huggingface.co/blog/swift-coreml-llm>) | Swift Transformers 为苹果平台开发者提供了在设备上运行语言模型的工具。作者从移动应用的网络和延迟限制出发，介绍如何在 Swift 中加载模型并在本地生成文本。 |
 | 2023-08-08 | [Fine-tune Llama 2 with DPO](<https://huggingface.co/blog/dpo-trl>) | [官方中文](https://huggingface.co/blog/zh/dpo-trl) |
-| 2023-08-04 | [Deploy MusicGen in no time with Inference Endpoints](<https://huggingface.co/blog/run-musicgen-as-an-api>) | 原文链接 |
+| 2023-08-04 | [Deploy MusicGen in no time with Inference Endpoints](<https://huggingface.co/blog/run-musicgen-as-an-api>) | 通过 Inference Endpoints 部署 MusicGen 模型，使用自定义处理函数（custom handler）实现文本与旋律输入，生成对应音乐输出。该方法支持无 Pipeline 模型的高效部署与推理。 |
 | 2023-08-02 | [Towards Encrypted Large Language Models with FHE](<https://huggingface.co/blog/encrypted-llm>) | [官方中文](https://huggingface.co/blog/zh/encrypted-llm) |
 | 2023-08-02 | [Huggy Lingo: Using Machine Learning to Improve Language Metadata on the Hugging Face Hub](<https://huggingface.co/blog/huggy-lingo>) | [官方中文](https://huggingface.co/blog/zh/huggy-lingo) |
 | 2023-08-01 | [Practical 3D Asset Generation: A Step-by-Step Guide](<https://huggingface.co/blog/3d-assets>) | [官方中文](https://huggingface.co/blog/zh/3d-assets) |
 | 2023-08-01 | [Open-sourcing Knowledge Distillation Code and Weights of SD-Small and SD-Tiny](<https://huggingface.co/blog/sd_distillation>) | [官方中文](https://huggingface.co/blog/zh/sd_distillation) |
-| 2023-07-27 | [Stable Diffusion XL on Mac with Advanced Core ML Quantization](<https://huggingface.co/blog/stable-diffusion-xl-coreml>) | 原文链接 |
-| 2023-07-24 | [Introducing Agents.js: Give tools to your LLMs using JavaScript](<https://huggingface.co/blog/agents-js>) | 原文链接 |
-| 2023-07-24 | [AI Policy @🤗: Open ML Considerations in the EU AI Act](<https://huggingface.co/blog/eu-ai-act-oss>) | 原文链接 |
+| 2023-07-27 | [Stable Diffusion XL on Mac with Advanced Core ML Quantization](<https://huggingface.co/blog/stable-diffusion-xl-coreml>) | 在 Mac 上通过 Core ML 量化技术部署 Stable Diffusion XL，实现本地高效推理。采用先进量化策略，显著降低模型大小与计算开销，提升运行速度与兼容性。 |
+| 2023-07-24 | [Introducing Agents.js: Give tools to your LLMs using JavaScript](<https://huggingface.co/blog/agents-js>) | Agents.js 允许通过 JavaScript 为 LLM 提供工具访问，支持浏览器和服务器环境。用户可使用 HfAgent 接收文本指令，生成包含字符串或二进制数据的消息，支持多模态工具并可扩展自定义工具。 |
+| 2023-07-24 | [AI Policy @🤗: Open ML Considerations in the EU AI Act](<https://huggingface.co/blog/eu-ai-act-oss>) | Hugging Face 等机构联合发布政策立场，强调开放机器学习在实现欧盟 AI 法案目标中的关键作用，并提出监管应更好支持开放、模块化与协作式 ML 发展。 |
 | 2023-07-21 | [Results of the Open Source AI Game Jam](<https://huggingface.co/blog/game-jam-first-edition-results>) | [官方中文](https://huggingface.co/blog/zh/game-jam-first-edition-results) |
 | 2023-07-20 | [Happy 1st anniversary 🤗 Diffusers!](<https://huggingface.co/blog/diffusers-turns-1>) | [官方中文](https://huggingface.co/blog/zh/diffusers-turns-1) |
 | 2023-07-18 | [Llama 2 is here - get it on Hugging Face](<https://huggingface.co/blog/llama2>) | [官方中文](https://huggingface.co/blog/zh/llama2) |
 | 2023-07-17 | [Open-Source Text Generation & LLM Ecosystem at Hugging Face](<https://huggingface.co/blog/os-llms>) | [官方中文](https://huggingface.co/blog/zh/os-llms) |
-| 2023-07-17 | [Building an AI WebTV](<https://huggingface.co/blog/ai-webtv>) | 原文链接 |
+| 2023-07-17 | [Building an AI WebTV](<https://huggingface.co/blog/ai-webtv>) | AI WebTV 通过调用 Hugging Face 上的 zeroscope_v2_576 和 musicgen-melody 模型，将文本镜头提示序列自动合成视频与音乐，实现实时流媒体演示。 |
 | 2023-07-14 | [Fine-tuning Stable Diffusion models on Intel CPUs](<https://huggingface.co/blog/stable-diffusion-finetuning-intel>) | [官方中文](https://huggingface.co/blog/zh/stable-diffusion-finetuning-intel) |
-| 2023-07-05 | [Making ML-powered web games with Transformers.js](<https://huggingface.co/blog/ml-web-games>) | 原文链接 |
+| 2023-07-05 | [Making ML-powered web games with Transformers.js](<https://huggingface.co/blog/ml-web-games>) | 使用 Transformers.js 构建了 Doodle Dash，基于 Google Quick, Draw!数据集训练卷积神经网络，实现在浏览器中实时识别手绘物品。玩家每轮有 60 秒绘制时间，系统通过 ML 模型实时判断绘制内容。 |
 | 2023-07-04 | [Deploy LLMs with Hugging Face Inference Endpoints](<https://huggingface.co/blog/inference-endpoints-llm>) | [官方中文](https://huggingface.co/blog/zh/inference-endpoints-llm) |
-| 2023-07-03 | [Making a web app generator with open ML models](<https://huggingface.co/blog/text-to-webapp>) | 原文链接 |
-| 2023-07-01 | [Leveraging Hugging Face for complex generative AI use cases](<https://huggingface.co/blog/writer-case-study>) | 原文链接 |
+| 2023-07-03 | [Making a web app generator with open ML models](<https://huggingface.co/blog/text-to-webapp>) | Webapp Factory 把开放代码生成模型接入网页应用，用户只需用文字描述要做的页面。教程演示怎样在接收模型输出的同时渲染网页，让用户边生成边预览效果。 |
+| 2023-07-01 | [Leveraging Hugging Face for complex generative AI use cases](<https://huggingface.co/blog/writer-case-study>) | Writer 利用 Hugging Face 平台构建生成式 AI 应用，基于其自研模型与 Hugging Face 生态深度整合，实现 CPU 与 GPU 协同部署，提升推理效率与生产可扩展性。 |
 | 2023-06-29 | [Accelerating Vision-Language Models: BridgeTower on Habana Gaudi2](<https://huggingface.co/blog/bridgetower>) | [官方中文](https://huggingface.co/blog/zh/bridgetower) |
 | 2023-06-26 | [Ethics and Society Newsletter #4: Bias in Text-to-Image Models](<https://huggingface.co/blog/ethics-soc-4>) | [官方中文](https://huggingface.co/blog/zh/ethics-soc-4) |
 | 2023-06-23 | [What's going on with the Open LLM Leaderboard?](<https://huggingface.co/blog/open-llm-leaderboard-mmlu>) | [官方中文](https://huggingface.co/blog/zh/open-llm-leaderboard-mmlu) |
-| 2023-06-22 | [Panel on Hugging Face](<https://huggingface.co/blog/panel-on-hugging-face>) | 原文链接 |
-| 2023-06-20 | [AI Policy @🤗: Response to the U.S. NTIA's Request for Comment on AI Accountability](<https://huggingface.co/blog/policy-ntia-rfc>) | 原文链接 |
+| 2023-06-22 | [Panel on Hugging Face](<https://huggingface.co/blog/panel-on-hugging-face>) | Panel 与 Hugging Face 合作，在 Hugging Face Spaces 中集成 Panel 模板，用户可便捷构建并部署 Python 应用。该模板支持快速开发交互式仪表盘与复杂应用。 |
+| 2023-06-20 | [AI Policy @🤗: Response to the U.S. NTIA's Request for Comment on AI Accountability](<https://huggingface.co/blog/policy-ntia-rfc>) | Hugging Face 回应美国 NTIA 关于 AI 问责的咨询，强调文档化与透明度在推动 AI 问责中的关键作用，主张依靠多方专业力量共同应对 AI 技术复杂挑战。 |
 | 2023-06-19 | [Fine-Tune MMS Adapter Models for low-resource ASR](<https://huggingface.co/blog/mms_adapters>) | [官方中文](https://huggingface.co/blog/zh/mms_adapters) |
 | 2023-06-16 | [Yes, Transformers are Effective for Time Series Forecasting (+ Autoformer)](<https://huggingface.co/blog/autoformer>) | [官方中文](https://huggingface.co/blog/zh/autoformer) |
-| 2023-06-15 | [Faster Stable Diffusion with Core ML on iPhone, iPad, and Mac](<https://huggingface.co/blog/fast-diffusers-coreml>) | 原文链接 |
-| 2023-06-15 | [Deploy Livebook notebooks as apps to Hugging Face Spaces](<https://huggingface.co/blog/livebook-app-deployment>) | 原文链接 |
-| 2023-06-15 | [Announcing our new Content Guidelines and Policy](<https://huggingface.co/blog/content-guidelines-update>) | 原文链接 |
-| 2023-06-13 | [Hugging Face and AMD partner on accelerating state-of-the-art models for CPU and GPU platforms](<https://huggingface.co/blog/huggingface-and-amd>) | 原文链接 |
-| 2023-06-12 | [The Hugging Face Hub for Galleries, Libraries, Archives and Museums](<https://huggingface.co/blog/hf-hub-glam-guide>) | 原文链接 |
+| 2023-06-15 | [Faster Stable Diffusion with Core ML on iPhone, iPad, and Mac](<https://huggingface.co/blog/fast-diffusers-coreml>) | 作者介绍了 Core ML 如何通过 6 位量化等优化减少 Stable Diffusion 的内存需求，并比较在 iPhone、iPad 和 Mac 上本地生成图像时的速度变化。 |
+| 2023-06-15 | [Deploy Livebook notebooks as apps to Hugging Face Spaces](<https://huggingface.co/blog/livebook-app-deployment>) | 使用 Livebook 构建基于 Whisper 模型的语音转文本聊天应用，并部署至 Hugging Face Spaces。支持多用户实时交互与模型并发服务，全程耗时不足 15 分钟。 |
+| 2023-06-15 | [Announcing our new Content Guidelines and Policy](<https://huggingface.co/blog/content-guidelines-update>) | 平台更新了内容指南与社区政策，明确规范机器学习内容的审核标准与社区行为准则，强化开放、协作与负责任的 AI 生态建设。 |
+| 2023-06-13 | [Hugging Face and AMD partner on accelerating state-of-the-art models for CPU and GPU platforms](<https://huggingface.co/blog/huggingface-and-amd>) | Hugging Face 与 AMD 合作，优化 Transformer 模型在 AMD CPU 和 GPU 上的运行性能，提升训练与推理效率。双方联合推出针对 AMD 平台的高性能模型加速方案。 |
+| 2023-06-12 | [The Hugging Face Hub for Galleries, Libraries, Archives and Museums](<https://huggingface.co/blog/hf-hub-glam-guide>) | Hugging Face Hub 提供集中式平台，共享和访问机器学习模型、数据集及演示。平台收录超 19 万模型、3.3 万数据集和 10 万以上应用，涵盖语言、图像、音频等多领域与多语言任务。 |
 | 2023-06-12 | [Can foundation models label data like humans?](<https://huggingface.co/blog/open-llm-leaderboard-rlhf>) | [官方中文](https://huggingface.co/blog/zh/open-llm-leaderboard-rlhf) |
-| 2023-06-07 | [DuckDB: analyze 50,000+ datasets stored on the Hugging Face Hub](<https://huggingface.co/blog/hub-duckdb>) | 原文链接 |
-| 2023-06-06 | [Welcome fastText to the Hugging Face Hub](<https://huggingface.co/blog/fasttext>) | 原文链接 |
+| 2023-06-07 | [DuckDB: analyze 50,000+ datasets stored on the Hugging Face Hub](<https://huggingface.co/blog/hub-duckdb>) | 用户可使用 DuckDB 在 Hugging Face Hub 上运行 SQL 查询，分析 50,000+个数据集，包括训练大语言模型的常用数据集。该功能支持直接对数据集执行结构化查询，提升数据探索与分析效率。 |
+| 2023-06-06 | [Welcome fastText to the Hugging Face Hub](<https://huggingface.co/blog/fasttext>) | fastText 通过 n-gram 和子词信息提升文本表示能力，结合分层 softmax 实现高效分类。Hugging Face 提供 157 种语言的词向量及语言识别模型官方镜像。 |
 | 2023-06-05 | [The Falcon has landed in the Hugging Face ecosystem](<https://huggingface.co/blog/falcon>) | [官方中文](https://huggingface.co/blog/zh/falcon) |
 | 2023-06-02 | [AI Speech Recognition in Unity](<https://huggingface.co/blog/unity-asr>) | [官方中文](https://huggingface.co/blog/zh/unity-asr) |
-| 2023-06-01 | [Announcing the Open Source AI Game Jam 🎮](<https://huggingface.co/blog/game-jam>) | 原文链接 |
-| 2023-05-31 | [Introducing the Hugging Face LLM Inference Container for Amazon SageMaker](<https://huggingface.co/blog/sagemaker-huggingface-llm>) | 原文链接 |
-| 2023-05-31 | [Introducing BERTopic Integration with the Hugging Face Hub](<https://huggingface.co/blog/bertopic>) | 原文链接 |
+| 2023-06-01 | [Announcing the Open Source AI Game Jam 🎮](<https://huggingface.co/blog/game-jam>) | 参与者在 7 月 7 日至 9 日的开放源码 AI 游戏黑客松中，使用 Stable Diffusion 等生成式 AI 工具创作游戏，实现纹理生成、NPC 建模及语音合成等功能。比赛期间免费开放报名，推动 AI 在游戏开发中的实际应用。 |
+| 2023-05-31 | [Introducing the Hugging Face LLM Inference Container for Amazon SageMaker](<https://huggingface.co/blog/sagemaker-huggingface-llm>) | 使用 Hugging Face LLM Inference Container 部署 Pythia Open Assistant 12B 模型至 Amazon SageMaker，通过 Text Generation Inference 实现安全、高效的 LLM 推理与交互。集成 Gradio 构建基于 SageMaker 的对话机器人。 |
+| 2023-05-31 | [Introducing BERTopic Integration with the Hugging Face Hub](<https://huggingface.co/blog/bertopic>) | BERTopic 支持将训练好的主题模型推送到并从 Hugging Face Hub 拉取。用户可直接在生产环境中部署和共享主题模型。 |
 | 2023-05-25 | [Optimizing Stable Diffusion for Intel CPUs with NNCF and 🤗 Optimum](<https://huggingface.co/blog/train-optimize-sd-intel>) | [官方中文](https://huggingface.co/blog/zh/train-optimize-sd-intel) |
 | 2023-05-24 | [Making LLMs even more accessible with bitsandbytes, 4-bit quantization and QLoRA](<https://huggingface.co/blog/4bit-transformers-bitsandbytes>) | [官方中文](https://huggingface.co/blog/zh/4bit-transformers-bitsandbytes) |
-| 2023-05-24 | [Hugging Face Collaborates with Microsoft to launch Hugging Face Model Catalog on Azure](<https://huggingface.co/blog/hugging-face-endpoints-on-azure>) | 原文链接 |
-| 2023-05-23 | [🐶Safetensors audited as really safe and becoming the default](<https://huggingface.co/blog/safetensors-security-audit>) | 原文链接 |
+| 2023-05-24 | [Hugging Face Collaborates with Microsoft to launch Hugging Face Model Catalog on Azure](<https://huggingface.co/blog/hugging-face-endpoints-on-azure>) | Hugging Face 与 Microsoft 合作，在 Azure Machine Learning Studio 内推出 Hugging Face 模型目录。用户可一键部署 Hub 中数千个流行 Transformers 模型，运行于安全可扩展的 Azure 基础设施。 |
+| 2023-05-23 | [🐶Safetensors audited as really safe and becoming the default](<https://huggingface.co/blog/safetensors-security-audit>) | Hugging Face、EleutherAI 和 Stability AI 委托 Trail of Bits 审计 safetensors。三家机构公布了审计结果，并说明为什么计划将这种格式作为保存模型的默认选项。 |
 | 2023-05-23 | [Instruction-tuning Stable Diffusion with InstructPix2Pix](<https://huggingface.co/blog/instruction-tuning-sd>) | [官方中文](https://huggingface.co/blog/zh/instruction-tuning-sd) |
-| 2023-05-23 | [Hugging Face and IBM partner on watsonx.ai, the next-generation enterprise studio for AI builders](<https://huggingface.co/blog/huggingface-and-ibm>) | 原文链接 |
+| 2023-05-23 | [Hugging Face and IBM partner on watsonx.ai, the next-generation enterprise studio for AI builders](<https://huggingface.co/blog/huggingface-and-ibm>) | Hugging Face 与 IBM 合作推出 watsonx.ai，提供企业级 AI 开发平台，支持多模型训练与部署，满足各行业在数据隐私与定制化需求下的 AI 应用落地。 |
 | 2023-05-16 | [Smaller is better: Q8-Chat, an efficient generative AI experience on Xeon](<https://huggingface.co/blog/generative-ai-models-on-intel-cpu>) | [官方中文](https://huggingface.co/blog/zh/generative-ai-models-on-intel-cpu) |
 | 2023-05-16 | [Large-scale Near-deduplication Behind BigCode](<https://huggingface.co/blog/dedup>) | [官方中文](https://huggingface.co/blog/zh/dedup) |
-| 2023-05-15 | [Run a Chatgpt-like Chatbot on a Single GPU with ROCm](<https://huggingface.co/blog/chatbot-amd-gpu>) | 原文链接 |
+| 2023-05-15 | [Run a Chatgpt-like Chatbot on a Single GPU with ROCm](<https://huggingface.co/blog/chatbot-amd-gpu>) | 在单个 AMD GPU 上使用 ROCm 运行 Vicuna 13B 模型，通过 ROCm 优化的推理框架实现高效部署，支持本地端到端对话生成。 |
 | 2023-05-15 | [Introducing RWKV - An RNN with the advantages of a transformer](<https://huggingface.co/blog/rwkv>) | [官方中文](https://huggingface.co/blog/zh/rwkv) |
-| 2023-05-15 | [Hugging Face Selected for the French Data Protection Agency Enhanced Support Program](<https://huggingface.co/blog/cnil>) | 原文链接 |
+| 2023-05-15 | [Hugging Face Selected for the French Data Protection Agency Enhanced Support Program](<https://huggingface.co/blog/cnil>) | Hugging Face 被法国数据保护局（CNIL）选中参与增强支持计划。该计划遴选三家具有强劲经济潜力的企业，提供数据保护义务的理解与实施支持。 |
 | 2023-05-11 | [Assisted Generation: a new direction toward low-latency text generation](<https://huggingface.co/blog/assisted-generation>) | [官方中文](https://huggingface.co/blog/zh/assisted-generation) |
 | 2023-05-09 | [Creating a Coding Assistant with StarCoder](<https://huggingface.co/blog/starchat-alpha>) | [官方中文](https://huggingface.co/blog/zh/starchat-alpha) |
 | 2023-05-08 | [A Dive into Text-to-Video Models](<https://huggingface.co/blog/text-to-video>) | [官方中文](https://huggingface.co/blog/zh/text-to-video) |
 | 2023-05-04 | [StarCoder: A State-of-the-Art LLM for Code](<https://huggingface.co/blog/starcoder>) | [官方中文](https://huggingface.co/blog/zh/starcoder) |
 | 2023-05-01 | [How to Install and Use the Hugging Face Unity API](<https://huggingface.co/blog/unity-api>) | [官方中文](https://huggingface.co/blog/zh/unity-api) |
-| 2023-04-27 | [Training a language model with 🤗 Transformers using TensorFlow and TPUs](<https://huggingface.co/blog/tf_tpu>) | 原文链接 |
-| 2023-04-26 | [Running IF with 🧨 diffusers on a Free Tier Google Colab](<https://huggingface.co/blog/if>) | 原文链接 |
-| 2023-04-26 | [Databricks ❤️ Hugging Face: up to 40% faster training and tuning of Large Language Models](<https://huggingface.co/blog/databricks-case-study>) | 原文链接 |
+| 2023-04-27 | [Training a language model with 🤗 Transformers using TensorFlow and TPUs](<https://huggingface.co/blog/tf_tpu>) | 使用 TensorFlow 和 TPU 训练掩码语言模型，从构建分词器、准备数据到模型训练与部署，全程在专用 TPU 节点完成，支持超 500 亿参数规模的端到端训练。 |
+| 2023-04-26 | [Running IF with 🧨 diffusers on a Free Tier Google Colab](<https://huggingface.co/blog/if>) | 在免费 Google Colab 环境中，使用🧨 diffusers 库部署运行 IF 文本到图像模型。通过 Hugging Face Space 直接探索模型生成能力。 |
+| 2023-04-26 | [Databricks ❤️ Hugging Face: up to 40% faster training and tuning of Large Language Models](<https://huggingface.co/blog/databricks-case-study>) | Databricks 将 Apache Spark™数据框直接转换为 Hugging Face Dataset。该功能实现大语言模型训练和微调速度提升 40%。 |
 | 2023-04-24 | [Introducing HuggingFace blog for Chinese speakers: Fostering Collaboration with the Chinese AI community](<https://huggingface.co/blog/chinese-language-blog>) | [官方中文](https://huggingface.co/blog/zh/chinese-language-blog) |
 | 2023-04-21 | [How to host a Unity game in a Space](<https://huggingface.co/blog/unity-in-spaces>) | [官方中文](https://huggingface.co/blog/zh/unity-in-spaces) |
-| 2023-04-17 | [Accelerating Hugging Face Transformers with AWS Inferentia2](<https://huggingface.co/blog/accelerate-transformers-with-inferentia2>) | 原文链接 |
+| 2023-04-17 | [Accelerating Hugging Face Transformers with AWS Inferentia2](<https://huggingface.co/blog/accelerate-transformers-with-inferentia2>) | AWS Inferentia2 芯片通过专用硬件加速，实现 Hugging Face Transformer 模型的高效推理，显著降低延迟与成本，提升大规模模型在生产环境中的部署效率。 |
 | 2023-04-14 | [Graph Classification with Transformers](<https://huggingface.co/blog/graphml-classification>) | [官方中文](https://huggingface.co/blog/zh/graphml-classification) |
-| 2023-04-12 | [Creating Privacy Preserving AI with Substra](<https://huggingface.co/blog/owkin-substra>) | 原文链接 |
-| 2023-04-06 | [Snorkel AI x Hugging Face: unlock foundation models for enterprises](<https://huggingface.co/blog/snorkel-case-study>) | 原文链接 |
+| 2023-04-12 | [Creating Privacy Preserving AI with Substra](<https://huggingface.co/blog/owkin-substra>) | Substra 提出了一种隐私保护的 AI 框架，通过联邦学习和差分隐私技术，实现跨机构医疗数据的协同训练，保障患者数据不被泄露，同时提升模型性能。 |
+| 2023-04-06 | [Snorkel AI x Hugging Face: unlock foundation models for enterprises](<https://huggingface.co/blog/snorkel-case-study>) | Snorkel AI 与 Hugging Face 合作，为企业提供基础模型的可落地解决方案。通过封装与优化，实现企业级应用部署，提升模型在实际场景中的性能与合规性。 |
 | 2023-04-05 | [StackLLaMA: A hands-on guide to train LLaMA with RLHF](<https://huggingface.co/blog/stackllama>) | [官方中文](https://huggingface.co/blog/zh/stackllama) |
 | 2023-03-30 | [Ethics and Society Newsletter #3: Ethical Openness at Hugging Face](<https://huggingface.co/blog/ethics-soc-3>) | [官方中文](https://huggingface.co/blog/zh/ethics-soc-3) |
 | 2023-03-28 | [Fast Inference on Large Language Models: BLOOMZ on Habana Gaudi2 Accelerator](<https://huggingface.co/blog/habana-gaudi-2-bloom>) | [官方中文](https://huggingface.co/blog/zh/habana-gaudi-2-bloom) |
 | 2023-03-28 | [Accelerating Stable Diffusion Inference on Intel CPUs](<https://huggingface.co/blog/stable-diffusion-inference-intel>) | [官方中文](https://huggingface.co/blog/zh/stable-diffusion-inference-intel) |
-| 2023-03-27 | [Federated Learning using Hugging Face and Flower](<https://huggingface.co/blog/fl-with-flower>) | 原文链接 |
+| 2023-03-27 | [Federated Learning using Hugging Face and Flower](<https://huggingface.co/blog/fl-with-flower>) | 使用 Flower 模拟联邦学习环境，通过 Hugging Face 的 distilBERT 模型在 IMDB 评论数据集上进行端到端的序列分类微调，实现正负情感识别。 |
 | 2023-03-24 | [Train your ControlNet with diffusers](<https://huggingface.co/blog/train-your-controlnet>) | [官方中文](https://huggingface.co/blog/zh/train-your-controlnet) |
-| 2023-03-23 | [Jupyter X Hugging Face](<https://huggingface.co/blog/notebooks-hub>) | 原文链接 |
+| 2023-03-23 | [Jupyter X Hugging Face](<https://huggingface.co/blog/notebooks-hub>) | Hugging Face 增强 Jupyter 笔记本在 Hub 中的支持，实现模型与数据集版本控制，支持模型卡和客户端库自动化版本管理。用户可直接在 Jupyter 中开发、调试并分享机器学习项目。 |
 | 2023-03-10 | [Multivariate Probabilistic Time Series Forecasting with Informer](<https://huggingface.co/blog/informer>) | [官方中文](https://huggingface.co/blog/zh/informer) |
 | 2023-03-09 | [Fine-tuning 20B LLMs with RLHF on a 24GB consumer GPU](<https://huggingface.co/blog/trl-peft>) | [官方中文](https://huggingface.co/blog/zh/trl-peft) |
 | 2023-03-06 | [New ViT and ALIGN Models From Kakao Brain](<https://huggingface.co/blog/vit-align>) | [官方中文](https://huggingface.co/blog/zh/vit-align) |
-| 2023-03-03 | [Using Machine Learning to Aid Survivors and Race through Time](<https://huggingface.co/blog/using-ml-for-disasters>) | 原文链接 |
+| 2023-03-03 | [Using Machine Learning to Aid Survivors and Race through Time](<https://huggingface.co/blog/using-ml-for-disasters>) | 团队开发了机器学习应用，从社交媒体 tweets 中自动提取幸存者位置与救援需求信息，实时转化为结构化数据，用于支持搜救与救援行动。 |
 | 2023-03-03 | [ControlNet in 🧨 Diffusers](<https://huggingface.co/blog/controlnet>) | [官方中文](https://huggingface.co/blog/zh/controlnet) |
 | 2023-03-02 | [Ethical Guidelines for developing the Diffusers library](<https://huggingface.co/blog/ethics-diffusers>) | [官方中文](https://huggingface.co/blog/zh/ethics-diffusers) |
-| 2023-03-01 | [How Hugging Face Accelerated Development of Witty Works Writing Assistant](<https://huggingface.co/blog/classification-use-cases>) | 原文链接 |
-| 2023-02-24 | [Swift 🧨Diffusers - Fast Stable Diffusion for Mac](<https://huggingface.co/blog/fast-mac-diffusers>) | 原文链接 |
+| 2023-03-01 | [How Hugging Face Accelerated Development of Witty Works Writing Assistant](<https://huggingface.co/blog/classification-use-cases>) | Witty Works 利用 Hugging Face 的 Expert Acceleration Program，快速开发了基于大模型的写作辅助工具，实现浏览器扩展功能，自动检测并解释邮件、招聘广告等文本中的偏见问题。 |
+| 2023-02-24 | [Swift 🧨Diffusers - Fast Stable Diffusion for Mac](<https://huggingface.co/blog/fast-mac-diffusers>) | Swift 🧨Diffusers for Mac 将 Hugging Face 社区的最新文本生成图像模型转换为 Core ML，实现 Mac 端高性能本地推理。版本 1.1 上线，支持快速图像生成与简洁用户界面。 |
 | 2023-02-24 | [Red-Teaming Large Language Models](<https://huggingface.co/blog/red-teaming>) | [官方中文](https://huggingface.co/blog/zh/red-teaming) |
-| 2023-02-23 | [Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS](<https://huggingface.co/blog/fetch-eap-case-study>) | 原文链接 |
-| 2023-02-21 | [Hugging Face and AWS partner to make AI more accessible](<https://huggingface.co/blog/aws-partnership>) | 原文链接 |
+| 2023-02-23 | [Fetch Consolidates AI Tools and Saves 30% Development Time with Hugging Face on AWS](<https://huggingface.co/blog/fetch-eap-case-study>) | 消费奖励公司 Fetch 原先使用约 15 种 AI 工具来接收、识别、处理和存储用户上传的收据。团队在 AWS 上用 Hugging Face 整合这套流程，据其报告，开发时间缩短了 30%。 |
+| 2023-02-21 | [Hugging Face and AWS partner to make AI more accessible](<https://huggingface.co/blog/aws-partnership>) | Hugging Face 与 AWS 合作推出新一代开放、可访问的 AI 模型。通过云端专用工具，开发者可更快速、低成本地构建、训练并部署最新机器学习模型。 |
 | 2023-02-15 | [Zero-shot image-to-text generation with BLIP-2](<https://huggingface.co/blog/blip-2>) | [官方中文](https://huggingface.co/blog/zh/blip-2) |
-| 2023-02-15 | [Why we’re switching to Hugging Face Inference Endpoints, and maybe you should too](<https://huggingface.co/blog/mantis-case-study>) | 原文链接 |
+| 2023-02-15 | [Why we’re switching to Hugging Face Inference Endpoints, and maybe you should too](<https://huggingface.co/blog/mantis-case-study>) | 将部分 CPU 推理模型从 AWS ECS+Fargate 迁移到 Hugging Face Inference Endpoints。实现多云部署、GPU 支持及更低成本的模型服务化。 |
 | 2023-02-10 | [Parameter-Efficient Fine-Tuning using 🤗 PEFT](<https://huggingface.co/blog/peft>) | [官方中文](https://huggingface.co/blog/zh/peft) |
 | 2023-02-08 | [Speech Synthesis, Recognition, and More With SpeechT5](<https://huggingface.co/blog/speecht5>) | [官方中文](https://huggingface.co/blog/zh/speecht5) |
 | 2023-02-07 | [Introducing ⚔️ AI vs. AI ⚔️ a deep reinforcement learning multi-agents competition system](<https://huggingface.co/blog/aivsai>) | [官方中文](https://huggingface.co/blog/zh/aivsai) |
 | 2023-02-07 | [Generating Stories: AI for Game Development #5](<https://huggingface.co/blog/ml-for-games-5>) | [官方中文](https://huggingface.co/blog/zh/ml-for-games-5) |
 | 2023-02-06 | [Accelerating PyTorch Transformers with Intel Sapphire Rapids - part 2](<https://huggingface.co/blog/intel-sapphire-rapids-inference>) | [官方中文](https://huggingface.co/blog/zh/intel-sapphire-rapids-inference) |
 | 2023-02-03 | [A Dive into Vision-Language Models](<https://huggingface.co/blog/vision_language_pretraining>) | [官方中文](https://huggingface.co/blog/zh/vision_language_pretraining) |
-| 2023-01-30 | [The State of Computer Vision at Hugging Face 🤗](<https://huggingface.co/blog/cv_state>) | 原文链接 |
+| 2023-01-30 | [The State of Computer Vision at Hugging Face 🤗](<https://huggingface.co/blog/cv_state>) | Hugging Face 推出 8 大视觉任务、3000+模型与 100+数据集，构建完整计算机视觉生态。支持 Vision Transformers 等模型在 Hub 广泛应用，推动视觉 AI 普惠发展。 |
 | 2023-01-26 | [Using LoRA for Efficient Stable Diffusion Fine-Tuning](<https://huggingface.co/blog/lora>) | [官方中文](https://huggingface.co/blog/zh/lora) |
 | 2023-01-26 | [2D Asset Generation: AI for Game Development #4](<https://huggingface.co/blog/ml-for-games-4>) | [官方中文](https://huggingface.co/blog/zh/ml-for-games-4) |
 | 2023-01-24 | [What Makes a Dialog Agent Useful?](<https://huggingface.co/blog/dialog-agents>) | [官方中文](https://huggingface.co/blog/zh/dialog-agents) |
 | 2023-01-24 | [Optimum+ONNX Runtime - Easier, Faster training for your Hugging Face models](<https://huggingface.co/blog/optimum-onnxruntime-training>) | [官方中文](https://huggingface.co/blog/zh/optimum-onnxruntime-training) |
 | 2023-01-20 | [3D Asset Generation: AI for Game Development #3](<https://huggingface.co/blog/ml-for-games-3>) | [官方中文](https://huggingface.co/blog/zh/ml-for-games-3) |
 | 2023-01-19 | [Universal Image Segmentation with Mask2Former and OneFormer](<https://huggingface.co/blog/mask2former>) | [官方中文](https://huggingface.co/blog/zh/mask2former) |
-| 2023-01-17 | [Welcome PaddlePaddle to the Hugging Face Hub](<https://huggingface.co/blog/paddlepaddle>) | 原文链接 |
+| 2023-01-17 | [Welcome PaddlePaddle to the Hugging Face Hub](<https://huggingface.co/blog/paddlepaddle>) | PaddlePaddle 与 Hugging Face 合作上线 Hub，推动 AI 开源生态发展。其深度学习框架及多模态模型库（如 PaddleOCR、PaddleDetection）广泛应用于企业级场景。 |
 | 2023-01-16 | [Image Similarity with Hugging Face Datasets and Transformers](<https://huggingface.co/blog/image-similarity>) | [官方中文](https://huggingface.co/blog/zh/image-similarity) |
 | 2023-01-09 | [AI for Game Development: Creating a Farming Game in 5 Days. Part 2](<https://huggingface.co/blog/ml-for-games-2>) | [官方中文](https://huggingface.co/blog/zh/ml-for-games-2) |
 | 2023-01-03 | [Introduction to Graph Machine Learning](<https://huggingface.co/blog/intro-graphml>) | [官方中文](https://huggingface.co/blog/zh/intro-graphml) |
 | 2023-01-02 | [AI for Game Development: Creating a Farming Game in 5 Days. Part 1](<https://huggingface.co/blog/ml-for-games-1>) | [官方中文](https://huggingface.co/blog/zh/ml-for-games-1) |
 | 2023-01-02 | [Accelerating PyTorch Transformers with Intel Sapphire Rapids - part 1](<https://huggingface.co/blog/intel-sapphire-rapids>) | [官方中文](https://huggingface.co/blog/zh/intel-sapphire-rapids) |
-| 2022-12-21 | [Zero-shot image segmentation with CLIPSeg](<https://huggingface.co/blog/clipseg-zero-shot>) | 原文链接 |
-| 2022-12-20 | [Model Cards](<https://huggingface.co/blog/model-cards>) | 原文链接 |
-| 2022-12-15 | [Let's talk about biases in machine learning! Ethics and Society Newsletter #2](<https://huggingface.co/blog/ethics-soc-2>) | 原文链接 |
-| 2022-12-15 | [A Complete Guide to Audio Datasets](<https://huggingface.co/blog/audio-datasets>) | 原文链接 |
+| 2022-12-21 | [Zero-shot image segmentation with CLIPSeg](<https://huggingface.co/blog/clipseg-zero-shot>) | 使用 CLIPSeg 实现零样本图像分割，生成物体轮廓掩码。通过 Segments.ai 对结果进行精修以提升分割精度。 |
+| 2022-12-20 | [Model Cards](<https://huggingface.co/blog/model-cards>) | 发布模型卡创建工具及指南手册，提供模型卡填写方法、用户研究与前沿文档实践，促进多背景群体参与和理解。 |
+| 2022-12-15 | [Let's talk about biases in machine learning! Ethics and Society Newsletter #2](<https://huggingface.co/blog/ethics-soc-2>) | 团队开发了多款工具以分析 ML 全流程中的偏见，并分享跨场景的应对经验，强调需持续收集部署反馈以应对动态演变的偏见问题。 |
+| 2022-12-15 | [A Complete Guide to Audio Datasets](<https://huggingface.co/blog/audio-datasets>) | 使用🤗 Datasets 库可一键加载音频数据集，支持音频预处理与流式读取，提升音频数据处理效率与便捷性。 |
 | 2022-12-14 | [Faster Training and Inference: Habana Gaudi®2 vs Nvidia A100 80GB](<https://huggingface.co/blog/habana-gaudi-2-benchmark>) | [官方中文](https://huggingface.co/blog/zh/habana-gaudi-2-benchmark) |
 | 2022-12-09 | [Illustrating Reinforcement Learning from Human Feedback (RLHF)](<https://huggingface.co/blog/rlhf>) | [官方中文](https://huggingface.co/blog/zh/rlhf) |
 | 2022-12-09 | [From GPT2 to Stable Diffusion: Hugging Face arrives to the Elixir community](<https://huggingface.co/blog/elixir-bumblebee>) | [官方中文](https://huggingface.co/blog/zh/elixir-bumblebee) |
-| 2022-12-02 | [Deep Learning with Proteins](<https://huggingface.co/blog/deep-learning-with-proteins>) | 原文链接 |
-| 2022-12-01 | [Using Stable Diffusion with Core ML on Apple Silicon](<https://huggingface.co/blog/diffusers-coreml>) | 原文链接 |
+| 2022-12-02 | [Deep Learning with Proteins](<https://huggingface.co/blog/deep-learning-with-proteins>) | 基于蛋白质序列构建语言模型，使用 PyTorch 和 TensorFlow 实现微调。利用 ESMFold 进行蛋白质折叠预测，当前仅支持 PyTorch。 |
+| 2022-12-01 | [Using Stable Diffusion with Core ML on Apple Silicon](<https://huggingface.co/blog/diffusers-coreml>) | 团队将 Stable Diffusion 模型权重转换为 Core ML 格式，部署于 Apple Silicon 设备。开源了转换脚本与 Swift 原生应用，支持在 Mac 上流畅运行文本生成图像。 |
 | 2022-12-01 | [Probabilistic Time Series Forecasting with 🤗 Transformers](<https://huggingface.co/blog/time-series-transformers>) | [官方中文](https://huggingface.co/blog/zh/time-series-transformers) |
-| 2022-11-30 | [VQ-Diffusion](<https://huggingface.co/blog/vq-diffusion>) | 原文链接 |
-| 2022-11-29 | [We are hiring interns!](<https://huggingface.co/blog/interns-2023>) | 原文链接 |
-| 2022-11-25 | [Diffusion Models Live Event](<https://huggingface.co/blog/diffusion-models-event>) | 原文链接 |
-| 2022-11-23 | [Director of Machine Learning Insights \[Part 4\]](<https://huggingface.co/blog/ml-director-insights-4>) | 原文链接 |
+| 2022-11-30 | [VQ-Diffusion](<https://huggingface.co/blog/vq-diffusion>) | VQ-Diffusion 由中科大与微软研发，基于 VQ-VAE 将图像编码为离散令牌，在量化潜空间中进行去噪生成。通过扩散过程在离散潜空间操作，实现高质量图像生成。 |
+| 2022-11-29 | [We are hiring interns!](<https://huggingface.co/blog/interns-2023>) | Hugging Face 招募 2023 年暑期实习生，参与 AI 与机器学习前沿问题研究，强调需有相关背景且关注责任 AI，推动多元群体在 AI 发展中被充分代表。 |
+| 2022-11-25 | [Diffusion Models Live Event](<https://huggingface.co/blog/diffusion-models-event>) | Hugging Face 与 Jonathan Whitaker 推出扩散模型免费课程，11 月 28 日上线。11 月 30 日举办线上社区活动，邀请 Stable Diffusion、Stability AI 及 Meta 研究员分享扩散模型技术与应用。 |
+| 2022-11-23 | [Director of Machine Learning Insights \[Part 4\]](<https://huggingface.co/blog/ml-director-insights-4>) | Javier Mansilla、Shaun Gittens、Samuel Franklin 和 Evan Castle 分享了其所在领域机器学习应用的具体实践与成效。四人分别从 SaaS、金融等场景阐述了 ML 在提升效率、优化决策中的关键作用。 |
 | 2022-11-21 | [An overview of inference solutions on Hugging Face](<https://huggingface.co/blog/inference-update>) | [官方中文](https://huggingface.co/blog/zh/inference-update) |
 | 2022-11-21 | [Accelerating Document AI](<https://huggingface.co/blog/document-ai>) | [官方中文](https://huggingface.co/blog/zh/document-ai) |
-| 2022-11-17 | [Sentiment Analysis on Encrypted Data with Homomorphic Encryption](<https://huggingface.co/blog/sentiment-analysis-fhe>) | 原文链接 |
-| 2022-11-17 | [Hugging Face Machine Learning Demos on arXiv](<https://huggingface.co/blog/arxiv>) | 原文链接 |
-| 2022-11-08 | [Introducing our new pricing](<https://huggingface.co/blog/pricing-update>) | 原文链接 |
+| 2022-11-17 | [Sentiment Analysis on Encrypted Data with Homomorphic Encryption](<https://huggingface.co/blog/sentiment-analysis-fhe>) | 教程用 Concrete-ML 演示如何对加密数据进行情感分类。全同态加密允许服务端在看不到明文的情况下进行计算，再由持有密钥的一方解密预测结果。 |
+| 2022-11-17 | [Hugging Face Machine Learning Demos on arXiv](<https://huggingface.co/blog/arxiv>) | Hugging Face 与 arXiv 合作，在 arXiv 论文中集成 Hugging Face Spaces 的 Demo 功能。用户可直接访问论文页面，通过 Demo 标签查看并运行社区或作者创建的交互式机器学习演示。 |
+| 2022-11-08 | [Introducing our new pricing](<https://huggingface.co/blog/pricing-update>) | 停用 Inference API 的 Paid tier，免费开放基础服务。推出 Inference Endpoints 提供企业级推理服务，Spaces 支持硬件升级，无需订阅，仅需添加信用卡即可使用。 |
 | 2022-11-08 | [Generating Human-level Text with Contrastive Search in Transformers 🤗](<https://huggingface.co/blog/introducing-csearch>) | [官方中文](https://huggingface.co/blog/zh/introducing-csearch) |
 | 2022-11-07 | [Training Stable Diffusion with Dreambooth using Diffusers](<https://huggingface.co/blog/dreambooth>) | [官方中文](https://huggingface.co/blog/zh/dreambooth) |
 | 2022-11-03 | [Fine-Tune Whisper For Multilingual ASR with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-whisper>) | [官方中文](https://huggingface.co/blog/zh/fine-tune-whisper) |
-| 2022-11-02 | [Accelerate your models with 🤗 Optimum Intel and OpenVINO](<https://huggingface.co/blog/openvino>) | 原文链接 |
-| 2022-10-24 | [Evaluating Language Model Bias with 🤗 Evaluate](<https://huggingface.co/blog/evaluating-llm-bias>) | 原文链接 |
+| 2022-11-02 | [Accelerate your models with 🤗 Optimum Intel and OpenVINO](<https://huggingface.co/blog/openvino>) | Hugging Face 推出 Optimum Intel 新功能，支持通过 OpenVINO Runtime 在 Intel 处理器上加速运行 PyTorch 变分模型，提供静态量化和量化感知训练，显著降低模型大小与推理延迟。 |
+| 2022-10-24 | [Evaluating Language Model Bias with 🤗 Evaluate](<https://huggingface.co/blog/evaluating-llm-bias>) | 团队为因果语言模型（如 GPT-2、BLOOM）新增了偏见评估指标，通过文本生成测试实现对性别、宗教等维度偏见的量化检测与分析。 |
 | 2022-10-21 | [From PyTorch DDP to Accelerate to Trainer, mastery of distributed training with ease](<https://huggingface.co/blog/pytorch-ddp-accelerate-transformers>) | [已有中文](../zhihu-articles/posts/606547913.md) · [官方中文](https://huggingface.co/blog/zh/pytorch-ddp-accelerate-transformers) |
-| 2022-10-19 | [MTEB: Massive Text Embedding Benchmark](<https://huggingface.co/blog/mteb>) | 原文链接 |
-| 2022-10-14 | [Getting Started with Hugging Face Inference Endpoints](<https://huggingface.co/blog/inference-endpoints>) | 原文链接 |
-| 2022-10-13 | [🧨 Stable Diffusion in JAX / Flax !](<https://huggingface.co/blog/stable_diffusion_jax>) | 原文链接 |
+| 2022-10-19 | [MTEB: Massive Text Embedding Benchmark](<https://huggingface.co/blog/mteb>) | MTEB 通过多样任务和数据集评估文本嵌入模型性能，提供全面的排行榜。支持任意模型提交，代码开源在 GitHub。 |
+| 2022-10-14 | [Getting Started with Hugging Face Inference Endpoints](<https://huggingface.co/blog/inference-endpoints>) | Hugging Face 推出 Inference Endpoints，用户可直接部署和调用预训练模型，无需容器化、基础设施配置或 API 搭建，实现快速模型服务化与生产部署。 |
+| 2022-10-13 | [🧨 Stable Diffusion in JAX / Flax !](<https://huggingface.co/blog/stable_diffusion_jax>) | 使用 Flax 和 JAX 在 TPU 上运行 Stable Diffusion 推理，利用 Hugging Face Diffusers 0.5.1+实现高效分布式计算，支持 Google TPU 集群并行加速。 |
 | 2022-10-12 | [Optimization story: Bloom inference](<https://huggingface.co/blog/bloom-inference-optimization>) | [官方中文](https://huggingface.co/blog/zh/bloom-inference-optimization) |
-| 2022-10-07 | [Introducing DOI: the Digital Object Identifier to Datasets and Models](<https://huggingface.co/blog/introducing-doi>) | 原文链接 |
-| 2022-10-05 | [Japanese Stable Diffusion](<https://huggingface.co/blog/japanese-stable-diffusion>) | 原文链接 |
-| 2022-10-03 | [Very Large Language Models and How to Evaluate Them](<https://huggingface.co/blog/zero-shot-eval-on-the-hub>) | 原文链接 |
-| 2022-09-28 | [Image Classification with AutoTrain](<https://huggingface.co/blog/autotrain-image-classification>) | 原文链接 |
-| 2022-09-27 | [How 🤗 Accelerate runs very large models thanks to PyTorch](<https://huggingface.co/blog/accelerate-large-models>) | 原文链接 |
+| 2022-10-07 | [Introducing DOI: the Digital Object Identifier to Datasets and Models](<https://huggingface.co/blog/introducing-doi>) | Hugging Face 允许用户在 Hub 中为模型或数据集直接生成 DOI。通过点击“引用此模型/数据集”，用户可获得唯一可引用的数字对象标识符。 |
+| 2022-10-05 | [Japanese Stable Diffusion](<https://huggingface.co/blog/japanese-stable-diffusion>) | rinna Co., Ltd. 利用日本语标注图像对 Stable Diffusion 进行微调，开发出“Japanese Stable Diffusion”模型，支持日语文本输入并生成反映日语文化世界的图像。 |
+| 2022-10-03 | [Very Large Language Models and How to Evaluate Them](<https://huggingface.co/blog/zero-shot-eval-on-the-hub>) | Evaluation on the Hub 将零样本分类纳入大模型评测。研究者可以直接测试模型能否在没有标注示例的情况下识别类别，并比较不同规模模型在同一任务上的结果。 |
+| 2022-09-28 | [Image Classification with AutoTrain](<https://huggingface.co/blog/autotrain-image-classification>) | Hugging Face AutoTrain 允许用户无需编写代码即可训练图像分类模型。通过简单拖拽和配置，用户可快速部署并免费使用模型。 |
+| 2022-09-27 | [How 🤗 Accelerate runs very large models thanks to PyTorch](<https://huggingface.co/blog/accelerate-large-models>) | 使用 Hugging Face 的 Accelerate 库，通过 PyTorch 分批加载和推理，实现运行 OPT-6.7B 等超大模型。在 Colab 免费实例上，利用显存优化与模型并行技术，使超大规模语言模型可被普通设备高效执行。 |
 | 2022-09-26 | [SetFit: Efficient Few-Shot Learning Without Prompts](<https://huggingface.co/blog/setfit>) | [官方中文](https://huggingface.co/blog/zh/setfit) |
-| 2022-09-22 | [Ethics and Society Newsletter #1](<https://huggingface.co/blog/ethics-soc-1>) | 原文链接 |
+| 2022-09-22 | [Ethics and Society Newsletter #1](<https://huggingface.co/blog/ethics-soc-1>) | Hugging Face 通过开放代码、可审计文档和免费培训，实现模型与数据的可复现性与透明性，强化社区对 AI 技术的可理解性与责任共担。 |
 | 2022-09-16 | [Incredibly Fast BLOOM Inference with DeepSpeed and Accelerate](<https://huggingface.co/blog/bloom-inference-pytorch-scripts>) | [官方中文](https://huggingface.co/blog/zh/bloom-inference-pytorch-scripts) |
-| 2022-09-12 | [What's new in Diffusers? 🎨](<https://huggingface.co/blog/diffusers-2nd-month>) | 原文链接 |
-| 2022-09-08 | [Train your first Decision Transformer](<https://huggingface.co/blog/train-decision-transformers>) | 原文链接 |
+| 2022-09-12 | [What's new in Diffusers? 🎨](<https://huggingface.co/blog/diffusers-2nd-month>) | Diffusers 0.3 添加了对 Stable Diffusion 模型的直接支持与优化，支持文本生成图像及图像编辑功能，提升社区使用体验。 |
+| 2022-09-08 | [Train your first Decision Transformer](<https://huggingface.co/blog/train-decision-transformers>) | 使用 Transformer 架构构建决策模型，通过 Offline RL 在 HalfCheetah 环境中训练，实现半猎豹的运动控制。模型基于 Gym 环境数据，使用自定义数据整理器和 transformers Trainer 完成端到端训练。 |
 | 2022-09-07 | [How to train a Language Model with Megatron-LM](<https://huggingface.co/blog/megatron-training>) | [官方中文](https://huggingface.co/blog/zh/megatron-training) |
-| 2022-08-31 | [OpenRAIL: Towards open and responsible AI licensing frameworks](<https://huggingface.co/blog/open_rail>) | 原文链接 |
-| 2022-08-24 | [Visualize proteins on Hugging Face Spaces](<https://huggingface.co/blog/spaces_3dmoljs>) | 原文链接 |
-| 2022-08-22 | [Stable Diffusion with 🧨 Diffusers](<https://huggingface.co/blog/stable_diffusion>) | 原文链接 |
-| 2022-08-22 | [Pre-Train BERT with Hugging Face Transformers and Habana Gaudi](<https://huggingface.co/blog/pretraining-bert>) | 原文链接 |
-| 2022-08-19 | [Deploying 🤗 ViT on Vertex AI](<https://huggingface.co/blog/deploy-vertex-ai>) | 原文链接 |
-| 2022-08-18 | [Deep Dive: Vision Transformers On Hugging Face Optimum Graphcore](<https://huggingface.co/blog/vision-transformers>) | 原文链接 |
+| 2022-08-31 | [OpenRAIL: Towards open and responsible AI licensing frameworks](<https://huggingface.co/blog/open_rail>) | OpenRAIL 提出专为 AI 设计的开源责任许可框架，实现 AI 模型的开放使用与分发，同时强制要求负责任的部署与应用。该框架旨在平衡开放共享与伦理风险，推动 AI 生态的可持续发展。 |
+| 2022-08-24 | [Visualize proteins on Hugging Face Spaces](<https://huggingface.co/blog/spaces_3dmoljs>) | 通过 Hugging Face Spaces 实现蛋白质三维可视化，使用氨基酸坐标数据构建蛋白结构模型，支持实时交互与默认视图设置。 |
+| 2022-08-22 | [Stable Diffusion with 🧨 Diffusers](<https://huggingface.co/blog/stable_diffusion>) | 使用🧨 Diffusers 库实现 Stable Diffusion 文本到图像生成，支持自定义生成 pipeline，基于 LAION-5B 数据集训练的 512x512 图像模型。 |
+| 2022-08-22 | [Pre-Train BERT with Hugging Face Transformers and Habana Gaudi](<https://huggingface.co/blog/pretraining-bert>) | 使用 Hugging Face Transformers、Optimum Habana 和 Datasets 库，在 AWS 的 Habana Gaudi DL1 实例上从零训练 BERT-base 模型，采用掩码语言建模任务。通过 Gaudi 硬件加速实现高效预训练。 |
+| 2022-08-19 | [Deploying 🤗 ViT on Vertex AI](<https://huggingface.co/blog/deploy-vertex-ai>) | 教程把此前在本地和 Kubernetes 上运行的视觉 Transformer 迁移到 Vertex AI，演示怎样配置托管推理端点，以较少的部署代码获得类似的扩缩容能力。 |
+| 2022-08-18 | [Deep Dive: Vision Transformers On Hugging Face Optimum Graphcore](<https://huggingface.co/blog/vision-transformers>) | 使用 Hugging Face Optimum 在 Graphcore IPU 上 fine-tune 视觉 Transformer（ViT）模型，基于大规模胸部 X 光数据集完成训练。实验验证了 ViT 在医学图像分类任务中的有效性。 |
 | 2022-08-17 | [A Gentle Introduction to 8-bit Matrix Multiplication for transformers at scale using transformers, accelerate and bitsandbytes](<https://huggingface.co/blog/hf-bitsandbytes-integration>) | [官方中文](https://huggingface.co/blog/zh/hf-bitsandbytes-integration) |
-| 2022-08-12 | [Introducing Skops](<https://huggingface.co/blog/skops>) | 原文链接 |
-| 2022-08-12 | [Hugging Face's TensorFlow Philosophy](<https://huggingface.co/blog/tensorflow-philosophy>) | 原文链接 |
-| 2022-08-11 | [Deploying 🤗 ViT on Kubernetes with TF Serving](<https://huggingface.co/blog/deploy-tfserving-kubernetes>) | 原文链接 |
-| 2022-08-10 | [Train and Fine-Tune Sentence Transformers Models](<https://huggingface.co/blog/how-to-train-sentence-transformers>) | 原文链接 |
-| 2022-08-05 | [Proximal Policy Optimization (PPO)](<https://huggingface.co/blog/deep-rl-ppo>) | 原文链接 |
-| 2022-08-03 | [Introducing the Private Hub: A New Way to Build With Machine Learning](<https://huggingface.co/blog/introducing-private-hub>) | 原文链接 |
-| 2022-08-02 | [Nyströmformer: Approximating self-attention in linear time and memory via the Nyström method](<https://huggingface.co/blog/nystromformer>) | 原文链接 |
-| 2022-08-01 | [Comments on U.S. National AI Research Resource Interim Report](<https://huggingface.co/blog/us-national-ai-research-resource>) | 原文链接 |
-| 2022-07-28 | [Introducing new audio and vision documentation in 🤗 Datasets](<https://huggingface.co/blog/datasets-docs-update>) | 原文链接 |
-| 2022-07-27 | [Faster Text Generation with TensorFlow and XLA](<https://huggingface.co/blog/tf-xla-generate>) | 原文链接 |
-| 2022-07-25 | [Deploying TensorFlow Vision Models in Hugging Face with TF Serving](<https://huggingface.co/blog/tf-serving-vision>) | 原文链接 |
-| 2022-07-22 | [Advantage Actor Critic (A2C)](<https://huggingface.co/blog/deep-rl-a2c>) | 原文链接 |
-| 2022-07-16 | [How to train your model dynamically using adversarial data](<https://huggingface.co/blog/mnist-adversarial>) | 原文链接 |
+| 2022-08-12 | [Introducing Skops](<https://huggingface.co/blog/skops>) | Skops 支持将 scikit-learn 模型部署至 Hugging Face Hub，通过 hub_utils.init 创建本地目录和环境配置文件，实现模型托管、文档化与协作。 |
+| 2022-08-12 | [Hugging Face's TensorFlow Philosophy](<https://huggingface.co/blog/tensorflow-philosophy>) | Hugging Face 强调 TensorFlow 应以 Keras 为核心优势。项目应优先使用 Keras 进行高效建模，避免低层操作，从而发挥其数据加载与高层抽象的协同优势。 |
+| 2022-08-11 | [Deploying 🤗 ViT on Kubernetes with TF Serving](<https://huggingface.co/blog/deploy-tfserving-kubernetes>) | 使用 Docker 封装 ViT 模型并部署至 Kubernetes 集群，通过 TF Serving 实现 gRPC 请求的分布式服务处理，支持多用户高并发推理。 |
+| 2022-08-10 | [Train and Fine-Tune Sentence Transformers Models](<https://huggingface.co/blog/how-to-train-sentence-transformers>) | 旧版 Sentence Transformers 使用 fit 方法训练和微调句子嵌入模型，该接口已废弃。当前推荐使用 SentenceTransformerTrainer 进行模型训练与微调。 |
+| 2022-08-05 | [Proximal Policy Optimization (PPO)](<https://huggingface.co/blog/deep-rl-ppo>) | 近端策略优化算法 PPO 在目标函数中裁剪新旧策略的概率比，限制单次更新给策略带来的变化。教程结合优势估计解释这种做法如何降低训练不稳定的风险。 |
+| 2022-08-03 | [Introducing the Private Hub: A New Way to Build With Machine Learning](<https://huggingface.co/blog/introducing-private-hub>) | 企业推出 Enterprise Hub，提供云端与本地部署的机器学习推理端点，支持 SSO 统一身份管理与细粒度访问控制，提升模型生产落地效率。 |
+| 2022-08-02 | [Nyströmformer: Approximating self-attention in linear time and memory via the Nyström method](<https://huggingface.co/blog/nystromformer>) | Nyströmformer 采用 Nyström 方法近似自注意力机制，将时间与空间复杂度从 O(n²) 降低至 O(n)，实现长序列高效处理。 |
+| 2022-08-01 | [Comments on U.S. National AI Research Resource Interim Report](<https://huggingface.co/blog/us-national-ai-research-resource>) | Hugging Face 回应白宫与 NSF 关于 NAIRR 路线图的咨询，建议任命具伦理创新经验的技术专家作为顾问，以确保 AI 资源部署兼顾技术可行性与公平性。 |
+| 2022-07-28 | [Introducing new audio and vision documentation in 🤗 Datasets](<https://huggingface.co/blog/datasets-docs-update>) | 🤗 Datasets 推出音频与视觉数据支持，新增音频、图像及音视频多模态数据集，实现统一访问与高效处理，助力多模态模型训练与应用。 |
+| 2022-07-27 | [Faster Text Generation with TensorFlow and XLA](<https://huggingface.co/blog/tf-xla-generate>) | Transformers 支持用 XLA 编译 TensorFlow 的文本生成流程。作者在配套笔记本中对比编译前后的速度，特定测试配置下的加速幅度最高达到 100 倍。 |
+| 2022-07-25 | [Deploying TensorFlow Vision Models in Hugging Face with TF Serving](<https://huggingface.co/blog/tf-serving-vision>) | 使用 TensorFlow Serving 部署 Hugging Face 的 Vision Transformer（ViT）模型，支持通过 REST 或 gRPC 端点提供服务，并具备模型预热、服务器端批处理等特性。 |
+| 2022-07-22 | [Advantage Actor Critic (A2C)](<https://huggingface.co/blog/deep-rl-a2c>) | 优势演员评论家算法 A2C 用一个网络选择动作，用价值估计判断结果比预期好多少。教程说明如何用这个差值更新策略，减少直接使用累计回报带来的波动。 |
+| 2022-07-16 | [How to train your model dynamically using adversarial data](<https://huggingface.co/blog/mnist-adversarial>) | 通过 MNIST 手写数字识别任务，动态收集对抗样本，由人类构造能欺骗 SOTA 模型的输入。所获数据用于训练更鲁棒的模型，提升模型在真实场景中的可靠性与泛化能力。 |
 | 2022-07-14 | [The Technology Behind BLOOM Training](<https://huggingface.co/blog/bloom-megatron-deepspeed>) | [官方中文](https://huggingface.co/blog/zh/bloom-megatron-deepspeed) |
-| 2022-07-13 | [Building a Playlist Generator with Sentence Transformers](<https://huggingface.co/blog/playlist-generator>) | 原文链接 |
-| 2022-07-12 | [Introducing The World's Largest Open Multilingual Language Model: BLOOM](<https://huggingface.co/blog/bloom>) | 原文链接 |
-| 2022-07-07 | [Getting Started with Sentiment Analysis on Twitter](<https://huggingface.co/blog/sentiment-analysis-twitter>) | 原文链接 |
-| 2022-06-30 | [Policy Gradient with PyTorch](<https://huggingface.co/blog/deep-rl-pg>) | 原文链接 |
-| 2022-06-29 | [Liftoff! How to get started with your first ML project 🚀](<https://huggingface.co/blog/your-first-ml-project>) | 原文链接 |
-| 2022-06-28 | [Announcing Evaluation on the Hub](<https://huggingface.co/blog/eval-on-the-hub>) | 原文链接 |
-| 2022-06-28 | [Accelerate Large Model Training using DeepSpeed](<https://huggingface.co/blog/accelerate-deepspeed>) | 原文链接 |
-| 2022-06-23 | [Getting Started With Embeddings](<https://huggingface.co/blog/getting-started-with-embeddings>) | 原文链接 |
-| 2022-06-22 | [Convert Transformers to ONNX with Hugging Face Optimum](<https://huggingface.co/blog/convert-transformers-to-onnx>) | 原文链接 |
-| 2022-06-15 | [Intel and Hugging Face Partner to Democratize Machine Learning Hardware Acceleration](<https://huggingface.co/blog/intel>) | 原文链接 |
-| 2022-06-14 | [Director of Machine Learning Insights \[Part 3: Finance Edition\]](<https://huggingface.co/blog/ml-director-insights-3>) | 原文链接 |
-| 2022-06-07 | [The Annotated Diffusion Model](<https://huggingface.co/blog/annotated-diffusion>) | 原文链接 |
-| 2022-06-07 | [Deep Q-Learning with Space Invaders](<https://huggingface.co/blog/deep-rl-dqn>) | 原文链接 |
-| 2022-05-26 | [Graphcore and Hugging Face Launch New Lineup of IPU-Ready Transformers](<https://huggingface.co/blog/graphcore-update>) | 原文链接 |
-| 2022-05-25 | [Introducing Pull Requests and Discussions 🥳](<https://huggingface.co/blog/community-update>) | 原文链接 |
-| 2022-05-23 | [Efficient Table Pre-training without Real Data: An Introduction to TAPEX](<https://huggingface.co/blog/tapex>) | 原文链接 |
-| 2022-05-20 | [An Introduction to Q-Learning Part 2/2](<https://huggingface.co/blog/deep-rl-q-part2>) | 原文链接 |
-| 2022-05-19 | [Putting ethical principles at the core of the research lifecycle](<https://huggingface.co/blog/ethical-charter-multimodal>) | 原文链接 |
-| 2022-05-19 | [How Sempre Health is leveraging the Expert Acceleration Program to accelerate their ML roadmap](<https://huggingface.co/blog/sempre-health-eap-case-study>) | 原文链接 |
-| 2022-05-18 | [An Introduction to Q-Learning Part 1](<https://huggingface.co/blog/deep-rl-q-part1>) | 原文链接 |
-| 2022-05-17 | [Machine Learning Experts - Sasha Luccioni](<https://huggingface.co/blog/sasha-luccioni-interview>) | 原文链接 |
-| 2022-05-17 | [Announcing the Hugging Face Fellowship Program](<https://huggingface.co/blog/fellowship>) | 原文链接 |
-| 2022-05-16 | [Gradio 3.0 is Out!](<https://huggingface.co/blog/gradio-blocks>) | 原文链接 |
-| 2022-05-13 | [Student Ambassador Program’s call for applications is open!](<https://huggingface.co/blog/ambassadors>) | 原文链接 |
-| 2022-05-13 | [Director of Machine Learning Insights \[Part 2: SaaS Edition\]](<https://huggingface.co/blog/ml-director-insights-2>) | 原文链接 |
-| 2022-05-10 | [Accelerated Inference with Optimum and Transformers Pipelines](<https://huggingface.co/blog/optimum-inference>) | 原文链接 |
-| 2022-05-09 | [We Raised $100 Million for Open & Collaborative Machine Learning 🚀](<https://huggingface.co/blog/series-c>) | 原文链接 |
-| 2022-05-06 | [Welcome fastai to the Hugging Face Hub](<https://huggingface.co/blog/fastai>) | 原文链接 |
-| 2022-05-04 | [An Introduction to Deep Reinforcement Learning](<https://huggingface.co/blog/deep-rl-intro>) | 原文链接 |
+| 2022-07-13 | [Building a Playlist Generator with Sentence Transformers](<https://huggingface.co/blog/playlist-generator>) | 使用 Sentence Transformers 生成歌曲描述的嵌入向量，通过余弦相似度匹配相似风格歌曲。多步 Gradio 界面实现用户输入、推荐与播放流程，支持交互式音乐推荐。 |
+| 2022-07-12 | [Introducing The World's Largest Open Multilingual Language Model: BLOOM](<https://huggingface.co/blog/bloom>) | BLOOM 是首个在完全透明条件下训练的多语言大模型，拥有 1760 亿参数，支持 46 种自然语言和 13 种编程语言的文本生成。其训练涉及全球最大规模的 AI 研究合作，为学术机构和小型组织提供开放访问。 |
+| 2022-07-07 | [Getting Started with Sentiment Analysis on Twitter](<https://huggingface.co/blog/sentiment-analysis-twitter>) | 使用 Twitter API 获取推文数据，通过 Inference API 进行情感分析，自动分类为正面、负面和中性。结果可帮助企业监控客户反馈，及时发现产品问题与公关危机。 |
+| 2022-06-30 | [Policy Gradient with PyTorch](<https://huggingface.co/blog/deep-rl-pg>) | 使用 PyTorch 实现策略梯度算法，通过神经网络直接参数化策略函数，基于策略梯度定理优化策略参数，实现智能体在环境中的动作选择与价值最大化。 |
+| 2022-06-29 | [Liftoff! How to get started with your first ML project 🚀](<https://huggingface.co/blog/your-first-ml-project>) | 使用 Sentence Transformers 进行文本嵌入，实现句子相似度计算。通过构建小型项目，快速验证模型效果，提升初学者的实践能力。 |
+| 2022-06-28 | [Announcing Evaluation on the Hub](<https://huggingface.co/blog/eval-on-the-hub>) | Hugging Face 推出 Evaluation on the Hub，基于 AutoTrain 实现，可无需编写代码直接在 Hub 上评估任意模型在任意数据集上的表现。 |
+| 2022-06-28 | [Accelerate Large Model Training using DeepSpeed](<https://huggingface.co/blog/accelerate-deepspeed>) | 使用 Accelerate 库集成 DeepSpeed 的 ZeRO 优化器，实现大模型训练中的梯度与优化状态分片，有效缓解 OOM 错误，提升硬件利用率。通过 ZeRO-3 阶段分片，降低内存占用，支持更大模型在有限硬件上高效训练。 |
+| 2022-06-23 | [Getting Started With Embeddings](<https://huggingface.co/blog/getting-started-with-embeddings>) | 嵌入模型将句子、文档、图像或音频转换成数值向量。教程用一句话对应的 384 个数字说明如何表示语义，再通过比较向量之间的距离检索相近内容。 |
+| 2022-06-22 | [Convert Transformers to ONNX with Hugging Face Optimum](<https://huggingface.co/blog/convert-transformers-to-onnx>) | 使用 Hugging Face Optimum 将 BERT 等 Transformers 模型转换为 ONNX 格式，支持 PyTorch 和 TensorFlow 架构，实现跨框架部署与硬件加速。转换后模型可高效加载于 ONNX Runtime 等专用引擎。 |
+| 2022-06-15 | [Intel and Hugging Face Partner to Democratize Machine Learning Hardware Acceleration](<https://huggingface.co/blog/intel>) | Intel 与 Hugging Face 合作，基于 Optimum 库开发高性能硬件加速方案，优化 Transformer 模型在训练、微调与推理中的延迟表现。 |
+| 2022-06-14 | [Director of Machine Learning Insights \[Part 3: Finance Edition\]](<https://huggingface.co/blog/ml-director-insights-3>) | 金融行业的机器学习负责人讨论了如何让新模型接入遗留系统，以及怎样向业务和监管人员解释模型决策。访谈也涉及在技术迭代中维持客户信任的难点。 |
+| 2022-06-07 | [The Annotated Diffusion Model](<https://huggingface.co/blog/annotated-diffusion>) | 教程用 PyTorch 逐步实现去噪扩散概率模型。从向原始图像逐轮加噪开始，作者解释怎样训练网络预测噪声，再反向采样生成图像。 |
+| 2022-06-07 | [Deep Q-Learning with Space Invaders](<https://huggingface.co/blog/deep-rl-dqn>) | 使用 Deep Q-Learning 算法训练 Space Invaders 环境，通过经验回放和目标网络优化，实现智能体在连续动作空间中的策略学习，最终达到稳定得分。 |
+| 2022-05-26 | [Graphcore and Hugging Face Launch New Lineup of IPU-Ready Transformers](<https://huggingface.co/blog/graphcore-update>) | Graphcore 与 Hugging Face 推出 IPU 优化的 Transformer 模型阵容，包含 10 个覆盖 NLP、语音与计算机视觉的模型，附带 IPU 配置文件与预训练权重，支持高效部署与推理。 |
+| 2022-05-25 | [Introducing Pull Requests and Discussions 🥳](<https://huggingface.co/blog/community-update>) | Hugging Face Hub 上线 Pull Requests 与 Discussions 功能，支持模型、数据集和 Spaces 仓库的社区成员创建和参与讨论与代码提交，推动开放协作与伦理 ML 发展。 |
+| 2022-05-23 | [Efficient Table Pre-training without Real Data: An Introduction to TAPEX](<https://huggingface.co/blog/tapex>) | TAPEX 通过学习神经 SQL 执行器生成合成表格数据进行预训练，以替代真实数据，有效缩小了预训练任务与下游任务间的差距。 |
+| 2022-05-20 | [An Introduction to Q-Learning Part 2/2](<https://huggingface.co/blog/deep-rl-q-part2>) | 教程从零实现一个 Q 学习智能体，让它在 Frozen Lake 环境中反复尝试。智能体根据每一步获得的奖励更新动作价值表，逐渐学会绕开冰洞抵达终点。 |
+| 2022-05-19 | [Putting ethical principles at the core of the research lifecycle](<https://huggingface.co/blog/ethical-charter-multimodal>) | Hugging Face multimodal 团队制定伦理宪章，明确数据隐私、算法偏见、自动化风险等原则，将其嵌入研究全流程，并公开决策过程与团队分工，接受早期反馈以确保技术发展符合伦理价值。 |
+| 2022-05-19 | [How Sempre Health is leveraging the Expert Acceleration Program to accelerate their ML roadmap](<https://huggingface.co/blog/sempre-health-eap-case-study>) | Sempre Health 开发了 NLP 管道，自动分类并响应客户消息。部署后，超 20% 的 incoming 消息实现自动处理，显著提升业务可扩展性与团队效率。 |
+| 2022-05-18 | [An Introduction to Q-Learning Part 1](<https://huggingface.co/blog/deep-rl-q-part1>) | Q 学习用表格记录每个状态下各个动作的预期回报。教程结合智能体与环境的交互过程，说明如何根据即时奖励和下一状态的价值更新这张表。 |
+| 2022-05-17 | [Machine Learning Experts - Sasha Luccioni](<https://huggingface.co/blog/sasha-luccioni-interview>) | Sasha Luccioni 测量邮件的碳足迹，推动 ML 应用于气候危机，并助力当地 Soup Kitchen 利用机器学习提升效率。 |
+| 2022-05-17 | [Announcing the Hugging Face Fellowship Program](<https://huggingface.co/blog/fellowship>) | Hugging Face Fellowship Program 支持全球贡献者通过资源与协作提升影响力。每位 Fellow 根据自身背景与专长，独立推进机器学习开源项目。 |
+| 2022-05-16 | [Gradio 3.0 is Out!](<https://huggingface.co/blog/gradio-blocks>) | Gradio 3.0 推出全新前端架构，采用 Svelte 技术重构界面，实现更小体积、更快加载，并优化视觉设计，支持嵌入博客等场景。 |
+| 2022-05-13 | [Student Ambassador Program’s call for applications is open!](<https://huggingface.co/blog/ambassadors>) | Hugging Face 招募学生大使，邀请学生在校园里组织开源机器学习活动。参与者可以学习社区工具，并帮助同学动手构建和分享模型。 |
+| 2022-05-13 | [Director of Machine Learning Insights \[Part 2: SaaS Edition\]](<https://huggingface.co/blog/ml-director-insights-2>) | 多位 SaaS 行业的机器学习负责人分享了模型选型与计算成本的取舍。其中一位受访者介绍了团队如何采用基于 Transformer 的语音技术，把错误率降低 30%。 |
+| 2022-05-10 | [Accelerated Inference with Optimum and Transformers Pipelines](<https://huggingface.co/blog/optimum-inference>) | Optimum 扩展了 Hugging Face Transformers，支持通过 ONNX Runtime 加速 BERT 等模型的推理。新增的推理与管道功能提升 Transformer 模型在文本、图像、语音和时序任务中的部署效率。 |
+| 2022-05-09 | [We Raised $100 Million for Open & Collaborative Machine Learning 🚀](<https://huggingface.co/blog/series-c>) | Hugging Face 完成 1 亿美元 C 轮融资，由 Lux Capital 领投， Sequoia、Coatue 等参与。资金将用于推动开放协作的机器学习生态建设。 |
+| 2022-05-06 | [Welcome fastai to the Hugging Face Hub](<https://huggingface.co/blog/fastai>) | fast.ai 通过 PyTorch 和 Python 提供高层抽象组件，实现文本、视觉与表格数据的高效神经网络训练。其生态系统包含开源项目、课程及社区论坛，推动深度学习普及与模型共享。 |
+| 2022-05-04 | [An Introduction to Deep Reinforcement Learning](<https://huggingface.co/blog/deep-rl-intro>) | 这节入门课把深度强化学习拆成观察状态、选择动作、接收奖励和更新策略几个环节，说明智能体如何从反复交互中学会追求长期回报。 |
 | 2022-05-02 | [Accelerate Large Model Training using PyTorch Fully Sharded Data Parallel](<https://huggingface.co/blog/pytorch-fsdp>) | [官方中文](https://huggingface.co/blog/zh/pytorch-fsdp) |
-| 2022-04-28 | [Opinion Classification with Kili and HuggingFace AutoTrain](<https://huggingface.co/blog/opinion-classification-with-kili>) | 原文链接 |
-| 2022-04-27 | [Director of Machine Learning Insights](<https://huggingface.co/blog/ml-director-insights>) | 原文链接 |
+| 2022-04-28 | [Opinion Classification with Kili and HuggingFace AutoTrain](<https://huggingface.co/blog/opinion-classification-with-kili>) | 使用 Kili 进行数据标注与 HuggingFace AutoTrain 实现文本分类模型训练。通过主动学习迭代，结合用户评论数据，提升模型准确率。 |
+| 2022-04-27 | [Director of Machine Learning Insights](<https://huggingface.co/blog/ml-director-insights>) | 机器学习负责人结合多个行业的案例，讨论怎样把业务问题转化为可衡量的建模目标。货运案例以卡车空驶率为例，估算了小幅改善调度对碳排放的影响。 |
 | 2022-04-26 | [Getting Started with Transformers on Habana Gaudi](<https://huggingface.co/blog/getting-started-habana>) | [官方中文](https://huggingface.co/blog/zh/getting-started-habana) |
-| 2022-04-25 | [Supercharged Customer Service with Machine Learning](<https://huggingface.co/blog/supercharge-customer-service-with-machine-learning>) | 原文链接 |
-| 2022-04-25 | [Introducing Hugging Face for Education 🤗](<https://huggingface.co/blog/education>) | 原文链接 |
-| 2022-04-22 | [CO2 Emissions and the 🤗 Hub: Leading the Charge](<https://huggingface.co/blog/carbon-emissions-on-the-hub>) | 原文链接 |
-| 2022-04-13 | [Machine Learning Experts - Lewis Tunstall](<https://huggingface.co/blog/lewis-tunstall-interview>) | 原文链接 |
-| 2022-04-12 | [Habana Labs and Hugging Face Partner to Accelerate Transformer Model Training](<https://huggingface.co/blog/habana>) | 原文链接 |
+| 2022-04-25 | [Supercharged Customer Service with Machine Learning](<https://huggingface.co/blog/supercharge-customer-service-with-machine-learning>) | 教程模拟客服团队无法回复全部消息的场景，用情感分析从反馈、投诉和提问中筛出最不满意的客户。作者据此演示怎样定义分类任务、选择数据集和模型。 |
+| 2022-04-25 | [Introducing Hugging Face for Education 🤗](<https://huggingface.co/blog/education>) | Hugging Face 开设了机器学习协作实操课程，已培训超 1000 名学生。目标到 2023 年底，向全球 500 万学习者普及机器学习。 |
+| 2022-04-22 | [CO2 Emissions and the 🤗 Hub: Leading the Charge](<https://huggingface.co/blog/carbon-emissions-on-the-hub>) | 研究量化了 Transformer 模型的碳排放，分析了运行时长、硬件和能源强度对 CO2 排放的影响，提出基于碳足迹的模型选择与追踪方法。 |
+| 2022-04-13 | [Machine Learning Experts - Lewis Tunstall](<https://huggingface.co/blog/lewis-tunstall-interview>) | Lewis Tunstall 应用 Transformer 技术优化 Hugging Face 的 MLOps 流程，提升模型推理的延迟与吞吐量。他开发了用于 NLP、拓扑数据分析和时间序列的机器学习应用，并撰写关于大规模模型评估的书籍。 |
+| 2022-04-12 | [Habana Labs and Hugging Face Partner to Accelerate Transformer Model Training](<https://huggingface.co/blog/habana>) | Habana Labs 与 Hugging Face 合作，优化 Transformer 模型训练效率，通过专用深度学习处理器降低计算成本与时间，提升训练速度与可访问性。 |
 | 2022-04-05 | [~Don't~ Repeat Yourself](<https://huggingface.co/blog/transformers-design-philosophy>) | [官方中文](https://huggingface.co/blog/zh/transformers-design-philosophy) |
-| 2022-03-28 | [Introducing Decision Transformers on Hugging Face 🤗](<https://huggingface.co/blog/decision-transformers>) | 原文链接 |
-| 2022-03-23 | [Machine Learning Experts - Margaret Mitchell](<https://huggingface.co/blog/meg-mitchell-interview>) | 原文链接 |
-| 2022-03-22 | [Announcing the 🤗 AI Research Residency Program](<https://huggingface.co/blog/ai-residency>) | 原文链接 |
-| 2022-03-17 | [Fine-Tune a Semantic Segmentation Model with a Custom Dataset](<https://huggingface.co/blog/fine-tune-segformer>) | 原文链接 |
-| 2022-03-16 | [Image search with 🤗 datasets](<https://huggingface.co/blog/image-search-datasets>) | 原文链接 |
-| 2022-03-16 | [Accelerate BERT inference with Hugging Face Transformers and AWS Inferentia](<https://huggingface.co/blog/bert-inferentia-sagemaker>) | 原文链接 |
+| 2022-03-28 | [Introducing Decision Transformers on Hugging Face 🤗](<https://huggingface.co/blog/decision-transformers>) | Hugging Face 将决策变压器（Decision Transformer）这一离线强化学习方法集成至🤗 transformers 库及 Hugging Face Hub。该方法支持在无交互数据下进行决策建模，提升深度强化学习的可访问性。 |
+| 2022-03-23 | [Machine Learning Experts - Margaret Mitchell](<https://huggingface.co/blog/meg-mitchell-interview>) | Margaret Mitchell 引领 Google 伦理 AI 小组，推动 ML 中偏见识别与公平性研究。她提出通过多样性提升模型性能，强调包容性在 AI 开发中的关键作用。 |
+| 2022-03-22 | [Announcing the 🤗 AI Research Residency Program](<https://huggingface.co/blog/ai-residency>) | 参与者将与科学团队研究员协作，选定研究问题，开发新的机器学习技术解决实际问题，并致力于发表成果，推动负责任的 AI 研究发展。 |
+| 2022-03-17 | [Fine-Tune a Semantic Segmentation Model with a Custom Dataset](<https://huggingface.co/blog/fine-tune-segformer>) | 使用 Hugging Face Hub 获取分割数据集，通过🤗 transformers 库 fine-tune 预训练的 SegFormer 模型，实现对披萨配送机器人场景中道路与障碍物的像素级识别。 |
+| 2022-03-16 | [Image search with 🤗 datasets](<https://huggingface.co/blog/image-search-datasets>) | 使用 datasets 加载图像数据集，结合 sentence_transformers 生成图像嵌入，通过 faiss 实现高效相似图像检索，支持大规模图像搜索与匹配。 |
+| 2022-03-16 | [Accelerate BERT inference with Hugging Face Transformers and AWS Inferentia](<https://huggingface.co/blog/bert-inferentia-sagemaker>) | 教程用 Hugging Face Transformers 和 AWS Inferentia 部署 BERT，介绍模型编译和推理流程，并讨论如何结合吞吐量与单次推理费用评估专用硬件。 |
 | 2022-03-11 | [Guiding Text Generation with Constrained Beam Search in 🤗 Transformers](<https://huggingface.co/blog/constrained-beam-search>) | [官方中文](https://huggingface.co/blog/zh/constrained-beam-search) |
-| 2022-03-02 | [BERT 101 - State Of The Art NLP Model Explained](<https://huggingface.co/blog/bert-101>) | 原文链接 |
-| 2022-02-11 | [Fine-Tune ViT for Image Classification with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-vit>) | 原文链接 |
-| 2022-02-02 | [Getting Started with Sentiment Analysis using Python](<https://huggingface.co/blog/sentiment-analysis-python>) | 原文链接 |
-| 2022-02-01 | [Making automatic speech recognition work on large files with Wav2Vec2 in 🤗 Transformers](<https://huggingface.co/blog/asr-chunking>) | 原文链接 |
-| 2022-01-25 | [Supercharged Searching on the 🤗 Hub](<https://huggingface.co/blog/searching-the-hub>) | 原文链接 |
-| 2022-01-21 | [Welcome Stable-baselines3 to the Hugging Face Hub 🤗](<https://huggingface.co/blog/sb3>) | 原文链接 |
-| 2022-01-13 | [Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs](<https://huggingface.co/blog/infinity-cpu-performance>) | 原文链接 |
-| 2022-01-12 | [Boosting Wav2Vec2 with n-grams in 🤗 Transformers](<https://huggingface.co/blog/wav2vec2-with-ngram>) | 原文链接 |
-| 2022-01-11 | [Deploy GPT-J 6B for inference using Hugging Face Transformers and Amazon SageMaker](<https://huggingface.co/blog/gptj-sagemaker>) | 原文链接 |
-| 2021-12-23 | [Active Learning with AutoNLP and Prodigy](<https://huggingface.co/blog/autonlp-prodigy>) | 原文链接 |
-| 2021-12-21 | [Gradio is joining Hugging Face!](<https://huggingface.co/blog/gradio-joins-hf>) | 原文链接 |
-| 2021-12-15 | [Perceiver IO: a scalable, fully-attentional model that works on any modality](<https://huggingface.co/blog/perceiver>) | 原文链接 |
-| 2021-12-08 | [Training CodeParrot 🦜 from Scratch](<https://huggingface.co/blog/codeparrot>) | 原文链接 |
-| 2021-12-02 | [Introducing Snowball Fight ☃️, our first ML-Agents environment](<https://huggingface.co/blog/snowball-fight>) | 原文链接 |
-| 2021-11-30 | [Getting Started with Hugging Face Transformers for IPUs with Optimum](<https://huggingface.co/blog/graphcore-getting-started>) | 原文链接 |
-| 2021-11-29 | [Introducing the Data Measurements Tool: an Interactive Tool for Looking at Datasets](<https://huggingface.co/blog/data-measurements-tool>) | 原文链接 |
-| 2021-11-19 | [Accelerating PyTorch distributed fine-tuning with Intel technologies](<https://huggingface.co/blog/accelerating-pytorch>) | 原文链接 |
-| 2021-11-15 | [Fine-Tune XLSR-Wav2Vec2 for low-resource ASR with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-xlsr-wav2vec2>) | 原文链接 |
-| 2021-11-04 | [Scaling up BERT-like model Inference on modern CPU - Part 2](<https://huggingface.co/blog/bert-cpu-scaling-part-2>) | 原文链接 |
+| 2022-03-02 | [BERT 101 - State Of The Art NLP Model Explained](<https://huggingface.co/blog/bert-101>) | Google AI Language 团队于 2018 年提出 BERT 模型，通过双向编码 Transformer 架构，使机器能理解语言上下文，显著提升 11 类 NLP 任务性能。 |
+| 2022-02-11 | [Fine-Tune ViT for Image Classification with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-vit>) | 通过将图像分割为图像块并线性嵌入，将图像转换为序列 token，输入 Vision Transformer 进行预训练与微调，实现图像分类任务。 |
+| 2022-02-02 | [Getting Started with Sentiment Analysis using Python](<https://huggingface.co/blog/sentiment-analysis-python>) | 教程从调用 Python 预训练模型开始，演示如何判断文本情绪是正面、负面还是中性，再将分类流程用于分析社交平台上的大量短消息。 |
+| 2022-02-01 | [Making automatic speech recognition work on large files with Wav2Vec2 in 🤗 Transformers](<https://huggingface.co/blog/asr-chunking>) | 将长音频分割为短片段，逐段输入 Wav2Vec2 模型进行语音识别，再拼接结果。通过分块处理解决 Transformer 模型序列长度限制问题。 |
+| 2022-01-25 | [Supercharged Searching on the 🤗 Hub](<https://huggingface.co/blog/searching-the-hub>) | huggingface_hub 新增支持程序化搜索模型与数据集，提供简洁 API 实现按名称、标签等条件查询，提升用户在 Jupyter 中探索和使用资源的效率。 |
+| 2022-01-21 | [Welcome Stable-baselines3 to the Hugging Face Hub 🤗](<https://huggingface.co/blog/sb3>) | Hugging Face Hub 集成 Stable-Baselines3，支持在 Gym、Atari、MuJoco 等环境中加载和托管训练好的强化学习模型。用户可直接从社区加载预训练模型，实现快速部署与测试。 |
+| 2022-01-13 | [Case Study: Millisecond Latency using Hugging Face Infinity and modern CPUs](<https://huggingface.co/blog/infinity-cpu-performance>) | 研究实现毫秒级推理延迟，采用 Hugging Face Infinity 与现代 CPU 结合方案。实验表明，通过优化模型加载与推理流程，可在 CPU 上实现低延迟响应。 |
+| 2022-01-12 | [Boosting Wav2Vec2 with n-grams in 🤗 Transformers](<https://huggingface.co/blog/wav2vec2-with-ngram>) | Wav2Vec2 可能把发音相近的词转写错。教程在 CTC 解码时加入 n 元语言模型，让候选转录同时考虑声学证据和相邻词的搭配，从而改善识别结果。 |
+| 2022-01-11 | [Deploy GPT-J 6B for inference using Hugging Face Transformers and Amazon SageMaker](<https://huggingface.co/blog/gptj-sagemaker>) | 使用 Hugging Face Transformers 和 Amazon SageMaker 部署 GPT-J 6B 推理服务，实现模型在云端环境的高效、可扩展部署。 |
+| 2021-12-23 | [Active Learning with AutoNLP and Prodigy](<https://huggingface.co/blog/autonlp-prodigy>) | 使用 AutoNLP 和 Prodigy 构建主动学习管道，自动训练 SOTA 变换器模型，并通过 Prodigy 进行人工标注与数据迭代，实现模型持续优化与端到端部署。 |
+| 2021-12-21 | [Gradio is joining Hugging Face!](<https://huggingface.co/blog/gradio-joins-hf>) | Hugging Face 收购 Gradio，整合其界面工具，提升用户在 Spaces 中快速构建和部署机器学习应用的能力。 |
+| 2021-12-15 | [Perceiver IO: a scalable, fully-attentional model that works on any modality](<https://huggingface.co/blog/perceiver>) | Perceiver IO 是首个基于 Transformer 的模型，支持文本、图像、音频、视频、点云等所有模态及其组合。通过全注意力机制实现跨模态处理，可完成图像光流预测、图像分类等任务。 |
+| 2021-12-08 | [Training CodeParrot 🦜 from Scratch](<https://huggingface.co/blog/codeparrot>) | 教程从 GitHub 的 Python 源码出发，介绍筛选文件、清洗数据和去重的步骤，再用处理后的语料从头训练基于 GPT-2 的 CodeParrot，让模型根据已有代码续写程序。 |
+| 2021-12-02 | [Introducing Snowball Fight ☃️, our first ML-Agents environment](<https://huggingface.co/blog/snowball-fight>) | Snowball Fight 1vs1 是基于 Unity ML-Agents 开发的首个定制深度强化学习环境，支持在 Hugging Face Spaces 上线玩。玩家可对抗强化学习代理，通过 Unity 引擎实现游戏交互与训练。 |
+| 2021-11-30 | [Getting Started with Hugging Face Transformers for IPUs with Optimum](<https://huggingface.co/blog/graphcore-getting-started>) | 教程演示怎样借助 Optimum 在 Graphcore IPU 上运行 Transformers 模型，说明如何配置模型和推理流程，评估专用处理器在延迟敏感任务中的表现。 |
+| 2021-11-29 | [Introducing the Data Measurements Tool: an Interactive Tool for Looking at Datasets](<https://huggingface.co/blog/data-measurements-tool>) | 🤗 Data Measurements Tool 允许用户在线交互式查看、测量和比较数据集，支持动态可视化与无代码操作。基于 Hugging Face Dataset 和 Spaces Hubs，结合 Streamlit 实现。 |
+| 2021-11-19 | [Accelerating PyTorch distributed fine-tuning with Intel technologies](<https://huggingface.co/blog/accelerating-pytorch>) | 利用 Intel 技术优化 PyTorch 分布式微调训练，通过 CPU 集群加速小规模任务训练，降低时延与成本。实现高效收敛，提升特定任务模型精度。 |
+| 2021-11-15 | [Fine-Tune XLSR-Wav2Vec2 for low-resource ASR with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-xlsr-wav2vec2>) | 使用🤗 Transformers 对 XLSR-Wav2Vec2 进行微调，实现低资源场景下的多语言语音识别。实验表明，该方法在多种语言上均取得优于基准模型的识别准确率。 |
+| 2021-11-04 | [Scaling up BERT-like model Inference on modern CPU - Part 2](<https://huggingface.co/blog/bert-cpu-scaling-part-2>) | 英特尔至强处理器提供 AVX-512 和 VNNI 指令来加速整数计算。作者结合软件工具链，演示如何利用这些硬件特性优化 BERT 类模型在 CPU 上的推理。 |
 | 2021-10-26 | [Large Language Models: A New Moore's Law?](<https://huggingface.co/blog/large-language-models>) | [官方中文](https://huggingface.co/blog/zh/large-language-models) |
-| 2021-10-26 | [Course Launch Community Event](<https://huggingface.co/blog/course-launch-event>) | 原文链接 |
-| 2021-10-25 | [Train a Sentence Embedding Model with 1B Training Pairs](<https://huggingface.co/blog/1b-sentence-embeddings>) | 原文链接 |
+| 2021-10-26 | [Course Launch Community Event](<https://huggingface.co/blog/course-launch-event>) | Hugging Face 发布课程第二部分，涵盖命名实体识别、语言建模、翻译等 NLP 任务，并深入讲解 Datasets 与 Tokenizers。配套社区活动包含技术讲座、团队项目及现场演示，助力 ML 求职者打造实战作品。 |
+| 2021-10-25 | [Train a Sentence Embedding Model with 1B Training Pairs](<https://huggingface.co/blog/1b-sentence-embeddings>) | 团队使用十亿个句子对训练句向量模型，让语义相近的句子在向量空间中彼此靠近。作者介绍了 JAX 与 Flax 训练流程，以及这些表示如何用于聚类和语义检索。 |
 | 2021-10-20 | [The Age of Machine Learning As Code Has Arrived](<https://huggingface.co/blog/the-age-of-ml-as-code>) | [官方中文](https://huggingface.co/blog/zh/the-age-of-ml-as-code) |
-| 2021-10-13 | [Fine tuning CLIP with Remote Sensing (Satellite) images and captions](<https://huggingface.co/blog/fine-tune-clip-rsicd>) | 原文链接 |
-| 2021-10-05 | [Showcase Your Projects in Spaces using Gradio](<https://huggingface.co/blog/gradio-spaces>) | 原文链接 |
-| 2021-10-05 | [Hosting your Models and Datasets on Hugging Face Spaces using Streamlit](<https://huggingface.co/blog/streamlit-spaces>) | 原文链接 |
-| 2021-09-24 | [Summer at Hugging Face](<https://huggingface.co/blog/summer-at-huggingface>) | 原文链接 |
-| 2021-09-14 | [Introducing Optimum: The Optimization Toolkit for Transformers at Scale](<https://huggingface.co/blog/hardware-partners-program>) | 原文链接 |
-| 2021-09-14 | [Hugging Face and Graphcore partner for IPU-optimized Transformers](<https://huggingface.co/blog/graphcore>) | 原文链接 |
-| 2021-07-15 | [Deep Learning over the Internet: Training Language Models Collaboratively](<https://huggingface.co/blog/collaborative-training>) | 原文链接 |
-| 2021-07-13 | [Welcome spaCy to the Hugging Face Hub](<https://huggingface.co/blog/spacy>) | 原文链接 |
-| 2021-07-08 | [Deploy Hugging Face models easily with Amazon SageMaker](<https://huggingface.co/blog/deploy-hugging-face-models-easily-with-amazon-sagemaker>) | 原文链接 |
-| 2021-06-28 | [Sentence Transformers in the Hugging Face Hub](<https://huggingface.co/blog/sentence-transformers-in-the-hub>) | 原文链接 |
-| 2021-06-03 | [Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API](<https://huggingface.co/blog/few-shot-learning-gpt-neo-and-inference-api>) | 原文链接 |
-| 2021-05-25 | [Using & Mixing Hugging Face Models with Gradio 2.0](<https://huggingface.co/blog/gradio>) | 原文链接 |
-| 2021-04-20 | [Scaling-up BERT Inference on CPU (Part 1)](<https://huggingface.co/blog/bert-cpu-scaling-part-1>) | 原文链接 |
-| 2021-04-16 | [Introducing 🤗 Accelerate](<https://huggingface.co/blog/accelerate-library>) | 原文链接 |
-| 2021-04-08 | [Distributed Training: Train BART/T5 for Summarization using 🤗 Transformers and Amazon SageMaker](<https://huggingface.co/blog/sagemaker-distributed-training-seq2seq>) | 原文链接 |
+| 2021-10-13 | [Fine tuning CLIP with Remote Sensing (Satellite) images and captions](<https://huggingface.co/blog/fine-tune-clip-rsicd>) | 团队使用 Flax 与 JAX 在 TPU 上 fine-tuned CLIP 模型，输入遥感卫星图像与文本描述，提升模型在卫星图像与语义匹配上的表现。项目生成 170 个模型与 36 个 Hugging Face Spaces 演示。 |
+| 2021-10-05 | [Showcase Your Projects in Spaces using Gradio](<https://huggingface.co/blog/gradio-spaces>) | 通过 Gradio 集成 Hugging Face Hub，用户可定义模型仓库 ID、标题描述及示例输入，调用.launch()快速部署模型演示。利用 Hugging Face Spaces 可免费托管并分享该演示应用。 |
+| 2021-10-05 | [Hosting your Models and Datasets on Hugging Face Spaces using Streamlit](<https://huggingface.co/blog/streamlit-spaces>) | 在 Hugging Face Spaces 中使用 Streamlit 部署模型与数据集，通过加载 Hugging Face 模型并配置超参数，实现 GPT-2、XLNet 等模型的交互式文本生成演示。用户可直观输入参数，实时生成文本内容。 |
+| 2021-09-24 | [Summer at Hugging Face](<https://huggingface.co/blog/summer-at-huggingface>) | Hugging Face 推出 Hub 新功能，模型仓库数从 1 万增至 1.6 万。社区积极分享模型，推动开放协作技术发展。 |
+| 2021-09-14 | [Introducing Optimum: The Optimization Toolkit for Transformers at Scale](<https://huggingface.co/blog/hardware-partners-program>) | Hugging Face 推出 Optimum 开源工具库，提供 Transformer 模型在大规模部署中的优化支持，提升机器学习生产环境的性能与效率。 |
+| 2021-09-14 | [Hugging Face and Graphcore partner for IPU-optimized Transformers](<https://huggingface.co/blog/graphcore>) | Hugging Face 与 Graphcore 合作推出 IPU 优化的 Transformer 模型。开发者可直接在 Graphcore IPU 系统上部署高性能 Transformer 模型，实现生产级加速，降低编码复杂度。 |
+| 2021-07-15 | [Deep Learning over the Internet: Training Language Models Collaboratively](<https://huggingface.co/blog/collaborative-training>) | DeDLOC 实现跨网络协作训练，利用 40 名志愿者的资源预训练 sahajBERT 模型，适应不同网络与硬件条件，提升分布式语言模型训练可行性。 |
+| 2021-07-13 | [Welcome spaCy to the Hugging Face Hub](<https://huggingface.co/blog/spacy>) | 用户可使用单命令将 spaCy 管道上传至 Hugging Face Hub，自动生成模型卡与元数据。Hugging Face 支持直接通过推理 API 调用 spaCy NER 管道，并提供可 pip 安装的实时 URL。 |
+| 2021-07-08 | [Deploy Hugging Face models easily with Amazon SageMaker](<https://huggingface.co/blog/deploy-hugging-face-models-easily-with-amazon-sagemaker>) | 通过 Hugging Face 推理 DLCs，用户可一键部署训练好的 Transformer 模型或直接选用 Model Hub 中的 10000+模型，实现高效、可扩展的 SageMaker 推理服务。 |
+| 2021-06-28 | [Sentence Transformers in the Hugging Face Hub](<https://huggingface.co/blog/sentence-transformers-in-the-hub>) | Sentence Transformers v2 推出多语言预训练模型，支持 90+语言的句子嵌入。用户可通过 Hugging Face Hub 轻松分享模型，使用内置 Widget 和 Inference API 实现语义搜索与相似度计算。 |
+| 2021-06-03 | [Few-shot learning in practice: GPT-Neo and the 🤗 Accelerated Inference API](<https://huggingface.co/blog/few-shot-learning-gpt-neo-and-inference-api>) | GPT-Neo 通过 Few-Shot Learning 在推理时接收少量示例生成预测。结合🤗 Accelerated Inference API，实现高效、低延迟的少样本推理部署。 |
+| 2021-05-25 | [Using & Mixing Hugging Face Models with Gradio 2.0](<https://huggingface.co/blog/gradio>) | Gradio 2.0 集成 Hugging Face 模型，支持在界面中直接加载和部署 NLP、图像分类等模型。用户可通过简单配置实现非编程人员交互使用模型，用于探索偏见与失败案例。 |
+| 2021-04-20 | [Scaling-up BERT Inference on CPU (Part 1)](<https://huggingface.co/blog/bert-cpu-scaling-part-1>) | 团队开发了基于 CPU 的 BERT 类模型推理优化方案，通过内存分块与并行计算提升推理效率，实现大规模模型在 CPU 环境下的高效部署。 |
+| 2021-04-16 | [Introducing 🤗 Accelerate](<https://huggingface.co/blog/accelerate-library>) | 🤗 Accelerate 为 PyTorch 用户提供简化版 API，自动处理多设备分布式训练与混合精度训练的底层 boilerplate 代码。支持多 GPU、TPU 等环境，提供统一 launcher 命令。 |
+| 2021-04-08 | [Distributed Training: Train BART/T5 for Summarization using 🤗 Transformers and Amazon SageMaker](<https://huggingface.co/blog/sagemaker-distributed-training-seq2seq>) | 使用 HuggingFace estimator 在 Amazon SageMaker 中通过单行代码启动 BART 和 T5 模型的摘要训练。训练过程借助优化的 Deep Learning Containers，显著提升 Transformer 模型的训练效率。 |
 | 2021-03-31 | [Understanding BigBird's Block Sparse Attention](<https://huggingface.co/blog/big-bird>) | [官方中文](https://huggingface.co/blog/zh/big-bird) |
-| 2021-03-23 | [The Partnership: Amazon SageMaker and Hugging Face](<https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face>) | 原文链接 |
-| 2021-03-18 | [My Journey to a serverless transformers pipeline on Google Cloud](<https://huggingface.co/blog/how-to-deploy-a-pipeline-to-google-clouds>) | 原文链接 |
-| 2021-03-12 | [Fine-Tune Wav2Vec2 for English ASR in Hugging Face with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-wav2vec2-english>) | 原文链接 |
+| 2021-03-23 | [The Partnership: Amazon SageMaker and Hugging Face](<https://huggingface.co/blog/the-partnership-amazon-sagemaker-and-hugging-face>) | Hugging Face 与 Amazon 合作，推出 Hugging Face Deep Learning Containers（DLCs），支持在 Amazon SageMaker 中便捷训练和部署 Transformer 模型。该集成实现模型训练与推理的简化流程。 |
+| 2021-03-18 | [My Journey to a serverless transformers pipeline on Google Cloud](<https://huggingface.co/blog/how-to-deploy-a-pipeline-to-google-clouds>) | 作者将 Transformers 的情感分析流程部署到 Google Cloud，以 Discord 消息为例，演示如何按请求触发模型推理，再将情绪分类结果接入客服流程。 |
+| 2021-03-12 | [Fine-Tune Wav2Vec2 for English ASR in Hugging Face with 🤗 Transformers](<https://huggingface.co/blog/fine-tune-wav2vec2-english>) | 使用 Wav2Vec2 模型进行英语语音识别（ASR）fine-tuning，通过对比学习预训练和 Transformer 结构，仅用 10 分钟标注数据，在 LibriSpeech 测试集上实现低于 5% 的词错误率。 |
 | 2021-03-09 | [Hugging Face Reads, Feb. 2021 - Long-range Transformers](<https://huggingface.co/blog/long-range-transformers>) | [官方中文](https://huggingface.co/blog/zh/long-range-transformers) |
-| 2021-02-25 | [Simple considerations for simple people building fancy neural networks](<https://huggingface.co/blog/simple-considerations>) | 原文链接 |
-| 2021-02-10 | [Retrieval Augmented Generation with Huggingface Transformers and Ray](<https://huggingface.co/blog/ray-rag>) | 原文链接 |
-| 2021-02-09 | [Hugging Face on PyTorch / XLA TPUs](<https://huggingface.co/blog/pytorch-xla>) | 原文链接 |
-| 2021-01-26 | [Faster TensorFlow models in Hugging Face Transformers](<https://huggingface.co/blog/tf-serving>) | 原文链接 |
-| 2021-01-19 | [Fit More and Train Faster With ZeRO via DeepSpeed and FairScale](<https://huggingface.co/blog/zero-deepspeed-fairscale>) | 原文链接 |
+| 2021-02-25 | [Simple considerations for simple people building fancy neural networks](<https://huggingface.co/blog/simple-considerations>) | 研究者提出简化神经网络构建的实用方法，通过轻量级模型和直观工具让非专业用户快速实现高性能应用，强调实践中的可操作性与结果可复现性。 |
+| 2021-02-10 | [Retrieval Augmented Generation with Huggingface Transformers and Ray](<https://huggingface.co/blog/ray-rag>) | Ray 让多个训练进程可以并行检索外部文档。作者将它接入 Transformers 的检索增强生成模型，说明如何分散检索负载，减轻多卡微调时的等待。 |
+| 2021-02-09 | [Hugging Face on PyTorch / XLA TPUs](<https://huggingface.co/blog/pytorch-xla>) | Hugging Face 推出 PyTorch / XLA 支持，实现云端 TPU 训练无缝集成。用户可使用相同接口在 Cloud TPU 上加速训练大模型，提升速度与效率。 |
+| 2021-01-26 | [Faster TensorFlow models in Hugging Face Transformers](<https://huggingface.co/blog/tf-serving>) | Hugging Face 优化了 BERT、RoBERTa、ELECTRA 和 MPNet 在 TensorFlow 中的计算性能，提升推理速度，支持 CPU/GPU/TPU 及图模式与即时模式。模型现可部署于 TensorFlow Serving 以实现更高效推理。 |
+| 2021-01-19 | [Fit More and Train Faster With ZeRO via DeepSpeed and FairScale](<https://huggingface.co/blog/zero-deepspeed-fairscale>) | ZeRO 通过模型并行和参数分片技术，实现大规模模型高效训练。DeepSpeed 与 FairScale 集成 ZeRO，显著降低内存占用，提升训练速度与硬件利用率。 |
 | 2021-01-18 | [How we sped up transformer inference 100x for 🤗 API customers](<https://huggingface.co/blog/accelerated-inference>) | [官方中文](https://huggingface.co/blog/zh/accelerated-inference) |
-| 2020-11-09 | [Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models](<https://huggingface.co/blog/warm-starting-encoder-decoder>) | 原文链接 |
-| 2020-11-03 | [Porting fairseq wmt19 translation system to transformers](<https://huggingface.co/blog/porting-fsmt>) | 原文链接 |
-| 2020-11-02 | [Hyperparameter Search with Transformers and Ray Tune](<https://huggingface.co/blog/ray-tune>) | 原文链接 |
+| 2020-11-09 | [Leveraging Pre-trained Language Model Checkpoints for Encoder-Decoder Models](<https://huggingface.co/blog/warm-starting-encoder-decoder>) | 研究者通过将 BERT、GPT2 等预训练编码器或解码器检查点初始化至编码器-解码器模型，有效跳过了昂贵的预训练过程，降低了计算成本。 |
+| 2020-11-03 | [Porting fairseq wmt19 translation system to transformers](<https://huggingface.co/blog/porting-fsmt>) | 将 Fairseq WMT19 翻译系统移植至 Hugging Face Transformers 库，重点实现 en-ru/ru-en 模型的端到端迁移，通过人工评估译文质量验证翻译准确性。 |
+| 2020-11-02 | [Hyperparameter Search with Transformers and Ray Tune](<https://huggingface.co/blog/ray-tune>) | 教程将 Transformers 的训练接口与 Ray Tune 结合，演示如何并行尝试不同超参数配置，再根据验证集结果调整训练资源和筛选候选模型。 |
 | 2020-10-10 | [Transformer-based Encoder-Decoder Models](<https://huggingface.co/blog/encoder-decoder>) | [官方中文](https://huggingface.co/blog/zh/encoder-decoder) |
-| 2020-09-10 | [Block Sparse Matrices for Smaller and Faster Language Models](<https://huggingface.co/blog/pytorch_block_sparse>) | 原文链接 |
+| 2020-09-10 | [Block Sparse Matrices for Smaller and Faster Language Models](<https://huggingface.co/blog/pytorch_block_sparse>) | 团队开发并开源了 pytorch_block_sparse 扩展，通过块稀疏矩阵运算提升语言模型的效率与空间利用率，实现更小、更快的模型推理。 |
 | 2020-07-03 | [The Reformer - Pushing the limits of language modeling](<https://huggingface.co/blog/reformer>) | [官方中文](https://huggingface.co/blog/zh/reformer) |
 | 2020-03-01 | [How to generate text: using different decoding methods for language generation with Transformers](<https://huggingface.co/blog/how-to-generate>) | [官方中文](https://huggingface.co/blog/zh/how-to-generate) |
-| 2020-02-14 | [How to train a new language model from scratch using Transformers and Tokenizers](<https://huggingface.co/blog/how-to-train>) | 原文链接 |
+| 2020-02-14 | [How to train a new language model from scratch using Transformers and Tokenizers](<https://huggingface.co/blog/how-to-train>) | 使用 Transformers 和 Tokenizers 库，从头训练了一个 84M 参数的模型（6 层、768 隐藏尺寸、12 个注意力头），在尤通语上进行预训练，再在词性标注任务上进行微调。 |
