@@ -48,6 +48,12 @@
 
 <!-- END GENERATED INDEX -->
 
+## 官方文章链接
+
+- [OpenRouter](article-indexes/openrouter.md)
+- [Hugging Face 官方博客](article-indexes/hugging-face.md)
+- [Artificial Analysis](article-indexes/artificial-analysis.md)
+
 ## 说明
 
 - **OpenAI**：含 Engineering 与 Research 两类文章
