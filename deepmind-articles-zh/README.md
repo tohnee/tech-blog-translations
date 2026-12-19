@@ -4,6 +4,10 @@
 
 来源：[Google DeepMind 博客](https://deepmind.google/blog/)。
 
+## 去重说明
+
+`deepmind-a24-research-partnership` 与 `gemini-robotics-er-2` 同时归档于 Google Blog 源；本目录为规范来源，Google Blog 侧文件已标 alias。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **352** 份 · 中文 **352** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../deepmind-articles)

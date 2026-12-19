@@ -6,6 +6,10 @@ site: google-blog
 date: 2026-07-30
 crawled: 2026-09-13
 translated: 2026-09-13
+dedup_status: "alias"
+dedup_target: "deepmind-articles-zh/posts/gemini-robotics-er-2.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # Gemini Robotics ER 2 正式发布

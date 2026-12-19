@@ -8,6 +8,10 @@
 - 抓取通道：claude.com 无反爬，curl 直抓 Webflow 页面并按富文本结构转 Markdown。
 - 链接、代码、公式原样保留；图片未存档（正文保留原站 URL）。
 
+## 去重说明
+
+《Beyond permission prompts: making Claude Code more secure and autonomous》与 Claude Code 目录的 `claude-code-sandboxing.md` 是同一篇 Anthropic 文章的两种官方 URL。规范来源以 [Claude Code 目录](../claudecode-articles-zh/README.md) 为准（正文抽取更完整，claude.com 版存在 `ByThese` 等抽取瑕疵）；本目录对应文件已标 `dedup_status: alias`。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **298** 份 · 中文 **296** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../claude-blog-articles)

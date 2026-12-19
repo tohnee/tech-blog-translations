@@ -6,6 +6,10 @@ site: google-blog
 date: 2026-06-22
 crawled: 2026-09-13
 translated: 2026-09-13
+dedup_status: "alias"
+dedup_target: "deepmind-articles-zh/posts/deepmind-a24-research-partnership.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # Google DeepMind 与 A24 宣布达成首创性研究合作

@@ -9,6 +9,10 @@ tags: []
 audience: only_paid
 paywalled: true
 translated: 2026-09-15
+dedup_status: "alias"
+dedup_target: "semianalysis-articles-zh/posts/tsmc-wants-to-make-intel-dependent.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # 台积电想让英特尔依赖外部制造——AMD、Apple、Broadcom、Intel、MediaTek、Nvidia、Qualcomm 的晶圆供应协议透视

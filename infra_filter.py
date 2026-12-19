@@ -170,16 +170,24 @@ def main() -> None:
         for aid, v in st.get("discovered", {}).items():
             kw_map[aid] = v.get("kw", "")
     rows = []
+    dupes = []
     for p in sorted(POSTS.glob("*.md")):
         title, body, meta = read_doc(p)
         res = classify(title, body, kw_map.get(p.stem, ""))
         if not res:
             continue
         cat, terms = res
-        rows.append({
+        row = {
             "file": p.name, "title": title, "cat": cat, "terms": terms,
             "author": meta.get("author", ""), "date": meta.get("created", meta.get("date", "")),
-        })
+        }
+        status = meta.get("dedup_status", "")
+        if status in {"repost", "cross-post", "alias"}:
+            row["dedup_status"] = status
+            row["dedup_target"] = meta.get("dedup_target", "")
+            dupes.append(row)
+            continue
+        rows.append(row)
     for r in rows:
         add_tag(POSTS / r["file"], r["cat"])
     groups = {}
@@ -187,6 +195,7 @@ def main() -> None:
         groups.setdefault(r["cat"], []).append(r)
     lines = ["# 知乎库 LLM infra / AI infra 文章索引", "",
              f"从知乎全量归档中筛出 **{len(rows)} 篇** infra 相关文章（强词命中 → 排除词过滤 → 弱词+正文密度双阈值，精准优先）。",
+             f"另有 **{len(dupes)} 篇** 已标注为转载/跨源同文，从分类计数中移出并在文末单列。",
              "分类为启发式单标签；frontmatter 已加 `infra:` 字段，可据此二次检索。", ""]
     for cat in CATS:
         items = groups.get(cat, [])
@@ -195,8 +204,18 @@ def main() -> None:
             t = r["title"].replace("|", "｜")
             lines.append(f"| [{t}](https://zhuanlan.zhihu.com/p/{r['file'][:-3]}) | {r['author']} | {r['date']} | [{r['file']}](posts/{r['file']}) |")
         lines.append("")
+    if dupes:
+        lines += ["## 重复/转载合并（不计入上方分类）", "",
+                  "这些条目的 frontmatter 带 `dedup_status`，正文与规范来源高度一致；此处保留链接以便溯源，统计新增时按规范来源计一次。", "",
+                  "| 标题 | 类型 | 合并至 | 文件 |", "|---|---|---|---|"]
+        for r in sorted(dupes, key=lambda x: (x["dedup_status"], x["file"])):
+            t = r["title"].replace("|", "｜")
+            target = r["dedup_target"].replace("|", "｜")
+            lines.append(f"| [{t}](https://zhuanlan.zhihu.com/p/{r['file'][:-3]}) | {r['dedup_status']} | `{target}` | [{r['file']}](posts/{r['file']}) |")
+        lines.append("")
     INDEX.write_text("\n".join(lines), encoding="utf-8")
     print(f"infra articles: {len(rows)} / {len(list(POSTS.glob('*.md')))}")
+    print(f"deduplicated infra aliases: {len(dupes)}")
     for cat in CATS:
         print(f"  {cat}: {len(groups.get(cat, []))}")
 

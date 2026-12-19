@@ -11,6 +11,10 @@
 
 首批 25 篇完成于 2026-09-11；2026-09-14 增补 2 篇 Anthropic News 安全工程类文章。
 
+## 去重说明
+
+`claude-code-sandboxing` 与 Claude 博客的 `beyond-permission-prompts-making-claude-code-more-secure-and-autonomous` 是同一篇文章；本目录为规范来源，Claude 博客侧已标 alias。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **38** 份 · 中文 **38** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDECODE.md) · [原文目录](../claudecode-articles)

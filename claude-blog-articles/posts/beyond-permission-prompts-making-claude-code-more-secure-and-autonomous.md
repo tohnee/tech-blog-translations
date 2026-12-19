@@ -3,6 +3,10 @@ title: "Beyond permission prompts: making Claude Code more secure and autonomous
 date: 2025-10-08
 source: https://claude.com/blog/beyond-permission-prompts-making-claude-code-more-secure-and-autonomous/
 crawled: 2026-09-14
+dedup_status: "alias"
+dedup_target: "claudecode-articles/claude-code-sandboxing.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 To help address this, we’ve introduced two new features in Claude Code built on top of sandboxing, both of which are designed to provide a more secure place for developers to work, while also allowing Claude to run more autonomously and with fewer permission prompts. ByThese features are examples of **native sandboxing**: defining set boundaries within which Claude can work freely, they increase security and agency..

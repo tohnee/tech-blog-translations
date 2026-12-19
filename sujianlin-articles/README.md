@@ -14,6 +14,10 @@
 
 [专题索引](INDEX.md)按分类分组，组内按时间排序，并保留标签与原文链接。
 
+## 与知乎的交叉重复
+
+MoE 环游记 1/2/3/6/8/9 与《简单谈谈 K3 的 MoE 和 Attention》共 7 篇也发布在知乎专栏。两处均为作者原文，frontmatter 标 `dedup_status: cross-post`，双方目录都保留完整归档，统计新增时按规范来源计一次。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 中文原文 **1336** 份

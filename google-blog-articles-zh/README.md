@@ -4,6 +4,10 @@
 
 来源：[Google Blog 的 Innovation & AI 栏目](https://blog.google/innovation-and-ai/)。
 
+## 去重说明
+
+`deepmind-a24-research-partnership` 与 `gemini-robotics-er-2` 的原文及译文同时收录于 DeepMind 与 Google Blog 两源，规范来源以 [DeepMind 目录](../deepmind-articles-zh/README.md) 为准。本目录对应文件 frontmatter 已标 `dedup_status: alias` 与 `dedup_target`，仅作交叉保留，统计时按规范来源计一次。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **252** 份 · 中文 **251** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../google-blog-articles)

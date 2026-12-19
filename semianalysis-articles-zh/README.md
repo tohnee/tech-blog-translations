@@ -4,6 +4,10 @@
 
 **付费墙说明**：目录中标为「公开预览」的文章为付费订阅文，Substack 公开 API 提供付费墙之前的预览正文。此类归档和译文均限于公开预览，并在文内标注。
 
+## 去重说明
+
+TSMC 晶圆供应协议一文同时存于 `tsmc-the-drug-dealer-is-trying-to` 与 `tsmc-wants-to-make-intel-dependent` 两个 slug；规范来源为后者（slug 与标题一致），前者已标 `dedup_status: alias`。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **354** 份 · 中文 **354** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SEMIANALYSIS.md) · [原文目录](../semianalysis-articles)

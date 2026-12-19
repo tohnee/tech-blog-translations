@@ -5,6 +5,10 @@ date: 2023-04-13
 source: https://ai.facebook.com/blog/ai-dataset-animation-drawings
 crawled: 2026-09-22
 translated: 2026-09-22
+dedup_status: "alias"
+dedup_target: "meta-ai-articles-zh/posts/ai-dataset-animating-kids-drawings.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # 用于让业余绘画动起来的全新独特 AI 数据集

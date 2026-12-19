@@ -2,7 +2,7 @@
 
 知乎专栏（zhuanlan.zhihu.com）AI 主题文章归档。**中文原创内容，仅归档不翻译**（同 [苏剑林《科学空间》](../sujianlin-articles/) 先例）。
 
-> **LLM infra / AI infra 专题**：从全量库中筛出的 1628 篇基础设施文章，见 **[INFRA_INDEX.md](INFRA_INDEX.md)**（按推理服务与优化 / 训练系统与并行 / 算力与芯片 / 编译与算子 / 部署与运维 / 端侧与边缘 / 存储与数据 七类分组；命中文章 frontmatter 带 `infra:` 标签）。
+> **LLM infra / AI infra 专题**：从全量库中筛出的 1621 篇基础设施文章（另有 7 篇重复/转载单列），见 **[INFRA_INDEX.md](INFRA_INDEX.md)**（按推理服务与优化 / 训练系统与并行 / 算力与芯片 / 编译与算子 / 部署与运维 / 端侧与边缘 / 存储与数据 七类分组；命中文章 frontmatter 带 `infra:` 标签）。
 
 ## 抓取范围与口径
 
@@ -27,6 +27,11 @@
 ## 文件规范
 
 `posts/<文章id>.md`，frontmatter：`title / source / crawled / author / created`，正文为知乎编辑器 HTML 转换的 Markdown（图片外链保留 zhimg.com 原图）。
+
+## 去重与转载说明
+
+- 与苏剑林《科学空间》交叉重复 7 篇（MoE 环游记 1/2/3/6/8/9、简单谈谈 K3 的 MoE 和 Attention）：两处均为作者原文，frontmatter 标 `dedup_status: cross-post`，统计新增时按规范来源计一次。
+- 知乎内部 12 组转载/重发：后发布条目标 `dedup_status: repost` 并指向较早条目；`INFRA_INDEX.md` 由 `infra_filter.py` 生成，其中符合 infra 筛选条件的重复/转载条目（当前 7 篇）会从分类计数移出，单列「重复/转载合并」表。
 
 <!-- BEGIN GENERATED INDEX -->
 

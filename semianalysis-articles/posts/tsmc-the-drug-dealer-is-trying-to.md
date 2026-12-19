@@ -7,6 +7,10 @@ authors: []
 tags: []
 audience: only_paid
 paywalled: true
+dedup_status: "alias"
+dedup_target: "semianalysis-articles/posts/tsmc-wants-to-make-intel-dependent.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # TSMC Wants To Make Intel Dependent On External Manufacturing - Wafer Supply Agreement Insights For AMD, Apple, Broadcom, Intel, MediaTek, Nvidia, and Qualcomm

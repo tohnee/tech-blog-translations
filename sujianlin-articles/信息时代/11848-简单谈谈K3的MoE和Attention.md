@@ -6,6 +6,10 @@ category: "信息时代"
 tags: ["线性", "attention", "位置编码", "moe"]
 url: "https://kexue.fm/archives/11848"
 blog: "科学空间 | Scientific Spaces"
+dedup_status: "cross-post"
+dedup_target: "zhihu-articles/posts/2070317627805849262.md"
+dedup_note: "同一原创在科学空间与知乎两处发布，两处均保留归档"
+
 ---
 
 上个月，我们发布了迄今为止最大的开源模型[K3](https://www.kimi.com/blog/kimi-k3)。

@@ -5,6 +5,10 @@ site: google-blog
 date: 2026-07-30
 authors: Steven Hansen
 crawled: 2026-09-13
+dedup_status: "alias"
+dedup_target: "deepmind-articles/posts/gemini-robotics-er-2.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 For robots to assist humans in everyday environments, accurate spatial reasoning is not enough. Robots must also think fast, timing their decisions and reasoning with the real-time speed of the physical world.

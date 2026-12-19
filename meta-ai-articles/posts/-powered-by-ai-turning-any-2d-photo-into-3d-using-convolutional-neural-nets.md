@@ -3,6 +3,10 @@ title: "-powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-n
 date: 2020-02-28
 source: https://ai.facebook.com/blog/-powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-nets
 crawled: 2026-09-22
+dedup_status: "alias"
+dedup_target: "meta-ai-articles/posts/powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-nets.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 Our [3D Photos feature](https://www.facebook.com/help/414295416095269) on Facebook launched in 2018 as a new, immersive format for sharing pictures with friends and family. The feature has relied on the dual-lens “portrait mode” capabilities available only in new, higher-end smartphones, however. So it hasn’t been available on typical mobile devices, which have only a single, rear-facing camera. To bring this new visual format to more people, we have used state-of-the-art machine learning techniques to produce 3D photos from virtually any standard 2D picture. This system infers the 3D structure of any image, whether it is a new shot just taken on an Android or iOS device with a standard single camera, or a decades-old image recently uploaded to a phone or laptop.

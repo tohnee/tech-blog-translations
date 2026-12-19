@@ -2,6 +2,10 @@
 
 > ai.meta.com/blog（经 Wayback Machine 存档）+ arXiv 旗舰论文
 
+## 去重说明
+
+两组同文重复已标注 `dedup_status: alias`：`ai-dataset-animation-drawings` → `ai-dataset-animating-kids-drawings`；带前导连字符的 `-powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-nets` → 无前导连字符的规范 slug。旧 slug 文件保留但不计为新增。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **538** 份 · 中文 **538** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../meta-ai-articles)

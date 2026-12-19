@@ -5,6 +5,10 @@ site: google-blog
 date: 2026-06-22
 authors: Eli Collins
 crawled: 2026-09-13
+dedup_status: "alias"
+dedup_target: "deepmind-articles/posts/deepmind-a24-research-partnership.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 Today, Google DeepMind and A24 are announcing a first-of-its-kind partnership focused on research. The collaboration pairs a world-leading research lab with the industry’s most filmmaker-forward studio to help artists develop new workflows and techniques. This ensures the tools of the future are shaped by the creators who use them.

@@ -4,6 +4,10 @@ title_en: "Beyond permission prompts: making Claude Code more secure and autonom
 source: https://claude.com/blog/beyond-permission-prompts-making-claude-code-more-secure-and-autonomous/
 crawled: 2026-09-14
 translated: 2026-09-14
+dedup_status: "alias"
+dedup_target: "claudecode-articles-zh/claude-code-sandboxing.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # 超越权限提示：让 Claude Code 更安全、更自主

@@ -5,6 +5,10 @@ date: 2020-02-28
 source: https://ai.facebook.com/blog/-powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-nets
 crawled: 2026-09-22
 translated: 2026-09-22
+dedup_status: "alias"
+dedup_target: "meta-ai-articles-zh/posts/powered-by-ai-turning-any-2d-photo-into-3d-using-convolutional-neural-nets.md"
+dedup_note: "同文重发：规范来源见 dedup_target"
+
 ---
 
 # AI 驱动：用卷积神经网络把任意 2D 照片变成 3D
