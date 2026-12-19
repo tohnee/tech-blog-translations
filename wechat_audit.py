@@ -131,11 +131,17 @@ def audit_source(source, account, config):
             problems.append(f"公开索引与清单差异 {len(index_ids ^ known)} 条")
     except (ValueError, OSError) as error:
         problems.append(f"公开索引异常：{error}")
+    resolution_failures = history.get("resolutionFailures", {})
+    unresolved = []
+    for row in history.get("articles", []):
+        if row["reviewId"] not in resolved:
+            unresolved.append({**row, "resolution_failure": resolution_failures.get(row["reviewId"])})
     return dict(source=source, account=account.name, known=len(known), saved=len(saved), pending=len(gaps),
                 history=len(historic_ids), resolved=len(resolved), exhausted=bool(history.get("sourceExhausted")),
                 album_count=len(config["albums"]), album_members=len(album_ids), albums_missing=album_missing,
                 paid_preview=sum(bool(articles[k].get("payType")) for k in saved),
-                unresolved_history=[row for row in history.get("articles", []) if row["reviewId"] not in resolved],
+                unresolved_history=unresolved,
+                resolution_failure_reasons=dict(Counter(row["resolution_failure"]["reason"] for row in unresolved if row["resolution_failure"])),
                 body_gaps=gaps, gap_reasons=dict(Counter(row["reason"] for row in gaps)),
                 other_failed_links=local.get("failures", {}), orphan_files=sorted(orphan),
                 problems=list(dict.fromkeys(problems)), ready=not problems)
@@ -168,6 +174,7 @@ def audit():
     for row in sources:
         readable += ["### " + row["account"], ""]
         readable.extend("- " + reason for reason in row["problems"])
+        readable.extend(f"- 历史原文链接未核实 {count} 条，原因 {reason}" for reason, count in row["resolution_failure_reasons"].items())
         readable.extend(f"- 正文缺口 {count} 篇，原因 {reason}" for reason, count in row["gap_reasons"].items())
         if row["ready"]:
             readable.append("- 所有已知记录已通过核对。")

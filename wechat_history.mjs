@@ -5,6 +5,7 @@ import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
+import { resumeCheckpoint, allowNextPage, canResolve, recordResolutionFailure } from './wechat_history_recovery.mjs';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const privateRoot = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'private', 'crawl-wechat-articles');
@@ -80,9 +81,15 @@ try {
     const statePath = path.join(dir, '历史目录.json');
     let state = await readJSON(statePath, makeHistory(account));
     if (state.feed.biz !== account.biz || state.feed.account !== account.name) throw new Error(source + ' 历史目录身份不一致');
+    if (resumeCheckpoint(state)) {
+      await saveJSON(statePath, state);
+      log({ source, stage: 'checkpoint_retry', offset: state.nextOffset });
+    }
     if (state.stopReason) {
       log({ source, status: 'needs_review', reason: state.stopReason });
-      continue;
+      // Resolve the already verified page inventory even when further paging
+      // is blocked by duplicate-only pages.
+      if (!state.stopReason.startsWith('分页仅返回重复条目')) continue;
     }
     control.lastChapterAt = Math.max(control.lastChapterAt || 0, Date.parse(state.lastRequestedAt || '1970-01-01'));
     const resolvedPath = path.join(dir, 'resolved.json');
@@ -119,6 +126,7 @@ try {
         } else {
           const offset = state.nextOffset;
           const added = mergePage(state, response.data, state.feed, now);
+          allowNextPage(state, added);
           await saveJSON(path.join(dir, 'history-pages', 'page-' + String(state.pages.length).padStart(4, '0') + '.json'),
                          { offset, requestedAt: now, data: response });
           job.pageDone = true;
@@ -129,24 +137,30 @@ try {
       }
       // Never infer WeChat URLs from review IDs. Resolve official links, preserving
       // provenance and the public-preview flag separately from downloaded bodies.
-      const unresolved = state.stopReason ? [] : state.articles.filter(entry => !(entry.reviewId in resolved));
+      const unresolved = state.articles.filter(entry => !(entry.reviewId in resolved) && canResolve(state, entry.reviewId));
       for (const entry of unresolved.slice(0, 25)) {
         let item;
         const response = await client.review(entry);
         try {
           item = resolveReview(response, entry, state.feed);
         } catch (error) {
-          // No further authenticated requests after an identity/link mismatch.
-          state.stopReason = '原文链接未核实：' + error.message;
+          // Preserve the exact unresolved record; it remains an audit gap.
+          // A metadata mismatch does not imply the remaining records are invalid.
+          const reason = recordResolutionFailure(state, entry, response, state.feed);
           await saveJSON(statePath, state);
-          log({ source, stage: 'needs_review', reason: state.stopReason });
-          break;
+          log({ source, stage: 'record_needs_review', reviewId: entry.reviewId, reason });
+          progress = true;
+          continue;
         }
         resolved[entry.reviewId] = {
           title: item.title, url: item.url, articleKey: item.articleKey,
           date: item.date, payType: item.payType, urlVerified: true
         };
         await saveJSON(resolvedPath, resolved);
+        if (state.resolutionFailures?.[entry.reviewId]) {
+          delete state.resolutionFailures[entry.reviewId];
+          await saveJSON(statePath, state);
+        }
         if (Object.keys(resolved).length % 10 === 0) log({ source, stage: 'resolved', total: Object.keys(resolved).length });
         progress = true;
       }
