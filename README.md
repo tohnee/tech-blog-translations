@@ -56,6 +56,8 @@
 
 ## 微信公众号与中文导读
 
+[25 个新增公众号的历史目录及本机下载进度](article-indexes/wechat-collection.md)，包含芯片人-晒 AI 笔记、企业存储技术、oldpan博客、GiantPandaLLM、vLLM 生产工程、GPUStack、DeepSeek 等。已接入微信读书可读历史目录与公开合集的持续补齐流程。
+
 | 公众号 | 微信原文页已核对 | 收录范围 |
 |---|---:|---|
 | [无问芯穹](article-indexes/wechat-infinigence.md) | 225 | 无穹Tech、产品速递、无穹生态、无穹资讯及官网补充。另有 1 条仅见合集元数据 |

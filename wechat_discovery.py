@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
 from html import unescape
+from pathlib import Path
 import json
 import re
 from urllib.parse import parse_qs, urlsplit
@@ -13,6 +14,8 @@ class Account:
     biz: str
     username: str
     albums: tuple = ()
+    seeds: tuple = ()
+    lead_url: str = ""
 
 
 ACCOUNTS = {
@@ -27,6 +30,11 @@ ACCOUNTS = {
     )),
     "wechat-andy730": Account("Andy730", "Mzg3MDY0OTQ0NA==", "gh_f1c6adaeaf6b"),
 }
+# The new accounts are tracked in a separate manifest; only public identifiers are stored.
+for source, item in json.loads(Path(__file__).with_name("wechat_sources.json").read_text(encoding="utf-8")).items():
+    ACCOUNTS[source] = Account(item["name"], item["biz"], item["username"],
+                               tuple(map(tuple, item["albums"])), tuple(item["seeds"]),
+                               item.get("lead_url", ""))
 ANDY_LIST = "https://www.jintiankansha.me/column/SZa7lGats4"
 SHANGHAI = timezone(timedelta(hours=8))
 
@@ -112,10 +120,19 @@ def read_article(account, url, fetch):
     check_access(body)
 
     def field(name):
-        match = re.search(r'var ' + name + r'\s*=\s*(?:""\s*\|\|\s*)?"([^"]+)"', body)
-        if not match:
-            raise ValueError(f"原文缺少 {name}")
-        return match[1]
+        # Ordinary articles use var assignments; picture posts use window
+        # assignments and cgiDataNew metadata. Read literal values only.
+        assignments = re.findall(r"(?:var |window\.)" + name + r"\s*=\s*([^;]+);", body)
+        for assignment in assignments:
+            if re.fullmatch(r"""\s*(?:['"][^'"]*['"]\s*\|\|\s*)*['"][^'"]*['"]\s*""", assignment):
+                values = [value for _, value in re.findall(r"""(['"])(.*?)\1""", assignment) if value]
+                if values:
+                    return values[0]
+        if name == "user_name":
+            match = re.search(r"window\.cgiDataNew\s*=\s*\{[\s\S]{0,3000}?user_name:\s*'([^']+)'", body)
+            if match:
+                return match[1]
+        raise ValueError(f"原文缺少 {name}")
 
     if field("biz") != account.biz or field("user_name") != account.username:
         raise ValueError(f"原文账号与 {account.name} 不符")
@@ -126,7 +143,7 @@ def read_article(account, url, fetch):
     return dict(id=key, title=unescape(title[1]).strip(), url=url, date=publication_date(field("ct")))
 
 
-def read_index(account, text, *, verified_only=False):
+def read_index(account, text, *, verified_only=False, allow_empty=False):
     ids, titles, pending, urls = set(), set(), set(), set()
     for line in text.splitlines():
         if line.startswith("- 待核实 · "):
@@ -144,26 +161,65 @@ def read_index(account, text, *, verified_only=False):
                 raise ValueError(f"索引链接异常或标识重复 {key}")
             urls.add(url)
             ids.add(key)
-            titles.add(title)
-    if not ids:
+            titles.add(unescape(title))
+    if not ids and not allow_empty:
         raise ValueError("微信索引无已核实记录")
     return (ids - pending if verified_only else ids), titles
 
 
-def andy_leads(body, known):
-    if not re.search(r"<title>\s*Andy730 - 公众号", body):
-        raise ValueError("Andy730 标题线索页账号不匹配")
+def title_leads(body, known, account_name, listing):
+    if not re.search(r"<title>\s*" + re.escape(account_name) + r" - 公众号", unescape(body)):
+        raise ValueError(f"{account_name} 标题线索页账号不匹配")
     items = re.findall(r'<span class="item_title">\s*<span class="hide-content">([^<]+)</span>', body)
     titles = list(dict.fromkeys(unescape(t).strip() for t in items))
     if not titles or "" in titles or len(items) != body.count('class="item_title"'):
-        raise ValueError("Andy730 标题列表为空或结构变化")
-    return len(titles), [dict(title=t, listing=ANDY_LIST, needs_verification=True)
+        raise ValueError(f"{account_name} 标题列表为空或结构变化")
+    return len(titles), [dict(title=t, listing=listing, needs_verification=True)
                          for t in titles if t not in known]
 
 
-def discover(account, index, fetch, urls=()):
+def andy_leads(body, known):
+    return title_leads(body, known, "Andy730", ANDY_LIST)
+
+
+def history_snapshot(root, source, account):
+    """Read only verified public links from a recently synchronized local history."""
+    directory = root / "out" / "wechat-history" / source
+    state_path, links_path = directory / "历史目录.json", directory / "resolved.json"
+    if not state_path.is_file() or not links_path.is_file():
+        return None
+    state = json.loads(state_path.read_text(encoding="utf-8"))
+    if state["feed"]["biz"] != account.biz or state.get("stopReason"):
+        return None
+    checked_at = max(state.get("lastRequestedAt", ""), state.get("lastRefreshAt", ""))
+    if not checked_at or datetime.now(timezone.utc) - datetime.fromisoformat(checked_at) > timedelta(days=2):
+        return None
+    articles = {}
+    for item in json.loads(links_path.read_text(encoding="utf-8")).values():
+        url, key = article_url(item["url"], account)
+        if not key or item["articleKey"] != f"{account.biz}:{key}" or not item.get("urlVerified"):
+            raise ValueError(f"{source} 微信读书原文链接身份异常")
+        day = date.fromisoformat(item["date"]).isoformat()
+        articles[key] = dict(id=key, title=item["title"], date=day, url=url)
+    return articles or None
+
+
+def discovery_scope(account):
+    parts = []
+    if account.albums:
+        parts.append("微信合集 " + "、".join(name for name, _ in account.albums))
+    if account.lead_url or account.name == "Andy730":
+        parts.append("第三方近期标题线索")
+    if account.seeds and not account.albums and not account.lead_url:
+        parts.append("已知分享链接（缺少完整历史入口）")
+    return "；".join(parts)
+
+
+def discover(account, index, fetch, urls=(), history=None):
     ids, titles = index
     articles = {}
+    if not account.biz or not account.username:
+        raise OSError("尚未核实公众号身份，需要可访问的公开原文")
     if urls:
         for url in urls:
             article = read_article(account, url, fetch)
@@ -171,6 +227,13 @@ def discover(account, index, fetch, urls=()):
     elif account.albums:
         for title, album_id in account.albums:
             articles.update(read_album(account, title, album_id, fetch))
-    else:
-        return andy_leads(fetch(ANDY_LIST), titles)
-    return len(articles), [article for key, article in articles.items() if key not in ids]
+    if not urls and history:
+        articles.update(history)
+    candidates = [article for key, article in articles.items() if key not in ids]
+    listing = account.lead_url or (ANDY_LIST if account.name == "Andy730" else "")
+    if not urls and listing:
+        lead_count, leads = title_leads(fetch(listing), titles | {item["title"] for item in articles.values()}, account.name, listing)
+        return len(articles) + lead_count, candidates + leads
+    if not urls and not account.albums and not history:
+        raise OSError("缺少可持续检查的新文章目录；已知分享链接需在本地采集任务中定期复查")
+    return len(articles), candidates

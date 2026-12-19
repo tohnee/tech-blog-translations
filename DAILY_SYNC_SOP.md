@@ -17,7 +17,7 @@
 
 ## 运行来源检测
 
-运行 `python3 detect_new.py`。默认覆盖已接入的 28 个检测器。`--legacy` 只跑基础来源，`--vendors` 只跑厂商及产业来源，`--wechat` 只跑微信公众号。`--source` 可重复传入，指定只跑这些来源，例如 `python3 detect_new.py --source qwen --source openai-dev`。静态课程和其它按需归档来源按各自手册检查。
+运行 `python3 detect_new.py`。默认覆盖已接入的 53 个检测器。`--legacy` 只跑基础来源，`--vendors` 只跑厂商及产业来源，`--wechat` 只跑微信公众号。`--source` 可重复传入，指定只跑这些来源，例如 `python3 detect_new.py --source qwen --source openai-dev`。静态课程和其它按需归档来源按各自手册检查。
 
 | `status` | 含义 | 处理 |
 |---|---|---|
@@ -45,6 +45,17 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 可用分享链接单独核对账号、日期和文章标识。例如运行 `python3 detect_new.py --source wechat-kvcache --wechat-url 'https://mp.weixin.qq.com/s/4XROEhqiaCGlw6rcfs0gEQ'`。同一来源可重复传入 `--wechat-url`，此模式只检查给定原文。已收条目不再报告。
 
 按账号分文件，以消息 ID 和篇序去重。目录格式为 `- YYYY-MM-DD [原标题](<微信原文链接>) <!-- 消息ID:篇序 --> · 中文导读`。原文页核对后移除对应待核实标题。只有合集元数据时单独标明，不计入核实数。更新首页统计并运行 `python3 -B -m unittest discover -s tests -q`。仅保留公开链接与本地撰写的导读，不保存正文、会话或追踪参数。若合集总数不符、分页重复或账号变化，核对入口再重跑。验证页按抓取失败处理。
+
+### 新增 25 个公众号的历史下载与跟踪
+
+账号清单保存于 `wechat_sources.json`，收录进度见 [公众号历史采集目录](article-indexes/wechat-collection.md)。其中原文、二维码登录会话、请求记录和正文缓存均留在本机，Git 索引只发布公开元数据。分享地址只保留文章所属账号及公开文章标识参数。
+
+- 本地依赖使用 `python3 -m pip install -r requirements-wechat.txt`。公开合集及文内同账号链接通过 `python3 -u wechat_archive.py` 下载。每篇 Markdown 原文位于 `out/wechat-originals/<来源>/<消息ID>-<篇序>.md`，保留图片原始引用。
+- 微信读书的历史列表需要本人扫码登录。采用 [crawl-wechat-articles](https://github.com/Yyh3/crawl-wechat-articles) 的直连客户端，当前本机安装于 `out/tools/crawl-wechat-articles`，版本 `c324f3f3ed05027ea6d8f9bd025e85cc5fe4c79d`。在该工具的 `skill/crawl-wechat-articles` 目录执行 `npm ci --ignore-scripts --no-audit --no-fund` 后，可使用 `node out/tools/crawl-wechat-articles/skill/crawl-wechat-articles/scripts/weread_cli.mjs login` 生成本人扫码登录二维码。会话仅存于本机私有目录。
+- 历史分页通过 `node wechat_history.mjs` 低频轮转执行，按 reviewId 去重、通过正式原文接口核验账号和消息 ID。进度写入 `out/wechat-history`，通过 `resolved.json` 供本地原文下载器使用。遇登录失效、频控或验证时保留检查点并人工核对。微信读书历史目录分页耗尽只说明可读索引已遍历，未收录、已删除及不可访问文章可能存在缺口。
+- 完整同步用 `python3 -u wechat_sync.py --backfill`。日常同步用 `python3 -u wechat_sync.py`，补查最新列表和下一页历史。进程通过本机文件锁防止重复运行。独立重建公开进度索引用 `python3 -B build_wechat_indexes.py`。
+- 如本机没有新近微信读书快照，仅凭分享链接无法判定公众号是否有新文章。判新脚本会明确报告缺少完整入口、公开合集范围或近期历史快照范围，输出仍遵循四种状态。
+- 普通微信原文页和图文分享页均保存公开可读内容，明确付费内容只保存可公开读取部分。正文缺失、仅元数据、待处理历史记录等均保留各自状态。
 
 ### 0a. Claude 博客（claude-blog-articles，86 篇已收）
 
@@ -128,7 +139,7 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 
 - arXiv 旗舰论文：`arxiv.org/html/<id>` 转 md 归档 `<源>-articles/papers/`；参考文献整体保留英文。
 - 索引与校验使用收尾步骤中的统一命令。
-- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 28 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI 按两个官方 Sitemap 中尚未归档的新闻 slug 报候选；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
+- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 53 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI 按两个官方 Sitemap 中尚未归档的新闻 slug 报候选；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
 
 
 ### 11. Stanford CS329A 课程（cs329a-articles，36 篇已收，2026-09-23 建库）

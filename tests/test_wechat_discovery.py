@@ -61,6 +61,27 @@ class WechatTests(unittest.TestCase):
         count, items = wx.discover(KV, index, Mock(return_value=ARTICLE), [SHORT])
         self.assertEqual((1, "51:1"), (count, items[0]["id"]))
 
+    def test_picture_post_metadata_uses_window_assignments(self):
+        body = f"""
+        <meta property="og:title" content="图文消息" />
+        window.cgiDataNew = {{ user_name: '{KV.username}' }};
+        window.biz = '' || '{KV.biz}';
+        window.mid = '' || '' || '51';
+        window.idx = '' || '' || '1';
+        window.ct = '1793783172' || '';
+        """
+        result = wx.read_article(KV, SHORT, Mock(return_value=body))
+        self.assertEqual(("51:1", "图文消息"), (result["id"], result["title"]))
+
+    def test_history_links_are_deduplicated_with_album(self):
+        row = dict(id="51:1", title="同一标题", url=wx.article_url(LONG, KV)[0], date="2026-11-04")
+        count, items = wx.discover(KV, (set(), set()), Mock(return_value=page()), history={"51:1": row})
+        self.assertEqual((1, [row]), (count, items))
+        no_album = wx.Account("example", KV.biz, KV.username, seeds=(SHORT,))
+        with self.assertRaises(OSError):
+            wx.discover(no_album, (set(), set()), Mock())
+        self.assertEqual((1, [row]), wx.discover(no_album, (set(), set()), Mock(), history={"51:1": row}))
+
     def test_reject_foreign_links_or_accounts(self):
         fetch = Mock(return_value=ARTICLE)
         for url in [SHORT.replace(".com/", ".com.evil/"), LONG.replace("idx=1", "idx=1&idx=2"),

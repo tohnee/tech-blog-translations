@@ -676,12 +676,12 @@ def detect_wechat(source, urls=()):
     account = wechat.ACCOUNTS[source]
     try:
         text = (ROOT / "article-indexes" / f"{source}.md").read_text(encoding="utf-8")
-        index = wechat.read_index(account, text, verified_only=bool(urls))
+        index = wechat.read_index(account, text, verified_only=bool(urls), allow_empty=bool(account.seeds))
     except (OSError, ValueError) as error:
         raise ArchiveError(f"{source}: {error}") from error
     try:
-        return wechat.discover(account, index, fetch, urls)
-    except ValueError as error:
+        return wechat.discover(account, index, fetch, urls, history=wechat.history_snapshot(ROOT, source, account) if not urls else None)
+    except (ValueError, KeyError, TypeError) as error:
         raise StructureError(str(error)) from error
 
 
@@ -721,7 +721,13 @@ def main():
             report.update(run_detectors(accounts))
     for source in accounts.keys() & report.keys():
         account = wechat.ACCOUNTS[source]
-        scope = "微信合集 " + "、".join(name for name, _ in account.albums) if account.albums else "第三方近期标题线索"
+        scope = wechat.discovery_scope(account)
+        if not args.wechat_url:
+            try:
+                if wechat.history_snapshot(ROOT, source, account):
+                    scope += "；本机近期微信读书历史快照"
+            except (ValueError, KeyError, OSError):
+                pass
         report[source]["scope"] = "指定微信原文" if args.wechat_url else scope
     if args.legacy_output:
         report = {
