@@ -54,6 +54,14 @@
 - [Hugging Face 官方博客](article-indexes/hugging-face.md) · 581 篇摘要，231 篇已有中文版
 - [Artificial Analysis](article-indexes/artificial-analysis.md) · 158 篇摘要
 
+## 微信公众号与中文导读
+
+| 公众号 | 微信原文页已核对 | 收录范围 |
+|---|---:|---|
+| [无问芯穹](article-indexes/wechat-infinigence.md) | 225 | 无穹Tech、产品速递、无穹生态、无穹资讯及官网补充。另有 1 条仅见合集元数据 |
+| [KVCache.AI](article-indexes/wechat-kvcache.md) | 16 | Mooncake 合集，涵盖 KV 缓存、传输引擎和版本更新 |
+| [Andy730](article-indexes/wechat-andy730.md) | 47 | 存储、网络和 AI 基础设施选读。待核实标题另列 |
+
 ## 说明
 
 - **OpenAI**：含 Engineering 与 Research 两类文章

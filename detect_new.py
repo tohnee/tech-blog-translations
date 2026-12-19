@@ -17,6 +17,7 @@ from urllib.parse import parse_qs, urljoin, urlsplit
 from urllib.request import Request, urlopen
 from xml.etree import ElementTree
 
+import wechat_discovery as wechat
 from developer_blog_discovery import DEVELOPER_BLOG_URL, parse_developer_blog
 from google_blog_discovery import (
     GOOGLE_SITEMAP_URL,
@@ -671,26 +672,57 @@ def detect_vendors():
     return run_detectors(vendor_detectors())
 
 
+def detect_wechat(source, urls=()):
+    account = wechat.ACCOUNTS[source]
+    try:
+        text = (ROOT / "article-indexes" / f"{source}.md").read_text(encoding="utf-8")
+        index = wechat.read_index(account, text, verified_only=bool(urls))
+    except (OSError, ValueError) as error:
+        raise ArchiveError(f"{source}: {error}") from error
+    try:
+        return wechat.discover(account, index, fetch, urls)
+    except ValueError as error:
+        raise StructureError(str(error)) from error
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--legacy", action="store_true", help="仅检测基础来源")
-    parser.add_argument("--vendors", action="store_true", help="仅检测厂商及产业来源")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--legacy", action="store_true", help="仅检测基础来源")
+    group.add_argument("--vendors", action="store_true", help="仅检测厂商及产业来源")
+    group.add_argument("--wechat", action="store_true", help="仅检测微信公众号合集和标题线索")
+    parser.add_argument("--wechat-url", action="append", help="仅核对指定公众号的微信原文，可重复传入")
     parser.add_argument("--legacy-output", action="store_true", help="沿用候选数组或 ERROR 字符串的输出格式")
     legacy = legacy_detectors()
     vendors = vendor_detectors()
-    parser.add_argument("--source", action="append", choices=[*legacy, *vendors],
+    parser.add_argument("--source", action="append", choices=[*legacy, *vendors, *wechat.ACCOUNTS],
                         help="仅检测指定来源，可重复传入")
     args = parser.parse_args()
+    accounts = {key: lambda key=key: detect_wechat(key, args.wechat_url) for key in wechat.ACCOUNTS}
+    if args.wechat_url and (not args.source or len(args.source) != 1 or args.source[0] not in accounts):
+        parser.error("--wechat-url 需要通过 --source 指定一个公众号")
     if args.source:
-        available = legacy if args.legacy else vendors if args.vendors else legacy | vendors
+        available = legacy | vendors | accounts
+        if args.legacy:
+            available = legacy
+        elif args.vendors:
+            available = vendors
+        elif args.wechat:
+            available = accounts
         outside = set(args.source) - available.keys()
         if outside:
             parser.error("来源不在所选分组中: " + ", ".join(sorted(outside)))
         report = run_detectors({key: available[key] for key in args.source})
     else:
-        report = detect() if args.legacy or not args.vendors else {}
-        if not args.legacy:
+        report = detect() if not (args.vendors or args.wechat) else {}
+        if not (args.legacy or args.wechat):
             report.update(detect_vendors())
+        if not (args.legacy or args.vendors):
+            report.update(run_detectors(accounts))
+    for source in accounts.keys() & report.keys():
+        account = wechat.ACCOUNTS[source]
+        scope = "微信合集 " + "、".join(name for name, _ in account.albums) if account.albums else "第三方近期标题线索"
+        report[source]["scope"] = "指定微信原文" if args.wechat_url else scope
     if args.legacy_output:
         report = {
             source: entry["candidates"] if entry["status"] in {"updated", "no_updates"}
