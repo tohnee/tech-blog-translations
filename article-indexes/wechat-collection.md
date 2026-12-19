@@ -15,26 +15,26 @@
 | [oldpan博客](wechat-oldpan.md) | 123 | 2 | 121 | 147 | 123 | 分页中 |
 | [AI圈的9527](wechat-ai9527.md) | 509 | 506 | 3 | 50 | 25 | 分页中 |
 | [西西嘛呦](wechat-xiximayou.md) | 162 | 157 | 5 | 57 | 25 | 分页中 |
-| [GiantPandaLLM](wechat-giantpandallm.md) | 78 | 11 | 67 | 50 | 16 | 分页中 |
-| [WanderingBug](wechat-wanderingbug.md) | 13 | 13 | 0 | 0 | 0 | 待扫描 |
-| [NeuralTalk](wechat-neuraltalk.md) | 78 | 78 | 0 | 0 | 0 | 待扫描 |
-| [算秩未来](wechat-suanzhi.md) | 2 | 2 | 0 | 0 | 0 | 待扫描 |
-| [zartbot](wechat-zarbot.md) | 432 | 219 | 213 | 0 | 0 | 待扫描 |
-| [得物技术](wechat-dewu.md) | 7 | 7 | 0 | 0 | 0 | 待扫描 |
-| [计算机研究与发展](wechat-jcrd.md) | 177 | 31 | 146 | 0 | 0 | 待扫描 |
-| [vLLM 生产工程](wechat-vllm-prod.md) | 15 | 3 | 12 | 0 | 0 | 待扫描 |
-| [GPUStack](wechat-gpustack.md) | 42 | 1 | 41 | 0 | 0 | 待扫描 |
-| [DeepPrompting](wechat-deepprompting.md) | 178 | 1 | 177 | 0 | 0 | 待扫描 |
-| [super存力新坐标](wechat-super-storage.md) | 23 | 1 | 22 | 0 | 0 | 待扫描 |
-| [MiniMax 稀宇科技](wechat-minimax.md) | 1 | 1 | 0 | 0 | 0 | 待扫描 |
-| [吃果冻不吐果冻皮](wechat-jelly.md) | 1 | 1 | 0 | 0 | 0 | 待扫描 |
-| [Miracle Farms](wechat-miracle-farms.md) | 119 | 1 | 118 | 0 | 0 | 待扫描 |
-| [青稞AI](wechat-qingke-ia.md) | 191 | 1 | 190 | 0 | 0 | 待扫描 |
-| [小红书技术REDtech](wechat-redtech.md) | 5 | 3 | 2 | 0 | 0 | 待扫描 |
-| [SemiAnalysis](wechat-semianalysis-cn.md) | 1 | 1 | 0 | 0 | 0 | 待扫描 |
-| [DeepSeek](wechat-deepseek-cn.md) | 1 | 1 | 0 | 0 | 0 | 待扫描 |
-| [橙研所](wechat-orange-research.md) | 1 | 1 | 0 | 0 | 0 | 待扫描 |
-| [大模型软硬协同优化](wechat-model-hw-sw.md) | 39 | 3 | 36 | 0 | 0 | 待扫描 |
-| **合计** | **2980** | **1610** | **1370** | **438** | **249** | |
+| [GiantPandaLLM](wechat-giantpandallm.md) | 87 | 11 | 76 | 50 | 25 | 分页中 |
+| [WanderingBug](wechat-wanderingbug.md) | 25 | 13 | 12 | 50 | 25 | 分页中 |
+| [NeuralTalk](wechat-neuraltalk.md) | 101 | 78 | 23 | 50 | 25 | 分页中 |
+| [算秩未来](wechat-suanzhi.md) | 25 | 2 | 23 | 43 | 25 | 分页中 |
+| [zartbot](wechat-zarbot.md) | 445 | 219 | 226 | 54 | 25 | 分页中 |
+| [得物技术](wechat-dewu.md) | 31 | 7 | 24 | 50 | 25 | 分页中 |
+| [计算机研究与发展](wechat-jcrd.md) | 191 | 31 | 160 | 51 | 25 | 分页中 |
+| [vLLM 生产工程](wechat-vllm-prod.md) | 33 | 3 | 30 | 50 | 25 | 分页中 |
+| [GPUStack](wechat-gpustack.md) | 57 | 1 | 56 | 59 | 25 | 分页中 |
+| [DeepPrompting](wechat-deepprompting.md) | 184 | 1 | 183 | 50 | 25 | 分页中 |
+| [super存力新坐标](wechat-super-storage.md) | 35 | 1 | 34 | 50 | 25 | 分页中 |
+| [MiniMax 稀宇科技](wechat-minimax.md) | 25 | 1 | 24 | 53 | 25 | 分页中 |
+| [吃果冻不吐果冻皮](wechat-jelly.md) | 25 | 1 | 24 | 51 | 25 | 分页中 |
+| [Miracle Farms](wechat-miracle-farms.md) | 144 | 1 | 143 | 50 | 25 | 分页中 |
+| [青稞AI](wechat-qingke-ia.md) | 211 | 1 | 210 | 58 | 25 | 分页中 |
+| [小红书技术REDtech](wechat-redtech.md) | 27 | 3 | 24 | 50 | 25 | 分页中 |
+| [SemiAnalysis](wechat-semianalysis-cn.md) | 25 | 1 | 24 | 38 | 25 | 分页中 |
+| [DeepSeek](wechat-deepseek-cn.md) | 25 | 1 | 24 | 50 | 25 | 分页中 |
+| [橙研所](wechat-orange-research.md) | 25 | 1 | 24 | 50 | 25 | 分页中 |
+| [大模型软硬协同优化](wechat-model-hw-sw.md) | 58 | 3 | 55 | 50 | 25 | 分页中 |
+| **合计** | **3355** | **1610** | **1745** | **1395** | **733** | |
 
 历史索引数可能含同一原文的多个引用，并且与公开链接数存在交集。

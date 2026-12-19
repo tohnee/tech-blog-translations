@@ -17,7 +17,7 @@
 
 ## 运行来源检测
 
-运行 `python3 detect_new.py`。默认覆盖已接入的 53 个检测器。`--legacy` 只跑基础来源，`--vendors` 只跑厂商及产业来源，`--wechat` 只跑微信公众号。`--source` 可重复传入，指定只跑这些来源，例如 `python3 detect_new.py --source qwen --source openai-dev`。静态课程和其它按需归档来源按各自手册检查。
+运行 `python3 detect_new.py`。默认覆盖已接入的 57 个检测器。`--legacy` 只跑基础来源，`--vendors` 只跑厂商及产业来源，`--wechat` 只跑微信公众号，`--additional` 跑 OpenRouter、Hugging Face、Artificial Analysis 和 Locsic。`--source` 可重复传入，指定只跑这些来源，例如 `python3 detect_new.py --source qwen --source openai-dev`。静态课程和其它按需归档来源按各自手册检查。
 
 | `status` | 含义 | 处理 |
 |---|---|---|
@@ -29,6 +29,16 @@
 每个结果带 UTC `checked_at` 和候选列表。成功时 `observed_count` 记录筛选前识别到的条目数，失败时为 `null`。对有明确列表结构的 JSON API，格式正确的空列表可以表示无更新。HTML、sitemap、CDX 等来源若匹配不到预期文章记录，则报告结构异常。旧调用方可显式传 `--legacy-output` 获取原来的候选数组或错误字符串。
 
 GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 GitHub CLI 或可用登录，使用匿名 API。组织仓库检测仅查询公开仓库。GitHub CLI 失败时，报告只保留错误类型、HTTP 状态码或退出码。
+
+## 全仓每日追踪与验收发布
+
+`python3 -B daily_source_watch.py` 生成 66 个来源的合并报告，覆盖 57 个目录检测器及 9 个课程、固定论文、会议、访谈、视频和知乎来源。其中固定页面采用可见文本及链接快照，首次建立基线的候选需人工核对；知乎使用本机已有授权和关键词发现清单。新增四个官网目录与其公开索引按正式 URL 去重。原来 25 个非微信检测器继续使用现有四态输出。
+
+本机 LaunchAgent `com.tohnee.tech-blog-translations.daily-watch` 每天 08:45 执行全部来源检查。09:00 的 Codex 作业等待检测完成并依据各来源手册处理实际新增、中文译文及公开摘要，汇报失败原因和积压。报告位于 `out/daily-source-watch/<日期>/report.json`。公开微信访问暂停期间，公众号历史更新来自已授权的本机微信读书检查点；尚未覆盖的来源明确标记为抓取失败或覆盖范围有限。
+
+当前 25 个公众号全量补齐按 `python3 -B wechat_audit.py` 逐源比对原文链接、连续历史分页证据、公开合集成员、正文文件身份与目录内容。未下载、未解析、异常页和付费公开预览分别计数。本机 `out/wechat-logs/completion-audit.json` 与 Markdown 报告提供逐篇缺口和原因。用户已授权在全部已知可读历史和正文完成核对、全部索引与测试校验通过之后推送 GitHub。
+
+`com.tohnee.tech-blog-translations.wechat-publish` 每半小时运行 `wechat_publish.py`。有补齐任务运行、目录未耗尽、正文缺口或微信访问验证时等待。满足验收条件后构建公开验收记录，按发布清单暂存并快进推送 main，核实远端 SHA，查询对应提交的 Actions。完成凭据存 `out/wechat-logs/publish-receipt.json`。会话、全文缓存与私有日志仍留在本机。对于永久不可访问且无法完成的记录，保留缺口并汇报，等待明确决定发布范围。
 
 ## 各来源操作手册
 
@@ -53,7 +63,7 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 本地依赖使用 `python3 -m pip install -r requirements-wechat.txt`。公开合集及文内同账号链接通过 `python3 -u wechat_archive.py` 下载。每篇 Markdown 原文位于 `out/wechat-originals/<来源>/<消息ID>-<篇序>.md`，保留图片原始引用。
 - 微信读书的历史列表需要本人扫码登录。采用 [crawl-wechat-articles](https://github.com/Yyh3/crawl-wechat-articles) 的直连客户端，当前本机安装于 `out/tools/crawl-wechat-articles`，版本 `c324f3f3ed05027ea6d8f9bd025e85cc5fe4c79d`。在该工具的 `skill/crawl-wechat-articles` 目录执行 `npm ci --ignore-scripts --no-audit --no-fund` 后，可使用 `node out/tools/crawl-wechat-articles/skill/crawl-wechat-articles/scripts/weread_cli.mjs login` 生成本人扫码登录二维码。会话仅存于本机私有目录。
 - 历史分页通过 `node wechat_history.mjs` 低频轮转执行，按 reviewId 去重、通过正式原文接口核验账号和消息 ID。进度写入 `out/wechat-history`，通过 `resolved.json` 供本地原文下载器使用。遇登录失效、频控或验证时保留检查点并人工核对。微信读书历史目录分页耗尽只说明可读索引已遍历，未收录、已删除及不可访问文章可能存在缺口。
-- 完整同步用 `python3 -u wechat_sync.py --backfill`。日常同步用 `python3 -u wechat_sync.py`，补查最新列表和下一页历史。进程通过本机文件锁防止重复运行。独立重建公开进度索引用 `python3 -B build_wechat_indexes.py`。本机 LaunchAgent `com.tohnee.tech-blog-translations.wechat-sync` 每天 08:30 启动持续补齐，每天 09:00 的 Codex 任务核对进度和异常。
+- 完整同步用 `python3 -u wechat_sync.py --backfill`。日常同步用 `python3 -u wechat_sync.py`，补查最新列表和下一页历史。进程通过本机文件锁防止重复运行。独立重建公开进度索引用 `python3 -B build_wechat_indexes.py`。本机 LaunchAgent `com.tohnee.tech-blog-translations.wechat-sync` 每天 08:30 启动持续补齐，每天 09:00 的 Codex 任务核对全仓来源进度和异常。
 - 如本机没有新近微信读书快照，仅凭分享链接无法判定公众号是否有新文章。判新脚本会明确报告缺少完整入口、公开合集范围或近期历史快照范围，输出仍遵循四种状态。
 - 普通微信原文页和图文分享页均保存公开可读内容，明确付费内容只保存可公开读取部分。正文缺失、仅元数据、待处理历史记录等均保留各自状态。正文请求遇验证码或 HTTP 429 时暂停公开正文请求，记录 `out/wechat-originals/public-access-stop.json`，至少 12 小时后在正常任务中恢复检查。微信读书已授权的索引分页可继续独立保存检查点。
 
@@ -139,7 +149,7 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 
 - arXiv 旗舰论文：`arxiv.org/html/<id>` 转 md 归档 `<源>-articles/papers/`；参考文献整体保留英文。
 - 索引与校验使用收尾步骤中的统一命令。
-- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 53 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI 按两个官方 Sitemap 中尚未归档的新闻 slug 报候选；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
+- **每日检测（2026-09-23 起）**：`python3 detect_new.py` 覆盖已接入的 57 个检测器（厂商组可 `--vendors` 单跑）。降噪口径：智谱只报 GLM-5+ 主力并排除 FP8/BF16 量化变体（slug 归一化 GLM-5.2→hf-glm-5-2）；小米/StepFun/Ling 只报近 7 日新建 repo（辅助 repo 词表排除 + 主模型名前缀）；xAI 按两个官方 Sitemap 中尚未归档的新闻 slug 报候选；Meta AI=CDX 首抓≥近 7 日；SemiAnalysis=archive API 前 24 篇。**存量口径待定**（扩库需人工决策）：智谱 GLM-4.x 老卡、StepFun/Ling 建库未收存量 repo（Step3/Step-3.5-Flash 等）、meta-ai 老格式存量文。
 
 
 ### 11. Stanford CS329A 课程（cs329a-articles，36 篇已收，2026-09-23 建库）

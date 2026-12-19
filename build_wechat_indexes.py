@@ -69,6 +69,8 @@ def build():
             "已授权的微信读书历史目录仍可独立采集。",
             "",
         ]
+    if (INDEXES / "wechat-completion-audit.md").is_file():
+        dashboard[4:4] = ["[25 个公众号历史归档验收记录](wechat-completion-audit.md)", ""]
     totals = Counter()
     for source, entry in config.items():
         account = wx.ACCOUNTS[source]

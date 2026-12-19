@@ -81,12 +81,21 @@ def sleep_jitter(lo: float = 3.0, hi: float = 6.0) -> None:
 def discover(st: dict, per_kw: int) -> int:
     """搜索全部关键词，返回新增条数。"""
     new = 0
+    consecutive_errors = 0
     for kw in KEYWORDS + INFRA_KEYWORDS:
         print(f"[discover] {kw}", flush=True)
         try:
             items = search_articles(kw, limit=20, max_items=per_kw) or []
+            consecutive_errors = 0
         except Exception as e:  # noqa: BLE001
-            print(f"  search error: {str(e)[:90]}", flush=True)
+            consecutive_errors += 1
+            if "Gate" in type(e).__name__ or "need_login" in str(e):
+                print("  search error: 知乎需要重新登录验证，本轮停止", flush=True)
+                break
+            print(f"  search error: {type(e).__name__}", flush=True)
+            if consecutive_errors >= 3:
+                print("  连续搜索异常，本轮停止", flush=True)
+                break
             items = []
         for it in items:
             if not isinstance(it, dict):

@@ -59,7 +59,7 @@ def fetch(url):
     with request_lock:
         if public_stop.is_set():
             raise OSError("微信公开访问已暂停")
-        time.sleep(max(0, 0.45 - (time.monotonic() - last_request)))
+        time.sleep(max(0, 2.5 - (time.monotonic() - last_request)))
         last_request = time.monotonic()
     # Direct, public requests are sufficient for open article pages and albums.
     opener = build_opener(ProxyHandler({}))
@@ -264,7 +264,8 @@ def archive_source(source, account, extra_urls=(), limit=None, history_only=Fals
                     break
                 continue
             failures.pop("album:" + album_id, None)
-            state["albums"][album_id] = {"title": title, "count": len(observed)}
+            state["albums"][album_id] = {"title": title, "count": len(observed), "members": sorted(observed),
+                                                "checked_at": datetime.now(timezone.utc).isoformat(timespec="seconds")}
             for key, item in observed.items():
                 articles.setdefault(key, item)
                 urls.append(item["url"])
@@ -335,35 +336,42 @@ def main():
     parser.add_argument("--url", action="append", default=[], help="补充的公开微信原文链接")
     parser.add_argument("--limit", type=int, help="每个来源本轮最多请求的文章数")
     parser.add_argument("--history-only", action="store_true", help="仅下载已解析的微信读书原文链接")
-    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
+    parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=2)
     args = parser.parse_args()
-    if access_marker.exists():
-        pause = json.loads(access_marker.read_text(encoding="utf-8"))
-        if datetime.now(timezone.utc) < datetime.fromisoformat(pause["retry_after"]):
-            print_status("微信公开访问暂缓", pause["reason"], "计划恢复检查时间", pause["retry_after"])
-            return
-        access_marker.unlink()
-    sources = args.source or [key for key, account in wx.ACCOUNTS.items() if account.seeds]
-    if args.url and len(sources) != 1:
-        parser.error("--url 需要指定单个 --source")
-    if args.limit is not None and args.limit <= 0:
-        parser.error("--limit 必须为正数")
-    def run(source):
-        if public_stop.is_set():
-            return
-        directory = ARCHIVE / source
-        directory.mkdir(parents=True, exist_ok=True)
-        with (directory / ".archive.lock").open("a") as lock:
-            try:
-                fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
-            except BlockingIOError:
-                print_status(source, "已在采集中")
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    with (ARCHIVE / ".public-download.lock").open("a") as public_lock:
+        try:
+            fcntl.flock(public_lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            print_status("已有公开正文下载进程，本轮检查稍后继续")
+            return 2
+        if access_marker.exists():
+            pause = json.loads(access_marker.read_text(encoding="utf-8"))
+            if datetime.now(timezone.utc) < datetime.fromisoformat(pause["retry_after"]):
+                print_status("微信公开访问暂缓", pause["reason"], "计划恢复检查时间", pause["retry_after"])
+                return 2
+            access_marker.unlink()
+        sources = args.source or [key for key, account in wx.ACCOUNTS.items() if account.seeds]
+        if args.url and len(sources) != 1:
+            parser.error("--url 需要指定单个 --source")
+        if args.limit is not None and args.limit <= 0:
+            parser.error("--limit 必须为正数")
+        def run(source):
+            if public_stop.is_set():
                 return
-            archive_source(source, wx.ACCOUNTS[source], args.url, args.limit, args.history_only)
+            directory = ARCHIVE / source
+            directory.mkdir(parents=True, exist_ok=True)
+            with (directory / ".archive.lock").open("a") as lock:
+                try:
+                    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except BlockingIOError:
+                    print_status(source, "已在采集中")
+                    return
+                archive_source(source, wx.ACCOUNTS[source], args.url, args.limit, args.history_only)
 
-    with ThreadPoolExecutor(args.workers) as executor:
-        list(executor.map(run, sources))
+        with ThreadPoolExecutor(args.workers) as executor:
+            list(executor.map(run, sources))
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

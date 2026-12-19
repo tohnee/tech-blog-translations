@@ -7,6 +7,7 @@ cursor, and the downloader periodically picks up newly resolved public links.
 import argparse
 import fcntl
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 import subprocess
 import sys
@@ -66,7 +67,12 @@ def main():
         public_result = run_python("wechat_archive.py")
         run_python("build_wechat_indexes.py")
         while history is not None and history.poll() is None:
-            public_result = max(public_result, run_python("wechat_archive.py", "--history-only"))
+            marker = OUT / "wechat-originals" / "public-access-stop.json"
+            # Once a temporary public-access stop expires, resume album backlog
+            # as well as native-history links, before continuing incremental work.
+            retry_full = marker.is_file() and datetime.now(timezone.utc) >= datetime.fromisoformat(
+                json.loads(marker.read_text())["retry_after"])
+            public_result = max(public_result, run_python("wechat_archive.py", *([] if retry_full else ["--history-only"])))
             run_python("build_wechat_indexes.py")
             try:
                 history.wait(timeout=300)

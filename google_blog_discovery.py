@@ -123,7 +123,10 @@ def recent_articles(
         if not re.fullmatch(r"[A-Za-z0-9-]+", path[-1]):
             continue
         is_gemini = path[:-1] in GEMINI_SECTIONS
-        if source == "gemini":
+        if source == "deepmind":
+            if path[:-1] == ("innovation-and-ai", "models-and-research", "google-deepmind") and path not in parents:
+                matched.append((modified, url, path[-1]))
+        elif source == "gemini":
             if is_gemini:
                 matched.append((modified, url, path[-1]))
         elif (

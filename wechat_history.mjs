@@ -4,6 +4,7 @@ import { readFile, mkdir, open, unlink, rename, writeFile } from 'node:fs/promis
 import path from 'node:path';
 import os from 'node:os';
 import { fileURLToPath } from 'node:url';
+import { execFileSync } from 'node:child_process';
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const privateRoot = path.join(process.env.CODEX_HOME || path.join(os.homedir(), '.codex'), 'private', 'crawl-wechat-articles');
@@ -48,8 +49,21 @@ let lock;
 try {
   lock = await open(lockPath, 'wx', 0o600);
 } catch (error) {
-  if (error.code === 'EEXIST') throw new Error('已有历史采集任务运行，请先确认其状态');
-  throw error;
+  if (error.code !== 'EEXIST') throw error;
+  const previous = Number((await readFile(lockPath, 'utf8')).trim());
+  if (!Number.isSafeInteger(previous) || previous <= 0) throw new Error('历史采集锁无法核验');
+  let running = false;
+  try {
+    const command = execFileSync('ps', ['-p', String(previous), '-o', 'state=,command='], { encoding: 'utf8' }).trim();
+    running = Boolean(command) && !command.startsWith('Z') && command.includes('wechat_history.mjs');
+  } catch (failure) {
+    if (failure.status !== 1) throw failure;
+  }
+  if (running) throw new Error('已有历史采集任务运行，请先确认其状态');
+  // The sync coordinator owns a process lock. An absent old PID proves only
+  // that its checkpoint lock is stale, never that an access error is cleared.
+  await unlink(lockPath);
+  lock = await open(lockPath, 'wx', 0o600);
 }
 await lock.writeFile(String(process.pid));
 await lock.close();

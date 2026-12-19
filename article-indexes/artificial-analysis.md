@@ -1,13 +1,16 @@
 # Artificial Analysis 文章索引与中文摘要
 
-核对日期 2026-12-13。官方文章列表。共 158 条。
+核对日期 2026-12-19。官方文章列表。共 161 条。
 
 [官方文章目录](https://artificialanalysis.ai/articles) · [Sitemap](https://artificialanalysis.ai/sitemap.xml) · [使用条款](https://artificialanalysis.ai/terms-of-use)
 
-点击标题阅读原文。158 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。161 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要 |
 |---|---|---|
+| 2026-12-18 | [Announcing Artificial Analysis Intelligence Index v5.1](<https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>) | 新版智能指数包含九项测评，新增 FrontierPhysics 并调整 AutomationBench-AA 与 GDP.pdf。模型平均分较旧版下降约 3 分，Claude Fable 5.2 和 GPT-6.3 Astra 在新版发布时分别取得 62 和 61 分，跨版本比较需对齐口径。 |
+| 2026-12-17 | [Introducing the Optima CLI: build and run evals from your terminal or coding agent](<https://artificialanalysis.ai/articles/optima-cli>) | Optima CLI 将建立评测、运行任务和查看结果接入终端与编程智能体。支持从本地文件、执行轨迹构造评测并经用户确认后上传，结果可导出模型回答、评分理由和每任务成本供复现。 |
+| 2026-12-15 | [NVIDIA's Nemotron 3.5 Decision scores 66 on the Artificial Analysis Decision Index, tying for #1 among open weights decision models under 10B parameters](<https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision>) | Nemotron 3.5 Decision 为 8B 开放权重模型，在 Decision Index 获 66 分，与 Elephant 9B 并列该次测试中 10B 以下开放权重模型领先。预发布 DeepInfra NVFP4 端点测得每任务平均耗时 98 毫秒，需结合其部署条件解读。 |
 | 2026-12-11 | [OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task](<https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence>) | 在最高推理强度下，GPT-6.3 Astra 的智能指数为 64 分，比 Claude Fable 5.2 低 1 分。两者完成同一套评测任务的平均成本分别为 6.13 和 26.54 美元。 |
 | 2026-12-11 | [Evaluating a Beam 2.0 Pre-RL Checkpoint](<https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint>) | Reflection 的 Beam 2.0 在强化学习前的检查点已取得 31 分的智能指数，比 Beam 1.0 高 13 分。编程任务进步尤其明显，Terminal-Bench 4.1 得分从 3% 升到 36%。 |
 | 2026-12-10 | [The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word](<https://artificialanalysis.ai/articles/artificial-analysis-diarization-index>) | 说话人区分榜按被分给错误说话人或未分配给任何人的词所占比例排名。在两至八人的对话测试中，NVIDIA Nemotron 3.5 Transcribe 的错误率最低，为 3.6%。 |

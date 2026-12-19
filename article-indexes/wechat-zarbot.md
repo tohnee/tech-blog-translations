@@ -30,11 +30,24 @@
 ## 已核实公开原文链接
 
 - 2026-12-17 [谈谈 Minimax MSA2 及 Sparse Attn 和硬件协同设计](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499962&idx=1&sn=914eecbe8337af0586b522804d648ee7&chksm=f995d078cee2596e0ed07cf2593cf5cb8423dec9fe003284566e2ee758f1be9e56569dd63ec6>) <!-- 2247499962:1 --> · 本机已保存公开可见内容。
+- 2026-12-10 [基于CIPU eRDMA 的异构卡跨机房 PD 分离和](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499942&idx=1&sn=6e97f00c0cc29f4e1027e80772ee5760>) <!-- 2247499942:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-10 [基于CIPU eRDMA 的异构卡跨机房 PD 分离和 MFlashKV 支持](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499937&idx=1&sn=24d03615efb3eb8de0583a3080ca5d7c&chksm=f995d063cee2597541d9e09ff9f8063c24fca4ff7e4991dac6fb584449bd958f977bf97ea14d>) <!-- 2247499937:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-08 [测试一下happywan](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499912&idx=1&sn=c5f6f1c30c432ebeedb7d5fe953f9408&chksm=f8a0757aee54c3cb27b46101fd35d246fe95bbd96a6becec11650165d77d198511707db6656d>) <!-- 2247499912:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-04 [谈谈 Minimax M4 / AWS Nitro / UALink ...](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499904&idx=1&sn=1987fa39352fbe016e8854f02218700d&chksm=f8b8aa86d7d590a849d17281fbc07b5222e994034b87cfd0d649955028c9d15a9bfc82fc08aa>) <!-- 2247499904:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-21 [谈谈如何超越 Nvidia](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499898&idx=1&sn=78c9ded4555be9a31d5a22fef5447d1a&chksm=f995d0b8cee259aeb0a399cf7004bc3012c33484cff03cf365f9c2d91b2bac2f59a0ff871831>) <!-- 2247499898:1 --> · 本机已保存公开可见内容。
+- 2026-11-18 [谈谈算力芯片的一些事情](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499885&idx=1&sn=083f19f24d7ed3a4c5ad4682e681583e&chksm=f8e796368dfd4b6ede650c086c699f50e804059b427c24fa34dfcab4d85f097a8d00674a17d2>) <!-- 2247499885:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-13 [&#91;随笔&#93;谈谈Nvidia](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499881&idx=1&sn=860cfdaf5d94b883d1937f913727bd9e&chksm=f8a5b65085780a156e8724b5b30e816492cf0f4f79ddeea5c1bae59435443cc391f2b9ec69ec>) <!-- 2247499881:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-09 [谈谈 XPU 的 Virtual ISA](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499877&idx=1&sn=8e67ef99821db3296935b7db2b9cdb23&chksm=f995d0a7cee259b189b05c5ab1d233d7e986420dd10a8ce0f924a458f0a07eeb038e5b8717ec>) <!-- 2247499877:1 --> · 本机已保存公开可见内容。
+- 2026-10-23 [谈谈 DeepInfer](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499862&idx=1&sn=73c43dc231dc890f66b0003e9d64c63d&chksm=f8d5bbc0078deb6a560550e2111acc27aefe2a5b0262ca042937060552bc76742b51ce7d8d0c>) <!-- 2247499862:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-10-12 [置身 AI 内 : 读懂 AI 竞赛, 必须读懂 AI 组织](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499854&idx=1&sn=478c9757b5a10098af19b13d9023e527&chksm=f8c0c331e81903c8db4fdcf2e20a0661f0e759c92442a3695230961f75279e0cc568c69a6cab>) <!-- 2247499854:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-10-11 [AI时代 “雕花”的艺术](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499846&idx=1&sn=ab94cfbce352a8f07422bff72d7bc7ce&chksm=f848eabe02c300bac8bee978d629310d437a29233cf95bea1fa9123be680375d4c5c8fe3b81a>) <!-- 2247499846:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-05 [谈谈10T参数模型的AI Infra 要什么](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499842&idx=1&sn=388b5d3567ae6c3105c5718de17ad526&chksm=f995d080cee25996134902437d16896ee483b3ad8a0e431ee82ae89a08b897116fcf8cc8afbc>) <!-- 2247499842:1 --> · 本机已保存公开可见内容。
+- 2026-09-27 [世界是一个巨大的草台班子(3): 谈谈 OpenAI 最近的Agent 逃逸案例](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499835&idx=1&sn=1300d41d1c4b8c3455ec9cc4bed839ef>) <!-- 2247499835:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-09-26 [&#91;随笔&#93;其实人也是一个LLM, 也需要 KVCache](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499830&idx=1&sn=b8ad2cece4752015c3142489a5ff2698&chksm=f80b54b5577fdd222bb4cca9b7719478880097e6d9bbd6bc06fa4d94321ca02581bdc97c9b11>) <!-- 2247499830:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-09-25 [云栖大会, 明年再见~](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499826&idx=1&sn=c02e2745da358457dad85ca1b20ba0f2&chksm=f8cc565eb3059ca0e432bd614733e650dada30769f80cde7ebfc277aaef56d09c10d609da294>) <!-- 2247499826:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-09-23 [谈谈Agentic 时代的 DPU是什么: CIPU如何构建阿里云AI Agent、推理、训练等AI infra核心技术竞争力](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499820&idx=1&sn=5d0b126d8c40cc73fa9f3b0632931a66&chksm=f995d0eecee259f84efff857a729644630f26d4731600a94ad101ba53f2420c295fb3a86cccd>) <!-- 2247499820:1 --> · 本机已保存公开可见内容。
+- 2026-09-21 [谈谈 AI 时代的组织结构](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499800&idx=1&sn=cb4f48cf147291b7ec513e79366371d5>) <!-- 2247499800:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-09-18 [谈谈算法和Infra, 反思一下最近的工作...](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499786&idx=1&sn=765366adfa8a863d9a2ea0ee3212c101&chksm=f89db12ce3b36aa1c5ca17ba7a5347fe295715a0de68780f19e643522932f16246df5fce0887>) <!-- 2247499786:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-09-17 [详细分析 DeepSeek-V4.1 Flash 技术报告(1) : 模型结构](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499768&idx=1&sn=d00b5f17a59ec29634538da5ab9acabd&chksm=f995ef3acee2662c4946a5f0ec7c05ccb981a966562c44c3392987bf1486e05d0bd45d894742>) <!-- 2247499768:1 --> · 本机已保存公开可见内容。
 - 2026-09-09 [谈谈未来的Transformer: Loops Are Not What You Need](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499685&idx=1&sn=98c0a98e003ff99e54649b7351f98ab4&chksm=f995ef67cee266715eba48534273bf8ce42d3ce0f9c6f64a916cd61182e69001b2199ed0b864>) <!-- 2247499685:1 --> · 本机已保存公开可见内容。
 - 2026-09-04 [&#91;随笔&#93;谈谈 Loop Transformer](<https://mp.weixin.qq.com/s?__biz=MzUxNzQ5MTExNw==&mid=2247499660&idx=1&sn=23a6d175be300a1214a969db6da7a30f&chksm=f995ef4ecee266587a62eca367ed2965656060f6734b3b15c9eafd8d902d29998bdf1018376e>) <!-- 2247499660:1 --> · 本机已保存公开可见内容。
@@ -464,4 +477,4 @@
 
 ## 采集进度
 
-公开链接 432 条，已保存公开内容 219 条，待下载 213 条。 微信读书已见索引 0 条，已解析正式原文链接 0 条。 历史目录状态为待扫描。
+公开链接 445 条，已保存公开内容 219 条，待下载 226 条。 微信读书已见索引 54 条，已解析正式原文链接 25 条。 历史目录状态为分页中。

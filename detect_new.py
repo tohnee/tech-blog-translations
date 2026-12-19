@@ -370,7 +370,11 @@ def archived_google_paths():
 
 def google_article_date(url):
     try:
-        return parse_article_date(fetch(url, retries=2))
+        try:
+            body = fetch(url, retries=2)
+        except FetchError:
+            body = proxy_fetch(url)
+        return parse_article_date(body)
     except GoogleSitemapError as error:
         raise StructureError(f"{url}: {error}") from error
 
@@ -398,9 +402,14 @@ def google_blog(source, sitemap):
 
 def deepmind():
     url = "https://deepmind.google/blog/"
-    records = html_listing(
-        url, r"https://(?:deepmind\.google/blog/|blog\.google/(?:[a-z0-9-]+/)*google-deepmind/)" + SLUG + r"/?",
-    )
+    try:
+        records = html_listing(
+            url, r"https://(?:deepmind\.google/blog/|blog\.google/(?:[a-z0-9-]+/)*google-deepmind/)" + SLUG + r"/?",
+        )
+    except (FetchError, StructureError):
+        # Official article paths have migrated to Google Blog. Its XML sitemap
+        # survives the now client-rendered DeepMind topic listing.
+        return google_blog("deepmind", cache(load_google_sitemap))
     count, candidates = discovered_links("deepmind", records)
     known_paths = archived_google_paths()
     return count, [article for article in candidates if google_article_path(article[1]) not in known_paths]
@@ -500,7 +509,11 @@ def qwen():
 
 def zhipu():
     url = "https://huggingface.co/api/models?author=zai-org&limit=200"
-    rows = json_rows(json_response(url), url, "modelId")
+    try:
+        payload = json_response(url)
+    except FetchError:
+        payload = parse_json(proxy_fetch(url), url)
+    rows = json_rows(payload, url, "modelId")
     names = {row["modelId"].rsplit("/", 1)[-1] for row in rows}
     have = {slug.lower() for slug in archived("zhipu")}
     candidates = [
@@ -545,7 +558,11 @@ def xai():
     for host in ("spacexsi.com", "grok.com"):
         url = f"https://{host}/sitemap.xml"
         pattern = rf"https://{re.escape(host)}/news/([a-z0-9][a-z0-9.-]*)/?"
-        slugs.update(xml_listing(url, pattern, retries=2))
+        try:
+            records = xml_listing(url, pattern, retries=2)
+        except FetchError:
+            records = supplementary_sitemap(url, pattern)
+        slugs.update(records)
     return discovered_slugs("xai", slugs)
 
 
@@ -664,6 +681,88 @@ def vendor_detectors():
     }
 
 
+def supplementary_fetch(url):
+    """Read public catalogs using the existing proxy fallback when needed."""
+    try:
+        return fetch(url, retries=1)
+    except FetchError:
+        return proxy_fetch(url)
+
+
+def indexed_article_paths(index_file):
+    path = ROOT / index_file
+    try:
+        text = path.read_text(encoding="utf-8")
+    except OSError as error:
+        raise ArchiveError(f"{index_file}: {error}") from error
+    return {urlsplit(url).path.rstrip("/") for url in re.findall(r"https?://[^>\s)]+", text)}
+
+
+def indexed_catalog(records, index_file):
+    existing = indexed_article_paths(index_file)
+    return len(records), [(slug, url) for slug, url in records.items() if urlsplit(url).path.rstrip("/") not in existing]
+
+
+def supplementary_sitemap(url, pattern):
+    try:
+        root = ElementTree.fromstring(supplementary_fetch(url))
+    except ElementTree.ParseError as error:
+        raise StructureError(f"{url}: sitemap 结构异常") from error
+    if root.tag.rsplit("}", 1)[-1] != "urlset":
+        raise StructureError(f"{url}: 预期 urlset")
+    urls = [node.text for node in root.findall("./{*}url/{*}loc") if node.text]
+    return require_records(match_urls(urls, url, pattern), url, "文章链接")
+
+
+def openrouter_catalog():
+    blog = supplementary_sitemap(
+        "https://openrouter.ai/sitemaps/blog.xml",
+        r"https://openrouter\.ai/blog/((?:announcements|tutorials|insights|case-studies)/[a-zA-Z0-9_-]+)/?",
+    )
+    newsletter = "https://openrouter.ai/data/newsletter"
+    letters = require_records(html_urls(supplementary_fetch(newsletter), newsletter,
+                             r"https://openrouter\.ai/data/newsletter/([a-zA-Z0-9_-]+)/?"),
+                             newsletter, "通讯链接")
+    records = {"blog/" + k: v for k, v in blog.items()}
+    records.update({"newsletter/" + k: v for k, v in letters.items()})
+    data_url = "https://openrouter.ai/data/"
+    reports = require_records(html_urls(supplementary_fetch(data_url), data_url,
+                              r"https://openrouter\.ai/state-of-ai/(20[0-9]{2})/?"),
+                              data_url, "State of AI 报告链接")
+    records.update({"state-of-ai/" + k: v for k, v in reports.items()})
+    return indexed_catalog(records, "article-indexes/openrouter.md")
+
+
+def huggingface_catalog():
+    url = "https://raw.githubusercontent.com/huggingface/blog/main/_blog.yml"
+    text = supplementary_fetch(url)
+    rows = re.findall(r"^-[ \t]+local:[ \t]+([A-Za-z0-9_-]+)[ \t]*$", text, re.M)
+    if not rows or len(rows) != len(set(rows)) or len(rows) != len(re.findall(r"^-[ \t]+local:", text, re.M)):
+        raise StructureError(f"{url}: 官方发布清单结构异常")
+    records = {slug: f"https://huggingface.co/blog/{slug}" for slug in rows}
+    org = "https://huggingface.co/huggingface"
+    articles = require_records(html_urls(supplementary_fetch(org), org,
+                               r"https://huggingface\.co/blog/huggingface/([a-zA-Z0-9_-]+)/?"),
+                               org, "官方组织文章链接")
+    records.update({"huggingface/" + k: v for k, v in articles.items()})
+    return indexed_catalog(records, "article-indexes/hugging-face.md")
+
+
+def additional_detectors():
+    return {
+        "openrouter": openrouter_catalog,
+        "hugging-face": huggingface_catalog,
+        "artificial-analysis": lambda: indexed_catalog(
+            supplementary_sitemap("https://artificialanalysis.ai/sitemap.xml",
+                                  r"https://artificialanalysis\.ai/articles/([a-zA-Z0-9_-]+)/?"),
+            "article-indexes/artificial-analysis.md"),
+        "locsic": lambda: indexed_catalog(
+            supplementary_sitemap("https://locsic.com/sitemap.xml",
+                                  r"https://locsic\.com/thinking/((?![0-9]+/?$)[a-zA-Z0-9_-]+)/?"),
+            "locsic-articles/README.md"),
+    }
+
+
 def detect():
     return run_detectors(legacy_detectors())
 
@@ -690,34 +789,40 @@ def main():
     group = parser.add_mutually_exclusive_group()
     group.add_argument("--legacy", action="store_true", help="仅检测基础来源")
     group.add_argument("--vendors", action="store_true", help="仅检测厂商及产业来源")
+    group.add_argument("--additional", action="store_true", help="仅检测额外官网目录")
     group.add_argument("--wechat", action="store_true", help="仅检测微信公众号合集和标题线索")
     parser.add_argument("--wechat-url", action="append", help="仅核对指定公众号的微信原文，可重复传入")
     parser.add_argument("--legacy-output", action="store_true", help="沿用候选数组或 ERROR 字符串的输出格式")
     legacy = legacy_detectors()
     vendors = vendor_detectors()
-    parser.add_argument("--source", action="append", choices=[*legacy, *vendors, *wechat.ACCOUNTS],
+    additional = additional_detectors()
+    parser.add_argument("--source", action="append", choices=[*legacy, *vendors, *additional, *wechat.ACCOUNTS],
                         help="仅检测指定来源，可重复传入")
     args = parser.parse_args()
     accounts = {key: lambda key=key: detect_wechat(key, args.wechat_url) for key in wechat.ACCOUNTS}
     if args.wechat_url and (not args.source or len(args.source) != 1 or args.source[0] not in accounts):
         parser.error("--wechat-url 需要通过 --source 指定一个公众号")
     if args.source:
-        available = legacy | vendors | accounts
+        available = legacy | vendors | additional | accounts
         if args.legacy:
             available = legacy
         elif args.vendors:
             available = vendors
         elif args.wechat:
             available = accounts
+        elif args.additional:
+            available = additional
         outside = set(args.source) - available.keys()
         if outside:
             parser.error("来源不在所选分组中: " + ", ".join(sorted(outside)))
         report = run_detectors({key: available[key] for key in args.source})
     else:
-        report = detect() if not (args.vendors or args.wechat) else {}
-        if not (args.legacy or args.wechat):
+        report = detect() if not (args.vendors or args.wechat or args.additional) else {}
+        if not (args.legacy or args.wechat or args.additional):
             report.update(detect_vendors())
-        if not (args.legacy or args.vendors):
+        if not (args.legacy or args.vendors or args.wechat):
+            report.update(run_detectors(additional))
+        if not (args.legacy or args.vendors or args.additional):
             report.update(run_detectors(accounts))
     for source in accounts.keys() & report.keys():
         account = wechat.ACCOUNTS[source]

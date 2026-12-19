@@ -29,6 +29,15 @@
 - 2026-11-27 [DeepSeek 同一天更新四个底层库：读 DeepGEMM 的一万行改动](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532957&idx=1&sn=71e9ffe7c7df2011b8b2a7696930fb84&chksm=9e4eaf35132bccd7b016c50362936b78da1b51378ba87055a1e39536a6bc8c473fd66a499e81>) <!-- 2247532957:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-26 [文心 ERNIE 5.5 Flash 低延迟解码的六步优化：每秒 102 个 token 提到 1074](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532937&idx=1&sn=579792a662ff89861409f21af1796e9e&chksm=9ebfd4c6b579ebdeb70b742d410644d027ae0197c0c624bbe96546410c5e7120c32fc8d6a5f3>) <!-- 2247532937:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-24 [RSInfer：首个 RSI 原生 LLM 推理引擎，秒级多卡热更新，真实 Agent 吞吐超越 DeepInfer](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532925&idx=1&sn=71f0b8683c428c33d12980e41bd2c4a1&chksm=9e04eb01d57f35fea1edb7d3bf52d1d1b94c941a692210112887dc1468f1fb4f42cdb11d9e83>) <!-- 2247532925:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-23 [DeepSeek-V4.1-Flash 在 H20 上的七步优化：端到端延迟 13.6 秒降到 4.7 秒](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532870&idx=1&sn=455b0e8e719c7173ae181b70d55042b8&chksm=9ef3eb5ece89c42dd61b9047f8369756b3c8bd0a146ad339db2fa9014bc05271d97fc2b1a202>) <!-- 2247532870:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-17 [去年手写 megakernel，今年把它删了：Together Compiler 是怎么来的](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532854&idx=1&sn=66a5722faae8ef7d0a061c69e128793f>) <!-- 2247532854:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-16 [DGX Spark 跑 124B 的 Ling-3.0-flash：三个优化，单用户每秒 36 → 103 个 token](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532799&idx=1&sn=8c042450ffdc2c78d4fe4a954ccdc211&chksm=9e74b698aa003e43ccac033a20f1498129f2919bbe0373034fdddff78c581ff8c8cf4b6f8c95>) <!-- 2247532799:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-12 [床前明月光，AI 为什么知道下一个字是「疑」？｜把它的脑子拆开看了一遍](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532778&idx=1&sn=dd984bf415a473f496a51db583f9b8e6&chksm=9e2b80510912aeabe14c624831825ed3073ef3b3fa7a5d4a9d229d82ac8e400f473a3eef3572>) <!-- 2247532778:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-12 [OpenRSI × SGLang-Omni：为 AI Infra 规模化 RSI](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532764&idx=1&sn=809deb181cf36a33c7154457be4f98c9>) <!-- 2247532764:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-11 [22,195 次提交，长成了一座城：SGLang 的年轮](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532751&idx=1&sn=64ab96e0223405fa77cce83aa570d54f>) <!-- 2247532751:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-10 [Claude Fable 5.2 发布：一支由它自己制作的十分钟发布片](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532744&idx=1&sn=e33657f19edace6d3ff53828364c9120&chksm=9e2c1805f8e488307c7ecb0be1e510c75982c71ec0ba8a97ad5119d11b57f2e9f3654c9d6ceb>) <!-- 2247532744:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-09 [AI-Infra-Auto-Driven-SKILLS 仓库介绍](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532737&idx=1&sn=49e233cc1271ffe5165fdb6801bca715&chksm=9ed0f8592a92c2905c3126dea564ef12e24ee11ced009958be50bb1af79ca6a1653cbf23c36f>) <!-- 2247532737:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-08 [Kimi K3.1 的 DCP（下）：分布式 top-k 怎么做到精确，cookbook 怎么部署](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532730&idx=1&sn=af09ce0bf24221281bfbb6e0a35bcf75>) <!-- 2247532730:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-09-16 [DTorch：重构 PyTorch 生态，迈向 GPU 集群操作系统](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532395&idx=1&sn=57f656c3c43f8152001bd4a46d018793&chksm=9f83c5fda8f44ceb200361a48049ecb0706ac2c836e1d0f7ca1d9598798366d2bdf45ca4d696>) <!-- 2247532395:1 --> · 本机已保存公开可见内容。
 - 2026-08-01 [【博客翻译·译述】让归一化接近“免费”：把 Norm 融合进 GEMM 与 Attention Kernel](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532101&idx=1&sn=650409258c812986dc72a7a458c2e170&chksm=9f83c4d3a8f44dc5918eb9163d02dc03617aa56d742106711a1ebe77182db51e583827eac742>) <!-- 2247532101:1 --> · 本机已保存公开可见内容。
 - 2026-07-24 [【博客翻译·译述】Triton 插件扩展：开箱即用的 TLX 与自定义编译器 Pass](<https://mp.weixin.qq.com/s?__biz=MzA4MjY4NTk0NQ==&mid=2247532017&idx=1&sn=4a5ac09eddc9a1362845f595e6f2e1e7&chksm=9f83c767a8f44e71dcbf6b08fd28eb3db583c9550ee699846adf9b22d876bc293f0fc54fe049>) <!-- 2247532017:1 --> · 本机已保存公开可见内容。
@@ -94,4 +103,4 @@
 
 ## 采集进度
 
-公开链接 78 条，已保存公开内容 11 条，待下载 67 条。 微信读书已见索引 50 条，已解析正式原文链接 16 条。 历史目录状态为分页中。
+公开链接 87 条，已保存公开内容 11 条，待下载 76 条。 微信读书已见索引 50 条，已解析正式原文链接 25 条。 历史目录状态为分页中。

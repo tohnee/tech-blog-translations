@@ -12,12 +12,31 @@
 
 ## 已核实公开原文链接
 
+- 2026-12-17 [Albus：网络感知调度，MoE推理提速1.71倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484123&idx=1&sn=3aac0b7e3782167589f516fdfc2128ec&chksm=f40a217fcb9b13d8021e5a14ba3cc7c568757c5d449639782bae3ad725b4d9340eeac30ace2f>) <!-- 2247484123:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-16 [BOLT-KV：重新思考机密LLM服务中的KV缓存迁移](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484120&idx=1&sn=cd7fa169d1fe5296f83bcb0f4f11a066&chksm=f52da7a5c25a2eb305c6d70d19908b588051f84c2e99be59fa7935bba996cfeb35720859de51>) <!-- 2247484120:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-15 [BRACE：面向高效多智能体LLM服务的失真预算KV Cache通信与修复](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484117&idx=1&sn=06f578261863bb1856f44069e1f44df0&chksm=f41cd77350894a014391e62e69f10eb68956f1b23005876a16c6edbdeed691f85539771077e5>) <!-- 2247484117:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-14 [FuseFlow：四算子融合，通信一藏到底](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484114&idx=1&sn=9f8582a861045b982354a04741ffa667>) <!-- 2247484114:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-10 [MFlashKV：KV缓存全放SSD，速度比肩HBM](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484111&idx=1&sn=5ece7dd7be794ef1048d949e86c32fe6&chksm=f52da7b2c25a2ea407172fd1a934869f5d957de09a3d9bfb20676afef5fefb5f72619df56968>) <!-- 2247484111:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-09 [集合通信轨迹能确立什么：GB300 MNNVL上的梯度溯源与NCCL推进审计](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484108&idx=1&sn=a0ad15dc7d9f0f057da2fd90e949aa5e&chksm=f4db7fdc094d59a158d31bc9a2134736f7a6d91104452db5075536a4fa4fb2cd9d64e762780e>) <!-- 2247484108:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-08 [KV Cache轨迹应该保存什么](<https://mp.weixin.qq.com/s/gDwjRl9_zBha6QaNnud2Qg>) <!-- 2247484105:1 --> · 本机已保存公开可见内容。
 - 2026-12-07 [KV缓存层优先加载，TTFT降低11.4%](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484102&idx=1&sn=b4cbb82b53b76940b6f2944b944e1fb3&chksm=f52da7bbc25a2ead899ec2cb248b286513809453f6ebef4e0365bd948d2a6d6170c55205834b>) <!-- 2247484102:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-04 [KV按需提交，CPU服务并发翻4倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484099&idx=1&sn=3f1fe320874e829f0ee45b879b335215&chksm=f52da7bec25a2ea8aec9e5a33b45a53b130e325e5222747d40477d370514b33dafcaee9c97d3>) <!-- 2247484099:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-03 [UltraSim：一张GPU模拟两千卡集群](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484096&idx=1&sn=619e85fd1981deddb7314ecec85c1528&chksm=f4c678e6e9241440aab1d1217709590d2dc2828264bf4b830fa5255b012ab4b1697a1156a00a>) <!-- 2247484096:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-02 [把索引器搬出显存，长上下文吞吐涨10倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484093&idx=1&sn=f5cf045b63a6d7c359111c69199e780e&chksm=f4bec0c378f6429fbe56650387df2670b05aade4ec6eb91b55da73140540501e8cdf8f651a67>) <!-- 2247484093:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-01 [超节点互连仿真：一小时扫完3.8万种设计](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484090&idx=1&sn=5e03a7540db810df4a19c15051e57f4b&chksm=f49bf5507b42aebc898291f575fa05c8ef19413f9ebbb866e6c6fab2e2de28493bd65e31c95c>) <!-- 2247484090:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-30 [PipeAxes：切层不切块，长上下文吞吐涨23倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484087&idx=1&sn=f4922d63a4243c4593156637b62db10f&chksm=f4f668604a1cb3cd8a64365e01847d01cdd6f7db501592fa5a5f0a3823499923879908cfe956>) <!-- 2247484087:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-26 [解码芯片的账：算力过剩，内存太少](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484084&idx=1&sn=805421f0db379d517458b6864f8ebf72&chksm=f4180bcae98b133a9d637108d5bf7527e5fba0a4deac9c09a8cf4e63a858ba23e136ebbc17a4>) <!-- 2247484084:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-24 [Obaleth：通信进IR，小消息快3.3倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484081&idx=1&sn=f96ff833f7609971e241c9d68eead91c&chksm=f4097676309bbb32a0e4208ca306de96b44e6dfe6a77cee9fa95972ebde7aae623ee7fd365d1>) <!-- 2247484081:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-23 [长输出推理抢占：状态保留与停顿有界](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484080&idx=1&sn=97a6e538d98a65dba2488a80a743e126>) <!-- 2247484080:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-20 [英伟达把MLA存储与计算统一到FP4](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484079&idx=1&sn=3b1ae970c7d18d9bdffe4a544d54b1bd&chksm=f52da7d2c25a2ec4811d85cbddfd8f898440d8c4465e6bb85adad898fdfee6615e58573640e8>) <!-- 2247484079:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-19 [HBF模拟器：无硬件也能算清协同](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484078&idx=1&sn=d5f1a1d489e0102284740ee0ae36546d&chksm=f439dec5fe92527a461910b06f7c5e4b2e0d00d7ff2a6ff7a8f0c9ef1045dc305d0fcef6a18e>) <!-- 2247484078:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-18 [CXL共享池：冷启动85秒到11秒](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484069&idx=1&sn=c0a95f24e008137a7e77c35b59e961c1>) <!-- 2247484069:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-16 [MoE解码压进一张图，提速1.52倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484066&idx=1&sn=037eb4759427cfb42cc632cfa556bd04>) <!-- 2247484066:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-13 [让注意力脱离权重：TKNP解码提速2.06倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484063&idx=1&sn=cae979182c9ff7a663b9b036da468667&chksm=f487182099d3b363469d60ccfad1c052cc7e5ab9e5da9a8a6cbe8c5d63cd1cee00ba706422e5>) <!-- 2247484063:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-12 [ISER-MoE：让热专家在交换机内复制](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484060&idx=1&sn=0096676701a0c5fd759f21cd947958e4&chksm=f49afddbd1b613c7cacfddcbe13762d6198656ac4b66691e885e6eb69096ee5df75fbb4abd10>) <!-- 2247484060:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-10 [张量核只忙7%，GPU需要操作系统](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484051&idx=1&sn=5e523c6451af8c9159067c5b0f61e5e4&chksm=f4a2ee8b458a3209333369b1942ab578d01fcb7d2070ee1320e51a74f90c5ec60f1b4ba18d37>) <!-- 2247484051:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-09 [运行时挂载按需剖析，开销只有0.5%](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484048&idx=1&sn=d2d05e253dcbed79a803f17a06fb643f>) <!-- 2247484048:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-11-06 [专家池沉入DRAM，MoE均衡度提升55%](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484041&idx=1&sn=79e313fed7d0171ed036836726cf0216&chksm=f436abe190c39a61488a3f7fb1fb6f96e706d1fa26bdd080d6058f1650bbb336db958b59f7e6>) <!-- 2247484041:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-11-04 [KV缓存不分层，TTFT最高降2.4倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484037&idx=1&sn=3cb7bb3d120dde7546374fcb932004cb&chksm=f52da7f8c25a2eeeb60c316fe8d07847dcb1c0afb2d268b06d0517ac909249b6da884d130f3d>) <!-- 2247484037:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-29 [HAWK：KV缓存直通NPU，能效高1.26倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484021&idx=1&sn=78d4c2397c84043150383e83f8530130&chksm=f52da708c25a2e1e4c460efe07b67bd8896f2782deab2223358ead0bcf5a5eecf8bfa567db79>) <!-- 2247484021:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-27 [VStream：多级存储并行读KV，TTFT降6.1倍](<https://mp.weixin.qq.com/s?__biz=MzcwOTAxNDU0Ng==&mid=2247484018&idx=1&sn=47add7a9c2e04fd0fa9e26aca26bfdb3&chksm=f52da70fc25a2e1950280a56b5098ba75022db5a10a12e9d1485800637d7de597a1464cbf5a5>) <!-- 2247484018:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
@@ -54,4 +73,4 @@
 
 ## 采集进度
 
-公开链接 39 条，已保存公开内容 3 条，待下载 36 条。 微信读书已见索引 0 条，已解析正式原文链接 0 条。 历史目录状态为待扫描。
+公开链接 58 条，已保存公开内容 3 条，待下载 55 条。 微信读书已见索引 50 条，已解析正式原文链接 25 条。 历史目录状态为分页中。
