@@ -71,6 +71,7 @@
 - 2026-10-27 [DRAM 内存用量减半：AMD MEXT 软件 Synopsys EDA 应用性能实测分析](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791918&idx=1&sn=7db8ca356bf0b7c3390b74aff0984bf3&chksm=8377fcf3b40075e5f36a479aa83183742eaa594476497429c44426340dbc194e37162dc04639>) <!-- 2649791918:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-26 [EDSFF E2详解：面向PB级SSD时代的尺寸规格](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791906&idx=1&sn=cccd0ef09f8af36adc815def77636268&chksm=8377fcffb40075e94dc1578618b8bd2bf3728ea5bc56cf37f5c354dbdadcba5a8575987f8a9f>) <!-- 2649791906:1 --> · 本机已保存公开可见内容。
 - 2026-10-23 [用 AMD Ryzen AI Max 打造私有云：Proxmox VE GPU 直通实战](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791880&idx=1&sn=b9e847b7b9e1d558fc8fdd1a67a6e735&chksm=8377fcd5b40075c3f2ad71c3adec4f4c9c02f6dd31d7d3aba6519400771b43c572e23b83877a>) <!-- 2649791880:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-10-22 [使用FIO Sprandom加速将SSD写到稳态性能](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791863&idx=1&sn=c00aba1e386ec66b9197dc8f1a6e9ff5&chksm=820448989f0a76b36f89758a99eba530400f6c518b8637eac89b81a7f30c4d5acd7a3e288dc2>) <!-- 2649791863:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-20 [OCP OAC不只是下一代XPU？双芯片、Lite小尺寸、跨机箱Scale-up展望](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791809&idx=1&sn=9c06fd2bafeaff9f59635961aa8029ea&chksm=8377fc1cb400750ac50772d80096c7eba51d580a9050c68dcbe2d6e2350359a98b5fe4a0f2a7>) <!-- 2649791809:1 --> · 本机已保存公开可见内容。
 - 2026-10-17 [2026 OCP Global Summit会议资料分享 (32个分会场，500+演讲)](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791773&idx=1&sn=50a928b1f7fd6315ceab1e0c2764d33f&chksm=8377fc40b4007556276232d4713dc1575c25bbf0477b747d993cc7673b31c706c8a05ca537c5>) <!-- 2649791773:1 --> · 本机已保存公开可见内容。
 - 2026-10-16 [微软的“Clea” Maia 300推理XPU是一头带宽猛兽](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791767&idx=1&sn=a7d1e7562df3637bf38fd64d3e4f8c61&chksm=8377fc4ab400755cec763400e6fd219a3d6f725f55c54aaa4913fcdce067adc783061e06c93a>) <!-- 2649791767:1 --> · 本机已保存公开可见内容。
@@ -81,6 +82,7 @@
 - 2026-10-10 [ROCm XIO：AMD的下一代GPU直通I/O技术](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791602&idx=1&sn=bcd624e875b97a7472ec8f2e81389132&chksm=8377fd2fb400743974e485ee30f4b9da60256af5f840bb938833f9155f00c9c81fd3c4aa3902>) <!-- 2649791602:1 --> · 本机已保存公开可见内容。
 - 2026-10-09 [SNIA (存储网络工业协会) SDC 26会议演讲视频上线](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791576&idx=1&sn=dcbb81a2adcd5ecb16d3ca7dae3d7c1c&chksm=8377fd05b40074134c726cd5ef096fdd51be57a44b449440ae15231ebe6ae8cbd70e1660bc51>) <!-- 2649791576:1 --> · 本机已保存公开可见内容。
 - 2026-10-09 [PCIe 6.0 Switch：打通新一代GPU服务器互连瓶颈](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791571&idx=1&sn=af1990b7bd213b751525ff0114b4c19e&chksm=8377fd0eb4007418c11e4a6e46e2cf13732505e00fbf025651d0d4049477ca3fb499c5d61afc>) <!-- 2649791571:1 --> · 本机已保存公开可见内容。
+- 2026-10-05 [SPDK NVMe BDEV 性能报告：单核最高 1180 万 IOPS？](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791544&idx=1&sn=948a4810ad38d4bfcbc1078459383a19>) <!-- 2649791544:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-04 [使用LMCache消除KV Cache重复计算 | 提高GPU服务器效率](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791515&idx=1&sn=3bd218bbe51299f24eeac26ff6168b9a&chksm=8377fd46b40074507b096ab321b51abbee4b951b99e5b3dce1407137e1ee34272808bce62ae2>) <!-- 2649791515:1 --> · 本机已保存公开可见内容。
 - 2026-10-03 [Everspin演示了CXL连接的MRAM内存扩展卡](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791507&idx=1&sn=b4fea2271bd8a57026404aac0519d5a8&chksm=8377fd4eb4007458a11e6274ea692e31881221db96fc90a3f9acce5415020649e9c9686f12e0>) <!-- 2649791507:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-10-02 [AMD发布MEXT安装、测试手册：解释SSD扩展内存的几个要点](<https://mp.weixin.qq.com/s?__biz=MzAwODExNjI3NA==&mid=2649791498&idx=1&sn=f01b523903206a4ead4131a1f5d1aaed&chksm=8377fd57b400744121a854933ca0ccc671129e29267b7e06f3ff750924df8dd9334d2c00abdc>) <!-- 2649791498:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
@@ -790,4 +792,4 @@
 
 ## 采集进度
 
-公开链接 747 条，已保存公开内容 543 条，待下载 204 条。 微信读书已见索引 50 条，已解析正式原文链接 25 条。 历史目录状态为分页中。
+公开链接 749 条，已保存公开内容 543 条，待下载 206 条。 微信读书已见索引 153 条，已解析正式原文链接 75 条。 历史目录状态为分页中。
