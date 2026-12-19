@@ -8,7 +8,7 @@ import argparse
 import fcntl
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import replace
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from html import unescape
 import json
 from pathlib import Path
@@ -31,11 +31,34 @@ UA = "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML,
 request_lock = threading.Lock()
 last_request = 0.0
 output_lock = threading.Lock()
+public_stop = threading.Event()
+pause_lock = threading.Lock()
+access_marker = ARCHIVE / "public-access-stop.json"
+
+
+def restricted(error):
+    return "微信要求验证" in str(error) or "HTTP Error 429" in str(error)
+
+
+def pause_public(error):
+    with pause_lock:
+        if public_stop.is_set():
+            return
+        public_stop.set()
+        # Preserve the actual restriction and wait for the next daily retry.
+        now = datetime.now(timezone.utc)
+        atomic_write(access_marker, json.dumps({
+            "stopped_at": now.isoformat(timespec="seconds"),
+            "retry_after": (now + timedelta(hours=12)).isoformat(timespec="seconds"),
+            "reason": str(error)[:200]
+        }, ensure_ascii=False, indent=2) + "\n")
 
 
 def fetch(url):
     global last_request
     with request_lock:
+        if public_stop.is_set():
+            raise OSError("微信公开访问已暂停")
         time.sleep(max(0, 0.45 - (time.monotonic() - last_request)))
         last_request = time.monotonic()
     # Direct, public requests are sufficient for open article pages and albums.
@@ -225,15 +248,20 @@ def archive_source(source, account, extra_urls=(), limit=None, history_only=Fals
     checked_urls = set(state.setdefault("other_accounts", []))
     attempts = 0
     fresh = 0
-    while True:
+    while not public_stop.is_set():
         pending_albums = [(key, title) for key, title in albums.items() if key not in checked_albums]
         for album_id, title in pending_albums:
+            if public_stop.is_set():
+                break
             checked_albums.add(album_id)
             try:
                 observed = wx.read_album(account, title, album_id, fetch)
             except (OSError, ValueError, RuntimeError) as error:
                 failures["album:" + album_id] = str(error)[:200]
                 print_status(source, "合集异常", title, str(error)[:100])
+                if restricted(error):
+                    pause_public(error)
+                    break
                 continue
             failures.pop("album:" + album_id, None)
             state["albums"][album_id] = {"title": title, "count": len(observed)}
@@ -242,7 +270,7 @@ def archive_source(source, account, extra_urls=(), limit=None, history_only=Fals
                 urls.append(item["url"])
             save_state(directory, state)
             print_status(source, "合集", title, len(observed), "已知", len(articles))
-        if limit is not None and attempts >= limit:
+        if public_stop.is_set() or (limit is not None and attempts >= limit):
             break
         if not urls:
             if not pending_albums:
@@ -288,8 +316,9 @@ def archive_source(source, account, extra_urls=(), limit=None, history_only=Fals
                 albums.update(item["albums"])
             fresh += 1
         save_state(directory, state)
-        if url in failures and ("微信要求验证" in failures[url] or "HTTP Error 429" in failures[url]):
-            print_status(source, "微信访问受限，本轮停止")
+        if url in failures and restricted(failures[url]):
+            pause_public(failures[url])
+            print_status(source, "微信访问受限，本轮公开请求停止")
             break
         if attempts % 10 == 0:
             print_status(source, "已下载", sum(document_path(directory, k).is_file() for k in articles),
@@ -308,12 +337,20 @@ def main():
     parser.add_argument("--history-only", action="store_true", help="仅下载已解析的微信读书原文链接")
     parser.add_argument("--workers", type=int, choices=(1, 2, 3), default=3)
     args = parser.parse_args()
+    if access_marker.exists():
+        pause = json.loads(access_marker.read_text(encoding="utf-8"))
+        if datetime.now(timezone.utc) < datetime.fromisoformat(pause["retry_after"]):
+            print_status("微信公开访问暂缓", pause["reason"], "计划恢复检查时间", pause["retry_after"])
+            return
+        access_marker.unlink()
     sources = args.source or [key for key, account in wx.ACCOUNTS.items() if account.seeds]
     if args.url and len(sources) != 1:
         parser.error("--url 需要指定单个 --source")
     if args.limit is not None and args.limit <= 0:
         parser.error("--limit 必须为正数")
     def run(source):
+        if public_stop.is_set():
+            return
         directory = ARCHIVE / source
         directory.mkdir(parents=True, exist_ok=True)
         with (directory / ".archive.lock").open("a") as lock:

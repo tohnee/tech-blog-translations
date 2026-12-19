@@ -76,6 +76,9 @@ def main():
             public_result = max(public_result, run_python("wechat_archive.py", "--history-only"))
             run_python("build_wechat_indexes.py")
         history_result = history.returncode if history is not None else 1
+        if (OUT / "wechat-originals" / "public-access-stop.json").exists():
+            print("公开正文下载处于访问验证后的暂停期；待下载条目已保留", flush=True)
+            return 2
         return max(public_result, history_result or 0)
 
 

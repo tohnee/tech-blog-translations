@@ -53,9 +53,9 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 本地依赖使用 `python3 -m pip install -r requirements-wechat.txt`。公开合集及文内同账号链接通过 `python3 -u wechat_archive.py` 下载。每篇 Markdown 原文位于 `out/wechat-originals/<来源>/<消息ID>-<篇序>.md`，保留图片原始引用。
 - 微信读书的历史列表需要本人扫码登录。采用 [crawl-wechat-articles](https://github.com/Yyh3/crawl-wechat-articles) 的直连客户端，当前本机安装于 `out/tools/crawl-wechat-articles`，版本 `c324f3f3ed05027ea6d8f9bd025e85cc5fe4c79d`。在该工具的 `skill/crawl-wechat-articles` 目录执行 `npm ci --ignore-scripts --no-audit --no-fund` 后，可使用 `node out/tools/crawl-wechat-articles/skill/crawl-wechat-articles/scripts/weread_cli.mjs login` 生成本人扫码登录二维码。会话仅存于本机私有目录。
 - 历史分页通过 `node wechat_history.mjs` 低频轮转执行，按 reviewId 去重、通过正式原文接口核验账号和消息 ID。进度写入 `out/wechat-history`，通过 `resolved.json` 供本地原文下载器使用。遇登录失效、频控或验证时保留检查点并人工核对。微信读书历史目录分页耗尽只说明可读索引已遍历，未收录、已删除及不可访问文章可能存在缺口。
-- 完整同步用 `python3 -u wechat_sync.py --backfill`。日常同步用 `python3 -u wechat_sync.py`，补查最新列表和下一页历史。进程通过本机文件锁防止重复运行。独立重建公开进度索引用 `python3 -B build_wechat_indexes.py`。
+- 完整同步用 `python3 -u wechat_sync.py --backfill`。日常同步用 `python3 -u wechat_sync.py`，补查最新列表和下一页历史。进程通过本机文件锁防止重复运行。独立重建公开进度索引用 `python3 -B build_wechat_indexes.py`。本机 LaunchAgent `com.tohnee.tech-blog-translations.wechat-sync` 每天 08:30 启动持续补齐，每天 09:00 的 Codex 任务核对进度和异常。
 - 如本机没有新近微信读书快照，仅凭分享链接无法判定公众号是否有新文章。判新脚本会明确报告缺少完整入口、公开合集范围或近期历史快照范围，输出仍遵循四种状态。
-- 普通微信原文页和图文分享页均保存公开可读内容，明确付费内容只保存可公开读取部分。正文缺失、仅元数据、待处理历史记录等均保留各自状态。
+- 普通微信原文页和图文分享页均保存公开可读内容，明确付费内容只保存可公开读取部分。正文缺失、仅元数据、待处理历史记录等均保留各自状态。正文请求遇验证码或 HTTP 429 时暂停公开正文请求，记录 `out/wechat-originals/public-access-stop.json`，至少 12 小时后在正常任务中恢复检查。微信读书已授权的索引分页可继续独立保存检查点。
 
 ### 0a. Claude 博客（claude-blog-articles，86 篇已收）
 

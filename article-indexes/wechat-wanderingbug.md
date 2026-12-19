@@ -14,7 +14,7 @@
 
 - 2026-12-18 [兼顾 HBF 速度与寿命：依据智能体服务的上下文生命周期决定KV Cache存放位置](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487694&idx=1&sn=3ed9dcb97258e9e2a9fade3aeb13977d&chksm=fb690b9ecc1e8288650859a7f55a5ee8fe70d2a99da6e641e0a7927e9154dfc65431921551ae>) <!-- 2247487694:1 --> · 本机已保存公开可见内容。
 - 2026-12-17 [LMCache + Phoenix：SSD 数据直通 GPU 实现百万上下文 TTFT 提速](<https://mp.weixin.qq.com/s/u4_H9pXQynBLsDKF8JR5Ow>) <!-- 2247487687:1 --> · 本机已保存公开可见内容。
-- 2026-12-15 [KVCache系列：LMCache L2 压缩/加密实测](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487678&idx=1&sn=1819e8e67ea9fd2496c24439193877bf&chksm=fb690beecc1e82f85990920af48b8decbc8f7e0336da8b972137bec37d768ee1704a51cdac82>) <!-- 2247487678:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
+- 2026-12-15 [KVCache系列：LMCache L2 压缩/加密实测](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487678&idx=1&sn=1819e8e67ea9fd2496c24439193877bf&chksm=fb690beecc1e82f85990920af48b8decbc8f7e0336da8b972137bec37d768ee1704a51cdac82>) <!-- 2247487678:1 --> · 本机已保存公开可见内容。
 - 2026-12-13 [MiniMax-M4 的 KV Cache为什么从GPU直接放进了SSD](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487670&idx=1&sn=142d0a5c28ced012e8a87ecba01f5291&chksm=fb690be6cc1e82f0a0f906e03911716908919274d3e6a5f827a8a62eefd1ae40efa9b6f594cd>) <!-- 2247487670:1 --> · 本机已保存公开可见内容。
 - 2026-12-12 [vLLM x LMCache交互流程拆解：LOOKUP、RETRIEVE、STORE 三个动作是怎么执行的](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487652&idx=1&sn=d6a123631038c8405c56026bd6d06612&chksm=fb690bf4cc1e82e2edab8520edd674552d60dfc760755552952e3e2aab11866de196af4e07b8>) <!-- 2247487652:1 --> · 本机已保存公开可见内容。
 - 2026-12-08 [一文读懂 LMCache MP 模式下的 GPU-LMCache 数据传输路径](<https://mp.weixin.qq.com/s?__biz=MzU0NTczODMwMw==&mid=2247487643&idx=1&sn=9cca55327f725426bc4cda00d46369a5&chksm=fb690bcbcc1e82dda0cfc5923d748c5774cfa6421fe7d13e407a06e787f77b093b4c51de3bfa>) <!-- 2247487643:1 --> · 本机已保存公开可见内容。
@@ -28,4 +28,4 @@
 
 ## 采集进度
 
-公开链接 13 条，已保存公开内容 12 条，待下载 1 条。 微信读书已见索引 0 条，已解析正式原文链接 0 条。 历史目录状态为待扫描。
+公开链接 13 条，已保存公开内容 13 条，待下载 0 条。 微信读书已见索引 0 条，已解析正式原文链接 0 条。 历史目录状态为待扫描。

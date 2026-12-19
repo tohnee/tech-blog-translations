@@ -2,7 +2,7 @@
 """Rebuild public WeChat link indexes from the local archive checkpoints."""
 import argparse
 import fcntl
-from datetime import date
+from datetime import date, datetime
 import json
 from pathlib import Path
 import re
@@ -58,9 +58,17 @@ def build():
         "历史目录、公有合集和人工分享链接覆盖范围可能不同。微信读书分页耗尽也仅表示当前可读取目录已遍历。"
         "公开可见正文包括图文内容，明确付费的文章只保存可公开读取部分；图片保留原始引用。",
         "",
-        "| 公众号 | 公开链接 | 已保存公开内容 | 待下载 | 微信读书已见索引 | 历史目录状态 |",
-        "|---|---:|---:|---:|---:|---|",
+        "| 公众号 | 公开链接 | 已保存公开内容 | 待下载 | 微信读书已见索引 | 历史原文已解析 | 历史目录状态 |",
+        "|---|---:|---:|---:|---:|---:|---|",
     ]
+    pause = read(LOCAL / "public-access-stop.json", {})
+    if pause:
+        retry = datetime.fromisoformat(pause["retry_after"]).astimezone(wx.SHANGHAI)
+        dashboard[8:8] = [
+            f"公开正文访问暂缓。微信页面要求访问验证。计划恢复检查时间（北京时间）{retry:%Y-%m-%d %H:%M}，"
+            "已授权的微信读书历史目录仍可独立采集。",
+            "",
+        ]
     totals = Counter()
     for source, entry in config.items():
         account = wx.ACCOUNTS[source]
@@ -126,9 +134,9 @@ def build():
         text = "\n".join(lines)
         wx.read_index(account, text, allow_empty=True)
         atomic_write(INDEXES / f"{source}.md", text)
-        dashboard.append(f"| [{account.name}]({source}.md) | {len(articles)} | {archived} | {len(articles)-archived} | {history_count} | {history_status} |")
-        totals.update(links=len(articles), archived=archived, history=history_count)
-    dashboard += [f"| **合计** | **{totals['links']}** | **{totals['archived']}** | **{totals['links']-totals['archived']}** | **{totals['history']}** | |",
+        dashboard.append(f"| [{account.name}]({source}.md) | {len(articles)} | {archived} | {len(articles)-archived} | {history_count} | {len(resolved)} | {history_status} |")
+        totals.update(links=len(articles), archived=archived, history=history_count, resolved=len(resolved))
+    dashboard += [f"| **合计** | **{totals['links']}** | **{totals['archived']}** | **{totals['links']-totals['archived']}** | **{totals['history']}** | **{totals['resolved']}** | |",
                   "", "历史索引数可能含同一原文的多个引用，并且与公开链接数存在交集。", ""]
     atomic_write(INDEXES / "wechat-collection.md", "\n".join(dashboard))
     atomic_write(CONFIG, json.dumps(config, ensure_ascii=False, indent=2) + "\n")

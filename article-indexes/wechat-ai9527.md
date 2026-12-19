@@ -12,6 +12,7 @@
 
 ## 已核实公开原文链接
 
+- 2026-12-19 [一次长对话吃掉半张H100: KVCache开始搬到SSD](<https://mp.weixin.qq.com/s?__biz=MzYzNzE2MDA2Mg==&mid=2247498337&idx=1&sn=e9d2b47946e7633cdd1c036b4ed2232e&chksm=f0f7e570c7806c668a6de579578f42cdca1d9c6beccd6d4cedca1238766120b7df195196ab8f>) <!-- 2247498337:1 --> · 仅合集元数据或已核实原文链接，正文待下载。
 - 2026-12-19 [SGLang上下文并行CP:预填充切查询,解码切KV缓存](<https://mp.weixin.qq.com/s/R6h_zza4zevwVZDWs1sPMQ>) <!-- 2247498222:1 --> · 本机已保存公开可见内容。
 - 2026-12-18 [英伟达NVFP4 MLA:KVCache与注意力统一4bit,DeepSeek每tok每层360字节](<https://mp.weixin.qq.com/s?__biz=MzYzNzE2MDA2Mg==&mid=2247498230&idx=1&sn=4cbcbd345fd8d10ccdc406d867d2c59b&chksm=f0f7e6e7c7806ff1cb61db5c2dd5ac02c592ad02f7939ee2e6c774359d2b9d63b3dc2a6618dc>) <!-- 2247498230:1 --> · 本机已保存公开可见内容。
 - 2026-12-18 [TorchTitan局部编译:只编译非GEMM小算子,8卡H100训练吞吐涨23.9%](<https://mp.weixin.qq.com/s?__biz=MzYzNzE2MDA2Mg==&mid=2247498152&idx=1&sn=98f48875ec93e9b173bd01d97ff2898d&chksm=f0f7e6b9c7806faf2f86721830ed3ec56318dd45578c0b5fa2767a9e2c536f07aad1686d0b53>) <!-- 2247498152:1 --> · 本机已保存公开可见内容。
@@ -523,4 +524,4 @@
 
 ## 采集进度
 
-公开链接 508 条，已保存公开内容 506 条，待下载 2 条。 微信读书已见索引 0 条，已解析正式原文链接 0 条。 历史目录状态为待扫描。
+公开链接 509 条，已保存公开内容 506 条，待下载 3 条。 微信读书已见索引 50 条，已解析正式原文链接 25 条。 历史目录状态为分页中。
