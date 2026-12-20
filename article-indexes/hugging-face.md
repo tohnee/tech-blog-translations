@@ -1,17 +1,21 @@
 # Hugging Face 官方博客文章索引与中文摘要
 
-核对日期 2026-12-19。官方博客发布清单及 Hugging Face 官方组织发布的博客文章。共 816 条。
+核对日期 2026-12-20。官方博客发布清单及 Hugging Face 官方组织发布的博客文章。共 820 条。
 
 [官网博客](https://huggingface.co/blog) · [官方发布清单](https://github.com/huggingface/blog/blob/68700f343e8ee995f65cca585728cff6187f4f5e/_blog.yml) · [官方中文发布清单](https://github.com/huggingface/blog/blob/68700f343e8ee995f65cca585728cff6187f4f5e/zh/_blog.yml) · [官方组织](https://huggingface.co/huggingface) · [使用条款](https://huggingface.co/terms-of-service)
 
-点击标题阅读原文。585 篇附中文摘要。另有 231 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。589 篇附中文摘要。另有 231 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要或中文版 |
 |---|---|---|
 | 2026-12-18 | [The finest Qwen4 harness adapters: a single LoRA adapter for efficient agentic coding at every reasoning level](<https://huggingface.co/blog/qwen4-harness-adapters>) | 为 Qwen4-35B-A3B 的编程智能体适配单个 LoRA，兼顾不同推理预算。SWE-bench Pro Hard 上适配器与原模型在 high 档均达到 69.3% 的三次平均求解率；适配器 high 档每个已解任务的输出 token 比原模型 low 档少 21%。 |
 | 2026-12-17 | [SmolSwarm: learning to collaborate through self-distillation](<https://huggingface.co/blog/smolswarm>) | 研究从 Qwen3.5-9B 的有效团队协作轨迹自蒸馏，在共享消息板上训练多智能体协作。AoPS Bench 上四个训练后智能体以 75,600 个平均输出 token 达到 76.0% 正确率，略高于十六个基础模型智能体且用量显著更低。 |
+| 2026-12-17 | [Mapping the AI Evaluation Ecosystem: Expertise, Access and Openness](<https://huggingface.co/blog/mapping-evaluation-ecosystem>) | 研究梳理第三方 AI 评估机构获得前沿模型的渠道、覆盖的风险和专业领域，以及地域和机构类型的分布。作者推出包含 72 个组织的可交互名录，讨论开放评估工具与公开披露如何扩大独立评估的参与范围。 |
 | 2026-12-16 | [tokenizers v1.0.0: Faster. Correct. Everywhere.](<https://huggingface.co/blog/tokenizers-v1-release>) | Tokenizers 1.0 改进了编码与训练性能，并提供 Python、Rust 和 JavaScript 接口。官方特定测试相对 0.23 最高提速 50 倍，99.99% 的编码结果保持原有 token ID，实际迁移仍应核对边界差异。 |
+| 2026-12-16 | [Hugging Face Memo Series](<https://huggingface.co/blog/huggingface/hugging-face-memo-series-security>) | Hugging Face 启动面向政策讨论的备忘录系列，首篇讨论开放权重与闭源模型在网络安全中的收益和风险。作者认为易用性、性能和获取方式都影响风险，主张扩大防御工具可及性，同时支持独立审查、风险监测和事件响应。 |
 | 2026-12-15 | [Introducing Diffusers.js: local image, video and music generation in your browser](<https://huggingface.co/blog/diffusersjs>) | Diffusers.js 使用自定义 WebGPU 内核在浏览器本地运行扩散模型，覆盖图像、短视频和音乐生成。兼容既有模型权重与 Diffusers 风格接口，减少独立服务部署和专门的权重转换。 |
+| 2026-12-15 | [Phonon gets smaller: open-sourcing three Text-to-Speech models from 12 MB to 22 MB](<https://huggingface.co/blog/phonon-small>) | Gradium 将 Phonon 英语端侧语音合成模型缩减到约 12–22 MB，推出 450 万、680 万和 1300 万参数三个版本。后两者支持定制音色，最大的版本在团队的难句测试中词错误率为 1.83%，低于此前 3100 万参数模型的 2.08%。 |
+| 2026-12-14 | [Forecasting weather with 🤗 Transformers](<https://huggingface.co/blog/huggingface/forecasting-weather-with-transformers>) | Transformers 首次接入 Google DeepMind 的 WeatherNext 2 气象集合预报模型，支持 0.25° 全球网格上的单次或多成员预报。文章演示基于转换后的 PyTorch 权重运行预测、模拟飓风，以及使用 PEFT 和 LoRA 在自有数据上微调。 |
 | 2026-12-13 | [Is your GPU hungry? Finding idle time in Transformers using noiseless VMs](<https://huggingface.co/blog/huggingface/is-your-gpu-hungry-finding-idle-time-in-transforme>) | 团队用低噪声虚拟机和性能分析工具追踪 Gemma-3-1B 的生成过程，发现停止条件检查让 GPU 有 29% 的时间处于空闲状态。推迟检查后，端到端延迟下降了 15.2%。 |
 | 2026-12-11 | [Swarms, Solos, Messageboards, and Artifactory: When does it help to let a swarm talk?](<https://huggingface.co/blog/training-swarms-part-2>) | 在 HiddenBench 上，四个智能体通过留言板只交换事实，在相同生成预算下胜过独立作答再投票。即使所有智能体拿到相同线索，共享信息也能让它们重新注意到先前忽略的事实。 |
 | 2026-12-11 | [Petabyte-scale streaming copy from Amazon S3 to Hugging Face Buckets](<https://huggingface.co/blog/hf-s3ream>) | hf-s3ream 将大规模数据迁移拆给多个 HF Jobs 任务，让数据从 Amazon S3 直接传到 Hugging Face 存储桶。用户可从终端或网页启动任务、查看进度和费用，关闭页面后传输仍会继续。 |

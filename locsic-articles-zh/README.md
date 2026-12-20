@@ -4,12 +4,18 @@ locsic.com /zh/thinking/ 官方中文版直收录（zh_source: official，无机
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **202** 份 · 中文 **202** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
+> 原文归档 **208** 份 · 中文 **208** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-19 | Anthropic 发布新编程语言 Rattle：让机器检查代替人读证明 | [中文](posts/anthropic-rattle-formal-verification.md) · [原文归档](../locsic-articles/posts/anthropic-rattle-formal-verification.md) · [出处](<https://locsic.com/thinking/anthropic-rattle-formal-verification/>) | 官方中文 |
+| 2026-12-19 | IEDM 2026：AI 芯片的下一步，不只在晶体管里 | [中文](posts/iedm-2026-scaling-shifts.md) · [原文归档](../locsic-articles/posts/iedm-2026-scaling-shifts.md) · [出处](<https://locsic.com/thinking/iedm-2026-scaling-shifts/>) | 官方中文 |
+| 2026-12-14 | CXL 分层内存为什么会来回迁移：一篇论文让系统在迁移前先算成本和收益 | [中文](posts/cxl-tiered-memory-noah.md) · [原文归档](../locsic-articles/posts/cxl-tiered-memory-noah.md) · [出处](<https://locsic.com/thinking/cxl-tiered-memory-noah/>) | 官方中文 |
+| 2026-12-14 | 智能体成为 AI 最大的用户：OpenRouter 年度报告里的三个变化 | [中文](posts/openrouter-agents-tokens-2026.md) · [原文归档](../locsic-articles/posts/openrouter-agents-tokens-2026.md) · [出处](<https://locsic.com/thinking/openrouter-agents-tokens-2026/>) | 官方中文 |
+| 2026-12-13 | 1.6T 以太网标准通过：从芯片到最终客户，产业链各自走到了哪一步 | [中文](posts/802-3dj-1-6t-ethernet.md) · [原文归档](../locsic-articles/posts/802-3dj-1-6t-ethernet.md) · [出处](<https://locsic.com/thinking/802-3dj-1-6t-ethernet/>) | 官方中文 |
+| 2026-12-12 | 把长上下文 KV 放进 SSD：预测能省下多少等待？ | [中文](posts/ssd-kv-cache-prefetch.md) · [原文归档](../locsic-articles/posts/ssd-kv-cache-prefetch.md) · [出处](<https://locsic.com/thinking/ssd-kv-cache-prefetch/>) | 官方中文 |
 | 2026-12-09 | DeepSeek 开源昇腾推理代码：生产级实现做到了哪一步 | [中文](posts/deepinfer-ascend-production-readiness.md) · [原文归档](../locsic-articles/posts/deepinfer-ascend-production-readiness.md) · [出处](<https://locsic.com/thinking/deepinfer-ascend-production-readiness/>) | 官方中文 |
 | 2026-12-09 | SSD 承载长上下文：MiniMax MFlashKV 的模型与存储协同设计 | [中文](posts/minimax-mflashkv-ssd-kv-cache.md) · [原文归档](../locsic-articles/posts/minimax-mflashkv-ssd-kv-cache.md) · [出处](<https://locsic.com/thinking/minimax-mflashkv-ssd-kv-cache/>) | 官方中文 |
 | 2026-12-07 | AI集群利用率新度量：拆解英伟达的 TFU 指标 | [中文](posts/nvidia-tfu-tensor-flop-utilization.md) · [原文归档](../locsic-articles/posts/nvidia-tfu-tensor-flop-utilization.md) · [出处](<https://locsic.com/thinking/nvidia-tfu-tensor-flop-utilization/>) | 官方中文 |

@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **35** 个来源，原文归档 **8468** 份，其中中文原文 **5119** 份。中文对应文件 **3303** 份，待译 **46** 份。
+收录 **35** 个来源，原文归档 **8474** 份，其中中文原文 **5119** 份。中文对应文件 **3309** 份，待译 **46** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -43,7 +43,7 @@
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [15](haoailab-articles) | [14](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [1](aiecs-articles) | [1](aiecs-articles-zh) | 0 | [目录](aiecs-articles-zh/README.md) |
-| Locsic 观点（AI infra 双语博客） | locsic.com | [202](locsic-articles) | [202](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
+| Locsic 观点（AI infra 双语博客） | locsic.com | [208](locsic-articles) | [208](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
 | Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [21](cs329z-articles) | [4](cs329z-articles-zh) | 17 | [目录](cs329z-articles-zh/README.md) |
 
 <!-- END GENERATED INDEX -->
@@ -51,8 +51,8 @@
 ## 官方文章链接与中文摘要
 
 - [OpenRouter](article-indexes/openrouter.md) · 219 篇摘要，2 篇已有中文版
-- [Hugging Face 官方博客](article-indexes/hugging-face.md) · 585 篇摘要，231 篇已有中文版
-- [Artificial Analysis](article-indexes/artificial-analysis.md) · 161 篇摘要
+- [Hugging Face 官方博客](article-indexes/hugging-face.md) · 589 篇摘要，231 篇已有中文版
+- [Artificial Analysis](article-indexes/artificial-analysis.md) · 168 篇摘要
 
 ## 微信公众号与中文导读
 

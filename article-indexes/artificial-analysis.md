@@ -1,16 +1,23 @@
 # Artificial Analysis 文章索引与中文摘要
 
-核对日期 2026-12-19。官方文章列表。共 161 条。
+核对日期 2026-12-20。官方文章列表。共 168 条。
 
 [官方文章目录](https://artificialanalysis.ai/articles) · [Sitemap](https://artificialanalysis.ai/sitemap.xml) · [使用条款](https://artificialanalysis.ai/terms-of-use)
 
-点击标题阅读原文。161 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。168 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要 |
 |---|---|---|
 | 2026-12-18 | [Announcing Artificial Analysis Intelligence Index v5.1](<https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>) | 新版智能指数包含九项测评，新增 FrontierPhysics 并调整 AutomationBench-AA 与 GDP.pdf。模型平均分较旧版下降约 3 分，Claude Fable 5.2 和 GPT-6.3 Astra 在新版发布时分别取得 62 和 61 分，跨版本比较需对齐口径。 |
+| 2026-12-18 | [Meta's Muse Glimmer 1.5 scores 31 on the Artificial Analysis Intelligence Index v5.1, the highest of any open weights model under 40B parameters and ahead of some models more than 30 times its size](<https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5>) | Meta 的 Muse Glimmer 1.5 是 Apache 2.0 许可的 300 亿参数开放权重模型。在智能指数 v5.1 得到 31 分，领先当时 400 亿参数以下开放权重模型。相对前代提升主要来自编程智能体任务，知识能力仍是短板。 |
+| 2026-12-18 | [TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks](<https://artificialanalysis.ai/articles/tinkerbench-aa>) | TinkerBench 测试智能体能否选择并微调现有小模型，改善专用任务的推理成本与效果之间的权衡。Artificial Analysis 与 Thinking Machines 合作评测十个公开和十个私有任务，首轮 GPT-6.3 Astra 以 30.5 的 Pareto Lift Score 领先。 |
+| 2026-12-18 | [Google's new Gemini Helium matches Claude Opus 5.5 on the Intelligence Index at about a third of its Cost per Task](<https://artificialanalysis.ai/articles/gemini-helium>) | Gemini Helium 在超高推理强度的智能指数 v5.1 得到 55 分，与最高强度的 Claude Opus 5.5 持平，平均任务成本分别为 3.80 和 11.99 美元。默认高强度也达到前代最高强度的 50 分，且成本更低。 |
 | 2026-12-17 | [Introducing the Optima CLI: build and run evals from your terminal or coding agent](<https://artificialanalysis.ai/articles/optima-cli>) | Optima CLI 将建立评测、运行任务和查看结果接入终端与编程智能体。支持从本地文件、执行轨迹构造评测并经用户确认后上传，结果可导出模型回答、评分理由和每任务成本供复现。 |
+| 2026-12-17 | [Mistral 5 Flash scores 40 on the Intelligence Index, the leading open weights model developed outside China](<https://artificialanalysis.ai/articles/mistral-5-flash-and-nano>) | Mistral 5 Flash 和 Nano 预览版分别有 4220 亿和 950 亿总参数、240 亿和 70 亿激活参数。在智能指数上最高推理档分别取得 40 和 36 分，发布时均进入开放权重模型前五。 |
+| 2026-12-17 | [Perplexity CLI ties GitHub Copilot Fusion to lead the Artificial Analysis Coding Agent Index at 60, by pairing Gemini 4 Carbon with a Claude Opus 5.5 "critic"](<https://artificialanalysis.ai/articles/perplexity-cli-ties-github-copilot-fusion-to-lead-the-coding-agent-index>) | Perplexity CLI 默认让 Gemini 4 Carbon 编写代码，再由 Claude Opus 5.5 进行审核，在编程智能体指数取得 60 分，与 GitHub Copilot Fusion 并列。相对 Gemini 4 Carbon 单独使用 Antigravity CLI 提高 5 分，平均任务成本为 10.92 美元。 |
+| 2026-12-17 | [Salesforce has debuted at #1 on the Artificial Analysis Decision Index v2.1, with Koa Decisions (Preview) scoring 81](<https://artificialanalysis.ai/articles/salesforce-koa-decisions-preview>) | Salesforce 首次推出 Koa Decisions 决策模型预览版，在决策指数 v2.1 上获得 81 分，发布时排名第一。它在 AA-Paperclip 和 EvalSafe-O*NET-AA 两项评测中分别取得 87 和 94 分。 |
 | 2026-12-15 | [NVIDIA's Nemotron 3.5 Decision scores 66 on the Artificial Analysis Decision Index, tying for #1 among open weights decision models under 10B parameters](<https://artificialanalysis.ai/articles/nvidia-nemotron-3-5-decision>) | Nemotron 3.5 Decision 为 8B 开放权重模型，在 Decision Index 获 66 分，与 Elephant 9B 并列该次测试中 10B 以下开放权重模型领先。预发布 DeepInfra NVFP4 端点测得每任务平均耗时 98 毫秒，需结合其部署条件解读。 |
+| 2026-12-14 | [Agents get most of a banker's model right, but rarely everything that matters](<https://artificialanalysis.ai/articles/atlas-finance-aa>) | ATLAS-Finance-AA 要求智能体从模拟银行业务系统收集资料并构建 Excel 投行模型。在发布时的 17 个模型中，最优模型平均获得 73.6% 的评分权重，但同时满足所有关键检查且无扣分的尝试仅占 29.3%，表明金融分析错误仍影响可交付性。 |
 | 2026-12-11 | [OpenAI's GPT-6.3 Astra is 1 point behind Claude Fable 5.2 at ~4x lower Cost per Task](<https://artificialanalysis.ai/articles/gpt-6-3-astra-new-number-two-intelligence>) | 在最高推理强度下，GPT-6.3 Astra 的智能指数为 64 分，比 Claude Fable 5.2 低 1 分。两者完成同一套评测任务的平均成本分别为 6.13 和 26.54 美元。 |
 | 2026-12-11 | [Evaluating a Beam 2.0 Pre-RL Checkpoint](<https://artificialanalysis.ai/articles/beam-2-0-pre-rl-checkpoint>) | Reflection 的 Beam 2.0 在强化学习前的检查点已取得 31 分的智能指数，比 Beam 1.0 高 13 分。编程任务进步尤其明显，Terminal-Bench 4.1 得分从 3% 升到 36%。 |
 | 2026-12-10 | [The Artificial Analysis Diarization Index: ranking Speech to Text APIs on who said each word](<https://artificialanalysis.ai/articles/artificial-analysis-diarization-index>) | 说话人区分榜按被分给错误说话人或未分配给任何人的词所占比例排名。在两至八人的对话测试中，NVIDIA Nemotron 3.5 Transcribe 的错误率最低，为 3.6%。 |
