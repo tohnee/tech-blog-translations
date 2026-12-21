@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **35** 个来源，原文归档 **8474** 份，其中中文原文 **5119** 份。中文对应文件 **3309** 份，待译 **46** 份。
+收录 **35** 个来源，原文归档 **8475** 份，其中中文原文 **5119** 份。中文对应文件 **3310** 份，待译 **46** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -43,7 +43,7 @@
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [15](haoailab-articles) | [14](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [1](aiecs-articles) | [1](aiecs-articles-zh) | 0 | [目录](aiecs-articles-zh/README.md) |
-| Locsic 观点（AI infra 双语博客） | locsic.com | [208](locsic-articles) | [208](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
+| Locsic 观点（AI infra 双语博客） | locsic.com | [209](locsic-articles) | [209](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
 | Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [21](cs329z-articles) | [4](cs329z-articles-zh) | 17 | [目录](cs329z-articles-zh/README.md) |
 
 <!-- END GENERATED INDEX -->

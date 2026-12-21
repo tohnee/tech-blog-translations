@@ -4,12 +4,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **208** 份 · 中文 **208** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
+> 原文归档 **209** 份 · 中文 **209** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-20 | Micron's Gross Margin Stalls at 87%, and the Market Worries About 2028 | [中文](../locsic-articles-zh/posts/micron-fy27q1-earnings-memory-cycle.md) · [原文归档](posts/micron-fy27q1-earnings-memory-cycle.md) · [出处](<https://locsic.com/thinking/micron-fy27q1-earnings-memory-cycle/>) | 官方中文 |
 | 2026-12-19 | Anthropic Releases Rattle, a New Programming Language: Machine-Checked Proofs No One Needs to Read | [中文](../locsic-articles-zh/posts/anthropic-rattle-formal-verification.md) · [原文归档](posts/anthropic-rattle-formal-verification.md) · [出处](<https://locsic.com/thinking/anthropic-rattle-formal-verification/>) | 官方中文 |
 | 2026-12-19 | IEDM 2026: The Next Step for AI Chips Lies Not Only in the Transistor | [中文](../locsic-articles-zh/posts/iedm-2026-scaling-shifts.md) · [原文归档](posts/iedm-2026-scaling-shifts.md) · [出处](<https://locsic.com/thinking/iedm-2026-scaling-shifts/>) | 官方中文 |
 | 2026-12-14 | Why CXL Tiered Memory Thrashes: A Paper Makes the System Weigh Cost and Benefit Before Migrating a Page | [中文](../locsic-articles-zh/posts/cxl-tiered-memory-noah.md) · [原文归档](posts/cxl-tiered-memory-noah.md) · [出处](<https://locsic.com/thinking/cxl-tiered-memory-noah/>) | 官方中文 |
