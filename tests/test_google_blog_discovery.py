@@ -1,7 +1,14 @@
 from datetime import date
 import unittest
 
-from google_blog_discovery import GoogleSitemapError, parse_article_date, parse_sitemap, recent_articles
+from google_blog_discovery import (
+    GoogleSitemapError,
+    XmlEntityError,
+    parse_article_date,
+    parse_sitemap,
+    recent_articles,
+    xml_root,
+)
 
 
 def sitemap(*rows):
@@ -78,6 +85,19 @@ class GoogleSitemapTests(unittest.TestCase):
             {"same-post": "https://blog.google/innovation-and-ai/products/gemini-app/same-post/"},
             recent_articles(rows, "gemini", since=date(2026, 12, 1)),
         )
+
+    def test_entity_expansion_and_oversized_documents_are_refused(self):
+        attack = (
+            '<!DOCTYPE urlset [<!ENTITY a "aaaaaaaaaa">'
+            '<!ENTITY b "&a;&a;&a;&a;&a;&a;&a;&a;&a;&a;">]><urlset>&b;</urlset>'
+        )
+        with self.assertRaisesRegex(GoogleSitemapError, "实体"):
+            parse_sitemap(attack)
+        with self.assertRaisesRegex(XmlEntityError, "大小"):
+            xml_root(sitemap(("/x/", "2026-12-05")), max_chars=8)
+        # Predefined entities need no DTD and keep working.
+        rows = parse_sitemap(sitemap(("/innovation-and-ai/products/gemini-app/a&amp;b/", "2026-12-05")))
+        self.assertEqual("https://blog.google/innovation-and-ai/products/gemini-app/a&b/", rows[0][0])
 
 
 class GoogleArticleDateTests(unittest.TestCase):

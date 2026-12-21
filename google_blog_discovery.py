@@ -23,6 +23,24 @@ class GoogleSitemapError(ValueError):
     """Google Blog does not provide usable discovery data."""
 
 
+class XmlEntityError(ValueError):
+    """The document is too large or declares a DTD or entities (entity-expansion risk)."""
+
+
+def xml_root(body: str, max_chars: int = 64 * 1024 * 1024) -> ElementTree.Element:
+    """Parse remote XML (feeds, sitemaps) after bounding its size and refusing any DTD.
+
+    The standard parser expands internal entities without limit; feeds carry no DTD.
+    sitemaps.org caps one sitemap file at 50 MB, so 64 MiB covers anything legitimate.
+    """
+    if len(body) > max_chars:
+        raise XmlEntityError("XML 超过大小上限，已拒绝解析")
+    upper = body.upper()
+    if "<!DOCTYPE" in upper or "<!ENTITY" in upper:
+        raise XmlEntityError("XML 含 DTD 或实体声明，已拒绝解析")
+    return ElementTree.fromstring(body)
+
+
 def publication_date(value: object) -> date | None:
     if isinstance(value, str):
         try:
@@ -84,9 +102,11 @@ def parse_article_date(body: str) -> date | None:
 
 def parse_sitemap(body: str) -> list[tuple[str, date]]:
     try:
-        root = ElementTree.fromstring(body)
+        root = xml_root(body)
     except ElementTree.ParseError as error:
         raise GoogleSitemapError(f"Sitemap XML 无法解析 ({error})") from error
+    except XmlEntityError as error:
+        raise GoogleSitemapError(str(error)) from error
     if root.tag.rsplit("}", 1)[-1] != "urlset":
         raise GoogleSitemapError("预期英文文章 Sitemap 的 urlset")
 

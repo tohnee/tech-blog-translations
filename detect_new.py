@@ -22,9 +22,11 @@ from developer_blog_discovery import DEVELOPER_BLOG_URL, parse_developer_blog
 from google_blog_discovery import (
     GOOGLE_SITEMAP_URL,
     GoogleSitemapError,
+    XmlEntityError,
     parse_article_date,
     parse_sitemap,
     recent_articles,
+    xml_root,
 )
 
 ROOT = Path(__file__).resolve().parent
@@ -158,9 +160,11 @@ def html_listing(url, pattern, **fetch_options):
 def xml_document(url, **fetch_options):
     body = fetch(url, **fetch_options)
     try:
-        root = ElementTree.fromstring(body)
+        root = xml_root(body)
     except ElementTree.ParseError as error:
         raise StructureError(f"{url}: XML 无法解析 ({error})") from error
+    except XmlEntityError as error:
+        raise StructureError(f"{url}: {error}") from error
 
     kind = root.tag.rsplit("}", 1)[-1] if isinstance(root.tag, str) else ""
     return root, kind
@@ -705,9 +709,11 @@ def indexed_catalog(records, index_file):
 
 def supplementary_sitemap(url, pattern):
     try:
-        root = ElementTree.fromstring(supplementary_fetch(url))
+        root = xml_root(supplementary_fetch(url))
     except ElementTree.ParseError as error:
         raise StructureError(f"{url}: sitemap 结构异常") from error
+    except XmlEntityError as error:
+        raise StructureError(f"{url}: {error}") from error
     if root.tag.rsplit("}", 1)[-1] != "urlset":
         raise StructureError(f"{url}: 预期 urlset")
     urls = [node.text for node in root.findall("./{*}url/{*}loc") if node.text]
