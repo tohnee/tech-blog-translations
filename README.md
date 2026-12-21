@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **35** 个来源，原文归档 **8475** 份，其中中文原文 **5119** 份。中文对应文件 **3310** 份，待译 **46** 份。
+收录 **36** 个来源，原文归档 **8493** 份，其中中文原文 **5119** 份。中文对应文件 **3334** 份，待译 **40** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -10,12 +10,12 @@
 
 | 来源 | 原文站点 | 原文归档 | 中文 | 待译 | 目录 |
 |---|---|---:|---:|---:|---|
-| OpenAI | openai.com/blog | [117](openai-articles) | [113](openai-articles-zh) | 4 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
-| Google DeepMind | deepmind.google/blog | [352](deepmind-articles) | [352](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
+| OpenAI | openai.com/blog | [123](openai-articles) | [119](openai-articles-zh) | 4 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
+| Google DeepMind | deepmind.google/blog | [355](deepmind-articles) | [355](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Gemini | blog.google（gemini 栏目） | [131](gemini-articles) | [130](gemini-articles-zh) | 1 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Google Blog | blog.google/innovation-and-ai | [252](google-blog-articles) | [251](google-blog-articles-zh) | 1 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
-| vLLM | blog.vllm.ai | [137](vllm-articles) | [135](vllm-articles-zh) | 2 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
-| SGLang / LMSYS | lmsys.org/blog | [130](sglang-articles) | [118](sglang-articles-zh) | 12 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
+| vLLM | blog.vllm.ai | [138](vllm-articles) | [136](vllm-articles-zh) | 2 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
+| SGLang / LMSYS | lmsys.org/blog | [130](sglang-articles) | [123](sglang-articles-zh) | 7 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
 | Claude Code / Anthropic | anthropic.com（工程博客） | [38](claudecode-articles) | [38](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
 | Claude 博客 | claude.com/blog | [298](claude-blog-articles) | [296](claude-blog-articles-zh) | 2 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [14](openai-dev-articles) | [14](openai-dev-articles-zh) | 0 | [目录](openai-dev-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
@@ -43,8 +43,9 @@
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [15](haoailab-articles) | [14](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [1](aiecs-articles) | [1](aiecs-articles-zh) | 0 | [目录](aiecs-articles-zh/README.md) |
-| Locsic 观点（AI infra 双语博客） | locsic.com | [209](locsic-articles) | [209](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
-| Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [21](cs329z-articles) | [4](cs329z-articles-zh) | 17 | [目录](cs329z-articles-zh/README.md) |
+| Locsic 观点（AI infra 双语博客） | locsic.com | [210](locsic-articles) | [210](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
+| Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [22](cs329z-articles) | [6](cs329z-articles-zh) | 16 | [目录](cs329z-articles-zh/README.md) |
+| 智能体研究与评测资料 | anthropic.com / bair.berkeley.edu / metr.org / HAL / HarnessAudit | [6](agent-research-articles) | [6](agent-research-articles-zh) | 0 | [目录](agent-research-articles-zh/README.md) |
 
 <!-- END GENERATED INDEX -->
 

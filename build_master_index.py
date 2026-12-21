@@ -208,6 +208,11 @@ PROJECTS = [
         "en": "cs329z-articles", "zh": "cs329z-articles-zh",
         "guide": None, "readme": "cs329z-articles-zh/README.md",
     },
+    {
+        "name": "智能体研究与评测资料", "site": "anthropic.com / bair.berkeley.edu / metr.org / HAL / HarnessAudit",
+        "en": "agent-research-articles", "zh": "agent-research-articles-zh",
+        "guide": None, "readme": "agent-research-articles-zh/README.md",
+    },
 ]
 
 

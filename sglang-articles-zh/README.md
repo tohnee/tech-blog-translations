@@ -8,26 +8,26 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **130** 份 · 中文 **118** 份 · 待译 **12** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
+> 原文归档 **130** 份 · 中文 **123** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-12-04 | SGLang v1.0 正式发布 | [中文](2026-12-04-sglang-v1.md) · [原文归档](../sglang-articles/2026-12-04-sglang-v1.md) · [出处](<https://lmsys.org/blog/2026-12-04-sglang-v1/>) | 译文 |
-| 2026-12-02 | Paged Experts: Serving MoE Models Larger Than Your GPU in SGLang | [原文归档](../sglang-articles/2026-12-02-paged-experts.md) | 待译 |
+| 2026-12-02 | Paged Experts：在 SGLang 中服务超出 GPU 显存容量的 MoE 模型 | [中文](2026-12-02-paged-experts.md) · [原文归档](../sglang-articles/2026-12-02-paged-experts.md) · [出处](<https://lmsys.org/blog/2026-12-02-paged-experts/>) | 译文 |
 | 2026-12-01 | SGLang 与 Miles 为 Amazon Ergo 提供 Day-0 支持 | [中文](2026-12-01-amazon-ergo.md) · [原文归档](../sglang-articles/2026-12-01-amazon-ergo.md) · [出处](<https://lmsys.org/blog/2026-12-01-amazon-ergo/>) | 译文 |
-| 2026-11-30 | Safety monitoring in SGLang: Reflection's AI safety tools add activation monitors and per-token content classification | [原文归档](../sglang-articles/2026-11-30-project-iris.md) | 待译 |
+| 2026-11-30 | SGLang 中的安全监控：Reflection 的 AI 安全工具带来激活监控器与逐 token 内容分类 | [中文](2026-11-30-project-iris.md) · [原文归档](../sglang-articles/2026-11-30-project-iris.md) · [出处](<https://lmsys.org/blog/2026-11-30-project-iris/>) | 译文 |
 | 2026-11-27 | SGLang 把 Intel Xeon CPU 与 Intel GPU 作为一等平台：执行路径与低精度推理 | [中文](2026-11-27-sglang-intel.md) · [原文归档](../sglang-articles/2026-11-27-sglang-intel.md) · [出处](<https://lmsys.org/blog/2026-11-27-sglang-intel/>) | 译文 |
 | 2026-11-23 | 逼近解码极限：ERNIE 5.5 Flash 在 SGLang 上达到 1074 tokens/s | [中文](2026-11-23-ernie55-flash-low-latency.md) · [原文归档](../sglang-articles/2026-11-23-ernie55-flash-low-latency.md) · [出处](<https://lmsys.org/blog/2026-11-23-ernie55-flash-low-latency/>) | 译文 |
 | 2026-11-23 | 真在线策略 RL：用 SGLang 与 Miles 实现位级精确的推演与训练 | [中文](2026-11-23-miles-true-on-policy.md) · [原文归档](../sglang-articles/2026-11-23-miles-true-on-policy.md) · [出处](<https://lmsys.org/blog/2026-11-23-miles-true-on-policy/>) | 译文 |
 | 2026-11-19 | 在 H20-3e 上优化 DeepSeek-V4.1-Flash 的 PD 与共置推理服务 | [中文](2026-11-19-deepseek-v41-h20.md) · [原文归档](../sglang-articles/2026-11-19-deepseek-v41-h20.md) · [出处](<https://lmsys.org/blog/2026-11-19-deepseek-v41-h20/>) | 译文 |
-| 2026-11-18 | Humming in SGLang: Flexible Low-Bit Kernels for Efficient MoE Serving | [原文归档](../sglang-articles/2026-11-18-humming-sglang.md) | 待译 |
-| 2026-11-17 | SGLang Summit 2026 Recap: Building Open AI Infrastructure Together | [原文归档](../sglang-articles/2026-11-17-sglang-summit-recap.md) | 待译 |
+| 2026-11-18 | SGLang 中的 Humming：面向高效 MoE 推理服务的灵活低比特算子 | [中文](2026-11-18-humming-sglang.md) · [原文归档](../sglang-articles/2026-11-18-humming-sglang.md) · [出处](<https://lmsys.org/blog/2026-11-18-humming-sglang/>) | 译文 |
+| 2026-11-17 | SGLang Summit 2026 回顾：共建开放 AI 基础设施 | [中文](2026-11-17-sglang-summit-recap.md) · [原文归档](../sglang-articles/2026-11-17-sglang-summit-recap.md) · [出处](<https://lmsys.org/blog/2026-11-17-sglang-summit-recap/>) | 译文 |
 | 2026-11-13 | RadixArk Miles 在 NVIDIA Vera CPU 上跑智能体化 RL 训练：更快的沙箱，更快的训练 | [中文](2026-11-13-miles-vera-sandboxes.md) · [原文归档](../sglang-articles/2026-11-13-miles-vera-sandboxes.md) · [出处](<https://lmsys.org/blog/2026-11-13-miles-vera-sandboxes/>) | 译文 |
 | 2026-11-13 | SGLang 与 NVIDIA NIM：共同推进企业级推理 | [中文](2026-11-13-sglang-nvidia-nim.md) · [原文归档](../sglang-articles/2026-11-13-sglang-nvidia-nim.md) · [出处](<https://lmsys.org/blog/2026-11-13-sglang-nvidia-nim/>) | 译文 |
 | 2026-11-12 | LMSYS Org 携手 NVIDIA、AMD、Intel、Google、Meta、Thinking Machines Lab、Cloudflare、Modal 与 RadixArk 发起 SGLang 联盟，推动开源 AI 推理发展 | [中文](2026-11-12-sglang-consortium.md) · [原文归档](../sglang-articles/2026-11-12-sglang-consortium.md) · [出处](<https://lmsys.org/blog/2026-11-12-sglang-consortium/>) | 译文 |
-| 2026-11-11 | Muse Spark Open Ultrafast: Pushing beyond 1,000 Tokens per second | [原文归档](../sglang-articles/2026-11-05-muse-spark-open-ultrafast.md) | 待译 |
+| 2026-11-11 | Muse Spark Open Ultrafast：突破每秒 1,000 token | [中文](2026-11-05-muse-spark-open-ultrafast.md) · [原文归档](../sglang-articles/2026-11-05-muse-spark-open-ultrafast.md) · [出处](<https://lmsys.org/blog/2026-11-05-muse-spark-open-ultrafast/>) | 译文 |
 | 2026-11-11 | SGLang 中的统一内存：覆盖每个 token 全生命周期的单一竞技场 | [中文](2026-11-11-unified-memory.md) · [原文归档](../sglang-articles/2026-11-11-unified-memory.md) · [出处](<https://lmsys.org/blog/2026-11-11-unified-memory/>) | 译文 |
 | 2026-11-10 | Optimizing DeepSeek-V4.1 on H200 with SGLang PD Disaggregation | [原文归档](../sglang-articles/2026-11-05-deepseek-v41-h200-pd-optimization.md) | 待译 |
 | 2026-11-05 | XM-Sparse：用 Netpreme X-Mem™ 推进稀疏注意力的吞吐前沿 | [中文](2026-11-04-xm-sparse.md) · [原文归档](../sglang-articles/2026-11-04-xm-sparse.md) · [出处](<https://lmsys.org/blog/2026-11-04-xm-sparse/>) | 译文 |

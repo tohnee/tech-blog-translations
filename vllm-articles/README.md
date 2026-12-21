@@ -15,12 +15,13 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **137** 份 · 中文 **135** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **138** 份 · 中文 **136** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-21 | Introducing recipes.vllm-sr.ai: Ready-to-Run Routing for Your Agents, on Any Model and Any Hardware | [中文](../vllm-articles-zh/posts/2026-12-21-vllm-sr-recipes.md) · [原文归档](posts/2026-12-21-vllm-sr-recipes.md) · [出处](<https://vllm.ai/blog/2026-12-21-vllm-sr-recipes>) | 译文 |
 | 2026-12-09 | How vLLM and NVIDIA NIM Accelerate Open Model Inference | [中文](../vllm-articles-zh/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |
 | 2026-12-07 | MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving | [原文归档](posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 待译 |
 | 2026-12-07 | vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB | [原文归档](posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 待译 |

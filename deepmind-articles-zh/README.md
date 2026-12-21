@@ -10,13 +10,16 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **352** 份 · 中文 **352** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../deepmind-articles)
+> 原文归档 **355** 份 · 中文 **355** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../deepmind-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-10 | AlphaFold Kinome：绘制细胞内部的“接线图” | [中文](posts/alphafold-kinome-mapping-the-internal-wiring-of-the-cell.md) · [原文归档](../deepmind-articles/posts/alphafold-kinome-mapping-the-internal-wiring-of-the-cell.md) · [出处](<https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/>) | 译文 |
 | 2026-12-01 | CellGemma：预测细胞反应，助力加速癌症研究 | [中文](posts/cellgemma.md) · [原文归档](../deepmind-articles/posts/cellgemma.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/>) | 译文 |
+| 2026-12-01 | 用 Google Antigravity 实现准确的科学数据整编与引文核验 | [中文](posts/scientific-data-curation-citation-verification-with-google-antigravity.md) · [原文归档](../deepmind-articles/posts/scientific-data-curation-citation-verification-with-google-antigravity.md) · [出处](<https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/>) | 译文 |
+| 2026-11-11 | AlphaGenome 2：解码细胞如何读取 DNA，以更好地理解疾病 | [中文](posts/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease.md) · [原文归档](../deepmind-articles/posts/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease.md) · [出处](<https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/>) | 译文 |
 | 2026-10-07 | 我们正在让全球用户更轻松地识别 AI 生成内容。 | [中文](posts/synth-id-ai-content.md) · [原文归档](../deepmind-articles/posts/synth-id-ai-content.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/>) | 译文 |
 | 2026-09-30 | 我们推出 SynthID Bio：将水印技术引入合成生物学 | [中文](posts/synthid-bio.md) · [原文归档](../deepmind-articles/posts/synthid-bio.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synthid-bio/>) | 译文 |
 | 2026-09-08 | AlphaGenome Atlas：人类基因组中每一种可能的 DNA 字母变化的预测图谱 | [中文](posts/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome.md) · [原文归档](../deepmind-articles/posts/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome.md) · [出处](<https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/>) | 译文 |

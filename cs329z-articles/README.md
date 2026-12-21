@@ -3,13 +3,13 @@
 课程站 [cs329z.stanford.edu](https://cs329z.stanford.edu/)（Fall 2026，Diyi Yang / Michael Ryan / John Yang）——compound AI systems 工程课，CS329A 姊妹课。中文层见 [cs329z-articles-zh/](../cs329z-articles-zh/)。
 
 
-**状态说明**（2026-12-21）：本地已有 17 份课程讲义 PDF 及文本抽取，包括第一讲；课程页面列出的 lecture14、lecture16 尚未归档。YouTube 字幕因当前网络通道不可用仍待补。课程主页、第一讲视频与课件的中文导读见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
+**状态说明**（2026-12-21）：本地已有 17 份课程讲义 PDF 及文本抽取（lecture01–19，课程页面列出的 lecture14、lecture16 的 PDF 仍未公开，返回 404）。第一讲课件与第一讲视频逐字稿均已完成中文翻译：逐字稿取自视频的英文 CC 字幕轨（69 分 36 秒，按 14 个章节和时间戳分段），存于 `videos/`。其余讲义待译。课程视频字幕需在本机 Chrome 已登录 YouTube 的状态下用 `yt-dlp --cookies-from-browser chrome --ignore-no-formats-error --no-simulate` 获取，无登录态时所有客户端都会被要求登录。课程主页、第一讲视频与课件的中文导读见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
 
-讲义 PDF 原件和文本归档均存于 `slides/`。
+讲义 PDF 文本抽取存于 `slides/`，视频逐字稿存于 `videos/`。
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **21** 份 · 中文 **4** 份 · 待译 **17** 份 · [中文目录](../cs329z-articles-zh)
+> 原文归档 **22** 份 · 中文 **6** 份 · 待译 **16** 份 · [中文目录](../cs329z-articles-zh)
 
 ## 归档目录
 
@@ -41,7 +41,13 @@
 | 2026-10-05 | Tool Use & Function Calling | [原文归档](slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 待译 |
 | 2026-09-30 | Retrieval-Augmented Generation (RAG) | [原文归档](slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 待译 |
 | 2026-09-28 | LLMs for Builders | [原文归档](slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 待译 |
-| 2026-09-23 | Introduction — What Are Agentic Systems? | [原文归档](slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 待译 |
+| 2026-09-23 | Introduction — What Are Agentic Systems? | [中文](../cs329z-articles-zh/slides/lecture01.md) · [原文归档](slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 译文 |
 | — | paper_video | [中文](../cs329z-articles-zh/slides/paper_video.md) · [原文归档](slides/paper_video.md) · [出处](<https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf>) | 译文 |
+
+### videos
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-11-09 | What Are AI Agents? Agentic Systems Explained \| Stanford CS329Z Lecture 1 with Diyi Yang | [中文](../cs329z-articles-zh/videos/lecture01.md) · [原文归档](videos/lecture01.md) · [出处](<https://www.youtube.com/watch?v=DGI4vucR71w>) | 转写译文 |
 
 <!-- END GENERATED INDEX -->

@@ -476,7 +476,7 @@ Workflows vs. Agents: Who Decides the Steps?
 Both are compound AI systems: an LLM plus other components
 • Workflow: code fixes the steps (e.g., Agentless, AlphaCode 2)
 • Agent: the LLM decides the steps (e.g., SWE-agent)
-Zaharia et al., The Shift from Models to Compound AI Systems, BAIR, 2024 (https:/ /bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/)
+Zaharia et al., The Shift from Models to Compound AI Systems, BAIR, 2024 (https://bair.berkeley.edu/blog/2024/02/18/compound-ai-systems/)
 AlphaCode2: fine-tuned
 LLMs for sampling and
 scoring programs; code
@@ -536,7 +536,7 @@ context
 
 Model Context Protocol (MCP)
 59
-https://modelcontextprotocol.io /docs/2026-07-28/learn/architecture
+https://modelcontextprotocol.io/docs/2026-07-28/learn/architecture
 
 Lecture Overview
 ● Course logistics (10 mins)
@@ -571,7 +571,7 @@ failure modes
 When agents fail, do they
 fail in legible, recoverable
 ways or unpredictably
-https://hal.cs.princeton.edu /
+https://hal.cs.princeton.edu/
 
 The Capability-Reliability Gap
 HAL Reliability Dashboard (https://hal.cs.princeton.edu/reliability/)
@@ -582,7 +582,7 @@ HarnessAudit Bench (https://harnessaudit.github.io/)
 
 Lack of Collaboration Awareness and Agency
 65
-https://www.platformer.news/openai -operator-ai-agent-hands-on/
+https://www.platformer.news/openai-operator-ai-agent-hands-on/
 
 Pop-ups for agents lead to 87% attack success rate
 (i.e., AI agents get distracted and can’t finish the original task)
@@ -596,7 +596,7 @@ Shao, Yijia, Tianshi Li, Weiyan Shi, Yanchen Liu, and Diyi Yang. " PrivacyLens: 
 
 Misalignment and Sycophancy
 68
-https://www.anthropic.com /research/reward-tampering
+https://www.anthropic.com/research/reward-tampering
 Misalignment and Sycophancy
 
 Multi-agent Collusion

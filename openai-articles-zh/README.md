@@ -6,12 +6,18 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **117** 份 · 中文 **113** 份 · 待译 **4** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **123** 份 · 中文 **119** 份 · 待译 **4** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-21 | GPT‑Ada 助力物理学家在数十年悬而未决的问题上取得进展 | [中文](posts/gpt-ada-physics.md) · [原文归档](../openai-articles/posts/gpt-ada-physics.md) · [出处](<https://openai.com/index/gpt-ada-physics/>) | 译文 |
+| 2026-12-21 | 下一代游戏开发 | [中文](posts/next-generation-game-development.md) · [原文归档](../openai-articles/posts/next-generation-game-development.md) · [出处](<https://openai.com/index/next-generation-game-development/>) | 译文 |
+| 2026-12-21 | 介绍 OpenAI Voyager | [中文](posts/voyager.md) · [原文归档](../openai-articles/posts/voyager.md) · [出处](<https://openai.com/index/voyager/>) | 译文 |
+| 2026-12-18 | 我们如何在 ChatGPT 中构建 Intelligent UI | [中文](posts/how-we-built-intelligent-ui.md) · [原文归档](../openai-articles/posts/how-we-built-intelligent-ui.md) · [出处](<https://openai.com/index/how-we-built-intelligent-ui/>) | 译文 |
+| 2026-12-18 | 留在决策环内：度量人类对智能体介导的 AI 研究的监督 | [中文](posts/human-oversight-of-ai-research.md) · [原文归档](../openai-articles/posts/human-oversight-of-ai-research.md) · [出处](<https://openai.com/index/human-oversight-of-ai-research/>) | 译文 |
+| 2026-12-18 | GPT‑Live‑1.2 发布：支持全双工视频 | [中文](posts/introducing-gpt-live-1-2.md) · [原文归档](../openai-articles/posts/introducing-gpt-live-1-2.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-2/>) | 译文 |
 | 2026-12-09 | How much water and electricity does AI use? | [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 待译 |
 | 2026-12-09 | How Mazda and OpenAI are rethinking automotive design with Astra | [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 待译 |
 | 2026-12-09 | OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm | [原文归档](../openai-articles/posts/violence-interventions-in-chatgpt.md) · [出处](<https://openai.com/index/violence-interventions-in-chatgpt/>) | 待译 |

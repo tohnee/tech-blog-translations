@@ -4,12 +4,13 @@ locsic.com /zh/thinking/ 官方中文版直收录（zh_source: official，无机
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **209** 份 · 中文 **209** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
+> 原文归档 **210** 份 · 中文 **210** 份 · 待译 **0** 份 · [原文目录](../locsic-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-21 | GITEX GLOBAL 2026 概览：主权 AI 的两条路，在迪拜同台 | [中文](posts/gitex-global-2026-sovereign-ai-two-paths.md) · [原文归档](../locsic-articles/posts/gitex-global-2026-sovereign-ai-two-paths.md) · [出处](<https://locsic.com/thinking/gitex-global-2026-sovereign-ai-two-paths/>) | 官方中文 |
 | 2026-12-20 | 美光毛利率停在 87%，市场担心的是 2028 年 | [中文](posts/micron-fy27q1-earnings-memory-cycle.md) · [原文归档](../locsic-articles/posts/micron-fy27q1-earnings-memory-cycle.md) · [出处](<https://locsic.com/thinking/micron-fy27q1-earnings-memory-cycle/>) | 官方中文 |
 | 2026-12-19 | Anthropic 发布新编程语言 Rattle：让机器检查代替人读证明 | [中文](posts/anthropic-rattle-formal-verification.md) · [原文归档](../locsic-articles/posts/anthropic-rattle-formal-verification.md) · [出处](<https://locsic.com/thinking/anthropic-rattle-formal-verification/>) | 官方中文 |
 | 2026-12-19 | IEDM 2026：AI 芯片的下一步，不只在晶体管里 | [中文](posts/iedm-2026-scaling-shifts.md) · [原文归档](../locsic-articles/posts/iedm-2026-scaling-shifts.md) · [出处](<https://locsic.com/thinking/iedm-2026-scaling-shifts/>) | 官方中文 |

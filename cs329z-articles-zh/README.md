@@ -3,11 +3,11 @@
 课程站 [cs329z.stanford.edu](https://cs329z.stanford.edu/)（Fall 2026）全量中文翻译；EN 层见 [cs329z-articles/](../cs329z-articles/)。
 
 
-**挂起项**：lecture14、lecture16 讲义尚未归档；YouTube 课程字幕因当前网络通道不可用待补。第一讲已有 PDF 与英文文本抽取，相关中文导读和视频入口见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
+**进度**（2026-12-21）：课程主页、logistics、project 三页与 paper_video 作业说明已译；第一讲已补齐课件译文（[slides/lecture01.md](slides/lecture01.md)）和第一讲视频逐字稿译文（[videos/lecture01.md](videos/lecture01.md)，取自英文 CC 字幕轨，14 个章节，时间戳与原视频一致）。其余 16 份讲义待译；lecture14、lecture16 讲义 PDF 尚未公开。课程主页、第一讲视频与课件的导读见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **21** 份 · 中文 **4** 份 · 待译 **17** 份 · [原文目录](../cs329z-articles)
+> 原文归档 **22** 份 · 中文 **6** 份 · 待译 **16** 份 · [原文目录](../cs329z-articles)
 
 ## 归档目录
 
@@ -39,7 +39,13 @@
 | 2026-10-05 | Tool Use & Function Calling | [原文归档](../cs329z-articles/slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 待译 |
 | 2026-09-30 | Retrieval-Augmented Generation (RAG) | [原文归档](../cs329z-articles/slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 待译 |
 | 2026-09-28 | LLMs for Builders | [原文归档](../cs329z-articles/slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 待译 |
-| 2026-09-23 | Introduction — What Are Agentic Systems? | [原文归档](../cs329z-articles/slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 待译 |
+| 2026-09-23 | 导论——什么是智能体系统？ | [中文](slides/lecture01.md) · [原文归档](../cs329z-articles/slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 译文 |
 | — | Stanford CS329Z：Paper Video——智能体论文演讲视频（作业说明） | [中文](slides/paper_video.md) · [原文归档](../cs329z-articles/slides/paper_video.md) · [出处](<https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf>) | 译文 |
+
+### videos
+
+| 日期 | 标题 | 归档入口 | 状态 |
+|---|---|---|---|
+| 2026-11-09 | 什么是 AI 智能体？智能体系统详解——斯坦福 CS329Z 第一讲（逐字稿） | [中文](videos/lecture01.md) · [原文归档](../cs329z-articles/videos/lecture01.md) · [出处](<https://www.youtube.com/watch?v=DGI4vucR71w>) | 转写译文 |
 
 <!-- END GENERATED INDEX -->

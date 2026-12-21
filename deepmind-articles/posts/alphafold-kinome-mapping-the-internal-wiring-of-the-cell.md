@@ -1,0 +1,109 @@
+---
+title: "AlphaFold Kinome: Mapping the internal wiring of the cell"
+source: https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/
+site: deepmind
+date: 2026-12-10
+authors: AlphaFold Kinome team
+crawled: 2026-12-21
+---
+
+Our new model predicts how kinases switch proteins on and off to coordinate cellular decisions, helping deepen our understanding of disease
+
+Today, we are introducing AlphaFold Kinome, our new molecular biology model that reveals life’s cellular messaging networks. One of biology's fundamental challenges is to uncover how cells interpret and respond to changing external conditions, like temperature or lack of food, and internal signals, like cell stress and DNA damage. Built on [AlphaFold 3](https://blog.google/innovation-and-ai/products/google-deepmind-isomorphic-alphafold-3-ai-model/), AlphaFold Kinome predicts how a cell’s signaling enzymes — called kinases, and collectively known as the kinome — flip the molecular switches that coordinate its responses, helping us better understand how cells function and the mechanisms of diseases like cancer.
+
+With EMBL’s European Bioinformatics Institute ([EMBL-EBI](https://www.ebi.ac.uk/)), we are releasing more than 150 million kinase signaling predictions across six species — humans and five model organisms — in the [AlphaFold Database](https://alphafold.ebi.ac.uk/), alongside an AlphaFold Kinome Science Skill for [Google Antigravity](https://antigravity.google/use-cases/science/).
+
+## Decoding cellular signaling through protein structure
+
+Kinases act on target proteins by attaching chemical phosphate tags to specific sites. Right now, definitively confirming which kinase modifies a given protein requires a complex and time-consuming wet-lab assay. There is a faster, approximate route, which involves examining kinases one by one and testing them against short protein fragments, called peptides, from which kinase-protein interactions can be predicted.
+
+However, even this short peptide screening approach is time-intensive and costly, and doesn’t fully capture how full-length proteins fold and meet in 3D space. AI models like AlphaFold have enabled accurate prediction of the 3D structure of proteins, but these predictions don’t show how proteins transiently interact in living organisms.
+
+As a result, for more than 95% of known protein phosphate sites across species, scientists still do not know which kinase flips the switch. Without this wiring diagram of the cell, we cannot trace how cells coordinate complex decisions, such as when to grow, divide or repair DNA damage, or understand how faulty signaling drives diseases like cancer.
+
+With AlphaFold Kinome, we can now start to map out our cells’ wiring diagrams, predicting how kinases regulate proteins across organisms, along with confidence scores for each short-lived kinase interaction, moving from static structures into network biology. To do this, the model leverages AlphaFold 3, modeling the kinase, full-length target protein, and essential chemical cofactors together in 3D space.
+
+![](https://deepmind.google/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg)![](https://deepmind.google/static/images/fallback/video_poster_fallback_dark.4d55bc99efa6.jpg)
+
+![ Your browser does not support the video tag.](/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg)
+
+**AlphaFold Kinome predicts the missing links in this wiring, most of which are still unknown.** Cells pass on signals, like growth cues or DNA damage, through chains of kinases that switch target proteins on or off.
+
+Because the model looks at several components as a single interacting unit in 3D, it can capture physical effects that peptide screening misses, including distant docking interactions between the kinase and protein substrate.
+
+To test the model where experimental data is richest, we evaluated it on unseen human sites against all 372 active human serine and threonine kinases — the enzymes that add more than 90% of the cell’s phosphate tags. AlphaFold Kinome outperforms both wet-lab peptide screens and leading sequence-based models.
+
+## State-of-the-art predictions that scientists can trust
+
+A single protein target site can be regulated by one or more kinases. For each site, AlphaFold Kinome ranks all candidate kinases from most to least likely. We measured where the highest-ranked known kinase appears in these rankings, and found that a known kinase typically appears in the top 12 predictions for tested sites, compared to the top 33 for wet-lab peptide screens. This would cut the typical shortlist of candidates a biologist needs to test by nearly two-thirds.
+
+Still, not every site is equally predictable. For some, the right kinase sits near the very top of the list, while others are much harder to call. Much like the AlphaFold Database, AlphaFold Kinome pairs its rankings with two scores that help biologists judge when the model is confident in a prediction, and when to be cautious:
+
+- **Pairwise interaction probability** scores how strongly each individual kinase matches a given target site.
+- **Site trust score** estimates how many true kinase partners appear in a protein site’s top 10 most likely kinases, sorting it into five tiers, from Very Low to Very High. A higher site trust score correlates with a higher confidence in the model’s predictions.
+
+The model’s top four trusted tiers contain roughly 80% of catalogued human protein sites. In the human Very High trust tier, the true kinase reaches a median rank of 5, approaching ground-truth accuracy.
+
+These confidence scores let researchers prioritize which kinase-target pairs to test in the lab. Importantly, on Very Low trust sites, the trust tier flags predictions for abstention rather than pushing scientists to rely on a weak guess. Across human mass-spectrometry measurements, low-trust scores correlated with noisy lab detections, so abstention can protect scientists from chasing experimental artifacts as well as weak predictions.
+
+#### AlphaFold Kinome outperforms wet-lab peptide screens, sequence-based models, and general-purpose AlphaFold 3, with confidence-backed kinase ranks
+
+![](https://deepmind.google/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg)![](https://deepmind.google/static/images/fallback/video_poster_fallback_dark.4d55bc99efa6.jpg)
+
+![ Your browser does not support the video tag.](/static/images/fallback/video_poster_fallback_light.57b61d57842a.jpg)
+
+AlphaFold Kinome ranks a known kinase in its top 12 out of 372 candidates on average for tested sites. Lower is better.
+
+![Line graph demonstrating that model accuracy improves with higher site trust scores: the true kinase rank (MTKR, blue) decreases from 50 to 5, while Acc@10 (orange) increases from 20% to 80%.](https://lh3.googleusercontent.com/UtBh_xvDmIZi37gYPlwYervc9_MdDohTpdvtw1CP85gPC4FFizyBdDupF6wWCfNkKKSHQsMjS9l06oEI5Zt2wf1lw8--mHekhuK83bw4NK6XI9MN_Q=w1440)![A dual-axis line chart titled "Accuracy" plotted against "Site trust score" (categorized from Very low to Very high). The blue line shows "True kinase rank (MTKR)" decreasing from about 60 to 5 as trust score increases, highlighted by labeled diamonds (50, 31, 17, 8, and 5). The yellow line shows "Acc@10 (%)" increasing from 20% to 80%. A colored density plot at the bottom shows the distribution of trust scores across the categories.](https://lh3.googleusercontent.com/m1dyoSoG_dIHR99lec_swaQ3kFCntHWxPGpcU7IS2tCSN9ATAdSb04uat0k3sWiSxAoN4qJe0udIB1-i3d-YmHKUPEJRz6wD8ID9ZFwfdO1XpOMZYQ=w1440)
+
+AlphaFold Kinome scores its own confidence. Its predictions get better as trust rises, and it flags the lowest-trust sites rather than guessing.
+
+## Reconstructing pathways across more than 1 billion years of evolution
+
+Kinome-wide peptide screens are resource-intensive, so they have historically been biased toward human and mouse kinases. This means that signaling maps barely exist for other organisms. Even though AlphaFold Kinome was trained only on human and mouse data, it learns the shared 3D physics of how kinases recognize their targets, letting it predict signaling in species it has never seen before.
+
+To demonstrate this generalization, we used the model to predict signaling in the fission yeast *Schizosaccharomyces pombe*, an organism that diverged from mammals more than 1 billion years ago and with which we share little protein sequence similarity.
+
+With zero yeast training examples, AlphaFold Kinome beats peptide screening predictions, placing the true kinase at a median rank of 4 across all 109 active yeast kinases, with performance approaching ground truth across trusted sites. This is accurate enough to recover canonical yeast signaling pathways from scratch and spot missing links in a conserved and essential cell-division pathway.
+
+To test those predictions in living cells, we collaborated with Sir Paul Nurse's laboratory at the [Francis Crick Institute](https://www.crick.ac.uk/), who engineered live fission yeast so that Ark1, an essential cell-division kinase, could be rapidly switched off on demand. Within minutes of shutting Ark1 off, our newly predicted targets lost their phosphate tags. These live-cell experiments confirmed rapid loss of phosphate tags on previously unlinked targets involved in chromosome separation and nuclear RNA processing, pointing to a broader role for Ark1 during cell division, and showing that AlphaFold Kinome can help researchers uncover new biology.
+
+![Diagram displaying six protein kinase-substrate interaction networks grouped by biological processes, such as stress response, nutrient sensing, and mitotic entry.](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/8OMimMmfNd7QYbTl/af-kinome__figure-03__light.svg)![Diagram displaying six protein kinase-substrate interaction networks grouped by biological processes, such as stress response, nutrient sensing, and mitotic entry.](https://storage.googleapis.com/gdm-deepmind-com-prod-public/media/original_images/ZeTFReoK5nEC6SXB/af-kinome__figure-03__dark.svg)
+
+**Testing AlphaFold Kinome’s predictions in living cells** AlphaFold Kinome recovered canonical yeast signaling pathways zero-shot. Dashed arrows show previously unannotated links, including newly predicted targets of the cell-division kinase Ark1 backed up by live-cell experiments.
+
+## Unlocking new biology across six species
+
+To make these predictions broadly accessible and useful for scientists everywhere, we are releasing precomputed AlphaFold Kinome predictions at no cost for non-commercial research within the [AlphaFold Database](https://alphafold.ebi.ac.uk/) for humans and five model organisms: mouse, fruit fly, nematode worm, budding yeast, and fission yeast.
+
+In the database, phosphate tag sites on any relevant 3D protein structure now also include a ranked, confidence-scored shortlist of candidate kinases to help map signaling pathways from scratch.
+
+3D chemistry tells us whether a kinase can modify a target, yet inside a living cell both proteins must also meet in the right tissue, compartment, and moment in time. Working with our AlphaFold Kinome skill on Google Antigravity helps connect biology across molecular scales: interpretable AI agents combine our 3D predictions with cellular expression and localization data alongside complementary models such as [AlphaGenome](https://deepmind.google/blog/alphagenome-ai-for-better-understanding-the-genome/).
+
+For example, we tasked a Gemini agent inside Antigravity with combining AlphaFold Kinome with public cancer datasets, tracing how mutations in a tumor-suppressor gene link through kinase signaling to a metabolic regulator. It recovered a biologically established pathway whose kinase link is easily missed by peptide-screen models, showing how researchers can move rapidly from a cancer mutation to a concrete, testable signaling hypothesis.
+
+## Decoding the cell
+
+AlphaFold Kinome’s ability to look at the full set of predicted probabilities across the kinases it models makes cell signaling a computationally tractable field of study across evolution, and means we can better understand how a complex cell functions.
+
+Connecting the genome, static 3D structures, and dynamic signaling networks also brings biology a step closer to a virtual cell: a predictive model of how thousands of molecules work together as an integrated living system.
+
+We look forward to seeing how researchers use these new additions to the AlphaFold Database to chart unmapped pathways, turn months of screening into days of targeted experiments, and deepen our understanding of life across health, agriculture, and disease.
+
+## Learn more about AlphaFold Kinome
+
+- [Explore AlphaFold Kinome predictions on the EMBL-EBI AlphaFold Database](https://alphafold.ebi.ac.uk/)
+- [Read our preprint](https://storage.googleapis.com/deepmind-media/DeepMind.com/Blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/Structure-based%20prediction%20of%20kinase%20signalling%20across%20evolution.pdf)
+- Explore the AlphaFold Kinome skill on [Google Antigravity](https://antigravity.google/use-cases/science/)
+
+[Read the paper](https://www.biorxiv.org/content/10.64898/2026.12.10.772706v1)[Explore AlphaFold Kinome predictions](https://alphafold.ebi.ac.uk/)[Explore the AlphaFold Kinome skill in the Structural Biology plugin in Google Antigravity](https://antigravity.google/use-cases/science/)
+
+## Acknowledgements
+
+The core research work was done by Souradeep Basu, Michal Zielinski, and Yannis Assael, alongside Joseph Curran and Sir Paul Nurse at the Francis Crick Institute, with contributions and guidance from Anne Mottram, Natasha Latysheva, Josh Abramson, Nigel Leung, Zoi Tsangalidou, Charlie Taylor, Sebastian Nowozin, Lindsay Willmore, Andrew Cowie, Akvilė Žemgulytė, John Jumper, Demis Hassabis, and Pushmeet Kohli, and broader support from colleagues across Google DeepMind and Isomorphic Labs.
+
+We thank the Mass Spectrometry and Proteomics Science Technology Platform at the Francis Crick Institute for experimental support, and Sameer Velankar, Jen Fleming, and the AlphaFold Database, PDBe, and UniProt teams at EMBL-EBI for integrating and hosting these kinome predictions.
+
+We also wish to thank Žiga Avsec, Adam Gayoso, Ali Cowen-Rivers, Agata Laydon, Joshua Pan, Matteo Perino, Alexander Karollus, Kyle Taylor, Augustin Žídek, James Spencer, Jacob Kelly, Jean-Baptiste Lespiau, Sebastian Bodenstein, Sukhdeep Singh, Abi Ramanan, Uchechi Okereke, Francesca Pietra, Rebecca Cripps, Risha Patel, and Elisa Wong for their support, engineering contributions, and feedback.
+
+Finally, we wish to thank Adriana Fernandez Lara, Alex Wilkins, Chris Kwaku-Abdullahi, Danielle Breen, Dimple Vijaykumar, Evie Gray, Kathryn Seager, and Muinat Abdul for their expertise in communicating this work.

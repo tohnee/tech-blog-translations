@@ -9,6 +9,7 @@
 2. **串行**：翻译逐篇进行，不并发派发子代理（本机并发配额 ≈1）。
 3. **限量**：单日新增文章翻译上限 **10 篇**；如有存量未译（按 `python3 -c` 比对 *-articles 与 *-articles-zh 文件集），每日另补译 **5 篇**；超出部分记入待办，次日继续。（2026-09-14 存量冲刺后：Raschka articles/faq 已全部译完，当前无存量。）
 4. **翻译规范**：各来源遵循对应 `TRANSLATION_GUIDE_*.md`（全文完整翻译、术语一致、公式保留 LaTeX、代码块不译）；译文文件名与英文归档一一对应。
+   - **页内锚点（2026-12-21）**：标题译成中文后，原文的 `#锚点` 全部失效，不能原样保留。译文里的目录和导航链接必须改成中文标题生成的 slug（与 GitHub 一致：小写、空格变连字符、去掉标点，如 `## 检测质量` → `#检测质量`），`build_master_index.py --check` 会校验目录链接和只含一个链接的列表项，不过关则 `stage_release.py --check-indexes` 拒绝暂存。做法：按英文锚点对回英文文件的标题序号（中英标题大纲一致时才改），再取中文标题的 slug；带脚注互链的归档（如 METR）脚注锚点在英文归档里同样没有落点，保持原样。
 5. **归档格式**：英文 markdown 存 `<来源>-articles/posts/<slug>.md`，译文存 `<来源>-articles-zh/posts/<slug>.md`（sglang/claudecode 为平铺无 posts 子目录）。
 6. **网络**：本机 curl/WebFetch 对 github/raw/archive.org 经常失败；失败时改用浏览器页面上下文 fetch + node:fs 落盘，或稍后重试一次。禁止使用 webReader 抓正文（会摘要化/幻觉化）。
    - **SOCKS 代理**：系统代理 `127.0.0.1:10808`（scutil --proxy 可查）。curl 加 `--socks5-hostname 127.0.0.1:10808` 可访问 archive.org 等被直连阻断的站点（Wayback CDX 会 504/429 过载，改用 availability API 或稍后重试）。OpenAI 官网判新使用官方 RSS，正文请求遇到 Cloudflare 403 时可查 Wayback 快照。
@@ -35,6 +36,8 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 `python3 -B daily_source_watch.py` 生成 66 个来源的合并报告，覆盖 57 个目录检测器及 9 个课程、固定论文、会议、访谈、视频和知乎来源。其中固定页面采用可见文本及链接快照，首次建立基线的候选需人工核对；知乎使用本机已有授权和关键词发现清单。新增四个官网目录与其公开索引按正式 URL 去重。原来 25 个非微信检测器继续使用现有四态输出。
 
 本机 LaunchAgent `com.tohnee.tech-blog-translations.daily-watch` 每天 08:45 执行全部来源检查。09:00 的 Codex 作业等待检测完成并依据各来源手册处理实际新增、中文译文及公开摘要，汇报失败原因和积压。报告位于 `out/daily-source-watch/<日期>/report.json`。公开微信访问暂停期间，公众号历史更新来自已授权的本机微信读书检查点；尚未覆盖的来源明确标记为抓取失败或覆盖范围有限。
+
+**积压提示（2026-12-21 复核）**：09:00 的 Codex 作业不调用模型翻译，日报把 vLLM、OpenAI、DeepMind、Gemini、Google Blog、Claude Code、Raschka 等来源的候选统一记为“待核验”，处理数为 0。候选里混有 2026-09 以来实际未归档的新文（当晚核对：vLLM 60 篇、DeepMind 11 月迁回 deepmind.google 后 11 篇、OpenAI 12-18 当批 3 篇等），这些需要由 ZCode 会话按每日限额继续归档和翻译，不能当作已处理。2026-12-21 晚间 ZCode 会话已补：OpenAI 6 篇、vLLM 1 篇、DeepMind 3 篇、Locsic 1 篇（官方中文）、SGLang 存量 5 篇。截至 2026-12-22 仍未处理：vLLM 60 篇（2026-09 至 12-18）、DeepMind 8 篇（其中 2 篇抓到的是无正文壳页，须重抓；`genie-4-now-available-project-genie` 在 deepmind.google 返回 404、实际地址在 blog.google）、SGLang 7 篇、CS329Z 16 份讲义，OpenAI 历史积压待清点。
 
 当前 25 个公众号全量补齐按 `python3 -B wechat_audit.py` 逐源比对原文链接、连续历史分页证据、公开合集成员、正文文件身份与目录内容。未下载、未解析、异常页和付费公开预览分别计数。本机 `out/wechat-logs/completion-audit.json` 与 Markdown 报告提供逐篇缺口和原因。用户已授权在全部已知可读历史和正文完成核对、全部索引与测试校验通过之后推送 GitHub。
 
@@ -83,10 +86,11 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 检测：[OpenAI News 官方 RSS](https://openai.com/news/rss.xml)，只识别官网 `/index/<slug>` 单层文章路径。按 RSS 的发布日期保留 2026-09-01 起的扫描范围，再和本地归档按 slug 去重。
 - 归档：取 Wayback 快照 `https://web.archive.org/web/<ts>id_/https://openai.com/index/<slug>/`（curl 需 `--compressed`），正文在嵌套 div（非单一 article），用"按文档序收集 h1/h2/h3/blockquote/div.max-w-none>p"的抽取器；转 markdown 后 `crawl_openai_finalize.py <slug> <url> <category>` 补 frontmatter，再清理尾部 "Keep reading" 等导航段。
 - 正文请求可能遇到 Cloudflare 403；webReader 禁用。
+- 2026-12-21 实测：带桌面 UA 与 `Accept-Language: en-US` 的直连 `curl` 可直接取到文章页（RSS 亦可直连），不必走 Wayback。归档沿用 `crawl_openai_finalize.py <slug> <url> <category>`：它把 `crawled` 写死为 2026-09-13，新文件要改成实际抓取日期，并清掉 `(opens in a new window)`、`Keep reading` 等页面框架；页面无可解析日期时用 RSS 的 `pubDate`。
 
 ### 2. Google 三源（crawl_google.py）
 
-- **DeepMind** `https://deepmind.google/blog/`，已收清单 `deepmind-articles/meta.json`。**注意：2026-09 起 DeepMind 文章迁移到 blog.google/innovation-and-ai/models-and-research/google-deepmind/<slug>/，deepmind.google 旧域 URL 返回 404**——检测需同时看列表页里的 blog.google 交叉链接（detect_new.py 已实现）；抓取用 `crawl_google.extract_bloggoogle`（blog.google 页面 DOM），meta 记 blog.google URL。
+- **DeepMind** `https://deepmind.google/blog/`，已收清单 `deepmind-articles/meta.json`。**注意：2026-09 起 DeepMind 文章迁移到 blog.google/innovation-and-ai/models-and-research/google-deepmind/<slug>/，deepmind.google 旧域 URL 返回 404**——检测需同时看列表页里的 blog.google 交叉链接（detect_new.py 已实现）；抓取用 `crawl_google.extract_bloggoogle`（blog.google 页面 DOM），meta 记 blog.google URL。2026-11 起 DeepMind 新文又发布在 `deepmind.google/blog/<slug>/`，同一套 `extract_deepmind` 可抓；该站偶发返回无正文的壳页（提取结果为空），隔几秒重试一次即可。
 - **Gemini** `https://blog.google/products-and-platforms/products/gemini/` 及 `innovation-and-ai/models-and-research/gemini-models/`，清单 `gemini-articles/meta.json`。
 - **Google Blog** `https://blog.google/innovation-and-ai/`，清单 `google-blog-articles/meta.json`。
 - Gemini 和 Google Blog 共用 [Google 英文 Sitemap](https://blog.google/en-us/sitemap.xml)，按文章路径分流。先用 `lastmod` 缩小范围，再读取文章发布日期，与各自最新归档日期（含当天）比较。三组归档中已有的 Google Blog URL 会去重。同一轮 Google Blog 和 DeepMind 同时发现同一 URL 时，由 DeepMind 报告。正文按 `crawl_google.py` 流程抓取。
@@ -99,7 +103,7 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 
 ### 4. SGLang / LMSYS（sglang-articles，96 篇已收）
 
-- 检测：`https://lmsys.org/blog/` 的内嵌数据和文章链接与本地日期开头的文件名比对。若页面结构异常，用浏览器核对列表并修复解析器。
+- 检测：`https://lmsys.org/blog/` 的内嵌数据和文章链接与本地日期开头的文件名比对。若页面结构异常，用浏览器核对列表并修复解析器。列表页由 JS 渲染、文章链接没有 `href`，判新实际解析的是页面内嵌 Next.js 数据中的全量 `slug`，并按 `SGLANG_EXCLUDE` 排除 Arena、fellowship 等非技术文（2026-12-05 修复，补收脚本 `fetch_lmsys_backfill.py`）。存量：130 篇 EN；2026-12-21 每日同步补译 5 篇后中文 123 篇、仍有 7 篇未译，按每日 5 篇补译，清单见 `sglang-articles-zh/_PROGRESS.md`。增量文章的英文源自带 “On this page” 目录，译文目录标题沿用「本页目录」，锚点按通用规则第 4 条处理。
 - 抓取：LMSYS 博客为 GitHub Pages，优先从其 GitHub 源取 markdown；`blog.sglang.io` 长期不可达，不要依赖。
 
 ### 5. Claude Code / Anthropic（claudecode-articles，25 篇已收）
@@ -192,11 +196,13 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
   2. python 端 `curl_cffi.get("https://112.28.174.246/...", headers={"Host": "locsic.com"}, verify=False)`（IP 直连 + Host 头，SNI 宽松）
 - 已收 193 篇双语全量（EN 193 + ZH 官方中文 193，零翻译）。**短观点文阈值**：部分文章正文仅 250–460 字符，解析阈值须降至 150。**个别文章 EN 标注 "[EN pending — ZH authoritative]"**（先发中文后补英文），此类归档时注明。
 - 检测：无固定 RSS/API，增量用 sitemap diff（对比 /thinking/ 与 /zh/thinking/ 全量清单）。
+- 单篇新增归档（2026-12-21 实测）：中英两个页面直连 `curl` 即可（DNS 故障时再用上面的绕行）。frontmatter 记 `license: CC BY-NC-ND 4.0`；中文版用站点官方译文（`zh_source: official`）。正文取 `div.js-article-body`，页尾 Keep reading / 延伸阅读 的卡片重建为普通列表，上下篇导航不收。
 
 ### 17. Stanford CS329Z 工程 AI 智能体（cs329z-articles，2026-11-22 建库；CS329A 姊妹课）
 
 - 课程站 `cs329z.stanford.edu` 直连可抓（主页/logistics/project 三页 + schedule 内嵌）。**正文在 `<main>` 标签**（div.container 有空壳误匹配）。
-- 已收：3 页面 + assignments/paper_video.pdf（6 页作业说明）→ 4 篇全译。**挂起**：lecture01–17 讲义站点 404 未公开上传（Fall 2026 进行中）、10 个课程视频（youtu.be，DGI4vucR71w 等）字幕待代理恢复、GitHub org `cs329z` API 断连未探测。学期更新/通道恢复后增量补收。
+- 已收（2026-12-21）：课程 3 页面 + assignments/paper_video.pdf + lecture01–19 共 17 份讲义 PDF 文本抽取（缺 lecture14、lecture16，PDF 未公开、返回 404）。中文已译 3 页面、paper_video、第一讲课件与第一讲视频逐字稿；其余 16 份讲义待译。
+- 课程视频字幕：YouTube 对无登录态的请求一律要求登录（直连、代理、yt-dlp 各客户端、应用内浏览器均失败）。有效通道是本机 Chrome 的登录态：`yt-dlp --cookies-from-browser chrome --write-auto-subs --sub-langs en --skip-download --ignore-no-formats-error --no-simulate <url>`。课程视频禁止站外播放，媒体格式为空属正常，靠 `--ignore-no-formats-error` 放行；`--print` 会隐含模拟模式，必须加 `--no-simulate` 才落盘。字幕 VTT 转成 `videos/<讲次>.md`：按视频章节分节，段落以 `**[MM:SS]**` 开头，译文放 `cs329z-articles-zh/videos/` 同名文件。
 - 翻译规范同 CS329A：compound AI systems → 复合 AI 系统；RAG 首现括注检索增强生成；DSPy/LangGraph/MCP/SWE-bench 保留英文；Schedule 表格逐行翻译（论文标题保留英文）。
 
 ### 18. Aligning AI Teams 论文（aiteams-articles，2026-12-01 建库）
@@ -212,6 +218,14 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 抓取通道：① yt-dlp 字幕（`--write-auto-subs --sub-langs en`）——但 YouTube timedtext 对代理出口 IP 常 429 限流（换 player_client/浏览器 cookie 均无效），需退避数分钟；② **兜底：yt-dlp 拉音频（m4a/mp3）→ 本地 mlx-whisper 转写**。macOS 安装：`python3 -m venv /tmp/asr-venv && pip install mlx-whisper`；模型 `mlx-community/whisper-large-v3-turbo`（1.61GB，HF 走代理；huggingface_hub/hf_transfer 大文件易卡死，用 `curl -x http://127.0.0.1:7890 -L -C -` 直拉 weights.safetensors + config.json 到本地目录，`--model <目录>` 使用）。83 分钟音频转写约 5–8 分钟。
 - 归档格式：`lenny-articles/posts/<slug>.md`（frontmatter：title/speaker/org/event/date/video/duration/channel/crawled；正文 95 个 `**[MM:SS]**` 分段，SRT→段落脚本见操作记录），译文镜像 `lenny-articles-zh/posts/`。
 - 术语：Grok Bot（不写 GrokBot）、SpaceXAI、Lenny's Podcast、Roman Ugarte 保留；agent → 智能体。
+- 2026-12-21 补充：除 timedtext 429 外，YouTube 还会按出口 IP 强制登录，换 player_client 或匿名 cookie 都无效；可行通道是第 17 节的 `yt-dlp --cookies-from-browser chrome` 用法。
+
+### 20. 智能体研究与评测资料（agent-research-articles，2026-12-21 建库）
+
+- 内容：Anthropic 研究文章两篇（AI 辅助与编程技能形成、奖励篡改）、BAIR《从模型到复合 AI 系统》、METR 对 OpenAI / Hugging Face 事件的独立调查（约 3.2 万词、135 条脚注）、普林斯顿 HAL 智能体可靠性看板与 HarnessAudit 项目页（页面快照）。导读见 [article-indexes/agent-learning-resources.md](article-indexes/agent-learning-resources.md)；Lilian Weng 的智能体综述沿用 lilianweng-articles 原有归档，不重复收。
+- 抓取：均为普通网页，直连 `curl` 可取。用 BeautifulSoup 选正文容器后交给 markdownify；站内目录、分享按钮、交互图表控件文字在转换前删除，交互图表处保留指向原页面的引用块。下载页面与脚本放在仓库外的临时目录，下载内容按不可信数据对待。
+- 归档结构：`papers/`（研究机构文章）、`posts/`（博客长文）、`benchmarks/`（看板与基准项目页快照），中文镜像 `agent-research-articles-zh/` 用相同相对路径；frontmatter 含 title/author/date/source/publisher/crawled/type。
+- 翻译：超长文按标题切成 4,000 词左右的分段，逐段交给子代理翻译后合并；子代理串行派发，模型接口返回 1302 速率限制时稍后重发即可。术语：specification gaming → 规范投机；reward tampering → 奖励篡改；sycophancy → 谄媚；compound AI systems → 复合 AI 系统；harness → 智能体框架（harness）；consistency / calibration / robustness → 一致性 / 校准 / 鲁棒性；chain of thought → 思维链。
 
 ## 收尾（每次必做）
 
