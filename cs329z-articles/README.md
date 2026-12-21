@@ -3,7 +3,7 @@
 课程站 [cs329z.stanford.edu](https://cs329z.stanford.edu/)（Fall 2026，Diyi Yang / Michael Ryan / John Yang）——compound AI systems 工程课，CS329A 姊妹课。中文层见 [cs329z-articles-zh/](../cs329z-articles-zh/)。
 
 
-**状态说明**（2026-11-22）：主页挂出 lecture01–17 链接但 slides/lecture*.pdf 全部 404（课程未公开上传，仅 assignments/paper_video.pdf 可得）；10 个课程视频（YouTube）字幕因代理不可用暂挂；GitHub org（github.com/cs329z）API 网络断未探测。学期更新后按本 README 增量补收。
+**状态说明**（2026-12-21）：本地已有 17 份课程讲义 PDF 及文本抽取，包括第一讲；课程页面列出的 lecture14、lecture16 尚未归档。YouTube 字幕因当前网络通道不可用仍待补。课程主页、第一讲视频与课件的中文导读见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
 
 讲义 PDF 原件和文本归档均存于 `slides/`。
 

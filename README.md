@@ -54,6 +54,10 @@
 - [Hugging Face 官方博客](article-indexes/hugging-face.md) · 589 篇摘要，231 篇已有中文版
 - [Artificial Analysis](article-indexes/artificial-analysis.md) · 168 篇摘要
 
+## AI 智能体学习资料
+
+- [课程、架构、编程学习与智能体评测资料导读](article-indexes/agent-learning-resources.md)
+
 ## 微信公众号与中文导读
 
 [25 个新增公众号的历史目录及本机下载进度](article-indexes/wechat-collection.md)，包含芯片人-晒 AI 笔记、企业存储技术、oldpan博客、GiantPandaLLM、vLLM 生产工程、GPUStack、DeepSeek 等。已接入微信读书可读历史目录与公开合集的持续补齐流程。

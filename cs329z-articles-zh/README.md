@@ -3,7 +3,7 @@
 课程站 [cs329z.stanford.edu](https://cs329z.stanford.edu/)（Fall 2026）全量中文翻译；EN 层见 [cs329z-articles/](../cs329z-articles/)。
 
 
-**挂起项**：lecture01–17 讲义（站点 404 未公开）、10 个课程视频字幕（代理不可用）、GitHub org 代码仓库（网络断）——通道恢复后增量补收。
+**挂起项**：lecture14、lecture16 讲义尚未归档；YouTube 课程字幕因当前网络通道不可用待补。第一讲已有 PDF 与英文文本抽取，相关中文导读和视频入口见[智能体学习资料索引](../article-indexes/agent-learning-resources.md)。
 
 <!-- BEGIN GENERATED INDEX -->
 
