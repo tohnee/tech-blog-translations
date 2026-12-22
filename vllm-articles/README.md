@@ -15,7 +15,7 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **152** 份 · 待译 **46** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **198** 份 · 中文 **160** 份 · 待译 **38** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
@@ -61,16 +61,16 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 | 2026-10-23 | vLLM Delivers Day-0 Support for MiniMax-M3.1-Flash | [原文归档](posts/2026-10-23-minimax-m31-flash.md) · [出处](<https://vllm.ai/blog/2026-10-23-minimax-m31-flash>) | 待译 |
 | 2026-10-21 | Day-0 Support for Flint on vLLM | [原文归档](posts/2026-10-21-flint.md) · [出处](<https://vllm.ai/blog/2026-10-21-flint>) | 待译 |
 | 2026-10-21 | Announcing Humming: Fast, Flexible Kernels for Quantized Inference | [原文归档](posts/2026-10-21-humming.md) · [出处](<https://vllm.ai/blog/2026-10-21-humming>) | 待译 |
-| 2026-10-20 | Introducing vLLM TorchTPU | [原文归档](posts/2026-10-20-vllm-torchtpu.md) · [出处](<https://vllm.ai/blog/2026-10-20-vllm-torchtpu>) | 待译 |
-| 2026-10-19 | Achieving near-zero-downtime scaling in Elastic Expert Parallelism | [原文归档](posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [出处](<https://vllm.ai/blog/2026-10-19-elastic-ep-near-zero-downtime>) | 待译 |
-| 2026-10-16 | Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly | [原文归档](posts/2026-10-16-kimi-k3-megakernel.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel>) | 待译 |
-| 2026-10-16 | Scaling Kimi K3 on AMD Instinct MI355X: Matching NVIDIA HGX B300 Throughput per GPU on AgentX | [原文归档](posts/2026-10-16-kimi-k3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-mi355x>) | 待译 |
-| 2026-10-16 | Serving Reflection Beam on vLLM from Day 0 | [原文归档](posts/2026-10-16-reflection-beam.md) · [出处](<https://vllm.ai/blog/2026-10-16-reflection-beam>) | 待译 |
-| 2026-10-15 | Day 0 support for Muse Spark Open on vLLM | [原文归档](posts/2026-10-15-muse-spark-open.md) · [出处](<https://vllm.ai/blog/2026-10-15-muse-spark-open>) | 待译 |
-| 2026-10-15 | Announcing Day 0 Support for NVIDIA Nemotron 3.5 Super VL on vLLM | [原文归档](posts/2026-10-15-nemotron-3-5-super-vl-vllm.md) · [出处](<https://vllm.ai/blog/2026-10-15-nemotron-3-5-super-vl-vllm>) | 待译 |
+| 2026-10-20 | Introducing vLLM TorchTPU | [中文](../vllm-articles-zh/posts/2026-10-20-vllm-torchtpu.md) · [原文归档](posts/2026-10-20-vllm-torchtpu.md) · [出处](<https://vllm.ai/blog/2026-10-20-vllm-torchtpu>) | 译文 |
+| 2026-10-19 | Achieving near-zero-downtime scaling in Elastic Expert Parallelism | [中文](../vllm-articles-zh/posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [原文归档](posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [出处](<https://vllm.ai/blog/2026-10-19-elastic-ep-near-zero-downtime>) | 译文 |
+| 2026-10-16 | Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly | [中文](../vllm-articles-zh/posts/2026-10-16-kimi-k3-megakernel.md) · [原文归档](posts/2026-10-16-kimi-k3-megakernel.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel>) | 译文 |
+| 2026-10-16 | Scaling Kimi K3 on AMD Instinct MI355X: Matching NVIDIA HGX B300 Throughput per GPU on AgentX | [中文](../vllm-articles-zh/posts/2026-10-16-kimi-k3-mi355x.md) · [原文归档](posts/2026-10-16-kimi-k3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-mi355x>) | 译文 |
+| 2026-10-16 | Serving Reflection Beam on vLLM from Day 0 | [中文](../vllm-articles-zh/posts/2026-10-16-reflection-beam.md) · [原文归档](posts/2026-10-16-reflection-beam.md) · [出处](<https://vllm.ai/blog/2026-10-16-reflection-beam>) | 译文 |
+| 2026-10-15 | Day 0 support for Muse Spark Open on vLLM | [中文](../vllm-articles-zh/posts/2026-10-15-muse-spark-open.md) · [原文归档](posts/2026-10-15-muse-spark-open.md) · [出处](<https://vllm.ai/blog/2026-10-15-muse-spark-open>) | 译文 |
+| 2026-10-15 | Announcing Day 0 Support for NVIDIA Nemotron 3.5 Super VL on vLLM | [中文](../vllm-articles-zh/posts/2026-10-15-nemotron-3-5-super-vl-vllm.md) · [原文归档](posts/2026-10-15-nemotron-3-5-super-vl-vllm.md) · [出处](<https://vllm.ai/blog/2026-10-15-nemotron-3-5-super-vl-vllm>) | 译文 |
 | 2026-10-14 | Adaptive Verification Without a Confidence Head | [中文](../vllm-articles-zh/posts/2026-10-14-adaptive-verification-online-estimator.md) · [原文归档](posts/2026-10-14-adaptive-verification-online-estimator.md) · [出处](<https://vllm.ai/blog/2026-10-14-adaptive-verification-online-estimator>) | 译文 |
 | 2026-10-14 | Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM | [中文](../vllm-articles-zh/posts/2026-10-14-nixl-push-connector.md) · [原文归档](posts/2026-10-14-nixl-push-connector.md) · [出处](<https://vllm.ai/blog/2026-10-14-nixl-push-connector>) | 译文 |
-| 2026-10-14 | Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven | [原文归档](posts/2026-10-14-train-inference-consistency.md) · [出处](<https://vllm.ai/blog/2026-10-14-train-inference-consistency>) | 待译 |
+| 2026-10-14 | Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven | [中文](../vllm-articles-zh/posts/2026-10-14-train-inference-consistency.md) · [原文归档](posts/2026-10-14-train-inference-consistency.md) · [出处](<https://vllm.ai/blog/2026-10-14-train-inference-consistency>) | 译文 |
 | 2026-10-12 | Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM | [中文](../vllm-articles-zh/posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [原文归档](posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [出处](<https://vllm.ai/blog/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload>) | 译文 |
 | 2026-10-12 | MAGI-2 Preview on vLLM-Omni: Bringing a 114B Audio-Video MoE DiT to Moore Threads MUSA with torchada | [中文](../vllm-articles-zh/posts/2026-10-12-magi2-preview-musa.md) · [原文归档](posts/2026-10-12-magi2-preview-musa.md) · [出处](<https://vllm.ai/blog/2026-10-12-magi2-preview-musa>) | 译文 |
 | 2026-10-09 | vLLM Support for NVIDIA Vera Rubin NVL72: 7.8x Throughput over GB200 NVL72 | [中文](../vllm-articles-zh/posts/2026-10-09-vera-rubin-preview.md) · [原文归档](posts/2026-10-09-vera-rubin-preview.md) · [出处](<https://vllm.ai/blog/2026-10-09-vera-rubin-preview>) | 译文 |
