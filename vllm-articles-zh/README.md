@@ -4,7 +4,7 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **160** 份 · 待译 **38** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **198** 份 · 中文 **168** 份 · 待译 **30** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
@@ -42,14 +42,14 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 | 2026-11-06 | Migrating vLLM to the LibTorch Stable ABI | [原文归档](../vllm-articles/posts/2026-11-06-stable-abi-cuda.md) · [出处](<https://vllm.ai/blog/2026-11-06-stable-abi-cuda>) | 待译 |
 | 2026-11-06 | VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training | [原文归档](../vllm-articles/posts/2026-11-06-verl-omni-v0-3-0.md) · [出处](<https://vllm.ai/blog/2026-11-06-verl-omni-v0-3-0>) | 待译 |
 | 2026-11-06 | Zero Mismatch, Simple Async RL: REINFORCE Zero, DeepSeek-V4.1 and Kimi K3.1 | [原文归档](../vllm-articles/posts/2026-11-06-zero-mismatch-async-rl.md) · [出处](<https://vllm.ai/blog/2026-11-06-zero-mismatch-async-rl>) | 待译 |
-| 2026-11-04 | Introducing Kinference: An Open Source Inference Control Plane for vLLM and Kubernetes | [原文归档](../vllm-articles/posts/2026-11-04-introducing-kinference.md) · [出处](<https://vllm.ai/blog/2026-11-04-introducing-kinference>) | 待译 |
-| 2026-11-04 | vLLM Delivers Day-0 Support for Kimi K3.1 Pro | [原文归档](../vllm-articles/posts/2026-11-04-kimi-k31-pro.md) · [出处](<https://vllm.ai/blog/2026-11-04-kimi-k31-pro>) | 待译 |
-| 2026-10-29 | Day 0 support for Mistral Large 4 on vLLM | [原文归档](../vllm-articles/posts/2026-10-29-mistral-large-4.md) · [出处](<https://vllm.ai/blog/2026-10-29-mistral-large-4>) | 待译 |
-| 2026-10-23 | Serving DeepSeek-V4.1-Flash at Scale: vLLM Matches DeepInfer and Scales to GB300 NVL72 | [原文归档](../vllm-articles/posts/2026-10-23-deepseek-v41-flash-pd-wide-ep.md) · [出处](<https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep>) | 待译 |
-| 2026-10-23 | GLM-5.3 Optimizations, Part 2: PCP, DCP, and Hybrid HiSparse on 16 H200s | [原文归档](../vllm-articles/posts/2026-10-23-glm53-part2-pcp-dcp-hisparse.md) · [出处](<https://vllm.ai/blog/2026-10-23-glm53-part2-pcp-dcp-hisparse>) | 待译 |
-| 2026-10-23 | vLLM Delivers Day-0 Support for MiniMax-M3.1-Flash | [原文归档](../vllm-articles/posts/2026-10-23-minimax-m31-flash.md) · [出处](<https://vllm.ai/blog/2026-10-23-minimax-m31-flash>) | 待译 |
-| 2026-10-21 | Day-0 Support for Flint on vLLM | [原文归档](../vllm-articles/posts/2026-10-21-flint.md) · [出处](<https://vllm.ai/blog/2026-10-21-flint>) | 待译 |
-| 2026-10-21 | Announcing Humming: Fast, Flexible Kernels for Quantized Inference | [原文归档](../vllm-articles/posts/2026-10-21-humming.md) · [出处](<https://vllm.ai/blog/2026-10-21-humming>) | 待译 |
+| 2026-11-04 | Kinference 发布：面向 vLLM 与 Kubernetes 的开源推理控制平面 | [中文](posts/2026-11-04-introducing-kinference.md) · [原文归档](../vllm-articles/posts/2026-11-04-introducing-kinference.md) · [出处](<https://vllm.ai/blog/2026-11-04-introducing-kinference>) | 译文 |
+| 2026-11-04 | vLLM 为 Kimi K3.1 Pro 提供 Day-0 支持 | [中文](posts/2026-11-04-kimi-k31-pro.md) · [原文归档](../vllm-articles/posts/2026-11-04-kimi-k31-pro.md) · [出处](<https://vllm.ai/blog/2026-11-04-kimi-k31-pro>) | 译文 |
+| 2026-10-29 | vLLM 对 Mistral Large 4 的 Day-0 支持 | [中文](posts/2026-10-29-mistral-large-4.md) · [原文归档](../vllm-articles/posts/2026-10-29-mistral-large-4.md) · [出处](<https://vllm.ai/blog/2026-10-29-mistral-large-4>) | 译文 |
+| 2026-10-23 | 大规模服务 DeepSeek-V4.1-Flash：vLLM 追平 DeepInfer 并扩展到 GB300 NVL72 | [中文](posts/2026-10-23-deepseek-v41-flash-pd-wide-ep.md) · [原文归档](../vllm-articles/posts/2026-10-23-deepseek-v41-flash-pd-wide-ep.md) · [出处](<https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep>) | 译文 |
+| 2026-10-23 | GLM-5.3 优化（第二部分）：16 块 H200 上的 PCP、DCP 与 Hybrid HiSparse | [中文](posts/2026-10-23-glm53-part2-pcp-dcp-hisparse.md) · [原文归档](../vllm-articles/posts/2026-10-23-glm53-part2-pcp-dcp-hisparse.md) · [出处](<https://vllm.ai/blog/2026-10-23-glm53-part2-pcp-dcp-hisparse>) | 译文 |
+| 2026-10-23 | vLLM 为 MiniMax-M3.1-Flash 提供 Day-0 支持 | [中文](posts/2026-10-23-minimax-m31-flash.md) · [原文归档](../vllm-articles/posts/2026-10-23-minimax-m31-flash.md) · [出处](<https://vllm.ai/blog/2026-10-23-minimax-m31-flash>) | 译文 |
+| 2026-10-21 | vLLM 对 Flint 的 Day-0 支持 | [中文](posts/2026-10-21-flint.md) · [原文归档](../vllm-articles/posts/2026-10-21-flint.md) · [出处](<https://vllm.ai/blog/2026-10-21-flint>) | 译文 |
+| 2026-10-21 | Humming 发布：快速、灵活的量化推理内核 | [中文](posts/2026-10-21-humming.md) · [原文归档](../vllm-articles/posts/2026-10-21-humming.md) · [出处](<https://vllm.ai/blog/2026-10-21-humming>) | 译文 |
 | 2026-10-20 | vLLM TorchTPU 发布 | [中文](posts/2026-10-20-vllm-torchtpu.md) · [原文归档](../vllm-articles/posts/2026-10-20-vllm-torchtpu.md) · [出处](<https://vllm.ai/blog/2026-10-20-vllm-torchtpu>) | 译文 |
 | 2026-10-19 | 在弹性专家并行中实现近零停机扩缩容 | [中文](posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [原文归档](../vllm-articles/posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [出处](<https://vllm.ai/blog/2026-10-19-elastic-ep-near-zero-downtime>) | 译文 |
 | 2026-10-16 | 在 vLLM 中极致优化 Kimi K3：快速而负责地推进 | [中文](posts/2026-10-16-kimi-k3-megakernel.md) · [原文归档](../vllm-articles/posts/2026-10-16-kimi-k3-megakernel.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel>) | 译文 |
