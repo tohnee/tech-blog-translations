@@ -15,7 +15,7 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **168** 份 · 待译 **30** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **198** 份 · 中文 **176** 份 · 待译 **22** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
@@ -45,14 +45,14 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 | 2026-11-23 | Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe | [原文归档](posts/2026-11-23-skip-the-dram-tier.md) · [出处](<https://vllm.ai/blog/2026-11-23-skip-the-dram-tier>) | 待译 |
 | 2026-11-20 | Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model | [原文归档](posts/2026-11-20-inkling2-mini.md) · [出处](<https://vllm.ai/blog/2026-11-20-inkling2-mini>) | 待译 |
 | 2026-11-18 | Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM | [原文归档](posts/2026-11-18-flydsl-monokernels.md) · [出处](<https://vllm.ai/blog/2026-11-18-flydsl-monokernels>) | 待译 |
-| 2026-11-12 | DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s | [原文归档](posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin>) | 待译 |
-| 2026-11-12 | Inkling 2 Small on vLLM: Day-0 Support | [原文归档](posts/2026-11-12-inkling2-small.md) · [出处](<https://vllm.ai/blog/2026-11-12-inkling2-small>) | 待译 |
-| 2026-11-12 | H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin | [原文归档](posts/2026-11-12-minimax-h3-image-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-minimax-h3-image-rubin>) | 待译 |
-| 2026-11-12 | Reinforcement Learning: Optimizing 0.6B Dense Models on TPU v7 via vLLM | [原文归档](posts/2026-11-12-rl-small-dense-tpu-v7.md) · [出处](<https://vllm.ai/blog/2026-11-12-rl-small-dense-tpu-v7>) | 待译 |
-| 2026-11-11 | Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD | [原文归档](posts/2026-11-11-encoder-disaggregation-epd.md) · [出处](<https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd>) | 待译 |
-| 2026-11-06 | Migrating vLLM to the LibTorch Stable ABI | [原文归档](posts/2026-11-06-stable-abi-cuda.md) · [出处](<https://vllm.ai/blog/2026-11-06-stable-abi-cuda>) | 待译 |
-| 2026-11-06 | VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training | [原文归档](posts/2026-11-06-verl-omni-v0-3-0.md) · [出处](<https://vllm.ai/blog/2026-11-06-verl-omni-v0-3-0>) | 待译 |
-| 2026-11-06 | Zero Mismatch, Simple Async RL: REINFORCE Zero, DeepSeek-V4.1 and Kimi K3.1 | [原文归档](posts/2026-11-06-zero-mismatch-async-rl.md) · [出处](<https://vllm.ai/blog/2026-11-06-zero-mismatch-async-rl>) | 待译 |
+| 2026-11-12 | DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s | [中文](../vllm-articles-zh/posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [原文归档](posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin>) | 译文 |
+| 2026-11-12 | Inkling 2 Small on vLLM: Day-0 Support | [中文](../vllm-articles-zh/posts/2026-11-12-inkling2-small.md) · [原文归档](posts/2026-11-12-inkling2-small.md) · [出处](<https://vllm.ai/blog/2026-11-12-inkling2-small>) | 译文 |
+| 2026-11-12 | H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin | [中文](../vllm-articles-zh/posts/2026-11-12-minimax-h3-image-rubin.md) · [原文归档](posts/2026-11-12-minimax-h3-image-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-minimax-h3-image-rubin>) | 译文 |
+| 2026-11-12 | Reinforcement Learning: Optimizing 0.6B Dense Models on TPU v7 via vLLM | [中文](../vllm-articles-zh/posts/2026-11-12-rl-small-dense-tpu-v7.md) · [原文归档](posts/2026-11-12-rl-small-dense-tpu-v7.md) · [出处](<https://vllm.ai/blog/2026-11-12-rl-small-dense-tpu-v7>) | 译文 |
+| 2026-11-11 | Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD | [中文](../vllm-articles-zh/posts/2026-11-11-encoder-disaggregation-epd.md) · [原文归档](posts/2026-11-11-encoder-disaggregation-epd.md) · [出处](<https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd>) | 译文 |
+| 2026-11-06 | Migrating vLLM to the LibTorch Stable ABI | [中文](../vllm-articles-zh/posts/2026-11-06-stable-abi-cuda.md) · [原文归档](posts/2026-11-06-stable-abi-cuda.md) · [出处](<https://vllm.ai/blog/2026-11-06-stable-abi-cuda>) | 译文 |
+| 2026-11-06 | VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training | [中文](../vllm-articles-zh/posts/2026-11-06-verl-omni-v0-3-0.md) · [原文归档](posts/2026-11-06-verl-omni-v0-3-0.md) · [出处](<https://vllm.ai/blog/2026-11-06-verl-omni-v0-3-0>) | 译文 |
+| 2026-11-06 | Zero Mismatch, Simple Async RL: REINFORCE Zero, DeepSeek-V4.1 and Kimi K3.1 | [中文](../vllm-articles-zh/posts/2026-11-06-zero-mismatch-async-rl.md) · [原文归档](posts/2026-11-06-zero-mismatch-async-rl.md) · [出处](<https://vllm.ai/blog/2026-11-06-zero-mismatch-async-rl>) | 译文 |
 | 2026-11-04 | Introducing Kinference: An Open Source Inference Control Plane for vLLM and Kubernetes | [中文](../vllm-articles-zh/posts/2026-11-04-introducing-kinference.md) · [原文归档](posts/2026-11-04-introducing-kinference.md) · [出处](<https://vllm.ai/blog/2026-11-04-introducing-kinference>) | 译文 |
 | 2026-11-04 | vLLM Delivers Day-0 Support for Kimi K3.1 Pro | [中文](../vllm-articles-zh/posts/2026-11-04-kimi-k31-pro.md) · [原文归档](posts/2026-11-04-kimi-k31-pro.md) · [出处](<https://vllm.ai/blog/2026-11-04-kimi-k31-pro>) | 译文 |
 | 2026-10-29 | Day 0 support for Mistral Large 4 on vLLM | [中文](../vllm-articles-zh/posts/2026-10-29-mistral-large-4.md) · [原文归档](posts/2026-10-29-mistral-large-4.md) · [出处](<https://vllm.ai/blog/2026-10-29-mistral-large-4>) | 译文 |
