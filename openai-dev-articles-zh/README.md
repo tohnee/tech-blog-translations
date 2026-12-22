@@ -12,7 +12,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **40** 份 · 中文 **38** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
+> 原文归档 **40** 份 · 中文 **40** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
 
 ## 归档目录
 
@@ -21,9 +21,9 @@
 | 2026-12-13 | 用 GPT-6.3 Astra 构建照片级真实的浏览器游戏 | [中文](posts/building-afterlight-with-astra.md) · [原文归档](../openai-dev-articles/posts/building-afterlight-with-astra.md) · [出处](<https://developers.openai.com/blog/building-afterlight-with-astra/>) | 译文 |
 | 2026-12-11 | 用 Audio Understanding 评估和调优 GPT-Live 对话 | [中文](posts/evaluating-gpt-live-with-audio-understanding.md) · [原文归档](../openai-dev-articles/posts/evaluating-gpt-live-with-audio-understanding.md) · [出处](<https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding/>) | 译文 |
 | 2026-11-24 | 用 Codex 进行生产环境监控 | [中文](posts/production-monitoring-with-codex.md) · [原文归档](../openai-dev-articles/posts/production-monitoring-with-codex.md) · [出处](<https://developers.openai.com/blog/production-monitoring-with-codex/>) | 译文 |
-| 2026-11-23 | Building security review into your SDLC with Codex Security | [原文归档](../openai-dev-articles/posts/building-security-review-into-your-sdlc-with-codex-security.md) · [出处](<https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security/>) | 待译 |
+| 2026-11-23 | 用 Codex Security 将安全审查融入你的 SDLC | [中文](posts/building-security-review-into-your-sdlc-with-codex-security.md) · [原文归档](../openai-dev-articles/posts/building-security-review-into-your-sdlc-with-codex-security.md) · [出处](<https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security/>) | 译文 |
 | 2026-11-20 | 我如何借助 Ultrafast 保持心流 | [中文](posts/how-i-stay-in-the-flow-with-ultrafast.md) · [原文归档](../openai-dev-articles/posts/how-i-stay-in-the-flow-with-ultrafast.md) · [出处](<https://developers.openai.com/blog/how-i-stay-in-the-flow-with-ultrafast/>) | 译文 |
-| 2026-11-20 | Time awareness and async input for personal agents | [原文归档](../openai-dev-articles/posts/time-awareness-and-async-input-for-personal-agents.md) · [出处](<https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents/>) | 待译 |
+| 2026-11-20 | 个人智能体的时间感知与异步输入 | [中文](posts/time-awareness-and-async-input-for-personal-agents.md) · [原文归档](../openai-dev-articles/posts/time-awareness-and-async-input-for-personal-agents.md) · [出处](<https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents/>) | 译文 |
 | 2026-11-19 | 针对语言与地区口音为 GPT-Live 编写提示词 | [中文](posts/prompting-multilingual-voice-agents.md) · [原文归档](../openai-dev-articles/posts/prompting-multilingual-voice-agents.md) · [出处](<https://developers.openai.com/blog/prompting-multilingual-voice-agents/>) | 译文 |
 | 2026-11-12 | 在 OpenAI 保护 OpenClaw 这类常驻智能体 | [中文](posts/securing-persistent-agents-like-openclaw-at-openai.md) · [原文归档](../openai-dev-articles/posts/securing-persistent-agents-like-openclaw-at-openai.md) · [出处](<https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai/>) | 译文 |
 | 2026-11-10 | 把语音智能体推向更远：四个 GPT-Live 构建案例深度剖析 | [中文](posts/pushing-voice-agents-further.md) · [原文归档](../openai-dev-articles/posts/pushing-voice-agents-further.md) · [出处](<https://developers.openai.com/blog/pushing-voice-agents-further/>) | 译文 |
