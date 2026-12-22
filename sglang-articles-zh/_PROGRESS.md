@@ -6,9 +6,9 @@ frontmatter：title 换中文，新增 title_en + source（https://lmsys.org/blo
 
 语料：LMSYS 官方博客 markdown 源（lm-sys/lm-sys.github.io/blog/，SGLang 官方文档站的同步来源），2024-01→2026-09，SGLang 及其生态（slime/Miles/SGLang-Diffusion/Jax）共 96 篇。非技术内容（Arena/排行榜/Vicuna 等）已排除。
 
-## 状态：2026-09-12 存量 96/96 完成；2026-12-21 复核 英文 130 / 中文 123 / 待译 7
+## 状态：2026-09-12 存量 96/96 完成；2026-12-22 复核 英文 133 / 中文 125 / 待译 8
 
-2026-09-12 之后 LMSYS 博客持续更新，增量文章的文件名带日期前缀，直接放在 `sglang-articles/` 根目录；完整对照以 [README](README.md) 目录为准。2026-12-21 每日同步补译 5 篇：2026-11-18-humming-sglang、2026-11-17-sglang-summit-recap、2026-11-30-project-iris、2026-11-05-muse-spark-open-ultrafast、2026-12-02-paged-experts。**待译 7 篇**：2026-08-29-sglang-ssd-expert-pack、2026-09-25-sglang-decision-models、2026-10-15-meta-muse-spark-open、2026-10-25-minite、2026-10-26-cf-security、2026-11-01-glm53-h200-pd、2026-11-05-deepseek-v41-h200-pd-optimization。增量译文的 `translated` 为实际翻译日期；作者行写成“<作者> <日期>”，中间留一个空格。
+2026-09-12 之后 LMSYS 博客持续更新，增量文章的文件名带日期前缀，直接放在 `sglang-articles/` 根目录；完整对照以 [README](README.md) 目录为准。2026-12-21 每日同步补译 5 篇：2026-11-18-humming-sglang、2026-11-17-sglang-summit-recap、2026-11-30-project-iris、2026-11-05-muse-spark-open-ultrafast、2026-12-02-paged-experts；2026-12-22 归档 3 篇新文（2026-12-08-qwen38-flash-next-mi355x、2026-12-11-sglang-generative-retrieval、2026-12-16-glm53-mxfp4-h200）并补译 2 篇（2026-11-01-glm53-h200-pd、2026-10-26-cf-security）。**待译 8 篇**：2026-08-29-sglang-ssd-expert-pack、2026-09-25-sglang-decision-models、2026-10-15-meta-muse-spark-open、2026-10-25-minite、2026-11-05-deepseek-v41-h200-pd-optimization、2026-12-08-qwen38-flash-next-mi355x、2026-12-11-sglang-generative-retrieval、2026-12-16-glm53-mxfp4-h200。增量译文的 `translated` 为实际翻译日期；作者行写成“<作者> <日期>”，中间留一个空格。
 
 - [x] 2024-01-17-sglang
 

@@ -10,16 +10,34 @@
 
 ### Google DeepMind
 
-原文归档 **355** 份 · 中文 **355** 份 · 待译 **0** 份 · [来源目录](deepmind-articles-zh/README.md)
+原文归档 **373** 份 · 中文 **355** 份 · 待译 **18** 份 · [来源目录](deepmind-articles-zh/README.md)
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-15 | How Gemini 4 is helping scientists accelerate their research | [原文归档](deepmind-articles/posts/gemini-4-accelerating-science.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/>) | 待译 |
+| 2026-12-15 | Lyria 4: Evolving music generation into co-production | [原文归档](deepmind-articles/posts/lyria-4.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/>) | 待译 |
+| 2026-12-11 | Easing power grid congestion | [原文归档](deepmind-articles/posts/canos-pst-and-canos-switch-easing-power-grid-congestion.md) · [出处](<https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/>) | 待译 |
+| 2026-12-10 | These organizations are applying AI to climate and nature solutions | [原文归档](deepmind-articles/posts/ai-planet-accelerator-demo-day-2026.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/ai-planet-accelerator-demo-day-2026/>) | 待译 |
 | 2026-12-10 | AlphaFold Kinome：绘制细胞内部的“接线图” | [中文](deepmind-articles-zh/posts/alphafold-kinome-mapping-the-internal-wiring-of-the-cell.md) · [原文归档](deepmind-articles/posts/alphafold-kinome-mapping-the-internal-wiring-of-the-cell.md) · [出处](<https://deepmind.google/blog/alphafold-kinome-mapping-the-internal-wiring-of-the-cell/>) | 译文 |
+| 2026-12-09 | Google DeepMind and Cancer Research UK are launching a new fellowship for data science. | [原文归档](deepmind-articles/posts/cancer-research-uk-fellowship.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cancer-research-uk-fellowship/>) | 待译 |
 | 2026-12-01 | CellGemma：预测细胞反应，助力加速癌症研究 | [中文](deepmind-articles-zh/posts/cellgemma.md) · [原文归档](deepmind-articles/posts/cellgemma.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/>) | 译文 |
 | 2026-12-01 | 用 Google Antigravity 实现准确的科学数据整编与引文核验 | [中文](deepmind-articles-zh/posts/scientific-data-curation-citation-verification-with-google-antigravity.md) · [原文归档](deepmind-articles/posts/scientific-data-curation-citation-verification-with-google-antigravity.md) · [出处](<https://deepmind.google/blog/scientific-data-curation-citation-verification-with-google-antigravity/>) | 译文 |
+| 2026-11-25 | From spectrum to structure: Identifying molecules with Mass Spec Skills for Google Antigravity | [原文归档](deepmind-articles/posts/interpreting-mass-spectra-with-google-antigravity.md) · [出处](<https://deepmind.google/blog/interpreting-mass-spectra-with-google-antigravity/>) | 待译 |
+| 2026-11-23 | Finding faster quantum algorithms with agents and formal verification | [原文归档](deepmind-articles/posts/finding-faster-quantum-algorithms-with-agents-and-formal-verification.md) · [出处](<https://deepmind.google/blog/finding-faster-quantum-algorithms-with-agents-and-formal-verification/>) | 待译 |
+| 2026-11-18 | Genie 4 is now available | [原文归档](deepmind-articles/posts/genie-4-now-available-project-genie.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/genie-4-now-available-project-genie/>) | 待译 |
+| 2026-11-13 | Opening the datasets behind our AI weather models | [原文归档](deepmind-articles/posts/opening-the-datasets-behind-our-ai-weather-models.md) · [出处](<https://deepmind.google/blog/opening-the-datasets-behind-our-ai-weather-models/>) | 待译 |
 | 2026-11-11 | AlphaGenome 2：解码细胞如何读取 DNA，以更好地理解疾病 | [中文](deepmind-articles-zh/posts/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease.md) · [原文归档](deepmind-articles/posts/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease.md) · [出处](<https://deepmind.google/blog/alphagenome-2-deciphering-how-cells-read-dna-to-better-understand-disease/>) | 译文 |
+| 2026-11-10 | Gemini Robotics 2.5 accelerates real-world general dexterity | [原文归档](deepmind-articles/posts/gemini-robotics-2-5-accelerates-real-world-physical-intelligence.md) · [出处](<https://deepmind.google/blog/gemini-robotics-2-5-accelerates-real-world-physical-intelligence/>) | 待译 |
+| 2026-11-10 | Introducing AlphaProof Code: a breakthrough in verifying complex software at depth | [原文归档](deepmind-articles/posts/introducing-alphaproof-code.md) · [出处](<https://deepmind.google/blog/introducing-alphaproof-code/>) | 待译 |
+| 2026-11-03 | Agentic cheminformatics with Google Antigravity | [原文归档](deepmind-articles/posts/agentic-cheminformatics-with-google-antigravity.md) · [出处](<https://deepmind.google/blog/agentic-cheminformatics-with-google-antigravity/>) | 待译 |
+| 2026-10-31 | Speeding up planning decisions with AI | [原文归档](deepmind-articles/posts/speeding-up-planning-decisions-with-ai.md) · [出处](<https://deepmind.google/blog/speeding-up-planning-decisions-with-ai/>) | 待译 |
+| 2026-10-27 | Genie 4: A new generation of world simulation | [原文归档](deepmind-articles/posts/genie-4-a-new-generation-of-world-simulation.md) · [出处](<https://deepmind.google/blog/genie-4-a-new-generation-of-world-simulation/>) | 待译 |
+| 2026-10-22 | Beyond tree cover: mapping the world’s forest types | [原文归档](deepmind-articles/posts/beyond-tree-cover-mapping-the-worlds-forest-types.md) · [出处](<https://deepmind.google/blog/beyond-tree-cover-mapping-the-worlds-forest-types/>) | 待译 |
+| 2026-10-15 | Accelerating the search for antimicrobial peptides with Google Antigravity | [原文归档](deepmind-articles/posts/accelerating-antimicrobial-discovery.md) · [出处](<https://deepmind.google/blog/accelerating-antimicrobial-discovery/>) | 待译 |
+| 2026-10-14 | Google DeepMind and Singapore Government collaborate to build fine-tuned AI model for scam detection | [原文归档](deepmind-articles/posts/on-device-ai-scam-detection-mddi.md) · [出处](<https://deepmind.google/blog/on-device-ai-scam-detection-mddi/>) | 待译 |
 | 2026-10-07 | 我们正在让全球用户更轻松地识别 AI 生成内容。 | [中文](deepmind-articles-zh/posts/synth-id-ai-content.md) · [原文归档](deepmind-articles/posts/synth-id-ai-content.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synth-id-ai-content/>) | 译文 |
 | 2026-09-30 | 我们推出 SynthID Bio：将水印技术引入合成生物学 | [中文](deepmind-articles-zh/posts/synthid-bio.md) · [原文归档](deepmind-articles/posts/synthid-bio.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/synthid-bio/>) | 译文 |
+| 2026-09-23 | Advancing Private AI Compute with secure, server-side memory | [原文归档](deepmind-articles/posts/advancing-private-ai-compute-with-secure-server-side-memory.md) · [出处](<https://deepmind.google/blog/advancing-private-ai-compute-with-secure-server-side-memory/>) | 待译 |
 | 2026-09-08 | AlphaGenome Atlas：人类基因组中每一种可能的 DNA 字母变化的预测图谱 | [中文](deepmind-articles-zh/posts/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome.md) · [原文归档](deepmind-articles/posts/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome.md) · [出处](<https://deepmind.google/blog/alphagenome-atlas-a-predictive-map-of-every-possible-dna-letter-change-in-the-human-genome/>) | 译文 |
 | 2026-08-27 | 试点全球首个双盲 AI 评测 | [中文](deepmind-articles-zh/posts/piloting-the-worlds-first-double-blind-ai-evaluations.md) · [原文归档](deepmind-articles/posts/piloting-the-worlds-first-double-blind-ai-evaluations.md) · [出处](<https://deepmind.google/blog/piloting-the-worlds-first-double-blind-ai-evaluations/>) | 译文 |
 | 2026-08-21 | 从 Atari 到 EVE Online：建立在 15 年游戏 AI 研究之上 | [中文](deepmind-articles-zh/posts/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games.md) · [原文归档](deepmind-articles/posts/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games.md) · [出处](<https://deepmind.google/blog/from-atari-to-eve-online-building-on-15-years-of-ai-research-in-games/>) | 译文 |
@@ -372,10 +390,19 @@
 
 ### Gemini
 
-原文归档 **131** 份 · 中文 **130** 份 · 待译 **1** 份 · [来源目录](gemini-articles-zh/README.md)
+原文归档 **140** 份 · 中文 **130** 份 · 待译 **10** 份 · [来源目录](gemini-articles-zh/README.md)
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-18 | Introducing Gemini Helium | [原文归档](gemini-articles/posts/introducing-gemini-helium.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/>) | 待译 |
+| 2026-12-16 | Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 | [原文归档](gemini-articles/posts/gemini-live-duplex-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/>) | 待译 |
+| 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium | [原文归档](gemini-articles/posts/gemini-titanium-frontier-cyber-defense.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) | 待译 |
+| 2026-12-15 | Gemini Decision 2: A frontier decision model | [原文归档](gemini-articles/posts/gemini-decision-2.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/>) | 待译 |
+| 2026-12-14 | Meet the new Gemini agent, built to stay steps ahead | [原文归档](gemini-articles/posts/new-gemini-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/>) | 待译 |
+| 2026-12-14 | The biggest upgrade to Gemini Live yet | [原文归档](gemini-articles/posts/new-gemini-live-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/>) | 待译 |
+| 2026-12-10 | Hand off more to-dos with new connected apps in Gemini. | [原文归档](gemini-articles/posts/connected-apps.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/>) | 待译 |
+| 2026-12-10 | Accurate, robust transcription for real-world audio | [原文归档](gemini-articles/posts/gemini-transcribe-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/>) | 待译 |
+| 2026-12-08 | Introducing Nano Banana 3 and a fresh new image experience in Gemini | [原文归档](gemini-articles/posts/nano-banana-3-gemini-app.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/>) | 待译 |
 | 2026-12-08 | Nano Banana 3 brings precise creative control to your images | [原文归档](gemini-articles/posts/nano-banana-3.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>) | 待译 |
 | 2026-10-13 | Gemini 4 Argon：为攻克你最棘手的难题而生 | [中文](gemini-articles-zh/posts/introducing-gemini-4-argon.md) · [原文归档](gemini-articles/posts/introducing-gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/>) | 译文 |
 | 2026-09-30 | 让 Gemini 中的技能帮你搞定最重复的任务 | [中文](gemini-articles-zh/posts/automate-tasks-with-skills.md) · [原文归档](gemini-articles/posts/automate-tasks-with-skills.md) · [出处](<https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/>) | 译文 |
@@ -510,12 +537,27 @@
 
 ### Google Blog
 
-原文归档 **252** 份 · 中文 **251** 份 · 待译 **1** 份 · [来源目录](google-blog-articles-zh/README.md)
+原文归档 **267** 份 · 中文 **251** 份 · 待译 **16** 份 · [来源目录](google-blog-articles-zh/README.md)
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-17 | Introducing EmbeddingGemma for Biomedicine | [原文归档](google-blog-articles/posts/embeddinggemma-biomed.md) · [出处](<https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/>) | 待译 |
+| 2026-12-17 | Inside our project to curb stop-and-go traffic | [原文归档](google-blog-articles/posts/green-light-traffic-reduction.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/>) | 待译 |
+| 2026-12-16 | Here’s how we're helping communities and public health teams with Outbreak Resilience. | [原文归档](google-blog-articles/posts/google-earth-ai-outbreak-resilience.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/google-earth-ai-outbreak-resilience/>) | 待译 |
+| 2026-12-16 | Make learning more engaging with Immersive Audio Overviews in Gemini Notebook. | [原文归档](google-blog-articles/posts/immersive-audio-overviews-gemini-notebook.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-notebook/immersive-audio-overviews-gemini-notebook/>) | 待译 |
+| 2026-12-15 | 3 things we learned from 60 million AI interactions | [原文归档](google-blog-articles/posts/ai-economy-atlas-december-2026.md) · [出处](<https://blog.google/innovation-and-ai/technology/ai/ai-economy-atlas-december-2026/>) | 待译 |
+| 2026-12-15 | How scientists really use AI, according to new data | [原文归档](google-blog-articles/posts/ai-science-research-december-2026.md) · [出处](<https://blog.google/innovation-and-ai/technology/ai/ai-science-research-december-2026/>) | 待译 |
+| 2026-12-15 | Announcing the first research projects selected for REPLIQA | [原文归档](google-blog-articles/posts/first-research-projects-selected-repliqa.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/quantum-computing/first-research-projects-selected-repliqa/>) | 待译 |
+| 2026-12-15 | A more helpful creative agent in Google Flow | [原文归档](google-blog-articles/posts/google-flow-agent-preview.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-labs/google-flow-agent-preview/>) | 待译 |
+| 2026-12-15 | Introducing Lyria 4 in Google Flow Music | [原文归档](google-blog-articles/posts/introducing-lyria-4.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-labs/introducing-lyria-4/>) | 待译 |
+| 2026-12-11 | 10 years of showing our work in health and AI | [原文归档](google-blog-articles/posts/10-years-health-ai-research.md) · [出处](<https://blog.google/innovation-and-ai/technology/health/10-years-health-ai-research/>) | 待译 |
+| 2026-12-10 | New updates to SynthID Detector | [原文归档](google-blog-articles/posts/new-updates-to-synthid-detector.md) · [出处](<https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector/>) | 待译 |
+| 2026-12-10 | Playground is expanding to more countries and languages around the world. | [原文归档](google-blog-articles/posts/playground-expansion.md) · [出处](<https://blog.google/innovation-and-ai/technology/ai/playground-expansion/>) | 待译 |
+| 2026-12-09 | Partnering with scientists and clinicians to advance cancer research | [原文归档](google-blog-articles/posts/ai-cancer-research-partnerships.md) · [出处](<https://blog.google/innovation-and-ai/technology/health/ai-cancer-research-partnerships/>) | 待译 |
 | 2026-12-09 | Gemini Notebook 提升回答质量 | [中文](google-blog-articles-zh/posts/better-quality-speed-gemini-notebook.md) · [原文归档](google-blog-articles/posts/better-quality-speed-gemini-notebook.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-notebook/better-quality-speed-gemini-notebook/>) | 译文 |
+| 2026-12-09 | Try your Google AI Ultra plan in eligible coding agents | [原文归档](google-blog-articles/posts/google-ai-ultra-eligible-coding-agents.md) · [出处](<https://blog.google/innovation-and-ai/technology/developers-tools/google-ai-ultra-eligible-coding-agents/>) | 待译 |
 | 2026-12-09 | Bringing a Google quantum computer to MIT’s campus | [原文归档](google-blog-articles/posts/google-quantum-computer-mit.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/quantum-computing/google-quantum-computer-mit/>) | 待译 |
+| 2026-12-09 | We’re co-designing an AI research assistant for policymakers. | [原文归档](google-blog-articles/posts/policy-compass-south-africa-ai-research.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/policy-compass-south-africa-ai-research/>) | 待译 |
 | 2026-10-15 | 我们如何帮助全世界为自然灾害做准备 | [中文](google-blog-articles-zh/posts/crisis-resilience-white-paper.md) · [原文归档](google-blog-articles/posts/crisis-resilience-white-paper.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/crisis-resilience-white-paper/>) | 译文 |
 | 2026-10-15 | 见证魔力：Google 攻克量子计算的一大瓶颈 | [中文](google-blog-articles-zh/posts/magic-state-cultivation-quantum-computing.md) · [原文归档](google-blog-articles/posts/magic-state-cultivation-quantum-computing.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/quantum-computing/magic-state-cultivation-quantum-computing/>) | 译文 |
 | 2026-10-14 | Research@ 2026：全新能力与智能 | [中文](google-blog-articles-zh/posts/research-capabilities-intelligence-2026.md) · [原文归档](google-blog-articles/posts/research-capabilities-intelligence-2026.md) · [出处](<https://blog.google/innovation-and-ai/technology/research/research-capabilities-intelligence-2026/>) | 译文 |

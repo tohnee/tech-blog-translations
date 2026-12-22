@@ -8,12 +8,15 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **130** 份 · 中文 **123** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
+> 原文归档 **133** 份 · 中文 **125** 份 · 待译 **8** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-16 | Efficient GLM-5.3-Flash-MXFP4 Serving on H200: Turning Memory Savings into Throughput | [原文归档](../sglang-articles/2026-12-16-glm53-mxfp4-h200.md) | 待译 |
+| 2026-12-11 | Generative Retrieval in SGLang: Production-Scale Constrained Beam Search | [原文归档](../sglang-articles/2026-12-11-sglang-generative-retrieval.md) | 待译 |
+| 2026-12-08 | Qwen3.8-Flash-Next on AMD Instinct™ MI355X: Fast Serving and Optimization with SGLang | [原文归档](../sglang-articles/2026-12-08-qwen38-flash-next-mi355x.md) | 待译 |
 | 2026-12-04 | SGLang v1.0 正式发布 | [中文](2026-12-04-sglang-v1.md) · [原文归档](../sglang-articles/2026-12-04-sglang-v1.md) · [出处](<https://lmsys.org/blog/2026-12-04-sglang-v1/>) | 译文 |
 | 2026-12-02 | Paged Experts：在 SGLang 中服务超出 GPU 显存容量的 MoE 模型 | [中文](2026-12-02-paged-experts.md) · [原文归档](../sglang-articles/2026-12-02-paged-experts.md) · [出处](<https://lmsys.org/blog/2026-12-02-paged-experts/>) | 译文 |
 | 2026-12-01 | SGLang 与 Miles 为 Amazon Ergo 提供 Day-0 支持 | [中文](2026-12-01-amazon-ergo.md) · [原文归档](../sglang-articles/2026-12-01-amazon-ergo.md) · [出处](<https://lmsys.org/blog/2026-12-01-amazon-ergo/>) | 译文 |
@@ -32,9 +35,9 @@
 | 2026-11-10 | Optimizing DeepSeek-V4.1 on H200 with SGLang PD Disaggregation | [原文归档](../sglang-articles/2026-11-05-deepseek-v41-h200-pd-optimization.md) | 待译 |
 | 2026-11-05 | XM-Sparse：用 Netpreme X-Mem™ 推进稀疏注意力的吞吐前沿 | [中文](2026-11-04-xm-sparse.md) · [原文归档](../sglang-articles/2026-11-04-xm-sparse.md) · [出处](<https://lmsys.org/blog/2026-11-04-xm-sparse/>) | 译文 |
 | 2026-11-02 | HiCache：跨多种并行策略与分布式推理服务 | [中文](2026-11-02-hicache-distributed-serving.md) · [原文归档](../sglang-articles/2026-11-02-hicache-distributed-serving.md) · [出处](<https://lmsys.org/blog/2026-11-02-hicache-distributed-serving/>) | 译文 |
-| 2026-11-01 | Accelerating GLM-5.3-Flash on H200: High-Throughput Disaggregated Serving | [原文归档](../sglang-articles/2026-11-01-glm53-h200-pd.md) | 待译 |
+| 2026-11-01 | 在 H200 上加速 GLM‑5.3‑Flash：高吞吐分离式服务 | [中文](2026-11-01-glm53-h200-pd.md) · [原文归档](../sglang-articles/2026-11-01-glm53-h200-pd.md) · [出处](<https://lmsys.org/blog/2026-11-01-glm53-h200-pd/>) | 译文 |
 | 2026-10-29 | 在 MI355X 上用 Miles 训练 SWE 智能体：驯服长尾轨迹与复杂沙箱协同 | [中文](2026-10-22-miles-mi355x-agentic-rl.md) · [原文归档](../sglang-articles/2026-10-22-miles-mi355x-agentic-rl.md) · [出处](<https://lmsys.org/blog/2026-10-22-miles-mi355x-agentic-rl/>) | 译文 |
-| 2026-10-26 | SGLang security update: improving request isolation | [原文归档](../sglang-articles/2026-10-26-cf-security.md) | 待译 |
+| 2026-10-26 | SGLang 安全更新：改进请求隔离 | [中文](2026-10-26-cf-security.md) · [原文归档](../sglang-articles/2026-10-26-cf-security.md) · [出处](<https://lmsys.org/blog/2026-10-26-cf-security/>) | 译文 |
 | 2026-10-25 | miniTE Technical Report: Stable and Efficient Reinforcement Learning with Native NVFP4 | [原文归档](../sglang-articles/2026-10-25-minite.md) | 待译 |
 | 2026-10-24 | 不止于 DeepInfer：SGLang 交付了什么 | [中文](2026-10-24-dsv41-deepinfer.md) · [原文归档](../sglang-articles/2026-10-24-dsv41-deepinfer.md) · [出处](<https://lmsys.org/blog/2026-10-24-dsv41-deepinfer/>) | 译文 |
 | 2026-10-22 | SGLang AWS Trainium 插件 Beta 版正式发布 | [中文](2026-10-22-sglang-trainium-beta.md) · [原文归档](../sglang-articles/2026-10-22-sglang-trainium-beta.md) · [出处](<https://lmsys.org/blog/2026-10-22-sglang-trainium-beta/>) | 译文 |

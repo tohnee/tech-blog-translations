@@ -938,6 +938,356 @@
     "url": "https://vllm.ai/blog/2026-09-10-tiered-kv-offloading"
   },
   {
+    "slug": "2026-09-13-kimi-k3-performance-optimization",
+    "title": "Kimi K3 Performance Optimizations in vLLM: The Road to 2.8× Throughput",
+    "date": "2026-09-13",
+    "description": "Kimi K3 serving optimizations across scheduling, KDA prefix caching, ReplaySSM state recovery, PD disaggregation and state offload, parallelism, MoE, and GPU ke",
+    "url": "https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization"
+  },
+  {
+    "slug": "2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency",
+    "title": "vime × RL-Kernel × AMD: Bitwise Train–Rollout Consistency on ROCm",
+    "date": "2026-09-14",
+    "description": "vime and RL-Kernel align selected-token logprobs bit for bit across Megatron training and vLLM rollout on AMD Instinct MI300X, with zero mismatches across 200 G",
+    "url": "https://vllm.ai/blog/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency"
+  },
+  {
+    "slug": "2026-09-15-kimi-k3-dspark",
+    "title": "How we trained the fastest DSpark for Kimi-K3 using GB300 NVL72",
+    "date": "2026-09-15",
+    "description": "How Speculators and Mooncake enabled multi-node DSpark training for Kimi K3.",
+    "url": "https://vllm.ai/blog/2026-09-15-kimi-k3-dspark"
+  },
+  {
+    "slug": "2026-09-15-novita-chord-w4a16-moe",
+    "title": "vLLM x Novita AI: Chord, Faster INT4 MoE for Kimi K2.x. Up to 1.3x on H200, 2.15x on Untuned B300",
+    "date": "2026-09-15",
+    "description": "Novita AI has open-sourced Chord, a high-performance W4A16 MoE CUDA kernel for Kimi K2.x serving shapes, with a Humming-compatible indexed path and grouped SM90",
+    "url": "https://vllm.ai/blog/2026-09-15-novita-chord-w4a16-moe"
+  },
+  {
+    "slug": "2026-09-18-pynvvideocodec",
+    "title": "Scaling Multi-GPU Video Captioning with PyNvVideoCodec and vLLM",
+    "date": "2026-09-18",
+    "description": "How to leverage NVIDIA Hardware Video Decoders to Achieve Multi-GPU Scaling in Video Captioning and Description tasks.",
+    "url": "https://vllm.ai/blog/2026-09-18-pynvvideocodec"
+  },
+  {
+    "slug": "2026-09-21-qwen38-pd-serving",
+    "title": "PD Serving of Qwen3.8-2.4T",
+    "date": "2026-09-21",
+    "description": "How vLLM reaches 5K throughput and 180 interactivity on Qwen3.8-2.4T with GB300 NVL72 PD serving and how to reproduce results yourself.",
+    "url": "https://vllm.ai/blog/2026-09-21-qwen38-pd-serving"
+  },
+  {
+    "slug": "2026-09-22-python-bytecode-startup",
+    "title": "Reducing vLLM startup time with one uv flag",
+    "date": "2026-09-22",
+    "description": "Shipping Python bytecode saved about 18 seconds per startup in H100 server benchmarks, with images and models already local.",
+    "url": "https://vllm.ai/blog/2026-09-22-python-bytecode-startup"
+  },
+  {
+    "slug": "2026-09-22-vllm-metal-v0-28-0",
+    "title": "Announcing vllm-metal: Concurrent Serving on Apple Silicon",
+    "date": "2026-09-22",
+    "description": "vllm-metal brings vLLM's paged, continuously batched serving stack to Apple Silicon, with flatter TTFT under concurrent agent load, batched MTP, and automatic M",
+    "url": "https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0"
+  },
+  {
+    "slug": "2026-09-24-watermarking-in-vllm",
+    "title": "Watermarking in vLLM",
+    "date": "2026-09-24",
+    "description": "How vLLM implements distribution-preserving Gumbel-max text watermarking with efficient GPU kernels, statistical detection, speculative decoding, and repeated-c",
+    "url": "https://vllm.ai/blog/2026-09-24-watermarking-in-vllm"
+  },
+  {
+    "slug": "2026-09-29-disaggregated-serving-guide",
+    "title": "Taking vLLM Apart: A Practical Guide to Disaggregated Serving",
+    "date": "2026-09-29",
+    "description": "What disaggregated serving actually buys you, how to run it end to end in vLLM today with prefill/decode plus the new GPU-less frontend and the things we're sti",
+    "url": "https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide"
+  },
+  {
+    "slug": "2026-10-07-deepseek-v41-flash",
+    "title": "DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0",
+    "date": "2026-10-07",
+    "description": "Within three weeks of release, vLLM made DeepSeek-V4.1-Flash 1.9x faster at low concurrency and lifted its throughput 5x on SemiAnalysis AgentX, with SWA bounde",
+    "url": "https://vllm.ai/blog/2026-10-07-deepseek-v41-flash"
+  },
+  {
+    "slug": "2026-10-09-vera-rubin-preview",
+    "title": "vLLM Support for NVIDIA Vera Rubin NVL72: 7.8x Throughput over GB200 NVL72",
+    "date": "2026-10-09",
+    "description": "vLLM now runs on NVIDIA Vera Rubin NVL72 with day-0 model support, Rubin-tuned FlashInfer kernels, and locality-aware MoE, delivering 7.8x the per-GPU throughpu",
+    "url": "https://vllm.ai/blog/2026-10-09-vera-rubin-preview"
+  },
+  {
+    "slug": "2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload",
+    "title": "Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM",
+    "date": "2026-10-12",
+    "description": "Bi-directional KV transfer lets vLLM prefill nodes reuse previously computed KV from decode nodes on later conversation turns, cutting redundant prefill recompu",
+    "url": "https://vllm.ai/blog/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload"
+  },
+  {
+    "slug": "2026-10-12-magi2-preview-musa",
+    "title": "MAGI-2 Preview on vLLM-Omni: Bringing a 114B Audio-Video MoE DiT to Moore Threads MUSA with torchada",
+    "date": "2026-10-12",
+    "description": "vLLM-Omni runs Sand AI's MAGI-2 Preview audio-video generation model on eight Moore Threads MTT S5000 GPUs through torchada's CUDA compatibility layer, then opt",
+    "url": "https://vllm.ai/blog/2026-10-12-magi2-preview-musa"
+  },
+  {
+    "slug": "2026-10-14-adaptive-verification-online-estimator",
+    "title": "Adaptive Verification Without a Confidence Head",
+    "date": "2026-10-14",
+    "description": "An online-fitted acceptance estimator that lets every draft-model speculator use Adaptive Verification, by predicting the target's acceptance probability from t",
+    "url": "https://vllm.ai/blog/2026-10-14-adaptive-verification-online-estimator"
+  },
+  {
+    "slug": "2026-10-14-nixl-push-connector",
+    "title": "Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM",
+    "date": "2026-10-14",
+    "description": "A push-based NIXL connector for vLLM disaggregated serving: the prefill instance writes KV directly into decode memory over RDMA, taking the router relay, decod",
+    "url": "https://vllm.ai/blog/2026-10-14-nixl-push-connector"
+  },
+  {
+    "slug": "2026-10-14-train-inference-consistency",
+    "title": "Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven",
+    "date": "2026-10-14",
+    "description": "We make vLLM rollout and the training forward give bitwise identical logprobs on DeepSeek-V4-Flash and Nemotron-3.5-Lightning-30B-A3B (NVFP4), keep 91% of rollo",
+    "url": "https://vllm.ai/blog/2026-10-14-train-inference-consistency"
+  },
+  {
+    "slug": "2026-10-15-muse-spark-open",
+    "title": "Day 0 support for Muse Spark Open on vLLM",
+    "date": "2026-10-15",
+    "description": "Day-0 vLLM support for Muse Spark Open: 816B MoE, 1M context, multimodal inputs, DSpark speculative decoding, NVIDIA and AMD serving, initial TPU support, and L",
+    "url": "https://vllm.ai/blog/2026-10-15-muse-spark-open"
+  },
+  {
+    "slug": "2026-10-15-nemotron-3-5-super-vl-vllm",
+    "title": "Announcing Day 0 Support for NVIDIA Nemotron 3.5 Super VL on vLLM",
+    "date": "2026-10-15",
+    "description": "Run NVIDIA Nemotron 3.5 Super VL on vLLM for multimodal agent workflows with image, document, and video understanding, OpenAI-compatible serving, and multi-toke",
+    "url": "https://vllm.ai/blog/2026-10-15-nemotron-3-5-super-vl-vllm"
+  },
+  {
+    "slug": "2026-10-16-kimi-k3-megakernel",
+    "title": "Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly",
+    "date": "2026-10-16",
+    "description": "How agent-assisted CuTe DSL optimizations accelerate Kimi K3 decode on NVIDIA GB300, and how scoped changes, correctness tests, and reproducible benchmarks help",
+    "url": "https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel"
+  },
+  {
+    "slug": "2026-10-16-kimi-k3-mi355x",
+    "title": "Scaling Kimi K3 on AMD Instinct MI355X: Matching NVIDIA HGX B300 Throughput per GPU on AgentX",
+    "date": "2026-10-16",
+    "description": "Inside the Kimi K3 optimization effort: understanding the bottlenecks and the decisions that made inference faster",
+    "url": "https://vllm.ai/blog/2026-10-16-kimi-k3-mi355x"
+  },
+  {
+    "slug": "2026-10-16-reflection-beam",
+    "title": "Serving Reflection Beam on vLLM from Day 0",
+    "date": "2026-10-16",
+    "description": "vLLM supports Reflection's Beam-1.0 (501B total, 23B active) from day 0, with agent-driven optimization that cut decode latency 2.71× and DFlash2 speculative de",
+    "url": "https://vllm.ai/blog/2026-10-16-reflection-beam"
+  },
+  {
+    "slug": "2026-10-19-elastic-ep-near-zero-downtime",
+    "title": "Achieving near-zero-downtime scaling in Elastic Expert Parallelism",
+    "date": "2026-10-19",
+    "description": "How asynchronous preparation and NIXL EP enabled near-zero-downtime Elastic EP scaling in vLLM.",
+    "url": "https://vllm.ai/blog/2026-10-19-elastic-ep-near-zero-downtime"
+  },
+  {
+    "slug": "2026-10-20-vllm-torchtpu",
+    "title": "Introducing vLLM TorchTPU",
+    "date": "2026-10-20",
+    "description": "vllm-torchtpu is a new vLLM backend for Google Cloud TPUs built on TorchTPU, with Pallas kernels, multi-host parallelism, KV cache offloading, and disaggregated",
+    "url": "https://vllm.ai/blog/2026-10-20-vllm-torchtpu"
+  },
+  {
+    "slug": "2026-10-21-flint",
+    "title": "Day-0 Support for Flint on vLLM",
+    "date": "2026-10-21",
+    "description": "vLLM supports both Flint checkpoints (40B total, 2.5B active) from day 0, decoding a single request at about 500 tokens/s on one GPU.",
+    "url": "https://vllm.ai/blog/2026-10-21-flint"
+  },
+  {
+    "slug": "2026-10-21-humming",
+    "title": "Announcing Humming: Fast, Flexible Kernels for Quantized Inference",
+    "date": "2026-10-21",
+    "description": "Introducing Humming, a quantized inference kernel library from Ant Group and the vLLM community, with broad GPU and quantization support, dense and MoE performa",
+    "url": "https://vllm.ai/blog/2026-10-21-humming"
+  },
+  {
+    "slug": "2026-10-23-deepseek-v41-flash-pd-wide-ep",
+    "title": "Serving DeepSeek-V4.1-Flash at Scale: vLLM Matches DeepInfer and Scales to GB300 NVL72",
+    "date": "2026-10-23",
+    "description": "With P/D disaggregation and Wide-EP on a GB300 NVL72 rack, vLLM serves DeepSeek-V4.1-Flash on SemiAnalysis AgentX at 954K tokens/s per GPU at a P90 of 196 token",
+    "url": "https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep"
+  },
+  {
+    "slug": "2026-10-23-glm53-part2-pcp-dcp-hisparse",
+    "title": "GLM-5.3 Optimizations, Part 2: PCP, DCP, and Hybrid HiSparse on 16 H200s",
+    "date": "2026-10-23",
+    "description": "vLLM serves GLM-5.3 on 16 H200s with PCP and DCP prefill and Hybrid HiSparse decode, reaching 1M-token contexts and 1.7–3.2× the per-user speed of data-parallel",
+    "url": "https://vllm.ai/blog/2026-10-23-glm53-part2-pcp-dcp-hisparse"
+  },
+  {
+    "slug": "2026-10-23-minimax-m31-flash",
+    "title": "vLLM Delivers Day-0 Support for MiniMax-M3.1-Flash",
+    "date": "2026-10-23",
+    "description": "Day-0 vLLM support for MiniMax-M3.1-Flash on NVIDIA Blackwell, NVIDIA Rubin, and AMD MI350-series GPUs, with NVFP4 MSA kernels, NVFP4 MegaMoE, DSpark speculativ",
+    "url": "https://vllm.ai/blog/2026-10-23-minimax-m31-flash"
+  },
+  {
+    "slug": "2026-10-29-mistral-large-4",
+    "title": "Day 0 support for Mistral Large 4 on vLLM",
+    "date": "2026-10-29",
+    "description": "Day-0 vLLM support for Mistral Large 4 with sparse MLA, cross-layer KV sharing, DSpark speculative decoding, DCP/PCP long context and NIXL P/D on NVIDIA Blackwe",
+    "url": "https://vllm.ai/blog/2026-10-29-mistral-large-4"
+  },
+  {
+    "slug": "2026-11-04-introducing-kinference",
+    "title": "Introducing Kinference: An Open Source Inference Control Plane for vLLM and Kubernetes",
+    "date": "2026-11-04",
+    "description": "Kinference is a new open source inference control plane for building scalable inference platforms with vLLM and Kubernetes, providing token rate limiting, tenan",
+    "url": "https://vllm.ai/blog/2026-11-04-introducing-kinference"
+  },
+  {
+    "slug": "2026-11-04-kimi-k31-pro",
+    "title": "vLLM Delivers Day-0 Support for Kimi K3.1 Pro",
+    "date": "2026-11-04",
+    "description": "vLLM supports Kimi K3.1 Pro on day 0: sparse attention on a KDA hybrid, a packed KV cache with FP8 or NVFP4 latents and MXFP4 index keys, token-sharded prefill,",
+    "url": "https://vllm.ai/blog/2026-11-04-kimi-k31-pro"
+  },
+  {
+    "slug": "2026-11-06-stable-abi-cuda",
+    "title": "Migrating vLLM to the LibTorch Stable ABI",
+    "date": "2026-11-06",
+    "description": "How vLLM migrated its CUDA build and compiled dependencies to the LibTorch Stable ABI, enabling compatible PyTorch upgrades without rebuilding vLLM.",
+    "url": "https://vllm.ai/blog/2026-11-06-stable-abi-cuda"
+  },
+  {
+    "slug": "2026-11-06-verl-omni-v0-3-0",
+    "title": "VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training",
+    "date": "2026-11-06",
+    "description": "VeRL-Omni v0.3.0 expands async RL, makes the V1 trainer the default, and adds reproducible recipes for audio-video generation and multimodal understanding.",
+    "url": "https://vllm.ai/blog/2026-11-06-verl-omni-v0-3-0"
+  },
+  {
+    "slug": "2026-11-06-zero-mismatch-async-rl",
+    "title": "Zero Mismatch, Simple Async RL: REINFORCE Zero, DeepSeek-V4.1 and Kimi K3.1",
+    "date": "2026-11-06",
+    "description": "Asynchronous RL trains on stale weights. Align rollout and training kernels bit for bit, and unclipped importance sampling corrects that lag. Plus zero-mismatch",
+    "url": "https://vllm.ai/blog/2026-11-06-zero-mismatch-async-rl"
+  },
+  {
+    "slug": "2026-11-11-encoder-disaggregation-epd",
+    "title": "Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD",
+    "date": "2026-11-11",
+    "description": "Recent advances in vLLM encoder disaggregation: metadata-only multimodal requests, dedicated encoder execution, remote embedding transfer, cross-encoder caching",
+    "url": "https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd"
+  },
+  {
+    "slug": "2026-11-12-deepseek-v41-flash-vera-rubin",
+    "title": "DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s",
+    "date": "2026-11-12",
+    "description": "On one NVIDIA Vera Rubin NVL72 rack, vLLM serves DeepSeek-V4.1-Flash on SemiAnalysis AgentX at 1.7M tokens/s per GPU at a P90 of 387 tokens/s per user, 58x GB30",
+    "url": "https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin"
+  },
+  {
+    "slug": "2026-11-12-inkling2-small",
+    "title": "Inkling 2 Small on vLLM: Day-0 Support",
+    "date": "2026-11-12",
+    "description": "vLLM supports Thinking Machines' Inkling 2 Small from day 0: attention residuals, a new decode kernel for relative-bias attention, all-reduce fused with the ops",
+    "url": "https://vllm.ai/blog/2026-11-12-inkling2-small"
+  },
+  {
+    "slug": "2026-11-12-minimax-h3-image-rubin",
+    "title": "H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin",
+    "date": "2026-11-12",
+    "description": "H3-Image on Vera Rubin: 0.87-second 4K generation or 6,115 images/hour on four GPUs, with projected API revenue and support across consumer and data-center hard",
+    "url": "https://vllm.ai/blog/2026-11-12-minimax-h3-image-rubin"
+  },
+  {
+    "slug": "2026-11-12-rl-small-dense-tpu-v7",
+    "title": "Reinforcement Learning: Optimizing 0.6B Dense Models on TPU v7 via vLLM",
+    "date": "2026-11-12",
+    "description": "Co-designing RL for a Qwen3-0.6B dense policy on Google Cloud TPU v7 across vLLM, Tunix, MaxText, and Pallas, with a 107x end-to-end speedup from ~100 minutes t",
+    "url": "https://vllm.ai/blog/2026-11-12-rl-small-dense-tpu-v7"
+  },
+  {
+    "slug": "2026-11-18-flydsl-monokernels",
+    "title": "Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM",
+    "date": "2026-11-18",
+    "description": "How FlyDSL MonoKernels keep agents responsive with high-interactivity decode in vLLM on AMD Instinct GPUs, using model-specific fusion, data-ready handoffs, and",
+    "url": "https://vllm.ai/blog/2026-11-18-flydsl-monokernels"
+  },
+  {
+    "slug": "2026-11-20-inkling2-mini",
+    "title": "Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model",
+    "date": "2026-11-20",
+    "description": "vLLM supports Thinking Machines' Inkling 2 Mini from day 0: a looped MoE that runs its middle layers three times, with per-pass KV caches, gated messages betwee",
+    "url": "https://vllm.ai/blog/2026-11-20-inkling2-mini"
+  },
+  {
+    "slug": "2026-11-23-skip-the-dram-tier",
+    "title": "Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe",
+    "date": "2026-11-23",
+    "description": "On AMD Instinct™ MI355X GPUs, a MoRI UMBP KV pool on NVMe matched a DRAM pool of the same size within 1% for Kimi-K3 on vLLM, and drives that hold a day of agen",
+    "url": "https://vllm.ai/blog/2026-11-23-skip-the-dram-tier"
+  },
+  {
+    "slug": "2026-11-24-ernie-5-5-flash-preview",
+    "title": "vLLM Day-0 Support for ERNIE 5.5 Flash Preview: Plugin Deployment and E2E Inference Acceleration",
+    "date": "2026-11-24",
+    "description": "vLLM supports Baidu's ERNIE 5.5 Flash Preview on day 0 through the vLLM-ERNIE plugin on the released vllm==0.32.0 wheel, with structure-aware kernel fusion, Fla",
+    "url": "https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview"
+  },
+  {
+    "slug": "2026-11-24-vllm-gr-announcement",
+    "title": "Announcing vLLM-GR: Efficient Inference for Generative Recommendation",
+    "date": "2026-11-24",
+    "description": "vLLM-GR extends vLLM to serve generative recommendation models with accelerator-side beam search, catalog constraints, and shared KV caching across candidate pa",
+    "url": "https://vllm.ai/blog/2026-11-24-vllm-gr-announcement"
+  },
+  {
+    "slug": "2026-11-26-vllm-omni-unified-duplex",
+    "title": "Full-Duplex Conversations with vLLM-Omni",
+    "date": "2026-11-26",
+    "description": "How vLLM-Omni serves live voice and video conversations, handles interruptions, and speeds up audio encoding and speech generation for MiniCPM-o 4.5.",
+    "url": "https://vllm.ai/blog/2026-11-26-vllm-omni-unified-duplex"
+  },
+  {
+    "slug": "2026-11-30-suffix-decoding-mrv2",
+    "title": "Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2",
+    "date": "2026-11-30",
+    "description": "vLLM v0.34.0 runs suffix decoding on the GPU in Model Runner V2: a hash-indexed corpus of past responses, frequency voting, no host sync and adaptive verificati",
+    "url": "https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2"
+  },
+  {
+    "slug": "2026-12-01-amazon-ergo",
+    "title": "Day 0 support for Amazon Ergo on vLLM",
+    "date": "2026-12-01",
+    "description": "vLLM supports Amazon Ergo (1.1T MoE, 55B active, 1M context) on day 0 across GB300, GB200, B300, and H200 with DeepGEMM MegaMoE, selective FP8 KV cache, DSpark",
+    "url": "https://vllm.ai/blog/2026-12-01-amazon-ergo"
+  },
+  {
+    "slug": "2026-12-01-inferact-redhat-speculative-decoding",
+    "title": "Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open",
+    "date": "2026-12-01",
+    "description": "Inferact and Red Hat AI release DSpark and DFlash2 draft models for Kimi K3.1 Pro and Muse Spark Open, with evaluation results and vLLM KV cache improvements th",
+    "url": "https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding"
+  },
+  {
+    "slug": "2026-12-04-qwen4-35b-a3b",
+    "title": "Qwen4-35B-A3B on vLLM: Day-0 Support",
+    "date": "2026-12-04",
+    "description": "vLLM supports Qwen4-35B-A3B from day 0: hybrid Gated DeltaNet and Qwen Sparse Attention, an NVFP4 KV cache, N-gram embeddings in host memory and MTP, at 514 tok",
+    "url": "https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b"
+  },
+  {
     "slug": "2026-12-07-mixfusion",
     "title": "MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving",
     "date": "2026-12-07",
@@ -957,6 +1307,76 @@
     "date": "2026-12-09",
     "description": "vLLM powers NVIDIA NIM deployments for a wide range of open models, with validated profiles for NVIDIA GPUs and Kubernetes deployment options through NVIDIA Dynamo.",
     "url": "https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference"
+  },
+  {
+    "slug": "2026-12-10-kimi-k31-pro-vera-rubin",
+    "title": "Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300",
+    "date": "2026-12-10",
+    "description": "vLLM with Dynamo on NVIDIA Vera Rubin NVL72 serves Kimi K3.1 Pro at up to 8x the per-GPU throughput of GB300 NVL72, using per-phase parallelism with DWDP, data-",
+    "url": "https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin"
+  },
+  {
+    "slug": "2026-12-12-cov-eplb-expert-load-balancing",
+    "title": "Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM",
+    "date": "2026-12-12",
+    "description": "Cov-EPLB uses expert co-activation to balance MoE workloads, improving prefill throughput by up to 5.04% and decode throughput by up to 2.29%.",
+    "url": "https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing"
+  },
+  {
+    "slug": "2026-12-14-atlas-950-superpod-deepseek-v41-flash",
+    "title": "Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend",
+    "date": "2026-12-14",
+    "description": "We evaluated DeepSeek-V4.1-Flash decode with vLLM Ascend on a 64-NPU Atlas 950 SuperPoD configuration. The 128K/1K benchmark covers six batch sizes.",
+    "url": "https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash"
+  },
+  {
+    "slug": "2026-12-14-radeon-attention",
+    "title": "Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon",
+    "date": "2026-12-14",
+    "description": "How vLLM attention backends split context, share KV loads and compress the cache on AMD Radeon GPUs, with benchmarks on RDNA 3, RDNA 3.5 and RDNA 4.",
+    "url": "https://vllm.ai/blog/2026-12-14-radeon-attention"
+  },
+  {
+    "slug": "2026-12-15-when-the-trace-blamed-all-reduce",
+    "title": "When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM",
+    "date": "2026-12-15",
+    "description": "A trace blamed all-reduce in tensor-parallel vLLM. A transfer bound showed that the bytes could not explain the delay. The real causes were graph capture and th",
+    "url": "https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce"
+  },
+  {
+    "slug": "2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41",
+    "title": "Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash",
+    "date": "2026-12-15",
+    "description": "Bitwise-identical FP32 log-probabilities (logp diff = 0, ratio = 1.0) between NVIDIA GPU vLLM rollout and standalone pure-PyTorch Atlas 950 40-layer GRPO LoRA t",
+    "url": "https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41"
+  },
+  {
+    "slug": "2026-12-16-kimi-k31-pro-di-mi355x",
+    "title": "Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM",
+    "date": "2026-12-16",
+    "description": "Multi-node vLLM Disaggregated Inference scales Kimi K3.1 Pro on AMD Instinct MI355X to 63.1M tok/$ (+21.9%–48.4% vs. Single-Node) and 335 tok/s/user.",
+    "url": "https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x"
+  },
+  {
+    "slug": "2026-12-16-vllm-gr-onetrans-production-serving",
+    "title": "vLLM-GR in Production: Serving OneTrans at TikTok",
+    "date": "2026-12-16",
+    "description": "Design choices behind serving OneTrans with vLLM-GR for real-time product retrieval at TikTok.",
+    "url": "https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving"
+  },
+  {
+    "slug": "2026-12-18-vllm-ascend-eplb",
+    "title": "Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB",
+    "date": "2026-12-18",
+    "description": "How vLLM Ascend tackles MoE load imbalance with STAIR scheduling, HIXL native FRACTAL_NZ transfers, ACL Graph fusion, and Atlas A3 / 8× A5 benchmarks.",
+    "url": "https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb"
+  },
+  {
+    "slug": "2026-12-18-zero-mismatch-gb200-h200-deepseek-v41",
+    "title": "Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs",
+    "date": "2026-12-18",
+    "description": "We map Tensor Core (8 GPUs, 7 SM archs) and SFU (8 SM archs) bitwise parity, evaluate GB200 ↔ H200 and H20-3e ↔ H200 on 552B DeepSeek-V4.1-Flash, and test 6.33×",
+    "url": "https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41"
   },
   {
     "slug": "2026-12-21-vllm-sr-recipes",

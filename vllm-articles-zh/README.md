@@ -4,16 +4,76 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **138** 份 · 中文 **136** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **198** 份 · 中文 **136** 份 · 待译 **62** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-12-21 | recipes.vllm-sr.ai 发布：任意模型、任意硬件，为你的智能体提供开箱即用的路由 | [中文](posts/2026-12-21-vllm-sr-recipes.md) · [原文归档](../vllm-articles/posts/2026-12-21-vllm-sr-recipes.md) · [出处](<https://vllm.ai/blog/2026-12-21-vllm-sr-recipes>) | 译文 |
+| 2026-12-18 | Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB | [原文归档](../vllm-articles/posts/2026-12-18-vllm-ascend-eplb.md) · [出处](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) | 待译 |
+| 2026-12-18 | Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs | [原文归档](../vllm-articles/posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41>) | 待译 |
+| 2026-12-16 | Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM | [原文归档](../vllm-articles/posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [出处](<https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x>) | 待译 |
+| 2026-12-16 | vLLM-GR in Production: Serving OneTrans at TikTok | [原文归档](../vllm-articles/posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 待译 |
+| 2026-12-15 | When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM | [原文归档](../vllm-articles/posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 待译 |
+| 2026-12-15 | Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash | [原文归档](../vllm-articles/posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 待译 |
+| 2026-12-14 | Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend | [原文归档](../vllm-articles/posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash>) | 待译 |
+| 2026-12-14 | Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon | [原文归档](../vllm-articles/posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 待译 |
+| 2026-12-12 | Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM | [原文归档](../vllm-articles/posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [出处](<https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing>) | 待译 |
+| 2026-12-10 | Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300 | [原文归档](../vllm-articles/posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin>) | 待译 |
 | 2026-12-09 | vLLM 与 NVIDIA NIM 如何加速开放模型推理 | [中文](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](../vllm-articles/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |
 | 2026-12-07 | MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving | [原文归档](../vllm-articles/posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 待译 |
 | 2026-12-07 | vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB | [原文归档](../vllm-articles/posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 待译 |
+| 2026-12-04 | Qwen4-35B-A3B on vLLM: Day-0 Support | [原文归档](../vllm-articles/posts/2026-12-04-qwen4-35b-a3b.md) · [出处](<https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b>) | 待译 |
+| 2026-12-01 | Day 0 support for Amazon Ergo on vLLM | [原文归档](../vllm-articles/posts/2026-12-01-amazon-ergo.md) · [出处](<https://vllm.ai/blog/2026-12-01-amazon-ergo>) | 待译 |
+| 2026-12-01 | Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open | [原文归档](../vllm-articles/posts/2026-12-01-inferact-redhat-speculative-decoding.md) · [出处](<https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding>) | 待译 |
+| 2026-11-30 | Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2 | [原文归档](../vllm-articles/posts/2026-11-30-suffix-decoding-mrv2.md) · [出处](<https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2>) | 待译 |
+| 2026-11-26 | Full-Duplex Conversations with vLLM-Omni | [原文归档](../vllm-articles/posts/2026-11-26-vllm-omni-unified-duplex.md) · [出处](<https://vllm.ai/blog/2026-11-26-vllm-omni-unified-duplex>) | 待译 |
+| 2026-11-24 | vLLM Day-0 Support for ERNIE 5.5 Flash Preview: Plugin Deployment and E2E Inference Acceleration | [原文归档](../vllm-articles/posts/2026-11-24-ernie-5-5-flash-preview.md) · [出处](<https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview>) | 待译 |
+| 2026-11-24 | Announcing vLLM-GR: Efficient Inference for Generative Recommendation | [原文归档](../vllm-articles/posts/2026-11-24-vllm-gr-announcement.md) · [出处](<https://vllm.ai/blog/2026-11-24-vllm-gr-announcement>) | 待译 |
+| 2026-11-23 | Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe | [原文归档](../vllm-articles/posts/2026-11-23-skip-the-dram-tier.md) · [出处](<https://vllm.ai/blog/2026-11-23-skip-the-dram-tier>) | 待译 |
+| 2026-11-20 | Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model | [原文归档](../vllm-articles/posts/2026-11-20-inkling2-mini.md) · [出处](<https://vllm.ai/blog/2026-11-20-inkling2-mini>) | 待译 |
+| 2026-11-18 | Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM | [原文归档](../vllm-articles/posts/2026-11-18-flydsl-monokernels.md) · [出处](<https://vllm.ai/blog/2026-11-18-flydsl-monokernels>) | 待译 |
+| 2026-11-12 | DeepSeek-V4.1-Flash on Vera Rubin NVL72: 58x Throughput vs. GB300 NVL72 at 387 tokens/s | [原文归档](../vllm-articles/posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin>) | 待译 |
+| 2026-11-12 | Inkling 2 Small on vLLM: Day-0 Support | [原文归档](../vllm-articles/posts/2026-11-12-inkling2-small.md) · [出处](<https://vllm.ai/blog/2026-11-12-inkling2-small>) | 待译 |
+| 2026-11-12 | H3-Image Day-0 Support: 4K in 0.87s with Vera Rubin | [原文归档](../vllm-articles/posts/2026-11-12-minimax-h3-image-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-minimax-h3-image-rubin>) | 待译 |
+| 2026-11-12 | Reinforcement Learning: Optimizing 0.6B Dense Models on TPU v7 via vLLM | [原文归档](../vllm-articles/posts/2026-11-12-rl-small-dense-tpu-v7.md) · [出处](<https://vllm.ai/blog/2026-11-12-rl-small-dense-tpu-v7>) | 待译 |
+| 2026-11-11 | Encoder Disaggregation in vLLM: Scaling Multimodal Serving with EPD | [原文归档](../vllm-articles/posts/2026-11-11-encoder-disaggregation-epd.md) · [出处](<https://vllm.ai/blog/2026-11-11-encoder-disaggregation-epd>) | 待译 |
+| 2026-11-06 | Migrating vLLM to the LibTorch Stable ABI | [原文归档](../vllm-articles/posts/2026-11-06-stable-abi-cuda.md) · [出处](<https://vllm.ai/blog/2026-11-06-stable-abi-cuda>) | 待译 |
+| 2026-11-06 | VeRL-Omni v0.3.0: Async Training and Broader Multimodal Post-Training | [原文归档](../vllm-articles/posts/2026-11-06-verl-omni-v0-3-0.md) · [出处](<https://vllm.ai/blog/2026-11-06-verl-omni-v0-3-0>) | 待译 |
+| 2026-11-06 | Zero Mismatch, Simple Async RL: REINFORCE Zero, DeepSeek-V4.1 and Kimi K3.1 | [原文归档](../vllm-articles/posts/2026-11-06-zero-mismatch-async-rl.md) · [出处](<https://vllm.ai/blog/2026-11-06-zero-mismatch-async-rl>) | 待译 |
+| 2026-11-04 | Introducing Kinference: An Open Source Inference Control Plane for vLLM and Kubernetes | [原文归档](../vllm-articles/posts/2026-11-04-introducing-kinference.md) · [出处](<https://vllm.ai/blog/2026-11-04-introducing-kinference>) | 待译 |
+| 2026-11-04 | vLLM Delivers Day-0 Support for Kimi K3.1 Pro | [原文归档](../vllm-articles/posts/2026-11-04-kimi-k31-pro.md) · [出处](<https://vllm.ai/blog/2026-11-04-kimi-k31-pro>) | 待译 |
+| 2026-10-29 | Day 0 support for Mistral Large 4 on vLLM | [原文归档](../vllm-articles/posts/2026-10-29-mistral-large-4.md) · [出处](<https://vllm.ai/blog/2026-10-29-mistral-large-4>) | 待译 |
+| 2026-10-23 | Serving DeepSeek-V4.1-Flash at Scale: vLLM Matches DeepInfer and Scales to GB300 NVL72 | [原文归档](../vllm-articles/posts/2026-10-23-deepseek-v41-flash-pd-wide-ep.md) · [出处](<https://vllm.ai/blog/2026-10-23-deepseek-v41-flash-pd-wide-ep>) | 待译 |
+| 2026-10-23 | GLM-5.3 Optimizations, Part 2: PCP, DCP, and Hybrid HiSparse on 16 H200s | [原文归档](../vllm-articles/posts/2026-10-23-glm53-part2-pcp-dcp-hisparse.md) · [出处](<https://vllm.ai/blog/2026-10-23-glm53-part2-pcp-dcp-hisparse>) | 待译 |
+| 2026-10-23 | vLLM Delivers Day-0 Support for MiniMax-M3.1-Flash | [原文归档](../vllm-articles/posts/2026-10-23-minimax-m31-flash.md) · [出处](<https://vllm.ai/blog/2026-10-23-minimax-m31-flash>) | 待译 |
+| 2026-10-21 | Day-0 Support for Flint on vLLM | [原文归档](../vllm-articles/posts/2026-10-21-flint.md) · [出处](<https://vllm.ai/blog/2026-10-21-flint>) | 待译 |
+| 2026-10-21 | Announcing Humming: Fast, Flexible Kernels for Quantized Inference | [原文归档](../vllm-articles/posts/2026-10-21-humming.md) · [出处](<https://vllm.ai/blog/2026-10-21-humming>) | 待译 |
+| 2026-10-20 | Introducing vLLM TorchTPU | [原文归档](../vllm-articles/posts/2026-10-20-vllm-torchtpu.md) · [出处](<https://vllm.ai/blog/2026-10-20-vllm-torchtpu>) | 待译 |
+| 2026-10-19 | Achieving near-zero-downtime scaling in Elastic Expert Parallelism | [原文归档](../vllm-articles/posts/2026-10-19-elastic-ep-near-zero-downtime.md) · [出处](<https://vllm.ai/blog/2026-10-19-elastic-ep-near-zero-downtime>) | 待译 |
+| 2026-10-16 | Hyper Optimizing Kimi K3 in vLLM: Moving Fast and Responsibly | [原文归档](../vllm-articles/posts/2026-10-16-kimi-k3-megakernel.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-megakernel>) | 待译 |
+| 2026-10-16 | Scaling Kimi K3 on AMD Instinct MI355X: Matching NVIDIA HGX B300 Throughput per GPU on AgentX | [原文归档](../vllm-articles/posts/2026-10-16-kimi-k3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-10-16-kimi-k3-mi355x>) | 待译 |
+| 2026-10-16 | Serving Reflection Beam on vLLM from Day 0 | [原文归档](../vllm-articles/posts/2026-10-16-reflection-beam.md) · [出处](<https://vllm.ai/blog/2026-10-16-reflection-beam>) | 待译 |
+| 2026-10-15 | Day 0 support for Muse Spark Open on vLLM | [原文归档](../vllm-articles/posts/2026-10-15-muse-spark-open.md) · [出处](<https://vllm.ai/blog/2026-10-15-muse-spark-open>) | 待译 |
+| 2026-10-15 | Announcing Day 0 Support for NVIDIA Nemotron 3.5 Super VL on vLLM | [原文归档](../vllm-articles/posts/2026-10-15-nemotron-3-5-super-vl-vllm.md) · [出处](<https://vllm.ai/blog/2026-10-15-nemotron-3-5-super-vl-vllm>) | 待译 |
+| 2026-10-14 | Adaptive Verification Without a Confidence Head | [原文归档](../vllm-articles/posts/2026-10-14-adaptive-verification-online-estimator.md) · [出处](<https://vllm.ai/blog/2026-10-14-adaptive-verification-online-estimator>) | 待译 |
+| 2026-10-14 | Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM | [原文归档](../vllm-articles/posts/2026-10-14-nixl-push-connector.md) · [出处](<https://vllm.ai/blog/2026-10-14-nixl-push-connector>) | 待译 |
+| 2026-10-14 | Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven | [原文归档](../vllm-articles/posts/2026-10-14-train-inference-consistency.md) · [出处](<https://vllm.ai/blog/2026-10-14-train-inference-consistency>) | 待译 |
+| 2026-10-12 | Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM | [原文归档](../vllm-articles/posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [出处](<https://vllm.ai/blog/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload>) | 待译 |
+| 2026-10-12 | MAGI-2 Preview on vLLM-Omni: Bringing a 114B Audio-Video MoE DiT to Moore Threads MUSA with torchada | [原文归档](../vllm-articles/posts/2026-10-12-magi2-preview-musa.md) · [出处](<https://vllm.ai/blog/2026-10-12-magi2-preview-musa>) | 待译 |
+| 2026-10-09 | vLLM Support for NVIDIA Vera Rubin NVL72: 7.8x Throughput over GB200 NVL72 | [原文归档](../vllm-articles/posts/2026-10-09-vera-rubin-preview.md) · [出处](<https://vllm.ai/blog/2026-10-09-vera-rubin-preview>) | 待译 |
+| 2026-10-07 | DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0 | [原文归档](../vllm-articles/posts/2026-10-07-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-10-07-deepseek-v41-flash>) | 待译 |
+| 2026-09-29 | Taking vLLM Apart: A Practical Guide to Disaggregated Serving | [原文归档](../vllm-articles/posts/2026-09-29-disaggregated-serving-guide.md) · [出处](<https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide>) | 待译 |
+| 2026-09-24 | Watermarking in vLLM | [原文归档](../vllm-articles/posts/2026-09-24-watermarking-in-vllm.md) · [出处](<https://vllm.ai/blog/2026-09-24-watermarking-in-vllm>) | 待译 |
+| 2026-09-22 | Reducing vLLM startup time with one uv flag | [原文归档](../vllm-articles/posts/2026-09-22-python-bytecode-startup.md) · [出处](<https://vllm.ai/blog/2026-09-22-python-bytecode-startup>) | 待译 |
+| 2026-09-22 | Announcing vllm-metal: Concurrent Serving on Apple Silicon | [原文归档](../vllm-articles/posts/2026-09-22-vllm-metal-v0-28-0.md) · [出处](<https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0>) | 待译 |
+| 2026-09-21 | PD Serving of Qwen3.8-2.4T | [原文归档](../vllm-articles/posts/2026-09-21-qwen38-pd-serving.md) · [出处](<https://vllm.ai/blog/2026-09-21-qwen38-pd-serving>) | 待译 |
+| 2026-09-18 | Scaling Multi-GPU Video Captioning with PyNvVideoCodec and vLLM | [原文归档](../vllm-articles/posts/2026-09-18-pynvvideocodec.md) · [出处](<https://vllm.ai/blog/2026-09-18-pynvvideocodec>) | 待译 |
+| 2026-09-15 | How we trained the fastest DSpark for Kimi-K3 using GB300 NVL72 | [原文归档](../vllm-articles/posts/2026-09-15-kimi-k3-dspark.md) · [出处](<https://vllm.ai/blog/2026-09-15-kimi-k3-dspark>) | 待译 |
+| 2026-09-15 | vLLM x Novita AI: Chord, Faster INT4 MoE for Kimi K2.x. Up to 1.3x on H200, 2.15x on Untuned B300 | [原文归档](../vllm-articles/posts/2026-09-15-novita-chord-w4a16-moe.md) · [出处](<https://vllm.ai/blog/2026-09-15-novita-chord-w4a16-moe>) | 待译 |
+| 2026-09-14 | vime × RL-Kernel × AMD: Bitwise Train–Rollout Consistency on ROCm | [原文归档](../vllm-articles/posts/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency.md) · [出处](<https://vllm.ai/blog/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency>) | 待译 |
+| 2026-09-13 | Kimi K3 Performance Optimizations in vLLM: The Road to 2.8× Throughput | [原文归档](../vllm-articles/posts/2026-09-13-kimi-k3-performance-optimization.md) · [出处](<https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization>) | 待译 |
 | 2026-09-10 | 追随瓶颈：在 AMD Instinct MI355X 上优化 MiniMax M3 | [中文](posts/2026-09-10-minimax-m3-mi355x.md) · [原文归档](../vllm-articles/posts/2026-09-10-minimax-m3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-09-10-minimax-m3-mi355x>) | 译文 |
 | 2026-09-10 | vLLM 中的分层 KV 缓存卸载 | [中文](posts/2026-09-10-tiered-kv-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-10-tiered-kv-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-10-tiered-kv-offloading>) | 译文 |
 | 2026-09-08 | GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载 | [中文](posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading>) | 译文 |

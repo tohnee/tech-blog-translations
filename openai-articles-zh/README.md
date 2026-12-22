@@ -6,7 +6,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **123** 份 · 中文 **119** 份 · 待译 **4** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **123** 份 · 中文 **123** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -18,10 +18,10 @@
 | 2026-12-18 | 我们如何在 ChatGPT 中构建 Intelligent UI | [中文](posts/how-we-built-intelligent-ui.md) · [原文归档](../openai-articles/posts/how-we-built-intelligent-ui.md) · [出处](<https://openai.com/index/how-we-built-intelligent-ui/>) | 译文 |
 | 2026-12-18 | 留在决策环内：度量人类对智能体介导的 AI 研究的监督 | [中文](posts/human-oversight-of-ai-research.md) · [原文归档](../openai-articles/posts/human-oversight-of-ai-research.md) · [出处](<https://openai.com/index/human-oversight-of-ai-research/>) | 译文 |
 | 2026-12-18 | GPT‑Live‑1.2 发布：支持全双工视频 | [中文](posts/introducing-gpt-live-1-2.md) · [原文归档](../openai-articles/posts/introducing-gpt-live-1-2.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-2/>) | 译文 |
-| 2026-12-09 | How much water and electricity does AI use? | [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 待译 |
-| 2026-12-09 | How Mazda and OpenAI are rethinking automotive design with Astra | [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 待译 |
-| 2026-12-09 | OpenAI and Moonshot partner to introduce earlier interventions to help prevent violence-related harm | [原文归档](../openai-articles/posts/violence-interventions-in-chatgpt.md) · [出处](<https://openai.com/index/violence-interventions-in-chatgpt/>) | 待译 |
-| 2026-12-08 | Scaling a coordinated response to critical vulnerabilities | [原文归档](../openai-articles/posts/vulnerability-response-with-ai.md) · [出处](<https://openai.com/index/vulnerability-response-with-ai/>) | 待译 |
+| 2026-12-09 | AI 究竟消耗多少水和电？ | [中文](posts/how-much-water-and-electricity-does-ai-use.md) · [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 译文 |
+| 2026-12-09 | Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计 | [中文](posts/mazda-openai-automotive-design-astra.md) · [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 译文 |
+| 2026-12-09 | OpenAI 与 Moonshot 合作推出更早的干预措施，帮助预防与暴力相关的伤害 | [中文](posts/violence-interventions-in-chatgpt.md) · [原文归档](../openai-articles/posts/violence-interventions-in-chatgpt.md) · [出处](<https://openai.com/index/violence-interventions-in-chatgpt/>) | 译文 |
+| 2026-12-08 | 规模化协调应对关键漏洞 | [中文](posts/vulnerability-response-with-ai.md) · [原文归档](../openai-articles/posts/vulnerability-response-with-ai.md) · [出处](<https://openai.com/index/vulnerability-response-with-ai/>) | 译文 |
 | 2026-12-02 | 让 dot 触达 ChatGPT 的更多用户 | [中文](posts/bringing-dots-to-more-people-in-chatgpt.md) · [原文归档](../openai-articles/posts/bringing-dots-to-more-people-in-chatgpt.md) · [出处](<https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/>) | 译文 |
 | 2026-12-02 | OpenAI 与 Salesforce 扩大合作，把 Salesforce 工作流引入 ChatGPT 与 dots | [中文](posts/expanding-our-salesforce-partnership.md) · [原文归档](../openai-articles/posts/expanding-our-salesforce-partnership.md) · [出处](<https://openai.com/index/expanding-our-salesforce-partnership/>) | 译文 |
 | 2026-11-17 | Astra for Law 领跑法律智能 | [中文](posts/astra-law-6-2.md) · [原文归档](../openai-articles/posts/astra-law-6-2.md) · [出处](<https://openai.com/index/astra-law-6-2/>) | 译文 |

@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8493** 份，其中中文原文 **5119** 份。中文对应文件 **3334** 份，待译 **40** 份。
+收录 **36** 个来源，原文归档 **8598** 份，其中中文原文 **5119** 份。中文对应文件 **3340** 份，待译 **139** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -10,12 +10,12 @@
 
 | 来源 | 原文站点 | 原文归档 | 中文 | 待译 | 目录 |
 |---|---|---:|---:|---:|---|
-| OpenAI | openai.com/blog | [123](openai-articles) | [119](openai-articles-zh) | 4 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
-| Google DeepMind | deepmind.google/blog | [355](deepmind-articles) | [355](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
-| Gemini | blog.google（gemini 栏目） | [131](gemini-articles) | [130](gemini-articles-zh) | 1 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
-| Google Blog | blog.google/innovation-and-ai | [252](google-blog-articles) | [251](google-blog-articles-zh) | 1 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
-| vLLM | blog.vllm.ai | [138](vllm-articles) | [136](vllm-articles-zh) | 2 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
-| SGLang / LMSYS | lmsys.org/blog | [130](sglang-articles) | [123](sglang-articles-zh) | 7 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
+| OpenAI | openai.com/blog | [123](openai-articles) | [123](openai-articles-zh) | 0 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
+| Google DeepMind | deepmind.google/blog | [373](deepmind-articles) | [355](deepmind-articles-zh) | 18 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
+| Gemini | blog.google（gemini 栏目） | [140](gemini-articles) | [130](gemini-articles-zh) | 10 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
+| Google Blog | blog.google/innovation-and-ai | [267](google-blog-articles) | [251](google-blog-articles-zh) | 16 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
+| vLLM | blog.vllm.ai | [198](vllm-articles) | [136](vllm-articles-zh) | 62 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
+| SGLang / LMSYS | lmsys.org/blog | [133](sglang-articles) | [125](sglang-articles-zh) | 8 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
 | Claude Code / Anthropic | anthropic.com（工程博客） | [38](claudecode-articles) | [38](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
 | Claude 博客 | claude.com/blog | [298](claude-blog-articles) | [296](claude-blog-articles-zh) | 2 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [14](openai-dev-articles) | [14](openai-dev-articles-zh) | 0 | [目录](openai-dev-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
