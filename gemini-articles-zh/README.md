@@ -6,22 +6,22 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **140** 份 · 中文 **130** 份 · 待译 **10** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../gemini-articles)
+> 原文归档 **140** 份 · 中文 **140** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../gemini-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-18 | Introducing Gemini Helium | [原文归档](../gemini-articles/posts/introducing-gemini-helium.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/>) | 待译 |
-| 2026-12-16 | Pushing the frontier of natural conversations with Gemini Live 1 and Gemini Live Duplex 1 | [原文归档](../gemini-articles/posts/gemini-live-duplex-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/>) | 待译 |
-| 2026-12-16 | Advancing frontier cyber defense with Gemini Titanium | [原文归档](../gemini-articles/posts/gemini-titanium-frontier-cyber-defense.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) | 待译 |
-| 2026-12-15 | Gemini Decision 2: A frontier decision model | [原文归档](../gemini-articles/posts/gemini-decision-2.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/>) | 待译 |
-| 2026-12-14 | Meet the new Gemini agent, built to stay steps ahead | [原文归档](../gemini-articles/posts/new-gemini-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/>) | 待译 |
-| 2026-12-14 | The biggest upgrade to Gemini Live yet | [原文归档](../gemini-articles/posts/new-gemini-live-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/>) | 待译 |
-| 2026-12-10 | Hand off more to-dos with new connected apps in Gemini. | [原文归档](../gemini-articles/posts/connected-apps.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/>) | 待译 |
-| 2026-12-10 | Accurate, robust transcription for real-world audio | [原文归档](../gemini-articles/posts/gemini-transcribe-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/>) | 待译 |
-| 2026-12-08 | Introducing Nano Banana 3 and a fresh new image experience in Gemini | [原文归档](../gemini-articles/posts/nano-banana-3-gemini-app.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/>) | 待译 |
-| 2026-12-08 | Nano Banana 3 brings precise creative control to your images | [原文归档](../gemini-articles/posts/nano-banana-3.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>) | 待译 |
+| 2026-12-18 | 介绍 Gemini Helium | [中文](posts/introducing-gemini-helium.md) · [原文归档](../gemini-articles/posts/introducing-gemini-helium.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/>) | 译文 |
+| 2026-12-16 | 以 Gemini Live 1 和 Gemini Live Duplex 1 推进自然对话的前沿 | [中文](posts/gemini-live-duplex-1.md) · [原文归档](../gemini-articles/posts/gemini-live-duplex-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-live-duplex-1/>) | 译文 |
+| 2026-12-16 | 用 Gemini Titanium 推进前沿网络防御 | [中文](posts/gemini-titanium-frontier-cyber-defense.md) · [原文归档](../gemini-articles/posts/gemini-titanium-frontier-cyber-defense.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/>) | 译文 |
+| 2026-12-15 | Gemini Decision 2：前沿决策模型 | [中文](posts/gemini-decision-2.md) · [原文归档](../gemini-articles/posts/gemini-decision-2.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/>) | 译文 |
+| 2026-12-14 | 认识全新 Gemini 智能体，总能快人几步 | [中文](posts/new-gemini-agent.md) · [原文归档](../gemini-articles/posts/new-gemini-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/>) | 译文 |
+| 2026-12-14 | Gemini Live 迄今最大的一次升级 | [中文](posts/new-gemini-live-agent.md) · [原文归档](../gemini-articles/posts/new-gemini-live-agent.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-live-agent/>) | 译文 |
+| 2026-12-10 | 用 Gemini 中的新关联应用，交付出更多待办事项 | [中文](posts/connected-apps.md) · [原文归档](../gemini-articles/posts/connected-apps.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/connected-apps/>) | 译文 |
+| 2026-12-10 | 面向真实世界音频的精准、鲁棒转写 | [中文](posts/gemini-transcribe-1.md) · [原文归档](../gemini-articles/posts/gemini-transcribe-1.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/>) | 译文 |
+| 2026-12-08 | 介绍 Nano Banana 3 与 Gemini 全新图像体验 | [中文](posts/nano-banana-3-gemini-app.md) · [原文归档](../gemini-articles/posts/nano-banana-3-gemini-app.md) · [出处](<https://blog.google/innovation-and-ai/products/gemini-app/nano-banana-3-gemini-app/>) | 译文 |
+| 2026-12-08 | Nano Banana 3 为你的图像带来精准的创意控制 | [中文](posts/nano-banana-3.md) · [原文归档](../gemini-articles/posts/nano-banana-3.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/>) | 译文 |
 | 2026-10-13 | Gemini 4 Argon：为攻克你最棘手的难题而生 | [中文](posts/introducing-gemini-4-argon.md) · [原文归档](../gemini-articles/posts/introducing-gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-argon/>) | 译文 |
 | 2026-09-30 | 让 Gemini 中的技能帮你搞定最重复的任务 | [中文](posts/automate-tasks-with-skills.md) · [原文归档](../gemini-articles/posts/automate-tasks-with-skills.md) · [出处](<https://blog.google/products-and-platforms/products/gemini/automate-tasks-with-skills/>) | 译文 |
 | 2026-09-30 | Gemini 4 Argon：我们前沿智能的新时代 | [中文](posts/gemini-4-argon.md) · [原文归档](../gemini-articles/posts/gemini-4-argon.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/>) | 译文 |
