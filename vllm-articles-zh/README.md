@@ -4,7 +4,7 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **136** 份 · 待译 **62** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **198** 份 · 中文 **144** 份 · 待译 **54** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
@@ -66,14 +66,14 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 | 2026-10-07 | DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0 | [原文归档](../vllm-articles/posts/2026-10-07-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-10-07-deepseek-v41-flash>) | 待译 |
 | 2026-09-29 | Taking vLLM Apart: A Practical Guide to Disaggregated Serving | [原文归档](../vllm-articles/posts/2026-09-29-disaggregated-serving-guide.md) · [出处](<https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide>) | 待译 |
 | 2026-09-24 | Watermarking in vLLM | [原文归档](../vllm-articles/posts/2026-09-24-watermarking-in-vllm.md) · [出处](<https://vllm.ai/blog/2026-09-24-watermarking-in-vllm>) | 待译 |
-| 2026-09-22 | Reducing vLLM startup time with one uv flag | [原文归档](../vllm-articles/posts/2026-09-22-python-bytecode-startup.md) · [出处](<https://vllm.ai/blog/2026-09-22-python-bytecode-startup>) | 待译 |
-| 2026-09-22 | Announcing vllm-metal: Concurrent Serving on Apple Silicon | [原文归档](../vllm-articles/posts/2026-09-22-vllm-metal-v0-28-0.md) · [出处](<https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0>) | 待译 |
-| 2026-09-21 | PD Serving of Qwen3.8-2.4T | [原文归档](../vllm-articles/posts/2026-09-21-qwen38-pd-serving.md) · [出处](<https://vllm.ai/blog/2026-09-21-qwen38-pd-serving>) | 待译 |
-| 2026-09-18 | Scaling Multi-GPU Video Captioning with PyNvVideoCodec and vLLM | [原文归档](../vllm-articles/posts/2026-09-18-pynvvideocodec.md) · [出处](<https://vllm.ai/blog/2026-09-18-pynvvideocodec>) | 待译 |
-| 2026-09-15 | How we trained the fastest DSpark for Kimi-K3 using GB300 NVL72 | [原文归档](../vllm-articles/posts/2026-09-15-kimi-k3-dspark.md) · [出处](<https://vllm.ai/blog/2026-09-15-kimi-k3-dspark>) | 待译 |
-| 2026-09-15 | vLLM x Novita AI: Chord, Faster INT4 MoE for Kimi K2.x. Up to 1.3x on H200, 2.15x on Untuned B300 | [原文归档](../vllm-articles/posts/2026-09-15-novita-chord-w4a16-moe.md) · [出处](<https://vllm.ai/blog/2026-09-15-novita-chord-w4a16-moe>) | 待译 |
-| 2026-09-14 | vime × RL-Kernel × AMD: Bitwise Train–Rollout Consistency on ROCm | [原文归档](../vllm-articles/posts/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency.md) · [出处](<https://vllm.ai/blog/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency>) | 待译 |
-| 2026-09-13 | Kimi K3 Performance Optimizations in vLLM: The Road to 2.8× Throughput | [原文归档](../vllm-articles/posts/2026-09-13-kimi-k3-performance-optimization.md) · [出处](<https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization>) | 待译 |
+| 2026-09-22 | 用一个 uv 标志缩短 vLLM 启动时间 | [中文](posts/2026-09-22-python-bytecode-startup.md) · [原文归档](../vllm-articles/posts/2026-09-22-python-bytecode-startup.md) · [出处](<https://vllm.ai/blog/2026-09-22-python-bytecode-startup>) | 译文 |
+| 2026-09-22 | vllm-metal 发布：Apple Silicon 上的并发服务 | [中文](posts/2026-09-22-vllm-metal-v0-28-0.md) · [原文归档](../vllm-articles/posts/2026-09-22-vllm-metal-v0-28-0.md) · [出处](<https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0>) | 译文 |
+| 2026-09-21 | Qwen3.8-2.4T 的 PD 分离服务 | [中文](posts/2026-09-21-qwen38-pd-serving.md) · [原文归档](../vllm-articles/posts/2026-09-21-qwen38-pd-serving.md) · [出处](<https://vllm.ai/blog/2026-09-21-qwen38-pd-serving>) | 译文 |
+| 2026-09-18 | 用 PyNvVideoCodec 和 vLLM 扩展多 GPU 视频描述 | [中文](posts/2026-09-18-pynvvideocodec.md) · [原文归档](../vllm-articles/posts/2026-09-18-pynvvideocodec.md) · [出处](<https://vllm.ai/blog/2026-09-18-pynvvideocodec>) | 译文 |
+| 2026-09-15 | 我们如何用 GB300 NVL72 训练出最快的 Kimi-K3 DSpark | [中文](posts/2026-09-15-kimi-k3-dspark.md) · [原文归档](../vllm-articles/posts/2026-09-15-kimi-k3-dspark.md) · [出处](<https://vllm.ai/blog/2026-09-15-kimi-k3-dspark>) | 译文 |
+| 2026-09-15 | vLLM x Novita AI：Chord——面向 Kimi K2.x 的更快 INT4 MoE，H200 上最高 1.3x，未调优 B300 上 2.15x | [中文](posts/2026-09-15-novita-chord-w4a16-moe.md) · [原文归档](../vllm-articles/posts/2026-09-15-novita-chord-w4a16-moe.md) · [出处](<https://vllm.ai/blog/2026-09-15-novita-chord-w4a16-moe>) | 译文 |
+| 2026-09-14 | vime × RL-Kernel × AMD：ROCm 上的训练-Rollout 逐位一致性 | [中文](posts/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency.md) · [原文归档](../vllm-articles/posts/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency.md) · [出处](<https://vllm.ai/blog/2026-09-14-rl-kernel-v0-1-0-train-rollout-bitwise-consistency>) | 译文 |
+| 2026-09-13 | vLLM 中的 Kimi K3 性能优化：迈向 2.8× 吞吐量之路 | [中文](posts/2026-09-13-kimi-k3-performance-optimization.md) · [原文归档](../vllm-articles/posts/2026-09-13-kimi-k3-performance-optimization.md) · [出处](<https://vllm.ai/blog/2026-09-13-kimi-k3-performance-optimization>) | 译文 |
 | 2026-09-10 | 追随瓶颈：在 AMD Instinct MI355X 上优化 MiniMax M3 | [中文](posts/2026-09-10-minimax-m3-mi355x.md) · [原文归档](../vllm-articles/posts/2026-09-10-minimax-m3-mi355x.md) · [出处](<https://vllm.ai/blog/2026-09-10-minimax-m3-mi355x>) | 译文 |
 | 2026-09-10 | vLLM 中的分层 KV 缓存卸载 | [中文](posts/2026-09-10-tiered-kv-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-10-tiered-kv-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-10-tiered-kv-offloading>) | 译文 |
 | 2026-09-08 | GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载 | [中文](posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [原文归档](../vllm-articles/posts/2026-09-08-glm53-part1-hybrid-sparse-offloading.md) · [出处](<https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading>) | 译文 |
