@@ -12,24 +12,50 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **14** 份 · 中文 **14** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
+> 原文归档 **40** 份 · 中文 **14** 份 · 待译 **26** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-13 | Building a photorealistic browser game with GPT-6.3 Astra | [原文归档](../openai-dev-articles/posts/building-afterlight-with-astra.md) · [出处](<https://developers.openai.com/blog/building-afterlight-with-astra/>) | 待译 |
+| 2026-12-11 | Evaluating and tuning GPT-Live conversations with Audio Understanding | [原文归档](../openai-dev-articles/posts/evaluating-gpt-live-with-audio-understanding.md) · [出处](<https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding/>) | 待译 |
+| 2026-11-24 | Production monitoring with Codex | [原文归档](../openai-dev-articles/posts/production-monitoring-with-codex.md) · [出处](<https://developers.openai.com/blog/production-monitoring-with-codex/>) | 待译 |
+| 2026-11-23 | Building security review into your SDLC with Codex Security | [原文归档](../openai-dev-articles/posts/building-security-review-into-your-sdlc-with-codex-security.md) · [出处](<https://developers.openai.com/blog/building-security-review-into-your-sdlc-with-codex-security/>) | 待译 |
+| 2026-11-20 | How I stay in the flow with Ultrafast | [原文归档](../openai-dev-articles/posts/how-i-stay-in-the-flow-with-ultrafast.md) · [出处](<https://developers.openai.com/blog/how-i-stay-in-the-flow-with-ultrafast/>) | 待译 |
+| 2026-11-20 | Time awareness and async input for personal agents | [原文归档](../openai-dev-articles/posts/time-awareness-and-async-input-for-personal-agents.md) · [出处](<https://developers.openai.com/blog/time-awareness-and-async-input-for-personal-agents/>) | 待译 |
+| 2026-11-19 | Prompting GPT-Live for languages and regional accents | [原文归档](../openai-dev-articles/posts/prompting-multilingual-voice-agents.md) · [出处](<https://developers.openai.com/blog/prompting-multilingual-voice-agents/>) | 待译 |
+| 2026-11-12 | Securing persistent agents like OpenClaw at OpenAI | [原文归档](../openai-dev-articles/posts/securing-persistent-agents-like-openclaw-at-openai.md) · [出处](<https://developers.openai.com/blog/securing-persistent-agents-like-openclaw-at-openai/>) | 待译 |
+| 2026-11-10 | Pushing voice agents further: inside four GPT-Live builds | [原文归档](../openai-dev-articles/posts/pushing-voice-agents-further.md) · [出处](<https://developers.openai.com/blog/pushing-voice-agents-further/>) | 待译 |
+| 2026-11-09 | Building a retro handheld game with Codex and ModRetro Chromatic | [原文归档](../openai-dev-articles/posts/build-a-game-with-modretro-chromatic.md) · [出处](<https://developers.openai.com/blog/build-a-game-with-modretro-chromatic/>) | 待译 |
+| 2026-10-14 | Designing failover across OpenAI model providers | [原文归档](../openai-dev-articles/posts/designing-failover-across-openai-model-providers.md) · [出处](<https://developers.openai.com/blog/designing-failover-across-openai-model-providers/>) | 待译 |
+| 2026-10-14 | Maintaining software with the GPT-6 family | [原文归档](../openai-dev-articles/posts/maintaining-software-with-the-gpt-6-family.md) · [出处](<https://developers.openai.com/blog/maintaining-software-with-the-gpt-6-family/>) | 待译 |
+| 2026-09-23 | Bringing my LED display to life with GPT-Live-1 and Codex | [原文归档](../openai-dev-articles/posts/bringing-my-led-display-to-life.md) · [出处](<https://developers.openai.com/blog/bringing-my-led-display-to-life/>) | 待译 |
+| 2026-09-11 | Rethinking skills and prompts for GPT-6 Astra | [原文归档](../openai-dev-articles/posts/rethinking-skills-and-prompts-for-gpt-6-astra.md) · [出处](<https://developers.openai.com/blog/rethinking-skills-and-prompts-for-gpt-6-astra/>) | 待译 |
+| 2026-09-04 | Architectural visualization with Astra | [原文归档](../openai-dev-articles/posts/architectural-visualization-with-astra.md) · [出处](<https://developers.openai.com/blog/architectural-visualization-with-astra/>) | 待译 |
+| 2026-09-04 | Building games with Astra | [原文归档](../openai-dev-articles/posts/how-to-build-games-with-astra.md) · [出处](<https://developers.openai.com/blog/how-to-build-games-with-astra/>) | 待译 |
+| 2026-08-28 | Meet Rosalind Workbench: Empowering every scientist to be their own research team | [原文归档](../openai-dev-articles/posts/rosalind-workbench.md) · [出处](<https://developers.openai.com/blog/rosalind-workbench/>) | 待译 |
+| 2026-08-25 | Automating repetitive work at OpenAI with Codex | [原文归档](../openai-dev-articles/posts/automating-repetitive-work-at-openai-with-codex.md) · [出处](<https://developers.openai.com/blog/automating-repetitive-work-at-openai-with-codex/>) | 待译 |
+| 2026-08-25 | Meet the winners of OpenAI Build Week | [原文归档](../openai-dev-articles/posts/build-week-winners.md) · [出处](<https://developers.openai.com/blog/build-week-winners/>) | 待译 |
+| 2026-08-21 | Scaling cyber defenders with Daybreak | [原文归档](../openai-dev-articles/posts/scaling-cyber-defenders-with-daybreak.md) · [出处](<https://developers.openai.com/blog/scaling-cyber-defenders-with-daybreak/>) | 待译 |
 | 2026-08-19 | Codex 作为平台：在开放的智能体执行框架上构建 | [中文](posts/codex-as-a-platform.md) · [原文归档](../openai-dev-articles/posts/codex-as-a-platform.md) · [出处](<https://developers.openai.com/blog/codex-as-a-platform/>) | 译文 |
 | 2026-07-20 | 为 Codex 定制 Code Review 规则 | [中文](posts/custom-code-review-rules-for-codex.md) · [原文归档](../openai-dev-articles/posts/custom-code-review-rules-for-codex.md) · [出处](<https://developers.openai.com/blog/custom-code-review-rules-for-codex/>) | 译文 |
 | 2026-06-26 | 让私有 MCP 服务器可达，而不必将其公开 | [中文](posts/connect-private-mcp-servers-to-openai-products.md) · [原文归档](../openai-dev-articles/posts/connect-private-mcp-servers-to-openai-products.md) · [出处](<https://developers.openai.com/blog/connect-private-mcp-servers-to-openai-products/>) | 译文 |
+| 2026-06-23 | Mastering remote engineering work from your phone | [原文归档](../openai-dev-articles/posts/mastering-codex-remote-for-engineering.md) · [出处](<https://developers.openai.com/blog/mastering-codex-remote-for-engineering/>) | 待译 |
+| 2026-03-25 | How Perplexity Brought Voice Search to Millions Using the Realtime API | [原文归档](../openai-dev-articles/posts/realtime-perplexity-computer.md) · [出处](<https://developers.openai.com/blog/realtime-perplexity-computer/>) | 待译 |
 | 2026-03-20 | 用 GPT-5.4 设计令人愉悦的前端 | [中文](posts/designing-delightful-frontends-with-gpt-5-4.md) · [原文归档](../openai-dev-articles/posts/designing-delightful-frontends-with-gpt-5-4.md) · [出处](<https://developers.openai.com/blog/designing-delightful-frontends-with-gpt-5-4/>) | 译文 |
 | 2026-03-11 | 从提示到产品：Responses 的一周年 | [中文](posts/one-year-of-responses.md) · [原文归档](../openai-dev-articles/posts/one-year-of-responses.md) · [出处](<https://developers.openai.com/blog/one-year-of-responses/>) | 译文 |
 | 2026-03-09 | 用 skills 加速开源（OSS）维护 | [中文](posts/skills-agents-sdk.md) · [原文归档](../openai-dev-articles/posts/skills-agents-sdk.md) · [出处](<https://developers.openai.com/blog/skills-agents-sdk/>) | 译文 |
+| 2026-02-26 | Building frontend UIs with Codex and Figma | [原文归档](../openai-dev-articles/posts/building-frontend-uis-with-codex-and-figma.md) · [出处](<https://developers.openai.com/blog/building-frontend-uis-with-codex-and-figma/>) | 待译 |
 | 2026-02-23 | 用 Codex 运行长时程任务 | [中文](posts/run-long-horizon-tasks-with-codex.md) · [原文归档](../openai-dev-articles/posts/run-long-horizon-tasks-with-codex.md) · [出处](<https://developers.openai.com/blog/run-long-horizon-tasks-with-codex/>) | 译文 |
 | 2026-02-11 | Shell + Skills + Compaction：让长时间运行的智能体真正干活的技巧 | [中文](posts/skills-shell-tips.md) · [原文归档](../openai-dev-articles/posts/skills-shell-tips.md) · [出处](<https://developers.openai.com/blog/skills-shell-tips/>) | 译文 |
 | 2026-02-04 | 构建 ChatGPT Apps 的 15 条经验 | [中文](posts/15-lessons-building-chatgpt-apps.md) · [原文归档](../openai-dev-articles/posts/15-lessons-building-chatgpt-apps.md) · [出处](<https://developers.openai.com/blog/15-lessons-building-chatgpt-apps/>) | 译文 |
 | 2026-01-22 | 用评测（Evals）系统性地测试智能体 Skills | [中文](posts/eval-skills.md) · [原文归档](../openai-dev-articles/posts/eval-skills.md) · [出处](<https://developers.openai.com/blog/eval-skills/>) | 译文 |
+| 2026-01-11 | Supercharging Codex with JetBrains MCP at Skyscanner | [原文归档](../openai-dev-articles/posts/skyscanner-codex-jetbrains-mcp.md) · [出处](<https://developers.openai.com/blog/skyscanner-codex-jetbrains-mcp/>) | 待译 |
 | 2025-12-22 | 面向语音开发者的更新 | [中文](posts/updates-audio-models.md) · [原文归档](../openai-dev-articles/posts/updates-audio-models.md) · [出处](<https://developers.openai.com/blog/updates-audio-models/>) | 译文 |
 | 2025-11-24 | 什么样的 ChatGPT 应用才是好应用 | [中文](posts/what-makes-a-great-chatgpt-app.md) · [原文归档](../openai-dev-articles/posts/what-makes-a-great-chatgpt-app.md) · [出处](<https://developers.openai.com/blog/what-makes-a-great-chatgpt-app/>) | 译文 |
+| 2025-10-27 | Using Codex for education at Dagster Labs | [原文归档](../openai-dev-articles/posts/codex-for-documentation-dagster.md) · [出处](<https://developers.openai.com/blog/codex-for-documentation-dagster/>) | 待译 |
+| 2025-10-10 | How Codex ran OpenAI DevDay 2025 | [原文归档](../openai-dev-articles/posts/codex-at-devday.md) · [出处](<https://developers.openai.com/blog/codex-at-devday/>) | 待译 |
 | 2025-09-22 | 我们为什么打造了 Responses API | [中文](posts/responses-api.md) · [原文归档](../openai-dev-articles/posts/responses-api.md) · [出处](<https://developers.openai.com/blog/responses-api/>) | 译文 |
 | 2025-09-12 | Realtime API 开发者笔记 | [中文](posts/realtime-api.md) · [原文归档](../openai-dev-articles/posts/realtime-api.md) · [出处](<https://developers.openai.com/blog/realtime-api/>) | 译文 |
 

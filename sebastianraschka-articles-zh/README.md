@@ -8,7 +8,7 @@ Ahead of AI 专栏译文按发布年份存放。
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **336** 份 · 中文 **335** 份 · 待译 **1** 份 · [原文目录](../sebastianraschka-articles)
+> 原文归档 **344** 份 · 中文 **335** 份 · 待译 **9** 份 · [原文目录](../sebastianraschka-articles)
 
 ## 归档目录
 
@@ -107,6 +107,7 @@ Ahead of AI 专栏译文按发布年份存放。
 | — | 《Build a Reasoning Model (From Scratch)》正式出版 | [中文](blog/2026/build-a-reasoning-model-from-scratch-is-out.md) · [原文归档](../sebastianraschka-articles/blog/2026/build-a-reasoning-model-from-scratch-is-out.md) · [出处](<https://sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-is-out.html>) | 译文 |
 | — | 《从零构建推理模型》现已登陆 Amazon | [中文](blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md) · [原文归档](../sebastianraschka-articles/blog/2026/build-a-reasoning-model-from-scratch-on-amazon.md) · [出处](<https://sebastianraschka.com/blog/2026/build-a-reasoning-model-from-scratch-on-amazon.html>) | 译文 |
 | — | Claude 文本水印的工作原理 | [中文](blog/2026/claude-text-watermarking.md) · [原文归档](../sebastianraschka-articles/blog/2026/claude-text-watermarking.md) · [出处](<https://sebastianraschka.com/blog/2026/claude-text-watermarking.html>) | 译文 |
+| — | Cybersecurity and Open-Weight LLMs | [原文归档](../sebastianraschka-articles/blog/2026/cybersecurity-and-open-weight-llms.md) · [出处](<https://sebastianraschka.com/blog/2026/cybersecurity-and-open-weight-llms.html>) | 待译 |
 | — | 从零实现 DeepSeek 稀疏注意力 | [中文](blog/2026/deepseek-sparse-attention-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2026/deepseek-sparse-attention-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2026/deepseek-sparse-attention-from-scratch.html>) | 译文 |
 | — | 聚焦后训练 | [中文](blog/2026/focusing-on-llm-post-training.md) · [原文归档](../sebastianraschka-articles/blog/2026/focusing-on-llm-post-training.md) · [出处](<https://sebastianraschka.com/blog/2026/focusing-on-llm-post-training.html>) | 译文 |
 | — | LLM 从完整注意力走向混合注意力 | [中文](blog/2026/full-to-hybrid-attention.md) · [原文归档](../sebastianraschka-articles/blog/2026/full-to-hybrid-attention.md) · [出处](<https://sebastianraschka.com/blog/2026/full-to-hybrid-attention.html>) | 译文 |
@@ -115,9 +116,12 @@ Ahead of AI 专栏译文按发布年份存放。
 | — | GLM-5.3-Flash 架构笔记 | [中文](blog/2026/glm-5-3-flash-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/glm-5-3-flash-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/glm-5-3-flash-architecture-notes.html>) | 译文 |
 | — | 早安，Qwen4！不平凡的一周！ | [中文](blog/2026/good-morning-qwen4.md) · [原文归档](../sebastianraschka-articles/blog/2026/good-morning-qwen4.md) · [出处](<https://sebastianraschka.com/blog/2026/good-morning-qwen4.html>) | 译文 |
 | — | GPT 5.6 的配置与默认选择 | [中文](blog/2026/gpt-5-6-configurations.md) · [原文归档](../sebastianraschka-articles/blog/2026/gpt-5-6-configurations.md) · [出处](<https://sebastianraschka.com/blog/2026/gpt-5-6-configurations.html>) | 译文 |
+| — | Anthropic Model 7 and Astra Without CoT | [原文归档](../sebastianraschka-articles/blog/2026/gpt-competition-math-without-chain-of-thought.md) · [出处](<https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html>) | 待译 |
 | — | 开源权重模型落后多少？ | [中文](blog/2026/how-far-behind-are-open-weight-models.md) · [原文归档](../sebastianraschka-articles/blog/2026/how-far-behind-are-open-weight-models.md) · [出处](<https://sebastianraschka.com/blog/2026/how-far-behind-are-open-weight-models.html>) | 译文 |
+| — | Inkling 2 Mini Base, a Looped Transformer | [原文归档](../sebastianraschka-articles/blog/2026/inkling-2-mini-base-looped-transformer.md) · [出处](<https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html>) | 待译 |
 | — | Inkling 架构与基准测试笔记 | [中文](blog/2026/inkling-architecture-benchmark-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/inkling-architecture-benchmark-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/inkling-architecture-benchmark-notes.html>) | 译文 |
 | — | Jev 与泛化 | [中文](blog/2026/jev-classification-generalization.md) · [原文归档](../sebastianraschka-articles/blog/2026/jev-classification-generalization.md) · [出处](<https://sebastianraschka.com/blog/2026/jev-classification-generalization.html>) | 译文 |
+| — | Kimi K3.1 Pro vs. DeepSeek V4.1 Flash | [原文归档](../sebastianraschka-articles/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.md) · [出处](<https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html>) | 待译 |
 | — | Kimi K3 架构笔记 | [中文](blog/2026/kimi-k3-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/kimi-k3-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/kimi-k3-architecture-notes.html>) | 译文 |
 | — | LLM Architecture Gallery 差异对比工具 | [中文](blog/2026/llm-architecture-gallery-diff-tool.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-architecture-gallery-diff-tool.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-architecture-gallery-diff-tool.html>) | 译文 |
 | — | 走进 LLM Architecture Gallery | [中文](blog/2026/llm-architecture-gallery.md) · [原文归档](../sebastianraschka-articles/blog/2026/llm-architecture-gallery.md) · [出处](<https://sebastianraschka.com/blog/2026/llm-architecture-gallery.html>) | 译文 |
@@ -128,12 +132,15 @@ Ahead of AI 专栏译文按发布年份存放。
 | — | 本地开放权重 LLM 编程执行框架实测笔记 | [中文](blog/2026/local-open-weight-llms-coding-harnesses.md) · [原文归档](../sebastianraschka-articles/blog/2026/local-open-weight-llms-coding-harnesses.md) · [出处](<https://sebastianraschka.com/blog/2026/local-open-weight-llms-coding-harnesses.html>) | 译文 |
 | — | MiMo-V2.6 Pro 训练笔记 | [中文](blog/2026/mimo-v2-6-pro-architecture-training-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/mimo-v2-6-pro-architecture-training-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/mimo-v2-6-pro-architecture-training-notes.html>) | 译文 |
 | — | MiniMax M2 技术报告笔记 | [中文](blog/2026/minimax-m2-technical-report.md) · [原文归档](../sebastianraschka-articles/blog/2026/minimax-m2-technical-report.md) · [出处](<https://sebastianraschka.com/blog/2026/minimax-m2-technical-report.html>) | 译文 |
+| — | Mistral 5 Architecture Notes | [原文归档](../sebastianraschka-articles/blog/2026/mistral-5-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html>) | 待译 |
+| — | Muse Glimmer 1.5 vs. Qwen4 on the DGX Spark | [原文归档](../sebastianraschka-articles/blog/2026/muse-glimmer-1-5-vs-qwen4.md) · [出处](<https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html>) | 待译 |
 | — | Muse Glimmer 30B 架构笔记 | [中文](blog/2026/muse-glimmer-30b-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/muse-glimmer-30b-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/muse-glimmer-30b-architecture-notes.html>) | 译文 |
 | — | Nemotron 3 Super 吞吐量笔记 | [中文](blog/2026/nemotron-3-super-throughput.md) · [原文归档](../sebastianraschka-articles/blog/2026/nemotron-3-super-throughput.md) · [出处](<https://sebastianraschka.com/blog/2026/nemotron-3-super-throughput.html>) | 译文 |
 | — | Nemotron 3 Ultra 潜在 MoE 笔记 | [中文](blog/2026/nemotron-3-ultra-latent-moe.md) · [原文归档](../sebastianraschka-articles/blog/2026/nemotron-3-ultra-latent-moe.md) · [出处](<https://sebastianraschka.com/blog/2026/nemotron-3-ultra-latent-moe.html>) | 译文 |
 | — | North Mini Code 编程智能体笔记 | [中文](blog/2026/north-mini-code-agentic-coding.md) · [原文归档](../sebastianraschka-articles/blog/2026/north-mini-code-agentic-coding.md) · [出处](<https://sebastianraschka.com/blog/2026/north-mini-code-agentic-coding.html>) | 译文 |
 | — | 六个值得关注的开放权重模型架构笔记 | [中文](blog/2026/notable-open-weight-models-this-week.md) · [原文归档](../sebastianraschka-articles/blog/2026/notable-open-weight-models-this-week.md) · [出处](<https://sebastianraschka.com/blog/2026/notable-open-weight-models-this-week.html>) | 译文 |
 | — | Open October：LLM 架构发布汇总 | [中文](blog/2026/open-october-llm-architecture-releases.md) · [原文归档](../sebastianraschka-articles/blog/2026/open-october-llm-architecture-releases.md) · [出处](<https://sebastianraschka.com/blog/2026/open-october-llm-architecture-releases.html>) | 译文 |
+| — | Europe’s Role in Open-Weight LLM Design | [原文归档](../sebastianraschka-articles/blog/2026/open-weight-llms-mistral-llama-qwen.md) · [出处](<https://sebastianraschka.com/blog/2026/open-weight-llms-mistral-llama-qwen.html>) | 待译 |
 | — | OpenAI Astra 与循环 Transformer | [中文](blog/2026/openai-astra-looped-transformers.md) · [原文归档](../sebastianraschka-articles/blog/2026/openai-astra-looped-transformers.md) · [出处](<https://sebastianraschka.com/blog/2026/openai-astra-looped-transformers.html>) | 译文 |
 | — | Pacing ≠ 放缓开发 | [中文](blog/2026/pacing-development.md) · [原文归档](../sebastianraschka-articles/blog/2026/pacing-development.md) · [出处](<https://sebastianraschka.com/blog/2026/pacing-development.html>) | 译文 |
 | — | 关于 AI 遥远未来的哲学讨论 | [中文](blog/2026/philosophical-discussion-far-future-of-ai.md) · [原文归档](../sebastianraschka-articles/blog/2026/philosophical-discussion-far-future-of-ai.md) · [出处](<https://sebastianraschka.com/blog/2026/philosophical-discussion-far-future-of-ai.html>) | 译文 |
@@ -142,6 +149,7 @@ Ahead of AI 专栏译文按发布年份存放。
 | — | 推理模型一书清单 6.5 勘误 | [中文](blog/2026/reasoning-model-listing-6-5-correction.md) · [原文归档](../sebastianraschka-articles/blog/2026/reasoning-model-listing-6-5-correction.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-model-listing-6-5-correction.html>) | 译文 |
 | — | 推理模型与代码环境搭建 | [中文](blog/2026/reasoning-models-and-agents-from-scratch.md) · [原文归档](../sebastianraschka-articles/blog/2026/reasoning-models-and-agents-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-models-and-agents-from-scratch.html>) | 译文 |
 | — | State of AI 2026 访谈 | [中文](blog/2026/state-of-ai-interview.md) · [原文归档](../sebastianraschka-articles/blog/2026/state-of-ai-interview.md) · [出处](<https://sebastianraschka.com/blog/2026/state-of-ai-interview.html>) | 译文 |
+| — | Updated LLM Memory Calculator | [原文归档](../sebastianraschka-articles/blog/2026/updated-llm-memory-calculator.md) · [出处](<https://sebastianraschka.com/blog/2026/updated-llm-memory-calculator.html>) | 待译 |
 | — | 中美开源权重模型的反馈循环 | [中文](blog/2026/us-china-open-weight-feedback-loop.md) · [原文归档](../sebastianraschka-articles/blog/2026/us-china-open-weight-feedback-loop.md) · [出处](<https://sebastianraschka.com/blog/2026/us-china-open-weight-feedback-loop.html>) | 译文 |
 | — | 使用本地编程智能体 | [中文](blog/2026/using-local-coding-agents.md) · [原文归档](../sebastianraschka-articles/blog/2026/using-local-coding-agents.md) · [出处](<https://sebastianraschka.com/blog/2026/using-local-coding-agents.html>) | 译文 |
 | — | VibeThinker-3B 后训练笔记 | [中文](blog/2026/vibethinker-3b-post-training.md) · [原文归档](../sebastianraschka-articles/blog/2026/vibethinker-3b-post-training.md) · [出处](<https://sebastianraschka.com/blog/2026/vibethinker-3b-post-training.html>) | 译文 |

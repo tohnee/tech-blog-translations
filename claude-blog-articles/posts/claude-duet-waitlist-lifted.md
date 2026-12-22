@@ -1,0 +1,67 @@
+---
+title: "Work has a new rhythm with Claude Duet"
+date: 2026-12-10
+source: https://claude.com/resources/articles/claude-duet-waitlist-lifted
+crawled: 2026-12-22
+---
+
+[Claude Duet (opens in new tab)](https://claude.com/product/claude-duet) is a proactive agent for work, available as a standalone app. Throughout the day, it checks connected tools like your email and calendar and picks up tasks without waiting to be asked. It might propose a time for your next client call, build a slide deck you've been putting off, or prototype a website update from a meeting transcript. It can tee up drafts in the apps you use while you stay in control of what gets sent.
+
+Much of the workday goes into keeping track of what's happening, updating documents, and communicating across different apps. Senior executives often have staff to help with this, but most people handle it themselves.
+
+We built Claude Duet to be a partner in that work, so more people can make room for the decisions and projects that matter most. It runs on [Claude Opus 5.5 (opens in new tab)](https://www.anthropic.com/claude-opus-5-5) by default, which holds context well over long, complex projects and is our strongest daily driver for knowledge work and computer use.
+
+Claude Duet has its own computer and browser in the cloud, so it can keep working while you're away. Every morning, it sends you a short brief, which may include your priorities, overnight updates, and prep for the day's meetings. As your day goes on, it tells you what's urgent and what can wait, so you stay on top of what needs your attention and effort. You can message it in one ongoing conversation, as you would a teammate, and hand it objectives instead of straightforward tasks.
+
+![](https://assets.claude.com/1a01745b4fbcfb8d75f0f2a761024720abbd6cb2.jpg?w=168&q=75&fm=webp&fit=max)
+> “Claude Duet is the closest thing I've had to a chief of staff who never clocks out. It reads everything, flags what needs me, and does the prep before I ask. The time savings are nice, but the real change is coverage. I can follow far more of the business than one person could and still know what's moving.”
+
+Curtis Salinas, Head of Business Technology, Harvey
+
+Claude Duet is now available on iOS, Android, Mac, and the web to all Pro, Max, Ultra, and Team subscribers, except in the EEA, the UK, and Switzerland, where we are working to add support.
+
+Get started with Claude Duet by [downloading the app (opens in new tab)](https://claude.com/product/claude-duet). Enterprise plans can request private beta access by either reaching out to their account team or filling out our [contact sales form (opens in new tab)](https://claude.com/contact-sales).
+
+## What we learned and improved from the research preview
+
+An agent that comes to you and works on its own has to decide when to check in, when to ask for permission, and when a task is done. When we [opened the research preview (opens in new tab)](https://claude.com/resources/articles/claude-duet), we started with startups, founders, and small businesses, who helped us hone its judgment and make interactions more delightful, before expanding to more users and countries.
+
+What we learned shaped the version of Claude Duet rolling out today in four ways: it finishes more of the work, interrupts you less often, integrates more deeply with other Claude products, and shows you more of what it's doing.
+
+### Finishing more of the work
+
+Identifying where and when work needs to be done is only half of the job. We worked on making Claude Duet more proactive and thorough, so instead of sending you a list of steps, it will complete more of them itself and hand the work back to you for review.
+
+To help take work further, Claude Duet connects with the tools your business runs on, with over 15,000 connectors and plugins in the [Claude Marketplace (opens in new tab)](https://claude.com/marketplace/connectors-plugins). For sites where there's no connector, it can use its own remote browser. You can also opt into computer use on the Mac, or give it read-only access to files you pick.
+
+### Finding the right balance with check-ins and approvals
+
+Too many messages or requests add to the noise of a workday, but too few risk missing something important. In research preview, Claude Duet occasionally raised things that didn't need your attention, or asked too often for you to approve routine tasks. It now asks about a third less often before starting email, calendar, and document-related work, and when it does need a decision, it includes a recommendation so you can decide quickly.
+
+You can also give it a standing rule, like letting it post updates in a particular Slack channel without asking first, and continue to leave feedback in the chat to help improve it. It's still designed to ask for your approval before higher-risk actions like payments and deletions.
+
+Claude also spends more time reasoning before it sends a morning brief or a check-in, so its summaries are more accurate and its messages are clearer and shorter. It's also better at timing notifications and waiting for a pause in the conversation before sending.
+
+### One place to coordinate across other Claude products
+
+Many early users enjoy having a separate app that's built for coordinating their work across Claude. You can now start a project or Claude Code session from the app, and choose what it can read and act on. Claude Duet can message your Claude Code sessions and projects without a permission card each time, and Auto mode checks each one. Claude is designed to still ask you about significant requests.
+
+### More visibility into what Claude Duet is doing
+
+When we first opened the research preview, users couldn't yet see Claude Duet navigating a website, so a task like signing in may have stalled out. Now you can watch its browser, take over at any time, and hand it back to Claude after a step like signing or paying for something. In eligible countries, it can sign in to sites with logins you've saved in 1Password, and we plan to add a built-in password manager soon.
+
+Claude Duet's browser and secure form are also designed not to see your credentials. When you're done filling out the form, submit or clear it and Claude will pick it up from there using any account you've signed in to.
+
+All of Claude Duet's active, saved, and past tasks are now in one place with the Tasks tab. While channels are where you talk about the work with Claude, Tasks are a shared to-do list between you and Claude where you see what's in progress and steer the work it's doing.
+
+## Stronger safeguards and controls
+
+Claude Duet draws on our years of [security, safety, and privacy work on agents (opens in new tab)](https://claude.com/resources/articles/claude-duet-safety-privacy-and-security)—both our own and the infrastructure businesses use to run theirs. It's designed to handle your information securely, with discretion. Before important actions, a separate safety system called a classifier checks that the action Claude Duet is about to take is in line with what you asked for. This is the same safeguard that protects Claude and Claude Code.
+
+You can delete your history or reset what it remembers, and it asks before it learns your writing style. We've also strengthened the safeguards that keep sensitive information where it belongs.
+
+We're continuing to build upon these protections, and will share more about how we designed them in the coming days.
+
+## How people use Claude Duet
+
+We're hearing that customers now run core parts of their work through Claude Duet, such as prioritizing contract negotiations, working through invoices from several locations, or finding gaps in their company's systems. With help carrying that load, they can do their best work.

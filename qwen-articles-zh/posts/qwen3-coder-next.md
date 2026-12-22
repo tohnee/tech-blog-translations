@@ -1,0 +1,113 @@
+---
+title: "Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界"
+title_en: "Qwen3-Coder-Next: Pushing Small Hybrid Models on Agentic Coding"
+date: 2026-02-03
+source: https://qwen.ai/blog?id=qwen3-coder-next
+crawled: 2026-12-22
+zh_source: official（官方中文版，非翻译）
+---
+
+# Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界
+
+> 原文：[Qwen3-Coder-Next: Pushing Small Hybrid Models on Agentic Coding](https://qwen.ai/blog?id=qwen3-coder-next) · Qwen 通义千问
+
+## [Tech Report](https://github.com/QwenLM/Qwen3-Coder/blob/main/qwen3_coder_next_tech_report.pdf) [GitHub](https://github.com/QwenLM/Qwen3-Coder) [Hugging Face](https://huggingface.co/collections/Qwen/qwen3-coder-next) [ModelScope](https://modelscope.cn/collections/Qwen/Qwen3-Coder-Next) [DISCORD](https://discord.gg/yPEP2vHTu4)
+
+## 引言
+
+我们推出 **Qwen3-Coder-Next**，一款专为编程智能体与本地开发设计的开源权重语言模型。该模型基于 **Qwen3-Next-80B-A3B-Base** 构建，采用混合注意力与 MoE 的新架构；通过大规模可执行任务合成、环境交互与强化学习进行智能体训练，在显著降低推理成本的同时，获得了强大的编程与智能体能力。
+
+## 扩展智能体训练
+
+Qwen3-Coder-Next 不依赖单纯的参数扩展，而是聚焦于**扩展智能体训练信号**。我们使用大规模的*可验证编程任务*与可执行环境进行训练，使模型能够直接从环境反馈中学习。训练过程包括：
+
+- 在以代码与智能体为中心的数据上进行持续预训练
+- 在包含高质量智能体轨迹的数据上进行监督微调
+- 领域专精的专家训练（如软件工程、QA、Web/UX 等）
+- 将专家能力蒸馏到单一、可部署的模型中
+
+该配方强调**长程推理、工具使用以及从执行失败中恢复**，这些对现实世界中的编程智能体至关重要。
+
+## 在编程智能体基准上的表现
+
+### 面向智能体的基准结果
+
+下图汇总了在多个广泛使用的**编程智能体基准**上的表现，包括 SWE-Bench（Verified、Multilingual、Pro）、TerminalBench 2.0 和 Aider。
+
+![Qwen3 Coder Next Benchmarks](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/benchmarks.png)
+
+图中表明：
+
+- 使用 SWE-Agent 框架时，Qwen3-Coder-Next 在 **SWE-Bench Verified** 上达到 **70% 以上**。
+- 在**多语言设置**以及更具挑战的 **SWE-Bench-Pro** 基准上保持竞争力。
+- 尽管激活参数规模很小，该模型在多项智能体评测上仍能匹敌或超过若干更大的开源模型。
+
+### 效率与性能的权衡
+
+下图展示了 Qwen3-Coder-Next 如何在效率与性能之间取得更优的帕累托权衡。
+
+![Qwen3 Coder Next Main Image](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/swebench_pro.png)
+
+这一对比清晰体现了效率优势：
+
+- **Qwen3-Coder-Next（3B 激活）** 的 SWE-Bench-Pro 表现可与 **激活参数量高 10×–20×** 的模型相当。
+- Qwen3-Coder-Next 在 **面向低成本代码智能体部署** 方面具有较为明显的优势。
+
+## Demo
+
+这款轻量且高效的代码模型可集成到多种下游应用中，下文展示其在 OpenClaw、Qwen Code、Claude Code、Web 开发、浏览器使用、Cline 等场景中的示例。
+
+### Web Dev
+
+Creating a Chat Interface
+
+[视频](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/WebDev/lua_terminal.mp4)
+
+### CLI
+
+Desktop Cleanup
+
+[视频](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/qwencode/exp-tidy-desktop.mp4)
+
+### Cline
+
+Creating a Multicolor Animation
+
+Building an Interactive Sound Art Tool
+
+### OpenClaw
+
+Web Page for Qwen3 Coder Next
+
+[视频](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/openclaw/claw_mix.mp4)
+
+### Browser Use Agent
+
+Searching for a Product on Amazon
+
+[视频](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/bua/amazon.mp4)
+
+### coder.qwen.ai
+
+Building a Gomoku Game
+
+[视频](https://qianwen-res.oss-accelerate-overseas.aliyuncs.com/Qwen3-Coder-Next/code.qwen/gomoku.mp4)
+
+## 总结与未来工作
+
+Qwen3-Coder-Next 在编程智能体基准上展现出良好前景，在实用场景中具备不错的速度与推理能力。尽管其表现可与部分更大的开源模型竞争，仍有很大改进空间。
+
+展望未来，我们认为强大的智能体能力——如自主使用工具、应对难题、管理复杂任务——是更好编程智能体的关键。接下来我们计划提升模型的推理与决策能力、支持更多任务，并根据使用反馈快速迭代更新。
+
+## 引用
+
+如果你觉得我们的工作有帮助，欢迎引用！
+
+```
+@techreport{qwen_qwen3_coder_next_tech_report,
+  title        = {Qwen3-Coder-Next Technical Report},
+  author       = {{Qwen Team}},
+  url          = {https://github.com/QwenLM/Qwen3-Coder/blob/main/qwen3_coder_next_tech_report.pdf},
+  note         = {Accessed: 2026-02-03}
+}
+```

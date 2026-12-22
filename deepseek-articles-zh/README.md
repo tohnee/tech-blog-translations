@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **23** 份 · 中文 **23** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../deepseek-articles)
+> 原文归档 **24** 份 · 中文 **24** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../deepseek-articles)
 
 ## 归档目录
 
@@ -20,6 +20,7 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-14 | DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位 | [中文](posts/news261214.md) · [原文归档](../deepseek-articles/posts/news261214.md) · [出处](<https://api-docs.deepseek.com/news/news261214>) | 官方中文 |
 | 2026-11-13 | DeepSeek 发布全家桶应用 API | [中文](posts/news261113.md) · [原文归档](../deepseek-articles/posts/news261113.md) · [出处](<https://api-docs.deepseek.com/news/news261113>) | 官方中文 |
 | 2026-10-17 | DeepSeek V4.1 Flash 新版本：许愿式编程一键成真 | [中文](posts/news261017.md) · [原文归档](../deepseek-articles/posts/news261017.md) · [出处](<https://api-docs.deepseek.com/news/news261017>) | 官方中文 |
 | 2026-09-10 | DeepSeek V4.1 Flash：更强、更快、更普惠 | [中文](posts/news260910.md) · [原文归档](../deepseek-articles/posts/news260910.md) · [出处](<https://api-docs.deepseek.com/news/news260910>) | 官方中文 |

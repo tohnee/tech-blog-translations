@@ -1,0 +1,521 @@
+---
+title: "Qwen-RobotManip：对齐先行，规模化通用机器人操作基础模型"
+title_en: "Qwen-RobotManip: Alignment Unlocks Scale for Robotic Manipulation Foundation Models"
+date: 2026-06-16
+source: https://qwen.ai/blog?id=qwen-robotmanip
+crawled: 2026-12-22
+zh_source: official（官方中文版，非翻译）
+---
+
+# Qwen-RobotManip：对齐先行，规模化通用机器人操作基础模型
+
+> 原文：[Qwen-RobotManip: Alignment Unlocks Scale for Robotic Manipulation Foundation Models](https://qwen.ai/blog?id=qwen-robotmanip) · Qwen 通义千问
+
+[GitHub](https://github.com/QwenLM/Qwen-RobotManip)
+[论文](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/papers/Qwen_RobotManip.pdf)
+
+![Qwen-RobotNav banner](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/banner/banner-manip.png)
+
+**Qwen-Omni × Qwen-RobotManip** — Qwen-Omni 观察场景，通过语音提出随机的操作任务，并实时判断Qwen-RobotManip的执行结果。以下视频展示了 Qwen-RobotManip 在**无预定义任务**的情况下完成Qwen-Omni给出的任务的全流程，体现了模型的开放式指令跟随与泛化能力。
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_omni_vla_demo_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_omni_vla_demo_2.mp4)
+
+经过多种机器人平台和任务的验证，Qwen-RobotManip展现出**新场景适应、未见语言指令跟随以及跨构型迁移**等泛化能力。
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_pr1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_pr2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_pr3.mp4)
+
+<details>
+
+<summary>查看更多真机评测视频</summary>
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_fold_clothes_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_fold_clothes_3.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_fold_clothes_4.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_fold_clothes_5.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_make_hamburger.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_make_hamburger.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pour_plums_in_bottle_close_cap_shake_bottle_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pour_plums_in_bottle_close_cap_shake_bottle_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_arrange_flowers_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_arrange_flowers_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_remove_flowers_from_vase.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_remove_red_flower_from_vase.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_put_socks_left_basket_clothes_right_basket_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_put_socks_right_basket_clothes_left_basket_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_fold_the_towel_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_yogurt_onto_rubiks_cube.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_tissue_trash_into_the_blue_bag.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_blue_bag_into_the_left_basket.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_knife_into_the_green_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_knife_into_the_left_purple_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_spoon_into_the_purple_bowl_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_spoon_into_the_purple_bowl_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_straw_into_the_cup.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_little_usb_flash_disk_into_the_pink_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_up_the_pink_bowl_then_place_the_melon_into_th.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_stack_a_pink_bowl_onto_another_pink_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_stack_the_green_bowl_onto_the_pink_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_stack_the_purple_bowl_onto_the_green_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_clean_up_the_table_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_clean_up_the_table_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_insert_the_purple_disc_into_the_purple_slot_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_banana_into_the_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_open_the_drawer_pick_up_the_carrot_block_place_it.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_open_the_drawer_pick_up_the_yellow_block_place_it.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_carrot_into_the_pink_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_purple_block_into_the_green_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_black_pen_into_the_pen_cup.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_blue_pen_into_the_pen_cup.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_pick_the_red_pen_into_the_pen_cup.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_cobotmagic_stack_the_blue_block_on_top_of_the_red_block_and_t.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_fold_the_towel_into_a_small_square_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_put_all_the_fruits_into_the_basket_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_put_the_building_blocks_into_the_right_drawer.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_unscrew_the_cap.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_crossemb_put_all_the_fruits_into_the_pink_plate_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_crossemb_put_all_the_paper_balls_into_the_bucket_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_crossemb_stack_the_brown_blocks_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_arx_crossemb_stack_the_pink_plates_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_arrange_flowers.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_arrange_fruits_in_basket.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_arrange_paper_cups.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_clean_dining_table.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_fold_dishcloth.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_hang_toothbrush_cup.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_make_vegetarian_sandwich.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_move_objects_into_box.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_place_shoes_on_rack.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_plug_in_network_cable.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_pour_fries_into_plate.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_put_pen_into_pencil_case.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_scan_QR_code.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_set_the_plates.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_sort_electronic_products.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_stack_bowls.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_stack_color_blocks.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_sweep_the_rubbish.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_turn_on_faucet.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/real_robochallenge_turn_on_light_switch.mp4)
+
+</details>
+
+![Qwen-RobotManip 主图](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/teaser_v3.png)
+
+语言和多模态基础模型的泛化能力，源于两个条件：异构数据可以在统一框架下对齐，海量且低成本的互联网数据让不同来源的训练信号相互增强。机器人操作能否走通这条路径？
+
+与文本或图像不同，操作数据天然具有异构性、采集成本高、多样性有限等特点，因此其规模化训练极具挑战性。如何在统一表征的同时实现数据规模化，一直是一个悬而未决的难题。
+
+**Qwen-RobotManip** 是基于 Qwen-VL 构建的通用视觉-语言-动作（VLA）基础模型。它的核心是一套统一对齐框架，从表征、运动、行为三个维度对齐操作数据，让多源大规模训练产生协同而非冲突。仅凭开源机器人数据集和人类演示视频、不依赖任何私有采集，Qwen-RobotManip就构建了超过 **38,100** 小时的预训练语料，并已展现出涌现式的泛化能力。
+
+> 若没有统一的跨构型对齐，扩大数据规模只会产生冲突；若缺乏数据多样性，仅靠对齐也无法实现泛化。为实现机器人基础模型，跨构型对齐与数据规模缺一不可。
+
+---
+
+## 核心亮点
+
+对齐表征
+
+表示 · 运动 · 行为<br>
+三维跨本体对齐
+
+仅用开源数据
+
+>38K 小时操作数据<br>
+跨 15 个本体
+
+断档领先
+
+OOD 泛化评测<br>
+全基准最优
+
+#1
+
+RoboChallenge Table30 v1 通用赛道<br>
+包揽冠亚，领先季军 20%
+
+- **统一跨本体对齐框架** — 统一的 80 维状态-动作表示兼容多样化本体，相机坐标系末端执行器增量位姿使视觉相似运动数值相近，上下文策略自适应将执行历史作为隐式本体标识——三者共同实现跨本体一致信号提取
+- **大规模人-机迁移数据合成** — 管线将 1,933 小时第一人称人类视频，经由动作重定向、手部去除与补绘、仿真渲染及深度辅助融合，转化为跨 15 个本体的 24,808 小时机器人演示，配合多阶段数据策划管线确保数据质量
+- **分布外泛化：** LIBERO-Plus 91.4%（超越 π0.5 +7.0），RoboTwin-C2R Hard 69.4%（超越 π0.5 +21.5），RoboCasa365 Composite-Unseen 14.9%（第二名的 3 倍），EBench 45.6%（超越第二名 +18.5）；RoboTwin-IF 72.0%（超越 π0.5 +22.4），证实了可靠的语言条件控制能力；RoboTwin-XE 零样本跨本体迁移性能达到先前最优的 3 倍
+- **真实环境表现：** RoboChallenge Table30 v1 通用赛道以 45% SR **排名第一**，包揽冠亚，领先季军 20%；在真实机器人平台上的域内与域外任务、少样本适应及跨本体技能迁移中达到先前最优的 2 倍
+
+---
+
+## 规模化操作数据
+
+### 从人类演示合成机器人数据
+
+![人到机器人数据合成流水线](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/h2r_pipeline.png)
+
+机器人操作数据稀缺且采集成本高昂。我们提出了一套从到人类演示合成机器人操作数据的管线，通过手部到末端执行器重定向、手部移除与修复、深度引导的机器人数据合成，我们将第一人称的人类操作视频转化为覆盖 **15 种机器人构型**的机器人演示数据。
+
+### 数据源
+
+最终预训练语料库总计超过 **38,100 小时**，数据来源有三个：
+
+- **机器人数据（约 11,420 小时）：** 覆盖单臂、双臂和移动操作的开源机器人数据集。
+- **第一人称人类数据（约 1,933 小时）：** 来自开放世界环境的人类操作视频，提供了丰富的物体交互和场景先验。
+- **从人类演示合成的机器人数据（约 24,808 小时）：** 由上述第一人称数据在 15 个机器人平台上合成生成，是主要的规模化引擎。
+
+### 数据清洗管线
+
+![多阶段数据清洗流水线](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/data_preprocess.png)
+
+我们设计了多阶段的清洗管线以确保 VLA 训练数据的质量和标注正确性。其包含五个状态-动作过滤阶段，主要移除噪声动作、修复时序错位，并验证运动学一致性。同时包含三个跨模态检查以进一步验证语言指令与视频内容的匹配性、视觉观测与记录的机器人状态的一致性，以及视频帧的质量。
+
+---
+
+## Qwen-RobotManip 模型设计
+
+![Qwen-RobotManip 架构总览](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/method_v2.png)
+
+Qwen-RobotManip 将 Qwen3.5-4B 视觉-语言模型与基于流匹配的扩散 Transformer（DiT）动作专家相结合，并通过三个关键设计实现了一致的跨构型训练：
+
+- **统一的状态-动作表征。** 所有机器人的状态和动作被映射到统一的 80 维向量，涵盖单臂、双臂、灵巧手和移动底座配置。在动作的输入和输出端我们逐维施加二值掩码确保梯度仅流过有效的动作维度，使不同构型在同一表征空间下无冲突地共享参数。
+- **相机坐标系下的增量位姿。** 末端执行器动作以增量的形式表达在相机坐标系下的，而非机器人基座坐标系，这使视觉上相似的动作在不同构型间具有数值相近性。相机外参通过注意力层中的相机位置编码（CaPE）注入，内参则直接编码到视觉 token 中以感知视场角。DiT 还以末端执行器类型为条件，实现构型感知的动作去噪。
+- **上下文策略自适应。** 模型根据结构化的构型提示（指定机器人平台、执行速度和帧率）以及历史观测-动作块的预测当前动作，实现对不同构型和行为模式的即时适应。训练期间我们采用随机上下文采样以防止策略学会复制上一步动作来走捷径，这迫使模型学习真正的策略推理。
+
+<br>
+
+**训练数据配比。** 在预训练阶段，我们使用两种类型数据来联合训练策略，它们分别是：VLA 数据（机器人操作数据）与 VLM 数据（视觉-语言理解数据），其混合比例为 9:1。后训练阶段，我们使用各基准评测收集的全部演示数据进行微调以训练 generalist。我们在后训练阶段同时使用 VL 数据和 VLA 数据，这可以进一步提升分布外指令跟随和泛化能力。
+
+---
+
+## 评测
+
+![评测设置总览](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/eval_setting_overall.png)
+
+Qwen-RobotManip 在 500+ 个仿真任务和 80+ 个真实世界任务上进行了测评，涵盖多种机器人构型。
+
+### 分布外评测的重要性
+
+![标准基准无法区分预训练模型与从零训练的模型](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/iid_diagnostic.png)
+
+在实验中我们发现：**现有的分布内基准测试方法无法反映预训练的质量**。在 LIBERO 和 RoboTwin 等基准上测试与微调时分布一致的任务时，即使策略没有经过大规模机器人预训练而直接从零开始训练，也能达到与先前最优的预训练模型相当的性能。高分并不等于真正的泛化——这仅靠模式匹配就能做到。
+
+只有在测评分布外条件下的任务时（例如新场景与任务变体、未见指令、跨构型迁移），差异才显现。因此我们将分布外评测作为衡量机器人基础模型的标准。
+
+### 分布内结果
+
+在标准基准上，Qwen-RobotManip 达到或超越了先前最优模型的水平。
+
+| 模型 | LIBERO | RT-Easy | RT-Hard |
+| --- | --- | --- | --- |
+| $\pi_{0}$ | 94.4 | 65.9 | 58.4 |
+| $\pi_{0.5}$ | 97.6 | 82.7 | 76.8 |
+| StarVLA | 98.0 | 85.7 | 87.3 |
+| Abot-M0 | 98.6 | 86.1 | 85.1 |
+| Being-H0.7 | **99.2** | 90.2 | 89.6 |
+| Qwen-RobotManip-scratch | 98.2 | 88.7 | 88.4 |
+| **Qwen-RobotManip** | 99.1 | 93.4 | 92.5 |
+| **Qwen-RobotManip-Context** | **99.2** | **93.7** | **94.0** |
+
+### 分布外泛化
+
+![分布外泛化总结](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/ood_summary.png)
+
+Qwen-RobotManip 在三个分布外泛化维度上大幅超越所有先前模型：任务与场景变化、指令跟随、跨构型迁移。
+
+<details>
+
+<summary>各基准详细分析</summary>
+
+**LIBERO-Plus** — 在 7 种扰动（相机、机器人、语言、光照、背景、噪声、布局）下的分布外鲁棒性评测：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_liberoplus_libero_10.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_liberoplus_libero_goal.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_liberoplus_libero_object.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_liberoplus_libero_spatial.mp4)
+
+| 模型 | 相机位姿 | 机器人初始状态 | 语言 | 光照 | 背景 | 传感器噪声 | 物体布局 | 总计 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| $\pi_{0}$ | 13.8 | 6.0 | 58.8 | 85.0 | 81.4 | 79.0 | 68.9 | 53.6 |
+| $\pi_{0.5}$ | 78.4 | 73.6 | 80.8 | 96.2 | 94.1 | 89.0 | 84.5 | 84.4 |
+| StarVLA | 52.5 | 49.8 | **88.5** | 95.7 | 95.7 | 73.0 | 76.9 | 74.1 |
+| Abot-M0 | 60.4 | 67.9 | 86.4 | 96.2 | 91.6 | 86.4 | 82.6 | 80.5 |
+| Being-H0.7 | 82.0 | 59.0 | 82.8 | 97.8 | 90.0 | 93.5 | **88.5** | 84.8 |
+| **Qwen-RobotManip** | 87.2 | 75.5 | 85.6 | 96.6 | 97.7 | 97.7 | 87.3 | 89.0 |
+| **Qwen-RobotManip-Context** | **89.9** | **83.9** | 86.5 | **98.6** | **99.9** | **97.9** | 87.5 | **91.4** |
+
+Qwen-RobotManip 总体成功率达 **89.0%**，Qwen-RobotManip-Context 达 **91.4%**。分维度来看，相机和机器人扰动从大规模预训练中获益最多；语言和光照鲁棒性则主要来自 VLM 本身。
+
+**RoboTwin-Clean2Rand** — 模型在 Clean 数据集上微调，在逐步增加的环境随机化条件下测试：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_hard_stack_blocks_three.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_hard_press_stapler.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_hard_place_burger_fries.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_hard_shake_bottle.mp4)
+
+| 模型 | Easy | 背景 | 光照 | 杂乱摆放 | 桌面高度 | Hard |
+| --- | --- | --- | --- | --- | --- | --- |
+| StarVLA | 58.1 | 27.1 | 50.9 | 24.2 | 48.4 | 10.6 |
+| GR00T-N1.7 | 43.6 | 40.4 | 41.9 | 27.1 | 39.0 | 20.7 |
+| $\pi_{0.5}$ | 73.1 | 67.0 | 69.2 | 57.9 | 67.6 | 47.9 |
+| **Qwen-RobotManip** | 73.2 | 74.6 | 68.4 | 61.3 | 71.0 | 62.6 |
+| **Qwen-RobotManip-Context** | **84.7** | **82.4** | **84.2** | **75.4** | **79.5** | **69.4** |
+
+Qwen-RobotManip 在 Hard 设置下可取得最高成功率（**62.6%**），保留了 Easy 设置下的约 86% 的性能，而 $\pi_{0.5}$ 仅保留 66%，无预训练的模型则只剩下不到 30%。Qwen-RobotManip-Context 进一步在 Hard 设置下达到 **69.4%**，验证了上下文策略自适应的有效性。
+
+**RoboCasa365** — 在多样化的厨房环境中评测原子操作和长时序操作：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robocasa_1.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robocasa_2.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robocasa_3.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robocasa_4.mp4)
+
+| 模型 | 原子操作 | 组合-已见 | 组合-未见 | 总计 |
+| --- | --- | --- | --- | --- |
+| $\pi_{0}$ | 36.3 | 5.2 | 0.7 | 15.0 |
+| $\pi_{0.5}$ | 39.6 | 7.1 | 1.2 | 16.9 |
+| GR00T-N1.5 | 50.7 | 14.8 | 2.7 | 23.9 |
+| RLDX-1 | 63.0 | **27.5** | 5.4 | 33.2 |
+| **Qwen-RobotManip** | **68.6** | 20.1 | **14.9** | **35.9** |
+| **Qwen-RobotManip-Context** | 63.9 | 22.6 | 11.2 | 33.8 |
+
+在 Composite-Unseen（需要在分布外场景中完成长时序任务）上，Qwen-RobotManip 达到 **14.9%**，约为次优模型（5.4%）的 3 倍。
+
+**EBench** — 涵盖桌面、抓取放置和长时序任务的移动操作评测：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_ebench_simplepnp_apple_to_fruit_bowl.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_ebench_simplepnp_teacup_to_saucer_teapot_to_tray.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_ebench_longhorizon_make_sandwich.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_ebench_longhorizon_microwave.mp4)
+
+<table><thead><tr><th rowspan="2">模型</th><th colspan="2">桌面操作</th><th colspan="2">简单抓放</th><th colspan="2">长时序</th><th colspan="2">总计</th></tr><tr><th>SR</th><th>分数</th><th>SR</th><th>分数</th><th>SR</th><th>分数</th><th>SR</th><th>分数</th></tr></thead><tbody><tr><td>π₀</td><td>15.7</td><td>30</td><td>35.0</td><td>39</td><td>17.0</td><td>41</td><td>23.6</td><td>37</td></tr><tr><td>π₀.₅</td><td>12.9</td><td>32</td><td>45.0</td><td>50</td><td>18.1</td><td>39</td><td>27.1</td><td>41</td></tr><tr><td>X-VLA</td><td>8.6</td><td>24</td><td>50.0</td><td>54</td><td>6.2</td><td>25</td><td>23.7</td><td>36</td></tr><tr><td>InternVLA-A1</td><td>4.3</td><td>11</td><td>43.0</td><td>47</td><td>17.9</td><td>46</td><td>23.9</td><td>36</td></tr><tr><td>Qwen-RobotManip</td><td>50.0</td><td>70</td><td>56.5</td><td>60</td><td>29.9</td><td>55</td><td>45.6</td><td>60</td></tr><tr><td>Qwen-RobotManip-Context</td><td>49.3</td><td>56</td><td>55.0</td><td>66</td><td>26.6</td><td>55</td><td>43.6</td><td>59</td></tr></tbody></table>
+
+Qwen-RobotManip 整体成功率达 **45.6%**，综合得分 **60**，在各子集均大幅领先 $\pi_{0.5}$（27.1% / 41）及所有其他基线模型。
+
+**RoboTwin-IF** — 基于未见指令模板的指令跟随评测：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_if_instructed_tabletop.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_if_instructed_stapler.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_if_instructed_mic_drawer.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_if_pick_diverse_object.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_robotwin_if_place_relative.mp4)
+
+| 模型 | Pick-Diverse | Place-Rel. | Ope.-Mic-Dr. | Ope.-Stapler | Ope.-Table | 平均 |
+| --- | --- | --- | --- | --- | --- | --- |
+| StarVLA | 11 | 13 | 0 | 49 | 74 | 29.4 |
+| GR00T-N1.7 | 20 | 17 | 0 | 14 | 32 | 16.6 |
+| $\pi_{0.5}$ | 44 | 20 | 15 | **92** | 66 | 49.6 |
+| **Qwen-RobotManip** | **79** | 57 | **42** | 90 | **93** | **72.2** |
+| **Qwen-RobotManip-Context** | 77 | **71** | 33 | 89 | 90 | 72.0 |
+
+Qwen-RobotManip 的成功率达 **72.2%**，领先 $\pi_{0.5}$ 约 22.6 个百分点。其中提升最大的恰好是那些需要解析指令、从多个合理动作中选择其一的任务，这证实了模型的确在依据语言指令做决策。
+
+**零样本跨构型迁移** — 模型仅在 AgileX ALOHA 数据上训练，在我们提出的 RoboTwin-XE 基准上对未见过的机器人构型进行评测：
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_crossemb_arx.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_crossemb_ur.mp4)
+
+[视频](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/selected/sim_crossemb_franka.mp4)
+
+| 模型 | ARX | UR5 | Franka | 总计 |
+| --- | --- | --- | --- | --- |
+| $\pi_{0.5}$ (joint) | 24.6 | 2.2 | 0.9 | 9.2 |
+| $\pi_{0.5}$ (eef) | 11.5 | 10.0 | 1.1 | 7.5 |
+| Qwen-RobotManip (joint) | 37.6 | 4.1 | 1.8 | 14.5 |
+| **Qwen-RobotManip (eef)** | **42.9** | **22.8** | **5.9** | **23.9** |
+
+相机坐标系下的末端执行器表征屏蔽了构型差异，大幅提升零样本迁移性能。Qwen-RobotManip (eef) 达到 **23.9%**，是 $\pi_{0.5}$ (eef) 7.5% 的 3.2 倍。
+
+</details>
+
+### 数据规模化：对齐使规模化成为可能
+
+![在 RoboTwin-C2R 上的下游性能：不同预训练数据比例和动作表征的微调模型](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/scaling_downstream.png)
+
+我们在实验中发现：只有使用统一跨构型表征的模型才呈现清晰的对数线性缩放规律。一旦去掉对齐框架（UnifiedSpace + UnifiedEEF），再多数据也只会带来不稳定或平坦的缩放曲线。这说明**对齐是规模化的前提**。
+
+---
+
+## 真机实验
+
+### 泛化至新场景和新指令
+
+![真实世界 CobotMagic ALOHA 评测](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/real-world-cobotmagic-setup.png)
+
+**分布内评测**，覆盖 7 个任务，包括基础抓取放置、可变形物体操作和精密装配：
+
+| 任务 | $\pi_{0.5}$ | StarVLA | **Ours** |
+| --- | --- | --- | --- |
+| 桌面整理 | 4/5 | 0/5 | **5/5** |
+| 三碗堆叠 | 5/5 | 4/5 | **5/5** |
+| 甜瓜放入碗中 | 2/5 | 0/5 | **5/5** |
+| 折叠毛巾 | 4/5 | 3/5 | 4/5 |
+| 积木放入抽屉 | 0/5 | 0/5 | **5/5** |
+| 黄色圆盘插入 | 0/5 | 0/5 | **2/5** |
+| 三积木堆叠 | 0/5 | 0/5 | **5/5** |
+| **平均** | **42.9%** | **20.0%** | **88.6%** |
+
+**分布外评测**，包含视觉场景、物体和指令的分布偏移：
+
+| 任务 | OOD 因素 | $\pi_{0.5}$ | StarVLA | **Ours** |
+| --- | --- | --- | --- | --- |
+| 目标物放入篮子 | 杂乱背景、未见物体 | 8/10 | 0/10 | **10/10** |
+| 左右碗堆叠 | 杂乱背景、左右方位参考 | 1/10 | 0/10 | **10/10** |
+| 工具放到毛巾上 | 未见小物体、干扰物 | 0/10 | 0/10 | **6/10** |
+| 香蕉放到毛巾上 | 动态光照（闪灯） | 6/10 | 0/10 | **9/10** |
+| **平均** |  | **37.5%** | **0.0%** | **87.5%** |
+
+Qwen-RobotManip 分别获得了分布内上 **88.6%** 以及分布外 **87.5%** 的成功率，大幅超越 $\pi_{0.5}$（42.9% / 37.5%）和 StarVLA（20.0% / 0.0%）。
+
+### 高效跨构型技能迁移
+
+![ARX ALOHA 评测设置](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/arx_evaluation_setup.png)
+
+**少样本适应。** 所有方法仅使用 5 个任务共 130 条遥操作演示进行联合微调。Qwen-RobotManip 在其中 4 个任务上超越基线：
+
+| 任务 | 子步骤 | StarVLA | $\pi_{0.5}$ | **Ours** |
+| --- | --- | --- | --- | --- |
+| 放水果 | 放置 1 / 2 / 3 | 3/1/0 | 9/5/2 | **9/5/3** |
+|  | *平均成功率* | *13.3%* | *53.3%* | ***56.7%*** |
+| 放积木 | 开门 / 放1 / 放2 / 关门 | 1/1/0/0 | 4/2/2/2 | **5/4/3/3** |
+|  | *平均成功率* | *5.0%* | *25.0%* | ***37.5%*** |
+| 折毛巾 | 折 1 / 折 2 | 0/0 | 3/1 | **3/3** |
+|  | *平均成功率* | *0.0%* | *20.0%* | ***30.0%*** |
+| 插螺丝 | 递手 / 插入 | 0/0 | 2/0 | 2/0 |
+|  | *平均成功率* | *0.0%* | *10.0%* | *10.0%* |
+| 拧瓶盖 | 抓握 / 拧 / 放置 | 4/0/0 | 9/2/1 | **9/4/3** |
+|  | *平均成功率* | *13.3%* | *40.0%* | ***53.3%*** |
+
+**跨构型技能迁移。** 我们在 6K 条 CobotMagic 示教与 130 条 ARX 示教数据上联合微调训练一个策略，然后在 ARX 上评测 4 个从未在 ARX 上训练过的新任务：
+
+| 模型 | 叠盘子 | 叠积木 | 水果放盘 | 垃圾放桶 | 平均 |
+| --- | --- | --- | --- | --- | --- |
+| w/o UnifiedSpace | 0/10 | 0/10 | 3/10 | 0/10 | 7.5% |
+| w/o UnifiedEEF | 0/10 | 0/10 | 5/10 | 0/10 | 12.5% |
+| **Qwen-RobotManip** | **3/10** | **5/10** | **7/10** | **7/10** | **55.0%** |
+
+完整统一框架达到 **55.0%**，是最优消融变体的 4 倍以上——统一表征让技能可以在构型间迁移。
+
+### 复杂多步任务与涌现式恢复行为
+
+在 RoboChallenge Table30 v1 赛道中（涵盖 4 个机器人平台上的 30 个任务），Qwen-RobotManip 以 **45% 成功率**和 **59.83 过程分数**排名**第一**，超过亚军 20%。在 8 个双臂协调任务上达到 **40%** 成功率，而 $\pi_{0.5}$ 为 21.2%。
+
+![RoboChallenge 长时序挑战任务](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/challenge_rc.png)![双臂协调任务（左，8 个任务）和抓取放置任务（右，12 个任务）的平均成功率](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/bimanual_pickplace_bar.png)
+
+**双臂协调。** 30 个基准任务中有 8 个任务需要 ALOHA 双臂紧密配合——双臂必须共同稳定、搬运和操作物体。Qwen-RobotManip 的平均成功率达 **40%**，远超 $\pi_{0.5}$（21.2%）、DM0（16.2%）、GR00T-MULTI（7.5%）和 $\pi_0$（7.5%）。尤其在"将薯条倒入盘中"任务上，Qwen-RobotManip 是*唯一*成功的模型（30% vs. 其余全部 0%）：左臂固定薯条盒、右臂打开盖子、拿起并倒出。双臂表现优异有两方面原因：（1）预训练语料中包含大量双臂演示，模型由此学到了协调的双臂控制原语；（2）人类演示到机器人数据的合成管线从第一人称人类视频进一步扩充了双臂预训练数据。
+
+![双臂协调：将薯条倒入盘中](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/case_study-bimanual.png)
+
+**跨构型的鲁棒抓放能力。** 我们在全部四个平台上筛选出 12 个以抓放为核心的任务，从单物体抓取到涉及 4-5 个物体的多步连续操作不等。Qwen-RobotManip 平均成功率 **63.3%**，比次优基线 DM0（48.3%）高出 15.0 个百分点。原因有二：（1）大规模跨构型预训练数据包含了丰富的抓放模式；（2）统一动作空间让基础空间技能在不同构型间得以共享。
+
+![涌现式重试行为：分类电子产品](https://qianwen-res.oss-accelerate.aliyuncs.com/qwenrobot/robotmanip/images/case_study-retry.png)
+
+**反应式错误恢复。** 当物体在抓取过程中滑落时，模型会自主重试直至成功。这一行为是从大规模预训练中涌现的，而非显式编程的结果。
+
+---
+
+## 迈向可规模化的机器人基础模型
+
+Qwen-RobotManip 表明，语言和多模态基础模型的规模化可以应用到机器人操作任务上——前提是对齐与规模协同推进。统一跨构型表征让多源训练产出协同而非冲突，人到机器人合成管线则补上了仅靠对齐无法获得的数据多样性。
+
+具身智能仍处于早期阶段。涉及密集接触的长时序任务、失败恢复、持续学习，以及复杂的人机环境交互，仍是开放难题。但 Qwen-RobotManip 指出了一条清晰的方向：
+
+**对齐解锁规模，规模解锁泛化。**
+
+[← 返回 Qwen-Robot Suite](https://qwen.ai/blog?id=qwen-robotsuite)
+
+---
+
+## 引用
+
+如果我们的工作对您有帮助，欢迎引用。
+
+```bibtex
+@article{qwenrobotmanip,
+  title={Qwen-RobotManip Technical Report: Alignment Unlocks Scale for Robotic Manipulation Foundation Models},
+  author={Qwen Team},
+  year={2026}
+}
+```

@@ -17,12 +17,19 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **38** 份 · 中文 **38** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDECODE.md) · [原文目录](../claudecode-articles)
+> 原文归档 **45** 份 · 中文 **38** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDECODE.md) · [原文目录](../claudecode-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-18 | Expanding our safeguards on AI research | [原文归档](../claudecode-articles/expanding-safeguards-ai-research.md) · [出处](<https://www.anthropic.com/news/expanding-safeguards-ai-research>) | 待译 |
+| 2026-12-16 | Advancing the Model Hardware Standard with Arm | [原文归档](../claudecode-articles/model-hardware-standard-arm.md) · [出处](<https://www.anthropic.com/news/model-hardware-standard-arm>) | 待译 |
+| 2026-12-15 | Disrupting the use of Claude in a deceptive recruitment operation for Russia’s war in Ukraine | [原文归档](../claudecode-articles/disrupting-deceptive-recruitment-russia.md) · [出处](<https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia>) | 待译 |
+| 2026-12-15 | Policy principles for embedding independent evaluators in frontier AI companies | [原文归档](../claudecode-articles/policy-principles-embedded-evaluators.md) · [出处](<https://www.anthropic.com/news/policy-principles-embedded-evaluators>) | 待译 |
+| 2026-12-10 | Updating the alignment and AI R&D risk assessments from our August Risk Report | [原文归档](../claudecode-articles/risk-report-updates.md) · [出处](<https://www.anthropic.com/news/risk-report-updates>) | 待译 |
+| 2026-12-05 | Joint statement from Anthropic and OpenAI on recent advances in cryptography | [原文归档](../claudecode-articles/joint-statement-cryptography.md) · [出处](<https://www.anthropic.com/news/joint-statement-cryptography>) | 待译 |
+| 2026-12-02 | Joint statement on transition to post-quantum cryptography | [原文归档](../claudecode-articles/joint-statement-post-quantum-cryptography.md) · [出处](<https://www.anthropic.com/news/joint-statement-post-quantum-cryptography>) | 待译 |
 | 2026-11-20 | Anthropic 宣布首次公开募股交割完成，承销商全额行使购买额外股份的期权，同步进行的私募配售亦告完成 | [中文](ipo-close.md) · [原文归档](../claudecode-articles/ipo-close.md) · [出处](<https://www.anthropic.com/news/ipo-close>) | 译文 |
 | 2026-11-18 | Anthropic 确定首次公开募股发行价 | [中文](anthropic-prices-initial-public-offering.md) · [原文归档](../claudecode-articles/anthropic-prices-initial-public-offering.md) · [出处](<https://www.anthropic.com/news/anthropic-prices-initial-public-offering>) | 译文 |
 | 2026-11-10 | Anthropic 启动拟议首次公开募股的路演 | [中文](roadshow-launch.md) · [原文归档](../claudecode-articles/roadshow-launch.md) · [出处](<https://www.anthropic.com/news/roadshow-launch>) | 译文 |

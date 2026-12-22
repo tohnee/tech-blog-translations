@@ -8,15 +8,15 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **133** 份 · 中文 **125** 份 · 待译 **8** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
+> 原文归档 **133** 份 · 中文 **133** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-16 | Efficient GLM-5.3-Flash-MXFP4 Serving on H200: Turning Memory Savings into Throughput | [原文归档](../sglang-articles/2026-12-16-glm53-mxfp4-h200.md) | 待译 |
-| 2026-12-11 | Generative Retrieval in SGLang: Production-Scale Constrained Beam Search | [原文归档](../sglang-articles/2026-12-11-sglang-generative-retrieval.md) | 待译 |
-| 2026-12-08 | Qwen3.8-Flash-Next on AMD Instinct™ MI355X: Fast Serving and Optimization with SGLang | [原文归档](../sglang-articles/2026-12-08-qwen38-flash-next-mi355x.md) | 待译 |
+| 2026-12-16 | 在 H200 上高效服务 GLM‑5.3‑Flash‑MXFP4：把内存节省转化为吞吐量 | [中文](2026-12-16-glm53-mxfp4-h200.md) · [原文归档](../sglang-articles/2026-12-16-glm53-mxfp4-h200.md) · [出处](<https://lmsys.org/blog/2026-12-16-glm53-mxfp4-h200/>) | 译文 |
+| 2026-12-11 | SGLang 中的生成式检索：生产规模的约束束搜索 | [中文](2026-12-11-sglang-generative-retrieval.md) · [原文归档](../sglang-articles/2026-12-11-sglang-generative-retrieval.md) · [出处](<https://lmsys.org/blog/2026-12-11-sglang-generative-retrieval/>) | 译文 |
+| 2026-12-08 | Qwen3.8‑Flash‑Next 在 AMD Instinct™ MI355X 上：基于 SGLang 的快速推理服务与优化 | [中文](2026-12-08-qwen38-flash-next-mi355x.md) · [原文归档](../sglang-articles/2026-12-08-qwen38-flash-next-mi355x.md) · [出处](<https://lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x/>) | 译文 |
 | 2026-12-04 | SGLang v1.0 正式发布 | [中文](2026-12-04-sglang-v1.md) · [原文归档](../sglang-articles/2026-12-04-sglang-v1.md) · [出处](<https://lmsys.org/blog/2026-12-04-sglang-v1/>) | 译文 |
 | 2026-12-02 | Paged Experts：在 SGLang 中服务超出 GPU 显存容量的 MoE 模型 | [中文](2026-12-02-paged-experts.md) · [原文归档](../sglang-articles/2026-12-02-paged-experts.md) · [出处](<https://lmsys.org/blog/2026-12-02-paged-experts/>) | 译文 |
 | 2026-12-01 | SGLang 与 Miles 为 Amazon Ergo 提供 Day-0 支持 | [中文](2026-12-01-amazon-ergo.md) · [原文归档](../sglang-articles/2026-12-01-amazon-ergo.md) · [出处](<https://lmsys.org/blog/2026-12-01-amazon-ergo/>) | 译文 |
@@ -32,26 +32,26 @@
 | 2026-11-12 | LMSYS Org 携手 NVIDIA、AMD、Intel、Google、Meta、Thinking Machines Lab、Cloudflare、Modal 与 RadixArk 发起 SGLang 联盟，推动开源 AI 推理发展 | [中文](2026-11-12-sglang-consortium.md) · [原文归档](../sglang-articles/2026-11-12-sglang-consortium.md) · [出处](<https://lmsys.org/blog/2026-11-12-sglang-consortium/>) | 译文 |
 | 2026-11-11 | Muse Spark Open Ultrafast：突破每秒 1,000 token | [中文](2026-11-05-muse-spark-open-ultrafast.md) · [原文归档](../sglang-articles/2026-11-05-muse-spark-open-ultrafast.md) · [出处](<https://lmsys.org/blog/2026-11-05-muse-spark-open-ultrafast/>) | 译文 |
 | 2026-11-11 | SGLang 中的统一内存：覆盖每个 token 全生命周期的单一竞技场 | [中文](2026-11-11-unified-memory.md) · [原文归档](../sglang-articles/2026-11-11-unified-memory.md) · [出处](<https://lmsys.org/blog/2026-11-11-unified-memory/>) | 译文 |
-| 2026-11-10 | Optimizing DeepSeek-V4.1 on H200 with SGLang PD Disaggregation | [原文归档](../sglang-articles/2026-11-05-deepseek-v41-h200-pd-optimization.md) | 待译 |
+| 2026-11-10 | 在 H200 上基于 SGLang PD 分离优化 DeepSeek‑V4.1 | [中文](2026-11-05-deepseek-v41-h200-pd-optimization.md) · [原文归档](../sglang-articles/2026-11-05-deepseek-v41-h200-pd-optimization.md) · [出处](<https://lmsys.org/blog/2026-11-05-deepseek-v41-h200-pd-optimization/>) | 译文 |
 | 2026-11-05 | XM-Sparse：用 Netpreme X-Mem™ 推进稀疏注意力的吞吐前沿 | [中文](2026-11-04-xm-sparse.md) · [原文归档](../sglang-articles/2026-11-04-xm-sparse.md) · [出处](<https://lmsys.org/blog/2026-11-04-xm-sparse/>) | 译文 |
 | 2026-11-02 | HiCache：跨多种并行策略与分布式推理服务 | [中文](2026-11-02-hicache-distributed-serving.md) · [原文归档](../sglang-articles/2026-11-02-hicache-distributed-serving.md) · [出处](<https://lmsys.org/blog/2026-11-02-hicache-distributed-serving/>) | 译文 |
 | 2026-11-01 | 在 H200 上加速 GLM‑5.3‑Flash：高吞吐分离式服务 | [中文](2026-11-01-glm53-h200-pd.md) · [原文归档](../sglang-articles/2026-11-01-glm53-h200-pd.md) · [出处](<https://lmsys.org/blog/2026-11-01-glm53-h200-pd/>) | 译文 |
 | 2026-10-29 | 在 MI355X 上用 Miles 训练 SWE 智能体：驯服长尾轨迹与复杂沙箱协同 | [中文](2026-10-22-miles-mi355x-agentic-rl.md) · [原文归档](../sglang-articles/2026-10-22-miles-mi355x-agentic-rl.md) · [出处](<https://lmsys.org/blog/2026-10-22-miles-mi355x-agentic-rl/>) | 译文 |
 | 2026-10-26 | SGLang 安全更新：改进请求隔离 | [中文](2026-10-26-cf-security.md) · [原文归档](../sglang-articles/2026-10-26-cf-security.md) · [出处](<https://lmsys.org/blog/2026-10-26-cf-security/>) | 译文 |
-| 2026-10-25 | miniTE Technical Report: Stable and Efficient Reinforcement Learning with Native NVFP4 | [原文归档](../sglang-articles/2026-10-25-minite.md) | 待译 |
+| 2026-10-25 | miniTE 技术报告：基于原生 NVFP4 的稳定高效强化学习 | [中文](2026-10-25-minite.md) · [原文归档](../sglang-articles/2026-10-25-minite.md) · [出处](<https://lmsys.org/blog/2026-10-25-minite/>) | 译文 |
 | 2026-10-24 | 不止于 DeepInfer：SGLang 交付了什么 | [中文](2026-10-24-dsv41-deepinfer.md) · [原文归档](../sglang-articles/2026-10-24-dsv41-deepinfer.md) · [出处](<https://lmsys.org/blog/2026-10-24-dsv41-deepinfer/>) | 译文 |
 | 2026-10-22 | SGLang AWS Trainium 插件 Beta 版正式发布 | [中文](2026-10-22-sglang-trainium-beta.md) · [原文归档](../sglang-articles/2026-10-22-sglang-trainium-beta.md) · [出处](<https://lmsys.org/blog/2026-10-22-sglang-trainium-beta/>) | 译文 |
 | 2026-10-21 | SGLang 中的弹性专家并行扩展：用 NIXL 扩容在线 MoE 部署 | [中文](2026-10-21-elastic-ep-scaling-nixl.md) · [原文归档](../sglang-articles/2026-10-21-elastic-ep-scaling-nixl.md) · [出处](<https://lmsys.org/blog/2026-10-21-elastic-ep-scaling-nixl/>) | 译文 |
 | 2026-10-20 | SGLang-TorchTPU：TPU 上的 PyTorch 原生生产级推理服务 | [中文](2026-10-20-sglang-torchtpu.md) · [原文归档](../sglang-articles/2026-10-20-sglang-torchtpu.md) · [出处](<https://lmsys.org/blog/2026-10-20-sglang-torchtpu/>) | 译文 |
 | 2026-10-18 | SGLang 低延迟模式：内核与运行时 | [中文](2026-10-18-sglang-low-latency-mode.md) · [原文归档](../sglang-articles/2026-10-18-sglang-low-latency-mode.md) · [出处](<https://lmsys.org/blog/2026-10-18-sglang-low-latency-mode/>) | 译文 |
 | 2026-10-16 | SGLang 支撑 Beam 的生产部署 | [中文](2026-10-16-beam.md) · [原文归档](../sglang-articles/2026-10-16-beam.md) · [出处](<https://lmsys.org/blog/2026-10-16-beam/>) | 译文 |
-| 2026-10-15 | SGLang and Miles Add Day-0 Support for Muse Spark Open | [原文归档](../sglang-articles/2026-10-15-meta-muse-spark-open.md) | 待译 |
+| 2026-10-15 | SGLang 与 Miles 为 Muse Spark Open 提供 Day‑0 支持 | [中文](2026-10-15-meta-muse-spark-open.md) · [原文归档](../sglang-articles/2026-10-15-meta-muse-spark-open.md) · [出处](<https://lmsys.org/blog/2026-10-15-meta-muse-spark-open/>) | 译文 |
 | 2026-10-15 | SGLang 为 NVIDIA Nemotron 3.5 Super VL 提供 Day-0 支持 | [中文](2026-10-15-nvidia-nemotron-3-5-super-vl.md) · [原文归档](../sglang-articles/2026-10-15-nvidia-nemotron-3-5-super-vl.md) · [出处](<https://lmsys.org/blog/2026-10-15-nvidia-nemotron-3-5-super-vl/>) | 译文 |
 | 2026-10-09 | NVIDIA Vera Rubin 上的 SGLang 与 Miles | [中文](2026-10-09-vera-rubin.md) · [原文归档](../sglang-articles/2026-10-09-vera-rubin.md) · [出处](<https://lmsys.org/blog/2026-10-09-vera-rubin/>) | 译文 |
-| 2026-09-25 | Scaling JEV-like Decision Models with SGLang | [原文归档](../sglang-articles/2026-09-25-sglang-decision-models.md) | 待译 |
+| 2026-09-25 | 用 SGLang 扩展 JEV 类决策模型 | [中文](2026-09-25-sglang-decision-models.md) · [原文归档](../sglang-articles/2026-09-25-sglang-decision-models.md) · [出处](<https://lmsys.org/blog/2026-09-25-sglang-decision-models/>) | 译文 |
 | 2026-09-16 | 用 NVFP4 KV 缓存加速长上下文与智能体化推理 | [中文](2026-09-16-nvfp4-kv-cache.md) · [原文归档](../sglang-articles/2026-09-16-nvfp4-kv-cache.md) · [出处](<https://lmsys.org/blog/2026-09-16-nvfp4-kv-cache/>) | 译文 |
 | 2026-09-10 | SGLang 与 Miles 为 DeepSeek-V4.1 提供 Day-0 支持 | [中文](2026-09-10-deepseek-v41.md) · [原文归档](../sglang-articles/2026-09-10-deepseek-v41.md) · [出处](<https://lmsys.org/blog/2026-09-10-deepseek-v41/>) | 译文 |
-| 2026-08-29 | Running DeepSeek-V4-Flash and Kimi-K3 on Consumer Hardware with SSD Expert Pack | [原文归档](../sglang-articles/2026-08-29-sglang-ssd-expert-pack.md) | 待译 |
+| 2026-08-29 | 用 SSD Expert Pack 在消费级硬件上运行 DeepSeek‑V4‑Flash 和 Kimi‑K3 | [中文](2026-08-29-sglang-ssd-expert-pack.md) · [原文归档](../sglang-articles/2026-08-29-sglang-ssd-expert-pack.md) · [出处](<https://lmsys.org/blog/2026-08-29-sglang-ssd-expert-pack/>) | 译文 |
 | 2026-08-28 | Infer-forge:围绕 SGLang 的执行框架、循环与图工程 | [中文](2026-08-28-infer-forge-loop-engineering.md) · [原文归档](../sglang-articles/2026-08-28-infer-forge-loop-engineering.md) · [出处](<https://lmsys.org/blog/2026-08-28-infer-forge-loop-engineering/>) | 译文 |
 | 2026-08-27 | 8×H200 上的 MiniMax-H3：无损加速 1.95×，SSIM 0.76–0.91 下最高 6.24× | [中文](2026-08-27-minimax-h3-h200.md) · [原文归档](../sglang-articles/2026-08-27-minimax-h3-h200.md) · [出处](<https://lmsys.org/blog/2026-08-27-minimax-h3-h200/>) | 译文 |
 | 2026-08-26 | Qwen3.8-Flash-Next：SGLang 的 Day-0 支持 | [中文](2026-08-26-qwen-flash-next.md) · [原文归档](../sglang-articles/2026-08-26-qwen-flash-next.md) · [出处](<https://lmsys.org/blog/2026-08-26-qwen-flash-next/>) | 译文 |

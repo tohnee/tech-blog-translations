@@ -1,0 +1,35 @@
+---
+title: "Understanding the business value of Claude Code"
+date: 2026-12-03
+source: https://claude.com/resources/articles/understanding-the-business-value-of-claude-code
+crawled: 2026-12-22
+---
+
+As software engineering organizations increasingly adopt coding agents like Claude Code to accelerate and modernize the software development life cycle, leaders need to understand where these tools add value and how to measure it.
+
+To better understand the impact of Claude Code for our enterprise customers, we sponsored an IDC Business Value Solution Brief for Claude Code, a new study that examines how four U.S. organizations use Claude Code across the software development life cycle and estimates its impact in developer time savings, software delivery speed, and code modernization.
+
+As part of the process, IDC interviewed engineering leaders at companies across financial services, manufacturing, healthcare, and professional services about how they use Claude Code, where in the SDLC they're seeing the most value, and how Claude Code is impacting the future of their teams' work. The interviews took place in Q1 and early Q2 of 2026, when most of the organizations were only months into broad production use.
+
+IDC found these enterprises were under sustained pressure to ship software faster, modernize aging systems, and do more with the engineers they have. Each redirected the freed capacity into work such as backlog, technical debt, modernization, and experimentation.
+
+According to an IDC study, software engineering teams using Claude Code reported an average time saving of 46.7% across the four organizations, the equivalent of 18.7 hours of capacity per developer in a 40-hour week. The study reports the savings as spread across the software development life cycle, with time freed on tasks such as repetitive coding, design, debugging, and testing. The study also estimates that time is worth $49.6 million in developer staff-time value per organization per year, based on an average of 1,063 developers per organization.
+
+In this study, IDC shares:
+
+- How developers redirect their time with Claude Code, with less spent on boilerplate and repetitive coding
+- What changed in the software delivery process, including faster feature development and an increase in releases per application per year
+- How onboarding to legacy or unfamiliar code became faster, with fewer escalations
+- Where DevOps, platform, and site reliability engineering teams found the most time savings
+- Why long-deferred migrations were now in reach, with code modernization and migration initiatives happening over 50 percent faster on average
+- Where human judgment still matters most, including product direction, prioritization, and compliance
+
+The organizations in the IDC study gave Claude Code more of the routine SDLC work and kept product direction, prioritization, compliance decisions, and other critical work with their employees. This study was written for technology, engineering, and finance leaders deciding where agentic coding fits in their organization and what to measure as they adopt it.
+
+Fill out the form below to get the full report, or check out the [report snapshot (opens in new tab)](http://claude.com/document/business-value-of-claude-code-snapshot).
+
+By submitting, you acknowledge the Anthropic [Privacy Policy(opens in new tab)](https://www.anthropic.com/legal/privacy).
+
+We hope you find this study useful as a reference point for your own evaluations, and test these assumptions against your own numbers via the [Claude Code analytics dashboard and its Value tab (opens in new tab)](https://support.claude.com/en/articles/12157520-claude-code-usage-analytics), [contribution metrics (opens in new tab)](https://claude.com/blog/contribution-metrics) (in beta), and, for eligible Claude Enterprise customers, [smart reports (opens in new tab)](https://claude.com/resources/articles/smart-reports-surveys-pooled-budgets).
+
+*Get started with [Claude Code for Enterprise (opens in new tab)](https://claude.com/product/claude-code/enterprise) today.*

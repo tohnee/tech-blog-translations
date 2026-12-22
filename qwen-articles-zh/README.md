@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **48** 份 · 中文 **48** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../qwen-articles)
+> 原文归档 **78** 份 · 中文 **78** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../qwen-articles)
 
 ## 归档目录
 
@@ -21,6 +21,36 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-10 | Qwen-SVG：以纯代码表示统一生成视觉、语言与音频 | [中文](posts/qwen-svg.md) · [原文归档](../qwen-articles/posts/qwen-svg.md) · [出处](<https://qwen.ai/blog?id=qwen-svg>) | 官方中文 |
+| 2026-11-16 | Qwen4-Max：新同事，已就位 | [中文](posts/qwen4-max.md) · [原文归档](../qwen-articles/posts/qwen4-max.md) · [出处](<https://qwen.ai/blog?id=qwen4-max>) | 官方中文 |
+| 2026-09-20 | Qwen-Image-2.1：小模强效，创改一体 | [中文](posts/qwen-image-2.1.md) · [原文归档](../qwen-articles/posts/qwen-image-2.1.md) · [出处](<https://qwen.ai/blog?id=qwen-image-2.1>) | 官方中文 |
+| 2026-09-18 | Qwen3.8-LiveTranslate：知其人，传其义 | [中文](posts/qwen3.8-livetranslate.md) · [原文归档](../qwen-articles/posts/qwen3.8-livetranslate.md) · [出处](<https://qwen.ai/blog?id=qwen3.8-livetranslate>) | 官方中文 |
+| 2026-09-18 | Qwen3.8-Omni-Flash：耳聪目明，办事得力 | [中文](posts/qwen3.8-omni-flash.md) · [原文归档](../qwen-articles/posts/qwen3.8-omni-flash.md) · [出处](<https://qwen.ai/blog?id=qwen3.8-omni-flash>) | 官方中文 |
+| 2026-09-03 | E-Commerce Bench：长程经营，多维评估 | [中文](posts/e-commerce-bench.md) · [原文归档](../qwen-articles/posts/e-commerce-bench.md) · [出处](<https://qwen.ai/blog?id=e-commerce-bench>) | 官方中文 |
+| 2026-09-03 | Qwen-Drive-1.0：迈向自动驾驶视觉-语言基础模型的初步探索 | [中文](posts/qwen-drive-1.0.md) · [原文归档](../qwen-articles/posts/qwen-drive-1.0.md) · [出处](<https://qwen.ai/blog?id=qwen-drive-1.0>) | 官方中文 |
+| 2026-08-26 | Qwen3.8-Flash-Next：全新架构，迈向极致性价比 | [中文](posts/qwen3.8-flash-next.md) · [原文归档](../qwen-articles/posts/qwen3.8-flash-next.md) · [出处](<https://qwen.ai/blog?id=qwen3.8-flash-next>) | 官方中文 |
+| 2026-08-03 | Qwen3.8-Max：编程与办公，全面跃升 | [中文](posts/qwen3.8.md) · [原文归档](../qwen-articles/posts/qwen3.8.md) · [出处](<https://qwen.ai/blog?id=qwen3.8>) | 官方中文 |
+| 2026-07-21 | Qwen-Image-3.0: 内容丰实、细节真实、知识厚实 | [中文](posts/qwen-image-3.0.md) · [原文归档](../qwen-articles/posts/qwen-image-3.0.md) · [出处](<https://qwen.ai/blog?id=qwen-image-3.0>) | 官方中文 |
+| 2026-06-23 | Qwen-AgentWorld: 面向通用智能体的语言世界模型 | [中文](posts/qwen-agentworld.md) · [原文归档](../qwen-articles/posts/qwen-agentworld.md) · [出处](<https://qwen.ai/blog?id=qwen-agentworld>) | 官方中文 |
+| 2026-06-16 | Qwen-RobotManip：对齐先行，规模化通用机器人操作基础模型 | [中文](posts/qwen-robotmanip.md) · [原文归档](../qwen-articles/posts/qwen-robotmanip.md) · [出处](<https://qwen.ai/blog?id=qwen-robotmanip>) | 官方中文 |
+| 2026-06-16 | Qwen-RobotNav：面向智能体驱动的规模化通用导航模型 | [中文](posts/qwen-robotnav.md) · [原文归档](../qwen-articles/posts/qwen-robotnav.md) · [出处](<https://qwen.ai/blog?id=qwen-robotnav>) | 官方中文 |
+| 2026-06-16 | Qwen-Robot Suite：迈向物理世界智能的基础模型套件 | [中文](posts/qwen-robotsuite.md) · [原文归档](../qwen-articles/posts/qwen-robotsuite.md) · [出处](<https://qwen.ai/blog?id=qwen-robotsuite>) | 官方中文 |
+| 2026-06-16 | Qwen-RobotWorld：无界世界，赋能具身智能体 | [中文](posts/qwen-robotworld.md) · [原文归档](../qwen-articles/posts/qwen-robotworld.md) · [出处](<https://qwen.ai/blog?id=qwen-robotworld>) | 官方中文 |
+| 2026-06-01 | Qwen3.7-Plus：多模态智能体 | [中文](posts/qwen3.7-plus.md) · [原文归档](../qwen-articles/posts/qwen3.7-plus.md) · [出处](<https://qwen.ai/blog?id=qwen3.7-plus>) | 官方中文 |
+| 2026-05-29 | Qwen-VLA：从看懂世界走向执行动作 | [中文](posts/qwenvla.md) · [原文归档](../qwen-articles/posts/qwenvla.md) · [出处](<https://qwen.ai/blog?id=qwenvla>) | 官方中文 |
+| 2026-05-20 | Qwen3.7：智能体新前沿 | [中文](posts/qwen3.7.md) · [原文归档](../qwen-articles/posts/qwen3.7.md) · [出处](<https://qwen.ai/blog?id=qwen3.7>) | 官方中文 |
+| 2026-05-19 | Qwen3.5-LiveTranslate：所听即所见，所译即所达 | [中文](posts/qwen3.5-livetranslate.md) · [原文归档](../qwen-articles/posts/qwen3.5-livetranslate.md) · [出处](<https://qwen.ai/blog?id=qwen3.5-livetranslate>) | 官方中文 |
+| 2026-04-30 | Qwen-Scope: 解析智能，释放潜能 | [中文](posts/qwen-scope.md) · [原文归档](../qwen-articles/posts/qwen-scope.md) · [出处](<https://qwen.ai/blog?id=qwen-scope>) | 官方中文 |
+| 2026-04-28 | FlashQLA：面向 Gated Delta Network 的融合线性注意力算子库 | [中文](posts/flashqla.md) · [原文归档](../qwen-articles/posts/flashqla.md) · [出处](<https://qwen.ai/blog?id=flashqla>) | 官方中文 |
+| 2026-04-22 | Qwen3.6-27B：270亿参数稠密模型，旗舰级编程能力 | [中文](posts/qwen3.6-27b.md) · [原文归档](../qwen-articles/posts/qwen3.6-27b.md) · [出处](<https://qwen.ai/blog?id=qwen3.6-27b>) | 官方中文 |
+| 2026-04-18 | Qwen3.6-Max-Preview：更强知识，更强编程，持续进化 | [中文](posts/qwen3.6-max-preview.md) · [原文归档](../qwen-articles/posts/qwen3.6-max-preview.md) · [出处](<https://qwen.ai/blog?id=qwen3.6-max-preview>) | 官方中文 |
+| 2026-04-15 | Qwen3.6-35B-A3B：智能体编程利器，现已开源 | [中文](posts/qwen3.6-35b-a3b.md) · [原文归档](../qwen-articles/posts/qwen3.6-35b-a3b.md) · [出处](<https://qwen.ai/blog?id=qwen3.6-35b-a3b>) | 官方中文 |
+| 2026-04-02 | Qwen3.6-Plus：走向现实世界智能体 | [中文](posts/qwen3.6.md) · [原文归档](../qwen-articles/posts/qwen3.6.md) · [出处](<https://qwen.ai/blog?id=qwen3.6>) | 官方中文 |
+| 2026-03-30 | Qwen3.5-Omni：新一代大规模原生全模态大模型 | [中文](posts/qwen3.5-omni.md) · [原文归档](../qwen-articles/posts/qwen3.5-omni.md) · [出处](<https://qwen.ai/blog?id=qwen3.5-omni>) | 官方中文 |
+| 2026-03-19 | Qwen3.5-Max-Preview 现已登陆 Arena 平台 | [中文](posts/qwen3.5-max-preview.md) · [原文归档](../qwen-articles/posts/qwen3.5-max-preview.md) · [出处](<https://qwen.ai/blog?id=qwen3.5-max-preview>) | 官方中文 |
+| 2026-02-16 | Qwen3.5：迈向原生多模态智能体 | [中文](posts/qwen3.5.md) · [原文归档](../qwen-articles/posts/qwen3.5.md) · [出处](<https://qwen.ai/blog?id=qwen3.5>) | 官方中文 |
+| 2026-02-10 | Qwen-Image-2.0: 专业信息图，细腻真实感 | [中文](posts/qwen-image-2.0.md) · [原文归档](../qwen-articles/posts/qwen-image-2.0.md) · [出处](<https://qwen.ai/blog?id=qwen-image-2.0>) | 官方中文 |
+| 2026-02-03 | Qwen3-Coder-Next：推动小型混合模型在智能体编程上的边界 | [中文](posts/qwen3-coder-next.md) · [原文归档](../qwen-articles/posts/qwen3-coder-next.md) · [出处](<https://qwen.ai/blog?id=qwen3-coder-next>) | 官方中文 |
 | 2025-09-23 | Qwen3Guard: 实时安全，逐词响应 | [中文](posts/qwen3guard.md) · [原文归档](../qwen-articles/posts/qwen3guard.md) · [出处](<https://qwenlm.github.io/blog/qwen3guard/>) | 官方中文 |
 | 2025-08-19 | Qwen-Image-Edit: 全能图像编辑，驱动内容创作提质增效 | [中文](posts/qwen-image-edit.md) · [原文归档](../qwen-articles/posts/qwen-image-edit.md) · [出处](<https://qwenlm.github.io/blog/qwen-image-edit/>) | 官方中文 |
 | 2025-08-04 | Qwen-Image：擅长文字渲染的创作利器 | [中文](posts/qwen-image.md) · [原文归档](../qwen-articles/posts/qwen-image.md) · [出处](<https://qwenlm.github.io/blog/qwen-image/>) | 官方中文 |
