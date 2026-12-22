@@ -1,5 +1,6 @@
 ---
 title: "Mistral 5 Architecture Notes"
+date: 2026-12-18
 source: https://sebastianraschka.com/blog/2026/mistral-5-architecture-notes.html
 crawled: 2026-12-22
 ---

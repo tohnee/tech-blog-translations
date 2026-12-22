@@ -1,6 +1,6 @@
 ---
 title: "GPT-6 Astra: A new generation of intelligence"
-date: 
+date: 2026-09-03
 source: https://openai.com/index/gpt-6-astra/
 crawled: 2026-09-13
 category: research

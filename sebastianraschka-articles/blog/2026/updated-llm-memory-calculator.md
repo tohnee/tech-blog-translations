@@ -1,5 +1,6 @@
 ---
 title: "Updated LLM Memory Calculator"
+date: 2026-12-14
 source: https://sebastianraschka.com/blog/2026/updated-llm-memory-calculator.html
 crawled: 2026-12-22
 ---

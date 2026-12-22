@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **23** 份 · 中文 **21** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../minimax-articles)
+> 原文归档 **23** 份 · 中文 **22** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../minimax-articles)
 
 ## 归档目录
 
@@ -18,7 +18,7 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-16 | Behind MiniMax M4’s RL and MOPD: Simple but Effective Algorithms at 3T Scale | [原文归档](../minimax-articles/posts/m4-rl-mopd.md) · [出处](<https://www.minimax.io/blog/m4-rl-mopd>) | 待译 |
+| 2026-12-16 | MiniMax M4 的 RL 与 MOPD 背后：3T 规模上简单而有效的算法 | [中文](posts/m4-rl-mopd.md) · [原文归档](../minimax-articles/posts/m4-rl-mopd.md) · [出处](<https://www.minimax.io/blog/m4-rl-mopd>) | 译文 |
 | 2026-12-07 | MiniMax 开源 MFlashKV：国产 SSD 将 KV 缓存成本降低约 99% | [中文](posts/mflashkv-open.md) · [原文归档](../minimax-articles/posts/mflashkv-open.md) · [出处](<https://www.minimax.io/blog/mflashkv-open>) | 译文 |
 | 2026-12-05 | MiniMax Research: Finance Last Exam — Can Frontier AI Survive an MD’s Final Sign-Off? | [原文归档](../minimax-articles/posts/finance-last-exam.md) · [出处](<https://www.minimax.io/blog/finance-last-exam>) | 待译 |
 | 2026-12-04 | Forge V2.0：MiniMax M4 背后的集群规模智能体化强化学习系统与算法 | [中文](posts/forge-v2.md) · [原文归档](../minimax-articles/posts/forge-v2.md) · [出处](<https://www.minimax.io/blog/forge-v2>) | 译文 |

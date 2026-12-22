@@ -1,5 +1,6 @@
 ---
 title: "Kimi K3.1 Pro vs. DeepSeek V4.1 Flash"
+date: 2026-12-16
 source: https://sebastianraschka.com/blog/2026/kimi-k3-1-pro-vs-deepseek-v4-1-flash.html
 crawled: 2026-12-22
 ---

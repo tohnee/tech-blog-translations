@@ -1,6 +1,6 @@
 ---
 title: "Operation “Sponsored Discontent”: Influence activity"
-date: unknown
+date: 2025-02-01
 source: https://openai.com/index/disrupting-malicious-uses-of-ai-sponsored-discontent/
 crawled: 2026-11-21
 ---

@@ -1,0 +1,81 @@
+---
+title: "Preserving human understanding in the age of superintelligence"
+date: 2026-12-14
+source: https://openai.com/index/preserving-human-understanding/
+crawled: 2026-12-22
+---
+
+Much has been said about AI ushering in an era of scientific discovery and widespread material prosperity. However, this captures only part of what it means for AI to benefit humanity. As models become more capable, individuals and organizations who entrust them with increasingly consequential decisions will gain a competitive advantage. This delegation could produce better outcomes than any human or group of humans could achieve in the same time horizon. Over time, delegation can become dependence, eroding our capacity for independent judgement needed to remain in control.
+
+A future where humanity is a well-kept dependent of something more efficient and powerful—comfortable, entertained, and rewarded for pursuits that no longer influence the direction of civilization—is not a future we should aspire to. Our continued intellectual and moral development needs to be an explicit goal as we pursue the material benefits AI has to offer. We should be willing to accept slower progress with less efficient systems if that allows us to preserve our capacity to understand and shape the world we inhabit.
+
+These concerns sit alongside potential risks from misuse, economic disruption, and misaligned model behavior. Addressing those risks remains an urgent priority across our research and policy work. This post focuses on what remains at stake even if we manage those risks: the more fundamental challenge of preserving human agency in a world with superintelligence.
+
+## Human understanding as a goal
+
+Throughout history, scientific and moral progress have both depended on making sense of what was previously incomprehensible. If we continue to scale model capabilities without preserving our ability to understand and direct their work, we risk becoming stagnant beneficiaries of a progress we no longer participate in.
+
+This does not mean that full understanding must always precede application. Clinical trials can provide evidence that a treatment is effective without us knowing the precise mechanism of action. Engineers substantially improved the efficiency of steam engines decades before the foundations of thermodynamics were established.
+
+Depending on how we intend to use a result and the consequences of being wrong, verification can suffice. But even in such cases, we should continue to invest in understanding. Models should explain their outputs and help us develop useful abstractions for reasoning about how and why their solutions work.
+
+AI research, in particular, demands a higher standard of understanding to preserve meaningful human oversight. Our theoretical understanding of deep learning remains limited, and developing a more rigorous account of how these systems work is an important research goal.
+
+One might argue that preserving our ability to understand and direct progress limits what is possible with AI. We say two things to that:
+
+1. **Human comprehension is not fixed.** Models should be trained to help us develop the concepts and reasoning tools to expand our cognition.
+2. **A comprehensible future can still be transformative.** Many advances we can only currently dream of today are likely achievable within the limits of AI-augmented human understanding1. A solution can be substantially easier to understand than to discover. We would be surprised if curing cancer, reversing biological aging, achieving universal material abundance, or exploring the far reaches of the galaxy required ideas fundamentally beyond human comprehension.
+
+AI could help expand human comprehension toward its theoretical limit. The model and examples stay fixed. Current model capabilities include coding and proving mathematical theorems. Current human comprehension also includes choosing worthwhile research questions, good writing and a cure for cancer. Beyond today’s boundary are new propulsion physics, reversing biological aging, reasoning about large agent population behavior and understanding why neural networks generalize. Positions are illustrative.
+
+A few unresolved questions:
+
+- **Whose understanding is needed?** No individual needs to understand everything - knowledge is already distributed across specialists and institutions. But understanding the parts may not be enough to evaluate the whole.
+- **How do we sustain expertise?** As more research is automated, how will new researchers gain the experience needed to exercise independent judgment? We need to maintain opportunities for training, mentorship, and substantive research participation, even when delegating the work would be faster or cheaper.
+- **How does comprehension translate into agency?** An elite group retaining understanding does not ensure that others can meaningfully influence decisions that shape their lives. Preserving understanding alone does not resolve questions of maintaining democratic governance in a world where power is concentrated.
+
+## Our current approach
+
+Establishing human understanding as an explicit objective can inform what research we prioritize and what we incentivize internally.
+
+As we work to establish reliable measures of human understanding and clear criteria for when its limits warrant slowing development, we are sharing our current approach to invite broader discussion of why this objective matters and how best to pursue it.
+
+### 1. We are investing in research directions that preserve and enhance human understanding
+
+We shouldn’t assume that models and their outputs will remain legible to humans by default. We will expand our investment in research that makes human understanding and effective oversight explicit objectives:
+
+- **Training under weaker supervision.** Develop training methods that require models to produce work that less capable AIs or humans can reliably evaluate.
+- **Legibility and communication.** Train and evaluate models on whether their explanations help humans reason about the underlying work. Internally we are already struggling with models producing verbose, slop writing and artifacts that can make the underlying work harder to evaluate.
+- **Transparent scaling of test-time compute.** Pursue capability gains from multi-agent coordination and increased inference compute while keeping each agent’s work and the overall process inspectable.
+- **Interpretability and monitoring.** Invest in methods for examining model internals and detecting failures that are not apparent from outputs or self-reported reasoning.
+- **Tools for research oversight.** Improve internal tools for inspecting experiments, tracing results to supporting evidence, and reviewing model-proposed code and training configurations.
+
+The field needs benchmarks that measure the gap between what AI systems can produce and what humans can understand or reliably verify. These measurements should inform when further development must slow or pause, though how to translate them into concrete limits remains an open question.
+
+### 2. We are incentivizing understanding by maintaining human accountability
+
+Delegating more reasoning and decision-making to models will become increasingly tempting as they become faster and more capable. We need countervailing incentives for people to thoroughly scrutinize consequential model outputs and exercise independent judgement.
+
+At OpenAI, we maintain these incentives through human authorship and explicit review of [safety cases](https://openai.com/index/towards-safety-cases-for-frontier-ai-training/). Owners must be able to explain why the evidence supports their assessment and what would change their minds. The precise wording may evolve, but at the time of writing, we ask workload owners to make the following attestation:
+
+> I understand clearly the kinds of jobs that are covered by this safety case. I understand the protections mandated by this safety case. I believe that jobs running under this safety case as-described in good faith will not cause safety incidents, including sandbox escape. [...]
+
+If an incident occurs, owners are responsible for investigating what went wrong and addressing deficiencies in the case.
+
+### 3. We intend to keep recursive self-improvement (RSI) under human direction
+
+Full recursive self-improvement is a closed development loop in which AI systems design, train, and use successive generations of models, without humans assessing the research and deciding which results to adopt or scale.
+
+Automating experiments or synthetic-data generation within human-defined and reviewed limits does not by itself constitute full RSI, though it can still create significant risks and require pacing. Human involvement is necessary but not sufficient for meaningful control: even research we understand can rapidly produce systems that we cannot reliably evaluate, align, or safeguard.
+
+We are not pursuing full recursive self-improvement2. Even at current levels of automation, maintaining human understanding of AI-assisted research doesn’t happen by default. Our goal is to preserve researchers’ ability to follow the research and make deliberate, informed decisions about advances in capability, even when doing so slows progress.
+
+We want to train models that are capable of conducting large-scale experiments and proposing new approaches to AI development. But before incorporating a method into large-scale training, a human research owner should present the experimental evidence and answer questions from researchers with relevant expertise. Decisions to train or deploy the resulting systems must also be supported by [safety cases](https://openai.com/index/towards-safety-cases-for-frontier-ai-training/) critically reviewed by humans. To help assess how effective this oversight is in practice, we are developing quantitative metrics of researchers’ understanding and control of AI-assisted research.
+
+This is an area where we should move in lockstep as an industry, which is why we need shared standards across developers. We will continue to share measurements of our progress, as outlined in [Perplexity and Intelligence](https://openai.com/index/perplexity-and-intelligence/), and work towards shared rules on pacing development.
+
+---
+
+Human understanding is both necessary for meaningful oversight and a goal in its own right. A comprehensible future can still be transformative. The approach outlined here is a starting point, combining research that expands our capacity for understanding with informed human judgment and accountability.
+
+As we have said [before](https://openai.com/index/people-must-remain-in-control-of-the-future/): we would rather never build superintelligence than build it in a way that surrenders humanity’s control over its own future. This is a commitment every frontier lab should be willing to make.

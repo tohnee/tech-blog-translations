@@ -1,5 +1,6 @@
 ---
 title: "Europe’s Role in Open-Weight LLM Design"
+date: 2026-12-13
 source: https://sebastianraschka.com/blog/2026/open-weight-llms-mistral-llama-qwen.html
 crawled: 2026-12-22
 ---

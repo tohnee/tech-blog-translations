@@ -1,5 +1,6 @@
 ---
 title: "Muse Glimmer 1.5 vs. Qwen4 on the DGX Spark"
+date: 2026-12-20
 source: https://sebastianraschka.com/blog/2026/muse-glimmer-1-5-vs-qwen4.html
 crawled: 2026-12-22
 ---

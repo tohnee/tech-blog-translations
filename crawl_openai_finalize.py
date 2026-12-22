@@ -58,18 +58,23 @@ for el in art.find_all(string=True):
         date = parse_date(t)
         break
 
-# --- body container: direct child div/section of article with most descendants ---
+# --- body container: direct child div/section of article with the most text ---
+# (text length, not descendant count: share/related sidebars can hold more nodes than the prose)
 best, best_n = None, -1
 for child in art.find_all(["div", "section"], recursive=False):
-    n = len(child.find_all(True))
+    n = len(child.get_text())
     if n > best_n:
         best, best_n = child, n
 if best is None:
     print("ERROR: no body container"); sys.exit(1)
 
 # --- cleaning ---
-for junk in best.find_all(["script", "style", "img", "video", "source", "button", "svg", "iframe", "noscript", "form"]):
+for junk in best.find_all(["script", "style", "video", "source", "button", "svg", "iframe", "noscript", "form"]):
     junk.decompose()
+for image in best.find_all("img"):
+    # keep content images with absolute urls (figure art, charts); drop icons and tracker pixels
+    if not (image.get("src") or "").startswith("https://"):
+        image.decompose()
 for el in best.find_all("span"):
     if el.get_text(strip=True) in ("(opens in a new window)", "opens in a new window", "⁠"):
         el.decompose()
@@ -131,10 +136,19 @@ def block(el, depth=0):
     if name == "p":
         return inline(el) or None
     if name == "figure":
+        parts = []
+        for image in el.find_all("img", src=True):
+            if (image["src"] or "").startswith("https://"):
+                parts.append(f"![{image.get('alt') or ''}]({image['src']})")
         cap = el.find("figcaption")
-        return inline(cap) if cap else None
+        if cap:
+            parts.append(inline(cap))
+        return "\n\n".join(p for p in parts if p) or None
     if name == "figcaption":
         return inline(el) or None
+    if name == "img":
+        src = el.get("src") or ""
+        return f"![{el.get('alt') or ''}]({src})" if src.startswith("https://") else None
     if name in ("ul", "ol"):
         items = []
         idx = 0

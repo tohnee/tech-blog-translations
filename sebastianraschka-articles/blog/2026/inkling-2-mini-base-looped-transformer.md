@@ -1,5 +1,6 @@
 ---
 title: "Inkling 2 Mini Base, a Looped Transformer"
+date: 2026-12-11
 source: https://sebastianraschka.com/blog/2026/inkling-2-mini-base-looped-transformer.html
 crawled: 2026-12-22
 ---

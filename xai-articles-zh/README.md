@@ -4,20 +4,20 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **106** 份 · 中文 **98** 份 · 待译 **8** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
+> 原文归档 **106** 份 · 中文 **106** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-17 | Grok Build adds Mac VMs and Android emulator support | [原文归档](../xai-articles/posts/grok-build-adds-mac-vms.md) · [出处](<https://grok.com/news/grok-build-adds-mac-vms>) | 待译 |
-| 2026-12-16 | Grok Build enterprise updates: Windows VMs, custom RBAC, and more | [原文归档](../xai-articles/posts/grok-build-enterprise-updates.md) · [出处](<https://grok.com/news/grok-build-enterprise-updates>) | 待译 |
-| 2026-12-14 | Reinventing the SDLC around superintelligence | [原文归档](../xai-articles/posts/reinvent-the-sdlc-around-superintelligence.md) · [出处](<https://grok.com/news/reinvent-the-sdlc-around-superintelligence>) | 待译 |
-| 2026-12-10 | SpaceXSI named a Leader in the IDC MarketScape for Agentic Coding and Software Engineering | [原文归档](../xai-articles/posts/idc-marketscape-leader-agentic-coding-software-engineering-technologies.md) · [出处](<https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies>) | 待译 |
-| 2026-12-07 | The Total Economic Impact™ of Grok Build | [原文归档](../xai-articles/posts/the-total-economic-impact-of-grok-build.md) · [出处](<https://grok.com/news/the-total-economic-impact-of-grok-build>) | 待译 |
-| 2026-12-04 | Migrate to Post-Quantum Cryptography with Grok Build | [原文归档](../xai-articles/posts/post-quantum-migration-with-grok-build.md) · [出处](<https://grok.com/news/post-quantum-migration-with-grok-build>) | 待译 |
-| 2026-12-02 | Introducing Grok Bot connectors for small businesses | [原文归档](../xai-articles/posts/grok-bot-small-business-connectors.md) · [出处](<https://grok.com/news/grok-bot-small-business-connectors>) | 待译 |
-| 2026-11-30 | Cursor is now Grok Build | [原文归档](../xai-articles/posts/cursor-is-now-grok-build.md) · [出处](<https://grok.com/news/cursor-is-now-grok-build>) | 待译 |
+| 2026-12-17 | Grok Build 新增 Mac 虚拟机与 Android 模拟器支持 | [中文](posts/grok-build-adds-mac-vms.md) · [原文归档](../xai-articles/posts/grok-build-adds-mac-vms.md) · [出处](<https://grok.com/news/grok-build-adds-mac-vms>) | 译文 |
+| 2026-12-16 | Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等 | [中文](posts/grok-build-enterprise-updates.md) · [原文归档](../xai-articles/posts/grok-build-enterprise-updates.md) · [出处](<https://grok.com/news/grok-build-enterprise-updates>) | 译文 |
+| 2026-12-14 | 围绕超级智能重塑软件开发生命周期（SDLC） | [中文](posts/reinvent-the-sdlc-around-superintelligence.md) · [原文归档](../xai-articles/posts/reinvent-the-sdlc-around-superintelligence.md) · [出处](<https://grok.com/news/reinvent-the-sdlc-around-superintelligence>) | 译文 |
+| 2026-12-10 | SpaceXSI 获评 IDC MarketScape 智能体编程与软件工程领域领导者 | [中文](posts/idc-marketscape-leader-agentic-coding-software-engineering-technologies.md) · [原文归档](../xai-articles/posts/idc-marketscape-leader-agentic-coding-software-engineering-technologies.md) · [出处](<https://grok.com/news/idc-marketscape-leader-agentic-coding-software-engineering-technologies>) | 译文 |
+| 2026-12-07 | Grok Build 的总体经济影响™ | [中文](posts/the-total-economic-impact-of-grok-build.md) · [原文归档](../xai-articles/posts/the-total-economic-impact-of-grok-build.md) · [出处](<https://grok.com/news/the-total-economic-impact-of-grok-build>) | 译文 |
+| 2026-12-04 | 用 Grok Build 迁移到后量子密码学 | [中文](posts/post-quantum-migration-with-grok-build.md) · [原文归档](../xai-articles/posts/post-quantum-migration-with-grok-build.md) · [出处](<https://grok.com/news/post-quantum-migration-with-grok-build>) | 译文 |
+| 2026-12-02 | 面向小型企业的 Grok Bot 连接器正式推出 | [中文](posts/grok-bot-small-business-connectors.md) · [原文归档](../xai-articles/posts/grok-bot-small-business-connectors.md) · [出处](<https://grok.com/news/grok-bot-small-business-connectors>) | 译文 |
+| 2026-11-30 | Cursor 现已更名为 Grok Build | [中文](posts/cursor-is-now-grok-build.md) · [原文归档](../xai-articles/posts/cursor-is-now-grok-build.md) · [出处](<https://grok.com/news/cursor-is-now-grok-build>) | 译文 |
 | 2026-11-16 | 用 Grok Bot 组建会计团队 | [中文](posts/grok-bot-accounting.md) · [原文归档](../xai-articles/posts/grok-bot-accounting.md) · [出处](<https://x.ai/news/grok-bot-accounting>) | 译文 |
 | 2026-11-02 | 用 Grok Bot 为每个团队配备一名数据科学家 | [中文](posts/data-bot.md) · [原文归档](../xai-articles/posts/data-bot.md) · [出处](<https://x.ai/news/data-bot>) | 译文 |
 | 2026-11-02 | Grok Bot 1.0 正式发布 | [中文](posts/grok-bot-1-0.md) · [原文归档](../xai-articles/posts/grok-bot-1-0.md) · [出处](<https://x.ai/news/grok-bot-1-0>) | 译文 |

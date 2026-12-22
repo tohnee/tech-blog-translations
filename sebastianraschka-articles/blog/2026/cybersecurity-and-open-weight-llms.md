@@ -1,5 +1,6 @@
 ---
 title: "Cybersecurity and Open-Weight LLMs"
+date: 2026-12-15
 source: https://sebastianraschka.com/blog/2026/cybersecurity-and-open-weight-llms.html
 crawled: 2026-12-22
 ---

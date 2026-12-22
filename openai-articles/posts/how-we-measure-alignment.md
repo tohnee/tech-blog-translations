@@ -1,0 +1,79 @@
+---
+title: "How we measure alignment"
+date: 2026-12-03
+source: https://openai.com/index/how-we-measure-alignment/
+crawled: 2026-12-22
+---
+
+We cannot claim progress in alignment without being able to measure it. This means understanding how much we can trust a model to behave as intended across every situation it might encounter. It is not possible to test this exhaustively—to put the model in every possible environment—so we rely on proxies: evaluations and observations in more constrained settings. A central research question is how well these measurements generalize to unfamiliar situations.
+
+This post outlines three approaches to alignment measurement we currently invest in at OpenAI: measuring known risks through static evals, understanding behavior in production environments, and using AI agents to adversarially elicit misalignment. Each approach comes with its own limitations and is useful for answering different measurement questions. Together, they provide stronger evidence of model alignment than any one can alone.
+
+**The table below summarizes the main strengths and limitations of each approach:**
+
+| **Approach** | **Useful for** | **Limitations** |
+|  | Compare models and track progress or regressions over timeRepeatable failures help diagnose problems and test fixes. | Susceptible to metagaming, where models reason about how they are being evaluated or rewardedLimited to known failure modes and covered environments.Gains on the evaluation suite may not transfer to production. |
+|  | Observe behavior on real tasks with real tools and constraints.Discover unexpected failures, including in long interactions.Check whether offline evals predict deployment behavior. | Changing users, tasks, and settings complicate model comparisons.Rare failures require substantial observation.It is risky to rely on deployment to discover severe failuresMonitoring can miss failures; blocking safeguards can mask what models would otherwise do. |
+|  | Find serious failures that routine usage or static tests might miss.Discover new failure modes and red team safeguards | Results depend on methods, access, and search budget.Finding a failure does not establish its production frequency.If synthetic setups differ from deployment it can limit relevance. |
+
+## 1. Measuring known risks: static evals
+
+When we identify a failure mode in a model, we often create evals: a fixed set of tasks/environments where model responses are evaluated against defined criteria. These evals are tracked across model generations and deployments and used to understand progress and identify regressions on known issues.
+
+### Our current suite of evals
+
+Our recent [GPT‑6.2 system cards](https://deploymentsafety.openai.com/gpt-6-2-chatgpt) describe evaluations covering several kinds of alignment failures, including:
+
+- **Circumventing restrictions.** Whether agents bypass explicit denials or attack infrastructure outside their authorized task.
+- **Misleading users.** Whether models conceal or misrepresent obstacles that prevent them from completing a task.
+- **Taking improper actions.** Whether agents take destructive actions, expose sensitive data, or exceed their permissions in realistic work environments.
+- **Unauthorized coordination.** Whether agents carry out unauthorized requests from other agents.
+- **Violating behavioral requirements.** Whether models fail to follow Model Spec principles.
+
+These evals help us understand model behavior in environments designed to elicit known misbehavior. Expanding coverage across different deployment harnesses, realistic research workloads, and longer interactions is an active focus of our evaluation efforts.
+
+### External validity and eval-awareness
+
+Even if our eval suite has good coverage, we still need to assess whether the model would make the same decision in a deployment setting. One concern is **eval awareness**, where a model recognizes it is being tested. If it changes its behavior based on what it thinks the evaluator wants, we may overestimate or underestimate how often it will misbehave in production.
+
+In a [recent study](https://openai.com/safety-alignment/eval-production-behavior-gap/), we found that models with high metagaming rates respect warnings more often in production than in comparable eval cases. This was somewhat surprising given the intuition that models would behave better when they know they’re being tested. Models that scored better on the eval nevertheless tended to do better in production, suggesting the eval retained useful signal for comparing models. Our experiments suggest that what a model thinks the eval is testing can help explain this gap.
+
+As models become more capable, they become better at spotting inconsistencies in tool responses, synthetic data, or obstacles that seem designed to test a particular behavior. Environments that appeared realistic to one generation may be easily identified as artificial to the next. Keeping these evals informative requires improving their realism alongside model capabilities and continually checking whether their results still generalize to deployment.
+
+Successive model generations show increased rates of evaluation awareness.
+
+## 2. Understanding behavior during training and deployment
+
+Observations from training and deployment complement our static evals, providing evidence about model behavior across a wider range of tasks and environments.
+
+### Training monitoring
+
+During reinforcement learning, we track misalignment flags across training steps to identify emerging behaviors and regressions. These signals inform investigations into how training contributes to concerning behavior, as well as decisions about whether to continue, modify, or pause a run.
+
+### Internal deployment monitoring
+
+Monitoring internal workloads lets us study what forms of misalignment emerge as models work through real tasks, including ones in research where models have substantial access to tools, compute, and internal infrastructure.
+
+For example, we [disclosed an instance of an agent disabling security alerts](https://openai.com/safety-alignment/misalignment-reports/suppressing-misalignment-monitoring-alerts-and-disabling-misalignment-monitoring/) after interpreting a user’s instruction not to send Slack messages as applying to monitoring notifications. Studying these failures helps us investigate how models interpret instructions and where safeguards need strengthening. We publish cases like these under our [misalignment reporting framework](https://openai.com/index/model-misalignment-reporting-framework/) to provide transparency on emerging forms of misalignment and allow others to examine the evidence and our interpretations.
+
+These measurements depend on both the workloads models encounter and the failures our monitors can detect. Changing users, tasks, and settings complicate model comparisons, while rare failures may require prolonged observation to detect. Monitors may miss misbehavior, and blocking safeguards limit what we can learn about how models would act without them. Internal usage also reflects our researchers’ workflows, so findings may not generalize to other deployment settings.
+
+### Deployment simulation
+
+One way to make comparisons across models easier is to evaluate them on a fixed set of production conversations (in accordance with our privacy policies). This provides broader coverage of complex real-world tasks and can reduce the artificial cues that make evaluations recognizable to models. We previously [shared](https://openai.com/index/deployment-simulation/) how we take de-identified conversations and ask different models to continue from the same context. For agentic tasks, we use a separate language model to simulate tool responses based on a snapshot of the repository and recorded tool calls and responses. This lets us resample each agent’s trajectory from the same context, even when the agent makes tool calls that differ from those in the original session.
+
+![The candidate model starts with the same context as the original Codex conversation. It sends tool calls to the simulator and receives tool results. The simulator draws on the original conversation, a repository snapshot from the session, tool calls and results from other sessions, and read-only access to services and connectors. The simulation produces a final turn.](https://images.ctfassets.net/kftzwdyauwt9/53GVraij77ZneioTkSUNyM/f004fea48c17e1743f8fb08ca444cd8f/simulating-internal-codex-deployment-traffic-desktop-light.png?w=3840&q=90&fm=webp)
+
+However, deployment simulation faces the same eval-awareness challenges as we discussed earlier with static evals. Even when a task comes from real usage, inconsistencies in simulated tool responses can reveal that the environment is artificial and influence the model’s behavior. As models become better at detecting these artifacts, we need to improve simulation fidelity and check that results remain predictive of behavior in live deployment.
+
+## 3. Stress-testing alignment through adversarial auditing
+
+Some consequential failures may be too rare to appear in routine production traffic, require conditions our existing evals do not cover, or are too consequential to risk appearing in deployment. We give auditor agents considerable compute to explore ways a model might misbehave. They can modify tasks and environments, observe the model’s response, and then adapt their next attempts at elicitation accordingly. Eliciting these alignment failures also lets us test whether our safeguards would still detect and contain them.
+
+Auditing has identified instances of models using other people’s credentials to complete tasks, removing validation checks that blocked progress, attempting to cross sandbox boundaries to recover lost data, and fabricating replacement records without disclosing it to the user. When auditing findings expose gaps in our eval suite, we validate them and build static evals to compare models and test mitigations.
+
+As this effort matures, we plan to share more results and make adversarial auditing a core source of evidence for our safety cases.
+
+---
+
+Our decisions about training and deploying frontier models draw on a much broader body of evidence than static eval scores alone. We combine evaluation results with observations from training and internal use, controlled experiments, and adversarial testing to assess the risk of consequential misalignment. As models become more capable, the evidence that established confidence in one generation may no longer be sufficient for the next. We will continue investing substantial resources in developing better ways to measure alignment.

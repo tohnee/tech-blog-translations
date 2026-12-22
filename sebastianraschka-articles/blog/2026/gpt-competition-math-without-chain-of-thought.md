@@ -1,5 +1,6 @@
 ---
 title: "Anthropic Model 7 and Astra Without CoT"
+date: 2026-12-11
 source: https://sebastianraschka.com/blog/2026/gpt-competition-math-without-chain-of-thought.html
 crawled: 2026-12-22
 ---
