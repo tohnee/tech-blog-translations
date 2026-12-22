@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8916** 份，其中中文原文 **5129** 份。中文对应文件 **3406** 份，待译 **381** 份。
+收录 **36** 个来源，原文归档 **8916** 份，其中中文原文 **5129** 份。中文对应文件 **3410** 份，待译 **377** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -21,7 +21,7 @@
 | OpenAI 开发者博客 | developers.openai.com/blog | [40](openai-dev-articles) | [14](openai-dev-articles-zh) | 26 | [目录](openai-dev-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | Lilian Weng | lilianweng.github.io | [53](lilianweng-articles) | [53](lilianweng-articles-zh) | 0 | [目录](lilianweng-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_LILIANWENG.md) |
 | Sebastian Raschka | sebastianraschka.com | [344](sebastianraschka-articles) | [344](sebastianraschka-articles-zh) | 0 | [目录](sebastianraschka-articles-zh/README.md) |
-| SemiAnalysis | semianalysis.com | [358](semianalysis-articles) | [354](semianalysis-articles-zh) | 4 | [目录](semianalysis-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SEMIANALYSIS.md) |
+| SemiAnalysis | semianalysis.com | [358](semianalysis-articles) | [358](semianalysis-articles-zh) | 0 | [目录](semianalysis-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SEMIANALYSIS.md) |
 | Qwen 通义千问 | qwenlm.github.io | [78](qwen-articles) | [78](qwen-articles-zh) | 0 | [目录](qwen-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | DeepSeek 深度求索 | api-docs.deepseek.com/news | [24](deepseek-articles) | [24](deepseek-articles-zh) | 0 | [目录](deepseek-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | Thinking Machines Lab | thinkingmachines.ai/blog | [8](thinkingmachines-articles) | [8](thinkingmachines-articles-zh) | 0 | [目录](thinkingmachines-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
