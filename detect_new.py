@@ -563,9 +563,17 @@ def xai():
         url = f"https://{host}/sitemap.xml"
         pattern = rf"https://{re.escape(host)}/news/([a-z0-9][a-z0-9.-]*)/?"
         try:
-            records = xml_listing(url, pattern, retries=2)
+            root, kind = xml_document(url, retries=2)
         except FetchError:
-            records = supplementary_sitemap(url, pattern)
+            records = supplementary_sitemap(url, pattern, allow_index=True)
+        else:
+            if kind == "urlset":
+                urls = [node.text for node in root.findall("./{*}url/{*}loc") if node.text]
+                records = require_records(match_urls(urls, url, pattern), url, "文章链接")
+            elif kind == "sitemapindex":
+                records = supplementary_sitemap(url, pattern, allow_index=True, initial_root=root)
+            else:
+                raise StructureError(f"{url}: 预期 sitemap，收到 <{kind}>")
         slugs.update(records)
     return discovered_slugs("xai", slugs)
 
@@ -707,16 +715,38 @@ def indexed_catalog(records, index_file):
     return len(records), [(slug, url) for slug, url in records.items() if urlsplit(url).path.rstrip("/") not in existing]
 
 
-def supplementary_sitemap(url, pattern):
-    try:
-        root = xml_root(supplementary_fetch(url))
-    except ElementTree.ParseError as error:
-        raise StructureError(f"{url}: sitemap 结构异常") from error
-    except XmlEntityError as error:
-        raise StructureError(f"{url}: {error}") from error
-    if root.tag.rsplit("}", 1)[-1] != "urlset":
-        raise StructureError(f"{url}: 预期 urlset")
-    urls = [node.text for node in root.findall("./{*}url/{*}loc") if node.text]
+def supplementary_sitemap(url, pattern, allow_index=False, initial_root=None):
+    pending = [(url, 0)]
+    visited = set()
+    urls = []
+    origin = urlsplit(url)
+    while pending:
+        current, depth = pending.pop()
+        if current in visited:
+            continue
+        if depth > 3 or len(visited) >= 32:
+            raise StructureError(f"{url}: sitemap 索引超过遍历上限")
+        visited.add(current)
+        try:
+            root = initial_root if current == url and initial_root is not None else xml_root(supplementary_fetch(current))
+        except ElementTree.ParseError as error:
+            raise StructureError(f"{current}: sitemap 结构异常") from error
+        except XmlEntityError as error:
+            raise StructureError(f"{current}: {error}") from error
+        kind = root.tag.rsplit("}", 1)[-1]
+        if kind == "urlset":
+            urls.extend(node.text for node in root.findall("./{*}url/{*}loc") if node.text)
+        elif kind == "sitemapindex" and allow_index:
+            children = [node.text.strip() for node in root.findall("./{*}sitemap/{*}loc") if node.text]
+            if not children:
+                raise StructureError(f"{current}: sitemap 索引为空")
+            for child in children:
+                parsed = urlsplit(child)
+                if parsed.scheme != "https" or parsed.netloc != origin.netloc or parsed.fragment:
+                    raise StructureError(f"{current}: sitemap 子入口来源异常")
+                pending.append((child, depth + 1))
+        else:
+            raise StructureError(f"{current}: 预期 urlset")
     return require_records(match_urls(urls, url, pattern), url, "文章链接")
 
 

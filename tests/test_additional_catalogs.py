@@ -60,3 +60,21 @@ class AdditionalCatalogTests(unittest.TestCase):
             with patch.object(detector, "supplementary_fetch", return_value=body):
                 with self.assertRaises(detector.StructureError):
                     detector.supplementary_sitemap("https://example.com/sitemap.xml", r"https://example.com/([a-z]+)/?")
+
+    def test_sitemap_index_merges_children_and_rejects_foreign_hosts(self):
+        root = "https://example.com/sitemap.xml"
+        pages = {
+            root: "<sitemapindex><sitemap><loc>https://example.com/a.xml</loc></sitemap>"
+                  "<sitemap><loc>https://example.com/b.xml</loc></sitemap></sitemapindex>",
+            "https://example.com/a.xml": "<urlset><url><loc>https://example.com/news/one</loc></url></urlset>",
+            "https://example.com/b.xml": "<urlset><url><loc>https://example.com/news/two</loc></url></urlset>",
+        }
+        with patch.object(detector, "supplementary_fetch", side_effect=pages.__getitem__):
+            found = detector.supplementary_sitemap(root, r"https://example.com/news/([a-z]+)", allow_index=True)
+        self.assertEqual(set(found), {"one", "two"})
+        with patch.object(detector, "supplementary_fetch", return_value=(
+            "<sitemapindex><sitemap><loc>https://other.example/a.xml</loc></sitemap></sitemapindex>"
+        )) as fetch:
+            with self.assertRaises(detector.StructureError):
+                detector.supplementary_sitemap(root, r"https://example.com/news/([a-z]+)", allow_index=True)
+        self.assertEqual(fetch.call_count, 1)
