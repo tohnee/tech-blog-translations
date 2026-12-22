@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8916** 份，其中中文原文 **5129** 份。中文对应文件 **3488** 份，待译 **299** 份。
+收录 **36** 个来源，原文归档 **8916** 份，其中中文原文 **5129** 份。中文对应文件 **3496** 份，待译 **291** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -14,7 +14,7 @@
 | Google DeepMind | deepmind.google/blog | [373](deepmind-articles) | [373](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Gemini | blog.google（gemini 栏目） | [140](gemini-articles) | [140](gemini-articles-zh) | 0 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Google Blog | blog.google/innovation-and-ai | [267](google-blog-articles) | [267](google-blog-articles-zh) | 0 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
-| vLLM | blog.vllm.ai | [198](vllm-articles) | [144](vllm-articles-zh) | 54 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
+| vLLM | blog.vllm.ai | [198](vllm-articles) | [152](vllm-articles-zh) | 46 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
 | SGLang / LMSYS | lmsys.org/blog | [133](sglang-articles) | [133](sglang-articles-zh) | 0 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
 | Claude Code / Anthropic | anthropic.com（工程博客） | [45](claudecode-articles) | [45](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
 | Claude 博客 | claude.com/blog | [334](claude-blog-articles) | [296](claude-blog-articles-zh) | 38 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |

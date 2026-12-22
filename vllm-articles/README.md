@@ -15,7 +15,7 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **144** 份 · 待译 **54** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **198** 份 · 中文 **152** 份 · 待译 **46** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
@@ -68,15 +68,15 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 | 2026-10-16 | Serving Reflection Beam on vLLM from Day 0 | [原文归档](posts/2026-10-16-reflection-beam.md) · [出处](<https://vllm.ai/blog/2026-10-16-reflection-beam>) | 待译 |
 | 2026-10-15 | Day 0 support for Muse Spark Open on vLLM | [原文归档](posts/2026-10-15-muse-spark-open.md) · [出处](<https://vllm.ai/blog/2026-10-15-muse-spark-open>) | 待译 |
 | 2026-10-15 | Announcing Day 0 Support for NVIDIA Nemotron 3.5 Super VL on vLLM | [原文归档](posts/2026-10-15-nemotron-3-5-super-vl-vllm.md) · [出处](<https://vllm.ai/blog/2026-10-15-nemotron-3-5-super-vl-vllm>) | 待译 |
-| 2026-10-14 | Adaptive Verification Without a Confidence Head | [原文归档](posts/2026-10-14-adaptive-verification-online-estimator.md) · [出处](<https://vllm.ai/blog/2026-10-14-adaptive-verification-online-estimator>) | 待译 |
-| 2026-10-14 | Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM | [原文归档](posts/2026-10-14-nixl-push-connector.md) · [出处](<https://vllm.ai/blog/2026-10-14-nixl-push-connector>) | 待译 |
+| 2026-10-14 | Adaptive Verification Without a Confidence Head | [中文](../vllm-articles-zh/posts/2026-10-14-adaptive-verification-online-estimator.md) · [原文归档](posts/2026-10-14-adaptive-verification-online-estimator.md) · [出处](<https://vllm.ai/blog/2026-10-14-adaptive-verification-online-estimator>) | 译文 |
+| 2026-10-14 | Push-Based KV Transfer to Improve TTFT and TPOT for Disaggregated Inference in vLLM | [中文](../vllm-articles-zh/posts/2026-10-14-nixl-push-connector.md) · [原文归档](posts/2026-10-14-nixl-push-connector.md) · [出处](<https://vllm.ai/blog/2026-10-14-nixl-push-connector>) | 译文 |
 | 2026-10-14 | Finish RL Training Faster: Bitwise-Consistent, High-Performance, Agent-Driven | [原文归档](posts/2026-10-14-train-inference-consistency.md) · [出处](<https://vllm.ai/blog/2026-10-14-train-inference-consistency>) | 待译 |
-| 2026-10-12 | Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM | [原文归档](posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [出处](<https://vllm.ai/blog/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload>) | 待译 |
-| 2026-10-12 | MAGI-2 Preview on vLLM-Omni: Bringing a 114B Audio-Video MoE DiT to Moore Threads MUSA with torchada | [原文归档](posts/2026-10-12-magi2-preview-musa.md) · [出处](<https://vllm.ai/blog/2026-10-12-magi2-preview-musa>) | 待译 |
-| 2026-10-09 | vLLM Support for NVIDIA Vera Rubin NVL72: 7.8x Throughput over GB200 NVL72 | [原文归档](posts/2026-10-09-vera-rubin-preview.md) · [出处](<https://vllm.ai/blog/2026-10-09-vera-rubin-preview>) | 待译 |
-| 2026-10-07 | DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0 | [原文归档](posts/2026-10-07-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-10-07-deepseek-v41-flash>) | 待译 |
-| 2026-09-29 | Taking vLLM Apart: A Practical Guide to Disaggregated Serving | [原文归档](posts/2026-09-29-disaggregated-serving-guide.md) · [出处](<https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide>) | 待译 |
-| 2026-09-24 | Watermarking in vLLM | [原文归档](posts/2026-09-24-watermarking-in-vllm.md) · [出处](<https://vllm.ai/blog/2026-09-24-watermarking-in-vllm>) | 待译 |
+| 2026-10-12 | Improve TTFT for Multi-Turn Agentic Workloads with Bi-Directional KV Transfer in vLLM | [中文](../vllm-articles-zh/posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [原文归档](posts/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload.md) · [出处](<https://vllm.ai/blog/2026-10-12-bidirectional-kvxfer-multiturn-agentic-workload>) | 译文 |
+| 2026-10-12 | MAGI-2 Preview on vLLM-Omni: Bringing a 114B Audio-Video MoE DiT to Moore Threads MUSA with torchada | [中文](../vllm-articles-zh/posts/2026-10-12-magi2-preview-musa.md) · [原文归档](posts/2026-10-12-magi2-preview-musa.md) · [出处](<https://vllm.ai/blog/2026-10-12-magi2-preview-musa>) | 译文 |
+| 2026-10-09 | vLLM Support for NVIDIA Vera Rubin NVL72: 7.8x Throughput over GB200 NVL72 | [中文](../vllm-articles-zh/posts/2026-10-09-vera-rubin-preview.md) · [原文归档](posts/2026-10-09-vera-rubin-preview.md) · [出处](<https://vllm.ai/blog/2026-10-09-vera-rubin-preview>) | 译文 |
+| 2026-10-07 | DeepSeek-V4.1-Flash on vLLM: 5x Agentic Throughput Since Day 0 | [中文](../vllm-articles-zh/posts/2026-10-07-deepseek-v41-flash.md) · [原文归档](posts/2026-10-07-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-10-07-deepseek-v41-flash>) | 译文 |
+| 2026-09-29 | Taking vLLM Apart: A Practical Guide to Disaggregated Serving | [中文](../vllm-articles-zh/posts/2026-09-29-disaggregated-serving-guide.md) · [原文归档](posts/2026-09-29-disaggregated-serving-guide.md) · [出处](<https://vllm.ai/blog/2026-09-29-disaggregated-serving-guide>) | 译文 |
+| 2026-09-24 | Watermarking in vLLM | [中文](../vllm-articles-zh/posts/2026-09-24-watermarking-in-vllm.md) · [原文归档](posts/2026-09-24-watermarking-in-vllm.md) · [出处](<https://vllm.ai/blog/2026-09-24-watermarking-in-vllm>) | 译文 |
 | 2026-09-22 | Reducing vLLM startup time with one uv flag | [中文](../vllm-articles-zh/posts/2026-09-22-python-bytecode-startup.md) · [原文归档](posts/2026-09-22-python-bytecode-startup.md) · [出处](<https://vllm.ai/blog/2026-09-22-python-bytecode-startup>) | 译文 |
 | 2026-09-22 | Announcing vllm-metal: Concurrent Serving on Apple Silicon | [中文](../vllm-articles-zh/posts/2026-09-22-vllm-metal-v0-28-0.md) · [原文归档](posts/2026-09-22-vllm-metal-v0-28-0.md) · [出处](<https://vllm.ai/blog/2026-09-22-vllm-metal-v0-28-0>) | 译文 |
 | 2026-09-21 | PD Serving of Qwen3.8-2.4T | [中文](../vllm-articles-zh/posts/2026-09-21-qwen38-pd-serving.md) · [原文归档](posts/2026-09-21-qwen38-pd-serving.md) · [出处](<https://vllm.ai/blog/2026-09-21-qwen38-pd-serving>) | 译文 |
