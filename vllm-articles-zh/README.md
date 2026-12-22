@@ -4,7 +4,7 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **176** 份 · 待译 **22** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **198** 份 · 中文 **184** 份 · 待译 **14** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
@@ -25,15 +25,15 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 | 2026-12-07 | MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving | [原文归档](../vllm-articles/posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 待译 |
 | 2026-12-07 | vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB | [原文归档](../vllm-articles/posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 待译 |
 | 2026-12-04 | Qwen4-35B-A3B on vLLM: Day-0 Support | [原文归档](../vllm-articles/posts/2026-12-04-qwen4-35b-a3b.md) · [出处](<https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b>) | 待译 |
-| 2026-12-01 | Day 0 support for Amazon Ergo on vLLM | [原文归档](../vllm-articles/posts/2026-12-01-amazon-ergo.md) · [出处](<https://vllm.ai/blog/2026-12-01-amazon-ergo>) | 待译 |
+| 2026-12-01 | vLLM 对 Amazon Ergo 的 Day 0 支持 | [中文](posts/2026-12-01-amazon-ergo.md) · [原文归档](../vllm-articles/posts/2026-12-01-amazon-ergo.md) · [出处](<https://vllm.ai/blog/2026-12-01-amazon-ergo>) | 译文 |
 | 2026-12-01 | Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open | [原文归档](../vllm-articles/posts/2026-12-01-inferact-redhat-speculative-decoding.md) · [出处](<https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding>) | 待译 |
-| 2026-11-30 | Suffix Decoding on the GPU: Draft-Model-Free Speculation in vLLM's Model Runner V2 | [原文归档](../vllm-articles/posts/2026-11-30-suffix-decoding-mrv2.md) · [出处](<https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2>) | 待译 |
-| 2026-11-26 | Full-Duplex Conversations with vLLM-Omni | [原文归档](../vllm-articles/posts/2026-11-26-vllm-omni-unified-duplex.md) · [出处](<https://vllm.ai/blog/2026-11-26-vllm-omni-unified-duplex>) | 待译 |
-| 2026-11-24 | vLLM Day-0 Support for ERNIE 5.5 Flash Preview: Plugin Deployment and E2E Inference Acceleration | [原文归档](../vllm-articles/posts/2026-11-24-ernie-5-5-flash-preview.md) · [出处](<https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview>) | 待译 |
-| 2026-11-24 | Announcing vLLM-GR: Efficient Inference for Generative Recommendation | [原文归档](../vllm-articles/posts/2026-11-24-vllm-gr-announcement.md) · [出处](<https://vllm.ai/blog/2026-11-24-vllm-gr-announcement>) | 待译 |
-| 2026-11-23 | Skip the DRAM Tier: MoRI UMBP Runs the Agentic KV Cache on NVMe | [原文归档](../vllm-articles/posts/2026-11-23-skip-the-dram-tier.md) · [出处](<https://vllm.ai/blog/2026-11-23-skip-the-dram-tier>) | 待译 |
-| 2026-11-20 | Inkling 2 Mini on vLLM: Day-0 Support for a Looped Model | [原文归档](../vllm-articles/posts/2026-11-20-inkling2-mini.md) · [出处](<https://vllm.ai/blog/2026-11-20-inkling2-mini>) | 待译 |
-| 2026-11-18 | Keeping Agents Fast: High-Interactivity Decode with FlyDSL MonoKernels in vLLM | [原文归档](../vllm-articles/posts/2026-11-18-flydsl-monokernels.md) · [出处](<https://vllm.ai/blog/2026-11-18-flydsl-monokernels>) | 待译 |
+| 2026-11-30 | GPU 上的后缀解码：vLLM Model Runner V2 中免起草模型的投机 | [中文](posts/2026-11-30-suffix-decoding-mrv2.md) · [原文归档](../vllm-articles/posts/2026-11-30-suffix-decoding-mrv2.md) · [出处](<https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2>) | 译文 |
+| 2026-11-26 | 用 vLLM-Omni 实现全双工对话 | [中文](posts/2026-11-26-vllm-omni-unified-duplex.md) · [原文归档](../vllm-articles/posts/2026-11-26-vllm-omni-unified-duplex.md) · [出处](<https://vllm.ai/blog/2026-11-26-vllm-omni-unified-duplex>) | 译文 |
+| 2026-11-24 | vLLM 对 ERNIE 5.5 Flash Preview 的 Day-0 支持：插件化部署与端到端推理加速 | [中文](posts/2026-11-24-ernie-5-5-flash-preview.md) · [原文归档](../vllm-articles/posts/2026-11-24-ernie-5-5-flash-preview.md) · [出处](<https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview>) | 译文 |
+| 2026-11-24 | vLLM-GR 发布：面向生成式推荐的高效推理 | [中文](posts/2026-11-24-vllm-gr-announcement.md) · [原文归档](../vllm-articles/posts/2026-11-24-vllm-gr-announcement.md) · [出处](<https://vllm.ai/blog/2026-11-24-vllm-gr-announcement>) | 译文 |
+| 2026-11-23 | 跳过 DRAM 层级：用 MoRI UMBP 在 NVMe 上运行智能体 KV 缓存 | [中文](posts/2026-11-23-skip-the-dram-tier.md) · [原文归档](../vllm-articles/posts/2026-11-23-skip-the-dram-tier.md) · [出处](<https://vllm.ai/blog/2026-11-23-skip-the-dram-tier>) | 译文 |
+| 2026-11-20 | vLLM 上的 Inkling 2 Mini：对一款循环（looped）模型的 Day-0 支持 | [中文](posts/2026-11-20-inkling2-mini.md) · [原文归档](../vllm-articles/posts/2026-11-20-inkling2-mini.md) · [出处](<https://vllm.ai/blog/2026-11-20-inkling2-mini>) | 译文 |
+| 2026-11-18 | 让智能体保持快速：在 vLLM 中用 FlyDSL mono 内核实现高交互性解码 | [中文](posts/2026-11-18-flydsl-monokernels.md) · [原文归档](../vllm-articles/posts/2026-11-18-flydsl-monokernels.md) · [出处](<https://vllm.ai/blog/2026-11-18-flydsl-monokernels>) | 译文 |
 | 2026-11-12 | DeepSeek-V4.1-Flash 登上 Vera Rubin NVL72：对比 GB300 NVL72 达 58 倍吞吐，每用户 387 tokens/s | [中文](posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [原文归档](../vllm-articles/posts/2026-11-12-deepseek-v41-flash-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-deepseek-v41-flash-vera-rubin>) | 译文 |
 | 2026-11-12 | vLLM 为 Inkling 2 Small 提供 Day-0 支持 | [中文](posts/2026-11-12-inkling2-small.md) · [原文归档](../vllm-articles/posts/2026-11-12-inkling2-small.md) · [出处](<https://vllm.ai/blog/2026-11-12-inkling2-small>) | 译文 |
 | 2026-11-12 | H3-Image 的 Day-0 支持：用 Vera Rubin 实现 0.87 秒生成 4K | [中文](posts/2026-11-12-minimax-h3-image-rubin.md) · [原文归档](../vllm-articles/posts/2026-11-12-minimax-h3-image-rubin.md) · [出处](<https://vllm.ai/blog/2026-11-12-minimax-h3-image-rubin>) | 译文 |
