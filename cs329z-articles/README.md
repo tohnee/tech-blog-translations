@@ -9,7 +9,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **15** 份 · 待译 **7** 份 · [中文目录](../cs329z-articles-zh)
+> 原文归档 **22** 份 · 中文 **17** 份 · 待译 **5** 份 · [中文目录](../cs329z-articles-zh)
 
 ## 归档目录
 
@@ -35,8 +35,8 @@
 | 2026-10-26 | Guest Lecture: Terminal-Bench | [原文归档](slides/lecture10.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture10.pdf>) | 待译 |
 | 2026-10-21 | Optimization | [中文](../cs329z-articles-zh/slides/lecture09.md) · [原文归档](slides/lecture09.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture09.pdf>) | 译文 |
 | 2026-10-19 | Multi-Agent Systems | [中文](../cs329z-articles-zh/slides/lecture08.md) · [原文归档](slides/lecture08.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture08.pdf>) | 译文 |
-| 2026-10-14 | Agent Memory Architectures | [原文归档](slides/lecture07.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture07.pdf>) | 待译 |
-| 2026-10-12 | Agent Design Patterns & Scaffolds | [原文归档](slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 待译 |
+| 2026-10-14 | Agent Memory Architectures | [中文](../cs329z-articles-zh/slides/lecture07.md) · [原文归档](slides/lecture07.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture07.pdf>) | 译文 |
+| 2026-10-12 | Agent Design Patterns & Scaffolds | [中文](../cs329z-articles-zh/slides/lecture06.md) · [原文归档](slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 译文 |
 | 2026-10-07 | Frameworks & Orchestration | [中文](../cs329z-articles-zh/slides/lecture05.md) · [原文归档](slides/lecture05.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture05.pdf>) | 译文 |
 | 2026-10-05 | Tool Use & Function Calling | [中文](../cs329z-articles-zh/slides/lecture04.md) · [原文归档](slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 译文 |
 | 2026-09-30 | Retrieval-Augmented Generation (RAG) | [中文](../cs329z-articles-zh/slides/lecture03.md) · [原文归档](slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 译文 |

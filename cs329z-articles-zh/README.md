@@ -7,7 +7,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **15** 份 · 待译 **7** 份 · [原文目录](../cs329z-articles)
+> 原文归档 **22** 份 · 中文 **17** 份 · 待译 **5** 份 · [原文目录](../cs329z-articles)
 
 ## 归档目录
 
@@ -33,8 +33,8 @@
 | 2026-10-26 | Guest Lecture: Terminal-Bench | [原文归档](../cs329z-articles/slides/lecture10.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture10.pdf>) | 待译 |
 | 2026-10-21 | 优化 | [中文](slides/lecture09.md) · [原文归档](../cs329z-articles/slides/lecture09.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture09.pdf>) | 译文 |
 | 2026-10-19 | 多智能体系统 | [中文](slides/lecture08.md) · [原文归档](../cs329z-articles/slides/lecture08.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture08.pdf>) | 译文 |
-| 2026-10-14 | Agent Memory Architectures | [原文归档](../cs329z-articles/slides/lecture07.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture07.pdf>) | 待译 |
-| 2026-10-12 | Agent Design Patterns & Scaffolds | [原文归档](../cs329z-articles/slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 待译 |
+| 2026-10-14 | 智能体记忆架构 | [中文](slides/lecture07.md) · [原文归档](../cs329z-articles/slides/lecture07.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture07.pdf>) | 译文 |
+| 2026-10-12 | 智能体设计模式与脚手架 | [中文](slides/lecture06.md) · [原文归档](../cs329z-articles/slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 译文 |
 | 2026-10-07 | 框架与编排 | [中文](slides/lecture05.md) · [原文归档](../cs329z-articles/slides/lecture05.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture05.pdf>) | 译文 |
 | 2026-10-05 | 工具使用与函数调用 | [中文](slides/lecture04.md) · [原文归档](../cs329z-articles/slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 译文 |
 | 2026-09-30 | 检索增强生成（RAG） | [中文](slides/lecture03.md) · [原文归档](../cs329z-articles/slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 译文 |
