@@ -263,9 +263,9 @@ Qwen3.5 397B 每隔几层就使用 GatedDeltaNet 代替普通注意力。GatedDe
 ![](https://substack-post-media.s3.amazonaws.com/public/images/cc2cf6c7-aa58-4a76-a0a2-ee0457d9243c_2048x1298.png)
 *来源：SemiAnalysis InferenceX*
 
-## GLM 5.3
+## GLM-5.3
 
-GLM 5.3 在 GLM5.2 744B 的基础上进行了额外的后训练（post training）。这是一个前沿级模型。
+GLM-5.3 在 GLM5.2 744B 的基础上进行了额外的后训练（post training）。这是一个前沿级模型。
 
 在开源 SGLang 性能方面，这又是一个 Nvidia 在真实智能体推理性能上击败 AMD 的模型。在 150 tok/s/user 的 p90 交互性下，Nvidia 的成本效率最高好 5 倍。以 AMD 软件的现状，在 150 tok/s/user 下，Nvidia 的性能优势如此之大，以至于即使竞争对手的芯片硬件免费赠送（但提供商当然仍要支付数据中心托管、电力和其他运营成本），使用 Nvidia 的每 token 成本仍然更低。
 

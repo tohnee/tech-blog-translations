@@ -9,7 +9,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **6** 份 · 待译 **16** 份 · [中文目录](../cs329z-articles-zh)
+> 原文归档 **22** 份 · 中文 **7** 份 · 待译 **15** 份 · [中文目录](../cs329z-articles-zh)
 
 ## 归档目录
 
@@ -40,7 +40,7 @@
 | 2026-10-07 | Frameworks & Orchestration | [原文归档](slides/lecture05.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture05.pdf>) | 待译 |
 | 2026-10-05 | Tool Use & Function Calling | [原文归档](slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 待译 |
 | 2026-09-30 | Retrieval-Augmented Generation (RAG) | [原文归档](slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 待译 |
-| 2026-09-28 | LLMs for Builders | [原文归档](slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 待译 |
+| 2026-09-28 | LLMs for Builders | [中文](../cs329z-articles-zh/slides/lecture02.md) · [原文归档](slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 译文 |
 | 2026-09-23 | Introduction — What Are Agentic Systems? | [中文](../cs329z-articles-zh/slides/lecture01.md) · [原文归档](slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 译文 |
 | — | paper_video | [中文](../cs329z-articles-zh/slides/paper_video.md) · [原文归档](slides/paper_video.md) · [出处](<https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf>) | 译文 |
 

@@ -81,11 +81,11 @@ agentic 轨迹与固定长度基准的负载形状差异，以及缓存命中真
 
 五模型前沿带：谁在哪个区间持有 Pareto 前沿
 
-五个前沿开源模型全部来自中国厂商：DeepSeek V4 Pro、Kimi K3、GLM 5.3、MiniMax M3、Qwen3.5。
+五个前沿开源模型全部来自中国厂商：DeepSeek V4 Pro、Kimi K3、GLM-5.3、MiniMax M3、Qwen3.5。
 
-NVIDIA 统治区：GLM 5.3 上（SGLang 栈、150 tok/s/user 档）成本效率最高领先 5 倍，报告原话是「即便竞品芯片白送（托管、电力等运营成本照付），每 token 成本仍然 NVIDIA 更低」；Qwen3.5 上（90 tok/s/user 档）领先 20 倍以上、AMD 零提交，B300 FP4 对 H100 性价比 12 倍；MiniMax M3 的原话是「绝对性地摧毁所有竞争者」，王座由 B300 上的 TensorRT-LLM TP2 持有。
+NVIDIA 统治区：GLM-5.3 上（SGLang 栈、150 tok/s/user 档）成本效率最高领先 5 倍，报告原话是「即便竞品芯片白送（托管、电力等运营成本照付），每 token 成本仍然 NVIDIA 更低」；Qwen3.5 上（90 tok/s/user 档）领先 20 倍以上、AMD 零提交，B300 FP4 对 H100 性价比 12 倍；MiniMax M3 的原话是「绝对性地摧毁所有竞争者」，王座由 B300 上的 TensorRT-LLM TP2 持有。
 
-AMD 亮点区：Kimi K3 上 MI355X 的 ATOM 引擎在 40-60 秒端到端区间性价比胜 GB300 NVL72 的 vLLM；GLM 5.3 上 ATOM 部分区间胜 GB300 NVL72 的 SGLang 甚至 TensorRT-LLM；MiniMax M3 的 FP4 分离部署发布当天可用（R1 时代 AMD 追平用了数月）。边界同样明确：端到端延迟上 ATOM 胜 B200 的 vLLM，胜不过 B300 或 B200 的 SGLang。同一份报告里「白送也赢不回」与「部分区间反超」并存，分界线在引擎与档位。
+AMD 亮点区：Kimi K3 上 MI355X 的 ATOM 引擎在 40-60 秒端到端区间性价比胜 GB300 NVL72 的 vLLM；GLM-5.3 上 ATOM 部分区间胜 GB300 NVL72 的 SGLang 甚至 TensorRT-LLM；MiniMax M3 的 FP4 分离部署发布当天可用（R1 时代 AMD 追平用了数月）。边界同样明确：端到端延迟上 ATOM 胜 B200 的 vLLM，胜不过 B300 或 B200 的 SGLang。同一份报告里「白送也赢不回」与「部分区间反超」并存，分界线在引擎与档位。
 
 系统级发现：MiniMax M3 上单机 B200/B300 的 TCO 归一吞吐反超机架级 GB200/GB300，Dynamo 路由开销随活跃前缀数量与长度增长，机架叙事需要重新论证；H200 老将在低并发仍有性价比；上下文并行零提交（尽管 MiniMax 轨迹 p90 输入 317k）；AMD 少用 CPU 卸载的根因具体到荒诞：hipMemcpyBatchAsync 直到 ROCm 7.14 才存在。另有题外一条：ATOM 赢了基准区间却进不了生产，多数一线实验室因功能缺失不用它，阿里唯一的例外是一个广告业务单元，通义主力团队也不用。
 

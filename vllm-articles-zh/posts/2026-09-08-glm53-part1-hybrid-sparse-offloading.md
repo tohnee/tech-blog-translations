@@ -1,12 +1,12 @@
 ---
-title: "GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载"
+title: "GLM-5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载"
 title_en: "GLM 5.3 Optimizations, Part 1: Hybrid HiSparse Offloading in vLLM"
 source: https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading
 crawled: 2026-09-12
 translated: 2026-09-13
 ---
 
-# GLM 5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载
+# GLM-5.3 优化（第一部分）：vLLM 中的 Hybrid HiSparse 卸载
 
 > 原文：[GLM 5.3 Optimizations, Part 1: Hybrid HiSparse Offloading in vLLM](https://vllm.ai/blog/2026-09-08-glm53-part1-hybrid-sparse-offloading) · vLLM 博客
 
@@ -14,7 +14,7 @@ translated: 2026-09-13
 
 [#glm](https://vllm.ai/blog/tags/glm)[#KV 缓存](https://vllm.ai/blog/tags/kv-cache)[#性能](https://vllm.ai/blog/tags/performance)
 
-**TL;DR：** vLLM 的使命是让推理更快、服务成本更低。在这个两部分系列中，我们介绍为达成该目标而给 GLM 5.3 引入的新优化：第一部分演示 Hybrid HiSparse 如何助力单台 8× H200 节点上的聚合部署——对这个规模的模型而言，该节点的内存相当紧张。Hybrid HiSparse 让 GLM 5.3 能够以完整的 100 万上下文长度运行——这在之前的该硬件上是不可能的——并在各上下文长度上实现大幅更高的并发。
+**TL;DR：** vLLM 的使命是让推理更快、服务成本更低。在这个两部分系列中，我们介绍为达成该目标而给 GLM-5.3 引入的新优化：第一部分演示 Hybrid HiSparse 如何助力单台 8× H200 节点上的聚合部署——对这个规模的模型而言，该节点的内存相当紧张。Hybrid HiSparse 让 GLM-5.3 能够以完整的 100 万上下文长度运行——这在之前的该硬件上是不可能的——并在各上下文长度上实现大幅更高的并发。
 
 ## 在需要时利用稀疏性
 
@@ -25,7 +25,7 @@ translated: 2026-09-13
 - **抢占（Preemption）**选中一个请求，丢弃其 KV 缓存，之后再重新预填充。该请求在每次被驱逐时都要重新支付完整的 TTFT。
 - **卸载（Offloading）**把块移到主机内存，但稠密注意力要求每个 token 都驻留在 GPU 上，因此并发请求数仍受 GPU 显存限制。
 
-对 sparse-MLA KV 缓存而言，indexer 选出 top-K token，注意力只关注这些 token。[HiSparse](https://arxiv.org/abs/2608.07009) 正是利用这一行为，把除这些被选中 token 之外的全部 KV 缓存卸载到 CPU，从而给出每个请求所需 GPU 显存的有效上界。indexer KV 仍驻留 GPU 并随上下文长度增长，但整体要小得多，而 GLM 5.3 的 [IndexShare](https://arxiv.org/abs/2603.12201) 意味着每四个 sparse-MLA 层才有一个 indexer 层。
+对 sparse-MLA KV 缓存而言，indexer 选出 top-K token，注意力只关注这些 token。[HiSparse](https://arxiv.org/abs/2608.07009) 正是利用这一行为，把除这些被选中 token 之外的全部 KV 缓存卸载到 CPU，从而给出每个请求所需 GPU 显存的有效上界。indexer KV 仍驻留 GPU 并随上下文长度增长，但整体要小得多，而 GLM-5.3 的 [IndexShare](https://arxiv.org/abs/2603.12201) 意味着每四个 sparse-MLA 层才有一个 indexer 层。
 
 我们推出 Hybrid HiSparse，它还会在容量充足时继续把 KV 缓存留在 GPU 上，只有当 KV 缓存承压时才应用上述 HiSparse 卸载机制。热缓冲页按 token 索引，因此一页可以容纳取自许多不同 CPU 块的 token，从而在大范围上下文上实现缩减。这样，Hybrid HiSparse 只在系统承受 KV 缓存压力（即更高并发）时才支付 CPU-GPU 内存传输的代价。
 
@@ -65,11 +65,11 @@ Hybrid HiSparse 是共享 HMA 池上的一个驻留策略，也是与 vLLM 其�
 
 ## 数字
 
-我们使用 OpenHands 多轮智能体工作负载（[来源](https://www.lmsys.org/blog/2026-07-13-glm52-optimization)）在 8× H200 上对 GLM 5.3 进行了基准测试：13 轮对话，第一轮 74,160 个 token，后续每轮 753 个 token，固定 220 个 token 输出。两个 TP8 部署都使用 MTP3、FP8 KV 缓存、142K 准入上限、`max_num_batched_tokens=32768`、`max_num_seqs=256` 与 `gpu_memory_utilization=0.92`。卸载基线使用 512 GiB 卸载池；Hybrid HiSparse 把同样的主机预算拆分为 384 GiB 的 HiSparse 池和 128 GiB 的卸载。
+我们使用 OpenHands 多轮智能体工作负载（[来源](https://www.lmsys.org/blog/2026-07-13-glm52-optimization)）在 8× H200 上对 GLM-5.3 进行了基准测试：13 轮对话，第一轮 74,160 个 token，后续每轮 753 个 token，固定 220 个 token 输出。两个 TP8 部署都使用 MTP3、FP8 KV 缓存、142K 准入上限、`max_num_batched_tokens=32768`、`max_num_seqs=256` 与 `gpu_memory_utilization=0.92`。卸载基线使用 512 GiB 卸载池；Hybrid HiSparse 把同样的主机预算拆分为 384 GiB 的 HiSparse 池和 128 GiB 的卸载。
 
-![GLM 5.3 交互性-吞吐量帕累托曲线，以及 Hybrid HiSparse 与 KV 卸载的实测并发运行请求数](https://vllm.ai/blog-assets/figures/2026-09-08-glm53-part1-hybrid-sparse-offloading/openhands-pareto-occupancy.svg)
+![GLM-5.3 交互性-吞吐量帕累托曲线，以及 Hybrid HiSparse 与 KV 卸载的实测并发运行请求数](https://vllm.ai/blog-assets/figures/2026-09-08-glm53-part1-hybrid-sparse-offloading/openhands-pareto-occupancy.svg)
 
-GLM 5.3 交互性-吞吐量帕累托曲线，以及 Hybrid HiSparse 与 KV 卸载的实测并发运行请求数
+GLM-5.3 交互性-吞吐量帕累托曲线，以及 Hybrid HiSparse 与 KV 卸载的实测并发运行请求数
 
 *上：交互性-吞吐量扫描。交互性为 1000 除以平均 TPOT；逻辑总 token 吞吐量计入前缀缓存的提示词 token，并除以八块 GPU。下：每个基准测试点期间采集的非零 `vllm:num_requests_running` 样本的均值。Hybrid HiSparse：`e8ef1e07bd`。卸载基线：`80cb71c9ff`。*
 
@@ -95,7 +95,7 @@ Hybrid HiSparse 只在需要的地方卸载。KV 从 GPU 起步，只要还有�
 
 ## 第二部分
 
-这是用 vLLM 服务 GLM 5.3 系列的第一篇。Hybrid HiSparse 在 P/D 部署的解码侧最为关键，那里上下文最长、KV 压力最大。第二部分我们将在大规模部署上把各部分组合起来，结合新的与既有优化：Prefill Context Parallelism（PCP）、[Decode Context Parallelism（DCP）](https://vllm.ai/blog/2026-08-07-decode-context-parallelism)、[自适应验证](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification)与 Hybrid HiSparse。
+这是用 vLLM 服务 GLM-5.3 系列的第一篇。Hybrid HiSparse 在 P/D 部署的解码侧最为关键，那里上下文最长、KV 压力最大。第二部分我们将在大规模部署上把各部分组合起来，结合新的与既有优化：Prefill Context Parallelism（PCP）、[Decode Context Parallelism（DCP）](https://vllm.ai/blog/2026-08-07-decode-context-parallelism)、[自适应验证](https://vllm.ai/blog/2026-08-14-dspark-adaptive-verification)与 Hybrid HiSparse。
 
 ## 致谢
 

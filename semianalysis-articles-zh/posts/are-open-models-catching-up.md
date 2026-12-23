@@ -20,7 +20,7 @@ translated: 2026-09-15
 
 **在各代前沿模型的演进阶段中对比开源与闭源模型：差距正在缩小吗？**
 
-过去两个月是开源 AI 的爆发期。没错，2025 年 1 月确实有过「DeepSeek 时刻」，但当时并没有人真正用 R1 去完成任何有经济价值的工作。相比之下，**GLM 5.3 和 Kimi K3 这类模型，已经真正能够胜任许多曾让 Anthropic 一飞冲天、做到 $65B+ ARR 的编码与智能体任务**。与其他虚报 ARR 的公司不同，[我们给出的数字要接近现实得多。](https://semianalysis.com/tokenomics-model/)
+过去两个月是开源 AI 的爆发期。没错，2025 年 1 月确实有过「DeepSeek 时刻」，但当时并没有人真正用 R1 去完成任何有经济价值的工作。相比之下，**GLM-5.3 和 Kimi K3 这类模型，已经真正能够胜任许多曾让 Anthropic 一飞冲天、做到 $65B+ ARR 的编码与智能体任务**。与其他虚报 ARR 的公司不同，[我们给出的数字要接近现实得多。](https://semianalysis.com/tokenomics-model/)
 
 ![](https://substack-post-media.s3.amazonaws.com/public/images/071b0427-31a2-42ce-9aae-7af8499352fa_3200x1800.png)
 *来源：SemiAnalysis*
