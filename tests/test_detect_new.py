@@ -14,6 +14,16 @@ from google_blog_discovery import GOOGLE_SITEMAP_URL
 
 
 class DetectionTests(unittest.TestCase):
+    def test_public_briefs_deduplicate_only_matching_article_urls(self):
+        indexes = self.root / "article-indexes"
+        indexes.mkdir()
+        (indexes / "vllm-public-briefs.md").write_text(
+            "[摘要](https://vllm.ai/blog/covered)\n", encoding="utf-8"
+        )
+        records = {"covered": "https://vllm.ai/blog/covered/", "other": "https://other.example/blog/covered"}
+        self.assertEqual((2, [("other", records["other"])]),
+                         detect_new.discovered_links("vllm", records, use_meta=False))
+
     def setUp(self):
         self.workspace = tempfile.TemporaryDirectory()
         self.addCleanup(self.workspace.cleanup)

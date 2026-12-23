@@ -310,9 +310,26 @@ def latest_archive_date(source):
     return max(dates, default=date.min)
 
 
+def public_brief_urls():
+    # These indexes contain original Chinese summaries for articles whose
+    # republication rights have not been verified.
+    urls = set()
+    for name in ("vllm-public-briefs.md", "ai-vendor-public-briefs.md"):
+        path = ROOT / "article-indexes" / name
+        if path.is_file():
+            for url in re.findall(r"https://[^\s)>]+", path.read_text(encoding="utf-8")):
+                parsed = urlsplit(url)
+                urls.add((parsed.netloc.lower(), parsed.path.rstrip("/")))
+    return urls
+
+
 def discovered_links(source, records, **archive_options):
     have = archived(source, **archive_options)
-    return len(records), [(slug, url) for slug, url in records.items() if slug not in have]
+    briefs = public_brief_urls()
+    return len(records), [
+        (slug, url) for slug, url in records.items()
+        if slug not in have and (urlsplit(url).netloc.lower(), urlsplit(url).path.rstrip("/")) not in briefs
+    ]
 
 
 def discovered_slugs(source, slugs, **archive_options):
