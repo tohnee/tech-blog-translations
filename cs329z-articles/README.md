@@ -9,7 +9,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **9** 份 · 待译 **13** 份 · [中文目录](../cs329z-articles-zh)
+> 原文归档 **22** 份 · 中文 **11** 份 · 待译 **11** 份 · [中文目录](../cs329z-articles-zh)
 
 ## 归档目录
 
@@ -30,7 +30,7 @@
 | 2026-11-18 | Agent Safety & Guardrails | [原文归档](slides/lecture17.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture17.pdf>) | 待译 |
 | 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [原文归档](slides/lecture15.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture15.pdf>) | 待译 |
 | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [原文归档](slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 待译 |
-| 2026-11-02 | Data Selection & Quality | [原文归档](slides/lecture12.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture12.pdf>) | 待译 |
+| 2026-11-02 | Data Selection & Quality | [中文](../cs329z-articles-zh/slides/lecture12.md) · [原文归档](slides/lecture12.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture12.pdf>) | 译文 |
 | 2026-10-28 | What Data Do Agents Need? | [原文归档](slides/lecture11.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture11.pdf>) | 待译 |
 | 2026-10-26 | Guest Lecture: Terminal-Bench | [原文归档](slides/lecture10.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture10.pdf>) | 待译 |
 | 2026-10-21 | Optimization | [中文](../cs329z-articles-zh/slides/lecture09.md) · [原文归档](slides/lecture09.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture09.pdf>) | 译文 |
@@ -38,7 +38,7 @@
 | 2026-10-14 | Agent Memory Architectures | [原文归档](slides/lecture07.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture07.pdf>) | 待译 |
 | 2026-10-12 | Agent Design Patterns & Scaffolds | [原文归档](slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 待译 |
 | 2026-10-07 | Frameworks & Orchestration | [中文](../cs329z-articles-zh/slides/lecture05.md) · [原文归档](slides/lecture05.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture05.pdf>) | 译文 |
-| 2026-10-05 | Tool Use & Function Calling | [原文归档](slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 待译 |
+| 2026-10-05 | Tool Use & Function Calling | [中文](../cs329z-articles-zh/slides/lecture04.md) · [原文归档](slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 译文 |
 | 2026-09-30 | Retrieval-Augmented Generation (RAG) | [原文归档](slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 待译 |
 | 2026-09-28 | LLMs for Builders | [中文](../cs329z-articles-zh/slides/lecture02.md) · [原文归档](slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 译文 |
 | 2026-09-23 | Introduction — What Are Agentic Systems? | [中文](../cs329z-articles-zh/slides/lecture01.md) · [原文归档](slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 译文 |
