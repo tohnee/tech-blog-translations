@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **311** 份 · 中文 **189** 份 · 待译 **122** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **311** 份 · 中文 **197** 份 · 待译 **114** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -104,8 +104,8 @@
 | 2026-11-04 | Introducing Images 2.6 I n t r o d u c i n g I m a g e s 2 . 6 | [原文归档](../openai-articles/posts/introducing-images-2-6.md) · [出处](<https://openai.com/index/introducing-images-2-6/>) | 待译 |
 | 2026-11-03 | 加速面向物理世界的工程 | [中文](posts/accelerating-engineering-for-the-physical-world.md) · [原文归档](../openai-articles/posts/accelerating-engineering-for-the-physical-world.md) · [出处](<https://openai.com/index/accelerating-engineering-for-the-physical-world/>) | 译文 |
 | 2026-11-03 | Cisco 如何借助 OpenAI 以机器速度开展防御 | [中文](posts/cisco-cyber.md) · [原文归档](../openai-articles/posts/cisco-cyber.md) · [出处](<https://openai.com/index/cisco-cyber/>) | 译文 |
-| 2026-11-03 | Heimstaden is changing residential real estate management with AI | [原文归档](../openai-articles/posts/heimstaden.md) · [出处](<https://openai.com/index/heimstaden/>) | 待译 |
-| 2026-11-02 | Introducing the Grid Protectors Program | [原文归档](../openai-articles/posts/grid-protectors-program.md) · [出处](<https://openai.com/index/grid-protectors-program/>) | 待译 |
+| 2026-11-03 | Heimstaden 正在用 AI 改写住宅物业管理 | [中文](posts/heimstaden.md) · [原文归档](../openai-articles/posts/heimstaden.md) · [出处](<https://openai.com/index/heimstaden/>) | 译文 |
+| 2026-11-02 | 推出 Grid Protectors 计划 | [中文](posts/grid-protectors-program.md) · [原文归档](../openai-articles/posts/grid-protectors-program.md) · [出处](<https://openai.com/index/grid-protectors-program/>) | 译文 |
 | 2026-11-02 | LifeVal | [原文归档](../openai-articles/posts/lifeval.md) · [出处](<https://openai.com/index/lifeval/>) | 待译 |
 | 2026-11-02 | Preparing our next security sprint to harden OpenAI | [原文归档](../openai-articles/posts/preparing-our-next-security-sprint-to-harden-openai.md) · [出处](<https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai/>) | 待译 |
 | 2026-11-02 | Qodo builds context into AI code review with Codex | [原文归档](../openai-articles/posts/qodo-codex-plugin.md) · [出处](<https://openai.com/index/qodo-codex-plugin/>) | 待译 |
@@ -127,7 +127,7 @@
 | 2026-10-26 | ChatGPT 中不断扩展的工作世界 | [中文](posts/chatgpt-expanding-world-of-work.md) · [原文归档](../openai-articles/posts/chatgpt-expanding-world-of-work.md) · [出处](<https://openai.com/index/chatgpt-expanding-world-of-work/>) | 译文 |
 | 2026-10-26 | Fanatics 与 OpenAI 如何让球迷体验更顺畅 | [中文](posts/fanatics-streamline-fan-experience.md) · [原文归档](../openai-articles/posts/fanatics-streamline-fan-experience.md) · [出处](<https://openai.com/index/fanatics-streamline-fan-experience/>) | 译文 |
 | 2026-10-26 | GPT‑6.1 Sol 助力 CodeRabbit 在复杂代码库中强化安全 | [中文](posts/gpt-6-1-sol-coderabbit-code-security.md) · [原文归档](../openai-articles/posts/gpt-6-1-sol-coderabbit-code-security.md) · [出处](<https://openai.com/index/gpt-6-1-sol-coderabbit-code-security/>) | 译文 |
-| 2026-10-26 | Greptile takes bug detection beyond code review with GPT‑6 Astra | [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 待译 |
+| 2026-10-26 | Greptile 借助 GPT‑6 Astra 把缺陷检测带向代码评审之外 | [中文](posts/greptile-code-review-codex-astra.md) · [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 译文 |
 | 2026-10-26 | GPT-6.1 Terra | [原文归档](../openai-articles/posts/introducing-gpt-6-1-terra.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-terra/>) | 待译 |
 | 2026-10-26 | How Ultrafast cut incident investigation from hours to minutes at OpenAI | [原文归档](../openai-articles/posts/openai-cut-incident-investigation.md) · [出处](<https://openai.com/index/openai-cut-incident-investigation/>) | 待译 |
 | 2026-10-23 | Anima 借助 GPT‑6 和 GPT‑Live 将诊所电话等待时间缩短 75% | [中文](posts/anima.md) · [原文归档](../openai-articles/posts/anima.md) · [出处](<https://openai.com/index/anima/>) | 译文 |
@@ -151,7 +151,7 @@
 | 2026-10-20 | Terminal X matches senior investor judgment 88.6% with GPT‑6.1 | [原文归档](../openai-articles/posts/terminal-x.md) · [出处](<https://openai.com/index/terminal-x/>) | 待译 |
 | 2026-10-19 | \[ COBOL \] \[ OCaml\] \[ Fortran\] \[ Visual Basic \] Advancing coding in low‑resource programming languages | [原文归档](../openai-articles/posts/low-resource-programming-languages.md) · [出处](<https://openai.com/index/low-resource-programming-languages/>) | 待译 |
 | 2026-10-16 | Benefit Street Partners 借助 Codex 更快回答问题 | [中文](posts/benefit-street-partners.md) · [原文归档](../openai-articles/posts/benefit-street-partners.md) · [出处](<https://openai.com/index/benefit-street-partners/>) | 译文 |
-| 2026-10-16 | How Grupo Boticário uses AI to strengthen human connections | [原文归档](../openai-articles/posts/grupo-boticario.md) · [出处](<https://openai.com/index/grupo-boticario/>) | 待译 |
+| 2026-10-16 | Grupo Boticário 如何用 AI 加深人与人的连接 | [中文](posts/grupo-boticario.md) · [原文归档](../openai-articles/posts/grupo-boticario.md) · [出处](<https://openai.com/index/grupo-boticario/>) | 译文 |
 | 2026-10-16 | How Itaú is building generative AI for its entire customer base | [原文归档](../openai-articles/posts/itau-generative-ai.md) · [出处](<https://openai.com/index/itau-generative-ai/>) | 待译 |
 | 2026-10-16 | Localiza 如何围绕生成式 AI 重组工作 | [中文](posts/localiza-generative-ai.md) · [原文归档](../openai-articles/posts/localiza-generative-ai.md) · [出处](<https://openai.com/index/localiza-generative-ai/>) | 译文 |
 | 2026-10-16 | Stack Overflow for Agents triples signups with ChatGPT plugin | [原文归档](../openai-articles/posts/stack-overflow-chatgpt-plugin.md) · [出处](<https://openai.com/index/stack-overflow-chatgpt-plugin/>) | 待译 |
@@ -187,7 +187,7 @@
 | 2026-10-01 | The Den frees up 10-15 hours a week to grow with ChatGPT Work | [原文归档](../openai-articles/posts/the-den-family-social.md) · [出处](<https://openai.com/index/the-den-family-social/>) | 待译 |
 | 2026-10-01 | The future of the firm | [原文归档](../openai-articles/posts/the-future-of-the-firm.md) · [出处](<https://openai.com/index/the-future-of-the-firm/>) | 待译 |
 | 2026-09-30 | 打击一场有组织的模型蒸馏行动 | [中文](posts/disrupting-a-coordinated-model-distillation-campaign.md) · [原文归档](../openai-articles/posts/disrupting-a-coordinated-model-distillation-campaign.md) · [出处](<https://openai.com/index/disrupting-a-coordinated-model-distillation-campaign/>) | 译文 |
-| 2026-09-30 | Helping small businesses put AI to work | [原文归档](../openai-articles/posts/helping-small-businesses-put-ai-to-work.md) · [出处](<https://openai.com/index/helping-small-businesses-put-ai-to-work/>) | 待译 |
+| 2026-09-30 | 帮助小企业把 AI 用起来 | [中文](posts/helping-small-businesses-put-ai-to-work.md) · [原文归档](../openai-articles/posts/helping-small-businesses-put-ai-to-work.md) · [出处](<https://openai.com/index/helping-small-businesses-put-ai-to-work/>) | 译文 |
 | 2026-09-29 | Albertsons Companies 如何由内而外重塑零售 | [中文](posts/albertsons-reimagining-retail.md) · [原文归档](../openai-articles/posts/albertsons-reimagining-retail.md) · [出处](<https://openai.com/index/albertsons-reimagining-retail/>) | 译文 |
 | 2026-09-29 | DevDay 2026 回顾 | [中文](posts/devday-2026-recap.md) · [原文归档](../openai-articles/posts/devday-2026-recap.md) · [出处](<https://openai.com/index/devday-2026-recap/>) | 译文 |
 | 2026-09-29 | Introducing dots | [原文归档](../openai-articles/posts/introducing-dots.md) · [出处](<https://openai.com/index/introducing-dots/>) | 待译 |
@@ -200,8 +200,8 @@
 | 2026-09-25 | Wayfair boosts catalog accuracy and support speed with OpenAI | [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 待译 |
 | 2026-09-23 | Airbnb 扩大对 GPT‑6 Astra 及 OpenAI 前沿模型的使用 | [中文](posts/airbnb-gpt-6-astra.md) · [原文归档](../openai-articles/posts/airbnb-gpt-6-astra.md) · [出处](<https://openai.com/index/airbnb-gpt-6-astra/>) | 译文 |
 | 2026-09-23 | ChatGPT Ads 扩展至东南亚和台湾 | [中文](posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/>) | 译文 |
-| 2026-09-23 | Grab and OpenAI bring practical AI skills to Southeast Asia | [原文归档](../openai-articles/posts/grab-openai-ai-skills-southeast-asia.md) · [出处](<https://openai.com/index/grab-openai-ai-skills-southeast-asia/>) | 待译 |
-| 2026-09-23 | Harvey turns legal context into stronger drafts with GPT‑6 Astra | [原文归档](../openai-articles/posts/harvey-from-context-to-confidence-with-astra.md) · [出处](<https://openai.com/index/harvey-from-context-to-confidence-with-astra/>) | 待译 |
+| 2026-09-23 | Grab 与 OpenAI 将实用 AI 技能带到东南亚 | [中文](posts/grab-openai-ai-skills-southeast-asia.md) · [原文归档](../openai-articles/posts/grab-openai-ai-skills-southeast-asia.md) · [出处](<https://openai.com/index/grab-openai-ai-skills-southeast-asia/>) | 译文 |
+| 2026-09-23 | Harvey 借助 GPT‑6 Astra 把法律上下文转化为更出色的草案 | [中文](posts/harvey-from-context-to-confidence-with-astra.md) · [原文归档](../openai-articles/posts/harvey-from-context-to-confidence-with-astra.md) · [出处](<https://openai.com/index/harvey-from-context-to-confidence-with-astra/>) | 译文 |
 | 2026-09-23 | Introducing MentalHealthBench | [原文归档](../openai-articles/posts/introducing-mentalhealthbench.md) · [出处](<https://openai.com/index/introducing-mentalhealthbench/>) | 待译 |
 | 2026-09-23 | How invideo improves color grading 3x with GPT‑6 Astra | [原文归档](../openai-articles/posts/invideo-builds-with-gpt-6-astra.md) · [出处](<https://openai.com/index/invideo-builds-with-gpt-6-astra/>) | 待译 |
 | 2026-09-23 | OpenAI extends cyber access to Ukraine for civilian defense | [原文归档](../openai-articles/posts/openai-extends-cyber-access-to-ukraine-for-civilian-defense.md) · [出处](<https://openai.com/index/openai-extends-cyber-access-to-ukraine-for-civilian-defense/>) | 待译 |
@@ -221,7 +221,7 @@
 | 2026-09-17 | 推出 Astra for Law | [中文](posts/astra-for-law.md) · [原文归档](../openai-articles/posts/astra-for-law.md) · [出处](<https://openai.com/index/astra-for-law/>) | 译文 |
 | 2026-09-17 | Cooley 如何用 ChatGPT 加速 IPO 工作 | [中文](posts/cooley-gopublic.md) · [原文归档](../openai-articles/posts/cooley-gopublic.md) · [出处](<https://openai.com/index/cooley-gopublic/>) | 译文 |
 | 2026-09-17 | Endava 如何用 Codex 构建智能体式组织 | [中文](posts/endava.md) · [原文归档](../openai-articles/posts/endava.md) · [出处](<https://openai.com/index/endava/>) | 译文 |
-| 2026-09-16 | Helping older adults use AI in everyday life | [原文归档](../openai-articles/posts/helping-older-adults-use-ai-in-everyday-life.md) · [出处](<https://openai.com/index/helping-older-adults-use-ai-in-everyday-life/>) | 待译 |
+| 2026-09-16 | 帮助老年人在日常生活中使用 AI | [中文](posts/helping-older-adults-use-ai-in-everyday-life.md) · [原文归档](../openai-articles/posts/helping-older-adults-use-ai-in-everyday-life.md) · [出处](<https://openai.com/index/helping-older-adults-use-ai-in-everyday-life/>) | 译文 |
 | 2026-09-16 | Hex turns complex analysis into visual reports with GPT‑6 Astra | [原文归档](../openai-articles/posts/hex-gpt-6-astra.md) · [出处](<https://openai.com/index/hex-gpt-6-astra/>) | 待译 |
 | 2026-09-16 | How to connect AI usage to business value | [原文归档](../openai-articles/posts/how-to-connect-ai-usage-to-business-value.md) · [出处](<https://openai.com/index/how-to-connect-ai-usage-to-business-value/>) | 待译 |
 | 2026-09-16 | Our framework for reporting model misalignment | [原文归档](../openai-articles/posts/model-misalignment-reporting-framework.md) · [出处](<https://openai.com/index/model-misalignment-reporting-framework/>) | 待译 |
