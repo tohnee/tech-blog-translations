@@ -4,6 +4,8 @@
 
 2026-12-04 的工程和研究分类清单来自 OpenAI 官方 sitemap。
 
+近期未核实转载许可的文章见[公开文章中文摘要](../article-indexes/ai-vendor-public-briefs.md)。
+
 <!-- BEGIN GENERATED INDEX -->
 
 > 原文归档 **308** 份 · 中文 **123** 份 · 待译 **185** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)

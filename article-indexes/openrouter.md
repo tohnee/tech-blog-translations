@@ -1,13 +1,14 @@
 # OpenRouter 文章索引与中文摘要
 
-核对日期 2026-12-19。官方博客（含历史公告）、Inferred 通讯和官方数据报告，含 State of AI 2025 与 2026。共 221 条。
+核对日期 2026-12-23。官方博客（含历史公告）、Inferred 通讯和官方数据报告，含 State of AI 2025 与 2026。共 222 条。
 
 [官方博客](https://openrouter.ai/blog/) · [博客 Sitemap](https://openrouter.ai/sitemaps/blog.xml) · [使用条款](https://openrouter.ai/terms) · [2025 报告 arXiv 许可](https://arxiv.org/abs/2601.10088)
 
-点击标题阅读原文。219 篇附中文摘要。另有 2 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。220 篇附中文摘要。另有 2 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要或中文版 |
 |---|---|---|
+| 2026-12-21 | [Scaling Batch API: reliable and half-price inference at scale](<https://openrouter.ai/blog/announcements/batch-api-update/>) | OpenRouter 介绍批量推理接口的通知、分页结果、取消任务和多模态支持。批处理允许延迟完成以降低价格。平台称近期 434,687 个 Gemini 批任务中，99.2% 在一小时内完成，数据仅代表其观察样本。 |
 | 2026-12-18 | [Inferred · GPT-6.3 Astra's first week](<https://openrouter.ai/data/newsletter/gpt-6-3-astras-first-week>) | OpenRouter 观察到 GPT-6.3 Astra 发布后的首周，在 Anthropic、Google 和 OpenAI 模型合计支出中占比从零增至 7.4%。同日美国开发者群体的对应占比为 16.7%，样本仅反映该平台的实际消费。 |
 | 2026-12-15 | [Decisions API v1: Decisions and Extractions, one endpoint](<https://openrouter.ai/blog/announcements/decisions-api-v1/>) | 统一后的 Decisions 接口用同一个结构化问题映射完成分类、判断和字段提取。发票审核与客服路由可在一次模型调用中同时返回判断和类型化结果，减少重复接口和往返。 |
 | 2026-12-14 | [How to Build an AI 2D Game Generator with Nano Banana 3 and OpenRouter MCP](<https://openrouter.ai/blog/tutorials/ai-2d-game-generator-nano-banana-3/>) | 教程演示将单句场景描述转为可玩的横向卷轴游戏。工作流用图像参考维持人物动画一致性，生成透明精灵、视差背景、音乐和语音，并允许通过 MCP 局部重新生成素材。 |

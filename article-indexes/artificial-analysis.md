@@ -1,13 +1,14 @@
 # Artificial Analysis 文章索引与中文摘要
 
-核对日期 2026-12-20。官方文章列表。共 168 条。
+核对日期 2026-12-23。官方文章列表。共 169 条。
 
 [官方文章目录](https://artificialanalysis.ai/articles) · [Sitemap](https://artificialanalysis.ai/sitemap.xml) · [使用条款](https://artificialanalysis.ai/terms-of-use)
 
-点击标题阅读原文。168 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。169 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要 |
 |---|---|---|
+| 2026-12-22 | [VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation](<https://artificialanalysis.ai/articles/vials-aa-v2>) | Artificial Analysis 与 Handshake AI 更新生命科学视觉推理评测 VIALS-AA，加入 50 道私有任务，总计 211 道。私有任务有助于补充公开题目，跨版本分数需要结合题目构成比较。 |
 | 2026-12-18 | [Announcing Artificial Analysis Intelligence Index v5.1](<https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>) | 新版智能指数包含九项测评，新增 FrontierPhysics 并调整 AutomationBench-AA 与 GDP.pdf。模型平均分较旧版下降约 3 分，Claude Fable 5.2 和 GPT-6.3 Astra 在新版发布时分别取得 62 和 61 分，跨版本比较需对齐口径。 |
 | 2026-12-18 | [Meta's Muse Glimmer 1.5 scores 31 on the Artificial Analysis Intelligence Index v5.1, the highest of any open weights model under 40B parameters and ahead of some models more than 30 times its size](<https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5>) | Meta 的 Muse Glimmer 1.5 是 Apache 2.0 许可的 300 亿参数开放权重模型。在智能指数 v5.1 得到 31 分，领先当时 400 亿参数以下开放权重模型。相对前代提升主要来自编程智能体任务，知识能力仍是短板。 |
 | 2026-12-18 | [TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks](<https://artificialanalysis.ai/articles/tinkerbench-aa>) | TinkerBench 测试智能体能否选择并微调现有小模型，改善专用任务的推理成本与效果之间的权衡。Artificial Analysis 与 Thinking Machines 合作评测十个公开和十个私有任务，首轮 GPT-6.3 Astra 以 30.5 的 Pareto Lift Score 领先。 |

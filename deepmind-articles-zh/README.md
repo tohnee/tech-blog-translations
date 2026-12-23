@@ -4,6 +4,8 @@
 
 来源：[Google DeepMind 博客](https://deepmind.google/blog/)。
 
+近期未核实转载许可的文章见[公开文章中文摘要](../article-indexes/ai-vendor-public-briefs.md)。
+
 ## 去重说明
 
 `deepmind-a24-research-partnership` 与 `gemini-robotics-er-2` 同时归档于 Google Blog 源；本目录为规范来源，Google Blog 侧文件已标 alias。
