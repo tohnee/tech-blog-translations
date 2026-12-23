@@ -2,7 +2,7 @@
 title: "Bringing QuickBooks Financial Platform into Claude"
 date: 2026-12-08
 source: https://claude.com/resources/articles/intuit-quickbooks-in-claude
-crawled: 2026-12-22
+crawled: 2026-12-23
 ---
 
 Today we're launching the [QuickBooks in Claude (opens in new tab)](https://claude.ai/plugins/id/0be2c5a5-bebd-4f0d-b854-4637f5d25f16%40anthropic-plugin-directory) and the [Intuit Accountant Suite (opens in new tab)](https://claude.ai/plugins/id/6e25549e-5a3e-491e-88c5-2ea0e502a4b1%40anthropic-plugin-directory) plugins, built in partnership with Intuit for small business owners and the accountants who serve them. With the QuickBooks plugin, business owners can ask Claude to categorize transactions, reconcile accounts, manage bills, and draft reminders for overdue invoices, then review and approve changes before they're saved. The Intuit Accountant Suite plugin (beta) lets accountants manage all of their clients' books in one place and apply their firm's own standards of practice.
@@ -30,3 +30,81 @@ Claude does the work, and you review and approve changes before they're saved. A
 ## How businesses use QuickBooks in Claude
 
 More than 85,000 businesses have used QuickBooks in Claude through organic discovery alone, and 80% of them are repeat users. Many are using it to manage their business finances, with customers completing more than 120,000 reconciliations, the monthly task of matching books to bank activity that depends on accuracy.
+
+![Fierce Cheer](https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png)
+
+> “I asked Claude how to get started with QuickBooks, and I was able to get set up immediately. It imported my books in two days, a project I expected to take weeks, and my bookkeeper verified everything was accurate and looked fantastic.”
+
+Ashley Springer, Owner, Fierce Cheer
+
+![Privado Advisors](https://assets.claude.com/352d50e815eae79be73e73a3187715d4bb1aaa9f.png)
+
+> “With Claude helping to enter data and reconcile transactions in QuickBooks with my approval, I’m able to devote more time to providing the services my clients truly value, like analyzing and discussing their financials and advising and strategizing with them on the next steps for their continued growth and evolution. It’s fundamentally changed the way that I operate.”
+
+Robert Rosario, Owner, Privado Advisors
+
+![The Watering Haul](https://assets.claude.com/2febf55ee70b7d7cc34721c973a6f57766a16027.png)
+
+> “When I discovered QuickBooks in Claude, it completely changed the game for me. Now, I feel like I have more control over my business, because it’s empowered me to have the confidence to run my books and finances. This is the easiest way to get your books organized right away, and not have it feel so overwhelming.”
+
+Casey Belitz, Co-owner, The Watering Haul
+
+![Jain & Company](https://assets.claude.com/f299023a75996086b994dbcd7d2b7f3d5c1a9271.png)
+
+> “With QuickBooks in Claude, I did two years of back bookkeeping in a single day. It would have otherwise taken me weeks.”
+
+Rahul Jain, Owner, Jain & Company
+
+![Connecticut Zoological Society](https://assets.claude.com/3fb72518a22e1cdb057765906c550d110b63decf.png)
+
+> “Overall, the plugin made the work about twice as fast. I pulled the last four years of GL from QuickBooks, compared it with what Claude returned, and the two matched exactly.”
+
+Muhammad Adnan Lari, Senior Accountant, Connecticut Zoological Society
+
+![Fierce Cheer](https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png)
+
+> “I asked Claude how to get started with QuickBooks, and I was able to get set up immediately. It imported my books in two days, a project I expected to take weeks, and my bookkeeper verified everything was accurate and looked fantastic.”
+
+Ashley Springer, Owner, Fierce Cheer
+
+![Privado Advisors](https://assets.claude.com/352d50e815eae79be73e73a3187715d4bb1aaa9f.png)
+
+> “With Claude helping to enter data and reconcile transactions in QuickBooks with my approval, I’m able to devote more time to providing the services my clients truly value, like analyzing and discussing their financials and advising and strategizing with them on the next steps for their continued growth and evolution. It’s fundamentally changed the way that I operate.”
+
+Robert Rosario, Owner, Privado Advisors
+
+![The Watering Haul](https://assets.claude.com/2febf55ee70b7d7cc34721c973a6f57766a16027.png)
+
+> “When I discovered QuickBooks in Claude, it completely changed the game for me. Now, I feel like I have more control over my business, because it’s empowered me to have the confidence to run my books and finances. This is the easiest way to get your books organized right away, and not have it feel so overwhelming.”
+
+Casey Belitz, Co-owner, The Watering Haul
+
+![Jain & Company](https://assets.claude.com/f299023a75996086b994dbcd7d2b7f3d5c1a9271.png)
+
+> “With QuickBooks in Claude, I did two years of back bookkeeping in a single day. It would have otherwise taken me weeks.”
+
+Rahul Jain, Owner, Jain & Company
+
+![Connecticut Zoological Society](https://assets.claude.com/3fb72518a22e1cdb057765906c550d110b63decf.png)
+
+> “Overall, the plugin made the work about twice as fast. I pulled the last four years of GL from QuickBooks, compared it with what Claude returned, and the two matched exactly.”
+
+Muhammad Adnan Lari, Senior Accountant, Connecticut Zoological Society
+
+![Fierce Cheer](https://assets.claude.com/f2296249c18380c137ad68ec7b2dfbfa47c34636.png)
+
+> “I asked Claude how to get started with QuickBooks, and I was able to get set up immediately. It imported my books in two days, a project I expected to take weeks, and my bookkeeper verified everything was accurate and looked fantastic.”
+
+Ashley Springer, Owner, Fierce Cheer
+
+1/5
+
+## Getting started
+
+Intuit QuickBooks in Claude is available today in the U.S. on all Claude plans. Install it from the [Claude Marketplace (opens in new tab)](https://claude.com/marketplace), then connect your QuickBooks account or create a new one. Some features depend on your QuickBooks plan. Our [setup guide (opens in new tab)](https://support.claude.com/en/articles/18795823) walks you through it.
+
+Try asking:
+
+- "Catch me up on my books for November."
+- "Can I cover payroll this month?"
+- "Which customers owe me money?"

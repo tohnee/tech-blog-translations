@@ -70,3 +70,37 @@ Claude Duet 汲取了我们多年来在[智能体安全、安全性与隐私方�
 ## 人们如何使用 Claude Duet
 
 我们了解到，客户如今把工作中的一些核心环节交给 Claude Duet 运行，例如为合同谈判排定优先级、处理来自多个地点的发票，或者找出公司系统中的漏洞。有了这份分担，他们得以发挥最佳水平。
+
+![Rillet](https://assets.claude.com/c79eac1e4cef92f822ac4f9b49f4a2043f153b58.svg)
+> “有了 Claude Duet，我能清楚知道哪些事需要我、按什么顺序处理，而不是面对一大堆都在争夺我注意力的合同和谈判。Claude Duet 帮我执行，让我的能力在整个组织中成倍放大，使我得以专注最重要的工作。”
+> —— Sidharth Uberoi，Rillet 法务负责人
+
+![Snyk](https://assets.claude.com/414e343036fb5294925e4f5e62a5f9b960ad87f9.svg)
+> “过去容易漏掉的跟进事项如今都会被接住，我走进会议时带着自己根本来不及整理的背景信息。Claude Duet 还让我能找出缺口和冗余，确保我们既安全又可扩展。”
+> —— Gazi Ruhel，Snyk 系统工程高级经理
+
+![Pave](https://assets.claude.com/e798ae4c1b692e67703e75773e77dae7c83ec151.png)
+> “我们过去有一套由定时任务、仪表盘和数据库组成的复杂系统，如今这些都转移到了 Claude Duet 上。它是我全天的主要工作界面：我在这里看清需要专注什么，其余一切交给它处理。我不必提交工单或发起会话来启动一件事，它自己看到需要做什么，然后就去做。”
+> —— Mike Gresham，Pave AI 赋能负责人
+
+### 每天领先一步开始
+
+日程排满时，准备工作往往最先被挤掉。Claude Duet 的晨间简报会把当天所需的内容汇总在一起：比如你该读的提案、你的通话会有谁参加，以及最新讨论的回顾。它会提前标出日历冲突——比如一个会议被排在了赶飞机的时段上——并主动提议调整。
+
+### 掌握需要你处理的事
+
+Claude Duet 会跟进你所在的已连接聊天和频道，标出有时效性的事项，即使没有人 @ 你。它也记着你承诺过的事，比如你答应发给经理的某份更新，甚至会主动起草一份供你审阅。
+
+### 大小目标都能谈
+
+Claude Duet 能帮上各种类型的工作——从管理日历这类简单的行政事务，到更复杂的任务，比如[构建仪表盘](https://claude.com/resources/articles/dashboards-and-motion)、制作财务或销售预测，以及为 Web 应用做原型。
+
+## 开始使用
+
+你可以为 iOS、Android 或 Mac [下载应用](https://claude.com/product/claude-duet)，或在网页端访问 [claude.ai/duet](https://claude.ai/duet)，然后连接你工作中使用的工具。我们也正在努力让你能在更多常用平台上通过邮件和消息与 Claude Duet 交流。
+
+Claude Duet 会使用你 Claude 账户中已有的记忆、技能、插件和已连接的应用，因此从第一条消息起，它就掌握你工作的上下文。从你今天手头的事情里挑一件，交给 Claude 吧。
+
+在你的套餐中，你与 Claude Duet 协作完成的工作和 Claude、Claude Code 共用相同的用量限制。更复杂的任务（例如构建财务模型）的消耗可能会超过一次普通对话。
+
+想了解更多入门方法，请查阅我们的[帮助中心](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet)。想看 Claude Duet 的实际运作，欢迎[报名参加我们的直播网络研讨会](https://claude.com/resources/webinars/meet-claude-duet)——构建它的团队将于太平洋时间 12 月 17 日（周四）上午 11 点在线分享。

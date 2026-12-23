@@ -2,7 +2,7 @@
 title: "Work has a new rhythm with Claude Duet"
 date: 2026-12-10
 source: https://claude.com/resources/articles/claude-duet-waitlist-lifted
-crawled: 2026-12-22
+crawled: 2026-12-23
 ---
 
 [Claude Duet (opens in new tab)](https://claude.com/product/claude-duet) is a proactive agent for work, available as a standalone app. Throughout the day, it checks connected tools like your email and calendar and picks up tasks without waiting to be asked. It might propose a time for your next client call, build a slide deck you've been putting off, or prototype a website update from a meeting transcript. It can tee up drafts in the apps you use while you stay in control of what gets sent.
@@ -65,3 +65,43 @@ We're continuing to build upon these protections, and will share more about how 
 ## How people use Claude Duet
 
 We're hearing that customers now run core parts of their work through Claude Duet, such as prioritizing contract negotiations, working through invoices from several locations, or finding gaps in their company's systems. With help carrying that load, they can do their best work.
+
+![Rillet](https://assets.claude.com/c79eac1e4cef92f822ac4f9b49f4a2043f153b58.svg)
+
+> “With Claude Duet, I have a clear picture of what needs me, and in what order, instead of a pile of contracts and negotiations all competing for my attention. Claude Duet helps me execute and multiply my powers across the org, so I can focus on the most important work.”
+
+Sidharth Uberoi, Head of Legal, Rillet
+
+![Snyk](https://assets.claude.com/414e343036fb5294925e4f5e62a5f9b960ad87f9.svg)
+
+> “Follow-ups that used to slip through the cracks now get picked up, and I walk into meetings with the context I’d never have had time to pull together myself. Claude Duet also allows me to find gaps and redundancies to ensure we’re secure and scalable.”
+
+Gazi Ruhel, Senior Manager, Systems Engineering, Snyk
+
+![Pave](https://assets.claude.com/e798ae4c1b692e67703e75773e77dae7c83ec151.png)
+
+> “We used to have a complex system of scheduled tasks, dashboards, and databases. That’s all moved to Claude Duet. It’s my primary surface throughout the day, where I see what I need to focus on and delegate everything else. I don’t have to file a ticket or open a chat to get it started, it just sees what needs to happen and does it.”
+
+Mike Gresham, AI Enablement Lead, Pave
+
+### Start each day a step ahead
+
+When your calendar is full, preparation is the first thing to slip. Claude Duet's morning brief pulls together what you need for the day: for example, the proposal you're meant to read, who will be on your calls, and a recap of the latest discussions. It flags calendar conflicts ahead of time, like a meeting scheduled over a trip to the airport, and offers to make adjustments.
+
+### Stay on top of what needs you
+
+Claude Duet follows the connected chats and channels you're in and flags what's time-sensitive, even when you weren't tagged. It also keeps track of what you've committed to, like an update you promised to send to your manager, and even drafts one proactively for you to review.
+
+### Talk through goals big and small
+
+Claude Duet can help with different kinds of work—from simple administrative tasks like managing your calendar to more complex ones, such as [building dashboards (opens in new tab)](https://claude.com/resources/articles/dashboards-and-motion), creating financial or sales forecasts, and prototyping web apps.
+
+## Getting started
+
+You can [download the app (opens in new tab)](https://claude.com/product/claude-duet) for iOS, Android, or Mac, or go to [claude.ai/duet (opens in new tab)](https://claude.ai/duet) on the web, then connect the tools you use for work. We're also working to add the ability to email and message Claude Duet on more of the platforms you use.
+
+Claude Duet uses the memory, skills, plugins, and connected apps already in your Claude account, so it has context on your work from your first message. Pick one thing on your plate today and ask Claude to take it on.
+
+In your plan, the work you do with Claude Duet uses the same limits as Claude and Claude Code. More complex tasks, like building a financial model, can use more than a typical conversation.
+
+Learn more about how to get started in our [help center. (opens in new tab)](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet) To see Claude Duet in action, [register for our live webinar (opens in new tab)](https://claude.com/resources/webinars/meet-claude-duet) with the team that built it on Thursday, December 17 at 11 AM PT.

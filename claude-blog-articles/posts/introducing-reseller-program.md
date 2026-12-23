@@ -2,7 +2,7 @@
 title: "Introducing the reseller program for the Claude Partner Network"
 date: 2026-12-14
 source: https://claude.com/resources/articles/introducing-reseller-program
-crawled: 2026-12-22
+crawled: 2026-12-23
 ---
 
 Businesses have long relied on trusted local partners to help them adopt new technologies. As more businesses move AI into production, they need partners who bring deep technical expertise, with strong support behind them.
@@ -27,3 +27,103 @@ The new reseller program will help local partners scale faster through dedicated
 - **Unified architecture:** Partners can resell Claude on Amazon Bedrock. They can build with the architecture that works best for them and allow customers to use their committed cloud spend.
 
 Expanding the Claude Partner Network offers more choice for businesses and partners. Businesses can still buy Claude directly from Anthropic, or through Amazon Bedrock, Google Cloud, and Microsoft Foundry. For partners, reselling adds another way to serve their customers.
+
+![Samsung SDS](https://assets.claude.com/f05462b90f00a42258a324285a3869163677ed9d.png)
+
+> “Becoming a reseller in the Claude Partner Network marks a new phase in our work with Anthropic. By combining Claude with Samsung SDS’s industry expertise, we will help grow AI adoption in Korea.”
+
+Jenna Lee, Executive Vice President and Head of Partner Strategy Team
+
+![LG CNS](https://assets.claude.com/61ca6aa185bfb470e18a6189b462ea0618039fca.png)
+
+> “Joining the Claude Partner Network reseller program strengthens how LG CNS supports our customers in their AI transformation. We will continue to bring Claude to customers across industries and businesses, with a focus on agentic AI and agentic coding.”
+
+Taehoon Kim, Executive Vice President and Head of AI Cloud Business Division
+
+![SK AX](https://assets.claude.com/31f25df7e88f50eab39528b006dc1492f36343e9.svg)
+
+> “Real value from AI comes from matching the right AI to the right business needs. Together with Anthropic, we help customers use Claude effectively and provide end-to-end support for their AI environments.”
+
+Gunil Son, Chief Client Officer
+
+![Classmethod](https://assets.claude.com/1695b67c7129a2b8432a9e28609a0982f5b32d19.png)
+
+> “With over 500 Claude-certified employees, we use Claude every day in our own work. We look forward to helping more Japanese enterprises adopt Claude safely and achieve real results.”
+
+Satoshi Yokota, CEO
+
+![KDDI](https://assets.claude.com/1cd898342d0bd61777ace06092547755b957c060.svg)
+
+> “We will empower customers to scale Claude in-house through AI-driven development and AI agents by combining our multi-cloud AI expertise with proven insights from our own internal adoption of Claude.”
+
+Shugo Takagi, President and Representative Director
+
+![NEC](https://assets.claude.com/85dc9e6afda4a24e1148034c45f86f0e10ad74b4.svg)
+
+> “Together with Anthropic, NEC is helping Japanese enterprises and public sector customers move AI into production with Claude. We combine our systems integration and security expertise with lessons from using Claude company-wide as part of Client Zero, our practice of being our own first customer.”
+
+Toshifumi Yoshizaki, Corporate Senior Executive Vice President and COO (Executive Officer)
+
+![NRI](https://assets.claude.com/87eccb62a8552a148a3618d137e3bb04c424966c.svg)
+
+> “Valuing Claude’s safety and performance since 2023, NRI has halved document review time, boosted development productivity with company-wide Claude Code adoption, and supported many clients. We will accelerate clients’ business expansion through this program.”
+
+Takahiko Inaba, Senior Managing Director, Head of AI, Division Manager, Center for AX Innovation
+
+![Serverworks](https://assets.claude.com/8881f58ee93e943d10abd97e027733fc1510ed10.svg)
+
+> “We have helped customers modernize their IT infrastructure since the early days of the cloud, and we believe AI is bringing an even greater turning point. As an authorized reseller in the Claude Partner Network, we now take customers from procurement to secure deployment and everyday use.”
+
+Ryo Ooishi, Representative Director, President
+
+![Megazone Cloud](https://assets.claude.com/8971b2e24e92f709f6cb356dbf5e02dfaaa78ca1.svg)
+
+> “Joining Anthropic's Claude Partner Network Reseller Program reflects the hands-on experience we have gained deploying Claude and our deep expertise with cloud technologies. We are committed to helping enterprises adopt and get the most out of Claude, tailored to each customer's environment and needs.”
+
+Chris Hwang, CRO
+
+![Samsung SDS](https://assets.claude.com/f05462b90f00a42258a324285a3869163677ed9d.png)
+
+> “Becoming a reseller in the Claude Partner Network marks a new phase in our work with Anthropic. By combining Claude with Samsung SDS’s industry expertise, we will help grow AI adoption in Korea.”
+
+Jenna Lee, Executive Vice President and Head of Partner Strategy Team
+
+![LG CNS](https://assets.claude.com/61ca6aa185bfb470e18a6189b462ea0618039fca.png)
+
+> “Joining the Claude Partner Network reseller program strengthens how LG CNS supports our customers in their AI transformation. We will continue to bring Claude to customers across industries and businesses, with a focus on agentic AI and agentic coding.”
+
+Taehoon Kim, Executive Vice President and Head of AI Cloud Business Division
+
+![SK AX](https://assets.claude.com/31f25df7e88f50eab39528b006dc1492f36343e9.svg)
+
+> “Real value from AI comes from matching the right AI to the right business needs. Together with Anthropic, we help customers use Claude effectively and provide end-to-end support for their AI environments.”
+
+Gunil Son, Chief Client Officer
+
+![Classmethod](https://assets.claude.com/1695b67c7129a2b8432a9e28609a0982f5b32d19.png)
+
+> “With over 500 Claude-certified employees, we use Claude every day in our own work. We look forward to helping more Japanese enterprises adopt Claude safely and achieve real results.”
+
+Satoshi Yokota, CEO
+
+![KDDI](https://assets.claude.com/1cd898342d0bd61777ace06092547755b957c060.svg)
+
+> “We will empower customers to scale Claude in-house through AI-driven development and AI agents by combining our multi-cloud AI expertise with proven insights from our own internal adoption of Claude.”
+
+Shugo Takagi, President and Representative Director
+
+![NEC](https://assets.claude.com/85dc9e6afda4a24e1148034c45f86f0e10ad74b4.svg)
+
+> “Together with Anthropic, NEC is helping Japanese enterprises and public sector customers move AI into production with Claude. We combine our systems integration and security expertise with lessons from using Claude company-wide as part of Client Zero, our practice of being our own first customer.”
+
+Toshifumi Yoshizaki, Corporate Senior Executive Vice President and COO (Executive Officer)
+
+1/9
+
+## What’s next
+
+In the coming months, we’ll add more partners and countries to the reseller program.
+
+We built the Claude Partner Network to help any partner build a Claude practice and to assist customers in finding qualified partners to bring Claude into their businesses.
+
+Anthropic has committed $100 million to support partner training, dedicated technical support, and shared marketing.

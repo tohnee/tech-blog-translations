@@ -2,7 +2,7 @@
 title: "Introducing Claude Ship"
 date: 2026-11-23
 source: https://claude.com/resources/articles/introducing-claude-ship
-crawled: 2026-12-22
+crawled: 2026-12-23
 ---
 
 Anyone who has opened a pull request knows how this goes. They start on the next thing, and then the review comes back. So they stop, dig back into the old code, push a fix, and wait for the review to run again. Then they go find someone to approve it.
@@ -56,3 +56,33 @@ We run Claude Ship on many of our own pull requests. One of the biggest changes 
 Recently, a customer was confused because our Analytics API documentation implied an Admin key could pull Pro and Team usage. The PM asked Claude Tag whether a fix was in flight, and it opened one. Code Review found nothing blocking, a docs reviewer signed off, Claude Approvals passed, and the fix merged that same evening.
 
 ### What customers are saying
+
+![TELUS](https://assets.claude.com/2ad8e82eaffc6a4868da5f81e11d8b6878fbea89.svg)
+
+> “We have had numerous cases where Claude Code Review caught real issues before a human reviewer got to the pull request, and PR Steward helped the contributor fix them. Our reviewers were already using Claude Code to keep up with the volume, so having Code Review, PR Steward and Claude Approvals start automatically when a pull request opens makes that simpler. We keep a human in the loop, and the human’s time now goes to the changes that need it.”
+
+Vatsal Bhatt, Director of Engineering
+
+![Carvana](https://assets.claude.com/6d55e4e27973e13fce3e66d63ef5618d65cb12ae.svg)
+
+> “PR Steward is helping teams in our pilot spend less time working through code review feedback and more time building. We can tailor it to our teams’ processes, including how it suggests changes and organizes feedback. That flexibility has made it a useful part of the development workflow.”
+
+Alex Devkar, Senior Vice President, Engineering and Analytics
+
+### Availability
+
+Claude Ship is available on Claude Team and Enterprise plans for repositories on GitHub. Code Review is [generally available](https://claude.com/resources/articles/code-review-is-now-generally-available), and PR Steward and Claude Approvals are in beta.
+
+Claude Ship usage is billed on tokens, so turning it on can add to an organization’s costs. The amount depends on the number and size of pull requests covered, the review level, how often reviews run, and how much work PR Steward does. Admins can set spend limits for Code Review and PR Steward. Claude Approvals has no base charge, but classifiers in a policy are billed on the tokens they use, and a policy that uses Claude's review triggers a billed Code Review, even in observe mode. Running `/ship` counts as regular Claude Code usage.
+
+Claude Ship is not available to organizations with Zero Data Retention, the HIPAA configuration, or customer-managed encryption keys.
+
+### Get started
+
+Developers can update Claude Code and run `/ship` on their next change. `/ship` is rolling out in Claude Code and the desktop app starting today.
+
+Teams already using Code Review can add PR Steward on a repository, and an approval policy in observe mode.
+
+Teams new to Code Review can read the [setup guide](https://code.claude.com/docs/en/code-review-setup) to connect GitHub and turn on their first repository.
+
+Learn more in [documentation](https://code.claude.com/docs/en/claude-ship).

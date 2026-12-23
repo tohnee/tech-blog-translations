@@ -2,7 +2,7 @@
 title: "Claude Managed Agents for Amazon Bedrock"
 date: 2026-12-02
 source: https://claude.com/resources/articles/claude-managed-agents-for-amazon-bedrock
-crawled: 2026-12-22
+crawled: 2026-12-23
 ---
 
 Claude Managed Agents for Amazon Bedrock is now available in public preview. Bedrock customers can build autonomous agents with the infrastructure and data processing managed by AWS.
@@ -22,6 +22,7 @@ AWS operates Claude Managed Agents for Amazon Bedrock. Your prompts, outputs, ag
 Claude Managed Agents for Amazon Bedrock inherits the same AWS primitives your teams build on today, enabling them to add agents to existing workflows:
 
 - Agent tools run in AgentCore Runtime sandboxes in your own AWS account, with one container per session.
+
 - Agents can use files mounted from your Amazon S3 bucket, and reach MCP tools and internal systems through AgentCore Gateway, which holds credentials and applies the IAM roles you define.
 
 ## Ways to use Claude Managed Agents for Amazon Bedrock
@@ -31,10 +32,53 @@ Claude Managed Agents is ideal for long-running, complex work that spans many sy
 Developers can build agents to:
 
 - Rewrite codebases in a new language, refactor logic, or replace outdated APIs to modernize legacy systems.
+
 - Manage incidents, patch vulnerabilities, and write detection rules to protect against threats.
+
 - Run experiments, analyze the results, and iterate until they reach the target to speed up research.
+
 - Gather evidence, test controls, and report what needs to be fixed when running audits.
 
 While Claude Managed Agents for Amazon Bedrock can serve any industry, public sector teams in particular will find it effective at putting agents to work on tasks like preparing benefits cases for staff review, document processing, or IT modernization, all under the AWS security controls they already run.
 
 Early access customers include Above Security, Ripple, Nomura Research Institute, and KnowBe4, and they have been building and testing agents for complex, long-running work, including tasks with approval steps.
+
+![NRI](https://assets.claude.com/87eccb62a8552a148a3618d137e3bb04c424966c.svg)
+
+> “Claude Managed Agents for Amazon Bedrock lets us run an advanced agent platform inside the AWS controls we already rely on, such as IAM roles, VPC endpoints, and endpoint policies. In our evaluation, agents ran in a closed VPC with no internet access, and asynchronous business workflows with human approval resumed correctly after waiting overnight. For industries where both data location and where inference runs matter, we expect this service to have a major impact.”
+
+Yuki Kitamura, General Manager, AI Solution Promotion Department
+
+![Ripple](https://assets.claude.com/e0009ab286325bc35ae6ddd45b44fa19d5ec17d1.svg)
+
+> “At Ripple, we’re integrating AI agents into our engineering workflows to accelerate software development while maintaining control over security and approvals. With Claude Managed Agents for Amazon Bedrock, we were able to move from initial testing to running scheduled release and post-deployment review agents in a matter of days.”
+
+Zach Taylor, Senior Staff Engineer
+
+![KnowBe4](https://assets.claude.com/d98d8a4084320b27fa5effc6ba76939dac01c9bb.svg)
+
+> “Security is what KnowBe4 sells, so our agents have to meet the same bar. With Claude Managed Agents for Amazon Bedrock, Amazon Bedrock operates the agent loop and our agents’ tools stay in our own AWS account, all of it with the IAM, VPC, and audit controls we already use. In early testing, we saw measurable improvements to our software factory without building the orchestration ourselves.”
+
+Brandon Vicinus, Senior Director of Enablement Engineering
+
+![Above ](https://assets.claude.com/559a15aa24a4c97b4f1fc1348eae6b4f9c86362e.svg)
+
+> “We moved Discovery, one of our most demanding agents, onto Claude Managed Agents for Amazon Bedrock in a few days. We were able to keep every tool we have already built on AWS, and matched its accuracy at 41% lower model cost with every session leaving a trail in AWS CloudTrail.”
+
+Amir Boldo, CPTO, Above Security
+
+## Choosing the right deployment option for your business
+
+AWS customers can run Claude Managed Agents two ways. The difference is who operates the service and processes the data.
+
+**Claude Managed Agents for Amazon Bedrock** is the right fit for enterprises that need AWS as their data processor or want inference kept in a supported geography. AWS operates the service.
+
+**Claude Managed Agents on Claude Platform on AWS** is the right fit for teams that want the full Claude Platform, with new features typically available the day they launch. Anthropic operates the service and processes the data. Access and billing run through your AWS account, and usage counts toward your AWS commitments.
+
+**Claude Managed Agents is also available on the native Claude Platform**, with Anthropic running the infrastructure. You can also run agents in your own environment with self-hosted Claude Managed Agents, in private beta.
+
+## Getting started
+
+There's no additional charge for Claude Managed Agents. You pay existing Amazon Bedrock pricing for Claude model usage, including your agents' usage, and existing pricing for the AWS resources your agents use, all billed through your AWS account.
+
+To learn more and deploy your first agent, read the [Claude Managed Agents documentation (opens in new tab)](https://platform.claude.com/docs/en/managed-agents/amazon-bedrock) or the [Amazon Bedrock documentation (opens in new tab)](https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html).
