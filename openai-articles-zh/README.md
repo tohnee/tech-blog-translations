@@ -8,13 +8,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **311** 份 · 中文 **149** 份 · 待译 **162** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **311** 份 · 中文 **157** 份 · 待译 **154** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-22 | The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra | [原文归档](../openai-articles/posts/chatgpt-financial-services-updates.md) · [出处](<https://openai.com/index/chatgpt-financial-services-updates/>) | 待译 |
+| 2026-12-22 | 全新 ChatGPT for Financial Services 借助 GPT‑6.3 Astra 变得更智能 | [中文](posts/chatgpt-financial-services-updates.md) · [原文归档](../openai-articles/posts/chatgpt-financial-services-updates.md) · [出处](<https://openai.com/index/chatgpt-financial-services-updates/>) | 译文 |
 | 2026-12-22 | OpenAI 安全案例方法的最新进展 | [中文](posts/openai-safety-cases-update.md) · [原文归档](../openai-articles/posts/openai-safety-cases-update.md) · [出处](<https://openai.com/index/openai-safety-cases-update/>) | 译文 |
 | 2026-12-21 | GPT‑Ada 助力物理学家在数十年悬而未决的问题上取得进展 | [中文](posts/gpt-ada-physics.md) · [原文归档](../openai-articles/posts/gpt-ada-physics.md) · [出处](<https://openai.com/index/gpt-ada-physics/>) | 译文 |
 | 2026-12-21 | 推出 GPT‑6.2 Cyber 与 Daybreak 中的网络关键模型 | [中文](posts/introducing-gpt-6-2-cyber.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-2-cyber.md) · [出处](<https://openai.com/index/introducing-gpt-6-2-cyber/>) | 译文 |
@@ -87,7 +87,7 @@
 | 2026-11-10 | 帮助照护者在日常生活中使用 AI | [中文](posts/helping-caregivers-use-ai-in-everyday-life.md) · [原文归档](../openai-articles/posts/helping-caregivers-use-ai-in-everyday-life.md) · [出处](<https://openai.com/index/helping-caregivers-use-ai-in-everyday-life/>) | 译文 |
 | 2026-11-10 | 推出 ChatGPT 中的商家（Businesses in ChatGPT） | [中文](posts/introducing-businesses-chatgpt.md) · [原文归档](../openai-articles/posts/introducing-businesses-chatgpt.md) · [出处](<https://openai.com/index/introducing-businesses-chatgpt/>) | 译文 |
 | 2026-11-10 | 新加坡航空用 OpenAI 技术提升旅行与工作体验 | [中文](posts/singapore-airlines-travel-work.md) · [原文归档](../openai-articles/posts/singapore-airlines-travel-work.md) · [出处](<https://openai.com/index/singapore-airlines-travel-work/>) | 译文 |
-| 2026-11-09 | ChatGPT Enterprise now available in AWS Marketplace | [原文归档](../openai-articles/posts/chatgpt-enterprise-aws-marketplace.md) · [出处](<https://openai.com/index/chatgpt-enterprise-aws-marketplace/>) | 待译 |
+| 2026-11-09 | ChatGPT Enterprise 现已登陆 AWS Marketplace | [中文](posts/chatgpt-enterprise-aws-marketplace.md) · [原文归档](../openai-articles/posts/chatgpt-enterprise-aws-marketplace.md) · [出处](<https://openai.com/index/chatgpt-enterprise-aws-marketplace/>) | 译文 |
 | 2026-11-09 | CodeRabbit scales agentic software development and ships 20x more | [原文归档](../openai-articles/posts/coderabbit-codex-daybreak.md) · [出处](<https://openai.com/index/coderabbit-codex-daybreak/>) | 待译 |
 | 2026-11-09 | Kuken Industries searches 70 years of drawings in minutes | [原文归档](../openai-articles/posts/kuken.md) · [出处](<https://openai.com/index/kuken/>) | 待译 |
 | 2026-11-06 | Measuring how AI agents handle everyday wet-lab science | [原文归档](../openai-articles/posts/measuring-how-ai-agents-handle-wet-lab-science.md) · [出处](<https://openai.com/index/measuring-how-ai-agents-handle-wet-lab-science/>) | 待译 |
@@ -121,10 +121,10 @@
 | 2026-10-29 | An updated Model Spec for more capable and beneficial AI | [原文归档](../openai-articles/posts/updated-model-spec.md) · [出处](<https://openai.com/index/updated-model-spec/>) | 待译 |
 | 2026-10-28 | Legora is building the agentic operating system for legal work | [原文归档](../openai-articles/posts/legora.md) · [出处](<https://openai.com/index/legora/>) | 待译 |
 | 2026-10-28 | OpenAI and ServiceNow expand partnership across enterprise workflows | [原文归档](../openai-articles/posts/openai-servicenow-partnership-expansion.md) · [出处](<https://openai.com/index/openai-servicenow-partnership-expansion/>) | 待译 |
-| 2026-10-27 | How Check Point accelerates vulnerability research with Daybreak | [原文归档](../openai-articles/posts/check-point-daybreak.md) · [出处](<https://openai.com/index/check-point-daybreak/>) | 待译 |
+| 2026-10-27 | Check Point 如何借助 Daybreak 加速漏洞研究 | [中文](posts/check-point-daybreak.md) · [原文归档](../openai-articles/posts/check-point-daybreak.md) · [出处](<https://openai.com/index/check-point-daybreak/>) | 译文 |
 | 2026-10-27 | OpenAI expands partnership with Oracle to bring its apps to ChatGPT | [原文归档](../openai-articles/posts/oracle-apps-in-chatgpt.md) · [出处](<https://openai.com/index/oracle-apps-in-chatgpt/>) | 待译 |
 | 2026-10-26 | 与学术社区合作，共建科学理解 | [中文](posts/building-scientific-understanding-with-academic-communities.md) · [原文归档](../openai-articles/posts/building-scientific-understanding-with-academic-communities.md) · [出处](<https://openai.com/index/building-scientific-understanding-with-academic-communities/>) | 译文 |
-| 2026-10-26 | ChatGPT’s expanding world of work | [原文归档](../openai-articles/posts/chatgpt-expanding-world-of-work.md) · [出处](<https://openai.com/index/chatgpt-expanding-world-of-work/>) | 待译 |
+| 2026-10-26 | ChatGPT 中不断扩展的工作世界 | [中文](posts/chatgpt-expanding-world-of-work.md) · [原文归档](../openai-articles/posts/chatgpt-expanding-world-of-work.md) · [出处](<https://openai.com/index/chatgpt-expanding-world-of-work/>) | 译文 |
 | 2026-10-26 | How Fanatics and OpenAI streamline the fan experience | [原文归档](../openai-articles/posts/fanatics-streamline-fan-experience.md) · [出处](<https://openai.com/index/fanatics-streamline-fan-experience/>) | 待译 |
 | 2026-10-26 | GPT‑6.1 Sol helps CodeRabbit strengthen security across complex codebases | [原文归档](../openai-articles/posts/gpt-6-1-sol-coderabbit-code-security.md) · [出处](<https://openai.com/index/gpt-6-1-sol-coderabbit-code-security/>) | 待译 |
 | 2026-10-26 | Greptile takes bug detection beyond code review with GPT‑6 Astra | [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 待译 |
@@ -141,7 +141,7 @@
 | 2026-10-21 | AT&T 如何与 OpenAI 一起重新构想内部法律工作 | [中文](posts/att-legal.md) · [原文归档](../openai-articles/posts/att-legal.md) · [出处](<https://openai.com/index/att-legal/>) | 译文 |
 | 2026-10-21 | 以一致的标准实现广泛获取 | [中文](posts/broad-access-through-consistent-standards.md) · [原文归档](../openai-articles/posts/broad-access-through-consistent-standards.md) · [出处](<https://openai.com/index/broad-access-through-consistent-standards/>) | 译文 |
 | 2026-10-21 | 我们如何构建 ChatGPT 的全新广告技术栈，兼顾用户信任与相关性 | [中文](posts/building-chatgpt-ad-stack.md) · [原文归档](../openai-articles/posts/building-chatgpt-ad-stack.md) · [出处](<https://openai.com/index/building-chatgpt-ad-stack/>) | 译文 |
-| 2026-10-21 | ChatGPT Ads expands to 26 new countries as over 100,000 advertisers have used the platform | [原文归档](../openai-articles/posts/chatgpt-ads-expands-26-new-countries.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-26-new-countries/>) | 待译 |
+| 2026-10-21 | ChatGPT Ads 扩展至 26 个新国家，已有超过 100,000 家广告主使用该平台 | [中文](posts/chatgpt-ads-expands-26-new-countries.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-26-new-countries.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-26-new-countries/>) | 译文 |
 | 2026-10-21 | Cloudflare links vulnerability discovery to defense with OpenAI | [原文归档](../openai-articles/posts/cloudflare-cyber.md) · [出处](<https://openai.com/index/cloudflare-cyber/>) | 待译 |
 | 2026-10-21 | Patch the Planet: global response coordination as agents uncover critical vulnerabilities | [原文归档](../openai-articles/posts/coordinated-disclosure-of-critical-vulnerabilities.md) · [出处](<https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/>) | 待译 |
 | 2026-10-21 | Democratic governance of frontier AI, part II: Empowering cyber defenders | [原文归档](../openai-articles/posts/empowering-cyber-defenders.md) · [出处](<https://openai.com/index/empowering-cyber-defenders/>) | 待译 |
@@ -199,7 +199,7 @@
 | 2026-09-25 | Proaction boosts sales 60% and saves 75+ hours with Codex | [原文归档](../openai-articles/posts/proaction.md) · [出处](<https://openai.com/index/proaction/>) | 待译 |
 | 2026-09-25 | Wayfair boosts catalog accuracy and support speed with OpenAI | [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 待译 |
 | 2026-09-23 | Airbnb 扩大对 GPT‑6 Astra 及 OpenAI 前沿模型的使用 | [中文](posts/airbnb-gpt-6-astra.md) · [原文归档](../openai-articles/posts/airbnb-gpt-6-astra.md) · [出处](<https://openai.com/index/airbnb-gpt-6-astra/>) | 译文 |
-| 2026-09-23 | ChatGPT Ads expands to Southeast Asia and Taiwan | [原文归档](../openai-articles/posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/>) | 待译 |
+| 2026-09-23 | ChatGPT Ads 扩展至东南亚和台湾 | [中文](posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/>) | 译文 |
 | 2026-09-23 | Grab and OpenAI bring practical AI skills to Southeast Asia | [原文归档](../openai-articles/posts/grab-openai-ai-skills-southeast-asia.md) · [出处](<https://openai.com/index/grab-openai-ai-skills-southeast-asia/>) | 待译 |
 | 2026-09-23 | Harvey turns legal context into stronger drafts with GPT‑6 Astra | [原文归档](../openai-articles/posts/harvey-from-context-to-confidence-with-astra.md) · [出处](<https://openai.com/index/harvey-from-context-to-confidence-with-astra/>) | 待译 |
 | 2026-09-23 | Introducing MentalHealthBench | [原文归档](../openai-articles/posts/introducing-mentalhealthbench.md) · [出处](<https://openai.com/index/introducing-mentalhealthbench/>) | 待译 |
@@ -213,7 +213,7 @@
 | 2026-09-22 | Parallel cut research time and cost in half with GPT‑6 Astra | [原文归档](../openai-articles/posts/parallel-cuts-time-and-cost-with-astra.md) · [出处](<https://openai.com/index/parallel-cuts-time-and-cost-with-astra/>) | 待译 |
 | 2026-09-22 | Priorities and principles for effective third party assessments | [原文归档](../openai-articles/posts/priorities-principles-third-party-assessments.md) · [出处](<https://openai.com/index/priorities-principles-third-party-assessments/>) | 待译 |
 | 2026-09-21 | 数学与人工智能咨询小组 | [中文](posts/advisory-group-on-mathematics-and-ai.md) · [原文归档](../openai-articles/posts/advisory-group-on-mathematics-and-ai.md) · [出处](<https://openai.com/index/advisory-group-on-mathematics-and-ai/>) | 译文 |
-| 2026-09-21 | Building standards for the next phase of AI | [原文归档](../openai-articles/posts/building-standards-next-phase-ai.md) · [出处](<https://openai.com/index/building-standards-next-phase-ai/>) | 待译 |
+| 2026-09-21 | 为 AI 的下一个阶段构建标准 | [中文](posts/building-standards-next-phase-ai.md) · [原文归档](../openai-articles/posts/building-standards-next-phase-ai.md) · [出处](<https://openai.com/index/building-standards-next-phase-ai/>) | 译文 |
 | 2026-09-21 | Expanding OpenAI Academy with new learning paths | [原文归档](../openai-articles/posts/expanding-openai-academy-with-new-learning-paths.md) · [出处](<https://openai.com/index/expanding-openai-academy-with-new-learning-paths/>) | 待译 |
 | 2026-09-21 | Higgsfield AI ships new video features in a day with GPT‑6 Astra | [原文归档](../openai-articles/posts/higgsfield-from-prompt-to-production-with-astra.md) · [出处](<https://openai.com/index/higgsfield-from-prompt-to-production-with-astra/>) | 待译 |
 | 2026-09-21 | V7 cuts costs 78% while boosting accuracy with GPT‑5.6 Luna | [原文归档](../openai-articles/posts/v7.md) · [出处](<https://openai.com/index/v7/>) | 待译 |
@@ -256,7 +256,7 @@
 | 2026-09-03 | Safety overview: GPT‑6 Astra | [原文归档](../openai-articles/posts/safety-overview-gpt-6-astra.md) · [出处](<https://openai.com/index/safety-overview-gpt-6-astra/>) | 待译 |
 | 2026-09-02 | ATV Big Air Tour 借助 ChatGPT 把 3 天的工作变成 3 小时 | [中文](posts/atv-big-air-tour.md) · [原文归档](../openai-articles/posts/atv-big-air-tour.md) · [出处](<https://openai.com/index/atv-big-air-tour/>) | 译文 |
 | 2026-09-01 | AI 原生公司如何把工作流转化为运营能力 | [中文](posts/ai-native-company-workflows.md) · [原文归档](../openai-articles/posts/ai-native-company-workflows.md) · [出处](<https://openai.com/index/ai-native-company-workflows/>) | 译文 |
-| 2026-09-01 | Healthcare organizations can now connect EHR and additional industry data to ChatGPT | [原文归档](../openai-articles/posts/chatgpt-connects-health-records-and-healthcare-sources.md) · [出处](<https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources/>) | 待译 |
+| 2026-09-01 | 医疗机构现在可以将 EHR 和更多行业数据接入 ChatGPT | [中文](posts/chatgpt-connects-health-records-and-healthcare-sources.md) · [原文归档](../openai-articles/posts/chatgpt-connects-health-records-and-healthcare-sources.md) · [出处](<https://openai.com/index/chatgpt-connects-health-records-and-healthcare-sources/>) | 译文 |
 | 2026-09-01 | How law firm Gilbert + Tobin governs and scales AI with OpenAI | [原文归档](../openai-articles/posts/gilbert-tobin.md) · [出处](<https://openai.com/index/gilbert-tobin/>) | 待译 |
 | 2026-09-01 | Path to Astra: critical capabilities and frontier safeguards | [原文归档](../openai-articles/posts/path-to-astra.md) · [出处](<https://openai.com/index/path-to-astra/>) | 待译 |
 | 2026-08-25 | Jalapeño 首批结果显示其在 AI 推理上具备业界领先的速度与效率 | [中文](posts/jalapeno-first-results.md) · [原文归档](../openai-articles/posts/jalapeno-first-results.md) · [出处](<https://openai.com/index/jalapeno-first-results/>) | 译文 |

@@ -38,5 +38,13 @@ To protect users’ privacy, researchers do not read individual conversations. A
 #### BibTeX
 
 ```
-1@online{openaiecon2026signalsdata,2  author = {Aaron Chatterji and Thomas Cunningham and David J. Deming and Zoe Hitzig and Drew Johnston and Alex Martin Richmond and Christopher Ong and Carl Yan Shan and Kevin Wadman},3  title = {{OpenAI} Signals v3.0},4  year = {2026},5  organization = {OpenAI},6  url = {https://openai.com/signals/data-download/},7  urldate = {2026-10-26},8  note = {Data download and methodology},9}
+@online{openaiecon2026signalsdata,
+  author = {Aaron Chatterji and Thomas Cunningham and David J. Deming and Zoe Hitzig and Drew Johnston and Alex Martin Richmond and Christopher Ong and Carl Yan Shan and Kevin Wadman},
+  title = {{OpenAI} Signals v3.0},
+  year = {2026},
+  organization = {OpenAI},
+  url = {https://openai.com/signals/data-download/},
+  urldate = {2026-10-26},
+  note = {Data download and methodology},
+}
 ```
