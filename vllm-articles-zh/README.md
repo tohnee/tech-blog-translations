@@ -2,9 +2,11 @@
 
 vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中文翻译（术语遵循本项目[翻译规范](../TRANSLATION_GUIDE_VLLM.md)）。
 
+尚未核实转载许可的新增文章见[公开文章中文摘要](../article-indexes/vllm-public-briefs.md)。
+
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **184** 份 · 待译 **14** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **198** 份 · 中文 **191** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
@@ -17,16 +19,16 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 | 2026-12-16 | vLLM-GR in Production: Serving OneTrans at TikTok | [原文归档](../vllm-articles/posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 待译 |
 | 2026-12-15 | When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM | [原文归档](../vllm-articles/posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 待译 |
 | 2026-12-15 | Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash | [原文归档](../vllm-articles/posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 待译 |
-| 2026-12-14 | Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend | [原文归档](../vllm-articles/posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash>) | 待译 |
+| 2026-12-14 | 用 vLLM Ascend 在 Atlas 950 SuperPoD 上服务 DeepSeek-V4.1-Flash | [中文](posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [原文归档](../vllm-articles/posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash>) | 译文 |
 | 2026-12-14 | Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon | [原文归档](../vllm-articles/posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 待译 |
-| 2026-12-12 | Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM | [原文归档](../vllm-articles/posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [出处](<https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing>) | 待译 |
-| 2026-12-10 | Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300 | [原文归档](../vllm-articles/posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin>) | 待译 |
+| 2026-12-12 | Cov-EPLB：面向 vLLM MoE 服务的协方差感知专家负载均衡 | [中文](posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [原文归档](../vllm-articles/posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [出处](<https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing>) | 译文 |
+| 2026-12-10 | 在 NVIDIA Vera Rubin 上优化 Kimi K3.1 Pro：吞吐最高达 GB300 的 8 倍 | [中文](posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [原文归档](../vllm-articles/posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin>) | 译文 |
 | 2026-12-09 | vLLM 与 NVIDIA NIM 如何加速开放模型推理 | [中文](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](../vllm-articles/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |
-| 2026-12-07 | MixFusion in vLLM-Omni: Mixed-Resolution Batching for Diffusion Serving | [原文归档](../vllm-articles/posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 待译 |
-| 2026-12-07 | vLLM Sleep Now Gives the Trainer the Whole GPU, Leaving Just 3 MiB | [原文归档](../vllm-articles/posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 待译 |
-| 2026-12-04 | Qwen4-35B-A3B on vLLM: Day-0 Support | [原文归档](../vllm-articles/posts/2026-12-04-qwen4-35b-a3b.md) · [出处](<https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b>) | 待译 |
+| 2026-12-07 | vLLM-Omni 中的 MixFusion：面向扩散模型服务的混合分辨率批处理 | [中文](posts/2026-12-07-mixfusion.md) · [原文归档](../vllm-articles/posts/2026-12-07-mixfusion.md) · [出处](<https://vllm.ai/blog/2026-12-07-mixfusion>) | 译文 |
+| 2026-12-07 | vLLM 休眠如今把整块 GPU 让给训练器，只留 3 MiB | [中文](posts/2026-12-07-sleep-whole-gpu.md) · [原文归档](../vllm-articles/posts/2026-12-07-sleep-whole-gpu.md) · [出处](<https://vllm.ai/blog/2026-12-07-sleep-whole-gpu>) | 译文 |
+| 2026-12-04 | vLLM 上的 Qwen4-35B-A3B：Day-0 支持 | [中文](posts/2026-12-04-qwen4-35b-a3b.md) · [原文归档](../vllm-articles/posts/2026-12-04-qwen4-35b-a3b.md) · [出处](<https://vllm.ai/blog/2026-12-04-qwen4-35b-a3b>) | 译文 |
 | 2026-12-01 | vLLM 对 Amazon Ergo 的 Day 0 支持 | [中文](posts/2026-12-01-amazon-ergo.md) · [原文归档](../vllm-articles/posts/2026-12-01-amazon-ergo.md) · [出处](<https://vllm.ai/blog/2026-12-01-amazon-ergo>) | 译文 |
-| 2026-12-01 | Inferact and Red Hat AI bring speculative decoding to Kimi K3.1 Pro and Muse Spark Open | [原文归档](../vllm-articles/posts/2026-12-01-inferact-redhat-speculative-decoding.md) · [出处](<https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding>) | 待译 |
+| 2026-12-01 | Inferact 与 Red Hat AI 为 Kimi K3.1 Pro 和 Muse Spark Open 带来投机解码 | [中文](posts/2026-12-01-inferact-redhat-speculative-decoding.md) · [原文归档](../vllm-articles/posts/2026-12-01-inferact-redhat-speculative-decoding.md) · [出处](<https://vllm.ai/blog/2026-12-01-inferact-redhat-speculative-decoding>) | 译文 |
 | 2026-11-30 | GPU 上的后缀解码：vLLM Model Runner V2 中免起草模型的投机 | [中文](posts/2026-11-30-suffix-decoding-mrv2.md) · [原文归档](../vllm-articles/posts/2026-11-30-suffix-decoding-mrv2.md) · [出处](<https://vllm.ai/blog/2026-11-30-suffix-decoding-mrv2>) | 译文 |
 | 2026-11-26 | 用 vLLM-Omni 实现全双工对话 | [中文](posts/2026-11-26-vllm-omni-unified-duplex.md) · [原文归档](../vllm-articles/posts/2026-11-26-vllm-omni-unified-duplex.md) · [出处](<https://vllm.ai/blog/2026-11-26-vllm-omni-unified-duplex>) | 译文 |
 | 2026-11-24 | vLLM 对 ERNIE 5.5 Flash Preview 的 Day-0 支持：插件化部署与端到端推理加速 | [中文](posts/2026-11-24-ernie-5-5-flash-preview.md) · [原文归档](../vllm-articles/posts/2026-11-24-ernie-5-5-flash-preview.md) · [出处](<https://vllm.ai/blog/2026-11-24-ernie-5-5-flash-preview>) | 译文 |
