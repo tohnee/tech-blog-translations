@@ -42,6 +42,7 @@ Using the Decisions API is simple: developers define a question and its allowed 
 Decisions API supports three answer types:
 
 | Type | Use it to | Main result |
+| --- | --- | --- |
 | predicate | Estimate the probability that a condition is true, such as whether a product has visible damage. | probability: an estimate from 0 to 1 that the condition is true. |
 | choice | Select one of your predefined options, such as whether an agent should continue, retry, or ask for clarification. | choice: one of your supplied values. The response also includes probabilities and confidence. |
 | score | Rate an input against ordered levels in a rubric, such as the severity of damage. | score: the probability-weighted average of the level indices. |
@@ -55,7 +56,23 @@ The example below uses transcript updates to select an avatar’s expression. Ad
 #### JSON
 
 ```
-1{2  "type": "decisions",3  "event_type": "session.input_transcript.delta",4  "decisions": {5    "questions": [{6      "type": "choice",7      "name": "reaction",8      "instructions": "Choose an appropriate reaction for the avatar based on the user's latest message.",9      "choices": [10        { "value": "neutral" },11        { "value": "happy" },12        { "value": "sad" },13        { "value": "concerned" }14      ]15    }]16  }17}
+{
+  "type": "decisions",
+  "event_type": "session.input_transcript.delta",
+  "decisions": {
+    "questions": [{
+      "type": "choice",
+      "name": "reaction",
+      "instructions": "Choose an appropriate reaction for the avatar based on the user's latest message.",
+      "choices": [
+        { "value": "neutral" },
+        { "value": "happy" },
+        { "value": "sad" },
+        { "value": "concerned" }
+      ]
+    }]
+  }
+}
 ```
 
 Live emits a `decision.event`; the application reads the selected `reaction` and animates the character accordingly. [Learn more about connecting voice to Decisions API.](https://developers.openai.com/api/docs/guides/decisions-voice)
