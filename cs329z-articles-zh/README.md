@@ -7,7 +7,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **13** 份 · 待译 **9** 份 · [原文目录](../cs329z-articles)
+> 原文归档 **22** 份 · 中文 **15** 份 · 待译 **7** 份 · [原文目录](../cs329z-articles)
 
 ## 归档目录
 
@@ -26,7 +26,7 @@
 | 2026-12-02 | Proactive Agents | [原文归档](../cs329z-articles/slides/lecture19.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture19.pdf>) | 待译 |
 | 2026-11-30 | Coding & Software Agents | [原文归档](../cs329z-articles/slides/lecture18.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture18.pdf>) | 待译 |
 | 2026-11-18 | Agent Safety & Guardrails | [原文归档](../cs329z-articles/slides/lecture17.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture17.pdf>) | 待译 |
-| 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [原文归档](../cs329z-articles/slides/lecture15.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture15.pdf>) | 待译 |
+| 2026-11-11 | LLM-as-Judge 与评测基础设施 | [中文](slides/lecture15.md) · [原文归档](../cs329z-articles/slides/lecture15.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture15.pdf>) | 译文 |
 | 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [原文归档](../cs329z-articles/slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 待译 |
 | 2026-11-02 | 数据选择与数据质量 | [中文](slides/lecture12.md) · [原文归档](../cs329z-articles/slides/lecture12.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture12.pdf>) | 译文 |
 | 2026-10-28 | 智能体需要什么数据？ | [中文](slides/lecture11.md) · [原文归档](../cs329z-articles/slides/lecture11.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture11.pdf>) | 译文 |
@@ -37,7 +37,7 @@
 | 2026-10-12 | Agent Design Patterns & Scaffolds | [原文归档](../cs329z-articles/slides/lecture06.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture06.pdf>) | 待译 |
 | 2026-10-07 | 框架与编排 | [中文](slides/lecture05.md) · [原文归档](../cs329z-articles/slides/lecture05.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture05.pdf>) | 译文 |
 | 2026-10-05 | 工具使用与函数调用 | [中文](slides/lecture04.md) · [原文归档](../cs329z-articles/slides/lecture04.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture04.pdf>) | 译文 |
-| 2026-09-30 | Retrieval-Augmented Generation (RAG) | [原文归档](../cs329z-articles/slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 待译 |
+| 2026-09-30 | 检索增强生成（RAG） | [中文](slides/lecture03.md) · [原文归档](../cs329z-articles/slides/lecture03.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture03.pdf>) | 译文 |
 | 2026-09-28 | 面向构建者的 LLM | [中文](slides/lecture02.md) · [原文归档](../cs329z-articles/slides/lecture02.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture02.pdf>) | 译文 |
 | 2026-09-23 | 导论——什么是智能体系统？ | [中文](slides/lecture01.md) · [原文归档](../cs329z-articles/slides/lecture01.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture01.pdf>) | 译文 |
 | — | Stanford CS329Z：Paper Video——智能体论文演讲视频（作业说明） | [中文](slides/paper_video.md) · [原文归档](../cs329z-articles/slides/paper_video.md) · [出处](<https://web.stanford.edu/class/cs329z/assignments/paper_video.pdf>) | 译文 |
