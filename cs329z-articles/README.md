@@ -9,7 +9,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **20** 份 · 待译 **2** 份 · [中文目录](../cs329z-articles-zh)
+> 原文归档 **22** 份 · 中文 **22** 份 · 待译 **0** 份 · [中文目录](../cs329z-articles-zh)
 
 ## 归档目录
 
@@ -26,10 +26,10 @@
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-12-02 | Proactive Agents | [中文](../cs329z-articles-zh/slides/lecture19.md) · [原文归档](slides/lecture19.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture19.pdf>) | 译文 |
-| 2026-11-30 | Coding & Software Agents | [原文归档](slides/lecture18.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture18.pdf>) | 待译 |
+| 2026-11-30 | Coding & Software Agents | [中文](../cs329z-articles-zh/slides/lecture18.md) · [原文归档](slides/lecture18.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture18.pdf>) | 译文 |
 | 2026-11-18 | Agent Safety & Guardrails | [中文](../cs329z-articles-zh/slides/lecture17.md) · [原文归档](slides/lecture17.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture17.pdf>) | 译文 |
 | 2026-11-11 | LLM-as-Judge & Evaluation Infrastructure | [中文](../cs329z-articles-zh/slides/lecture15.md) · [原文归档](slides/lecture15.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture15.pdf>) | 译文 |
-| 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [原文归档](slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 待译 |
+| 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [中文](../cs329z-articles-zh/slides/lecture13.md) · [原文归档](slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 译文 |
 | 2026-11-02 | Data Selection & Quality | [中文](../cs329z-articles-zh/slides/lecture12.md) · [原文归档](slides/lecture12.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture12.pdf>) | 译文 |
 | 2026-10-28 | What Data Do Agents Need? | [中文](../cs329z-articles-zh/slides/lecture11.md) · [原文归档](slides/lecture11.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture11.pdf>) | 译文 |
 | 2026-10-26 | Guest Lecture: Terminal-Bench | [中文](../cs329z-articles-zh/slides/lecture10.md) · [原文归档](slides/lecture10.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture10.pdf>) | 译文 |

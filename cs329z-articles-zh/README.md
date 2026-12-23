@@ -7,7 +7,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **22** 份 · 中文 **20** 份 · 待译 **2** 份 · [原文目录](../cs329z-articles)
+> 原文归档 **22** 份 · 中文 **22** 份 · 待译 **0** 份 · [原文目录](../cs329z-articles)
 
 ## 归档目录
 
@@ -24,10 +24,10 @@
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-12-02 | 主动型智能体 | [中文](slides/lecture19.md) · [原文归档](../cs329z-articles/slides/lecture19.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture19.pdf>) | 译文 |
-| 2026-11-30 | Coding & Software Agents | [原文归档](../cs329z-articles/slides/lecture18.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture18.pdf>) | 待译 |
+| 2026-11-30 | 编码与软件智能体 | [中文](slides/lecture18.md) · [原文归档](../cs329z-articles/slides/lecture18.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture18.pdf>) | 译文 |
 | 2026-11-18 | 智能体安全与护栏 | [中文](slides/lecture17.md) · [原文归档](../cs329z-articles/slides/lecture17.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture17.pdf>) | 译文 |
 | 2026-11-11 | LLM-as-Judge 与评测基础设施 | [中文](slides/lecture15.md) · [原文归档](../cs329z-articles/slides/lecture15.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture15.pdf>) | 译文 |
-| 2026-11-04 | Evaluation Fundamentals & Benchmark Design | [原文归档](../cs329z-articles/slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 待译 |
+| 2026-11-04 | 评测基础与基准设计 | [中文](slides/lecture13.md) · [原文归档](../cs329z-articles/slides/lecture13.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture13.pdf>) | 译文 |
 | 2026-11-02 | 数据选择与数据质量 | [中文](slides/lecture12.md) · [原文归档](../cs329z-articles/slides/lecture12.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture12.pdf>) | 译文 |
 | 2026-10-28 | 智能体需要什么数据？ | [中文](slides/lecture11.md) · [原文归档](../cs329z-articles/slides/lecture11.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture11.pdf>) | 译文 |
 | 2026-10-26 | 特邀讲座：Terminal-Bench | [中文](slides/lecture10.md) · [原文归档](../cs329z-articles/slides/lecture10.md) · [出处](<https://web.stanford.edu/class/cs329z/slides/lecture10.pdf>) | 译文 |
