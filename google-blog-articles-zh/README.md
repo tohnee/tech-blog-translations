@@ -10,13 +10,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **268** 份 · 中文 **267** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../google-blog-articles)
+> 原文归档 **268** 份 · 中文 **268** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../google-blog-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-22 | GM is building its new in-car OnStar assistant with Google Cloud and Gemini | [原文归档](../google-blog-articles/posts/gm-onstar-gemini-cadillac-lyriq.md) · [出处](<https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/>) | 待译 |
+| 2026-12-22 | 通用汽车正基于 Google Cloud 与 Gemini 打造全新车载 OnStar 助手 | [中文](posts/gm-onstar-gemini-cadillac-lyriq.md) · [原文归档](../google-blog-articles/posts/gm-onstar-gemini-cadillac-lyriq.md) · [出处](<https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gm-onstar-gemini-cadillac-lyriq/>) | 译文 |
 | 2026-12-17 | 推出 EmbeddingGemma for Biomedicine | [中文](posts/embeddinggemma-biomed.md) · [原文归档](../google-blog-articles/posts/embeddinggemma-biomed.md) · [出处](<https://blog.google/innovation-and-ai/technology/health/embeddinggemma-biomed/>) | 译文 |
 | 2026-12-17 | 走进我们治理走走停停交通的项目 | [中文](posts/green-light-traffic-reduction.md) · [原文归档](../google-blog-articles/posts/green-light-traffic-reduction.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/green-light-traffic-reduction/>) | 译文 |
 | 2026-12-16 | 我们如何借助 Outbreak Resilience 帮助社区和公共卫生团队 | [中文](posts/google-earth-ai-outbreak-resilience.md) · [原文归档](../google-blog-articles/posts/google-earth-ai-outbreak-resilience.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-research/google-earth-ai-outbreak-resilience/>) | 译文 |

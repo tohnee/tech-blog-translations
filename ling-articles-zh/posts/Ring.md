@@ -6,7 +6,7 @@ crawled: 2026-09-22
 translated: 2026-09-22
 ---
 
-# Ring：InclusionAI 开源的推理 MoE 大语言模型
+<h1 align="center">Ring：InclusionAI 开源的推理 MoE 大语言模型</h1>
 
 > 原文：[inclusionAI/Ring](https://github.com/inclusionAI/Ring/blob/main/README.md) · 蚂蚁集团 InclusionAI
 

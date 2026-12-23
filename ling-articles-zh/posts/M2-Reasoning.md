@@ -6,7 +6,7 @@ crawled: 2026-09-22
 translated: 2026-09-22
 ---
 
-# M2-Reasoning：以统一的通用与空间推理赋能 MLLM
+<h1 align="center">M2-Reasoning：以统一的通用与空间推理赋能 MLLM</h1>
 
 > 原文：[inclusionAI/M2-Reasoning](https://github.com/inclusionAI/M2-Reasoning/blob/main/README.md) · 蚂蚁集团 InclusionAI
 

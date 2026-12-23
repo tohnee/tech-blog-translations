@@ -6,7 +6,7 @@ crawled: 2026-09-22
 translated: 2026-09-22
 ---
 
-# Ming-flash-omni 2.0：开源全模态 MLLM
+<h1 align="center">Ming-flash-omni 2.0：开源全模态 MLLM</h1>
 
 > 原文：[inclusionAI/Ming](https://github.com/inclusionAI/Ming/blob/main/README.md) · 蚂蚁集团 InclusionAI
 

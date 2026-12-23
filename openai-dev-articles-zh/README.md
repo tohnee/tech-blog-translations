@@ -12,13 +12,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **41** 份 · 中文 **40** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
+> 原文归档 **41** 份 · 中文 **41** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../openai-dev-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
-| 2026-12-21 | Web-based agent collaboration with dots \| OpenAI Developers | [原文归档](../openai-dev-articles/posts/webmcp-with-dots.md) · [出处](<https://developers.openai.com/blog/webmcp-with-dots/>) | 待译 |
+| 2026-12-21 | 基于 Web 的智能体协作：当 dots 来敲门 | [中文](posts/webmcp-with-dots.md) · [原文归档](../openai-dev-articles/posts/webmcp-with-dots.md) · [出处](<https://developers.openai.com/blog/webmcp-with-dots/>) | 译文 |
 | 2026-12-13 | 用 GPT-6.3 Astra 构建照片级真实的浏览器游戏 | [中文](posts/building-afterlight-with-astra.md) · [原文归档](../openai-dev-articles/posts/building-afterlight-with-astra.md) · [出处](<https://developers.openai.com/blog/building-afterlight-with-astra/>) | 译文 |
 | 2026-12-11 | 用 Audio Understanding 评估和调优 GPT-Live 对话 | [中文](posts/evaluating-gpt-live-with-audio-understanding.md) · [原文归档](../openai-dev-articles/posts/evaluating-gpt-live-with-audio-understanding.md) · [出处](<https://developers.openai.com/blog/evaluating-gpt-live-with-audio-understanding/>) | 译文 |
 | 2026-11-24 | 用 Codex 进行生产环境监控 | [中文](posts/production-monitoring-with-codex.md) · [原文归档](../openai-dev-articles/posts/production-monitoring-with-codex.md) · [出处](<https://developers.openai.com/blog/production-monitoring-with-codex/>) | 译文 |

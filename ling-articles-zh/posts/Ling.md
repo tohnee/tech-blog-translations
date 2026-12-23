@@ -6,7 +6,7 @@ crawled: 2026-09-22
 translated: 2026-09-22
 ---
 
-# Ling：InclusionAI 开源的 MoE 大语言模型
+<h1 align="center">Ling：InclusionAI 开源的 MoE 大语言模型</h1>
 
 > 原文：[inclusionAI/Ling](https://github.com/inclusionAI/Ling/blob/master/README.md) · 蚂蚁集团 InclusionAI
 
