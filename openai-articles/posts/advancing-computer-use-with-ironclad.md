@@ -27,9 +27,8 @@ We evaluated each task against 8 to 50 criteria, depending on its complexity. Th
 
 We compared Astra and GPT‑5.6 Sol using Max reasoning for Astra and High reasoning for Sol, the settings where each model scored highest. Across the 11 research tasks, Astra’s average score was 55.0%, compared with 41.6% for GPT‑5.6 Sol, while estimated average time per attempt fell from 37.0 minutes for Sol to 19.2 minutes for Astra.3 An internal model used in the development of Astra achieved an even stronger 63.7% on these tasks, and we aim to bring these further gains to future models.
 
-| **Metric** | **GPT‑5.6 Sol**
-High reasoning | **GPT‑6 Astra**
-Max reasoning |
+| **Metric** | **GPT‑5.6 Sol** High reasoning | **GPT‑6 Astra** Max reasoning |
+| --- | --- | --- |
 | Mean rubric score | 41.6% | 55.0% |
 | Estimated average time per attempt | 37.0 minutes | 19.2 minutes |
 
