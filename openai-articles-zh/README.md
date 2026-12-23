@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **311** 份 · 中文 **173** 份 · 待译 **138** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **311** 份 · 中文 **181** 份 · 待译 **130** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -27,8 +27,8 @@
 | 2026-12-18 | GPT‑Live‑1.2 发布：支持全双工视频 | [中文](posts/introducing-gpt-live-1-2.md) · [原文归档](../openai-articles/posts/introducing-gpt-live-1-2.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-2/>) | 译文 |
 | 2026-12-18 | Market beyond your means | [原文归档](../openai-articles/posts/market-beyond-your-means.md) · [出处](<https://openai.com/index/market-beyond-your-means/>) | 待译 |
 | 2026-12-17 | Global post-election report | [原文归档](../openai-articles/posts/global-post-election-report.md) · [出处](<https://openai.com/index/global-post-election-report/>) | 待译 |
-| 2026-12-15 | Dynamic Weird Machine Programming | [原文归档](../openai-articles/posts/dynamic-weird-machine-programming.md) · [出处](<https://openai.com/index/dynamic-weird-machine-programming/>) | 待译 |
-| 2026-12-15 | AI use is accelerating. So is the gap between companies. | [原文归档](../openai-articles/posts/enterprise-ai-in-2027.md) · [出处](<https://openai.com/index/enterprise-ai-in-2027/>) | 待译 |
+| 2026-12-15 | 动态奇异机器编程 | [中文](posts/dynamic-weird-machine-programming.md) · [原文归档](../openai-articles/posts/dynamic-weird-machine-programming.md) · [出处](<https://openai.com/index/dynamic-weird-machine-programming/>) | 译文 |
+| 2026-12-15 | AI 使用在加速，企业间的差距也在加速拉大 | [中文](posts/enterprise-ai-in-2027.md) · [原文归档](../openai-articles/posts/enterprise-ai-in-2027.md) · [出处](<https://openai.com/index/enterprise-ai-in-2027/>) | 译文 |
 | 2026-12-15 | The judgement bubble | [原文归档](../openai-articles/posts/the-judgement-bubble.md) · [出处](<https://openai.com/index/the-judgement-bubble/>) | 待译 |
 | 2026-12-14 | Is insurance the answer? | [原文归档](../openai-articles/posts/is-insurance-the-answer.md) · [出处](<https://openai.com/index/is-insurance-the-answer/>) | 待译 |
 | 2026-12-14 | Meet Skydive | [原文归档](../openai-articles/posts/meet-skydive.md) · [出处](<https://openai.com/index/meet-skydive/>) | 待译 |
@@ -41,7 +41,7 @@
 | 2026-12-08 | Millennium expands access to OpenAI models and expertise | [原文归档](../openai-articles/posts/millennium-expands-openai-access.md) · [出处](<https://openai.com/index/millennium-expands-openai-access/>) | 待译 |
 | 2026-12-08 | 规模化协调应对关键漏洞 | [中文](posts/vulnerability-response-with-ai.md) · [原文归档](../openai-articles/posts/vulnerability-response-with-ai.md) · [出处](<https://openai.com/index/vulnerability-response-with-ai/>) | 译文 |
 | 2026-12-05 | Joint statement from OpenAI and Anthropic on recent advances in cryptography | [原文归档](../openai-articles/posts/joint-statement-recent-advances-cryptography.md) · [出处](<https://openai.com/index/joint-statement-recent-advances-cryptography/>) | 待译 |
-| 2026-12-04 | Expanding AI access for California’s public servants | [原文归档](../openai-articles/posts/expanding-ai-access-california-government.md) · [出处](<https://openai.com/index/expanding-ai-access-california-government/>) | 待译 |
+| 2026-12-04 | 为加州公务人员扩大 AI 获取渠道 | [中文](posts/expanding-ai-access-california-government.md) · [原文归档](../openai-articles/posts/expanding-ai-access-california-government.md) · [出处](<https://openai.com/index/expanding-ai-access-california-government/>) | 译文 |
 | 2026-12-03 | How we measure alignment | [原文归档](../openai-articles/posts/how-we-measure-alignment.md) · [出处](<https://openai.com/index/how-we-measure-alignment/>) | 待译 |
 | 2026-12-02 | 让 dot 触达 ChatGPT 的更多用户 | [中文](posts/bringing-dots-to-more-people-in-chatgpt.md) · [原文归档](../openai-articles/posts/bringing-dots-to-more-people-in-chatgpt.md) · [出处](<https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/>) | 译文 |
 | 2026-12-02 | OpenAI 与 Salesforce 扩大合作，把 Salesforce 工作流引入 ChatGPT 与 dots | [中文](posts/expanding-our-salesforce-partnership.md) · [原文归档](../openai-articles/posts/expanding-our-salesforce-partnership.md) · [出处](<https://openai.com/index/expanding-our-salesforce-partnership/>) | 译文 |
@@ -112,7 +112,7 @@
 | 2026-11-02 | Rewarding defenders with bigger bug bounties | [原文归档](../openai-articles/posts/rewarding-defenders-with-bigger-bug-bounties.md) · [出处](<https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/>) | 待译 |
 | 2026-11-02 | Scaling Git at OpenAI | [原文归档](../openai-articles/posts/scaling-git-at-openai.md) · [出处](<https://openai.com/index/scaling-git-at-openai/>) | 待译 |
 | 2026-10-30 | 社区安全报告与面向青少年的新保护措施 | [中文](posts/community-safety-report-and-new-protections-for-teens.md) · [原文归档](../openai-articles/posts/community-safety-report-and-new-protections-for-teens.md) · [出处](<https://openai.com/index/community-safety-report-and-new-protections-for-teens/>) | 译文 |
-| 2026-10-30 | Fair use benefits everyone | [原文归档](../openai-articles/posts/fair-use-benefits-everyone.md) · [出处](<https://openai.com/index/fair-use-benefits-everyone/>) | 待译 |
+| 2026-10-30 | 合理使用让所有人受益 | [中文](posts/fair-use-benefits-everyone.md) · [原文归档](../openai-articles/posts/fair-use-benefits-everyone.md) · [出处](<https://openai.com/index/fair-use-benefits-everyone/>) | 译文 |
 | 2026-10-30 | Making it easier for websites to express AI training preferences | [原文归档](../openai-articles/posts/helping-websites-express-ai-training-preferences.md) · [出处](<https://openai.com/index/helping-websites-express-ai-training-preferences/>) | 待译 |
 | 2026-10-29 | Control Room | [中文](posts/control-room.md) · [原文归档](../openai-articles/posts/control-room.md) · [出处](<https://openai.com/index/control-room/>) | 译文 |
 | 2026-10-29 | Credit Saison 在 ChatGPT Enterprise 试点中实现 954% 的投资回报率 | [中文](posts/credit-saison.md) · [原文归档](../openai-articles/posts/credit-saison.md) · [出处](<https://openai.com/index/credit-saison/>) | 译文 |
@@ -125,7 +125,7 @@
 | 2026-10-27 | OpenAI expands partnership with Oracle to bring its apps to ChatGPT | [原文归档](../openai-articles/posts/oracle-apps-in-chatgpt.md) · [出处](<https://openai.com/index/oracle-apps-in-chatgpt/>) | 待译 |
 | 2026-10-26 | 与学术社区合作，共建科学理解 | [中文](posts/building-scientific-understanding-with-academic-communities.md) · [原文归档](../openai-articles/posts/building-scientific-understanding-with-academic-communities.md) · [出处](<https://openai.com/index/building-scientific-understanding-with-academic-communities/>) | 译文 |
 | 2026-10-26 | ChatGPT 中不断扩展的工作世界 | [中文](posts/chatgpt-expanding-world-of-work.md) · [原文归档](../openai-articles/posts/chatgpt-expanding-world-of-work.md) · [出处](<https://openai.com/index/chatgpt-expanding-world-of-work/>) | 译文 |
-| 2026-10-26 | How Fanatics and OpenAI streamline the fan experience | [原文归档](../openai-articles/posts/fanatics-streamline-fan-experience.md) · [出处](<https://openai.com/index/fanatics-streamline-fan-experience/>) | 待译 |
+| 2026-10-26 | Fanatics 与 OpenAI 如何让球迷体验更顺畅 | [中文](posts/fanatics-streamline-fan-experience.md) · [原文归档](../openai-articles/posts/fanatics-streamline-fan-experience.md) · [出处](<https://openai.com/index/fanatics-streamline-fan-experience/>) | 译文 |
 | 2026-10-26 | GPT‑6.1 Sol helps CodeRabbit strengthen security across complex codebases | [原文归档](../openai-articles/posts/gpt-6-1-sol-coderabbit-code-security.md) · [出处](<https://openai.com/index/gpt-6-1-sol-coderabbit-code-security/>) | 待译 |
 | 2026-10-26 | Greptile takes bug detection beyond code review with GPT‑6 Astra | [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 待译 |
 | 2026-10-26 | GPT-6.1 Terra | [原文归档](../openai-articles/posts/introducing-gpt-6-1-terra.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-terra/>) | 待译 |
@@ -144,7 +144,7 @@
 | 2026-10-21 | ChatGPT Ads 扩展至 26 个新国家，已有超过 100,000 家广告主使用该平台 | [中文](posts/chatgpt-ads-expands-26-new-countries.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-26-new-countries.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-26-new-countries/>) | 译文 |
 | 2026-10-21 | Cloudflare 借助 OpenAI 把漏洞发现与防御连接起来 | [中文](posts/cloudflare-cyber.md) · [原文归档](../openai-articles/posts/cloudflare-cyber.md) · [出处](<https://openai.com/index/cloudflare-cyber/>) | 译文 |
 | 2026-10-21 | Patch the Planet：智能体发现关键漏洞时的全球响应协调 | [中文](posts/coordinated-disclosure-of-critical-vulnerabilities.md) · [原文归档](../openai-articles/posts/coordinated-disclosure-of-critical-vulnerabilities.md) · [出处](<https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/>) | 译文 |
-| 2026-10-21 | Democratic governance of frontier AI, part II: Empowering cyber defenders | [原文归档](../openai-articles/posts/empowering-cyber-defenders.md) · [出处](<https://openai.com/index/empowering-cyber-defenders/>) | 待译 |
+| 2026-10-21 | 前沿 AI 的民主治理（第二部分）：赋能网络防御者 | [中文](posts/empowering-cyber-defenders.md) · [原文归档](../openai-articles/posts/empowering-cyber-defenders.md) · [出处](<https://openai.com/index/empowering-cyber-defenders/>) | 译文 |
 | 2026-10-21 | OpenAI models are coming to Google Cloud | [原文归档](../openai-articles/posts/openai-models-google-cloud.md) · [出处](<https://openai.com/index/openai-models-google-cloud/>) | 待译 |
 | 2026-10-21 | Using thousands of AI agents to uncover new leads in biological data | [原文归档](../openai-articles/posts/scaling-ai-research-for-complex-biological-data.md) · [出处](<https://openai.com/index/scaling-ai-research-for-complex-biological-data/>) | 待译 |
 | 2026-10-20 | Franchisee reconciles cash in 94% less time with ChatGPT Work | [原文归档](../openai-articles/posts/ted-taylor-restaurant.md) · [出处](<https://openai.com/index/ted-taylor-restaurant/>) | 待译 |
@@ -214,7 +214,7 @@
 | 2026-09-22 | Priorities and principles for effective third party assessments | [原文归档](../openai-articles/posts/priorities-principles-third-party-assessments.md) · [出处](<https://openai.com/index/priorities-principles-third-party-assessments/>) | 待译 |
 | 2026-09-21 | 数学与人工智能咨询小组 | [中文](posts/advisory-group-on-mathematics-and-ai.md) · [原文归档](../openai-articles/posts/advisory-group-on-mathematics-and-ai.md) · [出处](<https://openai.com/index/advisory-group-on-mathematics-and-ai/>) | 译文 |
 | 2026-09-21 | 为 AI 的下一个阶段构建标准 | [中文](posts/building-standards-next-phase-ai.md) · [原文归档](../openai-articles/posts/building-standards-next-phase-ai.md) · [出处](<https://openai.com/index/building-standards-next-phase-ai/>) | 译文 |
-| 2026-09-21 | Expanding OpenAI Academy with new learning paths | [原文归档](../openai-articles/posts/expanding-openai-academy-with-new-learning-paths.md) · [出处](<https://openai.com/index/expanding-openai-academy-with-new-learning-paths/>) | 待译 |
+| 2026-09-21 | 以全新学习路径扩展 OpenAI Academy | [中文](posts/expanding-openai-academy-with-new-learning-paths.md) · [原文归档](../openai-articles/posts/expanding-openai-academy-with-new-learning-paths.md) · [出处](<https://openai.com/index/expanding-openai-academy-with-new-learning-paths/>) | 译文 |
 | 2026-09-21 | Higgsfield AI ships new video features in a day with GPT‑6 Astra | [原文归档](../openai-articles/posts/higgsfield-from-prompt-to-production-with-astra.md) · [出处](<https://openai.com/index/higgsfield-from-prompt-to-production-with-astra/>) | 待译 |
 | 2026-09-21 | V7 cuts costs 78% while boosting accuracy with GPT‑5.6 Luna | [原文归档](../openai-articles/posts/v7.md) · [出处](<https://openai.com/index/v7/>) | 待译 |
 | 2026-09-18 | 发布澳大利亚青年安全蓝图 | [中文](posts/australian-youth-safety-blueprint.md) · [原文归档](../openai-articles/posts/australian-youth-safety-blueprint.md) · [出处](<https://openai.com/index/australian-youth-safety-blueprint/>) | 译文 |
@@ -230,7 +230,7 @@
 | 2026-09-14 | Perplexity 放心地把端到端系统交给 GPT‑6 Astra | [中文](posts/perplexity-improving-accuracy-with-astra.md) · [原文归档](../openai-articles/posts/perplexity-improving-accuracy-with-astra.md) · [出处](<https://openai.com/index/perplexity-improving-accuracy-with-astra/>) | 译文 |
 | 2026-09-11 | Cognition 借助 GPT‑6 Astra 让 Devin 测试自己的工作成果 | [中文](posts/cognition-devin-testing-with-astra.md) · [原文归档](../openai-articles/posts/cognition-devin-testing-with-astra.md) · [出处](<https://openai.com/index/cognition-devin-testing-with-astra/>) | 译文 |
 | 2026-09-11 | 快速扩展在线存储，服务超过 10 亿 ChatGPT 用户 | [中文](posts/scaling-storage-one-billion-users-part-one.md) · [原文归档](../openai-articles/posts/scaling-storage-one-billion-users-part-one.md) · [出处](<https://openai.com/index/scaling-storage-one-billion-users-part-one/>) | 译文 |
-| 2026-09-10 | Expanding AI access and cyber defense for federal, state, local, and tribal governments | [原文归档](../openai-articles/posts/expanding-ai-access-us-government.md) · [出处](<https://openai.com/index/expanding-ai-access-us-government/>) | 待译 |
+| 2026-09-10 | 为联邦、州、地方和部落政府扩大 AI 获取与网络防御 | [中文](posts/expanding-ai-access-us-government.md) · [原文归档](../openai-articles/posts/expanding-ai-access-us-government.md) · [出处](<https://openai.com/index/expanding-ai-access-us-government/>) | 译文 |
 | 2026-09-10 | Introducing ChatGPT for Financial Services | [原文归档](../openai-articles/posts/introducing-chatgpt-financial-services.md) · [出处](<https://openai.com/index/introducing-chatgpt-financial-services/>) | 待译 |
 | 2026-09-10 | Build more natural voice experiences with GPT‑Live‑1 in the API | [原文归档](../openai-articles/posts/introducing-gpt-live-1-in-the-api.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-in-the-api/>) | 待译 |
 | 2026-09-10 | Introducing the Agents API | [原文归档](../openai-articles/posts/introducing-the-agents-api.md) · [出处](<https://openai.com/index/introducing-the-agents-api/>) | 待译 |
