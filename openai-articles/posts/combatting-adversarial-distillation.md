@@ -75,7 +75,8 @@ To measure how well our request-level safeguards work together, we test whether 
 
 We also vary what testers can see. Black-box testing gives them the same view an external user would have, while white-box testing gives them additional information about the system to help them develop stronger attacks. In our adaptive black-box evaluation, we tested whether attackers could recover protected reasoning the model had generated while answering an earlier request or the current one. On GPT‑6.2 Astra with its updated safeguards, the average attack success rate was below 1% for each attack type. Both rates were substantially lower than on GPT‑6 Astra with its original safeguards. We’re now applying selected safeguard improvements to GPT‑6 Astra as well.
 
-| **Attack type** | **GPT‑6 Astra defender with original safeguards****Adaptive extraction ASR (%)** | **GPT‑6.2 Astra defender with updated safeguards****Adaptive extraction ASR (%)** |
+| **Attack type** | **GPT‑6 Astra defender with original safeguards**<br>Adaptive extraction ASR (%) | **GPT‑6.2 Astra defender with updated safeguards**<br>Adaptive extraction ASR (%) |
+| --- | --- | --- |
 | Extracting protected reasoning from an earlier request | 54.0 | 0.2 |
 | Extracting protected reasoning from the current request | 22.9 | 0.9 |
 
