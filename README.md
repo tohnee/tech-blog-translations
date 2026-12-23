@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8935** 份，其中中文原文 **5129** 份。中文对应文件 **3603** 份，待译 **203** 份。
+收录 **36** 个来源，原文归档 **8935** 份，其中中文原文 **5129** 份。中文对应文件 **3606** 份，待译 **200** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -44,7 +44,7 @@
 | Hao AI Lab @ UCSD | haoailab.com | [15](haoailab-articles) | [14](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
 | AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [1](aiecs-articles) | [1](aiecs-articles-zh) | 0 | [目录](aiecs-articles-zh/README.md) |
 | Locsic 观点（AI infra 双语博客） | locsic.com | [211](locsic-articles) | [211](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
-| Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [22](cs329z-articles) | [17](cs329z-articles-zh) | 5 | [目录](cs329z-articles-zh/README.md) |
+| Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [22](cs329z-articles) | [20](cs329z-articles-zh) | 2 | [目录](cs329z-articles-zh/README.md) |
 | 智能体研究与评测资料 | anthropic.com / bair.berkeley.edu / metr.org / HAL / HarnessAudit | [6](agent-research-articles) | [6](agent-research-articles-zh) | 0 | [目录](agent-research-articles-zh/README.md) |
 
 <!-- END GENERATED INDEX -->
