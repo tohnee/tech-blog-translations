@@ -39,43 +39,17 @@ Munish Kumar Sharma, Chief Information Security Officer
 
 Todd Lohr, US Vice Chair and Head of Client Technology & Innovation
 
-![Comcast](https://assets.claude.com/f0caec900385c80cdaddb5e06e70d0c207863316.svg)
-
-> “As a company that runs critical infrastructure, safety matters as much to us as model capability. We need a solution that gives us strong safeguards while allowing us to keep our data in our own account. Enterprise Frontier Safeguards delivers just that.”
-
 Noopur Davis, EVP, Chief Information Security and Product Privacy Officer
-
-![Stripe](https://assets.claude.com/0e2493b60dbe1a71a144ca649e1916bade399bf7.svg)
-
-> “At Stripe, protecting customer data is foundational to how we operate. Anthropic’s Enterprise Frontier Safeguards will enable us to use frontier models with added protection against misuse. It will also let us retain conversation logs in Stripe’s AWS environment, with access and review governed by Stripe’s security controls.”
 
 Matthew Kemelhar, Head of Security
 
-![Cisco](https://assets.claude.com/49dd4517ec32bf73cf3b4c159439f4ea5a4692f3.svg)
-
-> “With EFS, customers can keep sensitive data in their own environments, protected with their own encryption keys, while still preserving the specialized safety mechanisms frontier capabilities require. That balance, keeping enterprises in control of their data without abandoning frontier-model safety, is critical to broader adoption of advanced AI in security-sensitive organizations like Cisco.”
-
 Omar Santos, Distinguished Engineer
-
-![Wells Fargo](https://assets.claude.com/18e8dec2ece0d685715d94078c742b0a4c2eaa20.svg)
-
-> “Enterprise Frontier Safeguards gives us exactly what we asked for: our logs stay in a Wells-managed environment under Wells-managed keys. We keep custody of our data while Anthropic operates the detection. That split is what lets our teams put frontier models to work safely and meet our obligations to customers, employees, and regulators. We helped shape these safeguards because our industry needs them.”
 
 Munish Kumar Sharma, Chief Information Security Officer
 
-![KPMG](https://assets.claude.com/b2a943197cdf8a11b2ac7b63ecee2763fe5cc652.svg)
-
-> “Where we have regulated or highly sensitive data, having Enterprise Frontier Safeguards with zero data retention will allow us to confidently accelerate our AI deployment across those highly regulated and sensitive client engagements.”
-
 Todd Lohr, US Vice Chair and Head of Client Technology & Innovation
 
-![Comcast](https://assets.claude.com/f0caec900385c80cdaddb5e06e70d0c207863316.svg)
-
-> “As a company that runs critical infrastructure, safety matters as much to us as model capability. We need a solution that gives us strong safeguards while allowing us to keep our data in our own account. Enterprise Frontier Safeguards delivers just that.”
-
 Noopur Davis, EVP, Chief Information Security and Product Privacy Officer
-
-1/5
 
 Now, we're opening up EFS in public beta. In this post, we explain how EFS works in more detail, how it stays compatible with ZDR, and how businesses can join the beta program.
 
