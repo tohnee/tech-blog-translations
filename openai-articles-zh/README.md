@@ -8,13 +8,16 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **308** 份 · 中文 **123** 份 · 待译 **185** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **311** 份 · 中文 **125** 份 · 待译 **186** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | The new ChatGPT for Financial Services gets smarter with GPT‑6.3 Astra | [原文归档](../openai-articles/posts/chatgpt-financial-services-updates.md) · [出处](<https://openai.com/index/chatgpt-financial-services-updates/>) | 待译 |
+| 2026-12-22 | OpenAI 安全案例方法的最新进展 | [中文](posts/openai-safety-cases-update.md) · [原文归档](../openai-articles/posts/openai-safety-cases-update.md) · [出处](<https://openai.com/index/openai-safety-cases-update/>) | 译文 |
 | 2026-12-21 | GPT‑Ada 助力物理学家在数十年悬而未决的问题上取得进展 | [中文](posts/gpt-ada-physics.md) · [原文归档](../openai-articles/posts/gpt-ada-physics.md) · [出处](<https://openai.com/index/gpt-ada-physics/>) | 译文 |
+| 2026-12-21 | 推出 GPT‑6.2 Cyber 与 Daybreak 中的网络关键模型 | [中文](posts/introducing-gpt-6-2-cyber.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-2-cyber.md) · [出处](<https://openai.com/index/introducing-gpt-6-2-cyber/>) | 译文 |
 | 2026-12-21 | Introducing GPT‑6 Sol and Luna | [原文归档](../openai-articles/posts/introducing-gpt-6-sol-and-luna.md) · [出处](<https://openai.com/index/introducing-gpt-6-sol-and-luna/>) | 待译 |
 | 2026-12-21 | 下一代游戏开发 | [中文](posts/next-generation-game-development.md) · [原文归档](../openai-articles/posts/next-generation-game-development.md) · [出处](<https://openai.com/index/next-generation-game-development/>) | 译文 |
 | 2026-12-21 | 介绍 OpenAI Voyager | [中文](posts/voyager.md) · [原文归档](../openai-articles/posts/voyager.md) · [出处](<https://openai.com/index/voyager/>) | 译文 |

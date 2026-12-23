@@ -14,12 +14,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **334** 份 · 中文 **296** 份 · 待译 **38** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../claude-blog-articles)
+> 原文归档 **335** 份 · 中文 **297** 份 · 待译 **38** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDE_BLOG.md) · [原文目录](../claude-blog-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-21 | 用 Claude 3D Builds 把想法变成实物 | [中文](posts/claude-3d-builds.md) · [原文归档](../claude-blog-articles/posts/claude-3d-builds.md) · [出处](<https://claude.com/resources/articles/claude-3d-builds>) | 译文 |
 | 2026-12-18 | Morgan Stanley works with Claude | [原文归档](../claude-blog-articles/posts/morgan-stanley-works-with-claude.md) · [出处](<https://claude.com/resources/articles/morgan-stanley-works-with-claude>) | 待译 |
 | 2026-12-18 | Salesforce’s Meir Amiel on why safeguards belong in architecture | [原文归档](../claude-blog-articles/posts/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture.md) · [出处](<https://claude.com/resources/articles/salesforce-meir-amiel-on-why-safeguards-belong-in-architecture>) | 待译 |
 | 2026-12-18 | Seven security projects for defenders to start now | [原文归档](../claude-blog-articles/posts/seven-security-projects-defenders-start-now.md) · [出处](<https://claude.com/resources/articles/seven-security-projects-defenders-start-now>) | 待译 |

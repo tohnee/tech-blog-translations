@@ -15,21 +15,23 @@ Note: images are referenced by absolute URL (`https://vllm.ai/blog-assets/...`),
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **191** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
+> 原文归档 **200** 份 · 中文 **200** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [中文目录](../vllm-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | Exploiting Activation Sparsity in Amazon Ergo | [中文](../vllm-articles-zh/posts/2026-12-22-ergo-activation-sparsity.md) · [原文归档](posts/2026-12-22-ergo-activation-sparsity.md) · [出处](<https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity>) | 译文 |
+| 2026-12-21 | Muse Glimmer 1.5 on vLLM: From DGX Spark to the Datacenter | [中文](../vllm-articles-zh/posts/2026-12-21-muse-glimmer-1-5.md) · [原文归档](posts/2026-12-21-muse-glimmer-1-5.md) · [出处](<https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5>) | 译文 |
 | 2026-12-21 | Introducing recipes.vllm-sr.ai: Ready-to-Run Routing for Your Agents, on Any Model and Any Hardware | [中文](../vllm-articles-zh/posts/2026-12-21-vllm-sr-recipes.md) · [原文归档](posts/2026-12-21-vllm-sr-recipes.md) · [出处](<https://vllm.ai/blog/2026-12-21-vllm-sr-recipes>) | 译文 |
-| 2026-12-18 | Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB | [原文归档](posts/2026-12-18-vllm-ascend-eplb.md) · [出处](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) | 待译 |
-| 2026-12-18 | Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs | [原文归档](posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41>) | 待译 |
-| 2026-12-16 | Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM | [原文归档](posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [出处](<https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x>) | 待译 |
-| 2026-12-16 | vLLM-GR in Production: Serving OneTrans at TikTok | [原文归档](posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 待译 |
-| 2026-12-15 | When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM | [原文归档](posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 待译 |
-| 2026-12-15 | Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash | [原文归档](posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 待译 |
+| 2026-12-18 | Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB | [中文](../vllm-articles-zh/posts/2026-12-18-vllm-ascend-eplb.md) · [原文归档](posts/2026-12-18-vllm-ascend-eplb.md) · [出处](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) | 译文 |
+| 2026-12-18 | Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs | [中文](../vllm-articles-zh/posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [原文归档](posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41>) | 译文 |
+| 2026-12-16 | Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM | [中文](../vllm-articles-zh/posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [原文归档](posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [出处](<https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x>) | 译文 |
+| 2026-12-16 | vLLM-GR in Production: Serving OneTrans at TikTok | [中文](../vllm-articles-zh/posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [原文归档](posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 译文 |
+| 2026-12-15 | When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM | [中文](../vllm-articles-zh/posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [原文归档](posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 译文 |
+| 2026-12-15 | Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash | [中文](../vllm-articles-zh/posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [原文归档](posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 译文 |
 | 2026-12-14 | Serving DeepSeek-V4.1-Flash on Atlas 950 SuperPoD with vLLM Ascend | [中文](../vllm-articles-zh/posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [原文归档](posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash>) | 译文 |
-| 2026-12-14 | Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon | [原文归档](posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 待译 |
+| 2026-12-14 | Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon | [中文](../vllm-articles-zh/posts/2026-12-14-radeon-attention.md) · [原文归档](posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 译文 |
 | 2026-12-12 | Cov-EPLB: Covariance-Aware Expert Load Balancing for MoE Serving in vLLM | [中文](../vllm-articles-zh/posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [原文归档](posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [出处](<https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing>) | 译文 |
 | 2026-12-10 | Optimizing Kimi K3.1 Pro on NVIDIA Vera Rubin: Up to 8× the Throughput of GB300 | [中文](../vllm-articles-zh/posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [原文归档](posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin>) | 译文 |
 | 2026-12-09 | How vLLM and NVIDIA NIM Accelerate Open Model Inference | [中文](../vllm-articles-zh/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |

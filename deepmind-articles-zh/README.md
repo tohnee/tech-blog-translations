@@ -12,12 +12,15 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **373** 份 · 中文 **373** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../deepmind-articles)
+> 原文归档 **376** 份 · 中文 **376** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_GOOGLE.md) · [原文目录](../deepmind-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | 我们如何让 Gemini 重返前沿 | [中文](posts/gemini-post-training-qa-melvin-johnson.md) · [原文归档](../deepmind-articles/posts/gemini-post-training-qa-melvin-johnson.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-post-training-qa-melvin-johnson/>) | 译文 |
+| 2026-12-22 | 为 AI 智能体带来实时安全监督 | [中文](posts/security-oversight-ai-agents.md) · [原文归档](../deepmind-articles/posts/security-oversight-ai-agents.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/security-oversight-ai-agents/>) | 译文 |
+| 2026-12-21 | 为 AI 智能体带来实时安全监督 | [中文](posts/bringing-real-time-security-oversight-to-ai-agents.md) · [原文归档](../deepmind-articles/posts/bringing-real-time-security-oversight-to-ai-agents.md) · [出处](<https://deepmind.google/blog/bringing-real-time-security-oversight-to-ai-agents/>) | 译文 |
 | 2026-12-15 | Gemini 4 如何帮助科学家加速研究 | [中文](posts/gemini-4-accelerating-science.md) · [原文归档](../deepmind-articles/posts/gemini-4-accelerating-science.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/gemini-4-accelerating-science/>) | 译文 |
 | 2026-12-15 | Lyria 4：让音乐生成进化为联合制作 | [中文](posts/lyria-4.md) · [原文归档](../deepmind-articles/posts/lyria-4.md) · [出处](<https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/>) | 译文 |
 | 2026-12-11 | 缓解电网拥堵 | [中文](posts/canos-pst-and-canos-switch-easing-power-grid-congestion.md) · [原文归档](../deepmind-articles/posts/canos-pst-and-canos-switch-easing-power-grid-congestion.md) · [出处](<https://deepmind.google/blog/canos-pst-and-canos-switch-easing-power-grid-congestion/>) | 译文 |

@@ -8,7 +8,7 @@ Ahead of AI 专栏译文按发布年份存放。
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **344** 份 · 中文 **344** 份 · 待译 **0** 份 · [原文目录](../sebastianraschka-articles)
+> 原文归档 **345** 份 · 中文 **345** 份 · 待译 **0** 份 · [原文目录](../sebastianraschka-articles)
 
 ## 归档目录
 
@@ -110,6 +110,7 @@ Ahead of AI 专栏译文按发布年份存放。
 | — | 机器学习/AI 的 Hello World：从随机森林到 RLVR | [中文](blog/2025/hello-world-ai.md) · [原文归档](../sebastianraschka-articles/blog/2025/hello-world-ai.md) · [出处](<https://sebastianraschka.com/blog/2025/hello-world-ai.html>) | 译文 |
 | — | 如何从技术书中获得最大收益 | [中文](blog/2025/reading-books.md) · [原文归档](../sebastianraschka-articles/blog/2025/reading-books.md) · [出处](<https://sebastianraschka.com/blog/2025/reading-books.html>) | 译文 |
 | — | 20 万订阅者 | [中文](blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [原文归档](../sebastianraschka-articles/blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [出处](<https://sebastianraschka.com/blog/2026/ahead-of-ai-reached-200000-subscribers.html>) | 译文 |
+| — | Ahead of AI to Go 播客正式上线 | [中文](blog/2026/ahead-of-ai-to-go.md) · [原文归档](../sebastianraschka-articles/blog/2026/ahead-of-ai-to-go.md) · [出处](<https://sebastianraschka.com/blog/2026/ahead-of-ai-to-go.html>) | 译文 |
 | — | 《AI Reasoning Models》课程上线 | [中文](blog/2026/ai-reasoning-models-course.md) · [原文归档](../sebastianraschka-articles/blog/2026/ai-reasoning-models-course.md) · [出处](<https://sebastianraschka.com/blog/2026/ai-reasoning-models-course.html>) | 译文 |
 | — | LLM 研究中的「算法秘密」 | [中文](blog/2026/algorithmic-secrets-in-llm-research.md) · [原文归档](../sebastianraschka-articles/blog/2026/algorithmic-secrets-in-llm-research.md) · [出处](<https://sebastianraschka.com/blog/2026/algorithmic-secrets-in-llm-research.html>) | 译文 |
 | — | Amazon Ergo 1.1T 架构笔记 | [中文](blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [原文归档](../sebastianraschka-articles/blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/amazon-ergo-1-1t-architecture-notes.html>) | 译文 |

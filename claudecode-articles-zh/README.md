@@ -17,12 +17,14 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **45** 份 · 中文 **45** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDECODE.md) · [原文目录](../claudecode-articles)
+> 原文归档 **47** 份 · 中文 **47** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_CLAUDECODE.md) · [原文目录](../claudecode-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-21 | 为 AI 自我改进试行「限速」 | [中文](piloting-a-speed-limit.md) · [原文归档](../claudecode-articles/piloting-a-speed-limit.md) · [出处](<https://www.anthropic.com/news/piloting-a-speed-limit>) | 译文 |
+| 2026-12-21 | 更新 Claude 的宪法 | [中文](updating-claudes-constitution.md) · [原文归档](../claudecode-articles/updating-claudes-constitution.md) · [出处](<https://www.anthropic.com/news/updating-claudes-constitution>) | 译文 |
 | 2026-12-18 | 扩展我们在 AI 研究上的保障措施 | [中文](expanding-safeguards-ai-research.md) · [原文归档](../claudecode-articles/expanding-safeguards-ai-research.md) · [出处](<https://www.anthropic.com/news/expanding-safeguards-ai-research>) | 译文 |
 | 2026-12-16 | 与 Arm 共同推进模型硬件标准 | [中文](model-hardware-standard-arm.md) · [原文归档](../claudecode-articles/model-hardware-standard-arm.md) · [出处](<https://www.anthropic.com/news/model-hardware-standard-arm>) | 译文 |
 | 2026-12-15 | 打击在俄罗斯对乌克兰战争欺骗性招聘行动中对 Claude 的使用 | [中文](disrupting-deceptive-recruitment-russia.md) · [原文归档](../claudecode-articles/disrupting-deceptive-recruitment-russia.md) · [出处](<https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia>) | 译文 |

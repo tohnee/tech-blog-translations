@@ -6,21 +6,23 @@ vLLM 官方博客 [vllm.ai/blog](https://vllm.ai/blog) 全部文章的完整中�
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **198** 份 · 中文 **191** 份 · 待译 **7** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
+> 原文归档 **200** 份 · 中文 **200** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_VLLM.md) · [原文目录](../vllm-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | 利用 Amazon Ergo 中的激活稀疏性 | [中文](posts/2026-12-22-ergo-activation-sparsity.md) · [原文归档](../vllm-articles/posts/2026-12-22-ergo-activation-sparsity.md) · [出处](<https://vllm.ai/blog/2026-12-22-ergo-activation-sparsity>) | 译文 |
+| 2026-12-21 | vLLM 上的 Muse Glimmer 1.5：从 DGX Spark 到数据中心 | [中文](posts/2026-12-21-muse-glimmer-1-5.md) · [原文归档](../vllm-articles/posts/2026-12-21-muse-glimmer-1-5.md) · [出处](<https://vllm.ai/blog/2026-12-21-muse-glimmer-1-5>) | 译文 |
 | 2026-12-21 | recipes.vllm-sr.ai 发布：任意模型、任意硬件，为你的智能体提供开箱即用的路由 | [中文](posts/2026-12-21-vllm-sr-recipes.md) · [原文归档](../vllm-articles/posts/2026-12-21-vllm-sr-recipes.md) · [出处](<https://vllm.ai/blog/2026-12-21-vllm-sr-recipes>) | 译文 |
-| 2026-12-18 | Don't Let One NPU Stall Your MoE Cluster: Inside vLLM Ascend's Async EPLB | [原文归档](../vllm-articles/posts/2026-12-18-vllm-ascend-eplb.md) · [出处](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) | 待译 |
-| 2026-12-18 | Toward Zero-Mismatch RL on Any Mix of NVIDIA GPUs | [原文归档](../vllm-articles/posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41>) | 待译 |
-| 2026-12-16 | Scaling Kimi K3.1 Pro on AMD Instinct MI355X with Multi-Node Disaggregated Inference in vLLM | [原文归档](../vllm-articles/posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [出处](<https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x>) | 待译 |
-| 2026-12-16 | vLLM-GR in Production: Serving OneTrans at TikTok | [原文归档](../vllm-articles/posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 待译 |
-| 2026-12-15 | When the Trace Blamed All-Reduce: Checking a Profiler Against Physical Bounds in vLLM | [原文归档](../vllm-articles/posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 待译 |
-| 2026-12-15 | Zero Mismatch Across NVIDIA GPUs and Atlas 950 on DeepSeek-V4.1-Flash | [原文归档](../vllm-articles/posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 待译 |
+| 2026-12-18 | 别让一颗 NPU 拖垮你的 MoE 集群：深入 vLLM Ascend 的异步 EPLB | [中文](posts/2026-12-18-vllm-ascend-eplb.md) · [原文归档](../vllm-articles/posts/2026-12-18-vllm-ascend-eplb.md) · [出处](<https://vllm.ai/blog/2026-12-18-vllm-ascend-eplb>) | 译文 |
+| 2026-12-18 | 迈向任意 NVIDIA GPU 组合上的零失配 RL | [中文](posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [原文归档](../vllm-articles/posts/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-18-zero-mismatch-gb200-h200-deepseek-v41>) | 译文 |
+| 2026-12-16 | 用 vLLM 多节点分离式推理在 AMD Instinct MI355X 上扩展 Kimi K3.1 Pro | [中文](posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [原文归档](../vllm-articles/posts/2026-12-16-kimi-k31-pro-di-mi355x.md) · [出处](<https://vllm.ai/blog/2026-12-16-kimi-k31-pro-di-mi355x>) | 译文 |
+| 2026-12-16 | vLLM-GR 在生产环境：TikTok 的 OneTrans 服务 | [中文](posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [原文归档](../vllm-articles/posts/2026-12-16-vllm-gr-onetrans-production-serving.md) · [出处](<https://vllm.ai/blog/2026-12-16-vllm-gr-onetrans-production-serving>) | 译文 |
+| 2026-12-15 | 当 trace 把矛头指向 all-reduce：用物理上界校验 vLLM 性能分析器 | [中文](posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [原文归档](../vllm-articles/posts/2026-12-15-when-the-trace-blamed-all-reduce.md) · [出处](<https://vllm.ai/blog/2026-12-15-when-the-trace-blamed-all-reduce>) | 译文 |
+| 2026-12-15 | 在 NVIDIA GPU 与 Atlas 950 之间实现 DeepSeek-V4.1-Flash 的零失配 | [中文](posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [原文归档](../vllm-articles/posts/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41.md) · [出处](<https://vllm.ai/blog/2026-12-15-zero-mismatch-gpu-atlas950-deepseek-v41>) | 译文 |
 | 2026-12-14 | 用 vLLM Ascend 在 Atlas 950 SuperPoD 上服务 DeepSeek-V4.1-Flash | [中文](posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [原文归档](../vllm-articles/posts/2026-12-14-atlas-950-superpod-deepseek-v41-flash.md) · [出处](<https://vllm.ai/blog/2026-12-14-atlas-950-superpod-deepseek-v41-flash>) | 译文 |
-| 2026-12-14 | Split, Share, Compress: How vLLM Attention Backends Read the KV Cache on AMD Radeon | [原文归档](../vllm-articles/posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 待译 |
+| 2026-12-14 | 切分、共享、压缩：vLLM 注意力后端如何在 AMD Radeon 上读取 KV 缓存 | [中文](posts/2026-12-14-radeon-attention.md) · [原文归档](../vllm-articles/posts/2026-12-14-radeon-attention.md) · [出处](<https://vllm.ai/blog/2026-12-14-radeon-attention>) | 译文 |
 | 2026-12-12 | Cov-EPLB：面向 vLLM MoE 服务的协方差感知专家负载均衡 | [中文](posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [原文归档](../vllm-articles/posts/2026-12-12-cov-eplb-expert-load-balancing.md) · [出处](<https://vllm.ai/blog/2026-12-12-cov-eplb-expert-load-balancing>) | 译文 |
 | 2026-12-10 | 在 NVIDIA Vera Rubin 上优化 Kimi K3.1 Pro：吞吐最高达 GB300 的 8 倍 | [中文](posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [原文归档](../vllm-articles/posts/2026-12-10-kimi-k31-pro-vera-rubin.md) · [出处](<https://vllm.ai/blog/2026-12-10-kimi-k31-pro-vera-rubin>) | 译文 |
 | 2026-12-09 | vLLM 与 NVIDIA NIM 如何加速开放模型推理 | [中文](posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [原文归档](../vllm-articles/posts/2026-12-09-vllm-nvidia-nim-open-model-inference.md) · [出处](<https://vllm.ai/blog/2026-12-09-vllm-nvidia-nim-open-model-inference>) | 译文 |

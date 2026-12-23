@@ -4,12 +4,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **210** 份 · 中文 **210** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
+> 原文归档 **211** 份 · 中文 **211** 份 · 待译 **0** 份 · [中文目录](../locsic-articles-zh)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | What Huawei launched at GITEX 2026: the most prominent new metrics in network, storage and cloud come from inference and agents | [中文](../locsic-articles-zh/posts/huawei-gitex-2026-agent-infra.md) · [原文归档](posts/huawei-gitex-2026-agent-infra.md) · [出处](<https://locsic.com/thinking/huawei-gitex-2026-agent-infra/>) | 官方中文 |
 | 2026-12-21 | GITEX GLOBAL 2026 overview: Two paths to sovereign AI on one stage in Dubai | [中文](../locsic-articles-zh/posts/gitex-global-2026-sovereign-ai-two-paths.md) · [原文归档](posts/gitex-global-2026-sovereign-ai-two-paths.md) · [出处](<https://locsic.com/thinking/gitex-global-2026-sovereign-ai-two-paths/>) | 官方中文 |
 | 2026-12-20 | Micron's Gross Margin Stalls at 87%, and the Market Worries About 2028 | [中文](../locsic-articles-zh/posts/micron-fy27q1-earnings-memory-cycle.md) · [原文归档](posts/micron-fy27q1-earnings-memory-cycle.md) · [出处](<https://locsic.com/thinking/micron-fy27q1-earnings-memory-cycle/>) | 官方中文 |
 | 2026-12-19 | Anthropic Releases Rattle, a New Programming Language: Machine-Checked Proofs No One Needs to Read | [中文](../locsic-articles-zh/posts/anthropic-rattle-formal-verification.md) · [原文归档](posts/anthropic-rattle-formal-verification.md) · [出处](<https://locsic.com/thinking/anthropic-rattle-formal-verification/>) | 官方中文 |

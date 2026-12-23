@@ -13,7 +13,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **344** 份 · 中文 **344** 份 · 待译 **0** 份 · [中文目录](../sebastianraschka-articles-zh)
+> 原文归档 **345** 份 · 中文 **345** 份 · 待译 **0** 份 · [中文目录](../sebastianraschka-articles-zh)
 
 ## 归档目录
 
@@ -115,6 +115,7 @@
 | — | ML/AI Hello Worlds: From RF to RLVR | [中文](../sebastianraschka-articles-zh/blog/2025/hello-world-ai.md) · [原文归档](blog/2025/hello-world-ai.md) · [出处](<https://sebastianraschka.com/blog/2025/hello-world-ai.html>) | 译文 |
 | — | How to Get the Most from Tech Books | [中文](../sebastianraschka-articles-zh/blog/2025/reading-books.md) · [原文归档](blog/2025/reading-books.md) · [出处](<https://sebastianraschka.com/blog/2025/reading-books.html>) | 译文 |
 | — | 200,000 Subscribers | [中文](../sebastianraschka-articles-zh/blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [原文归档](blog/2026/ahead-of-ai-reached-200000-subscribers.md) · [出处](<https://sebastianraschka.com/blog/2026/ahead-of-ai-reached-200000-subscribers.html>) | 译文 |
+| — | Introducing the Ahead of AI to Go Podcast | [中文](../sebastianraschka-articles-zh/blog/2026/ahead-of-ai-to-go.md) · [原文归档](blog/2026/ahead-of-ai-to-go.md) · [出处](<https://sebastianraschka.com/blog/2026/ahead-of-ai-to-go.html>) | 译文 |
 | — | AI Reasoning Models Course | [中文](../sebastianraschka-articles-zh/blog/2026/ai-reasoning-models-course.md) · [原文归档](blog/2026/ai-reasoning-models-course.md) · [出处](<https://sebastianraschka.com/blog/2026/ai-reasoning-models-course.html>) | 译文 |
 | — | Algorithmic Secrets in LLM Research | [中文](../sebastianraschka-articles-zh/blog/2026/algorithmic-secrets-in-llm-research.md) · [原文归档](blog/2026/algorithmic-secrets-in-llm-research.md) · [出处](<https://sebastianraschka.com/blog/2026/algorithmic-secrets-in-llm-research.html>) | 译文 |
 | — | Amazon Ergo 1.1T Architecture Notes | [中文](../sebastianraschka-articles-zh/blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [原文归档](blog/2026/amazon-ergo-1-1t-architecture-notes.md) · [出处](<https://sebastianraschka.com/blog/2026/amazon-ergo-1-1t-architecture-notes.html>) | 译文 |

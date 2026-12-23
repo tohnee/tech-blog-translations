@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **538** 份 · 中文 **538** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../meta-ai-articles)
+> 原文归档 **539** 份 · 中文 **538** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../meta-ai-articles)
 
 ## 归档目录
 
@@ -27,6 +27,7 @@
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-07-27 | Reimagining Independence: How Meta’s AI Models Are Helping the University of Pittsburgh Transform Assistive Robotics | [原文归档](../meta-ai-articles/posts/assistive-robotics-university-of-pittsburgh-sam-dino.md) · [出处](<https://ai.meta.com/blog/assistive-robotics-university-of-pittsburgh-sam-dino/>) | 待译 |
 | 2026-07-21 | Meta 的 AI 模型如何驱动 Genesis Mission 首批项目 | [中文](posts/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino.md) · [原文归档](../meta-ai-articles/posts/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino.md) · [出处](<https://ai.meta.com/blog/genesis-mission-lawrence-berkeley-national-laboratory-segment-anything-dino>) | 译文 |
 | 2026-06-29 | 从脑波到文字：Brain2Qwerty 开辟无需手术的交流新路径 | [中文](posts/brain2qwerty-brain-ai-human-communication.md) · [原文归档](../meta-ai-articles/posts/brain2qwerty-brain-ai-human-communication.md) · [出处](<https://ai.meta.com/blog/brain2qwerty-brain-ai-human-communication>) | 译文 |
 | 2026-04-08 | 扩展我们构建与测试最先进 AI 的方式 | [中文](posts/scaling-how-we-build-test-advanced-ai.md) · [原文归档](../meta-ai-articles/posts/scaling-how-we-build-test-advanced-ai.md) · [出处](<https://ai.meta.com/blog/scaling-how-we-build-test-advanced-ai>) | 译文 |

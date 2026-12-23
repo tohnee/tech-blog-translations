@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **21** 份 · 中文 **20** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../ling-articles)
+> 原文归档 **22** 份 · 中文 **20** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../ling-articles)
 
 ## 归档目录
 
@@ -37,6 +37,7 @@
 | — | inclusionAI/PolyOCR-Venus | [中文](posts/PolyOCR-Venus.md) · [原文归档](../ling-articles/posts/PolyOCR-Venus.md) · [出处](<https://github.com/inclusionAI/PolyOCR-Venus/blob/main/README.md>) | 译文 |
 | — | PromptCoT 2.0：面向 LLM 推理的提示合成扩展 | [中文](posts/PromptCoT.md) · [原文归档](../ling-articles/posts/PromptCoT.md) · [出处](<https://github.com/inclusionAI/PromptCoT/blob/main/README.md>) | 译文 |
 | — | Ring：InclusionAI 开源的推理 MoE 大语言模型 | [中文](posts/Ring.md) · [原文归档](../ling-articles/posts/Ring.md) · [出处](<https://github.com/inclusionAI/Ring/blob/main/README.md>) | 译文 |
+| — | inclusionAI/SafeRobo — Real-World Data for Training Generalist Robots in Safe Manipulation | [原文归档](../ling-articles/posts/SafeRobo.md) · [出处](<https://github.com/inclusionAI/SafeRobo>) | 待译 |
 | — | inclusionAI/venus-asi — AI Safety Index (ASI) | [原文归档](../ling-articles/posts/venus-asi.md) · [出处](<https://github.com/inclusionAI/venus-asi>) | 待译 |
 
 <!-- END GENERATED INDEX -->

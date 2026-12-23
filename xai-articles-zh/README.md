@@ -4,12 +4,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **106** 份 · 中文 **106** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
+> 原文归档 **107** 份 · 中文 **106** 份 · 待译 **1** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | Bringing order to agents: 6,806 PRs in a month for Android | [原文归档](../xai-articles/posts/how-we-built-grok-android.md) · [出处](<https://grok.com/news/how-we-built-grok-android>) | 待译 |
 | 2026-12-17 | Grok Build 新增 Mac 虚拟机与 Android 模拟器支持 | [中文](posts/grok-build-adds-mac-vms.md) · [原文归档](../xai-articles/posts/grok-build-adds-mac-vms.md) · [出处](<https://grok.com/news/grok-build-adds-mac-vms>) | 译文 |
 | 2026-12-16 | Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等 | [中文](posts/grok-build-enterprise-updates.md) · [原文归档](../xai-articles/posts/grok-build-enterprise-updates.md) · [出处](<https://grok.com/news/grok-build-enterprise-updates>) | 译文 |
 | 2026-12-14 | 围绕超级智能重塑软件开发生命周期（SDLC） | [中文](posts/reinvent-the-sdlc-around-superintelligence.md) · [原文归档](../xai-articles/posts/reinvent-the-sdlc-around-superintelligence.md) · [出处](<https://grok.com/news/reinvent-the-sdlc-around-superintelligence>) | 译文 |
