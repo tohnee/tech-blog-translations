@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8935** 份，其中中文原文 **5129** 份。中文对应文件 **3574** 份，待译 **232** 份。
+收录 **36** 个来源，原文归档 **8935** 份，其中中文原文 **5129** 份。中文对应文件 **3582** 份，待译 **224** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -17,7 +17,7 @@
 | vLLM | blog.vllm.ai | [200](vllm-articles) | [200](vllm-articles-zh) | 0 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
 | SGLang / LMSYS | lmsys.org/blog | [133](sglang-articles) | [133](sglang-articles-zh) | 0 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
 | Claude Code / Anthropic | anthropic.com（工程博客） | [47](claudecode-articles) | [47](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
-| Claude 博客 | claude.com/blog | [335](claude-blog-articles) | [317](claude-blog-articles-zh) | 18 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
+| Claude 博客 | claude.com/blog | [335](claude-blog-articles) | [325](claude-blog-articles-zh) | 10 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [41](openai-dev-articles) | [40](openai-dev-articles-zh) | 1 | [目录](openai-dev-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | Lilian Weng | lilianweng.github.io | [53](lilianweng-articles) | [53](lilianweng-articles-zh) | 0 | [目录](lilianweng-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_LILIANWENG.md) |
 | Sebastian Raschka | sebastianraschka.com | [345](sebastianraschka-articles) | [345](sebastianraschka-articles-zh) | 0 | [目录](sebastianraschka-articles-zh/README.md) |

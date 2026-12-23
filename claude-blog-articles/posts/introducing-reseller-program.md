@@ -82,43 +82,29 @@ Ryo Ooishi, Representative Director, President
 
 Chris Hwang, CRO
 
-![Samsung SDS](https://assets.claude.com/f05462b90f00a42258a324285a3869163677ed9d.png)
-
 > “Becoming a reseller in the Claude Partner Network marks a new phase in our work with Anthropic. By combining Claude with Samsung SDS’s industry expertise, we will help grow AI adoption in Korea.”
 
 Jenna Lee, Executive Vice President and Head of Partner Strategy Team
-
-![LG CNS](https://assets.claude.com/61ca6aa185bfb470e18a6189b462ea0618039fca.png)
 
 > “Joining the Claude Partner Network reseller program strengthens how LG CNS supports our customers in their AI transformation. We will continue to bring Claude to customers across industries and businesses, with a focus on agentic AI and agentic coding.”
 
 Taehoon Kim, Executive Vice President and Head of AI Cloud Business Division
 
-![SK AX](https://assets.claude.com/31f25df7e88f50eab39528b006dc1492f36343e9.svg)
-
 > “Real value from AI comes from matching the right AI to the right business needs. Together with Anthropic, we help customers use Claude effectively and provide end-to-end support for their AI environments.”
 
 Gunil Son, Chief Client Officer
-
-![Classmethod](https://assets.claude.com/1695b67c7129a2b8432a9e28609a0982f5b32d19.png)
 
 > “With over 500 Claude-certified employees, we use Claude every day in our own work. We look forward to helping more Japanese enterprises adopt Claude safely and achieve real results.”
 
 Satoshi Yokota, CEO
 
-![KDDI](https://assets.claude.com/1cd898342d0bd61777ace06092547755b957c060.svg)
-
 > “We will empower customers to scale Claude in-house through AI-driven development and AI agents by combining our multi-cloud AI expertise with proven insights from our own internal adoption of Claude.”
 
 Shugo Takagi, President and Representative Director
 
-![NEC](https://assets.claude.com/85dc9e6afda4a24e1148034c45f86f0e10ad74b4.svg)
-
 > “Together with Anthropic, NEC is helping Japanese enterprises and public sector customers move AI into production with Claude. We combine our systems integration and security expertise with lessons from using Claude company-wide as part of Client Zero, our practice of being our own first customer.”
 
 Toshifumi Yoshizaki, Corporate Senior Executive Vice President and COO (Executive Officer)
-
-1/9
 
 ## What’s next
 

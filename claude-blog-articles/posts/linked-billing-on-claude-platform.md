@@ -146,40 +146,27 @@ Marc Dupuis, Director of Product, Omni
 
 Andy Berman, CEO, Runlayer
 
-![Tessera AI](https://assets.claude.com/6d781cd38e4d23ff513cc6f163a4177e56ef9895.svg)
-
 > “Our customers include some of the largest companies in the world. Linked billing lets them use their own Claude organization in Tessera, with no new keys to manage”
 
 Anirudh Sriram, CTO, Tessera
-
-![Tines](https://assets.claude.com/9a3c4cfd245bebefdf4bbef1944dd9d7fb32cfec.svg)
 
 > “Claude is expanding what’s possible with AI, and Tines helps teams across the business build, deploy, and operationalize that work securely, with the visibility and control IT and Security need. Linked billing gives customers a simpler way to bring Claude and Tines together through their existing Claude Platform organization, without sharing API keys, making it easier to control spend and expand AI adoption across the business.”
 
 Charlie Ardagh, Vice President, Strategic Partnerships, Tines
 
-![Warp](https://assets.claude.com/399915ee2f0b3513a52ff63e61b1da17ed7eb078.svg)
-
 > “Engineering teams should have the flexibility to build their software factories with the models and infrastructure they choose. Linked billing makes that easier and more secure, making it seamless for customers to link their own Claude Platform organizations to Warp without having to manage API keys or complex billing arrangements. We’re excited to bring this experience to Warp.”
 
 Zach Lloyd, Founder and CEO, Warp
-
-![Linear](https://assets.claude.com/02794cae131d86ae8d46e3238f14d1a7ad685181.svg)
 
 > “Manually copying API keys is inherently insecure. With linked billing, admins can now use their committed Claude spend directly with the Linear cloud coding agent in a click.”
 
 Tom Moor, Member of Technical Staff, Linear
 
-![Ramp](https://assets.claude.com/6db782273272dd89f11df7b54089328994fe718e.svg)
-
 > “At Ramp, we want to save customers time and money wherever they work. Linked Billing makes it easier for our customers to use their existing Claude Platform account through Ramp Router, without the hassle of sharing an API key.”
 
 Amanda Carroccio, Director of AI Partnerships, Ramp
-
-![Railway](https://assets.claude.com/2dea27bb68e069958a1993a8ed54b8671ad4fddd.svg)
 
 > “Linked billing with Claude Platform lets developers using Railway Agent focus on getting their applications built and deployed, instead of managing API keys manually. Linking their Claude Platform organization with Railway gives developers a more secure way of accessing their models and spend limits.”
 
 Cody De Arkland, GM, Agent Experience, Railway
 
-1/17
