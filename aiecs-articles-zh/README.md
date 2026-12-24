@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **1** 份 · 待译 **49** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **5** 份 · 待译 **45** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -30,11 +30,11 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | If You Are Going to Verbally Abuse Your Agents, at Least Label the Outcome | [原文归档](../aiecs-articles/posts/online-brian-douglas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Agents Made Code Free. Maintaining It Didn't Get Cheaper. | [原文归档](../aiecs-articles/posts/online-dmitry-maintenance.md) · [出处](<https://www.youtube.com/watch?v=oeknLUsN_GE>) | 待译 |
 | 2026-11-12 | Who reviews the bots? | [原文归档](../aiecs-articles/posts/online-robinhood-review.md) · [出处](<https://www.youtube.com/watch?v=MQiojLnK-E0>) | 待译 |
-| 2026-11-12 | Searching for a better model-serving recipe | [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Give the PR writer an evidence packet, not another context dump | [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Green Pull Requests Can Still Break the Trunk | [原文归档](../aiecs-articles/posts/online-uber-merging.md) · [出处](<https://www.youtube.com/watch?v=hX140a5klW0>) | 待译 |
 | 2026-11-12 | Build the company around the agent, not a pilot project | [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | The code still needs someone who cares | [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Keep the human inside the creative loop | [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | A New Age of Software Engineering | [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
@@ -48,11 +48,11 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | Rethinking Claude Code Best Practices | [原文归档](../aiecs-articles/posts/lydia-hallie.md) · [出处](<https://www.youtube.com/watch?v=vlfCjWuv4es>) | 待译 |
 | 2026-11-11 | cloudflare is a neolab | [原文归档](../aiecs-articles/posts/michelle-chen.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | What will you build when AI is 10× faster? | [原文归档](../aiecs-articles/posts/natalie-serrino.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Specs have bugs too | [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 规格说明也会出 bug | [中文](posts/online-aws-specification-analyzer.md) · [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | The Improvement Loop Is the Product | [原文归档](../aiecs-articles/posts/online-cline-rsi.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Duolingo's Test-Writing Agent Is a Pull-Request Lifecycle, Not a Prompt | [原文归档](../aiecs-articles/posts/online-duolingo-tests.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | The harness has to finish the job | [原文归档](../aiecs-articles/posts/online-harvey-agent-platform.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Read the inference state before the agent acts | [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 在智能体行动之前，先读懂推理状态 | [中文](posts/online-inference-security.md) · [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | From answering the page to sharing the on-call rotation | [原文归档](../aiecs-articles/posts/online-meta-oncall.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Your SKILL.md is 70% of Things the Model Already Knows | [原文归档](../aiecs-articles/posts/online-skills-knowledge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model) | [原文归档](../aiecs-articles/posts/online-subagent-distributed-systems.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
