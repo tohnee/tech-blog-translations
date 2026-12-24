@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **246** 份 · 待译 **66** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **254** 份 · 待译 **58** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -47,7 +47,7 @@
 | 2026-12-02 | OpenAI 与 Salesforce 扩大合作，把 Salesforce 工作流引入 ChatGPT 与 dots | [中文](posts/expanding-our-salesforce-partnership.md) · [原文归档](../openai-articles/posts/expanding-our-salesforce-partnership.md) · [出处](<https://openai.com/index/expanding-our-salesforce-partnership/>) | 译文 |
 | 2026-12-02 | 关于向后量子密码学过渡的联合声明 | [中文](posts/joint-statement-post-quantum-cryptography.md) · [原文归档](../openai-articles/posts/joint-statement-post-quantum-cryptography.md) · [出处](<https://openai.com/index/joint-statement-post-quantum-cryptography/>) | 译文 |
 | 2026-12-02 | The demand for frontier intelligence | [原文归档](../openai-articles/posts/the-demand-for-frontier-intelligence.md) · [出处](<https://openai.com/index/the-demand-for-frontier-intelligence/>) | 待译 |
-| 2026-12-01 | OpenAI and AWS expand partnership at re:Invent | [原文归档](../openai-articles/posts/openai-aws-reinvent-2026.md) · [出处](<https://openai.com/index/openai-aws-reinvent-2026/>) | 待译 |
+| 2026-12-01 | OpenAI 与 AWS 在 re:Invent 大会上扩展合作 | [中文](posts/openai-aws-reinvent-2026.md) · [原文归档](../openai-articles/posts/openai-aws-reinvent-2026.md) · [出处](<https://openai.com/index/openai-aws-reinvent-2026/>) | 译文 |
 | 2026-11-30 | People must remain in control of the future | [原文归档](../openai-articles/posts/people-must-remain-in-control-of-the-future.md) · [出处](<https://openai.com/index/people-must-remain-in-control-of-the-future/>) | 待译 |
 | 2026-11-24 | GPT‑6 模型展现内在蛋白质设计能力 | [中文](posts/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.md) · [原文归档](../openai-articles/posts/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities.md) · [出处](<https://openai.com/index/gpt-6-models-demonstrate-intrinsic-protein-design-capabilities/>) | 译文 |
 | 2026-11-24 | Searching for distant planets with Astra | [原文归档](../openai-articles/posts/searching-for-distant-planets-with-astra.md) · [出处](<https://openai.com/index/searching-for-distant-planets-with-astra/>) | 待译 |
@@ -120,9 +120,9 @@
 | 2026-10-29 | How Ropes & Gray is developing AI for transactional diligence | [原文归档](../openai-articles/posts/ropes-gray-ai-diligence.md) · [出处](<https://openai.com/index/ropes-gray-ai-diligence/>) | 待译 |
 | 2026-10-29 | An updated Model Spec for more capable and beneficial AI | [原文归档](../openai-articles/posts/updated-model-spec.md) · [出处](<https://openai.com/index/updated-model-spec/>) | 待译 |
 | 2026-10-28 | Legora 正在打造法律工作的智能体操作系统 | [中文](posts/legora.md) · [原文归档](../openai-articles/posts/legora.md) · [出处](<https://openai.com/index/legora/>) | 译文 |
-| 2026-10-28 | OpenAI and ServiceNow expand partnership across enterprise workflows | [原文归档](../openai-articles/posts/openai-servicenow-partnership-expansion.md) · [出处](<https://openai.com/index/openai-servicenow-partnership-expansion/>) | 待译 |
+| 2026-10-28 | OpenAI 与 ServiceNow 扩展合作，覆盖企业工作流 | [中文](posts/openai-servicenow-partnership-expansion.md) · [原文归档](../openai-articles/posts/openai-servicenow-partnership-expansion.md) · [出处](<https://openai.com/index/openai-servicenow-partnership-expansion/>) | 译文 |
 | 2026-10-27 | Check Point 如何借助 Daybreak 加速漏洞研究 | [中文](posts/check-point-daybreak.md) · [原文归档](../openai-articles/posts/check-point-daybreak.md) · [出处](<https://openai.com/index/check-point-daybreak/>) | 译文 |
-| 2026-10-27 | OpenAI expands partnership with Oracle to bring its apps to ChatGPT | [原文归档](../openai-articles/posts/oracle-apps-in-chatgpt.md) · [出处](<https://openai.com/index/oracle-apps-in-chatgpt/>) | 待译 |
+| 2026-10-27 | OpenAI 扩展与 Oracle 的合作，将其应用引入 ChatGPT | [中文](posts/oracle-apps-in-chatgpt.md) · [原文归档](../openai-articles/posts/oracle-apps-in-chatgpt.md) · [出处](<https://openai.com/index/oracle-apps-in-chatgpt/>) | 译文 |
 | 2026-10-27 | Retell 借助 OpenAI 模型支撑每月 1 亿次通话 | [中文](posts/retell-ai.md) · [原文归档](../openai-articles/posts/retell-ai.md) · [出处](<https://openai.com/index/retell-ai/>) | 译文 |
 | 2026-10-26 | 与学术社区合作，共建科学理解 | [中文](posts/building-scientific-understanding-with-academic-communities.md) · [原文归档](../openai-articles/posts/building-scientific-understanding-with-academic-communities.md) · [出处](<https://openai.com/index/building-scientific-understanding-with-academic-communities/>) | 译文 |
 | 2026-10-26 | ChatGPT 中不断扩展的工作世界 | [中文](posts/chatgpt-expanding-world-of-work.md) · [原文归档](../openai-articles/posts/chatgpt-expanding-world-of-work.md) · [出处](<https://openai.com/index/chatgpt-expanding-world-of-work/>) | 译文 |
@@ -130,10 +130,10 @@
 | 2026-10-26 | GPT‑6.1 Sol 助力 CodeRabbit 在复杂代码库中强化安全 | [中文](posts/gpt-6-1-sol-coderabbit-code-security.md) · [原文归档](../openai-articles/posts/gpt-6-1-sol-coderabbit-code-security.md) · [出处](<https://openai.com/index/gpt-6-1-sol-coderabbit-code-security/>) | 译文 |
 | 2026-10-26 | Greptile 借助 GPT‑6 Astra 把缺陷检测带向代码评审之外 | [中文](posts/greptile-code-review-codex-astra.md) · [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 译文 |
 | 2026-10-26 | GPT-6.1 Terra | [中文](posts/introducing-gpt-6-1-terra.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-1-terra.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-terra/>) | 译文 |
-| 2026-10-26 | How Ultrafast cut incident investigation from hours to minutes at OpenAI | [原文归档](../openai-articles/posts/openai-cut-incident-investigation.md) · [出处](<https://openai.com/index/openai-cut-incident-investigation/>) | 待译 |
+| 2026-10-26 | Ultrafast 如何将 OpenAI 的事件调查从数小时缩短至数分钟 | [中文](posts/openai-cut-incident-investigation.md) · [原文归档](../openai-articles/posts/openai-cut-incident-investigation.md) · [出处](<https://openai.com/index/openai-cut-incident-investigation/>) | 译文 |
 | 2026-10-23 | Anima 借助 GPT‑6 和 GPT‑Live 将诊所电话等待时间缩短 75% | [中文](posts/anima.md) · [原文归档](../openai-articles/posts/anima.md) · [出处](<https://openai.com/index/anima/>) | 译文 |
 | 2026-10-23 | 管理前沿 AI 风险：从训练到部署 | [中文](posts/managing-frontier-ai-risk.md) · [原文归档](../openai-articles/posts/managing-frontier-ai-risk.md) · [出处](<https://openai.com/index/managing-frontier-ai-risk/>) | 译文 |
-| 2026-10-23 | OpenAI and Poland’s NASK partner to advance AI safety and security | [原文归档](../openai-articles/posts/openai-nask-ai-safety-security-partnership.md) · [出处](<https://openai.com/index/openai-nask-ai-safety-security-partnership/>) | 待译 |
+| 2026-10-23 | OpenAI 与波兰 NASK 达成合作，推进 AI 安全与安保 | [中文](posts/openai-nask-ai-safety-security-partnership.md) · [原文归档](../openai-articles/posts/openai-nask-ai-safety-security-partnership.md) · [出处](<https://openai.com/index/openai-nask-ai-safety-security-partnership/>) | 译文 |
 | 2026-10-23 | Rapidly scaling online storage to serve over 1 billion ChatGPT users (Part II) | [原文归档](../openai-articles/posts/scaling-storage-one-billion-users-part-two.md) · [出处](<https://openai.com/index/scaling-storage-one-billion-users-part-two/>) | 待译 |
 | 2026-10-23 | Securing our frontier model training environment | [原文归档](../openai-articles/posts/securing-our-frontier-model-training-environment.md) · [出处](<https://openai.com/index/securing-our-frontier-model-training-environment/>) | 待译 |
 | 2026-10-22 | 用 Decisions API 构建响应更快的应用 | [中文](posts/decisions-api.md) · [原文归档](../openai-articles/posts/decisions-api.md) · [出处](<https://openai.com/index/decisions-api/>) | 译文 |
@@ -146,7 +146,7 @@
 | 2026-10-21 | Cloudflare 借助 OpenAI 把漏洞发现与防御连接起来 | [中文](posts/cloudflare-cyber.md) · [原文归档](../openai-articles/posts/cloudflare-cyber.md) · [出处](<https://openai.com/index/cloudflare-cyber/>) | 译文 |
 | 2026-10-21 | Patch the Planet：智能体发现关键漏洞时的全球响应协调 | [中文](posts/coordinated-disclosure-of-critical-vulnerabilities.md) · [原文归档](../openai-articles/posts/coordinated-disclosure-of-critical-vulnerabilities.md) · [出处](<https://openai.com/index/coordinated-disclosure-of-critical-vulnerabilities/>) | 译文 |
 | 2026-10-21 | 前沿 AI 的民主治理（第二部分）：赋能网络防御者 | [中文](posts/empowering-cyber-defenders.md) · [原文归档](../openai-articles/posts/empowering-cyber-defenders.md) · [出处](<https://openai.com/index/empowering-cyber-defenders/>) | 译文 |
-| 2026-10-21 | OpenAI models are coming to Google Cloud | [原文归档](../openai-articles/posts/openai-models-google-cloud.md) · [出处](<https://openai.com/index/openai-models-google-cloud/>) | 待译 |
+| 2026-10-21 | OpenAI 模型即将登陆 Google Cloud | [中文](posts/openai-models-google-cloud.md) · [原文归档](../openai-articles/posts/openai-models-google-cloud.md) · [出处](<https://openai.com/index/openai-models-google-cloud/>) | 译文 |
 | 2026-10-21 | Using thousands of AI agents to uncover new leads in biological data | [原文归档](../openai-articles/posts/scaling-ai-research-for-complex-biological-data.md) · [出处](<https://openai.com/index/scaling-ai-research-for-complex-biological-data/>) | 待译 |
 | 2026-10-20 | Franchisee reconciles cash in 94% less time with ChatGPT Work | [原文归档](../openai-articles/posts/ted-taylor-restaurant.md) · [出处](<https://openai.com/index/ted-taylor-restaurant/>) | 待译 |
 | 2026-10-20 | Terminal X matches senior investor judgment 88.6% with GPT‑6.1 | [原文归档](../openai-articles/posts/terminal-x.md) · [出处](<https://openai.com/index/terminal-x/>) | 待译 |
@@ -172,7 +172,7 @@
 | 2026-10-09 | Sophos cuts threat investigation time by 96% with OpenAI Daybreak | [原文归档](../openai-articles/posts/sophos.md) · [出处](<https://openai.com/index/sophos/>) | 待译 |
 | 2026-10-08 | Asana 用 GPT‑6 在浏览器测试中将模型成本降低 76 倍 | [中文](posts/asana-browser-agent.md) · [原文归档](../openai-articles/posts/asana-browser-agent.md) · [出处](<https://openai.com/index/asana-browser-agent/>) | 译文 |
 | 2026-10-08 | LegalOn 在保持开发速度的同时将 Codex 成本减半 | [中文](posts/legalon-halves-codex-costs.md) · [原文归档](../openai-articles/posts/legalon-halves-codex-costs.md) · [出处](<https://openai.com/index/legalon-halves-codex-costs/>) | 译文 |
-| 2026-10-08 | How Oracle turns days of work into minutes with ChatGPT and Codex | [原文归档](../openai-articles/posts/oracle.md) · [出处](<https://openai.com/index/oracle/>) | 待译 |
+| 2026-10-08 | Oracle 如何用 ChatGPT 和 Codex 把数天的工作缩短为数分钟 | [中文](posts/oracle.md) · [原文归档](../openai-articles/posts/oracle.md) · [出处](<https://openai.com/index/oracle/>) | 译文 |
 | 2026-10-08 | Pollo AI turns creative ideas into campaigns with OpenAI | [原文归档](../openai-articles/posts/pollo-ai.md) · [出处](<https://openai.com/index/pollo-ai/>) | 待译 |
 | 2026-10-07 | 面向所有人的 GPT‑6 与智能界面（Intelligent UI） | [中文](posts/gpt-6-for-everyone.md) · [原文归档](../openai-articles/posts/gpt-6-for-everyone.md) · [出处](<https://openai.com/index/gpt-6-for-everyone/>) | 译文 |
 | 2026-10-07 | Radisson Hotel Group brings hotel discovery into ChatGPT | [原文归档](../openai-articles/posts/radisson.md) · [出处](<https://openai.com/index/radisson/>) | 待译 |
@@ -205,7 +205,7 @@
 | 2026-09-23 | Harvey 借助 GPT‑6 Astra 把法律上下文转化为更出色的草案 | [中文](posts/harvey-from-context-to-confidence-with-astra.md) · [原文归档](../openai-articles/posts/harvey-from-context-to-confidence-with-astra.md) · [出处](<https://openai.com/index/harvey-from-context-to-confidence-with-astra/>) | 译文 |
 | 2026-09-23 | MentalHealthBench 发布 | [中文](posts/introducing-mentalhealthbench.md) · [原文归档](../openai-articles/posts/introducing-mentalhealthbench.md) · [出处](<https://openai.com/index/introducing-mentalhealthbench/>) | 译文 |
 | 2026-09-23 | invideo 如何借助 GPT-6 Astra 将调色效率提升 3 倍 | [中文](posts/invideo-builds-with-gpt-6-astra.md) · [原文归档](../openai-articles/posts/invideo-builds-with-gpt-6-astra.md) · [出处](<https://openai.com/index/invideo-builds-with-gpt-6-astra/>) | 译文 |
-| 2026-09-23 | OpenAI extends cyber access to Ukraine for civilian defense | [原文归档](../openai-articles/posts/openai-extends-cyber-access-to-ukraine-for-civilian-defense.md) · [出处](<https://openai.com/index/openai-extends-cyber-access-to-ukraine-for-civilian-defense/>) | 待译 |
+| 2026-09-23 | OpenAI 向乌克兰扩展网络安全模型访问权限以支持民防 | [中文](posts/openai-extends-cyber-access-to-ukraine-for-civilian-defense.md) · [原文归档](../openai-articles/posts/openai-extends-cyber-access-to-ukraine-for-civilian-defense.md) · [出处](<https://openai.com/index/openai-extends-cyber-access-to-ukraine-for-civilian-defense/>) | 译文 |
 | 2026-09-23 | Ringg’s AI agents resolve up to 65% of customer calls with OpenAI | [原文归档](../openai-articles/posts/ringg.md) · [出处](<https://openai.com/index/ringg/>) | 待译 |
 | 2026-09-23 | Sam Altman’s remarks at the United Nations Security Council | [原文归档](../openai-articles/posts/sam-altman-un-security-council-remarks.md) · [出处](<https://openai.com/index/sam-altman-un-security-council-remarks/>) | 待译 |
 | 2026-09-23 | Two years of OpenAI Academy | [原文归档](../openai-articles/posts/two-years-of-openai-academy.md) · [出处](<https://openai.com/index/two-years-of-openai-academy/>) | 待译 |
