@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **230** 份 · 待译 **82** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **238** 份 · 待译 **74** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -58,7 +58,7 @@
 | 2026-11-19 | OpenAI 性能工厂（Performance Factory）如何让 ChatGPT 保持快速 | [中文](posts/how-openai-performance-factory-keeps-chatgpt-fast.md) · [原文归档](../openai-articles/posts/how-openai-performance-factory-keeps-chatgpt-fast.md) · [出处](<https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/>) | 译文 |
 | 2026-11-18 | 用 OpenAI 模型推进芯片设计 | [中文](posts/advancing-chip-design-with-our-models.md) · [原文归档](../openai-articles/posts/advancing-chip-design-with-our-models.md) · [出处](<https://openai.com/index/advancing-chip-design-with-our-models/>) | 译文 |
 | 2026-11-18 | 深入 Codex 沙箱内部 | [中文](posts/inside-the-codex-sandbox.md) · [原文归档](../openai-articles/posts/inside-the-codex-sandbox.md) · [出处](<https://openai.com/index/inside-the-codex-sandbox/>) | 译文 |
-| 2026-11-18 | Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT | [原文归档](../openai-articles/posts/le-groupe-figaro-and-openai-announce-partnership.md) · [出处](<https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership/>) | 待译 |
+| 2026-11-18 | Le Groupe Figaro 与 OpenAI 达成合作，将 Le Figaro 新闻报道引入 ChatGPT | [中文](posts/le-groupe-figaro-and-openai-announce-partnership.md) · [原文归档](../openai-articles/posts/le-groupe-figaro-and-openai-announce-partnership.md) · [出处](<https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership/>) | 译文 |
 | 2026-11-18 | Research acceleration: The jagged frontier | [原文归档](../openai-articles/posts/research-acceleration-jagged-frontier.md) · [出处](<https://openai.com/index/research-acceleration-jagged-frontier/>) | 待译 |
 | 2026-11-18 | The silent consensus | [原文归档](../openai-articles/posts/the-silent-consensus.md) · [出处](<https://openai.com/index/the-silent-consensus/>) | 待译 |
 | 2026-11-17 | Astra for Law 领跑法律智能 | [中文](posts/astra-law-6-2.md) · [原文归档](../openai-articles/posts/astra-law-6-2.md) · [出处](<https://openai.com/index/astra-law-6-2/>) | 译文 |
@@ -106,7 +106,7 @@
 | 2026-11-03 | Cisco 如何借助 OpenAI 以机器速度开展防御 | [中文](posts/cisco-cyber.md) · [原文归档](../openai-articles/posts/cisco-cyber.md) · [出处](<https://openai.com/index/cisco-cyber/>) | 译文 |
 | 2026-11-03 | Heimstaden 正在用 AI 改写住宅物业管理 | [中文](posts/heimstaden.md) · [原文归档](../openai-articles/posts/heimstaden.md) · [出处](<https://openai.com/index/heimstaden/>) | 译文 |
 | 2026-11-02 | 推出 Grid Protectors 计划 | [中文](posts/grid-protectors-program.md) · [原文归档](../openai-articles/posts/grid-protectors-program.md) · [出处](<https://openai.com/index/grid-protectors-program/>) | 译文 |
-| 2026-11-02 | LifeVal | [原文归档](../openai-articles/posts/lifeval.md) · [出处](<https://openai.com/index/lifeval/>) | 待译 |
+| 2026-11-02 | LifeVal | [中文](posts/lifeval.md) · [原文归档](../openai-articles/posts/lifeval.md) · [出处](<https://openai.com/index/lifeval/>) | 译文 |
 | 2026-11-02 | Preparing our next security sprint to harden OpenAI | [原文归档](../openai-articles/posts/preparing-our-next-security-sprint-to-harden-openai.md) · [出处](<https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai/>) | 待译 |
 | 2026-11-02 | Qodo builds context into AI code review with Codex | [原文归档](../openai-articles/posts/qodo-codex-plugin.md) · [出处](<https://openai.com/index/qodo-codex-plugin/>) | 待译 |
 | 2026-11-02 | Rewarding defenders with bigger bug bounties | [原文归档](../openai-articles/posts/rewarding-defenders-with-bigger-bug-bounties.md) · [出处](<https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/>) | 待译 |
@@ -119,7 +119,7 @@
 | 2026-10-29 | 我们如何检测前沿模型失准 | [中文](posts/how-we-detect-frontier-model-misalignment.md) · [原文归档](../openai-articles/posts/how-we-detect-frontier-model-misalignment.md) · [出处](<https://openai.com/index/how-we-detect-frontier-model-misalignment/>) | 译文 |
 | 2026-10-29 | How Ropes & Gray is developing AI for transactional diligence | [原文归档](../openai-articles/posts/ropes-gray-ai-diligence.md) · [出处](<https://openai.com/index/ropes-gray-ai-diligence/>) | 待译 |
 | 2026-10-29 | An updated Model Spec for more capable and beneficial AI | [原文归档](../openai-articles/posts/updated-model-spec.md) · [出处](<https://openai.com/index/updated-model-spec/>) | 待译 |
-| 2026-10-28 | Legora is building the agentic operating system for legal work | [原文归档](../openai-articles/posts/legora.md) · [出处](<https://openai.com/index/legora/>) | 待译 |
+| 2026-10-28 | Legora 正在打造法律工作的智能体操作系统 | [中文](posts/legora.md) · [原文归档](../openai-articles/posts/legora.md) · [出处](<https://openai.com/index/legora/>) | 译文 |
 | 2026-10-28 | OpenAI and ServiceNow expand partnership across enterprise workflows | [原文归档](../openai-articles/posts/openai-servicenow-partnership-expansion.md) · [出处](<https://openai.com/index/openai-servicenow-partnership-expansion/>) | 待译 |
 | 2026-10-27 | Check Point 如何借助 Daybreak 加速漏洞研究 | [中文](posts/check-point-daybreak.md) · [原文归档](../openai-articles/posts/check-point-daybreak.md) · [出处](<https://openai.com/index/check-point-daybreak/>) | 译文 |
 | 2026-10-27 | OpenAI expands partnership with Oracle to bring its apps to ChatGPT | [原文归档](../openai-articles/posts/oracle-apps-in-chatgpt.md) · [出处](<https://openai.com/index/oracle-apps-in-chatgpt/>) | 待译 |
@@ -150,7 +150,7 @@
 | 2026-10-21 | Using thousands of AI agents to uncover new leads in biological data | [原文归档](../openai-articles/posts/scaling-ai-research-for-complex-biological-data.md) · [出处](<https://openai.com/index/scaling-ai-research-for-complex-biological-data/>) | 待译 |
 | 2026-10-20 | Franchisee reconciles cash in 94% less time with ChatGPT Work | [原文归档](../openai-articles/posts/ted-taylor-restaurant.md) · [出处](<https://openai.com/index/ted-taylor-restaurant/>) | 待译 |
 | 2026-10-20 | Terminal X matches senior investor judgment 88.6% with GPT‑6.1 | [原文归档](../openai-articles/posts/terminal-x.md) · [出处](<https://openai.com/index/terminal-x/>) | 待译 |
-| 2026-10-19 | \[ COBOL \] \[ OCaml\] \[ Fortran\] \[ Visual Basic \] Advancing coding in low‑resource programming languages | [原文归档](../openai-articles/posts/low-resource-programming-languages.md) · [出处](<https://openai.com/index/low-resource-programming-languages/>) | 待译 |
+| 2026-10-19 | \[ COBOL \] \[ OCaml \] \[ Fortran \] \[ Visual Basic \] 推进低资源编程语言上的代码开发 | [中文](posts/low-resource-programming-languages.md) · [原文归档](../openai-articles/posts/low-resource-programming-languages.md) · [出处](<https://openai.com/index/low-resource-programming-languages/>) | 译文 |
 | 2026-10-16 | Benefit Street Partners 借助 Codex 更快回答问题 | [中文](posts/benefit-street-partners.md) · [原文归档](../openai-articles/posts/benefit-street-partners.md) · [出处](<https://openai.com/index/benefit-street-partners/>) | 译文 |
 | 2026-10-16 | Grupo Boticário 如何用 AI 加深人与人的连接 | [中文](posts/grupo-boticario.md) · [原文归档](../openai-articles/posts/grupo-boticario.md) · [出处](<https://openai.com/index/grupo-boticario/>) | 译文 |
 | 2026-10-16 | Itaú 如何为其全部客户构建生成式 AI | [中文](posts/itau-generative-ai.md) · [原文归档](../openai-articles/posts/itau-generative-ai.md) · [出处](<https://openai.com/index/itau-generative-ai/>) | 译文 |
@@ -171,7 +171,7 @@
 | 2026-10-09 | 「Tech and Tariffs」行动：针对科技政策辩论的影响力活动 | [中文](posts/disrupting-malicious-uses-of-ai-tech-and-tariffs.md) · [原文归档](../openai-articles/posts/disrupting-malicious-uses-of-ai-tech-and-tariffs.md) · [出处](<https://openai.com/index/disrupting-malicious-uses-of-ai-tech-and-tariffs/>) | 译文 |
 | 2026-10-09 | Sophos cuts threat investigation time by 96% with OpenAI Daybreak | [原文归档](../openai-articles/posts/sophos.md) · [出处](<https://openai.com/index/sophos/>) | 待译 |
 | 2026-10-08 | Asana 用 GPT‑6 在浏览器测试中将模型成本降低 76 倍 | [中文](posts/asana-browser-agent.md) · [原文归档](../openai-articles/posts/asana-browser-agent.md) · [出处](<https://openai.com/index/asana-browser-agent/>) | 译文 |
-| 2026-10-08 | LegalOn halves Codex costs while maintaining development speed | [原文归档](../openai-articles/posts/legalon-halves-codex-costs.md) · [出处](<https://openai.com/index/legalon-halves-codex-costs/>) | 待译 |
+| 2026-10-08 | LegalOn 在保持开发速度的同时将 Codex 成本减半 | [中文](posts/legalon-halves-codex-costs.md) · [原文归档](../openai-articles/posts/legalon-halves-codex-costs.md) · [出处](<https://openai.com/index/legalon-halves-codex-costs/>) | 译文 |
 | 2026-10-08 | How Oracle turns days of work into minutes with ChatGPT and Codex | [原文归档](../openai-articles/posts/oracle.md) · [出处](<https://openai.com/index/oracle/>) | 待译 |
 | 2026-10-08 | Pollo AI turns creative ideas into campaigns with OpenAI | [原文归档](../openai-articles/posts/pollo-ai.md) · [出处](<https://openai.com/index/pollo-ai/>) | 待译 |
 | 2026-10-07 | 面向所有人的 GPT‑6 与智能界面（Intelligent UI） | [中文](posts/gpt-6-for-everyone.md) · [原文归档](../openai-articles/posts/gpt-6-for-everyone.md) · [出处](<https://openai.com/index/gpt-6-for-everyone/>) | 译文 |
@@ -194,9 +194,9 @@
 | 2026-09-29 | 推出 dot | [中文](posts/introducing-dots.md) · [原文归档](../openai-articles/posts/introducing-dots.md) · [出处](<https://openai.com/index/introducing-dots/>) | 译文 |
 | 2026-09-28 | Basis 借助 GPT‑6 Astra 以快一倍的速度完成税务工作簿 | [中文](posts/basis-tax-workbook-with-astra.md) · [原文归档](../openai-articles/posts/basis-tax-workbook-with-astra.md) · [出处](<https://openai.com/index/basis-tax-workbook-with-astra/>) | 译文 |
 | 2026-09-28 | 我们将如何为澳大利亚做得更好 | [中文](posts/how-we-will-do-better-for-australia.md) · [原文归档](../openai-articles/posts/how-we-will-do-better-for-australia.md) · [出处](<https://openai.com/index/how-we-will-do-better-for-australia/>) | 译文 |
-| 2026-09-28 | The Lenfest Institute grows landmark program with expanded OpenAI support | [原文归档](../openai-articles/posts/lenfest-ai-collaborative-expansion.md) · [出处](<https://openai.com/index/lenfest-ai-collaborative-expansion/>) | 待译 |
+| 2026-09-28 | Lenfest 研究所在 OpenAI 扩大支持下推进里程碑式项目 | [中文](posts/lenfest-ai-collaborative-expansion.md) · [原文归档](../openai-articles/posts/lenfest-ai-collaborative-expansion.md) · [出处](<https://openai.com/index/lenfest-ai-collaborative-expansion/>) | 译文 |
 | 2026-09-28 | Towards safety cases for frontier AI training | [原文归档](../openai-articles/posts/towards-safety-cases-for-frontier-ai-training.md) · [出处](<https://openai.com/index/towards-safety-cases-for-frontier-ai-training/>) | 待译 |
-| 2026-09-25 | Lowe’s answers millions of home improvement questions with OpenAI | [原文归档](../openai-articles/posts/lowes.md) · [出处](<https://openai.com/index/lowes/>) | 待译 |
+| 2026-09-25 | Lowe's 借助 OpenAI 回答数百万个家装问题 | [中文](posts/lowes.md) · [原文归档](../openai-articles/posts/lowes.md) · [出处](<https://openai.com/index/lowes/>) | 译文 |
 | 2026-09-25 | Proaction boosts sales 60% and saves 75+ hours with Codex | [原文归档](../openai-articles/posts/proaction.md) · [出处](<https://openai.com/index/proaction/>) | 待译 |
 | 2026-09-25 | Wayfair boosts catalog accuracy and support speed with OpenAI | [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 待译 |
 | 2026-09-23 | Airbnb 扩大对 GPT‑6 Astra 及 OpenAI 前沿模型的使用 | [中文](posts/airbnb-gpt-6-astra.md) · [原文归档](../openai-articles/posts/airbnb-gpt-6-astra.md) · [出处](<https://openai.com/index/airbnb-gpt-6-astra/>) | 译文 |
@@ -252,7 +252,7 @@
 | 2026-09-03 | Daybreak for Frontline Defenders：投入 10 亿美元保护民生服务 | [中文](posts/daybreak-for-frontline-defenders.md) · [原文归档](../openai-articles/posts/daybreak-for-frontline-defenders.md) · [出处](<https://openai.com/index/daybreak-for-frontline-defenders/>) | 译文 |
 | 2026-09-03 | Fyxer 如何打造出让人信赖的 AI 高管助理 | [中文](posts/fyxer.md) · [原文归档](../openai-articles/posts/fyxer.md) · [出处](<https://openai.com/index/fyxer/>) | 译文 |
 | 2026-09-03 | GPT-6 Astra：新一代智能 | [中文](posts/gpt-6-astra.md) · [原文归档](../openai-articles/posts/gpt-6-astra.md) · [出处](<https://openai.com/index/gpt-6-astra/>) | 译文 |
-| 2026-09-03 | Legora reviewed 41 documents in minutes with GPT‑6 Astra | [原文归档](../openai-articles/posts/legora-financial-statement-review-with-astra.md) · [出处](<https://openai.com/index/legora-financial-statement-review-with-astra/>) | 待译 |
+| 2026-09-03 | Legora 借助 GPT-6 Astra 在数分钟内审阅 41 份文档 | [中文](posts/legora-financial-statement-review-with-astra.md) · [原文归档](../openai-articles/posts/legora-financial-statement-review-with-astra.md) · [出处](<https://openai.com/index/legora-financial-statement-review-with-astra/>) | 译文 |
 | 2026-09-03 | Playco cut manual fixes 50% prototyping games with GPT‑6 Astra | [原文归档](../openai-articles/posts/playco-game-prototyping-with-astra.md) · [出处](<https://openai.com/index/playco-game-prototyping-with-astra/>) | 待译 |
 | 2026-09-03 | Safety overview: GPT‑6 Astra | [原文归档](../openai-articles/posts/safety-overview-gpt-6-astra.md) · [出处](<https://openai.com/index/safety-overview-gpt-6-astra/>) | 待译 |
 | 2026-09-02 | ATV Big Air Tour 借助 ChatGPT 把 3 天的工作变成 3 小时 | [中文](posts/atv-big-air-tour.md) · [原文归档](../openai-articles/posts/atv-big-air-tour.md) · [出处](<https://openai.com/index/atv-big-air-tour/>) | 译文 |
