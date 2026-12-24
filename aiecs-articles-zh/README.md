@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **9** 份 · 待译 **41** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **13** 份 · 待译 **37** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -40,9 +40,9 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-11 | Building a Safe Software Factory | [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | The Rise of the Agent Workforce: Rethinking Agent Infrastructure | [原文归档](../aiecs-articles/posts/ankit-mathur.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Your Judge Is Hallucinating Too | [原文归档](../aiecs-articles/posts/brian-kennedy.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 你的裁判也在产生幻觉 | [中文](posts/brian-kennedy.md) · [原文归档](../aiecs-articles/posts/brian-kennedy.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Beyond Generation: Fast, Structured AI Decisions with Jev at Glean | [原文归档](../aiecs-articles/posts/chinmay-goyal.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Beyond Better Assistants: Software That Can Make a Decision | [原文归档](../aiecs-articles/posts/diogo-almeida.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 超越更好的助手：能自己做决策的软件 | [中文](posts/diogo-almeida.md) · [原文归档](../aiecs-articles/posts/diogo-almeida.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | What it takes to set intelligence free | [原文归档](../aiecs-articles/posts/fabian-hedin.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Earning Autonomy: From Missions to Workstreams | [原文归档](../aiecs-articles/posts/luke-alvoeiro.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Rethinking Claude Code Best Practices | [原文归档](../aiecs-articles/posts/lydia-hallie.md) · [出处](<https://www.youtube.com/watch?v=vlfCjWuv4es>) | 待译 |
@@ -51,13 +51,13 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | 规格说明也会出 bug | [中文](posts/online-aws-specification-analyzer.md) · [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 改进回路本身就是产品 | [中文](posts/online-cline-rsi.md) · [原文归档](../aiecs-articles/posts/online-cline-rsi.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Duolingo's Test-Writing Agent Is a Pull-Request Lifecycle, Not a Prompt | [原文归档](../aiecs-articles/posts/online-duolingo-tests.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | The harness has to finish the job | [原文归档](../aiecs-articles/posts/online-harvey-agent-platform.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 智能体框架必须把活干完 | [中文](posts/online-harvey-agent-platform.md) · [原文归档](../aiecs-articles/posts/online-harvey-agent-platform.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 在智能体行动之前，先读懂推理状态 | [中文](posts/online-inference-security.md) · [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | From answering the page to sharing the on-call rotation | [原文归档](../aiecs-articles/posts/online-meta-oncall.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Your SKILL.md is 70% of Things the Model Already Knows | [原文归档](../aiecs-articles/posts/online-skills-knowledge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model) | [原文归档](../aiecs-articles/posts/online-subagent-distributed-systems.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | An Agent's Change Is Not Safe Until Its Recovery Has Been Tested | [原文归档](../aiecs-articles/posts/online-undo-button.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | A Skill's Instructions Are Not Its Behavior | [原文归档](../aiecs-articles/posts/online-zenity-skills.md) · [出处](<https://www.youtube.com/watch?v=_7P580m4kPY>) | 待译 |
+| 2026-11-11 | 技能的说明不等于技能的行为 | [中文](posts/online-zenity-skills.md) · [原文归档](../aiecs-articles/posts/online-zenity-skills.md) · [出处](<https://www.youtube.com/watch?v=_7P580m4kPY>) | 转写译文 |
 | 2026-11-11 | I deleted 90% of my harness (And It Got Better) | [原文归档](../aiecs-articles/posts/philipp-schmid.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Autocomplete for Actions: System One from the UI to the DB | [原文归档](../aiecs-articles/posts/scott-roberts.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 2026 in LLMs | [原文归档](../aiecs-articles/posts/simon-willison.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |

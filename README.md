@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8990** 份，其中中文原文 **5129** 份。中文对应文件 **3816** 份，待译 **45** 份。
+收录 **36** 个来源，原文归档 **8990** 份，其中中文原文 **5129** 份。中文对应文件 **3820** 份，待译 **41** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -42,7 +42,7 @@
 | Aligning AI Teams（多智能体对齐论文） | arxiv.org | [3](aiteams-articles) | [3](aiteams-articles-zh) | 0 | [目录](aiteams-articles/README.md) |
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [16](haoailab-articles) | [15](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
-| AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [50](aiecs-articles) | [9](aiecs-articles-zh) | 41 | [目录](aiecs-articles-zh/README.md) |
+| AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [50](aiecs-articles) | [13](aiecs-articles-zh) | 37 | [目录](aiecs-articles-zh/README.md) |
 | Locsic 观点（AI infra 双语博客） | locsic.com | [211](locsic-articles) | [211](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
 | Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [22](cs329z-articles) | [22](cs329z-articles-zh) | 0 | [目录](cs329z-articles-zh/README.md) |
 | 智能体研究与评测资料 | anthropic.com / bair.berkeley.edu / metr.org / HAL / HarnessAudit | [6](agent-research-articles) | [6](agent-research-articles-zh) | 0 | [目录](agent-research-articles-zh/README.md) |
