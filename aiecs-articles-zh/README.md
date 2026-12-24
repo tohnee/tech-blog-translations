@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **49** 份 · 待译 **1** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **50** 份 · 待译 **0** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -32,7 +32,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | 谁来评审机器人？ | [中文](posts/online-robinhood-review.md) · [原文归档](../aiecs-articles/posts/online-robinhood-review.md) · [出处](<https://www.youtube.com/watch?v=MQiojLnK-E0>) | 转写译文 |
 | 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 给 PR 写手一份证据包，而不是又倒一堆上下文 | [中文](posts/online-stephen-cassandra.md) · [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Green Pull Requests Can Still Break the Trunk | [原文归档](../aiecs-articles/posts/online-uber-merging.md) · [出处](<https://www.youtube.com/watch?v=hX140a5klW0>) | 待译 |
+| 2026-11-12 | 全绿的 PR 也会弄坏主干 | [中文](posts/online-uber-merging.md) · [原文归档](../aiecs-articles/posts/online-uber-merging.md) · [出处](<https://www.youtube.com/watch?v=hX140a5klW0>) | 转写译文 |
 | 2026-11-12 | 围绕智能体建立公司，而不是搞个试点项目 | [中文](posts/quinn-slack.md) · [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 把人留在创造回路之内 | [中文](posts/thariq-shihipar.md) · [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
