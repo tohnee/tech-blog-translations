@@ -18,7 +18,7 @@ Key strengths of GPT‑Live‑1 in the API:
 - **Long-session reliability:** Improves context retention and conversational quality across extended interactions.
 - **Telephony support:** Enables deployment of full-duplex voice agents for phone calls, from restaurant reservations to customer support.
 
-# Try GPT-Live-1
+## Try GPT-Live-1
 
 - **Talk over it—naturally.** Ask for help, then interrupt mid-response to change the question or add detail.
 - **Take it with you.** Try a conversation while walking outside or with everyday background noise, and see how it stays with you.

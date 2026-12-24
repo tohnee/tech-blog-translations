@@ -20,6 +20,7 @@ The GPT‑6 models lead across the cost–intelligence curve, combining exceptio
 ### GPT‑6 API pricing
 
 | **Model** | **Input** | **Output** | **Price reduction** |
+|---|---|---|---|
 | GPT‑5.6 Sol → **GPT‑6 Sol** | $4 → **$2** | $20 → **$10** | 50% cheaper |
 | GPT‑5.6 Luna → **GPT‑6 Luna** | $0.20 → **$0.10** | $1.20 → **$0.50** | 50% cheaper |
 
@@ -42,6 +43,7 @@ On **AutomationBench,** a test of business workflows across apps, GPT‑6 Sol at
 GPT‑6 Sol also exceeds Claude Fable 5.1 at far lower cost, and even bests low-effort GPT‑6 Astra.
 
 | **Model (and effort)** | **Score** | **Cost per task** |
+|---|---|---|
 | GPT‑6 Sol (xhigh) | 33.2% | $0.27 |
 | GPT‑6 Astra (low) | 30.3% | **3.9x** GPT‑6 Sol |
 | Claude Opus 5 (max) | 26.9% | **11.1x** GPT‑6 Sol |
