@@ -30,6 +30,7 @@ To support community engagement as technology evolves, priority campaigns will f
 ## Updated payout calculation examples
 
 | **Example vulnerability** | **Example historical award** | **Example new payout calculation** | **New reward** |
+|---|---|---|---|
 | Medium - ChatGPT (core asset): A read-only member can upload files to a Project without write permission. | $750 | $2,000 × 1.15 Quality Bonus × 1.05 Bronze Loyalty Tier Bonus | $2,415 |
 | High - Prism (non-core asset): IDOR resulting in reading a file uploaded to user’s Project | $1,000 | $2,500 × 1.15 Quality Bonus × 1.10 Gold Loyalty Tier Bonus | $3,162.50 |
 | Critical - ChatGPT (core asset): Zero-click account takeover. | $6,500 | $30,000 × 1.15 Quality Bonus × 1.30 Priority Campaign Bonus × 1.15 31337 Loyalty Tier Bonus | $51,577 |
