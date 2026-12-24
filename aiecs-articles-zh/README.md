@@ -8,14 +8,14 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **37** 份 · 待译 **13** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **41** 份 · 待译 **9** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-11-14 | 所有代码皆垃圾（除了我的） | [中文](posts/all-code-is-slop.md) · [原文归档](../aiecs-articles/posts/all-code-is-slop.md) · [出处](<https://www.youtube.com/watch?v=O_zcc6Xl12g>) | 转写译文 |
-| 2026-11-12 | The Software Atelier | [原文归档](../aiecs-articles/posts/armin-ronacher.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 软件工坊 | [中文](posts/armin-ronacher.md) · [原文归档](../aiecs-articles/posts/armin-ronacher.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Let's Open Source the World | [原文归档](../aiecs-articles/posts/brandon-thomas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 软件工厂需要双向的压力 | [中文](posts/dexter-horthy.md) · [原文归档](../aiecs-articles/posts/dexter-horthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 用 Kiro Crew，一个人一支队伍，交付更多 | [中文](posts/doug-clauson.md) · [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
@@ -37,7 +37,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 把人留在创造回路之内 | [中文](posts/thariq-shihipar.md) · [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 软件工程的新时代 | [中文](posts/walden-yan.md) · [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 软件工程正在变成工厂工程 | [中文](posts/zach-lloyd.md) · [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-11 | 打造安全的软件工厂 | [中文](posts/andrew-finch.md) · [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 智能体劳动力的崛起：重新思考智能体基础设施 | [中文](posts/ankit-mathur.md) · [原文归档](../aiecs-articles/posts/ankit-mathur.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 你的裁判也在产生幻觉 | [中文](posts/brian-kennedy.md) · [原文归档](../aiecs-articles/posts/brian-kennedy.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
@@ -47,10 +47,10 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | Earning Autonomy: From Missions to Workstreams | [原文归档](../aiecs-articles/posts/luke-alvoeiro.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 重新思考 Claude Code 最佳实践 | [中文](posts/lydia-hallie.md) · [原文归档](../aiecs-articles/posts/lydia-hallie.md) · [出处](<https://www.youtube.com/watch?v=vlfCjWuv4es>) | 转写译文 |
 | 2026-11-11 | Cloudflare 是一家 Neolab | [中文](posts/michelle-chen.md) · [原文归档](../aiecs-articles/posts/michelle-chen.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
-| 2026-11-11 | What will you build when AI is 10× faster? | [原文归档](../aiecs-articles/posts/natalie-serrino.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 当 AI 快 10 倍，你会构建什么？ | [中文](posts/natalie-serrino.md) · [原文归档](../aiecs-articles/posts/natalie-serrino.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 规格说明也会出 bug | [中文](posts/online-aws-specification-analyzer.md) · [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 改进回路本身就是产品 | [中文](posts/online-cline-rsi.md) · [原文归档](../aiecs-articles/posts/online-cline-rsi.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
-| 2026-11-11 | Duolingo's Test-Writing Agent Is a Pull-Request Lifecycle, Not a Prompt | [原文归档](../aiecs-articles/posts/online-duolingo-tests.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | Duolingo 的测试编写智能体是一套 PR 生命周期，而不是一个提示词 | [中文](posts/online-duolingo-tests.md) · [原文归档](../aiecs-articles/posts/online-duolingo-tests.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 智能体框架必须把活干完 | [中文](posts/online-harvey-agent-platform.md) · [原文归档](../aiecs-articles/posts/online-harvey-agent-platform.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 在智能体行动之前，先读懂推理状态 | [中文](posts/online-inference-security.md) · [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 从接下寻呼到分担值班轮换 | [中文](posts/online-meta-oncall.md) · [原文归档](../aiecs-articles/posts/online-meta-oncall.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
