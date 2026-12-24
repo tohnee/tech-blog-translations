@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **29** 份 · 待译 **21** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **33** 份 · 待译 **17** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -21,14 +21,14 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Ship More as a Team of One with Kiro Crew | [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 判断力是最后一份工作 | [中文](posts/ishaan-dey.md) · [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Choose the project you can verify | [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | Ambition in AI | [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | AI 时代的野心 | [中文](posts/jason-liu.md) · [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 你的 AI 不知道什么 | [中文](posts/jeffrey-pinner.md) · [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Brownfield factories keep the promises you already made | [原文归档](../aiecs-articles/posts/justin-mccarthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 棕地工厂守住你已许下的承诺 | [中文](posts/justin-mccarthy.md) · [原文归档](../aiecs-articles/posts/justin-mccarthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Exploring Claude's Frontier | [原文归档](../aiecs-articles/posts/lance-martin.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 在仍未攻克的工程工作上训练模型 | [中文](posts/melvin-johnson.md) · [原文归档](../aiecs-articles/posts/melvin-johnson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 你的智能体讨厌你的命令行工具 | [中文](posts/online-ayush-cli.md) · [原文归档](../aiecs-articles/posts/online-ayush-cli.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 如果你非要口头「虐待」你的智能体，至少把结果标注下来 | [中文](posts/online-brian-douglas.md) · [原文归档](../aiecs-articles/posts/online-brian-douglas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Agents Made Code Free. Maintaining It Didn't Get Cheaper. | [原文归档](../aiecs-articles/posts/online-dmitry-maintenance.md) · [出处](<https://www.youtube.com/watch?v=oeknLUsN_GE>) | 待译 |
+| 2026-11-12 | 智能体让代码变免费了，维护它却没有变便宜 | [中文](posts/online-dmitry-maintenance.md) · [原文归档](../aiecs-articles/posts/online-dmitry-maintenance.md) · [出处](<https://www.youtube.com/watch?v=oeknLUsN_GE>) | 转写译文 |
 | 2026-11-12 | 谁来评审机器人？ | [中文](posts/online-robinhood-review.md) · [原文归档](../aiecs-articles/posts/online-robinhood-review.md) · [出处](<https://www.youtube.com/watch?v=MQiojLnK-E0>) | 转写译文 |
 | 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Give the PR writer an evidence packet, not another context dump | [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
@@ -55,7 +55,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | 在智能体行动之前，先读懂推理状态 | [中文](posts/online-inference-security.md) · [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 从接下寻呼到分担值班轮换 | [中文](posts/online-meta-oncall.md) · [原文归档](../aiecs-articles/posts/online-meta-oncall.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 你的 SKILL.md 里 70% 是模型本来就知道的东西 | [中文](posts/online-skills-knowledge.md) · [原文归档](../aiecs-articles/posts/online-skills-knowledge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
-| 2026-11-11 | Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model) | [原文归档](../aiecs-articles/posts/online-subagent-distributed-systems.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 子智能体就是一个分布式系统（而没人给你一致性模型） | [中文](posts/online-subagent-distributed-systems.md) · [原文归档](../aiecs-articles/posts/online-subagent-distributed-systems.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 智能体的改动，在恢复经过测试之前都谈不上安全 | [中文](posts/online-undo-button.md) · [原文归档](../aiecs-articles/posts/online-undo-button.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 技能的说明不等于技能的行为 | [中文](posts/online-zenity-skills.md) · [原文归档](../aiecs-articles/posts/online-zenity-skills.md) · [出处](<https://www.youtube.com/watch?v=_7P580m4kPY>) | 转写译文 |
 | 2026-11-11 | I deleted 90% of my harness (And It Got Better) | [原文归档](../aiecs-articles/posts/philipp-schmid.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
