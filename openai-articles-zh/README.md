@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **262** 份 · 待译 **50** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **270** 份 · 待译 **42** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -32,9 +32,9 @@
 | 2026-12-15 | The judgement bubble | [原文归档](../openai-articles/posts/the-judgement-bubble.md) · [出处](<https://openai.com/index/the-judgement-bubble/>) | 待译 |
 | 2026-12-14 | 保险是答案吗？ | [中文](posts/is-insurance-the-answer.md) · [原文归档](../openai-articles/posts/is-insurance-the-answer.md) · [出处](<https://openai.com/index/is-insurance-the-answer/>) | 译文 |
 | 2026-12-14 | 认识 Skydive | [中文](posts/meet-skydive.md) · [原文归档](../openai-articles/posts/meet-skydive.md) · [出处](<https://openai.com/index/meet-skydive/>) | 译文 |
-| 2026-12-14 | Preserving human understanding in the age of superintelligence | [原文归档](../openai-articles/posts/preserving-human-understanding.md) · [出处](<https://openai.com/index/preserving-human-understanding/>) | 待译 |
+| 2026-12-14 | 在超级智能时代守护人类理解力 | [中文](posts/preserving-human-understanding.md) · [原文归档](../openai-articles/posts/preserving-human-understanding.md) · [出处](<https://openai.com/index/preserving-human-understanding/>) | 译文 |
 | 2026-12-11 | GPT-6.3 Astra | [中文](posts/introducing-gpt-6-3-astra.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-3-astra.md) · [出处](<https://openai.com/index/introducing-gpt-6-3-astra/>) | 译文 |
-| 2026-12-10 | Reconstructing molecular structures with AI | [原文归档](../openai-articles/posts/reconstructing-molecular-structures-with-ai.md) · [出处](<https://openai.com/index/reconstructing-molecular-structures-with-ai/>) | 待译 |
+| 2026-12-10 | 用 AI 重建分子结构 | [中文](posts/reconstructing-molecular-structures-with-ai.md) · [原文归档](../openai-articles/posts/reconstructing-molecular-structures-with-ai.md) · [出处](<https://openai.com/index/reconstructing-molecular-structures-with-ai/>) | 译文 |
 | 2026-12-09 | AI 究竟消耗多少水和电？ | [中文](posts/how-much-water-and-electricity-does-ai-use.md) · [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 译文 |
 | 2026-12-09 | Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计 | [中文](posts/mazda-openai-automotive-design-astra.md) · [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 译文 |
 | 2026-12-09 | OpenAI 与 Moonshot 合作推出更早的干预措施，帮助预防与暴力相关的伤害 | [中文](posts/violence-interventions-in-chatgpt.md) · [原文归档](../openai-articles/posts/violence-interventions-in-chatgpt.md) · [出处](<https://openai.com/index/violence-interventions-in-chatgpt/>) | 译文 |
@@ -107,8 +107,8 @@
 | 2026-11-03 | Heimstaden 正在用 AI 改写住宅物业管理 | [中文](posts/heimstaden.md) · [原文归档](../openai-articles/posts/heimstaden.md) · [出处](<https://openai.com/index/heimstaden/>) | 译文 |
 | 2026-11-02 | 推出 Grid Protectors 计划 | [中文](posts/grid-protectors-program.md) · [原文归档](../openai-articles/posts/grid-protectors-program.md) · [出处](<https://openai.com/index/grid-protectors-program/>) | 译文 |
 | 2026-11-02 | LifeVal | [中文](posts/lifeval.md) · [原文归档](../openai-articles/posts/lifeval.md) · [出处](<https://openai.com/index/lifeval/>) | 译文 |
-| 2026-11-02 | Preparing our next security sprint to harden OpenAI | [原文归档](../openai-articles/posts/preparing-our-next-security-sprint-to-harden-openai.md) · [出处](<https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai/>) | 待译 |
-| 2026-11-02 | Qodo builds context into AI code review with Codex | [原文归档](../openai-articles/posts/qodo-codex-plugin.md) · [出处](<https://openai.com/index/qodo-codex-plugin/>) | 待译 |
+| 2026-11-02 | 筹备下一次安全冲刺，加固 OpenAI | [中文](posts/preparing-our-next-security-sprint-to-harden-openai.md) · [原文归档](../openai-articles/posts/preparing-our-next-security-sprint-to-harden-openai.md) · [出处](<https://openai.com/index/preparing-our-next-security-sprint-to-harden-openai/>) | 译文 |
+| 2026-11-02 | Qodo 用 Codex 为 AI 代码评审注入上下文 | [中文](posts/qodo-codex-plugin.md) · [原文归档](../openai-articles/posts/qodo-codex-plugin.md) · [出处](<https://openai.com/index/qodo-codex-plugin/>) | 译文 |
 | 2026-11-02 | Rewarding defenders with bigger bug bounties | [原文归档](../openai-articles/posts/rewarding-defenders-with-bigger-bug-bounties.md) · [出处](<https://openai.com/index/rewarding-defenders-with-bigger-bug-bounties/>) | 待译 |
 | 2026-11-02 | Scaling Git at OpenAI | [原文归档](../openai-articles/posts/scaling-git-at-openai.md) · [出处](<https://openai.com/index/scaling-git-at-openai/>) | 待译 |
 | 2026-10-30 | 社区安全报告与面向青少年的新保护措施 | [中文](posts/community-safety-report-and-new-protections-for-teens.md) · [原文归档](../openai-articles/posts/community-safety-report-and-new-protections-for-teens.md) · [出处](<https://openai.com/index/community-safety-report-and-new-protections-for-teens/>) | 译文 |
@@ -175,7 +175,7 @@
 | 2026-10-08 | Oracle 如何用 ChatGPT 和 Codex 把数天的工作缩短为数分钟 | [中文](posts/oracle.md) · [原文归档](../openai-articles/posts/oracle.md) · [出处](<https://openai.com/index/oracle/>) | 译文 |
 | 2026-10-08 | Pollo AI 借助 OpenAI 将创意转化为营销战役 | [中文](posts/pollo-ai.md) · [原文归档](../openai-articles/posts/pollo-ai.md) · [出处](<https://openai.com/index/pollo-ai/>) | 译文 |
 | 2026-10-07 | 面向所有人的 GPT‑6 与智能界面（Intelligent UI） | [中文](posts/gpt-6-for-everyone.md) · [原文归档](../openai-articles/posts/gpt-6-for-everyone.md) · [出处](<https://openai.com/index/gpt-6-for-everyone/>) | 译文 |
-| 2026-10-07 | Radisson Hotel Group brings hotel discovery into ChatGPT | [原文归档](../openai-articles/posts/radisson.md) · [出处](<https://openai.com/index/radisson/>) | 待译 |
+| 2026-10-07 | Radisson Hotel Group 将酒店发现带入 ChatGPT | [中文](posts/radisson.md) · [原文归档](../openai-articles/posts/radisson.md) · [出处](<https://openai.com/index/radisson/>) | 译文 |
 | 2026-10-07 | Helping teens learn, plan, and shape the future of AI | [原文归档](../openai-articles/posts/teens-learn-and-plan.md) · [出处](<https://openai.com/index/teens-learn-and-plan/>) | 待译 |
 | 2026-10-06 | 与 Ironclad 一起推进计算机使用 | [中文](posts/advancing-computer-use-with-ironclad.md) · [原文归档](../openai-articles/posts/advancing-computer-use-with-ironclad.md) · [出处](<https://openai.com/index/advancing-computer-use-with-ironclad/>) | 译文 |
 | 2026-10-06 | Atlassian 与 OpenAI 扩大合作，将企业知识转化为行动 | [中文](posts/atlassian-partnership.md) · [原文归档](../openai-articles/posts/atlassian-partnership.md) · [出处](<https://openai.com/index/atlassian-partnership/>) | 译文 |
@@ -197,7 +197,7 @@
 | 2026-09-28 | Lenfest 研究所在 OpenAI 扩大支持下推进里程碑式项目 | [中文](posts/lenfest-ai-collaborative-expansion.md) · [原文归档](../openai-articles/posts/lenfest-ai-collaborative-expansion.md) · [出处](<https://openai.com/index/lenfest-ai-collaborative-expansion/>) | 译文 |
 | 2026-09-28 | Towards safety cases for frontier AI training | [原文归档](../openai-articles/posts/towards-safety-cases-for-frontier-ai-training.md) · [出处](<https://openai.com/index/towards-safety-cases-for-frontier-ai-training/>) | 待译 |
 | 2026-09-25 | Lowe's 借助 OpenAI 回答数百万个家装问题 | [中文](posts/lowes.md) · [原文归档](../openai-articles/posts/lowes.md) · [出处](<https://openai.com/index/lowes/>) | 译文 |
-| 2026-09-25 | Proaction boosts sales 60% and saves 75+ hours with Codex | [原文归档](../openai-articles/posts/proaction.md) · [出处](<https://openai.com/index/proaction/>) | 待译 |
+| 2026-09-25 | Proaction 用 Codex 实现销售额提升 60%、节省超过 75 小时 | [中文](posts/proaction.md) · [原文归档](../openai-articles/posts/proaction.md) · [出处](<https://openai.com/index/proaction/>) | 译文 |
 | 2026-09-25 | Wayfair boosts catalog accuracy and support speed with OpenAI | [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 待译 |
 | 2026-09-23 | Airbnb 扩大对 GPT‑6 Astra 及 OpenAI 前沿模型的使用 | [中文](posts/airbnb-gpt-6-astra.md) · [原文归档](../openai-articles/posts/airbnb-gpt-6-astra.md) · [出处](<https://openai.com/index/airbnb-gpt-6-astra/>) | 译文 |
 | 2026-09-23 | ChatGPT Ads 扩展至东南亚和台湾 | [中文](posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/>) | 译文 |
@@ -212,7 +212,7 @@
 | 2026-09-22 | 为 GPT‑6 提供更好的提示词缓存 | [中文](posts/better-prompt-caching-for-gpt-6.md) · [原文归档](../openai-articles/posts/better-prompt-caching-for-gpt-6.md) · [出处](<https://openai.com/index/better-prompt-caching-for-gpt-6/>) | 译文 |
 | 2026-09-22 | GPT-6.1 Sol | [中文](posts/introducing-gpt-6-1-sol.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-1-sol.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-sol/>) | 译文 |
 | 2026-09-22 | Parallel 用 GPT-6 Astra 将研究时间和成本减半 | [中文](posts/parallel-cuts-time-and-cost-with-astra.md) · [原文归档](../openai-articles/posts/parallel-cuts-time-and-cost-with-astra.md) · [出处](<https://openai.com/index/parallel-cuts-time-and-cost-with-astra/>) | 译文 |
-| 2026-09-22 | Priorities and principles for effective third party assessments | [原文归档](../openai-articles/posts/priorities-principles-third-party-assessments.md) · [出处](<https://openai.com/index/priorities-principles-third-party-assessments/>) | 待译 |
+| 2026-09-22 | 有效第三方评估的优先事项与原则 | [中文](posts/priorities-principles-third-party-assessments.md) · [原文归档](../openai-articles/posts/priorities-principles-third-party-assessments.md) · [出处](<https://openai.com/index/priorities-principles-third-party-assessments/>) | 译文 |
 | 2026-09-21 | 数学与人工智能咨询小组 | [中文](posts/advisory-group-on-mathematics-and-ai.md) · [原文归档](../openai-articles/posts/advisory-group-on-mathematics-and-ai.md) · [出处](<https://openai.com/index/advisory-group-on-mathematics-and-ai/>) | 译文 |
 | 2026-09-21 | 为 AI 的下一个阶段构建标准 | [中文](posts/building-standards-next-phase-ai.md) · [原文归档](../openai-articles/posts/building-standards-next-phase-ai.md) · [出处](<https://openai.com/index/building-standards-next-phase-ai/>) | 译文 |
 | 2026-09-21 | 以全新学习路径扩展 OpenAI Academy | [中文](posts/expanding-openai-academy-with-new-learning-paths.md) · [原文归档](../openai-articles/posts/expanding-openai-academy-with-new-learning-paths.md) · [出处](<https://openai.com/index/expanding-openai-academy-with-new-learning-paths/>) | 译文 |
@@ -235,7 +235,7 @@
 | 2026-09-10 | 推出 ChatGPT for Financial Services | [中文](posts/introducing-chatgpt-financial-services.md) · [原文归档](../openai-articles/posts/introducing-chatgpt-financial-services.md) · [出处](<https://openai.com/index/introducing-chatgpt-financial-services/>) | 译文 |
 | 2026-09-10 | 在 API 中用 GPT-Live-1 构建更自然的语音体验 | [中文](posts/introducing-gpt-live-1-in-the-api.md) · [原文归档](../openai-articles/posts/introducing-gpt-live-1-in-the-api.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-in-the-api/>) | 译文 |
 | 2026-09-10 | Agents API 发布 | [中文](posts/introducing-the-agents-api.md) · [原文归档](../openai-articles/posts/introducing-the-agents-api.md) · [出处](<https://openai.com/index/introducing-the-agents-api/>) | 译文 |
-| 2026-09-10 | Now everyone can put data to work | [原文归档](../openai-articles/posts/put-data-to-work.md) · [出处](<https://openai.com/index/put-data-to-work/>) | 待译 |
+| 2026-09-10 | 现在，人人都能让数据发挥作用 | [中文](posts/put-data-to-work.md) · [原文归档](../openai-articles/posts/put-data-to-work.md) · [出处](<https://openai.com/index/put-data-to-work/>) | 译文 |
 | 2026-09-10 | How a researcher uses Codex and ChatGPT to search for new antimicrobial molecules | [原文归档](../openai-articles/posts/using-codex-chatgpt-to-search-for-new-antimicrobials.md) · [出处](<https://openai.com/index/using-codex-chatgpt-to-search-for-new-antimicrobials/>) | 待译 |
 | 2026-09-09 | AI 政策窗口已经打开，我们必须行动 | [中文](posts/ai-policy-window.md) · [原文归档](../openai-articles/posts/ai-policy-window.md) · [出处](<https://openai.com/index/ai-policy-window/>) | 译文 |
 | 2026-09-09 | GPT‑6 Astra：面向工作的下一代智能 | [中文](posts/gpt-6-astra-next-generation-work.md) · [原文归档](../openai-articles/posts/gpt-6-astra-next-generation-work.md) · [出处](<https://openai.com/index/gpt-6-astra-next-generation-work/>) | 译文 |
