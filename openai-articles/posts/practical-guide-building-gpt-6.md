@@ -9,11 +9,11 @@ GPT‑6 is [our most advanced suite of models yet](https://openai.com/index/intr
 
 Whether you’re turning an idea into a working prototype, building and testing a feature, or orchestrating multi-step workflows across code repositories, databases, and external APIs, this guide explains how to choose a GPT‑6 model, give it effective instructions, manage long-running work, and prepare for production.
 
-- GPT-6AstraOur most intelligent model for the
-best results.input$10.00output$50.00cached input$1.00
-- GPT-6.1SolNear-Astra intelligence for a fifth of the price.input$2.00output$10.00cached input$0.10
-- GPT-6LunaFast and efficient everyday work
-at scale.input$0.10output$0.50cached input$0.01
+| Model | Description | Input | Output | Cached input |
+|---|---|---|---|---|
+| GPT-6 Astra | Our most intelligent model for the best results. | $10.00 | $50.00 | $1.00 |
+| GPT-6.1 Sol | Near-Astra intelligence for a fifth of the price. | $2.00 | $10.00 | $0.10 |
+| GPT-6 Luna | Fast and efficient everyday work at scale. | $0.10 | $0.50 | $0.01 |
 
 ## TL;DR
 
