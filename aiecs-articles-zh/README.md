@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **21** 份 · 待译 **29** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **25** 份 · 待译 **25** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -17,7 +17,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-14 | 所有代码皆垃圾（除了我的） | [中文](posts/all-code-is-slop.md) · [原文归档](../aiecs-articles/posts/all-code-is-slop.md) · [出处](<https://www.youtube.com/watch?v=O_zcc6Xl12g>) | 转写译文 |
 | 2026-11-12 | The Software Atelier | [原文归档](../aiecs-articles/posts/armin-ronacher.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Let's Open Source the World | [原文归档](../aiecs-articles/posts/brandon-thomas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | A software factory needs pressure in both directions | [原文归档](../aiecs-articles/posts/dexter-horthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 软件工厂需要双向的压力 | [中文](posts/dexter-horthy.md) · [原文归档](../aiecs-articles/posts/dexter-horthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Ship More as a Team of One with Kiro Crew | [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 判断力是最后一份工作 | [中文](posts/ishaan-dey.md) · [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Choose the project you can verify | [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
@@ -38,14 +38,14 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Keep the human inside the creative loop | [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 软件工程的新时代 | [中文](posts/walden-yan.md) · [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-11 | Building a Safe Software Factory | [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 打造安全的软件工厂 | [中文](posts/andrew-finch.md) · [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | The Rise of the Agent Workforce: Rethinking Agent Infrastructure | [原文归档](../aiecs-articles/posts/ankit-mathur.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 你的裁判也在产生幻觉 | [中文](posts/brian-kennedy.md) · [原文归档](../aiecs-articles/posts/brian-kennedy.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Beyond Generation: Fast, Structured AI Decisions with Jev at Glean | [原文归档](../aiecs-articles/posts/chinmay-goyal.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 超越更好的助手：能自己做决策的软件 | [中文](posts/diogo-almeida.md) · [原文归档](../aiecs-articles/posts/diogo-almeida.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 让智能获得自由，究竟需要什么 | [中文](posts/fabian-hedin.md) · [原文归档](../aiecs-articles/posts/fabian-hedin.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Earning Autonomy: From Missions to Workstreams | [原文归档](../aiecs-articles/posts/luke-alvoeiro.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Rethinking Claude Code Best Practices | [原文归档](../aiecs-articles/posts/lydia-hallie.md) · [出处](<https://www.youtube.com/watch?v=vlfCjWuv4es>) | 待译 |
+| 2026-11-11 | 重新思考 Claude Code 最佳实践 | [中文](posts/lydia-hallie.md) · [原文归档](../aiecs-articles/posts/lydia-hallie.md) · [出处](<https://www.youtube.com/watch?v=vlfCjWuv4es>) | 转写译文 |
 | 2026-11-11 | Cloudflare 是一家 Neolab | [中文](posts/michelle-chen.md) · [原文归档](../aiecs-articles/posts/michelle-chen.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | What will you build when AI is 10× faster? | [原文归档](../aiecs-articles/posts/natalie-serrino.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 规格说明也会出 bug | [中文](posts/online-aws-specification-analyzer.md) · [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
@@ -56,7 +56,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | From answering the page to sharing the on-call rotation | [原文归档](../aiecs-articles/posts/online-meta-oncall.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 你的 SKILL.md 里 70% 是模型本来就知道的东西 | [中文](posts/online-skills-knowledge.md) · [原文归档](../aiecs-articles/posts/online-skills-knowledge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Sub-Agents Are a Distributed System (And Nobody Gave You a Consistency Model) | [原文归档](../aiecs-articles/posts/online-subagent-distributed-systems.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | An Agent's Change Is Not Safe Until Its Recovery Has Been Tested | [原文归档](../aiecs-articles/posts/online-undo-button.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 智能体的改动，在恢复经过测试之前都谈不上安全 | [中文](posts/online-undo-button.md) · [原文归档](../aiecs-articles/posts/online-undo-button.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 技能的说明不等于技能的行为 | [中文](posts/online-zenity-skills.md) · [原文归档](../aiecs-articles/posts/online-zenity-skills.md) · [出处](<https://www.youtube.com/watch?v=_7P580m4kPY>) | 转写译文 |
 | 2026-11-11 | I deleted 90% of my harness (And It Got Better) | [原文归档](../aiecs-articles/posts/philipp-schmid.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 动作的自动补全：从 UI 到数据库的系统 1 | [中文](posts/scott-roberts.md) · [原文归档](../aiecs-articles/posts/scott-roberts.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
