@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **206** 份 · 待译 **106** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **214** 份 · 待译 **98** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -33,7 +33,7 @@
 | 2026-12-14 | Is insurance the answer? | [原文归档](../openai-articles/posts/is-insurance-the-answer.md) · [出处](<https://openai.com/index/is-insurance-the-answer/>) | 待译 |
 | 2026-12-14 | Meet Skydive | [原文归档](../openai-articles/posts/meet-skydive.md) · [出处](<https://openai.com/index/meet-skydive/>) | 待译 |
 | 2026-12-14 | Preserving human understanding in the age of superintelligence | [原文归档](../openai-articles/posts/preserving-human-understanding.md) · [出处](<https://openai.com/index/preserving-human-understanding/>) | 待译 |
-| 2026-12-11 | GPT-6.3 Astra | [原文归档](../openai-articles/posts/introducing-gpt-6-3-astra.md) · [出处](<https://openai.com/index/introducing-gpt-6-3-astra/>) | 待译 |
+| 2026-12-11 | GPT-6.3 Astra | [中文](posts/introducing-gpt-6-3-astra.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-3-astra.md) · [出处](<https://openai.com/index/introducing-gpt-6-3-astra/>) | 译文 |
 | 2026-12-10 | Reconstructing molecular structures with AI | [原文归档](../openai-articles/posts/reconstructing-molecular-structures-with-ai.md) · [出处](<https://openai.com/index/reconstructing-molecular-structures-with-ai/>) | 待译 |
 | 2026-12-09 | AI 究竟消耗多少水和电？ | [中文](posts/how-much-water-and-electricity-does-ai-use.md) · [原文归档](../openai-articles/posts/how-much-water-and-electricity-does-ai-use.md) · [出处](<https://openai.com/index/how-much-water-and-electricity-does-ai-use/>) | 译文 |
 | 2026-12-09 | Mazda 与 OpenAI 如何借助 Astra 重新思考汽车设计 | [中文](posts/mazda-openai-automotive-design-astra.md) · [原文归档](../openai-articles/posts/mazda-openai-automotive-design-astra.md) · [出处](<https://openai.com/index/mazda-openai-automotive-design-astra/>) | 译文 |
@@ -57,7 +57,7 @@
 | 2026-11-20 | Can AI help scientists identify promising drug candidates? | [原文归档](../openai-articles/posts/introducing-medchembench.md) · [出处](<https://openai.com/index/introducing-medchembench/>) | 待译 |
 | 2026-11-19 | OpenAI 性能工厂（Performance Factory）如何让 ChatGPT 保持快速 | [中文](posts/how-openai-performance-factory-keeps-chatgpt-fast.md) · [原文归档](../openai-articles/posts/how-openai-performance-factory-keeps-chatgpt-fast.md) · [出处](<https://openai.com/index/how-openai-performance-factory-keeps-chatgpt-fast/>) | 译文 |
 | 2026-11-18 | 用 OpenAI 模型推进芯片设计 | [中文](posts/advancing-chip-design-with-our-models.md) · [原文归档](../openai-articles/posts/advancing-chip-design-with-our-models.md) · [出处](<https://openai.com/index/advancing-chip-design-with-our-models/>) | 译文 |
-| 2026-11-18 | Inside the Codex sandbox | [原文归档](../openai-articles/posts/inside-the-codex-sandbox.md) · [出处](<https://openai.com/index/inside-the-codex-sandbox/>) | 待译 |
+| 2026-11-18 | 深入 Codex 沙箱内部 | [中文](posts/inside-the-codex-sandbox.md) · [原文归档](../openai-articles/posts/inside-the-codex-sandbox.md) · [出处](<https://openai.com/index/inside-the-codex-sandbox/>) | 译文 |
 | 2026-11-18 | Le Groupe Figaro and OpenAI partner to bring Le Figaro journalism to ChatGPT | [原文归档](../openai-articles/posts/le-groupe-figaro-and-openai-announce-partnership.md) · [出处](<https://openai.com/index/le-groupe-figaro-and-openai-announce-partnership/>) | 待译 |
 | 2026-11-18 | Research acceleration: The jagged frontier | [原文归档](../openai-articles/posts/research-acceleration-jagged-frontier.md) · [出处](<https://openai.com/index/research-acceleration-jagged-frontier/>) | 待译 |
 | 2026-11-18 | The silent consensus | [原文归档](../openai-articles/posts/the-silent-consensus.md) · [出处](<https://openai.com/index/the-silent-consensus/>) | 待译 |
@@ -129,7 +129,7 @@
 | 2026-10-26 | Fanatics 与 OpenAI 如何让球迷体验更顺畅 | [中文](posts/fanatics-streamline-fan-experience.md) · [原文归档](../openai-articles/posts/fanatics-streamline-fan-experience.md) · [出处](<https://openai.com/index/fanatics-streamline-fan-experience/>) | 译文 |
 | 2026-10-26 | GPT‑6.1 Sol 助力 CodeRabbit 在复杂代码库中强化安全 | [中文](posts/gpt-6-1-sol-coderabbit-code-security.md) · [原文归档](../openai-articles/posts/gpt-6-1-sol-coderabbit-code-security.md) · [出处](<https://openai.com/index/gpt-6-1-sol-coderabbit-code-security/>) | 译文 |
 | 2026-10-26 | Greptile 借助 GPT‑6 Astra 把缺陷检测带向代码评审之外 | [中文](posts/greptile-code-review-codex-astra.md) · [原文归档](../openai-articles/posts/greptile-code-review-codex-astra.md) · [出处](<https://openai.com/index/greptile-code-review-codex-astra/>) | 译文 |
-| 2026-10-26 | GPT-6.1 Terra | [原文归档](../openai-articles/posts/introducing-gpt-6-1-terra.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-terra/>) | 待译 |
+| 2026-10-26 | GPT-6.1 Terra | [中文](posts/introducing-gpt-6-1-terra.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-1-terra.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-terra/>) | 译文 |
 | 2026-10-26 | How Ultrafast cut incident investigation from hours to minutes at OpenAI | [原文归档](../openai-articles/posts/openai-cut-incident-investigation.md) · [出处](<https://openai.com/index/openai-cut-incident-investigation/>) | 待译 |
 | 2026-10-23 | Anima 借助 GPT‑6 和 GPT‑Live 将诊所电话等待时间缩短 75% | [中文](posts/anima.md) · [原文归档](../openai-articles/posts/anima.md) · [出处](<https://openai.com/index/anima/>) | 译文 |
 | 2026-10-23 | Managing frontier AI risk: From training to deployment | [原文归档](../openai-articles/posts/managing-frontier-ai-risk.md) · [出处](<https://openai.com/index/managing-frontier-ai-risk/>) | 待译 |
@@ -191,9 +191,9 @@
 | 2026-09-30 | 帮助小企业把 AI 用起来 | [中文](posts/helping-small-businesses-put-ai-to-work.md) · [原文归档](../openai-articles/posts/helping-small-businesses-put-ai-to-work.md) · [出处](<https://openai.com/index/helping-small-businesses-put-ai-to-work/>) | 译文 |
 | 2026-09-29 | Albertsons Companies 如何由内而外重塑零售 | [中文](posts/albertsons-reimagining-retail.md) · [原文归档](../openai-articles/posts/albertsons-reimagining-retail.md) · [出处](<https://openai.com/index/albertsons-reimagining-retail/>) | 译文 |
 | 2026-09-29 | DevDay 2026 回顾 | [中文](posts/devday-2026-recap.md) · [原文归档](../openai-articles/posts/devday-2026-recap.md) · [出处](<https://openai.com/index/devday-2026-recap/>) | 译文 |
-| 2026-09-29 | Introducing dots | [原文归档](../openai-articles/posts/introducing-dots.md) · [出处](<https://openai.com/index/introducing-dots/>) | 待译 |
+| 2026-09-29 | 推出 dot | [中文](posts/introducing-dots.md) · [原文归档](../openai-articles/posts/introducing-dots.md) · [出处](<https://openai.com/index/introducing-dots/>) | 译文 |
 | 2026-09-28 | Basis 借助 GPT‑6 Astra 以快一倍的速度完成税务工作簿 | [中文](posts/basis-tax-workbook-with-astra.md) · [原文归档](../openai-articles/posts/basis-tax-workbook-with-astra.md) · [出处](<https://openai.com/index/basis-tax-workbook-with-astra/>) | 译文 |
-| 2026-09-28 | How we will do better for Australia | [原文归档](../openai-articles/posts/how-we-will-do-better-for-australia.md) · [出处](<https://openai.com/index/how-we-will-do-better-for-australia/>) | 待译 |
+| 2026-09-28 | 我们将如何为澳大利亚做得更好 | [中文](posts/how-we-will-do-better-for-australia.md) · [原文归档](../openai-articles/posts/how-we-will-do-better-for-australia.md) · [出处](<https://openai.com/index/how-we-will-do-better-for-australia/>) | 译文 |
 | 2026-09-28 | The Lenfest Institute grows landmark program with expanded OpenAI support | [原文归档](../openai-articles/posts/lenfest-ai-collaborative-expansion.md) · [出处](<https://openai.com/index/lenfest-ai-collaborative-expansion/>) | 待译 |
 | 2026-09-28 | Towards safety cases for frontier AI training | [原文归档](../openai-articles/posts/towards-safety-cases-for-frontier-ai-training.md) · [出处](<https://openai.com/index/towards-safety-cases-for-frontier-ai-training/>) | 待译 |
 | 2026-09-25 | Lowe’s answers millions of home improvement questions with OpenAI | [原文归档](../openai-articles/posts/lowes.md) · [出处](<https://openai.com/index/lowes/>) | 待译 |
@@ -210,7 +210,7 @@
 | 2026-09-23 | Sam Altman’s remarks at the United Nations Security Council | [原文归档](../openai-articles/posts/sam-altman-un-security-council-remarks.md) · [出处](<https://openai.com/index/sam-altman-un-security-council-remarks/>) | 待译 |
 | 2026-09-23 | Two years of OpenAI Academy | [原文归档](../openai-articles/posts/two-years-of-openai-academy.md) · [出处](<https://openai.com/index/two-years-of-openai-academy/>) | 待译 |
 | 2026-09-22 | 为 GPT‑6 提供更好的提示词缓存 | [中文](posts/better-prompt-caching-for-gpt-6.md) · [原文归档](../openai-articles/posts/better-prompt-caching-for-gpt-6.md) · [出处](<https://openai.com/index/better-prompt-caching-for-gpt-6/>) | 译文 |
-| 2026-09-22 | GPT-6.1 Sol | [原文归档](../openai-articles/posts/introducing-gpt-6-1-sol.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-sol/>) | 待译 |
+| 2026-09-22 | GPT-6.1 Sol | [中文](posts/introducing-gpt-6-1-sol.md) · [原文归档](../openai-articles/posts/introducing-gpt-6-1-sol.md) · [出处](<https://openai.com/index/introducing-gpt-6-1-sol/>) | 译文 |
 | 2026-09-22 | Parallel cut research time and cost in half with GPT‑6 Astra | [原文归档](../openai-articles/posts/parallel-cuts-time-and-cost-with-astra.md) · [出处](<https://openai.com/index/parallel-cuts-time-and-cost-with-astra/>) | 待译 |
 | 2026-09-22 | Priorities and principles for effective third party assessments | [原文归档](../openai-articles/posts/priorities-principles-third-party-assessments.md) · [出处](<https://openai.com/index/priorities-principles-third-party-assessments/>) | 待译 |
 | 2026-09-21 | 数学与人工智能咨询小组 | [中文](posts/advisory-group-on-mathematics-and-ai.md) · [原文归档](../openai-articles/posts/advisory-group-on-mathematics-and-ai.md) · [出处](<https://openai.com/index/advisory-group-on-mathematics-and-ai/>) | 译文 |
@@ -232,7 +232,7 @@
 | 2026-09-11 | Cognition 借助 GPT‑6 Astra 让 Devin 测试自己的工作成果 | [中文](posts/cognition-devin-testing-with-astra.md) · [原文归档](../openai-articles/posts/cognition-devin-testing-with-astra.md) · [出处](<https://openai.com/index/cognition-devin-testing-with-astra/>) | 译文 |
 | 2026-09-11 | 快速扩展在线存储，服务超过 10 亿 ChatGPT 用户 | [中文](posts/scaling-storage-one-billion-users-part-one.md) · [原文归档](../openai-articles/posts/scaling-storage-one-billion-users-part-one.md) · [出处](<https://openai.com/index/scaling-storage-one-billion-users-part-one/>) | 译文 |
 | 2026-09-10 | 为联邦、州、地方和部落政府扩大 AI 获取与网络防御 | [中文](posts/expanding-ai-access-us-government.md) · [原文归档](../openai-articles/posts/expanding-ai-access-us-government.md) · [出处](<https://openai.com/index/expanding-ai-access-us-government/>) | 译文 |
-| 2026-09-10 | Introducing ChatGPT for Financial Services | [原文归档](../openai-articles/posts/introducing-chatgpt-financial-services.md) · [出处](<https://openai.com/index/introducing-chatgpt-financial-services/>) | 待译 |
+| 2026-09-10 | 推出 ChatGPT for Financial Services | [中文](posts/introducing-chatgpt-financial-services.md) · [原文归档](../openai-articles/posts/introducing-chatgpt-financial-services.md) · [出处](<https://openai.com/index/introducing-chatgpt-financial-services/>) | 译文 |
 | 2026-09-10 | Build more natural voice experiences with GPT‑Live‑1 in the API | [原文归档](../openai-articles/posts/introducing-gpt-live-1-in-the-api.md) · [出处](<https://openai.com/index/introducing-gpt-live-1-in-the-api/>) | 待译 |
 | 2026-09-10 | Introducing the Agents API | [原文归档](../openai-articles/posts/introducing-the-agents-api.md) · [出处](<https://openai.com/index/introducing-the-agents-api/>) | 待译 |
 | 2026-09-10 | Now everyone can put data to work | [原文归档](../openai-articles/posts/put-data-to-work.md) · [出处](<https://openai.com/index/put-data-to-work/>) | 待译 |
@@ -241,7 +241,7 @@
 | 2026-09-09 | GPT‑6 Astra：面向工作的下一代智能 | [中文](posts/gpt-6-astra-next-generation-work.md) · [原文归档](../openai-articles/posts/gpt-6-astra-next-generation-work.md) · [出处](<https://openai.com/index/gpt-6-astra-next-generation-work/>) | 译文 |
 | 2026-09-08 | 1Password 借助 Codex 将工程生产力提升 21% | [中文](posts/1password.md) · [原文归档](../openai-articles/posts/1password.md) · [出处](<https://openai.com/index/1password/>) | 译文 |
 | 2026-09-08 | GPT‑5.6 Sol 如何帮助运行量子计算实验 | [中文](posts/codex-quantum-computing-experiments.md) · [原文归档](../openai-articles/posts/codex-quantum-computing-experiments.md) · [出处](<https://openai.com/index/codex-quantum-computing-experiments/>) | 译文 |
-| 2026-09-08 | Introducing ChatGPT Images 2.5 Introducing C h a t G P T I m a g e s 2 . 5 C h a t G P T I m a g e s 2 . 5 | [原文归档](../openai-articles/posts/introducing-chatgpt-images-2-5.md) · [出处](<https://openai.com/index/introducing-chatgpt-images-2-5/>) | 待译 |
+| 2026-09-08 | 推出 ChatGPT Images 2.5 | [中文](posts/introducing-chatgpt-images-2-5.md) · [原文归档](../openai-articles/posts/introducing-chatgpt-images-2-5.md) · [出处](<https://openai.com/index/introducing-chatgpt-images-2-5/>) | 译文 |
 | 2026-09-08 | 关于 Navier–Stokes 千禧年大奖难题 | [中文](posts/navier-stokes-solution.md) · [原文归档](../openai-articles/posts/navier-stokes-solution.md) · [出处](<https://openai.com/index/navier-stokes-solution/>) | 译文 |
 | 2026-09-08 | OpenAI expands initiatives to support journalism from classrooms to newsrooms | [原文归档](../openai-articles/posts/supporting-journalism-from-classrooms-to-newsrooms.md) · [出处](<https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms/>) | 待译 |
 | 2026-09-08 | Funding grants for new research into AI and teen development | [原文归档](../openai-articles/posts/teen-development-research-grants.md) · [出处](<https://openai.com/index/teen-development-research-grants/>) | 待译 |

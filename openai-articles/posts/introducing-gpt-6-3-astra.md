@@ -10,103 +10,16 @@ We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest wor
 GPT‑6.3 Astra sets a new frontier across coding, visual design, and professional work. Together, these advances unlock the ability to build things end to end that no model could before. On Terminal-Bench 4.1, GPT‑6.3 Astra scores higher than both Gemini 4 Neon and Claude Fable 5.2, at one-tenth of Fable’s cost per task.
 
 | Benchmark | GPT-6.3 Astra | Claude Opus 5.5 | Claude Fable 5.2 | Gemini 4 Neon |
-| Vals Index v2.3
-
-*Professional work* | **71.7%**
-
-***$15.94*** | 68.6%
-
-*$24.93* | 70.4%
-
-*$17.93* | 69.8%
-
-*$7.36* |
-| AA Intelligence Index v5.0.2
-
-*General capabilities* | 64.0
-
-*$6.13* | 59.1
-
-*$10.04* | **64.8**
-
-***$26.54*** | 61.5
-
-*$6.44* |
-| Terminal-Bench 4.1
-
-*Agentic coding* | **67.3%**
-
-***$4.40*** | 65.8%
-
-*$14.30* | 65.8%
-
-*$49.98* | 61.2%
-
-*$5.82* |
-| FrontierCode-AA 2.0
-
-*Agentic coding* | 48.4%
-
-*$7.78* | 46.9%
-
-*$13.46* | **48.8%**
-
-***$43.37*** | 44.4%
-
-*$8.65* |
-| Vals Code Migration v1.1
-
-*Agentic coding* | **89.6%**
-
-***$46.77*** | 80.5%
-
-*$72.30* | 85.8%
-
-*$68.68* | 75.8%
-
-*$18.09* |
-| Terminal-Bench-Science 0.1
-
-*Scientific research* | **78.9%**
-
-***$10.28*** | 63.3%
-
-*$23.21* | 74.6%
-
-*—* | 70.5%
-
-*—* |
-| Harvey Legal Agent Benchmark-AA v1.1
-
-*Multi-step legal tasks* | **17.5%**
-
-***$13.22*** | 4.2%
-
-*$17.93* | 7.2%
-
-*$39.84* | 5.8%
-
-*$7.57* |
-| Julius DeepFinance
-
-*Deal analysis* | **64.7%**
-
-***$5.99*** | 54.8%
-
-*$8.63* | 62.0%
-
-*$37.77* | — |
-| Data Science (internal)
-
-*Business data analysis* | **51.0%**
-
-***$13.83*** | 38.9%
-
-*$15.74* | 43.5%
-
-*$42.31* | 45.7%
-
-*$5.24* |
+|---|---|---|---|---|
+| Vals Index v2.3<br>*Professional work* | **71.7%**<br>***$15.94*** | 68.6%<br>*$24.93* | 70.4%<br>*$17.93* | 69.8%<br>*$7.36* |
+| AA Intelligence Index v5.0.2<br>*General capabilities* | 64.0<br>*$6.13* | 59.1<br>*$10.04* | **64.8**<br>***$26.54*** | 61.5<br>*$6.44* |
+| Terminal-Bench 4.1<br>*Agentic coding* | **67.3%**<br>***$4.40*** | 65.8%<br>*$14.30* | 65.8%<br>*$49.98* | 61.2%<br>*$5.82* |
+| FrontierCode-AA 2.0<br>*Agentic coding* | 48.4%<br>*$7.78* | 46.9%<br>*$13.46* | **48.8%**<br>***$43.37*** | 44.4%<br>*$8.65* |
+| Vals Code Migration v1.1<br>*Agentic coding* | **89.6%**<br>***$46.77*** | 80.5%<br>*$72.30* | 85.8%<br>*$68.68* | 75.8%<br>*$18.09* |
+| Terminal-Bench-Science 0.1<br>*Scientific research* | **78.9%**<br>***$10.28*** | 63.3%<br>*$23.21* | 74.6%<br>*—* | 70.5%<br>*—* |
+| Harvey Legal Agent Benchmark-AA v1.1<br>*Multi-step legal tasks* | **17.5%**<br>***$13.22*** | 4.2%<br>*$17.93* | 7.2%<br>*$39.84* | 5.8%<br>*$7.57* |
+| Julius DeepFinance<br>*Deal analysis* | **64.7%**<br>***$5.99*** | 54.8%<br>*$8.63* | 62.0%<br>*$37.77* | — |
+| Data Science (internal)<br>*Business data analysis* | **51.0%**<br>***$13.83*** | 38.9%<br>*$15.74* | 43.5%<br>*$42.31* | 45.7%<br>*$5.24* |
 
 At medium effort, a setting people more commonly use for day-to-day work, GPT‑6.3 Astra achieves the highest scores and the lowest cost per task across key benchmarks.
 

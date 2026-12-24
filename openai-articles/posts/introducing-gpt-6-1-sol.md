@@ -9,11 +9,11 @@ crawled: 2026-12-22
 
 We’re introducing **GPT-6.1 Sol**, an upgrade to GPT-6 Sol that nearly matches GPT-6 Astra’s intelligence on agentic coding, computer use, and professional work at one-fifth of Astra’s standard input and output token prices. Cached input costs just **$0.10 per million tokens**—95% less than standard input pricing and 50% less than GPT-6 Sol’s cached input pricing—giving developers more room to build and run capable agents that reuse context across requests.
 
-- GPT-6AstraOur most intelligent model for the
-best results.input$10.00output$50.00cached input$1.00
-- GPT-6.1SolNear-Astra intelligence for a fifth of the price.input$2.00output$10.00cached input$0.10
-- GPT-6LunaFast and efficient everyday work
-at scale.input$0.10output$0.50cached input$0.01
+| Model | Description | Input ($/M tokens) | Output ($/M tokens) | Cached input ($/M tokens) |
+|---|---|---|---|---|
+| GPT-6 Astra | Our most intelligent model for the best results. | $10.00 | $50.00 | $1.00 |
+| GPT-6.1 Sol | Near-Astra intelligence for a fifth of the price. | $2.00 | $10.00 | $0.10 |
+| GPT-6 Luna | Fast and efficient everyday work at scale. | $0.10 | $0.50 | $0.01 |
 
 ## A more capable Sol across tasks
 

@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8941** 份，其中中文原文 **5129** 份。中文对应文件 **3702** 份，待译 **110** 份。
+收录 **36** 个来源，原文归档 **8990** 份，其中中文原文 **5129** 份。中文对应文件 **3710** 份，待译 **151** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -10,7 +10,7 @@
 
 | 来源 | 原文站点 | 原文归档 | 中文 | 待译 | 目录 |
 |---|---|---:|---:|---:|---|
-| OpenAI | openai.com/blog | [312](openai-articles) | [206](openai-articles-zh) | 106 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
+| OpenAI | openai.com/blog | [312](openai-articles) | [214](openai-articles-zh) | 98 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
 | Google DeepMind | deepmind.google/blog | [376](deepmind-articles) | [376](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Gemini | blog.google（gemini 栏目） | [140](gemini-articles) | [140](gemini-articles-zh) | 0 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Google Blog | blog.google/innovation-and-ai | [268](google-blog-articles) | [268](google-blog-articles-zh) | 0 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
@@ -42,7 +42,7 @@
 | Aligning AI Teams（多智能体对齐论文） | arxiv.org | [3](aiteams-articles) | [3](aiteams-articles-zh) | 0 | [目录](aiteams-articles/README.md) |
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [16](haoailab-articles) | [15](haoailab-articles-zh) | 1 | [目录](haoailab-articles-zh/README.md) |
-| AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [1](aiecs-articles) | [1](aiecs-articles-zh) | 0 | [目录](aiecs-articles-zh/README.md) |
+| AI Engineer Code Summit 演讲 | youtube.com/@aiengineer | [50](aiecs-articles) | [1](aiecs-articles-zh) | 49 | [目录](aiecs-articles-zh/README.md) |
 | Locsic 观点（AI infra 双语博客） | locsic.com | [211](locsic-articles) | [211](locsic-articles-zh) | 0 | [目录](locsic-articles-zh/README.md) |
 | Stanford CS329Z 工程 AI 智能体 | cs329z.stanford.edu | [22](cs329z-articles) | [22](cs329z-articles-zh) | 0 | [目录](cs329z-articles-zh/README.md) |
 | 智能体研究与评测资料 | anthropic.com / bair.berkeley.edu / metr.org / HAL / HarnessAudit | [6](agent-research-articles) | [6](agent-research-articles-zh) | 0 | [目录](agent-research-articles-zh/README.md) |
