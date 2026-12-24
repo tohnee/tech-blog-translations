@@ -28,6 +28,7 @@ The inputs preserve the forms of evidence scientists work with: gel and blot ima
 ### What the agent is given
 
 | **Kind of data** | **Tasks** | **What it includes** |
+|---|---|---|
 | Gels & blots | 31 | Agarose DNA gels, SDS-PAGE gels, Western blots |
 | Protocols, notes & specs | 27 | Protocols and SOPs, lab notebooks and run records, photographed handwritten notes, catalogues, instrument specs, published methods |
 | Tables & instrument exports | 20 | CSV and Excel exports, lane layouts and inventories, raw flow cytometry (FCS) files |
@@ -58,6 +59,7 @@ GPT‑6 Astra substantially improves on GPT‑5.6 Sol, even at low reasoning eff
 ### Performance at xhigh reasoning effort
 
 | **Model** | **Mean reward** | **95% CI** | **Output tokens / task** |
+|---|---|---|---|
 | **GPT‑6 Astra** | 66.7% | 60.3–73.1% | 4,704 |
 | **GPT‑6.1 Sol** | 62.0% | 55.6–68.4% | 5,238 |
 | **GPT‑5.6 Sol** | 43.8% | 37.6–50.0% | 9,099 |
