@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **33** 份 · 待译 **17** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **37** 份 · 待译 **13** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -18,9 +18,9 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | The Software Atelier | [原文归档](../aiecs-articles/posts/armin-ronacher.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Let's Open Source the World | [原文归档](../aiecs-articles/posts/brandon-thomas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 软件工厂需要双向的压力 | [中文](posts/dexter-horthy.md) · [原文归档](../aiecs-articles/posts/dexter-horthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Ship More as a Team of One with Kiro Crew | [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 用 Kiro Crew，一个人一支队伍，交付更多 | [中文](posts/doug-clauson.md) · [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 判断力是最后一份工作 | [中文](posts/ishaan-dey.md) · [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Choose the project you can verify | [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 选择你能验证的项目 | [中文](posts/jarred-sumner.md) · [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | AI 时代的野心 | [中文](posts/jason-liu.md) · [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 你的 AI 不知道什么 | [中文](posts/jeffrey-pinner.md) · [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 棕地工厂守住你已许下的承诺 | [中文](posts/justin-mccarthy.md) · [原文归档](../aiecs-articles/posts/justin-mccarthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
@@ -33,9 +33,9 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Give the PR writer an evidence packet, not another context dump | [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Green Pull Requests Can Still Break the Trunk | [原文归档](../aiecs-articles/posts/online-uber-merging.md) · [出处](<https://www.youtube.com/watch?v=hX140a5klW0>) | 待译 |
-| 2026-11-12 | Build the company around the agent, not a pilot project | [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 围绕智能体建立公司，而不是搞个试点项目 | [中文](posts/quinn-slack.md) · [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Keep the human inside the creative loop | [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 把人留在创造回路之内 | [中文](posts/thariq-shihipar.md) · [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 软件工程的新时代 | [中文](posts/walden-yan.md) · [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-11 | 打造安全的软件工厂 | [中文](posts/andrew-finch.md) · [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
