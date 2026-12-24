@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8990** 份，其中中文原文 **5129** 份。中文对应文件 **3790** 份，待译 **71** 份。
+收录 **36** 个来源，原文归档 **8990** 份，其中中文原文 **5129** 份。中文对应文件 **3798** 份，待译 **63** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -10,7 +10,7 @@
 
 | 来源 | 原文站点 | 原文归档 | 中文 | 待译 | 目录 |
 |---|---|---:|---:|---:|---|
-| OpenAI | openai.com/blog | [312](openai-articles) | [294](openai-articles-zh) | 18 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
+| OpenAI | openai.com/blog | [312](openai-articles) | [302](openai-articles-zh) | 10 | [目录](openai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_OPENAI.md) |
 | Google DeepMind | deepmind.google/blog | [376](deepmind-articles) | [376](deepmind-articles-zh) | 0 | [目录](deepmind-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Gemini | blog.google（gemini 栏目） | [140](gemini-articles) | [140](gemini-articles-zh) | 0 | [目录](gemini-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | Google Blog | blog.google/innovation-and-ai | [268](google-blog-articles) | [268](google-blog-articles-zh) | 0 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
