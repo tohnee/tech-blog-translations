@@ -24,6 +24,20 @@ class DetectionTests(unittest.TestCase):
         self.assertEqual((2, [("other", records["other"])]),
                          detect_new.discovered_links("vllm", records, use_meta=False))
 
+    def test_public_briefs_deduplicate_slug_only_sources_by_host(self):
+        indexes = self.root / "article-indexes"
+        indexes.mkdir()
+        (indexes / "ai-vendor-public-briefs.md").write_text(
+            "[摘要](https://thinkingmachines.ai/blog/taming-reward-seeking/)\n",
+            encoding="utf-8",
+        )
+        self.assertEqual((2, ["another"]), detect_new.discovered_slugs(
+            "thinkingmachines", ["taming-reward-seeking", "another"], use_meta=False
+        ))
+        self.assertEqual((1, ["taming-reward-seeking"]), detect_new.discovered_slugs(
+            "vllm", ["taming-reward-seeking"], use_meta=False
+        ))
+
     def setUp(self):
         self.workspace = tempfile.TemporaryDirectory()
         self.addCleanup(self.workspace.cleanup)

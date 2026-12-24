@@ -323,6 +323,14 @@ def public_brief_urls():
     return urls
 
 
+PUBLIC_BRIEF_HOSTS = {
+    "vllm": {"vllm.ai"},
+    "openai": {"openai.com"},
+    "deepmind": {"blog.google"},
+    "thinkingmachines": {"thinkingmachines.ai"},
+}
+
+
 def discovered_links(source, records, **archive_options):
     have = archived(source, **archive_options)
     briefs = public_brief_urls()
@@ -334,7 +342,13 @@ def discovered_links(source, records, **archive_options):
 
 def discovered_slugs(source, slugs, **archive_options):
     have = archived(source, **archive_options)
-    return len(slugs), sorted(set(slugs) - have)
+    hosts = PUBLIC_BRIEF_HOSTS.get(source, set())
+    briefed = {
+        path.rsplit("/", 1)[-1]
+        for host, path in public_brief_urls()
+        if host in hosts
+    }
+    return len(slugs), sorted(set(slugs) - have - briefed)
 
 
 SGLANG_EXCLUDE = {
