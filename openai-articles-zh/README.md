@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **286** 份 · 待译 **26** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **294** 份 · 待译 **18** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -148,17 +148,17 @@
 | 2026-10-21 | 前沿 AI 的民主治理（第二部分）：赋能网络防御者 | [中文](posts/empowering-cyber-defenders.md) · [原文归档](../openai-articles/posts/empowering-cyber-defenders.md) · [出处](<https://openai.com/index/empowering-cyber-defenders/>) | 译文 |
 | 2026-10-21 | OpenAI 模型即将登陆 Google Cloud | [中文](posts/openai-models-google-cloud.md) · [原文归档](../openai-articles/posts/openai-models-google-cloud.md) · [出处](<https://openai.com/index/openai-models-google-cloud/>) | 译文 |
 | 2026-10-21 | 用数千个 AI 智能体在生物数据中发现新线索 | [中文](posts/scaling-ai-research-for-complex-biological-data.md) · [原文归档](../openai-articles/posts/scaling-ai-research-for-complex-biological-data.md) · [出处](<https://openai.com/index/scaling-ai-research-for-complex-biological-data/>) | 译文 |
-| 2026-10-20 | Franchisee reconciles cash in 94% less time with ChatGPT Work | [原文归档](../openai-articles/posts/ted-taylor-restaurant.md) · [出处](<https://openai.com/index/ted-taylor-restaurant/>) | 待译 |
+| 2026-10-20 | 加盟商借助 ChatGPT Work 将现金对账时间缩短 94% | [中文](posts/ted-taylor-restaurant.md) · [原文归档](../openai-articles/posts/ted-taylor-restaurant.md) · [出处](<https://openai.com/index/ted-taylor-restaurant/>) | 译文 |
 | 2026-10-20 | Terminal X matches senior investor judgment 88.6% with GPT‑6.1 | [原文归档](../openai-articles/posts/terminal-x.md) · [出处](<https://openai.com/index/terminal-x/>) | 待译 |
 | 2026-10-19 | \[ COBOL \] \[ OCaml \] \[ Fortran \] \[ Visual Basic \] 推进低资源编程语言上的代码开发 | [中文](posts/low-resource-programming-languages.md) · [原文归档](../openai-articles/posts/low-resource-programming-languages.md) · [出处](<https://openai.com/index/low-resource-programming-languages/>) | 译文 |
 | 2026-10-16 | Benefit Street Partners 借助 Codex 更快回答问题 | [中文](posts/benefit-street-partners.md) · [原文归档](../openai-articles/posts/benefit-street-partners.md) · [出处](<https://openai.com/index/benefit-street-partners/>) | 译文 |
 | 2026-10-16 | Grupo Boticário 如何用 AI 加深人与人的连接 | [中文](posts/grupo-boticario.md) · [原文归档](../openai-articles/posts/grupo-boticario.md) · [出处](<https://openai.com/index/grupo-boticario/>) | 译文 |
 | 2026-10-16 | Itaú 如何为其全部客户构建生成式 AI | [中文](posts/itau-generative-ai.md) · [原文归档](../openai-articles/posts/itau-generative-ai.md) · [出处](<https://openai.com/index/itau-generative-ai/>) | 译文 |
 | 2026-10-16 | Localiza 如何围绕生成式 AI 重组工作 | [中文](posts/localiza-generative-ai.md) · [原文归档](../openai-articles/posts/localiza-generative-ai.md) · [出处](<https://openai.com/index/localiza-generative-ai/>) | 译文 |
-| 2026-10-16 | Stack Overflow for Agents triples signups with ChatGPT plugin | [原文归档](../openai-articles/posts/stack-overflow-chatgpt-plugin.md) · [出处](<https://openai.com/index/stack-overflow-chatgpt-plugin/>) | 待译 |
+| 2026-10-16 | Stack Overflow for Agents 借 ChatGPT 插件让注册量增至三倍 | [中文](posts/stack-overflow-chatgpt-plugin.md) · [原文归档](../openai-articles/posts/stack-overflow-chatgpt-plugin.md) · [出处](<https://openai.com/index/stack-overflow-chatgpt-plugin/>) | 译文 |
 | 2026-10-15 | 将 GPT-Rosalind 带给学术研究实验室 | [中文](posts/introducing-the-rosalind-academic-plan.md) · [原文归档](../openai-articles/posts/introducing-the-rosalind-academic-plan.md) · [出处](<https://openai.com/index/introducing-the-rosalind-academic-plan/>) | 译文 |
-| 2026-10-15 | Sullivan & Cromwell brings legal expertise into agreement review | [原文归档](../openai-articles/posts/sullivan-cromwell.md) · [出处](<https://openai.com/index/sullivan-cromwell/>) | 待译 |
-| 2026-10-15 | Teaching students to think and learn through questions | [原文归档](../openai-articles/posts/teaching-students-to-think-and-learn-through-questions.md) · [出处](<https://openai.com/index/teaching-students-to-think-and-learn-through-questions/>) | 待译 |
+| 2026-10-15 | Sullivan & Cromwell 将律所专业能力引入协议审查 | [中文](posts/sullivan-cromwell.md) · [原文归档](../openai-articles/posts/sullivan-cromwell.md) · [出处](<https://openai.com/index/sullivan-cromwell/>) | 译文 |
+| 2026-10-15 | 通过提问教学生思考与学习 | [中文](posts/teaching-students-to-think-and-learn-through-questions.md) · [原文归档](../openai-articles/posts/teaching-students-to-think-and-learn-through-questions.md) · [出处](<https://openai.com/index/teaching-students-to-think-and-learn-through-questions/>) | 译文 |
 | 2026-10-14 | Amp 借助 OpenAI 模型让 AI 智能体投身代码之外的工作 | [中文](posts/amp-beyond-coding.md) · [原文归档](../openai-articles/posts/amp-beyond-coding.md) · [出处](<https://openai.com/index/amp-beyond-coding/>) | 译文 |
 | 2026-10-14 | Block 如何基于 OpenAI 技术构建 AI 驱动的安全体系 | [中文](posts/block-ai-powered-security.md) · [原文归档](../openai-articles/posts/block-ai-powered-security.md) · [出处](<https://openai.com/index/block-ai-powered-security/>) | 译文 |
 | 2026-10-14 | SentinelOne 将恶意软件分析从数周缩短到数小时 | [中文](posts/sentinelone.md) · [原文归档](../openai-articles/posts/sentinelone.md) · [出处](<https://openai.com/index/sentinelone/>) | 译文 |
@@ -176,7 +176,7 @@
 | 2026-10-08 | Pollo AI 借助 OpenAI 将创意转化为营销战役 | [中文](posts/pollo-ai.md) · [原文归档](../openai-articles/posts/pollo-ai.md) · [出处](<https://openai.com/index/pollo-ai/>) | 译文 |
 | 2026-10-07 | 面向所有人的 GPT‑6 与智能界面（Intelligent UI） | [中文](posts/gpt-6-for-everyone.md) · [原文归档](../openai-articles/posts/gpt-6-for-everyone.md) · [出处](<https://openai.com/index/gpt-6-for-everyone/>) | 译文 |
 | 2026-10-07 | Radisson Hotel Group 将酒店发现带入 ChatGPT | [中文](posts/radisson.md) · [原文归档](../openai-articles/posts/radisson.md) · [出处](<https://openai.com/index/radisson/>) | 译文 |
-| 2026-10-07 | Helping teens learn, plan, and shape the future of AI | [原文归档](../openai-articles/posts/teens-learn-and-plan.md) · [出处](<https://openai.com/index/teens-learn-and-plan/>) | 待译 |
+| 2026-10-07 | 帮助青少年学习、规划，并塑造 AI 的未来 | [中文](posts/teens-learn-and-plan.md) · [原文归档](../openai-articles/posts/teens-learn-and-plan.md) · [出处](<https://openai.com/index/teens-learn-and-plan/>) | 译文 |
 | 2026-10-06 | 与 Ironclad 一起推进计算机使用 | [中文](posts/advancing-computer-use-with-ironclad.md) · [原文归档](../openai-articles/posts/advancing-computer-use-with-ironclad.md) · [出处](<https://openai.com/index/advancing-computer-use-with-ironclad/>) | 译文 |
 | 2026-10-06 | Atlassian 与 OpenAI 扩大合作，将企业知识转化为行动 | [中文](posts/atlassian-partnership.md) · [原文归档](../openai-articles/posts/atlassian-partnership.md) · [出处](<https://openai.com/index/atlassian-partnership/>) | 译文 |
 | 2026-10-06 | Jump Trading 如何用 ChatGPT 扩展量化研究 | [中文](posts/jump-trading.md) · [原文归档](../openai-articles/posts/jump-trading.md) · [出处](<https://openai.com/index/jump-trading/>) | 译文 |
@@ -243,10 +243,10 @@
 | 2026-09-08 | GPT‑5.6 Sol 如何帮助运行量子计算实验 | [中文](posts/codex-quantum-computing-experiments.md) · [原文归档](../openai-articles/posts/codex-quantum-computing-experiments.md) · [出处](<https://openai.com/index/codex-quantum-computing-experiments/>) | 译文 |
 | 2026-09-08 | 推出 ChatGPT Images 2.5 | [中文](posts/introducing-chatgpt-images-2-5.md) · [原文归档](../openai-articles/posts/introducing-chatgpt-images-2-5.md) · [出处](<https://openai.com/index/introducing-chatgpt-images-2-5/>) | 译文 |
 | 2026-09-08 | 关于 Navier–Stokes 千禧年大奖难题 | [中文](posts/navier-stokes-solution.md) · [原文归档](../openai-articles/posts/navier-stokes-solution.md) · [出处](<https://openai.com/index/navier-stokes-solution/>) | 译文 |
-| 2026-09-08 | OpenAI expands initiatives to support journalism from classrooms to newsrooms | [原文归档](../openai-articles/posts/supporting-journalism-from-classrooms-to-newsrooms.md) · [出处](<https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms/>) | 待译 |
-| 2026-09-08 | Funding grants for new research into AI and teen development | [原文归档](../openai-articles/posts/teen-development-research-grants.md) · [出处](<https://openai.com/index/teen-development-research-grants/>) | 待译 |
+| 2026-09-08 | OpenAI 扩展多项举措，从课堂到新闻编辑室支持新闻业 | [中文](posts/supporting-journalism-from-classrooms-to-newsrooms.md) · [原文归档](../openai-articles/posts/supporting-journalism-from-classrooms-to-newsrooms.md) · [出处](<https://openai.com/index/supporting-journalism-from-classrooms-to-newsrooms/>) | 译文 |
+| 2026-09-08 | 为 AI 与青少年发展领域的新研究提供资助 | [中文](posts/teen-development-research-grants.md) · [原文归档](../openai-articles/posts/teen-development-research-grants.md) · [出处](<https://openai.com/index/teen-development-research-grants/>) | 译文 |
 | 2026-09-08 | The Work Now Within Reach | [原文归档](../openai-articles/posts/the-work-now-within-reach.md) · [出处](<https://openai.com/index/the-work-now-within-reach/>) | 待译 |
-| 2026-09-07 | Supporting independent journalism in Ukraine | [原文归档](../openai-articles/posts/supporting-independent-journalism-in-ukraine.md) · [出处](<https://openai.com/index/supporting-independent-journalism-in-ukraine/>) | 待译 |
+| 2026-09-07 | 支持乌克兰的独立新闻业 | [中文](posts/supporting-independent-journalism-in-ukraine.md) · [原文归档](../openai-articles/posts/supporting-independent-journalism-in-ukraine.md) · [出处](<https://openai.com/index/supporting-independent-journalism-in-ukraine/>) | 译文 |
 | 2026-09-06 | 异类心智 | [中文](posts/an-alien-mind.md) · [原文归档](../openai-articles/posts/an-alien-mind.md) · [出处](<https://openai.com/index/an-alien-mind/>) | 译文 |
 | 2026-09-06 | 研究加速：来自 OpenAI 内部的视角 | [中文](posts/research-acceleration-view-inside-openai.md) · [原文归档](../openai-articles/posts/research-acceleration-view-inside-openai.md) · [出处](<https://openai.com/index/research-acceleration-view-inside-openai/>) | 译文 |
 | 2026-09-03 | Daybreak for Frontline Defenders：投入 10 亿美元保护民生服务 | [中文](posts/daybreak-for-frontline-defenders.md) · [原文归档](../openai-articles/posts/daybreak-for-frontline-defenders.md) · [出处](<https://openai.com/index/daybreak-for-frontline-defenders/>) | 译文 |
