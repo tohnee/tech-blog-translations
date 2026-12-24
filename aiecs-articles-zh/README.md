@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **45** 份 · 待译 **5** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **49** 份 · 待译 **1** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -24,14 +24,14 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | AI 时代的野心 | [中文](posts/jason-liu.md) · [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 你的 AI 不知道什么 | [中文](posts/jeffrey-pinner.md) · [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 棕地工厂守住你已许下的承诺 | [中文](posts/justin-mccarthy.md) · [原文归档](../aiecs-articles/posts/justin-mccarthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Exploring Claude's Frontier | [原文归档](../aiecs-articles/posts/lance-martin.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 探索 Claude 的前沿 | [中文](posts/lance-martin.md) · [原文归档](../aiecs-articles/posts/lance-martin.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 在仍未攻克的工程工作上训练模型 | [中文](posts/melvin-johnson.md) · [原文归档](../aiecs-articles/posts/melvin-johnson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 你的智能体讨厌你的命令行工具 | [中文](posts/online-ayush-cli.md) · [原文归档](../aiecs-articles/posts/online-ayush-cli.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 如果你非要口头「虐待」你的智能体，至少把结果标注下来 | [中文](posts/online-brian-douglas.md) · [原文归档](../aiecs-articles/posts/online-brian-douglas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 智能体让代码变免费了，维护它却没有变便宜 | [中文](posts/online-dmitry-maintenance.md) · [原文归档](../aiecs-articles/posts/online-dmitry-maintenance.md) · [出处](<https://www.youtube.com/watch?v=oeknLUsN_GE>) | 转写译文 |
 | 2026-11-12 | 谁来评审机器人？ | [中文](posts/online-robinhood-review.md) · [原文归档](../aiecs-articles/posts/online-robinhood-review.md) · [出处](<https://www.youtube.com/watch?v=MQiojLnK-E0>) | 转写译文 |
 | 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
-| 2026-11-12 | Give the PR writer an evidence packet, not another context dump | [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 给 PR 写手一份证据包，而不是又倒一堆上下文 | [中文](posts/online-stephen-cassandra.md) · [原文归档](../aiecs-articles/posts/online-stephen-cassandra.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Green Pull Requests Can Still Break the Trunk | [原文归档](../aiecs-articles/posts/online-uber-merging.md) · [出处](<https://www.youtube.com/watch?v=hX140a5klW0>) | 待译 |
 | 2026-11-12 | 围绕智能体建立公司，而不是搞个试点项目 | [中文](posts/quinn-slack.md) · [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
@@ -62,7 +62,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | 动作的自动补全：从 UI 到数据库的系统 1 | [中文](posts/scott-roberts.md) · [原文归档](../aiecs-articles/posts/scott-roberts.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 2026 年的大模型 | [中文](posts/simon-willison.md) · [原文归档](../aiecs-articles/posts/simon-willison.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | 软件工厂：逃离垃圾山 | [中文](posts/steve-yegge.md) · [原文归档](../aiecs-articles/posts/steve-yegge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
-| 2026-11-11 | Your Automation Is Overthinking It | [原文归档](../aiecs-articles/posts/uipath.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | How to build an agent that builds the culture | [原文归档](../aiecs-articles/posts/zach-bruggeman.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 你的自动化想太多了 | [中文](posts/uipath.md) · [原文归档](../aiecs-articles/posts/uipath.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
+| 2026-11-11 | 如何打造一个能塑造文化的智能体 | [中文](posts/zach-bruggeman.md) · [原文归档](../aiecs-articles/posts/zach-bruggeman.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 
 <!-- END GENERATED INDEX -->
