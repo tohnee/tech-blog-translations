@@ -4,14 +4,14 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **16** 份 · 中文 **15** 份 · 待译 **1** 份 · [原文目录](../haoailab-articles)
+> 原文归档 **16** 份 · 中文 **16** 份 · 待译 **0** 份 · [原文目录](../haoailab-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
 | 2026-12-21 | HLSE：人类最后的推理服务引擎 | [中文](posts/hlse.md) · [原文归档](../haoailab-articles/posts/hlse.md) · [出处](<https://haoailab.com/blogs/hlse/>) | 译文 |
-| 2026-12-09 | FastPAN2: Distilling a 29B World Model to 8 Steps with VSA2 | [原文归档](../haoailab-articles/posts/fastpan2.md) · [出处](<https://haoailab.com/blogs/fastpan2/>) | 待译 |
+| 2026-12-09 | FastPAN2：用 VSA2 把 29B 世界模型蒸馏到 8 步 | [中文](posts/fastpan2.md) · [原文归档](../haoailab-articles/posts/fastpan2.md) · [出处](<https://haoailab.com/blogs/fastpan2/>) | 译文 |
 | 2026-11-24 | FastKandinsky 6 QAD | [中文](posts/fastkandinsky-6-qad.md) · [原文归档](../haoailab-articles/posts/fastkandinsky-6-qad.md) · [出处](<https://haoailab.com/blogs/fastkandinsky-6-qad/>) | 译文 |
 | 2026-11-20 | 面向 RSI 的可热编辑 LLM 基础设施 | [中文](posts/rsibox.md) · [原文归档](../haoailab-articles/posts/rsibox.md) · [出处](<https://haoailab.com/blogs/rsibox/>) | 译文 |
 | 2026-11-19 | FastVideo Dreamverse Harness：本地优先的 AI 电影制作，就在你自己的 GPU 上 | [中文](posts/dreamverse-harness.md) · [原文归档](../haoailab-articles/posts/dreamverse-harness.md) · [出处](<https://haoailab.com/blogs/dreamverse-harness/>) | 译文 |
