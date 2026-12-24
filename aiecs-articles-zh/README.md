@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **13** 份 · 待译 **37** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **17** 份 · 待译 **33** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -19,7 +19,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Let's Open Source the World | [原文归档](../aiecs-articles/posts/brandon-thomas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | A software factory needs pressure in both directions | [原文归档](../aiecs-articles/posts/dexter-horthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Ship More as a Team of One with Kiro Crew | [原文归档](../aiecs-articles/posts/doug-clauson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | Judgement is the last job | [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 判断力是最后一份工作 | [中文](posts/ishaan-dey.md) · [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Choose the project you can verify | [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Ambition in AI | [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 你的 AI 不知道什么 | [中文](posts/jeffrey-pinner.md) · [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
@@ -36,7 +36,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Build the company around the agent, not a pilot project | [原文归档](../aiecs-articles/posts/quinn-slack.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | 代码仍然需要在乎它的人 | [中文](posts/syntax-lunch.md) · [原文归档](../aiecs-articles/posts/syntax-lunch.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Keep the human inside the creative loop | [原文归档](../aiecs-articles/posts/thariq-shihipar.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | A New Age of Software Engineering | [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 软件工程的新时代 | [中文](posts/walden-yan.md) · [原文归档](../aiecs-articles/posts/walden-yan.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Software Engineering Is Becoming Factory Engineering | [原文归档](../aiecs-articles/posts/zach-lloyd.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-11 | Building a Safe Software Factory | [原文归档](../aiecs-articles/posts/andrew-finch.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | The Rise of the Agent Workforce: Rethinking Agent Infrastructure | [原文归档](../aiecs-articles/posts/ankit-mathur.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
@@ -60,8 +60,8 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | 技能的说明不等于技能的行为 | [中文](posts/online-zenity-skills.md) · [原文归档](../aiecs-articles/posts/online-zenity-skills.md) · [出处](<https://www.youtube.com/watch?v=_7P580m4kPY>) | 转写译文 |
 | 2026-11-11 | I deleted 90% of my harness (And It Got Better) | [原文归档](../aiecs-articles/posts/philipp-schmid.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | Autocomplete for Actions: System One from the UI to the DB | [原文归档](../aiecs-articles/posts/scott-roberts.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | 2026 in LLMs | [原文归档](../aiecs-articles/posts/simon-willison.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
-| 2026-11-11 | Software Factories: Escape from Trash Mountain | [原文归档](../aiecs-articles/posts/steve-yegge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 2026 年的大模型 | [中文](posts/simon-willison.md) · [原文归档](../aiecs-articles/posts/simon-willison.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
+| 2026-11-11 | 软件工厂：逃离垃圾山 | [中文](posts/steve-yegge.md) · [原文归档](../aiecs-articles/posts/steve-yegge.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Your Automation Is Overthinking It | [原文归档](../aiecs-articles/posts/uipath.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | How to build an agent that builds the culture | [原文归档](../aiecs-articles/posts/zach-bruggeman.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 
