@@ -18,7 +18,7 @@ translated: 2026-12-24
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 
-**[00:02]** 我来自 AWS 的自动推理（automated reasoning）团队。今天我要讲的是我最近参与的一个项目，叫 KO Specification Analyzer。我们用了一些涉及形式化方法（formal methods）与自动推理的技术，在规格说明（specification）交给你编码智能体（coding agent）写代码之前，先对它做验证。
+**[00:02]** 我来自 AWS 的自动推理（automated reasoning）团队。今天我要讲的是我最近参与的一个项目，叫规格分析器（Specification Analyzer）。我们用了一些涉及形式化方法（formal methods）与自动推理的技术，在规格说明（specification）交给你编码智能体（coding agent）写代码之前，先对它做验证。
 
 **[00:30]** 我们来看一个具体的 bug。这是一个规格说明片段，比如里面有两条规则。规则二说：当订单被提交时——假设这是一个普通电商网站——当订单被提交且库存不可用时，我们将该订单置为延期交付（back order）。单独读的话这没毛病。而同一个规格说明文件里还有另一条规则，就是你交给编码智能体的那份文件，它说：任何订单
 

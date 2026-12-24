@@ -8,7 +8,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **50** 份 · 中文 **5** 份 · 待译 **45** 份 · [原文目录](../aiecs-articles)
+> 原文归档 **50** 份 · 中文 **9** 份 · 待译 **41** 份 · [原文目录](../aiecs-articles)
 
 ## 归档目录
 
@@ -22,12 +22,12 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-12 | Judgement is the last job | [原文归档](../aiecs-articles/posts/ishaan-dey.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Choose the project you can verify | [原文归档](../aiecs-articles/posts/jarred-sumner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Ambition in AI | [原文归档](../aiecs-articles/posts/jason-liu.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | What Your AI Doesn't Know | [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 你的 AI 不知道什么 | [中文](posts/jeffrey-pinner.md) · [原文归档](../aiecs-articles/posts/jeffrey-pinner.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Brownfield factories keep the promises you already made | [原文归档](../aiecs-articles/posts/justin-mccarthy.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Exploring Claude's Frontier | [原文归档](../aiecs-articles/posts/lance-martin.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
 | 2026-11-12 | Train on the engineering work that still fails | [原文归档](../aiecs-articles/posts/melvin-johnson.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | Your agent hates your CLI | [原文归档](../aiecs-articles/posts/online-ayush-cli.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
-| 2026-11-12 | If You Are Going to Verbally Abuse Your Agents, at Least Label the Outcome | [原文归档](../aiecs-articles/posts/online-brian-douglas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 待译 |
+| 2026-11-12 | 你的智能体讨厌你的命令行工具 | [中文](posts/online-ayush-cli.md) · [原文归档](../aiecs-articles/posts/online-ayush-cli.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
+| 2026-11-12 | 如果你非要口头「虐待」你的智能体，至少把结果标注下来 | [中文](posts/online-brian-douglas.md) · [原文归档](../aiecs-articles/posts/online-brian-douglas.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
 | 2026-11-12 | Agents Made Code Free. Maintaining It Didn't Get Cheaper. | [原文归档](../aiecs-articles/posts/online-dmitry-maintenance.md) · [出处](<https://www.youtube.com/watch?v=oeknLUsN_GE>) | 待译 |
 | 2026-11-12 | Who reviews the bots? | [原文归档](../aiecs-articles/posts/online-robinhood-review.md) · [出处](<https://www.youtube.com/watch?v=MQiojLnK-E0>) | 待译 |
 | 2026-11-12 | 寻找更优的模型服务配方 | [中文](posts/online-rohan-optimization.md) · [原文归档](../aiecs-articles/posts/online-rohan-optimization.md) · [出处](<https://www.youtube.com/watch?v=y9JtCCZP2MQ>) | 转写译文 |
@@ -49,7 +49,7 @@ Lauren Tan（SpaceXSI）演讲《All Code Is Slop (Except Mine)》发表于 2026
 | 2026-11-11 | cloudflare is a neolab | [原文归档](../aiecs-articles/posts/michelle-chen.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | What will you build when AI is 10× faster? | [原文归档](../aiecs-articles/posts/natalie-serrino.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 规格说明也会出 bug | [中文](posts/online-aws-specification-analyzer.md) · [原文归档](../aiecs-articles/posts/online-aws-specification-analyzer.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
-| 2026-11-11 | The Improvement Loop Is the Product | [原文归档](../aiecs-articles/posts/online-cline-rsi.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
+| 2026-11-11 | 改进回路本身就是产品 | [中文](posts/online-cline-rsi.md) · [原文归档](../aiecs-articles/posts/online-cline-rsi.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
 | 2026-11-11 | Duolingo's Test-Writing Agent Is a Pull-Request Lifecycle, Not a Prompt | [原文归档](../aiecs-articles/posts/online-duolingo-tests.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | The harness has to finish the job | [原文归档](../aiecs-articles/posts/online-harvey-agent-platform.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 待译 |
 | 2026-11-11 | 在智能体行动之前，先读懂推理状态 | [中文](posts/online-inference-security.md) · [原文归档](../aiecs-articles/posts/online-inference-security.md) · [出处](<https://www.youtube.com/watch?v=ZZ19zhYnDKY>) | 转写译文 |
