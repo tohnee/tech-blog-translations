@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **310** 份 · 待译 **2** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **312** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -198,7 +198,7 @@
 | 2026-09-28 | 迈向前沿 AI 训练的安全案例 | [中文](posts/towards-safety-cases-for-frontier-ai-training.md) · [原文归档](../openai-articles/posts/towards-safety-cases-for-frontier-ai-training.md) · [出处](<https://openai.com/index/towards-safety-cases-for-frontier-ai-training/>) | 译文 |
 | 2026-09-25 | Lowe's 借助 OpenAI 回答数百万个家装问题 | [中文](posts/lowes.md) · [原文归档](../openai-articles/posts/lowes.md) · [出处](<https://openai.com/index/lowes/>) | 译文 |
 | 2026-09-25 | Proaction 用 Codex 实现销售额提升 60%、节省超过 75 小时 | [中文](posts/proaction.md) · [原文归档](../openai-articles/posts/proaction.md) · [出处](<https://openai.com/index/proaction/>) | 译文 |
-| 2026-09-25 | Wayfair boosts catalog accuracy and support speed with OpenAI | [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 待译 |
+| 2026-09-25 | Wayfair 借 OpenAI 提升商品目录准确率与支持响应速度 | [中文](posts/wayfair.md) · [原文归档](../openai-articles/posts/wayfair.md) · [出处](<https://openai.com/index/wayfair/>) | 译文 |
 | 2026-09-23 | Airbnb 扩大对 GPT‑6 Astra 及 OpenAI 前沿模型的使用 | [中文](posts/airbnb-gpt-6-astra.md) · [原文归档](../openai-articles/posts/airbnb-gpt-6-astra.md) · [出处](<https://openai.com/index/airbnb-gpt-6-astra/>) | 译文 |
 | 2026-09-23 | ChatGPT Ads 扩展至东南亚和台湾 | [中文](posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [原文归档](../openai-articles/posts/chatgpt-ads-expands-southeast-asia-taiwan.md) · [出处](<https://openai.com/index/chatgpt-ads-expands-southeast-asia-taiwan/>) | 译文 |
 | 2026-09-23 | Grab 与 OpenAI 将实用 AI 技能带到东南亚 | [中文](posts/grab-openai-ai-skills-southeast-asia.md) · [原文归档](../openai-articles/posts/grab-openai-ai-skills-southeast-asia.md) · [出处](<https://openai.com/index/grab-openai-ai-skills-southeast-asia/>) | 译文 |
@@ -217,7 +217,7 @@
 | 2026-09-21 | 为 AI 的下一个阶段构建标准 | [中文](posts/building-standards-next-phase-ai.md) · [原文归档](../openai-articles/posts/building-standards-next-phase-ai.md) · [出处](<https://openai.com/index/building-standards-next-phase-ai/>) | 译文 |
 | 2026-09-21 | 以全新学习路径扩展 OpenAI Academy | [中文](posts/expanding-openai-academy-with-new-learning-paths.md) · [原文归档](../openai-articles/posts/expanding-openai-academy-with-new-learning-paths.md) · [出处](<https://openai.com/index/expanding-openai-academy-with-new-learning-paths/>) | 译文 |
 | 2026-09-21 | Higgsfield AI 借助 GPT-6 Astra 一天内上线新视频功能 | [中文](posts/higgsfield-from-prompt-to-production-with-astra.md) · [原文归档](../openai-articles/posts/higgsfield-from-prompt-to-production-with-astra.md) · [出处](<https://openai.com/index/higgsfield-from-prompt-to-production-with-astra/>) | 译文 |
-| 2026-09-21 | V7 cuts costs 78% while boosting accuracy with GPT‑5.6 Luna | [原文归档](../openai-articles/posts/v7.md) · [出处](<https://openai.com/index/v7/>) | 待译 |
+| 2026-09-21 | V7 借 GPT‑5.6 Luna 降低 78% 成本，同时提升准确率 | [中文](posts/v7.md) · [原文归档](../openai-articles/posts/v7.md) · [出处](<https://openai.com/index/v7/>) | 译文 |
 | 2026-09-18 | 发布澳大利亚青年安全蓝图 | [中文](posts/australian-youth-safety-blueprint.md) · [原文归档](../openai-articles/posts/australian-youth-safety-blueprint.md) · [出处](<https://openai.com/index/australian-youth-safety-blueprint/>) | 译文 |
 | 2026-09-17 | 推出 Astra for Law | [中文](posts/astra-for-law.md) · [原文归档](../openai-articles/posts/astra-for-law.md) · [出处](<https://openai.com/index/astra-for-law/>) | 译文 |
 | 2026-09-17 | Cooley 如何用 ChatGPT 加速 IPO 工作 | [中文](posts/cooley-gopublic.md) · [原文归档](../openai-articles/posts/cooley-gopublic.md) · [出处](<https://openai.com/index/cooley-gopublic/>) | 译文 |
