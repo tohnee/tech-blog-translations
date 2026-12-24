@@ -10,12 +10,13 @@ TSMC 晶圆供应协议一文同时存于 `tsmc-the-drug-dealer-is-trying-to` �
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **358** 份 · 中文 **358** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SEMIANALYSIS.md) · [原文目录](../semianalysis-articles)
+> 原文归档 **359** 份 · 中文 **359** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SEMIANALYSIS.md) · [原文目录](../semianalysis-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 原文标题 | 作者 | 归档入口 | 状态 |
 |---|---|---|---|---|---|
+| 2026-12-23 | 国会正梦游般滑向对华战争 | Congress Is Sleepwalking Into War With China | Dylan Patel, Daniel Nishball, Jordan Nanos, Chaim Eisenberg | [中文](posts/congress-is-sleepwalking-into-war.md) · [原文归档](../semianalysis-articles/posts/congress-is-sleepwalking-into-war.md) · [出处](<https://newsletter.semianalysis.com/p/congress-is-sleepwalking-into-war>) | 公开预览 |
 | 2026-12-20 | 中国的西得克萨斯:走进内蒙古 34GW 数据中心市场 | China’s West Texas: Inside Inner Mongolia’s 34GW Datacenter Market | Everlyn Tan, Xiaopeng Laoban, Jeremie Eliahou Ontiveros, Dylan Patel | [中文](posts/chinas-west-texas-inside-inner-mongolias.md) · [原文归档](../semianalysis-articles/posts/chinas-west-texas-inside-inner-mongolias.md) · [出处](<https://newsletter.semianalysis.com/p/chinas-west-texas-inside-inner-mongolias>) | 公开预览 |
 | 2026-12-17 | 我们信仰硅锭:马斯克迈向美国光伏霸权的连番动作 | Ingot We Trust: Musk’s Moves Towards U.S. Solar Supremacy | Chaim Eisenberg, Robert Boswall, Wega Chu, Simi Sherman, Dylan Patel | [中文](posts/ingot-we-trust-musks-moves-towards.md) · [原文归档](../semianalysis-articles/posts/ingot-we-trust-musks-moves-towards.md) · [出处](<https://newsletter.semianalysis.com/p/ingot-we-trust-musks-moves-towards>) | 公开预览 |
 | 2026-12-12 | 美国会缺人建数据中心吗? | Is the US Running Out of People to Build Datacenters? | Nicolas Bontigui, Jeremie Eliahou Ontiveros, Reyk Knuhtsen, Dylan Patel | [中文](posts/is-the-us-running-out-of-people-to.md) · [原文归档](../semianalysis-articles/posts/is-the-us-running-out-of-people-to.md) · [出处](<https://newsletter.semianalysis.com/p/is-the-us-running-out-of-people-to>) | 公开预览 |

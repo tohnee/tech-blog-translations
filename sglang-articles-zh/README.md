@@ -8,12 +8,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **133** 份 · 中文 **133** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
+> 原文归档 **134** 份 · 中文 **134** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_SGLANG.md) · [原文目录](../sglang-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-23 | 在 H200 上基于 SGLang PD 分离优化 DeepSeek‑V4.1‑Flash（二） | [中文](2026-12-23-deepseek-v41-flash-h200-1p1d.md) · [原文归档](../sglang-articles/2026-12-23-deepseek-v41-flash-h200-1p1d.md) · [出处](<https://lmsys.org/blog/2026-12-23-deepseek-v41-flash-h200-1p1d/>) | 译文 |
 | 2026-12-16 | 在 H200 上高效服务 GLM‑5.3‑Flash‑MXFP4：把内存节省转化为吞吐量 | [中文](2026-12-16-glm53-mxfp4-h200.md) · [原文归档](../sglang-articles/2026-12-16-glm53-mxfp4-h200.md) · [出处](<https://lmsys.org/blog/2026-12-16-glm53-mxfp4-h200/>) | 译文 |
 | 2026-12-11 | SGLang 中的生成式检索：生产规模的约束束搜索 | [中文](2026-12-11-sglang-generative-retrieval.md) · [原文归档](../sglang-articles/2026-12-11-sglang-generative-retrieval.md) · [出处](<https://lmsys.org/blog/2026-12-11-sglang-generative-retrieval/>) | 译文 |
 | 2026-12-08 | Qwen3.8‑Flash‑Next 在 AMD Instinct™ MI355X 上：基于 SGLang 的快速推理服务与优化 | [中文](2026-12-08-qwen38-flash-next-mi355x.md) · [原文归档](../sglang-articles/2026-12-08-qwen38-flash-next-mi355x.md) · [出处](<https://lmsys.org/blog/2026-12-08-qwen38-flash-next-mi355x/>) | 译文 |
