@@ -8,7 +8,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **203** 份 · 待译 **109** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **312** 份 · 中文 **206** 份 · 待译 **106** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
@@ -42,7 +42,7 @@
 | 2026-12-08 | 规模化协调应对关键漏洞 | [中文](posts/vulnerability-response-with-ai.md) · [原文归档](../openai-articles/posts/vulnerability-response-with-ai.md) · [出处](<https://openai.com/index/vulnerability-response-with-ai/>) | 译文 |
 | 2026-12-05 | Joint statement from OpenAI and Anthropic on recent advances in cryptography | [原文归档](../openai-articles/posts/joint-statement-recent-advances-cryptography.md) · [出处](<https://openai.com/index/joint-statement-recent-advances-cryptography/>) | 待译 |
 | 2026-12-04 | 为加州公务人员扩大 AI 获取渠道 | [中文](posts/expanding-ai-access-california-government.md) · [原文归档](../openai-articles/posts/expanding-ai-access-california-government.md) · [出处](<https://openai.com/index/expanding-ai-access-california-government/>) | 译文 |
-| 2026-12-03 | How we measure alignment | [原文归档](../openai-articles/posts/how-we-measure-alignment.md) · [出处](<https://openai.com/index/how-we-measure-alignment/>) | 待译 |
+| 2026-12-03 | 我们如何衡量对齐 | [中文](posts/how-we-measure-alignment.md) · [原文归档](../openai-articles/posts/how-we-measure-alignment.md) · [出处](<https://openai.com/index/how-we-measure-alignment/>) | 译文 |
 | 2026-12-02 | 让 dot 触达 ChatGPT 的更多用户 | [中文](posts/bringing-dots-to-more-people-in-chatgpt.md) · [原文归档](../openai-articles/posts/bringing-dots-to-more-people-in-chatgpt.md) · [出处](<https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/>) | 译文 |
 | 2026-12-02 | OpenAI 与 Salesforce 扩大合作，把 Salesforce 工作流引入 ChatGPT 与 dots | [中文](posts/expanding-our-salesforce-partnership.md) · [原文归档](../openai-articles/posts/expanding-our-salesforce-partnership.md) · [出处](<https://openai.com/index/expanding-our-salesforce-partnership/>) | 译文 |
 | 2026-12-02 | Joint statement on transition to post-quantum cryptography | [原文归档](../openai-articles/posts/joint-statement-post-quantum-cryptography.md) · [出处](<https://openai.com/index/joint-statement-post-quantum-cryptography/>) | 待译 |
@@ -116,7 +116,7 @@
 | 2026-10-30 | 让网站更便捷地表达 AI 训练偏好 | [中文](posts/helping-websites-express-ai-training-preferences.md) · [原文归档](../openai-articles/posts/helping-websites-express-ai-training-preferences.md) · [出处](<https://openai.com/index/helping-websites-express-ai-training-preferences/>) | 译文 |
 | 2026-10-29 | Control Room | [中文](posts/control-room.md) · [原文归档](../openai-articles/posts/control-room.md) · [出处](<https://openai.com/index/control-room/>) | 译文 |
 | 2026-10-29 | Credit Saison 在 ChatGPT Enterprise 试点中实现 954% 的投资回报率 | [中文](posts/credit-saison.md) · [原文归档](../openai-articles/posts/credit-saison.md) · [出处](<https://openai.com/index/credit-saison/>) | 译文 |
-| 2026-10-29 | How we detect frontier model misalignment | [原文归档](../openai-articles/posts/how-we-detect-frontier-model-misalignment.md) · [出处](<https://openai.com/index/how-we-detect-frontier-model-misalignment/>) | 待译 |
+| 2026-10-29 | 我们如何检测前沿模型失准 | [中文](posts/how-we-detect-frontier-model-misalignment.md) · [原文归档](../openai-articles/posts/how-we-detect-frontier-model-misalignment.md) · [出处](<https://openai.com/index/how-we-detect-frontier-model-misalignment/>) | 译文 |
 | 2026-10-29 | How Ropes & Gray is developing AI for transactional diligence | [原文归档](../openai-articles/posts/ropes-gray-ai-diligence.md) · [出处](<https://openai.com/index/ropes-gray-ai-diligence/>) | 待译 |
 | 2026-10-29 | An updated Model Spec for more capable and beneficial AI | [原文归档](../openai-articles/posts/updated-model-spec.md) · [出处](<https://openai.com/index/updated-model-spec/>) | 待译 |
 | 2026-10-28 | Legora is building the agentic operating system for legal work | [原文归档](../openai-articles/posts/legora.md) · [出处](<https://openai.com/index/legora/>) | 待译 |
@@ -224,7 +224,7 @@
 | 2026-09-17 | Endava 如何用 Codex 构建智能体式组织 | [中文](posts/endava.md) · [原文归档](../openai-articles/posts/endava.md) · [出处](<https://openai.com/index/endava/>) | 译文 |
 | 2026-09-16 | 帮助老年人在日常生活中使用 AI | [中文](posts/helping-older-adults-use-ai-in-everyday-life.md) · [原文归档](../openai-articles/posts/helping-older-adults-use-ai-in-everyday-life.md) · [出处](<https://openai.com/index/helping-older-adults-use-ai-in-everyday-life/>) | 译文 |
 | 2026-09-16 | Hex 借助 GPT-6 Astra 把复杂分析变成可视化报告 | [中文](posts/hex-gpt-6-astra.md) · [原文归档](../openai-articles/posts/hex-gpt-6-astra.md) · [出处](<https://openai.com/index/hex-gpt-6-astra/>) | 译文 |
-| 2026-09-16 | How to connect AI usage to business value | [原文归档](../openai-articles/posts/how-to-connect-ai-usage-to-business-value.md) · [出处](<https://openai.com/index/how-to-connect-ai-usage-to-business-value/>) | 待译 |
+| 2026-09-16 | 如何将 AI 使用与业务价值关联起来 | [中文](posts/how-to-connect-ai-usage-to-business-value.md) · [原文归档](../openai-articles/posts/how-to-connect-ai-usage-to-business-value.md) · [出处](<https://openai.com/index/how-to-connect-ai-usage-to-business-value/>) | 译文 |
 | 2026-09-16 | Our framework for reporting model misalignment | [原文归档](../openai-articles/posts/model-misalignment-reporting-framework.md) · [出处](<https://openai.com/index/model-misalignment-reporting-framework/>) | 待译 |
 | 2026-09-16 | Reimagining advertising with AI | [原文归档](../openai-articles/posts/reimagining-advertising-with-ai.md) · [出处](<https://openai.com/index/reimagining-advertising-with-ai/>) | 待译 |
 | 2026-09-16 | How workers are unlocking new ways of working | [原文归档](../openai-articles/posts/unlocking-new-ways-of-working.md) · [出处](<https://openai.com/index/unlocking-new-ways-of-working/>) | 待译 |

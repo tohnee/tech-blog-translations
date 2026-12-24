@@ -12,9 +12,10 @@ This post outlines three approaches to alignment measurement we currently invest
 **The table below summarizes the main strengths and limitations of each approach:**
 
 | **Approach** | **Useful for** | **Limitations** |
-|  | Compare models and track progress or regressions over timeRepeatable failures help diagnose problems and test fixes. | Susceptible to metagaming, where models reason about how they are being evaluated or rewardedLimited to known failure modes and covered environments.Gains on the evaluation suite may not transfer to production. |
-|  | Observe behavior on real tasks with real tools and constraints.Discover unexpected failures, including in long interactions.Check whether offline evals predict deployment behavior. | Changing users, tasks, and settings complicate model comparisons.Rare failures require substantial observation.It is risky to rely on deployment to discover severe failuresMonitoring can miss failures; blocking safeguards can mask what models would otherwise do. |
-|  | Find serious failures that routine usage or static tests might miss.Discover new failure modes and red team safeguards | Results depend on methods, access, and search budget.Finding a failure does not establish its production frequency.If synthetic setups differ from deployment it can limit relevance. |
+|---|---|---|
+| **Static evals** | Compare models and track progress or regressions over time.<br>Repeatable failures help diagnose problems and test fixes. | Susceptible to metagaming, where models reason about how they are being evaluated or rewarded.<br>Limited to known failure modes and covered environments.<br>Gains on the evaluation suite may not transfer to production. |
+| **Understanding behavior during training and deployment** | Observe behavior on real tasks with real tools and constraints.<br>Discover unexpected failures, including in long interactions.<br>Check whether offline evals predict deployment behavior. | Changing users, tasks, and settings complicate model comparisons.<br>Rare failures require substantial observation.<br>It is risky to rely on deployment to discover severe failures.<br>Monitoring can miss failures; blocking safeguards can mask what models would otherwise do. |
+| **Adversarial auditing** | Find serious failures that routine usage or static tests might miss.<br>Discover new failure modes and red team safeguards | Results depend on methods, access, and search budget.<br>Finding a failure does not establish its production frequency.<br>If synthetic setups differ from deployment it can limit relevance. |
 
 ## 1. Measuring known risks: static evals
 
