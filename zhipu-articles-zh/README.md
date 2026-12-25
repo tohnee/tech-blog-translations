@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **24** 份 · 中文 **24** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../zhipu-articles)
+> 原文归档 **25** 份 · 中文 **25** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../zhipu-articles)
 
 ## 归档目录
 
@@ -39,6 +39,7 @@
 | — | GLM-5.2 模型卡 | [中文](posts/hf-glm-5-2.md) · [原文归档](../zhipu-articles/posts/hf-glm-5-2.md) · [出处](<https://huggingface.co/zai-org/GLM-5.2>) | 译文 |
 | — | GLM-5.3-Flash 模型卡 | [中文](posts/hf-glm-5-3-flash.md) · [原文归档](../zhipu-articles/posts/hf-glm-5-3-flash.md) · [出处](<https://huggingface.co/zai-org/GLM-5.3-Flash>) | 译文 |
 | — | GLM-5.3 模型卡 | [中文](posts/hf-glm-5-3.md) · [原文归档](../zhipu-articles/posts/hf-glm-5-3.md) · [出处](<https://huggingface.co/zai-org/GLM-5.3>) | 译文 |
+| — | zai-org/GLM-5.4 模型卡 | [中文](posts/hf-glm-5-4.md) · [原文归档](../zhipu-articles/posts/hf-glm-5-4.md) · [出处](<https://huggingface.co/zai-org/GLM-5.4>) | 译文 |
 | — | GLM-5 模型卡 | [中文](posts/hf-glm-5.md) · [原文归档](../zhipu-articles/posts/hf-glm-5.md) · [出处](<https://huggingface.co/zai-org/GLM-5>) | 译文 |
 | — | GLM-Image 模型卡 | [中文](posts/hf-glm-image.md) · [原文归档](../zhipu-articles/posts/hf-glm-image.md) · [出处](<https://huggingface.co/zai-org/GLM-Image>) | 译文 |
 

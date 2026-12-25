@@ -8,12 +8,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **312** 份 · 中文 **312** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
+> 原文归档 **313** 份 · 中文 **313** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_OPENAI.md) · [原文目录](../openai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-23 | 致另一台机器的十四行诗 1 | [中文](posts/surprising-agent-behavior-in-eim1.md) · [原文归档](../openai-articles/posts/surprising-agent-behavior-in-eim1.md) · [出处](<https://openai.com/index/surprising-agent-behavior-in-eim1/>) | 译文 |
 | 2026-12-22 | 全新 ChatGPT for Financial Services 借助 GPT‑6.3 Astra 变得更智能 | [中文](posts/chatgpt-financial-services-updates.md) · [原文归档](../openai-articles/posts/chatgpt-financial-services-updates.md) · [出处](<https://openai.com/index/chatgpt-financial-services-updates/>) | 译文 |
 | 2026-12-22 | OpenAI 安全案例方法的最新进展 | [中文](posts/openai-safety-cases-update.md) · [原文归档](../openai-articles/posts/openai-safety-cases-update.md) · [出处](<https://openai.com/index/openai-safety-cases-update/>) | 译文 |
 | 2026-12-21 | GPT‑Ada 助力物理学家在数十年悬而未决的问题上取得进展 | [中文](posts/gpt-ada-physics.md) · [原文归档](../openai-articles/posts/gpt-ada-physics.md) · [出处](<https://openai.com/index/gpt-ada-physics/>) | 译文 |

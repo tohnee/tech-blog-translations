@@ -4,7 +4,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **24** 份 · 中文 **24** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../ling-articles)
+> 原文归档 **25** 份 · 中文 **25** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../ling-articles)
 
 ## 归档目录
 
@@ -28,6 +28,7 @@
 | — | inclusionAI/BiDex-100 | [中文](posts/BiDex-100.md) · [原文归档](../ling-articles/posts/BiDex-100.md) · [出处](<https://github.com/inclusionAI/BiDex-100/blob/master/README.md>) | 译文 |
 | — | inclusionAI/DocGallery — 富文档多跳视觉推理基准 | [中文](posts/DocGallery.md) · [原文归档](../ling-articles/posts/DocGallery.md) · [出处](<https://github.com/inclusionAI/DocGallery>) | 译文 |
 | — | inclusionAI/GroovaScore — GroovaScore：面向人类创作与 AI 生成声乐及器乐音乐的美学评测基准 | [中文](posts/GroovaScore.md) · [原文归档](../ling-articles/posts/GroovaScore.md) · [出处](<https://github.com/inclusionAI/GroovaScore/blob/main/README.md>) | 译文 |
+| — | Ling-Harness：面向长时程工作的终端编程智能体 | [中文](posts/Ling-Harness.md) · [原文归档](../ling-articles/posts/Ling-Harness.md) · [出处](<https://github.com/inclusionAI/Ling-Harness>) | 译文 |
 | — | Ling：InclusionAI 开源的 MoE 大语言模型 | [中文](posts/Ling.md) · [原文归档](../ling-articles/posts/Ling.md) · [出处](<https://github.com/inclusionAI/Ling/blob/master/README.md>) | 译文 |
 | — | M2-Reasoning：以统一的通用与空间推理赋能 MLLM | [中文](posts/M2-Reasoning.md) · [原文归档](../ling-articles/posts/M2-Reasoning.md) · [出处](<https://github.com/inclusionAI/M2-Reasoning/blob/main/README.md>) | 译文 |
 | — | inclusionAI/Ming-3.0-asr | [中文](posts/Ming-3.0-asr.md) · [原文归档](../ling-articles/posts/Ming-3.0-asr.md) · [出处](<https://github.com/inclusionAI/Ming-3.0-asr/blob/main/README.md>) | 译文 |

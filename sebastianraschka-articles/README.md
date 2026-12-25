@@ -13,7 +13,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **345** 份 · 中文 **345** 份 · 待译 **0** 份 · [中文目录](../sebastianraschka-articles-zh)
+> 原文归档 **346** 份 · 中文 **346** 份 · 待译 **0** 份 · [中文目录](../sebastianraschka-articles-zh)
 
 ## 归档目录
 
@@ -156,6 +156,7 @@
 | — | Reasoning Book Listing 6.5 Correction | [中文](../sebastianraschka-articles-zh/blog/2026/reasoning-model-listing-6-5-correction.md) · [原文归档](blog/2026/reasoning-model-listing-6-5-correction.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-model-listing-6-5-correction.html>) | 译文 |
 | — | Reasoning Models and Code Setup | [中文](../sebastianraschka-articles-zh/blog/2026/reasoning-models-and-agents-from-scratch.md) · [原文归档](blog/2026/reasoning-models-and-agents-from-scratch.md) · [出处](<https://sebastianraschka.com/blog/2026/reasoning-models-and-agents-from-scratch.html>) | 译文 |
 | — | State of AI 2026 Interview | [中文](../sebastianraschka-articles-zh/blog/2026/state-of-ai-interview.md) · [原文归档](blog/2026/state-of-ai-interview.md) · [出处](<https://sebastianraschka.com/blog/2026/state-of-ai-interview.html>) | 译文 |
+| — | Cascade 3, Qwen4, and Muse Glimmer 1.5 | [中文](../sebastianraschka-articles-zh/blog/2026/three-great-local-llms-nemotron-cascade-qwen4-muse-glimmer.md) · [原文归档](blog/2026/three-great-local-llms-nemotron-cascade-qwen4-muse-glimmer.md) · [出处](<https://sebastianraschka.com/blog/2026/three-great-local-llms-nemotron-cascade-qwen4-muse-glimmer.html>) | 译文 |
 | — | The US-China Open-Weight Feedback Loop | [中文](../sebastianraschka-articles-zh/blog/2026/us-china-open-weight-feedback-loop.md) · [原文归档](blog/2026/us-china-open-weight-feedback-loop.md) · [出处](<https://sebastianraschka.com/blog/2026/us-china-open-weight-feedback-loop.html>) | 译文 |
 | — | Using Local Coding Agents | [中文](../sebastianraschka-articles-zh/blog/2026/using-local-coding-agents.md) · [原文归档](blog/2026/using-local-coding-agents.md) · [出处](<https://sebastianraschka.com/blog/2026/using-local-coding-agents.html>) | 译文 |
 | — | VibeThinker-3B Post-Training Notes | [中文](../sebastianraschka-articles-zh/blog/2026/vibethinker-3b-post-training.md) · [原文归档](blog/2026/vibethinker-3b-post-training.md) · [出处](<https://sebastianraschka.com/blog/2026/vibethinker-3b-post-training.html>) | 译文 |
