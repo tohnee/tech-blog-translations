@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8994** 份，其中中文原文 **5129** 份。中文对应文件 **3864** 份，待译 **1** 份。
+收录 **36** 个来源，原文归档 **8995** 份，其中中文原文 **5129** 份。中文对应文件 **3865** 份，待译 **1** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -30,7 +30,7 @@
 | 小米 MiMo | github.com/XiaomiMiMo | [11](xiaomi-articles) | [11](xiaomi-articles-zh) | 0 | [目录](xiaomi-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | 阶跃星辰 StepFun | github.com/stepfun-ai | [11](stepfun-articles) | [11](stepfun-articles-zh) | 0 | [目录](stepfun-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | 蚂蚁 InclusionAI（Ling） | github.com/inclusionAI | [25](ling-articles) | [25](ling-articles-zh) | 0 | [目录](ling-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
-| xAI | x.ai/news（Wayback） | [107](xai-articles) | [107](xai-articles-zh) | 0 | [目录](xai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
+| xAI | x.ai/news（Wayback） | [108](xai-articles) | [108](xai-articles-zh) | 0 | [目录](xai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | Meta AI（FAIR） | ai.meta.com/blog（Wayback） | [539](meta-ai-articles) | [539](meta-ai-articles-zh) | 0 | [目录](meta-ai-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_AI_VENDORS.md) |
 | Stanford CS329A 课程 | cs329a.stanford.edu | [36](cs329a-articles) | [36](cs329a-articles-zh) | 0 | [目录](cs329a-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CS329A.md) |
 | Stanford MATH 289 课程 | web.stanford.edu/class/math289 | [5](math289-articles) | [5](math289-articles-zh) | 0 | [目录](math289-articles-zh/README.md) |

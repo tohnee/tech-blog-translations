@@ -4,12 +4,13 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-> 原文归档 **107** 份 · 中文 **107** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
+> 原文归档 **108** 份 · 中文 **108** 份 · 待译 **0** 份 · [翻译规范](../TRANSLATION_GUIDE_AI_VENDORS.md) · [原文目录](../xai-articles)
 
 ## 归档目录
 
 | 日期 | 标题 | 归档入口 | 状态 |
 |---|---|---|---|
+| 2026-12-22 | SpaceXSI 获评 Forrester Wave™ 智能体开发平台领域领导者 | [中文](posts/forrester-wave-agentic-development-platforms-2026.md) · [原文归档](../xai-articles/posts/forrester-wave-agentic-development-platforms-2026.md) · [出处](<https://grok.com/news/forrester-wave-agentic-development-platforms-2026>) | 译文 |
 | 2026-12-22 | 为智能体建立秩序：一个月为 Android 合入 6,806 个 PR | [中文](posts/how-we-built-grok-android.md) · [原文归档](../xai-articles/posts/how-we-built-grok-android.md) · [出处](<https://grok.com/news/how-we-built-grok-android>) | 译文 |
 | 2026-12-17 | Grok Build 新增 Mac 虚拟机与 Android 模拟器支持 | [中文](posts/grok-build-adds-mac-vms.md) · [原文归档](../xai-articles/posts/grok-build-adds-mac-vms.md) · [出处](<https://grok.com/news/grok-build-adds-mac-vms>) | 译文 |
 | 2026-12-16 | Grok Build 企业版更新：Windows 虚拟机、自定义 RBAC 等 | [中文](posts/grok-build-enterprise-updates.md) · [原文归档](../xai-articles/posts/grok-build-enterprise-updates.md) · [出处](<https://grok.com/news/grok-build-enterprise-updates>) | 译文 |
