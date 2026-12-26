@@ -1,14 +1,19 @@
 # Artificial Analysis 文章索引与中文摘要
 
-核对日期 2026-12-23。官方文章列表。共 169 条。
+核对日期 2026-12-26。官方文章列表。共 174 条。
 
 [官方文章目录](https://artificialanalysis.ai/articles) · [Sitemap](https://artificialanalysis.ai/sitemap.xml) · [使用条款](https://artificialanalysis.ai/terms-of-use)
 
-点击标题阅读原文。169 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。174 篇附中文摘要。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要 |
 |---|---|---|
+| 2026-12-24 | [DeepRSI v1.1: evaluating agents on active, real-world ML research problems over 48-hour time horizons](<https://artificialanalysis.ai/articles/deeprsi-v1-1>) | DeepRSI v1.1 把智能体放进最长 48 小时的机器学习研究任务，包含 13 项来自真实在研项目的私有任务，并用 Elo 比较相对进展。Artificial Analysis 报告 Claude Opus 5.6（max）得 1987 分，领先 GPT-6.3 Astra（max）193 分；由于任务和验证器不公开，结果不能由外部直接复现。 |
 | 2026-12-22 | [VIALS-AA v2 adds 50 private tasks for a 211-task life sciences evaluation](<https://artificialanalysis.ai/articles/vials-aa-v2>) | Artificial Analysis 与 Handshake AI 更新生命科学视觉推理评测 VIALS-AA，加入 50 道私有任务，总计 211 道。私有任务有助于补充公开题目，跨版本分数需要结合题目构成比较。 |
+| 2026-12-21 | [Claude Opus 5.6 takes the #1 spot on the Artificial Analysis Intelligence Index at less than half the Cost per Task of Fable 5.2](<https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6>) | Artificial Analysis 报告 Opus 5.6 在 Intelligence Index v5.1 得 65 分，并在九项评测中的三项领先；部分推理档位以更低任务成本达到接近 Fable 5.2 的分数。文章也指出两款 5.6 模型在 AA-Briefcase 等知识工作评测上弱于前代，数据应按该机构的测试设置解读。 |
+| 2026-12-21 | [SubQ Savant 1.5 scores 51 on the Artificial Analysis Coding Agent Index, placing it on the Pareto frontier for score vs. Cost per Task](<https://artificialanalysis.ai/articles/subq-savant-1-5>) | SubQ Savant 1.5 在 Artificial Analysis 的 Coding Agent Index 得 51 分，并在 SWE-Atlas-QnA-AA 上以 74% 排名靠前；其 Intelligence Index 得分为 37。页面报告约 0.49 美元的任务成本和 400 万 token 上下文，适用性仍需结合特定编程任务与评测集判断。 |
+| 2026-12-21 | [Kimi K3.2 Flash scores 43 on the Artificial Analysis Intelligence Index, showing performance levels equivalent to GPT-6.3 Astra on agentic knowledge work](<https://artificialanalysis.ai/articles/kimi-k3-2-flash>) | Kimi K3.2 Flash 在 Intelligence Index 得 43 分，在 AA-Briefcase 的智能体知识工作测试中为 1747 Elo，接近 GPT-6.3 Astra 的 1750。文章指出其单任务输出用量约 277K token，是 Kimi K3.1 Pro 的 3.4 倍；权重当时尚未发布，后续许可也未确定。 |
+| 2026-12-21 | [AA-InboxBench: can a model handle a busy inbox consistently?](<https://artificialanalysis.ai/articles/aa-inboxbench>) | AA-InboxBench 以 15 个十分钟场景模拟多渠道收件箱，并将每个场景重复运行三次，以三次均通过的比例衡量稳定性。Artificial Analysis 报告 GPT-6.3 Astra（max）在 60% 场景三次全过，Claude Opus 5.6（max）为 53.3%；该指标同时考察时限、敏感草稿审批和诈骗识别，成绩仍受场景与判分规则影响。 |
 | 2026-12-18 | [Announcing Artificial Analysis Intelligence Index v5.1](<https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1>) | 新版智能指数包含九项测评，新增 FrontierPhysics 并调整 AutomationBench-AA 与 GDP.pdf。模型平均分较旧版下降约 3 分，Claude Fable 5.2 和 GPT-6.3 Astra 在新版发布时分别取得 62 和 61 分，跨版本比较需对齐口径。 |
 | 2026-12-18 | [Meta's Muse Glimmer 1.5 scores 31 on the Artificial Analysis Intelligence Index v5.1, the highest of any open weights model under 40B parameters and ahead of some models more than 30 times its size](<https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5>) | Meta 的 Muse Glimmer 1.5 是 Apache 2.0 许可的 300 亿参数开放权重模型。在智能指数 v5.1 得到 31 分，领先当时 400 亿参数以下开放权重模型。相对前代提升主要来自编程智能体任务，知识能力仍是短板。 |
 | 2026-12-18 | [TinkerBench-AA: how well AI agents fine-tune off-the-shelf models for real-world tasks](<https://artificialanalysis.ai/articles/tinkerbench-aa>) | TinkerBench 测试智能体能否选择并微调现有小模型，改善专用任务的推理成本与效果之间的权衡。Artificial Analysis 与 Thinking Machines 合作评测十个公开和十个私有任务，首轮 GPT-6.3 Astra 以 30.5 的 Pareto Lift Score 领先。 |

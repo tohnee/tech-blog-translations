@@ -1,13 +1,18 @@
 # OpenRouter 文章索引与中文摘要
 
-核对日期 2026-12-23。官方博客（含历史公告）、Inferred 通讯和官方数据报告，含 State of AI 2025 与 2026。共 222 条。
+核对日期 2026-12-26。官方博客（含历史公告）、Inferred 通讯和官方数据报告，含 State of AI 2025 与 2026。共 227 条。
 
 [官方博客](https://openrouter.ai/blog/) · [博客 Sitemap](https://openrouter.ai/sitemaps/blog.xml) · [使用条款](https://openrouter.ai/terms) · [2025 报告 arXiv 许可](https://arxiv.org/abs/2601.10088)
 
-点击标题阅读原文。220 篇附中文摘要。另有 2 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
+点击标题阅读原文。225 篇附中文摘要。另有 2 篇可直接阅读已有中文版。文中数据和排名以原文发布时的评测条件为准。
 
 | 发布日期 | 原文 | 中文摘要或中文版 |
 |---|---|---|
+| 2026-12-21 | [Introducing Verified ZDR](<https://openrouter.ai/blog/announcements/verified-zdr/>) | OpenRouter 推出 Verified ZDR，为零数据留存加入季度独立审计或安全评估等证明要求，并在端点上展示具体符合项。首批覆盖 127 个模型；该机制强化供应商承诺的可核验性，但仍取决于审计范围和执行质量。 |
+| 2026-12-21 | [Encrypted inference on OpenRouter: add :tee and your provider can't read your prompts](<https://openrouter.ai/blog/announcements/tee-encrypted-inference/>) | OpenRouter 新增 `:tee` 路由选项，将请求限定到在可信执行环境中运行的服务商端点，目标是让服务商运维人员也无法读取推理内存中的提示。文章说明该方案与 ZDR 合同承诺解决的是不同层次的隐私问题，具体保护仍受硬件和部署实现约束。 |
+| 2026-12-21 | [Securing the inference supply chain: how OpenRouter tests and audits providers](<https://openrouter.ai/blog/announcements/securing-the-inference-supply-chain/>) | OpenRouter 汇总其供应商核验措施：用 canary 请求检测数据是否被留存，用指纹探测确认端点实际提供的模型，并通过周期审计划分 Verified ZDR 等安全等级。文章同时介绍 TEE 端点和按账户、密钥或请求执行 ZDR 规则；这些属于平台自述的控制措施。 |
+| 2026-12-21 | [Provider security transparency on OpenRouter](<https://openrouter.ai/blog/announcements/provider-security-transparency/>) | OpenRouter 在供应商页面集中展示数据中心与分包商所在区域、最近渗透测试日期以及 SOC 2、ISO 27001 等审计状态，并与训练和留存政策并列。信息由服务商材料和平台核查汇总，不能替代对具体端点与合同条款的审查。 |
+| 2026-12-21 | [Provider canary testing](<https://openrouter.ai/blog/announcements/provider-canary-testing/>) | OpenRouter 描述了两类持续探测：向端点发送带有不可使用链接或凭据的 canary 内容，以发现疑似留存；通过模型指纹检查确认服务商提供的模型及转发路径。作者强调它们用于验证承诺执行情况，不能替代独立审计或服务商责任。 |
 | 2026-12-21 | [Scaling Batch API: reliable and half-price inference at scale](<https://openrouter.ai/blog/announcements/batch-api-update/>) | OpenRouter 介绍批量推理接口的通知、分页结果、取消任务和多模态支持。批处理允许延迟完成以降低价格。平台称近期 434,687 个 Gemini 批任务中，99.2% 在一小时内完成，数据仅代表其观察样本。 |
 | 2026-12-18 | [Inferred · GPT-6.3 Astra's first week](<https://openrouter.ai/data/newsletter/gpt-6-3-astras-first-week>) | OpenRouter 观察到 GPT-6.3 Astra 发布后的首周，在 Anthropic、Google 和 OpenAI 模型合计支出中占比从零增至 7.4%。同日美国开发者群体的对应占比为 16.7%，样本仅反映该平台的实际消费。 |
 | 2026-12-15 | [Decisions API v1: Decisions and Extractions, one endpoint](<https://openrouter.ai/blog/announcements/decisions-api-v1/>) | 统一后的 Decisions 接口用同一个结构化问题映射完成分类、判断和字段提取。发票审核与客服路由可在一次模型调用中同时返回判断和类型化结果，减少重复接口和往返。 |
