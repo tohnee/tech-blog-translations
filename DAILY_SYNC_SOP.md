@@ -227,6 +227,14 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 归档结构：`papers/`（研究机构文章）、`posts/`（博客长文）、`benchmarks/`（看板与基准项目页快照），中文镜像 `agent-research-articles-zh/` 用相同相对路径；frontmatter 含 title/author/date/source/publisher/crawled/type。
 - 翻译：超长文按标题切成 4,000 词左右的分段，逐段交给子代理翻译后合并；子代理串行派发，模型接口返回 1302 速率限制时稍后重发即可。术语：specification gaming → 规范投机；reward tampering → 奖励篡改；sycophancy → 谄媚；compound AI systems → 复合 AI 系统；harness → 智能体框架（harness）；consistency / calibration / robustness → 一致性 / 校准 / 鲁棒性；chain of thought → 思维链。
 
+### 21. AI Engineer Code Summit 演讲逐字稿（aiecs-articles，2026-12-24 建库；50 场全平）
+
+- 内容：`ai.engineer/code/2026` 全部 50 场演讲的官方机器生成逐字稿，EN 50 / ZH 50。静态专题源，由 `daily_source_watch.py` 的 `aiecs_detector` 比对大会页演讲目录（不在 `detect_new.py` 的 `--source` 列表里）。
+- 官方逐字稿通道：讲话页 `__NEXT_DATA__` 的 `props.pageProps.talk`（title / speakers / videoId / start / end / transcriptDownload），逐字稿正文在 `https://ai.engineer/reading/code-2026/transcripts/<slug>.md`。50 场不是独立视频：两条全天直播流（ZZ19zhYnDKY × 25 场 + y9JtCCZP2MQ × 20 场）加 4 场独立录像，多场共用同一视频 URL 属预期；slug → 视频 → 起始秒的映射在 `aiecs_tmp/backlog-1222/queues/aiecs-talks.json`。
+- 归档格式：frontmatter（title / speaker / org / event / date / video / duration / channel / crawled）+ H1 + `> 演讲者：…（机构） · AI Engineer Code Summit 2026 · 日期 · [演讲页](https://ai.engineer/code/2026/talks/<slug>) · [视频](…)` + 斜体说明行 + `**[MM:SS]**` 分段（时间戳 = 逐字稿时间减去 talk.start）。译文加 `title_en` 与 `translated`，斜体行改写为「……的译文」。
+- **头部必须带官方演讲页链接（2026-12-26）**：检测器只按「归档内出现演讲页 URL」或「speaker 姓名 slug + 标题在官方页命中」判定已收；多讲者或讲者未核实的场次会因次级匹配失败被误报为候选（曾每天误报 19 场）。all-code-is-slop 的官方页 slug 是 `lauren-tan`。
+- ASR 错词勘误先例：Jev = 真实的快速分类器模型（勿改写成 Jeff）；GPT-5.6 Sol；Fable 5 系 = 2026 年 Anthropic 模型；Gitar = Sonar 收购的 AI 代码评审产品；cloud code / Quadco = Claude Code；meta-oncall 场的 uncle = on-call。agent → 智能体。
+
 ## 收尾（每次必做）
 
 1. 在仓库外维护本批发布清单。清单为 UTF-8 JSON 路径数组，每项是相对于仓库根目录的单个文件。记录本批实际产生的归档、译文、元数据及专题索引改动。

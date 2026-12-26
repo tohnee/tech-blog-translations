@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 超越生成：Glean 用 Jev 做快速、结构化的 AI 决策
 
-> 演讲者：Chinmay Goyal（Glean） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Chinmay Goyal（Glean） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/chinmay-goyal) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

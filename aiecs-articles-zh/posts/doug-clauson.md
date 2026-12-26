@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 用 Kiro Crew，一个人一支队伍，交付更多
 
-> 演讲者：Doug Clauson（AWS） · AI Engineer Code Summit 2026 · 2026-11-12 · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
+> 演讲者：Doug Clauson（AWS） · AI Engineer Code Summit 2026 · 2026-11-12 · [演讲页](https://ai.engineer/code/2026/talks/doug-clauson) · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

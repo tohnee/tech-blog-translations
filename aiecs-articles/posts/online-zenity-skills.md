@@ -12,7 +12,7 @@ crawled: 2026-12-24
 
 # A Skill's Instructions Are Not Its Behavior
 
-> 演讲者：Roey Ben Chaim（Zenity） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=_7P580m4kPY)
+> 演讲者：Roey Ben Chaim（Zenity） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/online-zenity-skills) · [视频](https://www.youtube.com/watch?v=_7P580m4kPY)
 
 *以下为官方机器生成逐字稿（时间戳相对演讲起点），识别错误可能残留。*
 

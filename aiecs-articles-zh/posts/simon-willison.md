@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 2026 年的大模型
 
-> 演讲者：Simon Willison（独立开发者） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Simon Willison（独立开发者） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/simon-willison) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

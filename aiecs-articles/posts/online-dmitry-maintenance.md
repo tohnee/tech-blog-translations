@@ -12,7 +12,7 @@ crawled: 2026-12-24
 
 # Agents Made Code Free. Maintaining It Didn't Get Cheaper.
 
-> 演讲者：Dmitry Buykin（Maersk） · AI Engineer Code Summit 2026 · 2026-11-12 · [视频](https://www.youtube.com/watch?v=oeknLUsN_GE)
+> 演讲者：Dmitry Buykin（Maersk） · AI Engineer Code Summit 2026 · 2026-11-12 · [演讲页](https://ai.engineer/code/2026/talks/online-dmitry-maintenance) · [视频](https://www.youtube.com/watch?v=oeknLUsN_GE)
 
 *以下为官方机器生成逐字稿（时间戳相对演讲起点），识别错误可能残留。*
 

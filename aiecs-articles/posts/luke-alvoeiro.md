@@ -12,7 +12,7 @@ crawled: 2026-12-24
 
 # Earning Autonomy: From Missions to Workstreams
 
-> 演讲者：Luke Alvoeiro（Factory） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Luke Alvoeiro（Factory） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/luke-alvoeiro) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿（时间戳相对演讲起点），识别错误可能残留。*
 

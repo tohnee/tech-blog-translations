@@ -12,7 +12,7 @@ crawled: 2026-12-24
 
 # If You Are Going to Verbally Abuse Your Agents, at Least Label the Outcome
 
-> 演讲者：Brian Douglas · AI Engineer Code Summit 2026 · 2026-11-12 · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
+> 演讲者：Brian Douglas · AI Engineer Code Summit 2026 · 2026-11-12 · [演讲页](https://ai.engineer/code/2026/talks/online-brian-douglas) · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
 
 *以下为官方机器生成逐字稿（时间戳相对演讲起点），识别错误可能残留。*
 

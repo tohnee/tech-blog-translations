@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 软件工厂需要双向的压力
 
-> 演讲者：Dexter Horthy（Factory） · AI Engineer Code Summit 2026 · 2026-11-12 · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
+> 演讲者：Dexter Horthy（Factory） · AI Engineer Code Summit 2026 · 2026-11-12 · [演讲页](https://ai.engineer/code/2026/talks/dexter-horthy) · [视频](https://www.youtube.com/watch?v=y9JtCCZP2MQ)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

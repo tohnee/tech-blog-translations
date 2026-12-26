@@ -12,7 +12,7 @@ crawled: 2026-11-17
 
 # All Code Is Slop (Except Mine)
 
-> 演讲者：Lauren Tan（SpaceXSI 首席工程师） · AI Engineer Code Summit 2026 · 2026-11-14 · [视频](https://www.youtube.com/watch?v=O_zcc6Xl12g)
+> 演讲者：Lauren Tan（SpaceXSI 首席工程师） · AI Engineer Code Summit 2026 · 2026-11-14 · [演讲页](https://ai.engineer/code/2026/talks/lauren-tan) · [视频](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 
 *以下为 YouTube 自动字幕转写（带时间戳分段），已人工修正明显 ASR 错词（Grok Bot / SpaceXSI / pull request / agents 等）。*
 

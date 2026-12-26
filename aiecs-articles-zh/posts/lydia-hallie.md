@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 重新思考 Claude Code 最佳实践
 
-> 演讲者：Lydia Hallie（Anthropic） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=vlfCjWuv4es)
+> 演讲者：Lydia Hallie（Anthropic） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/lydia-hallie) · [视频](https://www.youtube.com/watch?v=vlfCjWuv4es)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

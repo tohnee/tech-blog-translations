@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 智能体劳动力的崛起：重新思考智能体基础设施
 
-> 演讲者：Ankit Mathur（Databricks） · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Ankit Mathur（Databricks） · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/ankit-mathur) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

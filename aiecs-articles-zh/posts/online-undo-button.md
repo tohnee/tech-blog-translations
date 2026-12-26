@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 智能体的改动，在恢复经过测试之前都谈不上安全
 
-> 演讲者：Tanmay Sah 等 2 人 · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Tanmay Sah 等 2 人 · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/online-undo-button) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

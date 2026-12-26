@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 你的 SKILL.md 里 70% 是模型本来就知道的东西
 
-> 演讲者：Nikolay Petrov · AI Engineer Code Summit 2026 · 2026-11-11 · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
+> 演讲者：Nikolay Petrov · AI Engineer Code Summit 2026 · 2026-11-11 · [演讲页](https://ai.engineer/code/2026/talks/online-skills-knowledge) · [视频](https://www.youtube.com/watch?v=ZZ19zhYnDKY)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

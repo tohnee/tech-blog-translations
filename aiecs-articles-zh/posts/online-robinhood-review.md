@@ -14,7 +14,7 @@ translated: 2026-12-24
 
 # 谁来评审机器人？
 
-> 演讲者：Chetas Joshi（Robinhood） · AI Engineer Code Summit 2026 · 2026-11-12 · [视频](https://www.youtube.com/watch?v=MQiojLnK-E0)
+> 演讲者：Chetas Joshi（Robinhood） · AI Engineer Code Summit 2026 · 2026-11-12 · [演讲页](https://ai.engineer/code/2026/talks/online-robinhood-review) · [视频](https://www.youtube.com/watch?v=MQiojLnK-E0)
 
 *以下为官方机器生成逐字稿的译文（时间戳相对演讲起点），识别错误可能残留。*
 

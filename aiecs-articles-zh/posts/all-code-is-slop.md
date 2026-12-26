@@ -14,7 +14,7 @@ translated: 2026-11-17
 
 # 所有代码皆垃圾（除了我的）
 
-> 演讲者：Lauren Tan（SpaceXSI 首席工程师） · AI Engineer Code Summit 2026 · 2026-11-14 · [视频](https://www.youtube.com/watch?v=O_zcc6Xl12g)
+> 演讲者：Lauren Tan（SpaceXSI 首席工程师） · AI Engineer Code Summit 2026 · 2026-11-14 · [演讲页](https://ai.engineer/code/2026/talks/lauren-tan) · [视频](https://www.youtube.com/watch?v=O_zcc6Xl12g)
 
 *以下为 YouTube 自动字幕转写的译文（保留原始时间戳分段）；原转写已人工修正明显的 ASR 错词（Grok Bot / SpaceXSI / pull request / agents 等）。*
 
