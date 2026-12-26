@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8995** 份，其中中文原文 **5129** 份。中文对应文件 **3865** 份，待译 **1** 份。
+收录 **36** 个来源，原文归档 **8995** 份，其中中文原文 **5129** 份。中文对应文件 **3866** 份，待译 **0** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -38,7 +38,7 @@
 | 苏剑林《科学空间》 | kexue.fm | [1346](sujianlin-articles) | 中文原文 | — | [目录](sujianlin-articles/README.md) |
 | 知乎 AI 专栏 | zhuanlan.zhihu.com | [3783](zhihu-articles) | 中文原文 | — | [目录](zhihu-articles/README.md) |
 | Harvard CS2680 现代 AI 系统 | cs2680.seas.harvard.edu | [33](cs2680-articles) | [33](cs2680-articles-zh) | 0 | [目录](cs2680-articles-zh/README.md) |
-| Lenny's Podcast 访谈 | lennysnewsletter.com | [2](lenny-articles) | [1](lenny-articles-zh) | 1 | [目录](lenny-articles/README.md) |
+| Lenny's Podcast 访谈 | lennysnewsletter.com | [2](lenny-articles) | [2](lenny-articles-zh) | 0 | [目录](lenny-articles/README.md) |
 | Aligning AI Teams（多智能体对齐论文） | arxiv.org | [3](aiteams-articles) | [3](aiteams-articles-zh) | 0 | [目录](aiteams-articles/README.md) |
 | SOSP 2026 录用论文 | sigops.org | [1](sosp2026-articles) | [1](sosp2026-articles-zh) | 0 | [目录](sosp2026-articles-zh/README.md) |
 | Hao AI Lab @ UCSD | haoailab.com | [16](haoailab-articles) | [16](haoailab-articles-zh) | 0 | [目录](haoailab-articles-zh/README.md) |
