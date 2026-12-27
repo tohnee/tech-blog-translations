@@ -106,10 +106,12 @@ GitHub API 来源优先使用 GitHub CLI 已有的认证。如果本机没有 Gi
 - 检测：`https://lmsys.org/blog/` 的内嵌数据和文章链接与本地日期开头的文件名比对。若页面结构异常，用浏览器核对列表并修复解析器。列表页由 JS 渲染、文章链接没有 `href`，判新实际解析的是页面内嵌 Next.js 数据中的全量 `slug`，并按 `SGLANG_EXCLUDE` 排除 Arena、fellowship 等非技术文（2026-12-05 修复，补收脚本 `fetch_lmsys_backfill.py`）。存量：130 篇 EN；2026-12-21 每日同步补译 5 篇后中文 123 篇、仍有 7 篇未译，按每日 5 篇补译，清单见 `sglang-articles-zh/_PROGRESS.md`。增量文章的英文源自带 “On this page” 目录，译文目录标题沿用「本页目录」，锚点按通用规则第 4 条处理。
 - 抓取：LMSYS 博客为 GitHub Pages，优先从其 GitHub 源取 markdown；`blog.sglang.io` 长期不可达，不要依赖。
 
-### 5. Claude Code / Anthropic（claudecode-articles，25 篇已收）
+### 5. Claude Code / Anthropic（claudecode-articles，52 篇已收）
 
-- 检测：anthropic.com 工程/新闻页 vs `claudecode-articles/_crawl_report.json`。
-- 抓取：参照 `build_claudecode_archive.py`。
+- 检测：`detect_new.py` 的 `claudecode()` 合并两处——`anthropic.com/news`（只认标题链接）与 `anthropic.com/engineering` 栏目页（解析页面内嵌的 Next.js 数据，只取 `cardTeams` 含 Engineering 的文章记录，链接为 `/research/<slug>`）；以磁盘文件名判已收。栏目页解析不出工程文章记录时按结构错误上报。
+- 迁移注意：Anthropic 工程博客已整体迁到 `/research/<slug>`（旧 `/engineering/<slug>` 为 308 重定向，存量归档的 source 链接未改）。2026-12-27 前检测器只扫新闻页，9 月建库后工程栏目漏检 5 篇，当日补齐。
+- 抓取：旧版页面用 `build_claudecode_archive.py`；新版文章页先把 `anthropic.com/research/<slug>.html` 下载到独立目录，再用 `build_claudecode_research_archive.py --in <下载目录> --crawled YYYY-MM-DD [--overwrite] <slug>…` 离线转换（`.venv/bin/python -I` 运行）。脚本只保留 `<article>` 内的导语/正文/脚注块与文末致谢，丢弃页头、顶部进度条和 Related articles 弹层，日期取页面数据里的 `publishedOn`，脚注编号规范成有序列表。
+- 完整性核对（2026-12-27）：站点地图 245 个 `/research/` 文章逐页看团队标签，除已归档的外未再发现 Engineering 团队文章；工程博客现存 30 篇已全部在库（另 22 篇为新闻页收录的安全/政策类文章）。
 
 ### 6. Lilian Weng（lilianweng-articles，52+FAQ 已收）
 

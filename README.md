@@ -2,7 +2,7 @@
 
 <!-- BEGIN GENERATED INDEX -->
 
-收录 **36** 个来源，原文归档 **8995** 份，其中中文原文 **5129** 份。中文对应文件 **3866** 份，待译 **0** 份。
+收录 **36** 个来源，原文归档 **9000** 份，其中中文原文 **5129** 份。中文对应文件 **3871** 份，待译 **0** 份。
 
 中文对应文件包括译文、官方中文和公开预览等。篇数按本仓库归档文件统计。
 
@@ -16,7 +16,7 @@
 | Google Blog | blog.google/innovation-and-ai | [268](google-blog-articles) | [268](google-blog-articles-zh) | 0 | [目录](google-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_GOOGLE.md) |
 | vLLM | blog.vllm.ai | [200](vllm-articles) | [200](vllm-articles-zh) | 0 | [目录](vllm-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_VLLM.md) |
 | SGLang / LMSYS | lmsys.org/blog | [134](sglang-articles) | [134](sglang-articles-zh) | 0 | [目录](sglang-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_SGLANG.md) |
-| Claude Code / Anthropic | anthropic.com（工程博客） | [47](claudecode-articles) | [47](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
+| Claude Code / Anthropic | anthropic.com（工程博客） | [52](claudecode-articles) | [52](claudecode-articles-zh) | 0 | [目录](claudecode-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDECODE.md) |
 | Claude 博客 | claude.com/blog | [335](claude-blog-articles) | [335](claude-blog-articles-zh) | 0 | [目录](claude-blog-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | OpenAI 开发者博客 | developers.openai.com/blog | [41](openai-dev-articles) | [41](openai-dev-articles-zh) | 0 | [目录](openai-dev-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_CLAUDE_BLOG.md) |
 | Lilian Weng | lilianweng.github.io | [53](lilianweng-articles) | [53](lilianweng-articles-zh) | 0 | [目录](lilianweng-articles-zh/README.md) · [规范](TRANSLATION_GUIDE_LILIANWENG.md) |

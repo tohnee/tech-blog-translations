@@ -4,7 +4,7 @@
 
 ## 项目信息
 
-- 英文存档：`claudecode-articles/<slug>.md`（25 篇）
+- 英文存档：`claudecode-articles/<slug>.md`（52 篇；2026-12-27 起新文章的 source 为 `anthropic.com/research/<slug>`，工程博客已迁址）
 - 输出目录：`claudecode-articles-zh/<slug>.md`（与源文件同名镜像）
 - 进度索引：`claudecode-articles-zh/README.md`（每完成一篇更新）
 

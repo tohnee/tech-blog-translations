@@ -478,6 +478,37 @@ def openai_dev():
     return discovered_links("openai-dev", records, use_meta=False)
 
 
+ANTHROPIC_ENGINEERING_URL = "https://www.anthropic.com/engineering"
+_FLIGHT_CHUNK = re.compile(r'self\.__next_f\.push\(\[1,"((?:[^"\\]|\\.)*)"\]\)')
+
+
+def anthropic_engineering_records(body):
+    """Engineering-team articles from the data embedded in the /engineering listing.
+
+    The listing is rendered client-side from Next.js flight chunks. Each article record
+    names its teams in cardTeams; only records tagged Engineering belong to this source.
+    Anthropic moved the blog from /engineering/<slug> to /research/<slug>, so records
+    point at /research/ (the old URLs still 308-redirect there).
+    """
+    chunks = []
+    for match in _FLIGHT_CHUNK.finditer(body):
+        try:
+            chunks.append(json.loads(f'"{match.group(1)}"'))
+        except ValueError:
+            continue
+    text = "\n".join(chunks)
+    team_list = re.compile(r'"cardTeams":\[(.*?)\]')
+    current_slug = re.compile(r'"slug":\{"_type":"slug","current":"([A-Za-z0-9_-]+)"\}')
+    records = {}
+    starts = [match.start() for match in re.finditer(r'"articleType":"', text)]
+    for start, stop in zip(starts, starts[1:] + [len(text)]):
+        span = text[start:stop]
+        teams, slug = team_list.search(span), current_slug.search(span)
+        if teams and slug and '"title":"Engineering"' in teams.group(1):
+            records.setdefault(slug.group(1), f"https://www.anthropic.com/research/{slug.group(1)}")
+    return records
+
+
 def claudecode():
     url = "https://www.anthropic.com/news"
     # Category links share /news/<slug> with articles. Only article titles are headings.
@@ -486,6 +517,9 @@ def claudecode():
     parser.close()
     pattern = r"https://(?:www\.)?anthropic\.com/news/" + SLUG + r"/?"
     records = require_records(match_urls(parser.urls, url, pattern), url, "文章标题链接")
+    # The engineering blog is a separate listing whose articles live under /research/.
+    records.update(require_records(
+        anthropic_engineering_records(fetch(ANTHROPIC_ENGINEERING_URL)), ANTHROPIC_ENGINEERING_URL, "工程博客文章记录"))
     return discovered_links("claudecode", records)
 
 

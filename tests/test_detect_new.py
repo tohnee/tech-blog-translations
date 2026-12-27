@@ -13,6 +13,18 @@ import detect_new
 from google_blog_discovery import GOOGLE_SITEMAP_URL
 
 
+def engineering_listing(*records):
+    """Build the Next.js flight payload the /engineering listing embeds, as a page body."""
+    articles = "".join(
+        '{"_id":"article-%d","_type":"article","articleType":"research","publishedOn":"2026-12-01",'
+        '"cardTeams":[{"title":"%s","slug":"%s"}],"slug":{"_type":"slug","current":"%s"},"title":"%s"}'
+        % ((index,) + record)
+        for index, record in enumerate(records))
+    # Team navigation shares the page but is not an article record.
+    payload = '{"title":"Economics","slug":"economics"}' + articles
+    return '<script>self.__next_f.push([1,"%s"])</script>' % json.dumps(payload)[1:-1]
+
+
 class DetectionTests(unittest.TestCase):
     def test_public_briefs_deduplicate_only_matching_article_urls(self):
         indexes = self.root / "article-indexes"
@@ -231,13 +243,21 @@ class DetectionTests(unittest.TestCase):
             <h4><a href="/news/technical-article">Technical article</a></h4>
             <a href="/news/safeguards">Safeguards</a>
         """
-        with patch.object(detect_new, "fetch", return_value=newsroom):
+        archive = self.root / "claudecode-articles"
+        archive.mkdir()
+        (archive / "archived-post.md").write_text("---\ntitle: Archived\n---\n", encoding="utf-8")
+        pages = {
+            "https://www.anthropic.com/news": newsroom,
+            detect_new.ANTHROPIC_ENGINEERING_URL: engineering_listing(
+                ("Engineering", "engineering", "archived-post", "Archived post")),
+        }
+        with patch.object(detect_new, "fetch", side_effect=pages.__getitem__):
             result = detect_new.run_detectors({
                 "claudecode": detect_new.legacy_detectors()["claudecode"],
             })["claudecode"]
 
         self.assertEqual("updated", result["status"])
-        self.assertEqual(2, result["observed_count"])
+        self.assertEqual(3, result["observed_count"])
         self.assertEqual([
             ("public-benefit-fund", "https://www.anthropic.com/news/public-benefit-fund"),
             ("technical-article", "https://www.anthropic.com/news/technical-article"),
@@ -246,6 +266,44 @@ class DetectionTests(unittest.TestCase):
     def test_anthropic_category_links_alone_signal_structure_error(self):
         newsroom = '<main><h2>News</h2><a href="/news/features">Features</a></main>'
         with patch.object(detect_new, "fetch", return_value=newsroom):
+            result = detect_new.run_detectors({
+                "claudecode": detect_new.legacy_detectors()["claudecode"],
+            })["claudecode"]
+
+        self.assertEqual("structure_error", result["status"])
+        self.assertEqual([], result["candidates"])
+
+    def test_anthropic_engineering_listing_adds_research_articles_tagged_engineering(self):
+        archive = self.root / "claudecode-articles"
+        archive.mkdir()
+        (archive / "known-news.md").write_text("---\ntitle: Known\n---\n", encoding="utf-8")
+        (archive / "AI-resistant-technical-evaluations.md").write_text("---\ntitle: Old\n---\n", encoding="utf-8")
+        pages = {
+            "https://www.anthropic.com/news": '<a href="/news/known-news"><h3>Known</h3></a>',
+            detect_new.ANTHROPIC_ENGINEERING_URL: engineering_listing(
+                ("Engineering", "engineering", "new-engineering-post", "New post"),
+                ("Engineering", "engineering", "AI-resistant-technical-evaluations", "Archived post"),
+                ("Research", "research", "research-team-post", "Another team's post"),
+            ),
+        }
+        with patch.object(detect_new, "fetch", side_effect=pages.__getitem__):
+            result = detect_new.run_detectors({
+                "claudecode": detect_new.legacy_detectors()["claudecode"],
+            })["claudecode"]
+
+        self.assertEqual("updated", result["status"])
+        self.assertEqual(3, result["observed_count"])
+        self.assertEqual([
+            ("new-engineering-post", "https://www.anthropic.com/research/new-engineering-post"),
+        ], result["candidates"])
+
+    def test_anthropic_engineering_team_navigation_alone_signals_structure_error(self):
+        pages = {
+            "https://www.anthropic.com/news": '<a href="/news/known-news"><h3>Known</h3></a>',
+            # A payload carrying only the team navigation is not an article listing.
+            detect_new.ANTHROPIC_ENGINEERING_URL: engineering_listing(),
+        }
+        with patch.object(detect_new, "fetch", side_effect=pages.__getitem__):
             result = detect_new.run_detectors({
                 "claudecode": detect_new.legacy_detectors()["claudecode"],
             })["claudecode"]
@@ -280,6 +338,8 @@ class DetectionTests(unittest.TestCase):
               <url><loc>https://blog.google/innovation-and-ai/technology/ai/paper/</loc><lastmod>2026-12-01</lastmod></url>
             </urlset>""",
             "https://www.anthropic.com/news": '<a href="/news/engineering-article"><h3>Post</h3></a>',
+            detect_new.ANTHROPIC_ENGINEERING_URL: engineering_listing(
+                ("Engineering", "engineering", "engineering-post", "Post")),
             "https://api.github.com/repos/lilianweng/lilianweng.github.io/contents/posts": '[{"name":"2026-12-01-article"}]',
             "https://sebastianraschka.com/sitemap.xml": sitemap("https://sebastianraschka.com/blog/2026/new_article.html"),
             "https://openai.com/news/rss.xml": """<rss><channel><item>
